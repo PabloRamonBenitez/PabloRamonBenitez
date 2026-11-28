@@ -72,8 +72,8 @@ P.append((9, "Torre", "Tambor: altura vista sobre la cubierta del barril", E.Z_T
           [("Alamy", ALAMY["alturas"]["tambor"]), ("F09", F09["tambor_alto_px"] * k09)], 0.25, ""))
 P.append((10, "Torre", "Canto de la visera", E.Z_V1 - E.Z_G1,
           [("Alamy", ALAMY["alturas"]["visera"]), ("F09", F09["visera_canto_px"] * k09)], 0.2, ""))
-P.append((11, "Torre", "Altura del remate sobre la visera", E.Z_R1 - E.Z_V1,
-          [("Alamy", ALAMY["alturas"]["remate"])], 0.3, "falta medirla en otra foto (F73 o F70)"))
+P.append((11, "Torre", "Banda acristalada: altura vista", E.Z_G1 - E.Z_T1,
+          [("Alamy", ALAMY["alturas"]["banda"]), ("F09 (peto incluido)", (290.4 - 253.0) * k09 + V["H_PT"] * 0.0)], 0.6, "desde abajo el peto del tambor tapa parte de la banda"))
 P.append((12, "Base", "Diámetro de la columna", 2 * E.R_COL,
           [("F09", (F09["columna"][1] - F09["columna"][0]) * s09), ("F15 (escala: restaurante)", (F15["columna"][1] - F15["columna"][0]) * s15)], 0.3, ""))
 P.append((13, "Base", "Chaflán: arranque en la calle → columna (en la vista frontal)", -proy(E.A1, 320.0),
@@ -87,10 +87,46 @@ P.append((17, "Torre", "Radio del cuello", E.R_CU, list(REG["R_CU"].items()), 0.
 P.append((18, "Escalera", "Arranque del cuerpo de lamas (losa blanca)", V["ESC_Z0"], list(REG["ESC_Z0"].items()), 0.4, ""))
 P.append((19, "Ala larga", "Ventanas de la fila alta (número)", V["N_VEN"], list(REG["N_VEN"].items()), 0.0, f"intereje {V['S_VEN']} m (F73 proyectivo; Bing 2,94–3,55)"))
 D = np.array([E.W_P, E.L_L + V["ESQ_D"]]); A = np.array(E.SWP(-E.L_C, -V["VOL_V"]))
-P.append((20, "Ala larga", "Largo del ala larga (y su encaje con A–D del satélite)", E.L_L,
-          [("Google (medida directa)", SAT["L_L"]),
-           ("satélite A–D (corrige L_L)", E.L_L + (np.mean(SAT["A_D"]) - np.linalg.norm(D - A)))], 0.6,
-          f"A–D modelo {np.linalg.norm(D - A):.2f} frente a {', '.join(str(x) for x in SAT['A_D'])}"))
+Csat_DC = None
+_w = np.array(E.SWP(-E.L_C + V["VOL_L"], -V["VOL_V"])) - A; _U = np.array(E.U)
+_C = np.array(E.SWP(-E.L_C + V["VOL_L"], -V["VOL_V"])) + (-(_w @ _U) + math.sqrt((_w @ _U) ** 2 - (_w @ _w) + V["AC_TRI"] ** 2)) * _U
+_tri_a = (106.69 ** 2 - 102.96 ** 2 + 17 ** 2) / (2 * 17); _tri_h = math.sqrt(106.69 ** 2 - _tri_a ** 2)   # A desde el testero (D, E)
+P.append((20, "Ala larga", "Largo del ala larga", E.L_L,
+          [("satélite A–D + A–E (posición de A)", A[1] - V["ESQ_D"] + _tri_h),
+           ("satélite D–C", E.L_L + (SAT["D_C"] - float(np.linalg.norm(np.array([E.W_P, E.L_L + V["ESQ_D"]]) - _C)))),
+           ("Google (94,82, medido a otro punto)", SAT["L_L"])], 0.6,
+          f"A del satélite frente a la del modelo: x {D[0] - _tri_a:.2f}/{A[0]:.2f}"))
+
+# ======================================================================== REVISIÓN 2 (21–40): proporciones entre partes
+Dfin = np.array([E.W_P, E.L_L + V["ESQ_D"]])
+P.append((21, "Planta", "A–D: medianera → esquina del testero (con saliente)", float(np.linalg.norm(Dfin - A)),
+          [("satélite PDF", 106.69), ("satélite F61", 106.6), ("satélite F60", 105.88)], 0.9, "fija el largo del ala larga junto con A–E 102,96"))
+P.append((22, "Torre", "Remate centrado en el tambor (desplazamiento según U)", V["OR_X"],
+          [("F09", 0.07), ("F14", -0.22), ("F02", 0.0), ("F01", -0.3)], 0.35, "lecturas anteriores registradas en cotas"))
+P.append((23, "Torre", "Proporción visera / remate (diámetros)", E.R_V / E.R_R,
+          [("Alamy", half(ALAMY["visera"]) / half(ALAMY["remate"])), ("satélite ÷ F09", SAT["visera_d"] / 2 / (half(F09["remate"]) * s09))], 0.1, ""))
+f09 = half(F09["visera"]) * s09 / E.R_V; f02 = half(F02["visera"]) * s02 / E.R_V          # ampliación de la visera por perspectiva
+P.append((24, "Torre", "Vuelo de la visera fuera del tambor, lado plaza (vista F09)", -V["OV_X"] + E.R_V - E.R_T,
+          [("F09 (corregida la perspectiva)", ((mid(F09["tambor"]) - F09["visera"][0]) * s09) / f09 - E.R_T),
+           ("F02 (corregida la perspectiva)", ((mid(F02["tambor"]) - F02["visera"][0]) * s02) / f02 - E.R_T)], 0.5,
+          "la perspectiva se corrige con el tamaño real de la visera (satélite)"))
+P.append((25, "Base", "Banda del hotel en el chaflán (HOT_L)", V["HOT_L"], [("F09 (130 px / 12,9)", 130 / 12.9), ("F18 (4 y pico paños de 2,45)", 4.2 * 2.45)], 0.5, ""))
+P.append((26, "Base", "Banda del restaurante en el chaflán (REST_L)", V["REST_L"], [("F09 (165 px / 12,9)", 165 / 12.9), ("F18 (5 y pico paños de 2,45)", 5.2 * 2.45)], 0.5, ""))
+P.append((27, "Ala corta", "Altura del bloque alto", E.Z_ALTO, [("F01", 11.5), ("sección AA del usuario", 11.5)], 0.4, ""))
+P.append((28, "Ala larga", "Coronación del peto del ala larga", E.Z_P1 + V["H_PET"], [("F73", 8.5), ("F09", 8.3)], 0.5, ""))
+P.append((29, "Ala larga", "Coronación del testero", V["Z_FIN"], [("F73", 7.1), ("F76 (a cota de terraza)", 7.2)], 0.5, ""))
+P.append((30, "Escalera", "Frente de la caja de escalera (cuerda)", 2 * E.ESC_R1 * math.sin(E.ESC_HB), [("usuario + fotos 25/11", 5.6), ("foto lateral", 5.9)], 0.4, ""))
+P.append((31, "Torre", "Borde inferior del barril (arranque)", V["Z_BI"], [("F09 (banda + pavés)", 14.51), ("F14 / F18", 14.4)], 0.4, ""))
+P.append((32, "Ala larga", "Ventanas de la fila baja (número)", V["N_VEN_B"], [("F01", 7), ("F47", 7), ("usuario", 7)], 0.0, ""))
+P.append((33, "Torre", "Aletas / muros radiales del barril (número)", V["N_AL"], list(REG["N_AL"].items()), 0.0, ""))
+va11 = E.L_L - V["VEN_FIN"] - (V["N_VEN"] - 1) * V["S_VEN"] - V["VEN_W"]
+P.append((34, "Rampa", "Pie de la rampa sobre la fachada", E.Y_CUNA, [("Bing", 59.67), ("F73 (el hueco 11 asoma por encima de la rampa: su arranque)", va11)], 1.0, ""))
+P.append((35, "Ala corta", "Hueco del garaje bajo la logia", V["GAR_W"], [("F72 (todo el tramo pilar–muro final)", V["LOG_X1"] - V["LOG_PX"] - 0.35), ("usuario 28/11", 3.5)], 0.3, ""))
+P.append((36, "Ala larga", "Saliente del muro pasado el testero", V["ESQ_D"], [("usuario 28/11", 0.6), ("F73", 0.6)], 0.2, ""))
+P.append((37, "Ala larga", "Ancho del bar", V["W_BAR"], [("satélite F37", 6.21), ("F47 (mitad interior del ala)", E.W_P / 2)], 0.3, ""))
+P.append((38, "Ala larga", "Fin del bar desde el testero", V["L_FIN"], [("satélite F36", 7.81), ("F01 / F47 (acaba sobre el 2.º hueco)", V["VEN_FIN"] + V["S_VEN"] + V["VEN_W"] / 2)], 0.8, ""))
+P.append((39, "Torre", "Radio del remate (otras tres fotos)", E.R_R, [("F02", 0.376 * 13.55), ("F14", 0.377 * 13.55), ("F23", 0.387 * 13.55)], 0.35, ""))
+P.append((40, "Torre", "Altura del remate (aproximada)", E.Z_R1 - E.Z_V1, [("Alamy", ALAMY["alturas"]["remate"])], 0.3, "aproximada: desde abajo la visera tapa la base del remate"))
 
 
 def estado(modelo, refs, tol):
@@ -109,7 +145,7 @@ for n, parte, med, mod, refs, tol, nota in P:
     st = estado(mod, refs, tol); k = st.split(" ·")[0]; cuenta[k] = cuenta.get(k, 0) + 1
     filas.append(f"| {n} | {parte} | {med} | {fmt(float(mod))} | " + " · ".join(f"{f}: {fmt(float(v))}" for f, v in refs) +
                  f" | ±{fmt(float(tol))} | **{st}** | {nota} |")
-md = ["# Revisión absoluta: 20 puntos con dos referencias", "",
+md = ["# Revisión absoluta: 40 puntos con dos referencias (1–20 medidas, 21–40 proporciones entre partes)", "",
       "**Regla:** toda medida del modelo tiene que encajar con al menos dos fotos o referencias distintas. "
       "Con una sola referencia no se da por buena.", "",
       "Resumen: " + " · ".join(f"{k}: {v}" for k, v in sorted(cuenta.items())), "",

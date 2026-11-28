@@ -1,8 +1,8 @@
 # Versión molde – STL para molde de silicona y colada de hormigón
 
-`Hotel_Salut_15cm_MOLDE.stl` · escala 1:339 · caja 127 × 297 × 150 mm · volumen 839 cm³ · una sola pieza: sí · estanco: sí · aristas abiertas: 0 · aristas no manifold: 0 · base plana a z = 0
+`Hotel_Salut_15cm_MOLDE.stl` · escala 1:339 · caja 127 × 304 × 150 mm · volumen 847 cm³ · una sola pieza: sí · estanco: sí · aristas abiertas: 0 · aristas no manifold: 0 · base plana a z = 0
 
-`Hotel_Salut_15cm_MOLDE_baja.stl` (para compartir): la misma geometría con la malla simplificada a 0,012 mm de maqueta · 28628 triángulos (1.4 MB, frente a 71744 y 3.6 MB) · volumen 839 cm³ · estanco, sin aristas abiertas ni no manifold
+`Hotel_Salut_15cm_MOLDE_baja.stl` (para compartir): la misma geometría con la malla simplificada a 0,012 mm de maqueta · 28638 triángulos (1.4 MB, frente a 71754 y 3.6 MB) · volumen 847 cm³ · estanco, sin aristas abiertas ni no manifold
 
 ## Criterios (1 mm de maqueta = 0,34 m reales)
 | criterio | valor real | en la maqueta |

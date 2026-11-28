@@ -167,7 +167,7 @@ COTAS = {
  "W_P":    (12.74,"ancho del ala larga", "Bing"),
  "W_BAR":  (6.21, "ancho del bar (mitad interior)", "Bing"),
  "V_BAR":  (1.2,  "vuelo de la cubierta del bar sobre la terraza", "F47"),
- "L_L":    (94.8, "largo total del ala larga desde la calle", "Google 94,82"),
+ "L_L":    (97.4, "largo total del ala larga desde la calle (testero, sin el saliente de 0,6)", "REVISIÓN 28/11: triángulo de satélite A–D 106,69 · A–E 102,96 (D = esquina del muro con su saliente) → la A del satélite cae a 0,12 m de la A del modelo; D–C 94,72 (sat 95,17). Antes 94,8 (Google 94,82, medido a otro punto: discordante)"),
  "L_FIN":  (7.81, "tramo final sin bar: el bar llega casi al testero", "Bing (usuario) 7,81 · F73 extremo del bar tras el testero · F47 fachada acristalada del bar con barandilla a lo largo de la terraza"),
  "W_EXT":  (15.7, "ancho máximo con la concha", "Google"),
  "THL":  (95.0, "ángulo interior de la L (ala larga – calle)", "estimación por rangos: 95,0 ± 2,3° (ESTIMACIONES.md)"),

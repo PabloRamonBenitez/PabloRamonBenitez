@@ -96,7 +96,7 @@ COTAS = {
  "R_AL":   (15.3, "radio a la punta de las aletas (Ø 30,6)", "escala"),
  "R_T":    (13.55,"radio del tambor de ojos (Ø 27,1)", "F01, F09, F14"),
  "R_G": (9.45, 'radio de la banda acristalada', 'MGF (generatriz frontal de su cilindro en Alamy, 56,5 px/m vertical, 64,4 px/m horizontal, ref. losa del barril +32,50): Ø 1217 px = 18,9 m'),
- "R_V": (12.9, "radio de la visera", "5 fotos, visera/tambor en la misma fila: F01 0,953 · F02 0,944 · F09 0,948 · F14 0,953 · F23 0,958 → 0,951 × 13,55; F09: vuela 0,9 m fuera del peto del barril. Alamy 11,4 (calibrada con los ojos) queda un 10 % corta por encima del tambor"),
+ "R_V": (12.18, "radio de la visera (disco de 24,35 m)", "satélite del usuario (22/11): disco de la visera 24,35 m, medida directa en planta. Comprobado 28/11: las 5 fotos de la plaza (F01, F02, F09, F14, F23) daban 0,951 × R_T = 12,9 porque desde ese lado la visera está desplazada hacia la cámara y se ve más grande; corrigiendo la perspectiva F09 da ≈12,3 y Alamy ≈11,9. Antes 12,9: sobresalía 0,7 m de más"),
  "R_R": (5.1, "radio del remate", "5 fotos, remate/tambor: F01 0,382 · F02 0,376 · F09 0,375 · F14 0,377 · F23 0,387 → 0,379 × 13,55 (Alamy 4,6)"),
  "OV_X": (-2.4, "visera: desplazamiento según U (a lo largo del chaflán)", "F09 (vista según N): 2,4 a la izquierda"),
  "OV_Y": (-4.09, 'visera: desplazamiento según N', 'Alamy con vista corregida a 179,7° (cuña de escalera en el borde izquierdo; 19 aletas) + componente U de F09: lateral 4,46 m'),

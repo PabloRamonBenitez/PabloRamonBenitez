@@ -11,6 +11,9 @@ Antes de nada se repasa **`ORDENES.md`** (lista viva de órdenes del usuario), l
 | 4 | **Fotos** | collages: `collage_alamy.py`, `collage_f09.py`, `collage_base.py`; matriz | Cada zona cambiada se superpone (foto al 50 %, misma escala por paso de forjados) en **todas** las fotos de la matriz que la muestran; las fotos oblicuas, por proporciones | ninguna celda NO |
 | 5 | **Entregables** | `auditoria_planos.py` (D) y `organizar_dibujos.py` | Ningún PDF o STL entregado es anterior al cuadro de cotas; las láminas superadas van a `HISTORICO/` | 0 entregables antiguos |
 
+## Regla de las dos referencias (28/11)
+Cada una de las 20 medidas absolutas del edificio se contrasta con dos o más referencias independientes (`revision_20.py`, que escribe `REVISION_20.md`). Estados: OK, OK con una referencia discordante, NO ENCAJA, FALTA 2ª REF. Se ejecuta después de cada cambio del modelo; nada se entrega con un NO ENCAJA sin explicarlo.
+
 ## Reglas de representación que se comprueban a mano en la hoja de nudos
 - Rampas: contorno y triángulo muy fino. La base en el arranque y el vértice en el extremo superior, sin punto. Nunca curvas de nivel.
 - Una cota, una fuente: los suelos del barril salen solo de `E.niveles_suelo()`. Forjados, rellanos de la escalera, 3D y rótulos de nivel la leen de ahí, y la auditoría dibuja cada sección que corta la escalera y comprueba que cada rellano de planta coincide con su forjado.

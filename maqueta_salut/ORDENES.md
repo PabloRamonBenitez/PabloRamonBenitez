@@ -14,6 +14,7 @@ Cada orden lleva su fecha y cómo se comprueba. Si una entrega contradice una l�
 | M6 | Repasar la conversación y esta lista antes de entregar; leer las marcas del usuario en su contexto | 26/11, 27/11 | esta lista |
 | M7 | Una cota, una fuente: ninguna medida definida en dos sitios (p. ej. suelos del barril → `niveles_suelo()`) | 27/11 | A (escalera = forjado) |
 | M8 | Alamy manda en la torre en **alturas y posiciones**; en anchos por encima del tambor mandan las otras 5 fotos | 25–26/11 | F (collage Alamy y F09) |
+| M9 | **Dos referencias:** toda medida del modelo tiene que encajar con al menos **dos fotos o referencias distintas** (fotos con su propia escala, satélite). Con una sola no se da por buena; si una tercera discrepa, se señala. Control automático: `revision_20.py` → `REVISION_20.md` (20 puntos absolutos). Sustituye a M8 en anchos por encima del tambor (las 5 fotos de la plaza agrandaban la visera por perspectiva) y a la «A–D exacta» | 28/11 | `revision_20.py` |
 | M9 | Plano de lugar y entorno: **según la foto histórica (1984)**, no según la actual (vallas, Google) | 26/11, 27/11 | F (F01, F47, F23) |
 
 ## Representación

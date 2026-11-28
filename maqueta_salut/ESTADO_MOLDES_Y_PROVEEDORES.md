@@ -64,3 +64,14 @@ Enviar en Etsy tal cual o adaptados. No mandar nada sin revisarlo.
 - 28/11: Pablo decide que la holgura se pregunta a los proveedores, no a él. Texto propuesto para MinghuiLink (sin enviar; falta aprobación del texto por Pablo):
   > Hi Aaron, the two parts will fit together through a cylindrical key: 9.0 m diameter, 3.0 m long, with a vertical rib 1.2 × 0.9 m and a 1.5 × 1.05 m channel. The model is 1:339, so the clearance is either 0.15 m per side (about 0.44 mm in the model) or 0.1 mm per side in resin. Which clearance would you recommend for a printed resin master, and does it change the silicone mould or the concrete cast? Thank you, Pablo
 - Pendiente de la respuesta de Hubs (control de exportación): la declara Pablo, no Claude.
+
+## 7. Estado tras revisar Gmail (28/11, con el conector reconectado)
+- **Siemens:** no aparece en ningún correo de proveedor. Solo hay alertas de empleo de LinkedIn. No es proveedor hasta que se demuestre lo contrario.
+- **Respuestas de correo:** solo moldesilicona.com (rechazo, 27/11). Flossy Candle, Modelarte y Milab3D no han contestado (presupuesto enviado el 27/11). MinghuiLink no ha contestado a los mensajes del 27/11 y 28/11. BK Silicone rechazó.
+- **Etsy (leídos en Gmail, las respuestas se escriben en Etsy):**
+  - MoldeSilicona (Alfredo y Karina, 25/11): «revisamos el archivo stl y comentamos». El texto de los comentarios no llega al correo: hay que abrir el mensaje en Etsy.
+  - HOUSEOFMOLDS (Tania, 25/11): pide que le envíen el archivo STL.
+  - 3DDeluxeStore (Scott, 25/11): dice que es difícil presupuestar sin foto o modelo 3D. Pregunta si hay alguno.
+  - PLAybelope (Razieh, 25/11): dice que el producto se enviaría desde Alemania, que no hay aduanas dentro de la UE y que el molde será en varias partes. El resto del mensaje no llega al correo.
+  - StudioRollins (27/11): pide una imagen de cómo tiene que quedar la pieza.
+- **Hubs:** la pregunta de control de exportación sigue sin contestar (la contesta Pablo).

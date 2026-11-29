@@ -1,0 +1,258 @@
+{
+ "fotos": [
+  {
+   "codigo": "F09",
+   "archivo": "fotos/F09.webp",
+   "ancho_px": 874,
+   "alto_px": 890,
+   "descripcion": "Teleobjetivo casi frontal al chaflán (O. Burlaka). Referencia de escala: 12,9 px/m. Forjados, tambor, visera, columna."
+  },
+  {
+   "codigo": "F01",
+   "archivo": "fotos/F01.webp",
+   "ancho_px": 828,
+   "alto_px": 762,
+   "descripcion": "Aérea de época (postal 1984). Forjados del barril, remate, banda del restaurante, peto del ala larga."
+  },
+  {
+   "codigo": "F02",
+   "archivo": "fotos/F02.webp",
+   "ancho_px": 1794,
+   "alto_px": 1170,
+   "descripcion": "1984, plaza, lado restaurante (escaneo algo deformado). Barril, tambor, visera, banda."
+  },
+  {
+   "codigo": "F73",
+   "archivo": "fotos/F73.webp",
+   "ancho_px": 1816,
+   "alto_px": 1264,
+   "descripcion": "Ala larga vista desde su extremo (testero). 11 ventanas arriba y 7 abajo."
+  },
+  {
+   "codigo": "F15",
+   "archivo": "fotos/F15.png",
+   "ancho_px": 872,
+   "alto_px": 400,
+   "descripcion": "1984, autobuses como escala: restaurante, columna y bloque alto del ala corta."
+  },
+  {
+   "codigo": "F14",
+   "archivo": "fotos/F14.webp",
+   "ancho_px": 880,
+   "alto_px": 862,
+   "descripcion": "1984 en blanco y negro, plaza. Forjados y base de la torre."
+  },
+  {
+   "codigo": "F18",
+   "archivo": "fotos/F18.webp",
+   "ancho_px": 1666,
+   "alto_px": 1270,
+   "descripcion": "Plaza, lado hotel, color. Chaflán y arranque de la concha."
+  },
+  {
+   "codigo": "F23",
+   "archivo": "fotos/F23.webp",
+   "ancho_px": 732,
+   "alto_px": 650,
+   "descripcion": "Aérea de época en color. Remate, visera, barril."
+  },
+  {
+   "codigo": "F47",
+   "archivo": "fotos/F47.webp",
+   "ancho_px": 552,
+   "alto_px": 598,
+   "descripcion": "Aérea de la terraza con sombrillas. Ventanas del ala larga y concha."
+  },
+  {
+   "codigo": "F24",
+   "archivo": "fotos/F24.webp",
+   "ancho_px": 552,
+   "alto_px": 598,
+   "descripcion": "Misma toma que F47 (otra copia)."
+  },
+  {
+   "codigo": "F50",
+   "archivo": "fotos/F50.webp",
+   "ancho_px": 780,
+   "alto_px": 1146,
+   "descripcion": "Torre vertical con personas como escala. Planta primera y banda del hotel."
+  },
+  {
+   "codigo": "F70",
+   "archivo": "fotos/F70.webp",
+   "ancho_px": 918,
+   "alto_px": 1214,
+   "descripcion": "Torre y base en color. Cuello y cota de la terraza."
+  },
+  {
+   "codigo": "F71",
+   "archivo": "fotos/F71.webp",
+   "ancho_px": 2000,
+   "alto_px": 1180,
+   "descripcion": "Vista nocturna: barril, cuello, concha, rótulos."
+  },
+  {
+   "codigo": "F72",
+   "archivo": "fotos/F72.webp",
+   "ancho_px": 956,
+   "alto_px": 774,
+   "descripcion": "Ala corta con ladrillo: logia, garaje y bloque alto."
+  },
+  {
+   "codigo": "F76",
+   "archivo": "fotos/F76.webp",
+   "ancho_px": 900,
+   "alto_px": 738,
+   "descripcion": "Maqueta histórica en blanco y negro."
+  },
+  {
+   "codigo": "F78",
+   "archivo": "fotos/F78.webp",
+   "ancho_px": 1354,
+   "alto_px": 452,
+   "descripcion": "Aérea desde arriba: terraza, lucernarios, escalera."
+  },
+  {
+   "codigo": "ALAMY",
+   "archivo": "fotos/ALAMY.png",
+   "ancho_px": 686,
+   "alto_px": 706,
+   "descripcion": "Foto de Alamy con las alturas medidas por el usuario (canto 1,89 · banda 2,56 · tambor 5,68 · remate 7,62 · planta 3,10)."
+  }
+ ],
+ "lecturas_manuales": {
+  "aviso": "Lecturas MANUALES en píxeles de la imagen ORIGINAL (x de izquierda a derecha, y de arriba abajo). Son lo que producto/medir_fachada.py debe sustituir.",
+  "F09": {
+   "archivo": "fotos/F09.webp",
+   "barril": [
+    105,
+    502
+   ],
+   "tambor": [
+    133,
+    485
+   ],
+   "visera": [
+    110,
+    442
+   ],
+   "banda": [
+    152.5,
+    421
+   ],
+   "remate": [
+    250.4,
+    383.0
+   ],
+   "forjados": [
+    373,
+    413,
+    453,
+    493,
+    533,
+    575
+   ],
+   "columna": [
+    246,
+    330
+   ],
+   "tambor_alto_px": 72.9,
+   "visera_canto_px": 25,
+   "columna_centro": 287.5,
+   "rest_izq": 75,
+   "bloque_der": 165,
+   "px_m": 12.9
+  },
+  "F01": {
+   "archivo": "fotos/F01.webp",
+   "barril": [
+    170,
+    550
+   ],
+   "tambor": [
+    190,
+    525
+   ],
+   "remate": [
+    293,
+    417
+   ],
+   "forjados": [
+    281.7,
+    320,
+    358.3,
+    396.7,
+    435,
+    473
+   ]
+  },
+  "F02": {
+   "archivo": "fotos/F02.webp",
+   "barril": [
+    780,
+    1365
+   ],
+   "tambor": [
+    818.7,
+    1320
+   ],
+   "visera": [
+    783.3,
+    1252
+   ],
+   "banda": [
+    853.3,
+    1220
+   ]
+  },
+  "F15": {
+   "archivo": "fotos/F15.png",
+   "rest": [
+    97,
+    323
+   ],
+   "columna": [
+    323,
+    440
+   ],
+   "bloque_der": 214
+  },
+  "ALAMY": {
+   "archivo": "fotos/ALAMY.png",
+   "visera": [
+    186.9,
+    638.75
+   ],
+   "banda": [
+    203.75,
+    563.75
+   ],
+   "tambor_der": 593,
+   "remate": [
+    227.5,
+    415
+   ],
+   "alturas": {
+    "tambor": 5.68,
+    "banda": 2.56,
+    "visera": 1.89,
+    "remate": 7.62,
+    "planta": 3.0999999999999996
+   }
+  },
+  "dron_visera_derecha_m": 7.28
+ },
+ "verdad_de_terreno": {
+  "planta_barril_m": 3.1,
+  "plantas_barril": 6,
+  "aletas": 19,
+  "ventanas_ala_larga_fila_alta": 11,
+  "ventanas_ala_larga_fila_baja": 7,
+  "radio_tambor_m": 13.55,
+  "radio_visera_m": 12.18,
+  "diametro_columna_m": 6.5,
+  "altura_bloque_alto_m": 11.5,
+  "pruebas": "REVISION_20.md (40 puntos, regla de las dos referencias)",
+  "tolerancia_planta": "±3 %"
+ }
+}

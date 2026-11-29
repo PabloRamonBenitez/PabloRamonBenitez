@@ -38,6 +38,28 @@ def _filas(cajas, h_med):
     return filas
 
 
+def _paso_perfil(vent):
+    """Perfil vertical de píxeles de ventana → picos → cadena más larga de picos equiespaciados (±20 %).
+    Robusto a bandas de ventanas continuas que los componentes conectados funden en una sola."""
+    from scipy.signal import find_peaks
+    H = vent.shape[0]
+    p = ndi.gaussian_filter1d(vent.sum(1).astype(float), max(1.0, H / 150))
+    if p.max() <= 0: return None, 0, []
+    pk, _ = find_peaks(p, prominence=0.15 * p.max(), distance=max(3, H // 80))
+    mejor = []
+    for i in range(len(pk)):
+        for j in range(i + 1, len(pk)):
+            d = pk[j] - pk[i]; cad = [pk[i], pk[j]]; sig = pk[j]
+            while True:
+                c = [q for q in pk if q > sig and abs((q - sig) - d) <= 0.2 * d]
+                if not c: break
+                q = min(c, key=lambda q: abs((q - sig) - d)); cad.append(q); d = (q - cad[0]) / (len(cad) - 1); sig = q
+            if len(cad) > len(mejor): mejor = cad
+    if len(mejor) < 3: return None, len(mejor), list(mejor)
+    paso = float(np.polyfit(np.arange(len(mejor)), mejor, 1)[0])      # pendiente: paso medio por mínimos cuadrados
+    return paso, len(mejor), mejor
+
+
 def medir(mask, planta_m=None, min_area_rel=4e-4):
     H, W = mask.shape
     vent = (mask == VENT) | (mask == BALC) * 0
@@ -52,21 +74,13 @@ def medir(mask, planta_m=None, min_area_rel=4e-4):
     out = dict(imagen_px=[W, H], n_huecos=len(cajas))
     fachada_px = int(((mask != 0)).sum())
     out["hueco_macizo"] = round(float((mask == VENT).sum() / max(((mask == FACH) | (mask == VENT)).sum(), 1)), 3)
-    if len(cajas) < 2:
+    if len(cajas) < 2 and (mask == VENT).sum() < 20:
         out.update(plantas=len(cajas), paso_forjado_px=None, aviso="menos de 2 huecos: no hay ritmo medible"); return out
     h_med = float(np.median([c["h"] for c in cajas])); w_med = float(np.median([c["w"] for c in cajas]))
     filas = _filas(cajas, h_med)
-    cy = [float(np.mean([c["cy"] for c in f])) for f in filas]
-    # paso entre forjados: mediana de las distancias entre filas contiguas, descartando saltos que son múltiplos (fila perdida)
-    d = np.diff(cy)
-    paso = None
-    if len(d):
-        base = float(np.min(d[d > 0.5 * np.median(d)])) if np.any(d > 0.5 * np.median(d)) else float(np.median(d))
-        enteros = d / base; ok = np.abs(enteros - np.round(enteros)) < 0.25
-        paso = float(np.median(d[ok] / np.round(enteros[ok]))) if ok.any() else float(np.median(d))
-        plantas = int(round((cy[-1] - cy[0]) / paso)) + 1
-    else: plantas = 1
-    out.update(plantas_con_huecos=len(filas), plantas=plantas, paso_forjado_px=None if paso is None else round(paso, 2))
+    paso, plantas, picos = _paso_perfil(vent)
+    out.update(plantas_con_huecos=len(filas), plantas=plantas, paso_forjado_px=None if paso is None else round(paso, 2), picos_y_px=[round(float(p), 1) for p in picos])
+    if paso is None: out["aviso"] = "no se encontró una cadena de ≥3 filas de ventanas equiespaciadas"
     if paso and planta_m: out.update(m_por_px=round(planta_m / paso, 5), paso_forjado_m=planta_m)
     filas_out = []
     for f in sorted(filas, key=lambda f: np.mean([c["cy"] for c in f])):

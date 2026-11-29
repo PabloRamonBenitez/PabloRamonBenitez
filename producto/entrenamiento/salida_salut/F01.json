@@ -1,0 +1,71 @@
+{
+ "imagen_px": [
+  294,
+  271
+ ],
+ "n_huecos": 16,
+ "hueco_macizo": 0.02,
+ "plantas_con_huecos": 7,
+ "plantas": 6,
+ "paso_forjado_px": 13.54,
+ "picos_y_px": [
+  104.0,
+  117.0,
+  131.0,
+  144.0,
+  159.0,
+  171.0
+ ],
+ "m_por_px": 0.2289,
+ "paso_forjado_m": 3.1,
+ "filas": [
+  {
+   "y_px": 87.0,
+   "n": 2,
+   "ancho_px": 8.5,
+   "ritmo_px": 22.5
+  },
+  {
+   "y_px": 104.9,
+   "n": 4,
+   "ancho_px": 17.0,
+   "ritmo_px": 24.0
+  },
+  {
+   "y_px": 118.2,
+   "n": 3,
+   "ancho_px": 16.0,
+   "ritmo_px": 21.8
+  },
+  {
+   "y_px": 131.8,
+   "n": 2,
+   "ancho_px": 16.5,
+   "ritmo_px": 21.5
+  },
+  {
+   "y_px": 145.2,
+   "n": 2,
+   "ancho_px": 17.0,
+   "ritmo_px": 22.0
+  },
+  {
+   "y_px": 159.8,
+   "n": 2,
+   "ancho_px": 17.0,
+   "ritmo_px": 23.0
+  },
+  {
+   "y_px": 172.0,
+   "n": 1,
+   "ancho_px": 17.0,
+   "ritmo_px": null
+  }
+ ],
+ "ancho_hueco_px": 16.0,
+ "alto_hueco_px": 7.0,
+ "ritmo_horizontal_px": 22.2,
+ "ancho_hueco_m": 3.66,
+ "ritmo_horizontal_m": 5.08,
+ "foto": "F01"
+}

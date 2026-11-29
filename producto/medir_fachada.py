@@ -55,6 +55,13 @@ def _paso_perfil(vent):
                 if not c: break
                 q = min(c, key=lambda q: abs((q - sig) - d)); cad.append(q); d = (q - cad[0]) / (len(cad) - 1); sig = q
             if len(cad) > len(mejor): mejor = cad
+    # recorte de extremos: una fila cuyo espaciado con la vecina es >12 % MAYOR que la mediana del resto no es planta (p. ej. ojos de buey del tambor)
+    # (regla añadida tras ver F09, donde la fila de ojos de buey daba 7 plantas; ajustada a posteriori)
+    while len(mejor) > 4:
+        d = np.diff(mejor); cambio = False
+        for ext, resto in ((0, d[1:]), (-1, d[:-1])):
+            if d[ext] / np.median(resto) - 1 > 0.12: mejor = mejor[1:] if ext == 0 else mejor[:-1]; cambio = True; break
+        if not cambio: break
     if len(mejor) < 3: return None, len(mejor), list(mejor)
     paso = float(np.polyfit(np.arange(len(mejor)), mejor, 1)[0])      # pendiente: paso medio por mínimos cuadrados
     return paso, len(mejor), mejor

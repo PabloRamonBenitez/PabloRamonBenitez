@@ -6,19 +6,34 @@ SegFormer-B0 ajustado en CMP Facade (606 imágenes, reparto 506/40/60) en CPU, 3
 ## Entorno (lo que falló y cómo se resolvió)
 - `download.pytorch.org` redirige a `download-r2.pytorch.org`, **bloqueado**: PyTorch se instaló desde PyPI (torch 2.15, build CUDA, corre en CPU).
 - Los pesos de Hugging Face se sirven desde `us.aws.cdn.hf.co`, **bloqueado**; añadido al entorno con aprobación de Pablo. Hace falta `HF_HUB_DISABLE_XET=1` (el cliente Xet usa `cas-server.xethub.hf.co`, no permitido).
-- Las fotos originales del Salut **no están** en el repositorio ni en Drive (solo dos fotos de 2021 sin etiquetar). Se usaron las miniaturas (≈280 px) de `maqueta_salut/fotos_F01-F24.png`.
+- Las fotos originales del Salut no están en el repositorio (público, fotos de terceros): se leyeron de un artefacto privado del usuario y no se suben.
 
-## Resultados frente a la sección 4 del encargo
+## Resultados frente a la sección 4 (fotos ORIGINALES, leídas del artefacto privado; no están en el repo)
+Fecha de la segunda pasada: 29/11/2026. Detalle por foto: `TABLA_AUTO_VS_MANUAL.md`, `lecturas_auto.json`.
+
 | Prueba | Meta | Resultado real | Estado |
 |---|---|---|---|
-| mIoU en prueba de CMP | informar | **0,462** (línea base sin entrenar: 0,063 con ADE20K por tabla, 0,039 con cabeza aleatoria; validación 0,481) | Dentro de lo esperable (0,40–0,50) |
-| Paso entre forjados F09, F01, F02 a ±3 % de 3,10 m | ±3 % | Plantas del barril: **6/6** en F01, F02, F09 y F14 (verdad: 6). El paso en px de miniatura no se puede pasar a metros con ±3 %: la escala de las lecturas manuales es la de la foto original, que no tengo. Indicio: con el ancho del barril como escala, F09 da ≈ −4 % respecto a la lectura manual (incertidumbre de mi escala ±2–3 %). F02 y F14 (misma zona) dan paso/ancho de ventanas 0,1151 y 0,1156 (coinciden al 0,4 %) | **No verificado.** Plantas bien; la medida a ±3 % exige las fotos originales |
-| Ventanas fila alta/baja del ala larga en F73 (11/7) | exactas | **No probado**: F73 solo existe con líneas superpuestas (`SOPORTE_F73.png`), no sirve para segmentar | **No cumplido (sin dato)** |
-| Integración `medir_fachada.py foto.jpg` → JSON | sí | Funciona: `python medir_fachada.py foto.jpg --planta-m 3.10`. `integracion_revision20.py` genera `TABLA_AUTO_VS_MANUAL.md`. **No he tocado `revision_20.py`** (es de la otra sesión): sus lecturas aún están a mano | Parcial |
+| mIoU en prueba de CMP | informar | **0,462** (sin entrenar: 0,063 con ADE20K por tabla, 0,039 con cabeza aleatoria; validación 0,481) | Dentro de lo esperable (0,40–0,50) |
+| Paso entre forjados en **F09** | ±3 % de 3,10 m | 40,17 px (manual 40,4) → **3,114 m con 12,9 px/m (+0,5 %)**; 3,093 m con la escala del tambor (−0,2 %). 6 plantas | **Cumple** |
+| Paso entre forjados en **F01** | ±3 % | 38,09 px (manual 38,3) → **3,081 m (−0,6 %)** con la escala del tambor (13,55 m). 6 plantas | **Cumple** |
+| Paso entre forjados en **F02** | ±3 % | 54,0 px → **2,919 m (−5,8 %)** con la escala del tambor. 6 plantas, bien situadas, pero el paso en px no es constante (47-54-54-59-53) por la perspectiva y el escaneo deformado | **NO cumple** |
+| Ventanas fila alta/baja del ala larga en **F73** (11/7) | exactas | **No se logra.** El modelo segmenta bien las ventanas del barril en F73 (5 filas) pero **no detecta las del ala larga** (3 manchas sueltas): 0 de 11 y 0 de 7 utilizables | **NO cumple** |
+| Integración | `medir_fachada.py foto.jpg` → JSON | Funciona (`--planta-m 3.10`). `integracion_revision20.py` genera `lecturas_auto.json` con los forjados y el paso listos para sustituir `F09["forjados"]` y `F01["forjados"]`. **No se ha editado `revision_20.py`** (es de la sesión del Salut) | Parcial |
+
+Otras fotos con el mismo método: F14 6 plantas (paso 40,5 px); F23 4 plantas (aérea oblicua, no fiable); F18 (3 filas, 347 px) y F47 (2 filas, sin cadena): **no aplican**, el sistema da un número sin avisar de que la vista no vale.
+
+## Qué falla y qué está ajustado a posteriori (sin redondear)
+1. **F02 y F73 no cumplen** (arriba). F73 exige otro enfoque: las ventanas del ala larga son huecos pequeños en un muro liso visto en escorzo, que CMP apenas contiene; haría falta sintético desde el modelo verificado (2.2) o etiquetar unas pocas fotos.
+2. **La regla que descarta la fila de ojos de buey se añadió después de ver F09** (con ella daba 7 plantas): un extremo de la cadena se recorta si su intervalo es >12 % mayor que el resto. Con la versión simétrica F02 pasaba de 6 a 5 plantas, y se corrigió a la asimétrica, también mirando F02. Por tanto los 6/6 de F09, F01, F02 y F14 **no son una prueba ciega**: faltan fotos nuevas.
+3. El primer postproceso (componentes conectados) fallaba: las bandas de ventanas continuas se funden (9 y 12 plantas). Se sustituyó por el perfil vertical con cadena de picos equiespaciados.
+4. El contador de huecos por fila no es fiable con ventanas continuas.
+5. Los picos que da el programa están en el centro de las bandas de ventana, no en el canto del forjado (≈ +9 px en F09 respecto a las lecturas manuales); el paso, que es lo que usa `revision_20.py`, coincide.
+6. No hay triaje: sin él, fotos como F18 o F47 dan una cifra sin sentido.
+7. No se hizo el sintético (2.2) ni el triaje (2.3).
 
 ## Medidas automáticas en el conjunto de prueba de CMP
 CMP no trae verdad de plantas. Se comparó el postproceso sobre la máscara predicha con el mismo sobre la máscara de verdad (49 de 60 imágenes tienen un ritmo medible en la verdad; 41 también en la predicción):
-plantas exactas 59 %, ±1 planta 80 %, paso a ±3 % 44 %, a ±10 % 68 % (error mediano 4,3 %), error mediano del nº de huecos 18 %. Es una medida de consistencia, no de verdad humana.
+plantas exactas 56 %, ±1 planta 80 %, paso a ±3 % 44 %, a ±10 % 68 % (error mediano 4,3 %), error mediano del nº de huecos 18 %. Es una medida de consistencia, no de verdad humana.
 
 ## Lo que falla (sin redondear)
 1. El ±3 % de la meta **no está demostrado**; en CMP solo el 44 % de las imágenes lo cumple.

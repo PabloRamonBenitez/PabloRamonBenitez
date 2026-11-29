@@ -1,16 +1,28 @@
-"""Puente con maqueta_salut/revision_20.py: lecturas automáticas (medir_fachada → JSON) frente a las manuales de F09/F01.
-Uso: python integracion_revision20.py   (lee entrenamiento/salida_salut/*.json, escribe TABLA_AUTO_VS_MANUAL.md)
-Escala: las lecturas manuales están en píxeles de la foto ORIGINAL (no disponible); las automáticas, en miniaturas de ~280 px.
-Se compara por tanto lo adimensional: nº de plantas y cociente paso/ancho de barril."""
-import json, os
-Q = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entrenamiento", "salida_salut")
-# manuales de revision_20.py (px originales): forjados y ancho del barril
-MAN = {"F09": dict(forjados=[373, 413, 453, 493, 533, 575], barril=(105, 502)), "F01": dict(forjados=[281.7, 320, 358.3, 396.7, 435, 473], barril=(170, 550))}
-filas = ["| Foto | Plantas manual | Plantas auto | Paso manual (px orig.) | Paso auto (px miniatura) | Paso/ancho barril manual | Nota |", "|---|---|---|---|---|---|---|"]
-for k in ["F01", "F02", "F09", "F14", "F15", "F18"]:
-    r = json.load(open(f"{Q}/{k}.json")); m = MAN.get(k)
-    pm = (m["forjados"][-1] - m["forjados"][0]) / (len(m["forjados"]) - 1) if m else None
-    rel = pm / (m["barril"][1] - m["barril"][0]) if m else None
-    nota = {"F15": "no es vista del barril (base): no aplica", "F18": "panorámica oblicua: el ritmo medido no es el del barril"}.get(k, "")
-    filas.append(f"| {k} | {len(m['forjados']) if m else '6 (verdad)' if k in ('F02','F14') else '—'} | {r['plantas']} | {f'{pm:.1f}' if pm else '—'} | {r['paso_forjado_px']} | {f'{rel:.4f}' if rel else '—'} | {nota} |")
-open(os.path.join(os.path.dirname(Q), "..", "TABLA_AUTO_VS_MANUAL.md"), "w").write("\n".join(filas) + "\n"); print("\n".join(filas))
+"""Puente con maqueta_salut/revision_20.py. Mide las fotos ORIGINALES (no están en el repo: artefacto privado del usuario)
+con medir_fachada.py y compara con las lecturas manuales de producto/fotos_salut/lecturas_manuales.json.
+Uso: FOTOS_DIR=/ruta/a/fotos python integracion_revision20.py   → escribe lecturas_auto.json y TABLA_AUTO_VS_MANUAL.md
+lecturas_auto.json lleva, por foto, "forjados" (y de los picos, en px) y "paso_px": se puede sustituir por F09["forjados"], F01["forjados"]
+en revision_20.py (que no se ha tocado: es de la sesión del Salut). Los picos están en el centro de las bandas de ventana, no en el canto del forjado;
+el paso (lo que usa revision_20) es el mismo."""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from PIL import Image
+from medir_fachada import segmenta, medir
+AQUI = os.path.dirname(os.path.abspath(__file__)); D = os.environ["FOTOS_DIR"]
+L = json.load(open(f"{AQUI}/fotos_salut/lecturas_manuales.json"))["lecturas_manuales"]
+paso = lambda f: (f[-1] - f[0]) / (len(f) - 1); half = lambda ab: (ab[1] - ab[0]) / 2
+R_T = 13.55
+auto = {}
+for k in ["F09", "F01", "F02", "F14", "F73", "F18", "F23", "F47"]:
+    im = Image.open(f"{D}/{k}.webp").convert("RGB"); r = medir(segmenta(im), 3.10)
+    auto[k] = dict(plantas=r["plantas"], paso_px=r.get("paso_forjado_px"), forjados=r.get("picos_y_px"), n_huecos=r["n_huecos"])
+json.dump(auto, open(f"{AQUI}/lecturas_auto.json", "w"), indent=1)
+f = ["| Foto | Plantas (verdad 6) | Paso auto (px) | Paso manual (px) | Escala usada | Paso auto (m) | Error frente a 3,10 m | ±3 % |", "|---|---|---|---|---|---|---|---|"]
+esc = {"F09": ("12,9 px/m (revision_20)", 1 / 12.9), "F01": ("tambor = 13,55 m", R_T / half(L["F01"]["tambor"])), "F02": ("tambor = 13,55 m", R_T / half(L["F02"]["tambor"])),
+       "F09 (tambor)": ("tambor = 13,55 m", R_T / half(L["F09"]["tambor"]))}
+for k, e in [("F09", "F09"), ("F09", "F09 (tambor)"), ("F01", "F01"), ("F02", "F02")]:
+    a = auto[k]; nom, s = esc[e]; m = a["paso_px"] * s; err = m / 3.10 - 1
+    man = f"{paso(L[k]['forjados']):.1f}" if "forjados" in L[k] else "—"
+    f.append(f"| {k} | {a['plantas']} | {a['paso_px']} | {man} | {nom} | {m:.3f} | {err*100:+.1f} % | {'sí' if abs(err) <= .03 else '**NO**'} |")
+open(f"{AQUI}/TABLA_AUTO_VS_MANUAL.md", "w").write("\n".join(f) + "\n"); print("\n".join(f))
+for k in ["F14", "F73", "F18", "F23", "F47"]: print(k, auto[k])

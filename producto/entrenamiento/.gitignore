@@ -3,3 +3,4 @@ __pycache__/
 ckpt_syn/last.pt*
 ckpt_v2/last.pt*
 ckpt_b1/last.pt*
+ckpt_b1/

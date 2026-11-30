@@ -171,3 +171,22 @@ def web_imagenes(q, idioma, n=40):
     WEB_STATS["brutos"] += len(res); WEB_STATS["relevantes"] += len(ok)
     return [cand(fuente="web", url_imagen=x.get("image"), url_miniatura=x.get("thumbnail"), pagina=x.get("url"), titulo=x.get("title", ""),
                  ancho=_int(x.get("width")), alto=_int(x.get("height")), licencia="desconocida (web)", consulta=q, idioma=idioma) for x in ok]
+
+
+# ------------------------------------------------------------------ Flickr: canal público por etiquetas (API documentada, sin clave)
+def flickr_etiquetas(tags, idioma=""):
+    """tags: lista de etiquetas que deben aparecer todas (tagmode=all). El canal devuelve como mucho 20 fotos por consulta."""
+    try:
+        r = _get("https://www.flickr.com/services/feeds/photos_public.gne",
+                 params=dict(tags=",".join(tags), tagmode="all", format="json", nojsoncallback=1)).json()
+    except Exception:
+        return []
+    out = []
+    for x in r.get("items", []):
+        m = (x.get("media") or {}).get("m", "")
+        if not m: continue
+        fecha = x.get("date_taken") or ""; a = re.match(r"(18|19|20)\d\d", fecha)
+        out.append(cand(fuente="flickr", url_imagen=m.replace("_m.", "_b."), url_miniatura=m.replace("_m.", "_z."), pagina=x.get("link"),
+                        titulo=(x.get("title") or "") + " | tags: " + (x.get("tags") or "")[:200], autor=x.get("author", "")[:120],
+                        licencia="Flickr (ver página)", anio=int(a.group(0)) if a else None, consulta="flickr:" + ",".join(tags), idioma=idioma))
+    return out

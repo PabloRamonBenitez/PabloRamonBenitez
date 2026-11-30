@@ -1,0 +1,333 @@
+{
+ "edificio": "Hotel Salut Kyiv",
+ "wikidata": "Q4406243",
+ "idiomas": [
+  "uk",
+  "ru",
+  "en"
+ ],
+ "nombres": {
+  "uk": [
+   "Салют (готель, Київ)",
+   "Салют (готель)",
+   "Салют",
+   "Готель Салют",
+   "готель «Салют»"
+  ],
+  "ru": [
+   "Салют (гостиница, Киев)",
+   "Салют (гостиница)",
+   "Гостиница Салют",
+   "гостиница «Салют» Киев"
+  ],
+  "en": [
+   "Hotel Saljut",
+   "Salut",
+   "Salut Hotel",
+   "Hotel Salyut"
+  ]
+ },
+ "candidatas": 404,
+ "con_miniatura": 400,
+ "utiles_ordenadas": 386,
+ "por_fuente": {
+  "commons": 200,
+  "pastvu": 30,
+  "flickr": 156
+ },
+ "por_triaje": {
+  "fachada": 136,
+  "aerea": 142,
+  "detalle": 78,
+  "maqueta_render": 28,
+  "mapa_satelite": 2
+ },
+ "vistas": {
+  "grupos_total": 30,
+  "pertinentes": 70,
+  "grupos_en_top": 28,
+  "pertinentes_en_top": 32,
+  "max_por_grupo_en_top": 3
+ },
+ "por_pertinencia": {
+  "1.0": 70,
+  "0.5": 71,
+  "0.1": 186,
+  "0.15": 59
+ },
+ "por_idioma_rendimiento": {
+  "uk": [
+   0,
+   7
+  ],
+  "ru": [
+   0,
+   7
+  ],
+  "en": [
+   1,
+   8
+  ]
+ },
+ "top20": [
+  {
+   "puntos": 1.1475,
+   "pertinencia": 1.0,
+   "titulo": "File:Ukraine - ICBM SILO - Dismantlement Project, WGI, March 2002 - Kiev Cowboy ",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 1996,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ukraine_-_ICBM_SILO_-_Dismantlement_Project,_WGI,_March_2002_-_Kiev_Cowboy_Party_-_DPLA_-_5f9c8a51077daadf1afd2bb135ac323e.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "puntos": 0.7898,
+   "pertinencia": 1.0,
+   "titulo": "File:View of Glory Sq from Salut Hotel in Kiev.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2008,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:View_of_Glory_Sq_from_Salut_Hotel_in_Kiev.JPG",
+   "licencia": "Public domain"
+  },
+  {
+   "puntos": 0.7668,
+   "pertinencia": 1.0,
+   "titulo": "File:Pechers'kyi district, Kiev, Ukraine - panoramio (364).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2009,
+   "sector": 2,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pechers%27kyi_district,_Kiev,_Ukraine_-_panoramio_(364).jpg",
+   "licencia": "CC BY 3.0"
+  },
+  {
+   "puntos": 0.7152,
+   "pertinencia": 1.0,
+   "titulo": "Интерьер гостиницы Салют",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1985,
+   "sector": null,
+   "pagina": "https://pastvu.com/p/2173520",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.7152,
+   "pertinencia": 1.0,
+   "titulo": "Учения пожарных на гостинице \"Салют\"",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1986,
+   "sector": 4,
+   "pagina": "https://pastvu.com/p/1621202",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.6436,
+   "pertinencia": 1.0,
+   "titulo": "Футбольні вболівальники в гостях у Києві. Біля готелю \"Салют\", що будується на п",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1981,
+   "sector": 3,
+   "pagina": "https://pastvu.com/p/1644464",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.5872,
+   "pertinencia": 1.0,
+   "titulo": "File:Salute Hotel, Kiev (43004122884).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2018,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Salute_Hotel,_Kiev_(43004122884).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.5656,
+   "pertinencia": 1.0,
+   "titulo": "File:Готель Салют, Київ.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2018,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%82%D0%B5%D0%BB%D1%8C_%D0%A1%D0%B0%D0%BB%D1%8E%D1%82,_%D0%9A%D0%B8%D1%97%D0%B2.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.5606,
+   "pertinencia": 1.0,
+   "titulo": "Интерьер гостиницы Салют",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1985,
+   "sector": null,
+   "pagina": "https://pastvu.com/p/2173521",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.5331,
+   "pertinencia": 1.0,
+   "titulo": "File:Pechers'kyi district, Kiev, Ukraine - panoramio (30).jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2008,
+   "sector": 2,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pechers%27kyi_district,_Kiev,_Ukraine_-_panoramio_(30).jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.4784,
+   "pertinencia": 1.0,
+   "titulo": "File:Пам'ятник Пушкіну О.С., Суворова 1-20.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2012,
+   "sector": 4,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9F%D1%83%D1%88%D0%BA%D1%96%D0%BD%D1%83_%D0%9E.%D0%A1.,_%D0%A1%D1%83%D0%B2%D0%BE%D1%80%D0%BE%D0%B2%D0%B0_1-20.JPG",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.365,
+   "pertinencia": 1.0,
+   "titulo": "Гостиница \"Салют\"",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1983,
+   "sector": 3,
+   "pagina": "https://pastvu.com/p/1168144",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.3218,
+   "pertinencia": 0.5,
+   "titulo": "Київський автомобільно-дорожній інститут",
+   "fuente": "pastvu",
+   "triaje": "aerea",
+   "anio": 1983,
+   "sector": null,
+   "pagina": "https://pastvu.com/p/2526964",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.3218,
+   "pertinencia": 0.5,
+   "titulo": "Палац піонерів та школярів",
+   "fuente": "pastvu",
+   "triaje": "aerea",
+   "anio": 1983,
+   "sector": 1,
+   "pagina": "https://pastvu.com/p/2451946",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.3098,
+   "pertinencia": 0.5,
+   "titulo": "File:14 Ivana Mazepy Street, Kiev. - Pechersk 247.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2013,
+   "sector": 5,
+   "pagina": "https://commons.wikimedia.org/wiki/File:14_Ivana_Mazepy_Street,_Kiev._-_Pechersk_247.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.3057,
+   "pertinencia": 1.0,
+   "titulo": "Фрагмент интерьера гостиницы «Салют»",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1986,
+   "sector": null,
+   "pagina": "https://pastvu.com/p/299044",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.2685,
+   "pertinencia": 1.0,
+   "titulo": "Будівництво готелю \"Салют\"",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1981,
+   "sector": 4,
+   "pagina": "https://pastvu.com/p/1836762",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.2643,
+   "pertinencia": 1.0,
+   "titulo": " | tags: hotelsalut avraammiletskiy brutalistarchitecture kyiv kiev ukraine київ",
+   "fuente": "flickr",
+   "triaje": "fachada",
+   "anio": 2000,
+   "sector": null,
+   "pagina": "https://www.flickr.com/photos/eubo/23260120233/",
+   "licencia": "Flickr (ver página)"
+  },
+  {
+   "puntos": 0.2622,
+   "pertinencia": 1.0,
+   "titulo": "В кафе \"Салют\"",
+   "fuente": "pastvu",
+   "triaje": "detalle",
+   "anio": 1988,
+   "sector": 6,
+   "pagina": "https://pastvu.com/p/1468709",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.2586,
+   "pertinencia": 1.0,
+   "titulo": "Salut Hotel, Kiev | tags: building circle concrete hotel ukraine structure retro",
+   "fuente": "flickr",
+   "triaje": "fachada",
+   "anio": 2016,
+   "sector": null,
+   "pagina": "https://www.flickr.com/photos/djleekee/28225280391/",
+   "licencia": "Flickr (ver página)"
+  }
+ ],
+ "revision_manual": [
+  "Instagram: hashtags #готельсалют #salyuthotel #kyivbrutalism (no se recorre automáticamente)",
+  "YouTube: «Готель Салют Київ» (localizar minutos con vistas útiles)"
+ ],
+ "resultados_por_fuente_brutos": {
+  "pastvu": 30,
+  "commons_categoria «Salute Hotel»": 6,
+  "commons_cerca 400 m": 200,
+  "commons_busca": 14,
+  "openverse": 0,
+  "web": 0,
+  "flickr": 245
+ },
+ "web": {
+  "brutos": 436,
+  "relevantes": 0
+ },
+ "hosts_bloqueados": {
+  "api.openverse.org": "429, retry-after 62 s ({\"detail\":\"Request was throttled. Expected available in 62 seconds.\"})",
+  "upload.wikimedia.org": "429, retry-after 600 s (<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Wikimedia Error</title>\n<style>\n* { m)"
+ },
+ "fallos": {
+  "api.openverse.org": 8,
+  "upload.wikimedia.org": 4
+ },
+ "sectores": {
+  "null": 164,
+  "2": 29,
+  "4": 41,
+  "3": 108,
+  "1": 6,
+  "5": 8,
+  "6": 27,
+  "0": 3
+ },
+ "por_idioma_utiles": {
+  "-": 385,
+  "en": 1
+ }
+}

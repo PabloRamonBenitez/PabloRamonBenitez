@@ -31,6 +31,21 @@ Otras fotos con el mismo método: F14 6 plantas (paso 40,5 px); F23 4 plantas (a
 6. No hay triaje: sin él, fotos como F18 o F47 dan una cifra sin sentido.
 7. No se hizo el sintético (2.2) ni el triaje (2.3).
 
+## Mejora 3 (30/11/2026): SegFormer-B1 (13,7 M parámetros) con la receta de v1 — resultado MIXTO, no sustituye a v1 todavía
+`BASE=segformer-b1-finetuned-ade-512-512 CKPT=ckpt_b1 python entrenar.py 20` (misma receta que v1, 20 épocas, ~190 s/época). Mejor época por validación: 15 (0,496; v1 0,481). Pesos en `entrenamiento/ckpt_b1/mejor` (55 MB, fuera de git).
+
+| Prueba | v1 (publicado) | B1 |
+|---|---|---|
+| CMP prueba, foto aplastada: mIoU / ventana | 0,466 / 0,592 | **0,499 / 0,657** |
+| CMP prueba, mosaico: mIoU / ventana | 0,457 / 0,619 | 0,482 / **0,701** |
+| F09 plantas, paso | 6, +0,5 % | 6, +1,2 % |
+| F01 | **6, −0,6 %** | **3, paso doble (falla)** |
+| F02 | 6, −5,8 % (falla) | **6, −2,6 % (cumple)** |
+| F14 | 6 | 6 |
+| F73, filas del ala (alta, …) | 11, 3 | 11, 5, 3 (fila extra sin revisar) |
+
+**Lectura.** B1 es claramente mejor segmentando (+3,3 puntos de mIoU en CMP, ventana 0,66–0,70) y arregla F02, pero rompe F01 (funde bandas: 3 plantas). Con solo cinco fotos del Salut, ya miradas durante el desarrollo, no se puede decidir sin sesgo entre «arregla F02» y «rompe F01». **Decisión:** v1 sigue publicado; B1 queda como candidato. Para decidir hacen falta fotos nuevas del Salut con verdad conocida (planta 3,10 m, 6 plantas): las que traiga el agente buscador servirán como prueba ciega.
+
 ## Fases A, B y C del camino «fotos antiguas → 3D» (30/11/2026)
 Contexto: el usuario trabajará sobre todo con pocas fotos antiguas de edificios históricos. Plan: planta de mapas + alturas y fachadas de las fotos + verificación con dos referencias.
 

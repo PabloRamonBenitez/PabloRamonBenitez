@@ -31,6 +31,18 @@ Otras fotos con el mismo método: F14 6 plantas (paso 40,5 px); F23 4 plantas (a
 6. No hay triaje: sin él, fotos como F18 o F47 dan una cifra sin sentido.
 7. No se hizo el sintético (2.2) ni el triaje (2.3).
 
+## Asistente de dos clics (30/11/2026)
+Página privada: <https://claude.ai/artifact/4i9kLYCd9ZiXFoAbZW1KRN> (fuente: `asistente/asistente_dos_clics.html`; algoritmo `asistente/dos_clics.py` y `dos_clics.js`, idénticos).
+La persona hace clic en el primer y el último forjado; el programa toma una franja vertical entre los clics, saca el periodo de las bandas por autocorrelación del brillo, cuenta n = distancia / periodo, dibuja y numera cada forjado y, con la altura de planta, da la escala (cm/px) para medir con dos clics más. ±1 manual si hace falta. Las fotos no salen del navegador.
+
+Validación con las lecturas manuales de `revision_20.py` (`asistente/validacion.json`):
+| Foto | Intervalos verdad | Resultado | Robustez (clics desplazados ±4/±8 px en vertical, ±20 px en horizontal) |
+|---|---|---|---|
+| F09 | 5 | 5, paso 40,40 px (manual 40,4) | 75/75 |
+| F01 | 5 | 5, paso 38,26 px (manual 38,26) | 72/75 |
+
+El paso coincide con el manual por construcción (distancia entre clics / n); lo que se prueba es que n sea el correcto. Con clics desviados ±8 px el paso varía ±8 %. La versión JavaScript da los mismos números con el gris que ve la página. Todavía no se ha probado con las fotos nuevas (haría falta que alguien marque los dos clics en cada una).
+
 ## Contador de plantas por bandas (30/11/2026): NO funciona en la prueba
 Reparto fijado y subido antes de desarrollar (`entrenamiento/reparto_bandas.json`, 16 desarrollo / 17 prueba). `bandas.py`: localiza el barril con un mapa de energía de bandas horizontales, saca el periodo del perfil de brillo (autocorrelación) y cuenta ciclos (demodulación) con «plantas = ciclos − 2». Variantes probadas en desarrollo: bordes (3/20), franja por periodicidad (3/20), cadena de picos (6/20), demodulación (7/20 exactas, 15/20 a ±1, elegida). Congelada y subida (commit 3fc5b44) antes de evaluar la prueba una sola vez (`entrenamiento/prueba_bandas_resultado.json`):
 

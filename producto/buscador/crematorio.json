@@ -1,4 +1,46 @@
-{"nombre": "Kyiv Crematorium", "ciudad": {"uk": "Київ", "ru": "Киев", "en": "Kyiv"},
- "nombres_extra": {"uk": ["Київський крематорій", "Парк пам'яті Київ", "Стіна пам'яті Байкове"], "ru": ["Киевский крематорий", "Парк памяти Киев", "Стена памяти Байково"], "en": ["Kyiv Crematorium", "Park of Memory Kyiv", "Wall of Memory Kyiv"]},
- "epoca_objetivo": [1975, 1995], "historico": true, "web": true, "max_miniaturas": 400, "necesidades": [],
- "revision_manual": ["Instagram: #київськийкрематорій #parkofmemory #kyivcrematorium", "YouTube: documentales sobre Avraam Miletsky / Rybachuk-Melnychenko"]}
+{
+ "nombre": "Kyiv Crematorium",
+ "ciudad": {
+  "uk": "Київ",
+  "ru": "Киев",
+  "en": "Kyiv"
+ },
+ "nombres_extra": {
+  "uk": [
+   "Київський крематорій",
+   "Парк пам'яті Київ",
+   "Стіна пам'яті Байкове"
+  ],
+  "ru": [
+   "Киевский крематорий",
+   "Парк памяти Киев",
+   "Стена памяти Байково"
+  ],
+  "en": [
+   "Kyiv Crematorium",
+   "Park of Memory Kyiv",
+   "Wall of Memory Kyiv"
+  ]
+ },
+ "epoca_objetivo": [
+  1975,
+  1995
+ ],
+ "historico": true,
+ "web": true,
+ "max_miniaturas": 400,
+ "necesidades": [],
+ "revision_manual": [
+  "Instagram: #київськийкрематорій #parkofmemory #kyivcrematorium",
+  "YouTube: documentales sobre Avraam Miletsky / Rybachuk-Melnychenko"
+ ],
+ "ciudad_alias": [
+  "kiev"
+ ],
+ "tipo_flickr": [],
+ "etiquetas_flickr_extra": [
+  "crematorium",
+  "baikove",
+  "крематорій"
+ ]
+}

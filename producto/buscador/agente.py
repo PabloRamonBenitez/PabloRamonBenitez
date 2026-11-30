@@ -1,0 +1,197 @@
+"""Agente buscador de fotos de un edificio, con criterio propio en tres decisiones:
+ 1) IDIOMAS: se deducen del país (OSM) y de la época (Wikidata: año) + nombres oficiales en cada idioma (Wikidata/OSM) + arquitectos.
+    Después se reparte el presupuesto de consultas según el rendimiento de cada idioma (fotos útiles nuevas por consulta).
+ 2) FUENTES: según el tipo de edificio y lo que falta: Commons (categoría y alrededores), PastVu si es ex-URSS o hay interés histórico,
+    Openverse, y búsqueda web si la red lo permite. Instagram/vídeo: solo se anotan enlaces para revisión manual.
+ 3) PRIORIDAD: puntuación = novedad de punto de vista × utilidad para medir × época × fiabilidad × licencia.
+    La «novedad» la manda la cobertura: sectores alrededor del edificio y necesidades que el verificador marca sin 2.ª referencia.
+Uso: python agente.py config.json SALIDA   (SALIDA debe estar FUERA del repositorio: las fotos son de terceros)"""
+import sys, os, json, math, time, hashlib, collections, io
+import numpy as np, requests
+from PIL import Image
+import fuentes as F
+
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, "..", "triaje"))
+IDIOMAS_PAIS = {"ua": ["uk", "ru", "en"], "ru": ["ru", "en"], "by": ["be", "ru", "en"], "es": ["es", "en"], "fr": ["fr", "en"], "de": ["de", "en"], "it": ["it", "en"], "pl": ["pl", "en"]}
+EXTRA = {"uk": ["фото", "архітектура", "історія"], "ru": ["фото", "архитектура", "1980-е"], "en": ["photo", "architecture", "brutalism", "soviet modernism"],
+         "es": ["foto", "arquitectura"]}
+PESO_FUENTE = {"pastvu": 1.0, "commons": 0.9, "openverse": 0.8, "web": 0.55}
+PESO_TRIAJE = {"fachada": 1.0, "aerea": 0.9, "plano_dibujo": 0.8, "detalle": 0.55, "maqueta_render": 0.5, "mapa_satelite": 0.35, "irrelevante": 0.0}
+
+
+def lic_peso(l):
+    l = (l or "").lower()
+    if any(k in l for k in ("cc0", "public domain", "pd", "pdm")): return 1.0
+    if "cc" in l or "by" in l: return 0.9
+    return 0.5
+
+
+def azimut(lat0, lon0, lat, lon):
+    dx = (lon - lon0) * math.cos(math.radians(lat0)); dy = lat - lat0
+    return (math.degrees(math.atan2(dx, dy)) + 360) % 360       # 0 = cámara al norte del edificio
+
+
+class Agente:
+    def __init__(self, cfg, salida):
+        self.cfg = cfg; self.out = salida; os.makedirs(f"{salida}/min", exist_ok=True)
+        self.log = []; self.cands = {}; self.rend_idioma = collections.Counter(); self.cons_idioma = collections.Counter()
+
+    def nota(self, *a):
+        s = " ".join(str(x) for x in a); print(s, flush=True); self.log.append(s)
+
+    # ---------------- identidad y criterio 1: idiomas
+    def identidad(self):
+        c = self.cfg; n = F.nominatim(c["nombre"]); self.osm = n or {}
+        qid = c.get("wikidata") or (n or {}).get("extratags", {}).get("wikidata")
+        self.wd = F.wikidata(qid) if qid else {}
+        self.lat = float(c.get("lat") or self.wd.get("lat") or n["lat"]); self.lon = float(c.get("lon") or self.wd.get("lon") or n["lon"])
+        pais = ((n or {}).get("address", {}) or {}).get("country_code") or c.get("pais", "")
+        if not pais and n: pais = "ua" if "Україна" in n.get("display_name", "") else ""
+        idi = list(dict.fromkeys(c.get("idiomas") or IDIOMAS_PAIS.get(pais, ["en"])))
+        anio = self.wd.get("anio") or c.get("anio")
+        if anio and anio < 1992 and pais in ("ua", "by", "kz", "ge", "am", "az", "lt", "lv", "ee", "md") and "ru" not in idi: idi.insert(1, "ru")   # época soviética
+        self.idiomas = idi
+        nombres = collections.defaultdict(list)
+        for l in idi:
+            for v in [self.wd.get("etiquetas", {}).get(l)] + self.wd.get("alias", {}).get(l, []) + [(n or {}).get("namedetails", {}).get(f"name:{l}")]:
+                if v and v not in nombres[l]: nombres[l].append(v)
+            for v in c.get("nombres_extra", {}).get(l, []):
+                if v not in nombres[l]: nombres[l].append(v)
+        self.nombres = dict(nombres)
+        self.arq = self.wd.get("arquitectos", [])
+        self.nota(f"[identidad] {c['nombre']} → Wikidata {qid}, ({self.lat:.5f}, {self.lon:.5f}), país {pais}, año {anio}")
+        self.nota(f"[criterio 1: idiomas] {idi} (país + época); nombres: {json.dumps(self.nombres, ensure_ascii=False)}; arquitectos: {self.arq}")
+
+    def consultas(self, l, ronda):
+        base = self.nombres.get(l, [])[:4]; ciudad = self.cfg.get("ciudad", {}).get(l, "")
+        q = [f"{b} {ciudad}".strip() for b in base]
+        if ronda == 2:
+            q = [f"{b} {e}" for b in base[:2] for e in EXTRA.get(l, [])] + [f"{a.get(l)} {base[0] if base else ''}" for a in self.arq if a.get(l)]
+            q += [f"{b} {t}" for b in base[:1] for nec in self.cfg.get("necesidades", []) for t in nec.get("terminos", {}).get(l, [])]
+        return list(dict.fromkeys(q))
+
+    # ---------------- criterio 2: fuentes
+    def plan_fuentes(self):
+        p = ["commons_categoria", "commons_cerca", "commons_busca", "openverse"]
+        exurss = self.osm and any(k in self.osm.get("display_name", "") for k in ("Україна", "Россия", "Беларусь", "Ukraine"))
+        if exurss or self.cfg.get("historico", True): p.insert(0, "pastvu")
+        if self.cfg.get("web", True): p.append("web")
+        self.nota(f"[criterio 2: fuentes] {p}  (PastVu {'sí' if 'pastvu' in p else 'no'}: ex-URSS/histórico; web: {'sí' if 'web' in p else 'no'})")
+        return p
+
+    def añade(self, lst, l=""):
+        nuevos = 0
+        for c in lst:
+            if not c.get("url_imagen"): continue
+            k = hashlib.md5(c["url_imagen"].encode()).hexdigest()[:16]
+            if k not in self.cands: c["id"] = k; c["idioma"] = c.get("idioma") or l; self.cands[k] = c; nuevos += 1
+        return nuevos
+
+    def buscar(self):
+        plan = self.plan_fuentes(); cat = self.wd.get("categoria_commons")
+        if "pastvu" in plan: self.nota("  PastVu:", self.añade(F.pastvu(self.lat, self.lon)))
+        if cat: self.nota(f"  Commons categoría «{cat}»:", self.añade(F.commons_categoria(cat)))
+        self.nota("  Commons alrededores 400 m:", self.añade(F.commons_cerca(self.lat, self.lon)))
+        for ronda in (1, 2):
+            orden = self.idiomas if ronda == 1 else sorted(self.idiomas, key=lambda l: -(self.rend_idioma[l] + 1) / (self.cons_idioma[l] + 1))
+            for l in orden:
+                qs = self.consultas(l, ronda)
+                if ronda == 2:   # presupuesto según rendimiento de la ronda 1
+                    r = (self.rend_idioma[l] + 1) / (self.cons_idioma[l] + 1); qs = qs[:max(2, min(len(qs), int(2 + 6 * r)))]
+                for q in qs:
+                    n = 0
+                    for fn in ("commons_busca", "openverse", "web"):
+                        if fn not in plan: continue
+                        n += self.añade(getattr(F, fn)(q, l), l); time.sleep(0.5)
+                    self.cons_idioma[l] += 1; self.rend_idioma[l] += n
+                    self.nota(f"  [r{ronda} {l}] «{q}» → {n} nuevas")
+        self.nota(f"[rendimiento por idioma] " + ", ".join(f"{l}: {self.rend_idioma[l]} en {self.cons_idioma[l]} consultas" for l in self.idiomas))
+
+    # ---------------- descarga de miniaturas, duplicados, triaje
+    def miniaturas(self, maxn=400):
+        import triaje as T, torch
+        self.T = T; ok = 0
+        for k, c in list(self.cands.items())[:maxn * 2]:
+            if ok >= maxn: break
+            url = c.get("url_miniatura") or c["url_imagen"]
+            try:
+                r = F.S.get(url, timeout=30); im = Image.open(io.BytesIO(r.content)).convert("RGB")
+            except Exception:
+                c["error"] = "descarga"; continue
+            im.thumbnail((640, 640)); im.save(f"{self.out}/min/{k}.jpg", quality=88); c["min"] = f"min/{k}.jpg"; ok += 1
+            c.setdefault("ancho", im.width) if c.get("ancho") is None else None
+            M = T._modelo()
+            with torch.no_grad():
+                f = T._vec(M["m"].get_image_features(**M["p"](images=im, return_tensors="pt"))); f = (f / f.norm(dim=-1, keepdim=True))[0].numpy()
+            c["_emb"] = f; tr = T.clasifica(im); c["triaje"] = tr["clase"]; c["triaje_prob"] = tr["prob"]
+        self.nota(f"[miniaturas] {ok} descargadas de {len(self.cands)} candidatas")
+        # sonda del triaje si existe (mejor en fachadas)
+        try:
+            import joblib; sonda = joblib.load(os.path.join(AQUI, "..", "triaje", "sonda_triaje.joblib"))
+            for c in self.cands.values():
+                if "_emb" in c: c["triaje"] = str(sonda.predict(c["_emb"][None])[0])
+        except Exception as e: self.nota("  (sin sonda de triaje:", e, ")")
+        # duplicados por similitud CLIP: se queda la de mayor resolución
+        ids = [k for k, c in self.cands.items() if "_emb" in c]; E = np.stack([self.cands[k]["_emb"] for k in ids]) if ids else np.zeros((0, 512))
+        S = E @ E.T if len(ids) else E; dup = 0
+        for i in range(len(ids)):
+            for j in range(i + 1, len(ids)):
+                if S[i, j] > 0.95:
+                    a, b = self.cands[ids[i]], self.cands[ids[j]]
+                    if a.get("duplicado_de") or b.get("duplicado_de"): continue
+                    pa = (a.get("ancho") or 0) * (a.get("alto") or 0); pb = (b.get("ancho") or 0) * (b.get("alto") or 0)
+                    (b if pa >= pb else a)["duplicado_de"] = (a if pa >= pb else b)["id"]; dup += 1
+        self.nota(f"[duplicados] {dup} marcados (similitud CLIP > 0,95)")
+
+    # ---------------- criterio 3: prioridad con cobertura
+    def puntua(self):
+        era = self.cfg.get("epoca_objetivo")      # p. ej. [1980, 1990]
+        sectores = collections.Counter(); ord_ = []
+        val = [c for c in self.cands.values() if "_emb" in c and not c.get("duplicado_de") and c.get("triaje") != "irrelevante"]
+        for c in val:
+            if c.get("lat") and c.get("lon"):
+                d = math.dist((c["lat"], c["lon"] * math.cos(math.radians(self.lat))), (self.lat, self.lon * math.cos(math.radians(self.lat)))) * 111000
+                c["dist_m"] = round(d); c["sector"] = int(azimut(self.lat, self.lon, c["lat"], c["lon"]) // 45) if d > 15 else None
+        # orden voraz: cada foto elegida reduce la novedad de su sector
+        pend = list(val)
+        while pend:
+            def s(c):
+                px = (c.get("ancho") or 600) * (c.get("alto") or 400); util = min(1.0, math.sqrt(px) / 1500) * 0.6 + 0.4
+                ep = 1.0 if not era or not c.get("anio") else (1.0 if era[0] <= c["anio"] <= era[1] else max(0.4, 1 - abs(c["anio"] - (era[0] + era[1]) / 2) / 60))
+                nov = 1.0 if c.get("sector") is None else 1.0 / (1 + sectores[c["sector"]])
+                nec = 1.0 + 0.5 * any(c.get("triaje") in n.get("vistas", []) for n in self.cfg.get("necesidades", []))
+                fu = PESO_FUENTE.get(c["fuente"].split(":")[0], 0.6)
+                return PESO_TRIAJE.get(c.get("triaje"), 0.5) * util * ep * (0.5 + 0.5 * nov) * nec * fu * lic_peso(c.get("licencia")), dict(util=round(util, 2), epoca=round(ep, 2), novedad=round(nov, 2), necesidad=nec, fuente=fu)
+            pend.sort(key=lambda c: -s(c)[0]); c = pend.pop(0); c["puntos"], c["desglose"] = s(c); c["puntos"] = round(c["puntos"], 4)
+            if c.get("sector") is not None: sectores[c["sector"]] += 1
+            ord_.append(c)
+        self.orden = ord_
+        self.nota(f"[criterio 3: prioridad] {len(ord_)} fotos útiles ordenadas; sectores cubiertos (0=N,1=NE…): {dict(sorted(sectores.items()))}")
+
+    def guarda(self):
+        cat = [{k: v for k, v in c.items() if not k.startswith("_")} for c in self.cands.values()]
+        resumen = dict(edificio=self.cfg["nombre"], wikidata=self.wd.get("qid"), idiomas=self.idiomas, nombres=self.nombres,
+                       candidatas=len(self.cands), con_miniatura=sum(1 for c in self.cands.values() if "min" in c),
+                       utiles_ordenadas=len(self.orden), por_fuente=dict(collections.Counter(c["fuente"].split(":")[0] for c in self.orden)),
+                       por_triaje=dict(collections.Counter(c.get("triaje") for c in self.orden)),
+                       por_idioma_rendimiento={l: [self.rend_idioma[l], self.cons_idioma[l]] for l in self.idiomas},
+                       top20=[dict(puntos=c["puntos"], fuente=c["fuente"], triaje=c.get("triaje"), anio=c.get("anio"), sector=c.get("sector"), pagina=c.get("pagina"), licencia=c.get("licencia")) for c in self.orden[:20]],
+                       revision_manual=self.cfg.get("revision_manual", []))
+        json.dump(cat, open(f"{self.out}/catalogo.json", "w"), ensure_ascii=False, indent=1)
+        json.dump(resumen, open(f"{self.out}/resumen.json", "w"), ensure_ascii=False, indent=1)
+        open(f"{self.out}/registro.txt", "w").write("\n".join(self.log))
+        # lámina con las 40 primeras
+        ims = [Image.open(f"{self.out}/{c['min']}") for c in self.orden[:40]]
+        if ims:
+            W = 8; t = 200; L = Image.new("RGB", (W * t, ((len(ims) - 1) // W + 1) * t), "white")
+            for i, im in enumerate(ims):
+                im = im.copy(); im.thumbnail((t - 6, t - 6)); L.paste(im, ((i % W) * t + 3, (i // W) * t + 3))
+            L.save(f"{self.out}/lamina_top40.jpg", quality=85)
+        return resumen
+
+
+if __name__ == "__main__":
+    cfg = json.load(open(sys.argv[1])); out = sys.argv[2]
+    assert not os.path.abspath(out).startswith(os.path.abspath(os.path.join(AQUI, "..", ".."))), "SALIDA fuera del repositorio (fotos de terceros)"
+    a = Agente(cfg, out); a.identidad(); a.buscar(); a.miniaturas(int(cfg.get("max_miniaturas", 400))); a.puntua()
+    print(json.dumps(a.guarda(), ensure_ascii=False, indent=1)[:4000])

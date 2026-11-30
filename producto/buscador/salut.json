@@ -1,0 +1,6 @@
+{"nombre": "Hotel Salut Kyiv", "ciudad": {"uk": "Київ", "ru": "Киев", "en": "Kyiv"},
+ "nombres_extra": {"uk": ["Готель Салют", "готель «Салют»"], "ru": ["Гостиница Салют", "гостиница «Салют» Киев"], "en": ["Salut Hotel", "Hotel Salyut"]},
+ "epoca_objetivo": [1982, 1992], "historico": true, "web": true, "max_miniaturas": 400,
+ "necesidades": [{"medida": "Altura del remate (REVISION_20 #40: FALTA 2.ª REF.)", "vistas": ["fachada", "aerea"],
+                  "terminos": {"uk": ["вежа", "дах"], "ru": ["башня", "крыша", "сверху"], "en": ["tower top", "aerial"]}}],
+ "revision_manual": ["Instagram: hashtags #готельсалют #salyuthotel #kyivbrutalism (no se recorre automáticamente)", "YouTube: «Готель Салют Київ» (localizar minutos con vistas útiles)"]}

@@ -1,0 +1,8 @@
+{
+ "fuente_planta": "OSM (Nominatim), encajada al modelo",
+ "altura_m": 6.2,
+ "altura_fuente": "OSM building:levels=2 × 3,1 m (SUPUESTO)",
+ "iou_3d": 0.225,
+ "volumen_auto_m3": 15108,
+ "volumen_verificado_m3": 30763
+}

@@ -1,0 +1,342 @@
+{
+ "resumen": {
+  "n": 40,
+  "acierto": 0.65,
+  "por_clase": {
+   "plano_dibujo": "3/3",
+   "maqueta_render": "8/9",
+   "detalle": "4/5",
+   "fachada": "1/9",
+   "mapa_satelite": "3/5",
+   "aerea": "7/9"
+  },
+  "errores": [
+   {
+    "foto": "F02",
+    "verdad": "fachada",
+    "triaje": "irrelevante",
+    "prob": 0.815
+   },
+   {
+    "foto": "F03",
+    "verdad": "fachada",
+    "triaje": "maqueta_render",
+    "prob": 0.573
+   },
+   {
+    "foto": "F04",
+    "verdad": "fachada",
+    "triaje": "aerea",
+    "prob": 0.645
+   },
+   {
+    "foto": "F06",
+    "verdad": "fachada",
+    "triaje": "aerea",
+    "prob": 0.899
+   },
+   {
+    "foto": "F07",
+    "verdad": "aerea",
+    "triaje": "maqueta_render",
+    "prob": 0.522
+   },
+   {
+    "foto": "F09",
+    "verdad": "fachada",
+    "triaje": "irrelevante",
+    "prob": 0.655
+   },
+   {
+    "foto": "F10",
+    "verdad": "detalle",
+    "triaje": "maqueta_render",
+    "prob": 0.284
+   },
+   {
+    "foto": "F14",
+    "verdad": "fachada",
+    "triaje": "irrelevante",
+    "prob": 0.752
+   },
+   {
+    "foto": "F15",
+    "verdad": "fachada",
+    "triaje": "irrelevante",
+    "prob": 0.515
+   },
+   {
+    "foto": "F18",
+    "verdad": "fachada",
+    "triaje": "aerea",
+    "prob": 0.475
+   },
+   {
+    "foto": "F21",
+    "verdad": "maqueta_render",
+    "triaje": "detalle",
+    "prob": 0.817
+   },
+   {
+    "foto": "F26",
+    "verdad": "aerea",
+    "triaje": "maqueta_render",
+    "prob": 0.499
+   },
+   {
+    "foto": "F36",
+    "verdad": "mapa_satelite",
+    "triaje": "aerea",
+    "prob": 0.523
+   },
+   {
+    "foto": "F38",
+    "verdad": "mapa_satelite",
+    "triaje": "aerea",
+    "prob": 0.471
+   }
+  ]
+ },
+ "filas": [
+  {
+   "foto": "F01",
+   "verdad": "aerea",
+   "triaje": "aerea",
+   "prob": 0.845
+  },
+  {
+   "foto": "F02",
+   "verdad": "fachada",
+   "triaje": "irrelevante",
+   "prob": 0.815
+  },
+  {
+   "foto": "F03",
+   "verdad": "fachada",
+   "triaje": "maqueta_render",
+   "prob": 0.573
+  },
+  {
+   "foto": "F04",
+   "verdad": "fachada",
+   "triaje": "aerea",
+   "prob": 0.645
+  },
+  {
+   "foto": "F05",
+   "verdad": "maqueta_render",
+   "triaje": "maqueta_render",
+   "prob": 0.944
+  },
+  {
+   "foto": "F06",
+   "verdad": "fachada",
+   "triaje": "aerea",
+   "prob": 0.899
+  },
+  {
+   "foto": "F07",
+   "verdad": "aerea",
+   "triaje": "maqueta_render",
+   "prob": 0.522
+  },
+  {
+   "foto": "F08",
+   "verdad": "aerea",
+   "triaje": "aerea",
+   "prob": 0.842
+  },
+  {
+   "foto": "F09",
+   "verdad": "fachada",
+   "triaje": "irrelevante",
+   "prob": 0.655
+  },
+  {
+   "foto": "F10",
+   "verdad": "detalle",
+   "triaje": "maqueta_render",
+   "prob": 0.284
+  },
+  {
+   "foto": "F11",
+   "verdad": "detalle",
+   "triaje": "detalle",
+   "prob": 0.716
+  },
+  {
+   "foto": "F12",
+   "verdad": "detalle",
+   "triaje": "detalle",
+   "prob": 0.708
+  },
+  {
+   "foto": "F14",
+   "verdad": "fachada",
+   "triaje": "irrelevante",
+   "prob": 0.752
+  },
+  {
+   "foto": "F15",
+   "verdad": "fachada",
+   "triaje": "irrelevante",
+   "prob": 0.515
+  },
+  {
+   "foto": "F16",
+   "verdad": "detalle",
+   "triaje": "detalle",
+   "prob": 0.746
+  },
+  {
+   "foto": "F17",
+   "verdad": "detalle",
+   "triaje": "detalle",
+   "prob": 0.893
+  },
+  {
+   "foto": "F18",
+   "verdad": "fachada",
+   "triaje": "aerea",
+   "prob": 0.475
+  },
+  {
+   "foto": "F19",
+   "verdad": "fachada",
+   "triaje": "fachada",
+   "prob": 0.657
+  },
+  {
+   "foto": "F20",
+   "verdad": "maqueta_render",
+   "triaje": "maqueta_render",
+   "prob": 0.633
+  },
+  {
+   "foto": "F21",
+   "verdad": "maqueta_render",
+   "triaje": "detalle",
+   "prob": 0.817
+  },
+  {
+   "foto": "F22",
+   "verdad": "maqueta_render",
+   "triaje": "maqueta_render",
+   "prob": 0.995
+  },
+  {
+   "foto": "F23",
+   "verdad": "aerea",
+   "triaje": "aerea",
+   "prob": 0.885
+  },
+  {
+   "foto": "F24",
+   "verdad": "aerea",
+   "triaje": "aerea",
+   "prob": 0.432
+  },
+  {
+   "foto": "F26",
+   "verdad": "aerea",
+   "triaje": "maqueta_render",
+   "prob": 0.499
+  },
+  {
+   "foto": "F28",
+   "verdad": "maqueta_render",
+   "triaje": "maqueta_render",
+   "prob": 0.481
+  },
+  {
+   "foto": "F29",
+   "verdad": "aerea",
+   "triaje": "aerea",
+   "prob": 0.892
+  },
+  {
+   "foto": "F30",
+   "verdad": "plano_dibujo",
+   "triaje": "plano_dibujo",
+   "prob": 0.975
+  },
+  {
+   "foto": "F31",
+   "verdad": "aerea",
+   "triaje": "aerea",
+   "prob": 0.845
+  },
+  {
+   "foto": "F34",
+   "verdad": "maqueta_render",
+   "triaje": "maqueta_render",
+   "prob": 0.944
+  },
+  {
+   "foto": "F35",
+   "verdad": "mapa_satelite",
+   "triaje": "mapa_satelite",
+   "prob": 0.531
+  },
+  {
+   "foto": "F36",
+   "verdad": "mapa_satelite",
+   "triaje": "aerea",
+   "prob": 0.523
+  },
+  {
+   "foto": "F37",
+   "verdad": "mapa_satelite",
+   "triaje": "mapa_satelite",
+   "prob": 0.964
+  },
+  {
+   "foto": "F38",
+   "verdad": "mapa_satelite",
+   "triaje": "aerea",
+   "prob": 0.471
+  },
+  {
+   "foto": "F39",
+   "verdad": "mapa_satelite",
+   "triaje": "mapa_satelite",
+   "prob": 0.773
+  },
+  {
+   "foto": "F40",
+   "verdad": "plano_dibujo",
+   "triaje": "plano_dibujo",
+   "prob": 0.976
+  },
+  {
+   "foto": "F41",
+   "verdad": "aerea",
+   "triaje": "aerea",
+   "prob": 0.845
+  },
+  {
+   "foto": "F42",
+   "verdad": "maqueta_render",
+   "triaje": "maqueta_render",
+   "prob": 0.957
+  },
+  {
+   "foto": "F43",
+   "verdad": "maqueta_render",
+   "triaje": "maqueta_render",
+   "prob": 0.795
+  },
+  {
+   "foto": "F45",
+   "verdad": "maqueta_render",
+   "triaje": "maqueta_render",
+   "prob": 0.85
+  },
+  {
+   "foto": "F46",
+   "verdad": "plano_dibujo",
+   "triaje": "plano_dibujo",
+   "prob": 0.684
+  }
+ ]
+}

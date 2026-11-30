@@ -31,6 +31,35 @@ Otras fotos con el mismo método: F14 6 plantas (paso 40,5 px); F23 4 plantas (a
 6. No hay triaje: sin él, fotos como F18 o F47 dan una cifra sin sentido.
 7. No se hizo el sintético (2.2) ni el triaje (2.3).
 
+## Fases A, B y C del camino «fotos antiguas → 3D» (30/11/2026)
+Contexto: el usuario trabajará sobre todo con pocas fotos antiguas de edificios históricos. Plan: planta de mapas + alturas y fachadas de las fotos + verificación con dos referencias.
+
+### A. Triaje de fotos (`triaje/`)
+CLIP ViT-B/32. Evaluado sobre 40 miniaturas del Salut (F01–F46) con etiquetas puestas a mano ANTES de clasificar (`etiquetas_F01_F46.json`; 6 ambiguas excluidas), validación deja-uno-fuera.
+
+| Variante | Acierto | Fachadas | Aéreas | Detalles | Maquetas/render | Mapas | Planos |
+|---|---|---|---|---|---|---|---|
+| CLIP sin entrenar | 65 % | 1/9 | 7/9 | 4/5 | 8/9 | 3/5 | 3/3 |
+| Sonda lineal sobre CLIP | 75 % | **9/9** | 7/9 | 0/5 | 9/9 | 5/5 | 0/3 |
+| Combinada (elegida a posteriori) | **82,5 %** | 6/9 | 8/9 | 4/5 | 8/9 | 5/5 | 2/3 |
+
+Fallo de diseño mío en el modo sin entrenar: el texto de «irrelevante» hablaba de coches y personas, y se llevó las fotos de calle. Con solo 40 imágenes (miniaturas) las cifras son orientativas. Para alimentar el medidor importa sobre todo no perder fachadas: ahí la sonda acierta 9/9.
+
+### B. Planta desde OpenStreetMap (`volumen/`)
+- Nominatim encuentra el edificio **por su nombre** («Hotel Salut Kyiv» → vía 80722909, Ivana Mazepy 11-B) y devuelve su polígono (20 vértices, 2.528 m²). `overpass-api.de` está permitido pero el túnel del proxy del entorno se corta siempre (no es un rechazo de permisos); se usó Nominatim.
+- Frente a la planta verificada: **IoU 0,53** tras el mejor encaje (giro y espejo); distancia de Hausdorff 22,8 m. El lado más largo de OSM mide 72 m; el ala larga verificada (dos referencias de satélite) mide 97,4 m. OSM etiqueta «2 plantas» y no incluye la torre. **Para el Salut la huella de OSM no es fiable**: hay que contrastarla con satélite antes de usarla. Que el mejor encaje pida espejo es sospechoso (posible sistema de coordenadas invertido en el modelo o en mi conversión); no lo he resuelto.
+
+### C. Volumen automático (LOD1)
+`volumen.py`: huella × altura → STL (`salut_LOD1_osm.stl`), comparado con el modelo verificado por vóxeles de 1 m.
+
+| Variante | IoU 3D |
+|---|---|
+| Planta OSM, altura OSM (2 × 3,1 m, supuesto) | 0,225 |
+| Planta OSM, altura real de la base (7,3 m) | 0,259 |
+| Planta perfecta del modelo, solo base a 7,3 m | 0,355 |
+
+Aunque la planta fuera perfecta, un bloque extruido no pasa de 0,36: **falta la torre**, que es la mitad del volumen y no está en ningún mapa. Para edificios con cuerpos singulares (torres, cúpulas, cilindros) hace falta reconocer el tipo de pieza en las fotos y medirla (fase E del plan). Para edificios «de bloque» (la mayoría de fachadas históricas entre medianeras) LOD1 sí puede ser útil; no lo he probado todavía.
+
 ## Mejora 2 (30/11/2026): reentrenar a escala real con pérdida ponderada (v2) — NO sustituye a v1
 `entrenamiento/entrenar_v2.py`: mismo reparto, 30 épocas, ADE20K y tasas que v1; cambia (a) 70 % recortes de 512 px de la imagen nativa (escala ×0,6–1,2) y 30 % imagen entera, (b) pérdida ponderada 1/√frecuencia. Mejor época por validación: 28 (0,477; v1 0,481). Pesos en `entrenamiento/ckpt_v2/mejor`. Detalle: `entrenamiento/comparacion_v1_v2.json`.
 

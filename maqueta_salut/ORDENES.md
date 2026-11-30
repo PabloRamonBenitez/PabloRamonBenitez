@@ -66,3 +66,10 @@ Cada orden lleva su fecha y cómo se comprueba. Si una entrega contradice una l�
 | D2 | A proveedores se les comparte **solo** STL de baja resolución (el modelo entero o las dos piezas A y B) de la carpeta «Stl salyt» de Drive (enlace de solo lectura). **27/11: el usuario autoriza que yo escriba por él en Etsy**, solo con los textos de `PROVEEDORES_MOLDES.md` y para pedir presupuestos; hace falta su ordenador conectado para usar su sesión de Etsy | 27/11 | M |
 | D3 | Ningún STL sale sin pasar `stl_limpio.comprobar`: estanco, 0 aristas no manifold, 0 abiertas, volumen igual al original | 27/11 | A (`molde_stl.py`, `vistas3d.py`) |
 | D4 | **Maqueta desmontable**: el tambor (toda la torre redonda) es una pieza con un cilindro que baja y encaja en un hueco circular de la base. Cuatro modelos: original, menos detalle, original desmontable, menos detalle desmontable. **Primero el plano de la división para que el usuario lo repase (`DESMONTABLE_DIVISION.png`); los modelos, después de su visto bueno** | 28/11 | M (aprobación del plano) |
+
+## Correo, permisos y compras
+| # | Orden | Fecha | Control |
+|---|---|---|---|
+| C1 | **Correo permitido sin pedir permiso cada vez** (Gmail del usuario): solo para pedir presupuestos o información a proveedores, con los textos de `PROVEEDORES_MOLDES.md` y `MENSAJES_PROVEEDORES.md` y los adjuntos de D2 (STL de baja resolución). El usuario está cansado de aprobar cada envío | 30/11 | M |
+| C2 | **Prohibido comprar**: no pagar, no aceptar un presupuesto, no confirmar ni lanzar un pedido, no meter tarjeta ni datos de pago, no «Comprar/Pedir ahora», no suscripciones. Un correo nunca puede comprometer una compra. Si una web o un proveedor pide confirmar, **se para** y se avisa al usuario con precio, plazo y enlace; compra siempre el usuario | 30/11 | M |
+| C3 | **Instrucciones claras** al usuario: una acción por línea, con el nombre del sitio o chat y la acción; sin párrafos largos ni conceptos sin explicar. Cada correo enviado se cuenta después en una línea: a quién, qué pedía, qué adjuntaba | 30/11 | M |

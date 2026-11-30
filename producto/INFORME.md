@@ -31,6 +31,24 @@ Otras fotos con el mismo método: F14 6 plantas (paso 40,5 px); F23 4 plantas (a
 6. No hay triaje: sin él, fotos como F18 o F47 dan una cifra sin sentido.
 7. No se hizo el sintético (2.2) ni el triaje (2.3).
 
+## Mejora 2 (30/11/2026): reentrenar a escala real con pérdida ponderada (v2) — NO sustituye a v1
+`entrenamiento/entrenar_v2.py`: mismo reparto, 30 épocas, ADE20K y tasas que v1; cambia (a) 70 % recortes de 512 px de la imagen nativa (escala ×0,6–1,2) y 30 % imagen entera, (b) pérdida ponderada 1/√frecuencia. Mejor época por validación: 28 (0,477; v1 0,481). Pesos en `entrenamiento/ckpt_v2/mejor`. Detalle: `entrenamiento/comparacion_v1_v2.json`.
+
+| Prueba | v1 (publicado) | v2 |
+|---|---|---|
+| CMP prueba, foto aplastada: mIoU / ventana | 0,466 / 0,592 | 0,467 / 0,617 |
+| CMP prueba, mosaico: mIoU / ventana | 0,457 / 0,619 | **0,496 / 0,668** |
+| F09 plantas, paso (pasada global) | 6, +0,5 % | **4**, +5,5 % |
+| F01 | 6, −0,6 % | **5**, −1,6 % |
+| F02 | 6, −5,8 % | **2**, sin paso |
+| F14 | 6 | **3** |
+| Plantas con mosaico (comprobación posterior) | — | F09 6 (+0,3 %), F01 6 (**−3,4 %**), F02 **5**, F14 6 |
+| F73, ala larga, filas vistas (alta, baja) | **11, 3** | 4, 5, 3 (filas mal agrupadas) |
+
+**Conclusión.** v2 segmenta mejor CMP (mosaico: +3,9 puntos de mIoU, +4,9 en ventana) pero **mide peor el Salut** en todo lo que importa: plantas, paso y conteo del ala. Mejorar el mIoU en CMP no se traduce en mejores medidas. **Se mantiene v1** en `modelos/` y en Hugging Face. Causa probable (no comprobada): v2 ve la imagen entera solo el 30 % de las veces y pierde el contexto de bandas regulares que da el perfil de plantas; con la pérdida ponderada las ventanas salen más gruesas y se fragmentan distinto, lo que descoloca el agrupamiento en filas.
+
+**Lección para el producto.** El criterio de elección tiene que ser la medida en fotos del edificio (paso, plantas, conteo), no el mIoU de CMP. Para eso hacen falta más fotos reales con medidas conocidas, distintas de las usadas al ajustar (ahora mismo F09, F01, F02, F14 y F73 ya se han mirado durante el desarrollo).
+
 ## Mejora 1 y 4 (30/11/2026): mosaico a resolución nativa y conteo por filas inclinadas
 **Diagnóstico.** El modelo recibía la foto entera aplastada a 384×384: en F73 (1816 px) cada ventana del ala quedaba en ~5 px y desaparecía. El mismo modelo, sin reentrenar, sobre un recorte del ala a resolución nativa, sí las detecta.
 

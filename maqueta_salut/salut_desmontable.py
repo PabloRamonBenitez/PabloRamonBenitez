@@ -5,7 +5,7 @@
   Parte B (tambor): desde el plano de corte hacia arriba: barril, escalera, tambor, banda, visera y remate. Lleva el ALOJAMIENTO
                   (hueco cilíndrico) con holgura. El tambor puede girar: se alinea a ojo con la caja de escalera.
 
-  Corte: plano horizontal z = 13,71 m real, dentro del cuello (9,20 → 14,51), debajo del fondo del barril.
+  Corte: plano horizontal z = 13,60 m real, dentro del cuello (9,20 → 14,51), debajo del fondo del barril y de las vigas radiales (que quedan enteras en B).
   Llave: cilindro Ø 9,0 × 3,0 m. Antigiro opcional (ANTIGIRO): costilla 1,2 × 0,9 m en el lado opuesto a la escalera, DESACTIVADO por defecto. Holgura: 0,1 mm por lado EN EL MODELO (resina), es decir 0,03 m reales a 1:300.
   Escala 1:300 → 1 m real = 3,333 mm de STL; altura total 169,4 mm."""
 import os, sys, math
@@ -15,7 +15,8 @@ import edificio as E, stl_limpio as SL
 
 ESCALA = 300.0
 K = 1000.0 / ESCALA                      # mm de STL por metro real
-ZC = 13.71                               # plano de corte (m)
+ZC = 13.60                               # plano de corte (m): 0,11 m POR DEBAJO del fondo de las 19 vigas (14,51 − VIG_H 0,8 = 13,71); a 13,71 el corte
+                                         # coincidía con su cara inferior y dejaba láminas de espesor casi cero pegadas al cuello («pelos»)
 RP, HP = 4.5, 3.0                        # llave: radio y largo
 KW, KP = 1.2, 0.9                        # costilla: ancho y vuelo más allá del cilindro
 HOLG_MM = 0.1                            # holgura por lado en el modelo (mm)

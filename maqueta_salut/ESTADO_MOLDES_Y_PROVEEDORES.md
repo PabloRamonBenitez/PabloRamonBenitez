@@ -87,3 +87,9 @@ Enviar en Etsy tal cual o adaptados. No mandar nada sin revisarlo.
 - Subidos a la carpeta «Stl salyt» a 1:300 (mismo nombre): Hotel_Salut_MOLDE_A_torre_baja.stl (1BgKnHon3PzwX8ropl9BjQhia3-KQQuUf), Hotel_Salut_MOLDE_B_ala_baja.stl (1NcuCrn3YQMTktvG6hqshtXKbA-V1FmDm), Hotel_Salut_15cm_MOLDE_baja.stl (14VCu_Y1BRv9gw4qNtoOv9lafXxP9qc6Z). Comprobada la suma SHA-256 de cada archivo.
 - Enviados a la papelera los archivos anteriores a 1:339 (1topn7..., 1W04Q6..., 1IoJeD...). Se recuperan desde la papelera de Drive durante 30 días.
 - **Los enlaces que ya están en los correos (Texto 3 a 3DDeluxeStore, y los enviados a MinghuiLink) apuntan a los IDs antiguos y ahora dan error.** Hay que mandar los enlaces nuevos a quien los tenga. Enlaces actualizados en la sección 4 y en la sección 2.
+
+## 10. Plan de trabajo (30/11)
+Primero se buscan todos los proveedores y todos los precios. El archivo se manda al final, con la reducción de escala que toque.
+- Claude no puede usar Etsy, Hubs ni Chrome desde esta sesión: no hay navegador, y las carpetas del Mac (Desktop, Workspace) no están disponibles desde la nube.
+- Claude sí puede: Drive (hecho), Gmail (cuando se aprueben los textos), búsqueda web.
+- Acciones de Pablo, una por una, en la sección 3 y en el chat del 30/11.

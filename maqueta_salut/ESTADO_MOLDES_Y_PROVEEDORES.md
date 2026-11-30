@@ -75,3 +75,10 @@ Enviar en Etsy tal cual o adaptados. No mandar nada sin revisarlo.
   - PLAybelope (Razieh, 25/11): dice que el producto se enviaría desde Alemania, que no hay aduanas dentro de la UE y que el molde será en varias partes. El resto del mensaje no llega al correo.
   - StudioRollins (27/11): pide una imagen de cómo tiene que quedar la pieza.
 - **Hubs:** la pregunta de control de exportación sigue sin contestar (la contesta Pablo).
+
+## 8. Cambio de escala: 1:339 a 1:300 (30/11)
+- Decisión de Claude: escala 1:300 para que el tambor (27 a 28,8 m reales) mida 9,0 a 9,6 cm. Supuesto: el tambor de referencia es el de la torre.
+- Escalados (factor 339/300 = 1,13; volumen ×1,443; todos estancos, 0 aristas no manifold, 0 abiertas): Hotel_Salut_15cm_v3.stl (160,1 × 337,8 × 169,5 mm), Hotel_Salut_15cm_MOLDE.stl y _baja (143,6 × 344,1 × 169,5 mm), Hotel_Salut_MOLDE_A_torre.stl y _baja (160,2 × 214,8 × 169,5 mm), Hotel_Salut_MOLDE_B_ala.stl y _baja (42,5 × 122,9 × 38,4 mm), Hotel_Salut_molde_STL.zip.
+- Originales a 1:339 guardados en HISTORICO/1-339/.
+- Drive NO actualizado: los enlaces de solo lectura apuntan a los archivos de 1:339, que ya se han enviado a proveedores. Hay que decidir si se sustituyen.
+- Las cotizaciones y textos de Etsy usan medidas de 1:339 (142 × 190 × 150 mm, 38 × 109 × 34 mm). Hay que corregirlas en los próximos mensajes.

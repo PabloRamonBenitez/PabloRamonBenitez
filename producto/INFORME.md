@@ -31,6 +31,23 @@ Otras fotos con el mismo método: F14 6 plantas (paso 40,5 px); F23 4 plantas (a
 6. No hay triaje: sin él, fotos como F18 o F47 dan una cifra sin sentido.
 7. No se hizo el sintético (2.2) ni el triaje (2.3).
 
+## Contador de plantas por bandas (30/11/2026): NO funciona en la prueba
+Reparto fijado y subido antes de desarrollar (`entrenamiento/reparto_bandas.json`, 16 desarrollo / 17 prueba). `bandas.py`: localiza el barril con un mapa de energía de bandas horizontales, saca el periodo del perfil de brillo (autocorrelación) y cuenta ciclos (demodulación) con «plantas = ciclos − 2». Variantes probadas en desarrollo: bordes (3/20), franja por periodicidad (3/20), cadena de picos (6/20), demodulación (7/20 exactas, 15/20 a ±1, elegida). Congelada y subida (commit 3fc5b44) antes de evaluar la prueba una sola vez (`entrenamiento/prueba_bandas_resultado.json`):
+
+| Método, 17 fotos de prueba | 6 exactas | ±1 |
+|---|---|---|
+| Bandas (congelada) | **0** | 8 |
+| Bandas, cadena de picos | 1 | 10 |
+| Ventanas (v1) | **6** | 8 |
+
+**Conclusión.** La mejora en desarrollo (7/20) era ruido y ajuste a esas fotos: en la prueba el método nuevo es peor que el de ventanas. Con las 33 fotos nuevas, el medidor de ventanas v1 acierta 9 (3 de las 16 de desarrollo y 6 de las 17 de prueba). **No se adopta el contador por bandas.**
+
+**Lo que sí se ha aprendido:** la localización del barril por energía de bandas funciona bien a ojo (cae sobre el barril en casi todas las fotos) y el perfil de brillo es claramente periódico (el periodo, es decir el paso entre plantas en píxeles, se ve sin ambigüedad). Lo que falla es **dónde empieza y acaba** el barril dentro del perfil: confundir la banda de ojos de buey, el remate o el arranque con una planta más o menos.
+
+**Qué haría falta de verdad:**
+1. Datos etiquetados: marcar a mano la línea de cada forjado en 40–60 fotos (por ejemplo, estas 33 más otras) y entrenar un detector de líneas de forjado; con 16 fotos y reglas a mano no se generaliza.
+2. O, en el producto, que la persona confirme con dos clics el primer y el último forjado; el programa daría el resto (periodo, paso, plantas intermedias), que sí se ve claro.
+
 ## PRUEBA CIEGA con fotos nuevas del Salut (30/11/2026): el medidor de plantas NO generaliza
 41 fotos nuevas que trajo el agente buscador (38 Flickr, 3 PastVu), elegidas solo por «se ve el barril», sin medir, ninguna de las 46 de desarrollo (artefacto privado; no están en el repo). Reglas fijadas antes de medir: válidas las marcadas «barril entero» (33); excluidas N34 (construcción) y N20 (dibujo); parciales aparte. Verdad: 6 plantas. Medida: la pasada global, como en el medidor. Detalle: `entrenamiento/prueba_ciega_salut.json`.
 

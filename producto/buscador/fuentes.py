@@ -7,15 +7,25 @@ UA = {"User-Agent": "producto-fachadas/0.2 (investigacion; buscador de fotos de 
 S = requests.Session(); S.headers.update(UA)
 
 
-def _get(url, **kw):
-    for i in range(3):
+FALLOS = []      # (url, motivo) de cada petición que agotó los reintentos: se informa en el resumen
+BLOQUEADOS = {}  # host → motivo: el servidor pide esperar > 60 s (cuota agotada); se deja de llamar en esta ejecución
+
+
+def _get(url, intentos=5, **kw):
+    err = None; host = url.split("/")[2]
+    if host in BLOQUEADOS: raise requests.HTTPError(f"{host} desactivado: {BLOQUEADOS[host]}")
+    for i in range(intentos):
         try:
             r = S.get(url, timeout=40, **kw)
-            if r.status_code == 429: time.sleep(5 * (i + 1)); continue
+            if r.status_code in (429, 503):
+                ra = r.headers.get("retry-after"); err = requests.HTTPError(f"{r.status_code} en {url}")
+                if ra and ra.isdigit() and float(ra) > 60:
+                    BLOQUEADOS[host] = f"{r.status_code}, retry-after {ra} s ({r.text[:100]})"; FALLOS.append((host, BLOQUEADOS[host])); raise err
+                time.sleep(min(60, float(ra)) if ra and ra.isdigit() else 5 * (i + 1)); continue
             r.raise_for_status(); return r
         except requests.RequestException as e:
             err = e; time.sleep(2 * (i + 1))
-    raise err
+    FALLOS.append((host, str(err)[:160])); raise err
 
 
 def cand(**k):
@@ -26,7 +36,7 @@ def cand(**k):
 
 # ------------------------------------------------------------------ Nominatim y Wikidata: identidad del edificio
 def nominatim(nombre):
-    r = _get("https://nominatim.openstreetmap.org/search", params=dict(q=nombre, format="jsonv2", limit=1, extratags=1, namedetails=1, polygon_geojson=1)).json()
+    r = _get("https://nominatim.openstreetmap.org/search", params=dict(q=nombre, format="jsonv2", limit=1, extratags=1, namedetails=1, addressdetails=1, polygon_geojson=1)).json()
     time.sleep(1.1); return r[0] if r else None
 
 
@@ -52,11 +62,22 @@ def wikidata(qid):
 API_C = "https://commons.wikimedia.org/w/api.php"
 
 
+def _api_c(**params):
+    """Commons responde a veces HTTP 200 con {"error": {"code": "cirrussearch-too-busy-error" | "ratelimited" | "maxlag"}}:
+    antes se tomaba como «0 resultados». Ahora se reintenta y, si persiste, se anota en FALLOS y se lanza."""
+    for i in range(6):
+        r = _get(API_C, params=params).json()
+        if "error" not in r: return r
+        cod = r["error"].get("code") if isinstance(r["error"], dict) else str(r["error"])[:60]
+        time.sleep(3 * (i + 1))
+    FALLOS.append(("commons.wikimedia.org", f"error API persistente: {cod}")); raise requests.HTTPError(f"Commons: {cod}")
+
+
 def _commons_info(titulos, consulta="", idioma=""):
     out = []
     for i in range(0, len(titulos), 40):
-        r = _get(API_C, params=dict(action="query", format="json", titles="|".join(titulos[i:i + 40]), prop="imageinfo",
-                                    iiprop="url|size|extmetadata|mime", iiurlwidth=800)).json()
+        r = _api_c(**dict(action="query", format="json", titles="|".join(titulos[i:i + 40]), prop="imageinfo",
+                                    iiprop="url|size|extmetadata|mime", iiurlwidth=800))
         for p in r.get("query", {}).get("pages", {}).values():
             ii = (p.get("imageinfo") or [None])[0]
             if not ii or not ii.get("mime", "").startswith("image/"): continue
@@ -78,7 +99,7 @@ def commons_categoria(cat, profundidad=2):
         while True:
             p = dict(action="query", format="json", list="categorymembers", cmtitle="Category:" + c, cmlimit=500, cmtype="file|subcat")
             if cont: p["cmcontinue"] = cont
-            r = _get(API_C, params=p).json()
+            r = _api_c(**p)
             for m in r["query"]["categorymembers"]:
                 if m["ns"] == 6: archivos.append(m["title"])
                 elif m["ns"] == 14 and d < profundidad: cola.append((m["title"].split(":", 1)[1], d + 1))
@@ -88,12 +109,12 @@ def commons_categoria(cat, profundidad=2):
 
 
 def commons_busca(q, idioma, n=50):
-    r = _get(API_C, params=dict(action="query", format="json", list="search", srsearch=q, srnamespace=6, srlimit=n)).json()
+    r = _api_c(action="query", format="json", list="search", srsearch=q, srnamespace=6, srlimit=n)
     return _commons_info([x["title"] for x in r.get("query", {}).get("search", [])], q, idioma)
 
 
 def commons_cerca(lat, lon, radio=400, n=200):
-    r = _get(API_C, params=dict(action="query", format="json", list="geosearch", gscoord=f"{lat}|{lon}", gsradius=radio, gsnamespace=6, gslimit=n)).json()
+    r = _api_c(action="query", format="json", list="geosearch", gscoord=f"{lat}|{lon}", gsradius=radio, gsnamespace=6, gslimit=n)
     return _commons_info([x["title"] for x in r.get("query", {}).get("geosearch", [])], f"cerca {radio} m")
 
 
@@ -124,13 +145,29 @@ def pastvu(lat, lon, n=100):
 
 
 # ------------------------------------------------------------------ búsqueda web de imágenes (opcional; requiere red abierta)
+GENERICAS = {"hotel", "готель", "гостиница", "київ", "киев", "kyiv", "kiev", "фото", "photo", "architecture", "архітектура", "архитектура",
+             "історія", "brutalism", "soviet", "modernism", "park", "парк", "wall", "стена", "стіна", "1980-е"}
+WEB_STATS = {"brutos": 0, "relevantes": 0}
+
+
+def _int(v):
+    try: return int(v)
+    except (TypeError, ValueError): return None
+
+
 def web_imagenes(q, idioma, n=40):
+    """ddgs (DuckDuckGo/Bing). Se descartan los resultados sin ningún término propio de la consulta en título/URL:
+    desde este entorno el motor devolvía resultados ajenos a la consulta (peinados, rifles…)."""
     try:
         from ddgs import DDGS
     except ImportError:
         return []
     reg = {"uk": "ua-uk", "ru": "ru-ru", "en": "wt-wt"}.get(idioma, "wt-wt")
     try: res = DDGS().images(q, region=reg, max_results=n)
-    except Exception: return []
+    except Exception as e:
+        FALLOS.append(("ddgs", f"{type(e).__name__}: {str(e)[:100]}")); return []
+    claves = [t for t in re.findall(r"\w+", q.lower()) if len(t) >= 4 and t not in GENERICAS]
+    ok = [x for x in res if any(k in (x.get("title", "") + " " + urllib.parse.unquote(x.get("url", "") + " " + x.get("image", ""))).lower() for k in claves)]
+    WEB_STATS["brutos"] += len(res); WEB_STATS["relevantes"] += len(ok)
     return [cand(fuente="web", url_imagen=x.get("image"), url_miniatura=x.get("thumbnail"), pagina=x.get("url"), titulo=x.get("title", ""),
-                 ancho=x.get("width"), alto=x.get("height"), licencia="desconocida (web)", consulta=q, idioma=idioma) for x in res]
+                 ancho=_int(x.get("width")), alto=_int(x.get("height")), licencia="desconocida (web)", consulta=q, idioma=idioma) for x in ok]

@@ -34,7 +34,7 @@ def azimut(lat0, lon0, lat, lon):
 class Agente:
     def __init__(self, cfg, salida):
         self.cfg = cfg; self.out = salida; os.makedirs(f"{salida}/min", exist_ok=True)
-        self.log = []; self.cands = {}; self.rend_idioma = collections.Counter(); self.cons_idioma = collections.Counter()
+        self.log = []; self.cands = {}; self.rend_idioma = collections.Counter(); self.cons_idioma = collections.Counter(); self.por_consulta = collections.Counter()
 
     def nota(self, *a):
         s = " ".join(str(x) for x in a); print(s, flush=True); self.log.append(s)
@@ -89,9 +89,13 @@ class Agente:
 
     def buscar(self):
         plan = self.plan_fuentes(); cat = self.wd.get("categoria_commons")
-        if "pastvu" in plan: self.nota("  PastVu:", self.añade(F.pastvu(self.lat, self.lon)))
-        if cat: self.nota(f"  Commons categoría «{cat}»:", self.añade(F.commons_categoria(cat)))
-        self.nota("  Commons alrededores 400 m:", self.añade(F.commons_cerca(self.lat, self.lon)))
+        def seguro(nombre, fn, *a):
+            try: lst = fn(*a)
+            except Exception as e: self.nota(f"    ! {nombre} falló: {type(e).__name__}: {str(e)[:120]}"); lst = []
+            self.por_consulta[nombre] += len(lst); self.nota(f"  {nombre}: {len(lst)} resultados, {self.añade(lst)} nuevas")
+        if "pastvu" in plan: seguro("pastvu", F.pastvu, self.lat, self.lon)
+        if cat: seguro(f"commons_categoria «{cat}»", F.commons_categoria, cat)
+        seguro("commons_cerca 400 m", F.commons_cerca, self.lat, self.lon)
         for ronda in (1, 2):
             orden = self.idiomas if ronda == 1 else sorted(self.idiomas, key=lambda l: -(self.rend_idioma[l] + 1) / (self.cons_idioma[l] + 1))
             for l in orden:
@@ -102,7 +106,9 @@ class Agente:
                     n = 0
                     for fn in ("commons_busca", "openverse", "web"):
                         if fn not in plan: continue
-                        n += self.añade(getattr(F, fn)(q, l), l); time.sleep(0.5)
+                        try: lst = getattr(F, "web_imagenes" if fn == "web" else fn)(q, l)
+                        except Exception as e: self.nota(f"    ! {fn} falló: {type(e).__name__}: {str(e)[:120]}"); lst = []
+                        n += self.añade(lst, l); self.por_consulta[fn] += len(lst); time.sleep(0.5)
                     self.cons_idioma[l] += 1; self.rend_idioma[l] += n
                     self.nota(f"  [r{ronda} {l}] «{q}» → {n} nuevas")
         self.nota(f"[rendimiento por idioma] " + ", ".join(f"{l}: {self.rend_idioma[l]} en {self.cons_idioma[l]} consultas" for l in self.idiomas))
@@ -115,9 +121,9 @@ class Agente:
             if ok >= maxn: break
             url = c.get("url_miniatura") or c["url_imagen"]
             try:
-                r = F.S.get(url, timeout=30); im = Image.open(io.BytesIO(r.content)).convert("RGB")
-            except Exception:
-                c["error"] = "descarga"; continue
+                r = F._get(url, intentos=3); im = Image.open(io.BytesIO(r.content)).convert("RGB")
+            except Exception as e:
+                c["error"] = f"descarga: {type(e).__name__}: {str(e)[:80]}"; continue
             im.thumbnail((640, 640)); im.save(f"{self.out}/min/{k}.jpg", quality=88); c["min"] = f"min/{k}.jpg"; ok += 1
             c.setdefault("ancho", im.width) if c.get("ancho") is None else None
             M = T._modelo()
@@ -176,7 +182,10 @@ class Agente:
                        por_triaje=dict(collections.Counter(c.get("triaje") for c in self.orden)),
                        por_idioma_rendimiento={l: [self.rend_idioma[l], self.cons_idioma[l]] for l in self.idiomas},
                        top20=[dict(puntos=c["puntos"], fuente=c["fuente"], triaje=c.get("triaje"), anio=c.get("anio"), sector=c.get("sector"), pagina=c.get("pagina"), licencia=c.get("licencia")) for c in self.orden[:20]],
-                       revision_manual=self.cfg.get("revision_manual", []))
+                       revision_manual=self.cfg.get("revision_manual", []),
+                       resultados_por_fuente_brutos=dict(self.por_consulta), web=F.WEB_STATS, hosts_bloqueados=F.BLOQUEADOS,
+                       fallos=collections.Counter(h for h, _ in F.FALLOS), sectores=dict(collections.Counter(c.get("sector") for c in self.orden)),
+                       por_idioma_utiles=dict(collections.Counter(c.get("idioma") or "-" for c in self.orden)))
         json.dump(cat, open(f"{self.out}/catalogo.json", "w"), ensure_ascii=False, indent=1)
         json.dump(resumen, open(f"{self.out}/resumen.json", "w"), ensure_ascii=False, indent=1)
         open(f"{self.out}/registro.txt", "w").write("\n".join(self.log))
@@ -193,5 +202,14 @@ class Agente:
 if __name__ == "__main__":
     cfg = json.load(open(sys.argv[1])); out = sys.argv[2]
     assert not os.path.abspath(out).startswith(os.path.abspath(os.path.join(AQUI, "..", ".."))), "SALIDA fuera del repositorio (fotos de terceros)"
-    a = Agente(cfg, out); a.identidad(); a.buscar(); a.miniaturas(int(cfg.get("max_miniaturas", 400))); a.puntua()
+    a = Agente(cfg, out); a.identidad()
+    cache = f"{out}/busqueda.json"     # la búsqueda tarda ~20 min: se guarda y se reutiliza si se relanza sobre la misma SALIDA
+    if os.path.exists(cache):
+        d = json.load(open(cache)); a.cands = d["cands"]; a.rend_idioma.update(d["rend"]); a.cons_idioma.update(d["cons"]); a.por_consulta.update(d["por_consulta"])
+        F.WEB_STATS.update(d["web"]); F.BLOQUEADOS.update(d["bloq"]); F.FALLOS.extend(map(tuple, d["fallos"])); a.nota(f"[búsqueda] reutilizada de {cache}: {len(a.cands)} candidatas")
+    else:
+        a.buscar()
+        json.dump(dict(cands=a.cands, rend=a.rend_idioma, cons=a.cons_idioma, por_consulta=a.por_consulta, web=F.WEB_STATS, bloq=F.BLOQUEADOS, fallos=F.FALLOS),
+                  open(cache, "w"), ensure_ascii=False)
+    a.miniaturas(int(cfg.get("max_miniaturas", 400))); a.puntua()
     print(json.dumps(a.guarda(), ensure_ascii=False, indent=1)[:4000])

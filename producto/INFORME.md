@@ -31,6 +31,23 @@ Otras fotos con el mismo método: F14 6 plantas (paso 40,5 px); F23 4 plantas (a
 6. No hay triaje: sin él, fotos como F18 o F47 dan una cifra sin sentido.
 7. No se hizo el sintético (2.2) ni el triaje (2.3).
 
+## PRUEBA CIEGA con fotos nuevas del Salut (30/11/2026): el medidor de plantas NO generaliza
+41 fotos nuevas que trajo el agente buscador (38 Flickr, 3 PastVu), elegidas solo por «se ve el barril», sin medir, ninguna de las 46 de desarrollo (artefacto privado; no están en el repo). Reglas fijadas antes de medir: válidas las marcadas «barril entero» (33); excluidas N34 (construcción) y N20 (dibujo); parciales aparte. Verdad: 6 plantas. Medida: la pasada global, como en el medidor. Detalle: `entrenamiento/prueba_ciega_salut.json`.
+
+| Modelo | 6 exactas | ±1 | ≤ 3 plantas | Sin medida |
+|---|---|---|---|---|
+| v1 (publicado) | **9 / 33 (27 %)** | 13 / 33 | 17 / 33 | 4 |
+| B1 | 5 / 33 (15 %) | 9 / 33 | 20 / 33 | 1 |
+
+**Conclusión sin redondear.** El 6/6 en F09, F01, F02 y F14 estaba ajustado a esas fotos: en fotos nuevas el medidor acierta una de cada cuatro. B1 es peor que v1 también aquí, así que v1 se queda, pero ninguno sirve todavía para contar plantas en fotos cualesquiera.
+
+**Por qué falla** (mirado en N02, N05, N15 y N27):
+- Fotos lejanas: el barril es pequeño a 384 px y las bandas de ventanas se funden (sale la mitad de plantas).
+- Contrapicados cercanos (la mayoría de las fotos actuales): las ventanas quedan escondidas tras los balcones profundos y el modelo apenas ve ventanas; **las plantas sí se ven claramente como bandas de forjado**. El medidor cuenta plantas por ventanas, que en este edificio es la pista equivocada.
+- Cuando acierta, el paso es regular (irregularidad mediana del 3 %).
+
+**Siguiente paso propuesto.** Contar plantas por la periodicidad de las bandas horizontales (forjados, balcones, antepechos y bordes horizontales de la imagen) dentro de la fachada, y usar el mosaico en fotos lejanas. Para no repetir el error: desarrollar con la mitad de estas fotos y medir con la otra mitad, sin tocarla antes.
+
 ## Mejora 3 (30/11/2026): SegFormer-B1 (13,7 M parámetros) con la receta de v1 — resultado MIXTO, no sustituye a v1 todavía
 `BASE=segformer-b1-finetuned-ade-512-512 CKPT=ckpt_b1 python entrenar.py 20` (misma receta que v1, 20 épocas, ~190 s/época). Mejor época por validación: 15 (0,496; v1 0,481). Pesos en `entrenamiento/ckpt_b1/mejor` (55 MB, fuera de git).
 

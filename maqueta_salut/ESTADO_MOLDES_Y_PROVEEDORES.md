@@ -10,8 +10,8 @@ Documento único para el proyecto Hotel Salut. Se actualiza a mano cuando cambie
 - **División:** Pablo aprueba el corte a z = 13,71 m (28/11). Falta fijar la holgura (ver §5.4) antes de generar los desmontables.
 
 ## 2. Archivos (Drive, carpeta «Stl salyt»)
-- Pieza A, torre (142 × 190 × 150 mm, 762 cm³): Hotel_Salut_MOLDE_A_torre_baja.stl. Enlace de solo lectura: https://drive.google.com/file/d/1topn7aZmwcl3bnqjx9znnLregA_Co2gm/view?usp=drivesdk
-- Pieza B, ala (38 × 109 × 34 mm, 100 cm³): Hotel_Salut_MOLDE_B_ala_baja.stl. Enlace de solo lectura: https://drive.google.com/file/d/1W04Q6l6ScJM0CdcjoB-EfuZ8-caqUL3P/view?usp=drivesdk
+- Pieza A, torre (142 × 190 × 150 mm, 762 cm³): Hotel_Salut_MOLDE_A_torre_baja.stl. Enlace de solo lectura: https://drive.google.com/file/d/1BgKnHon3PzwX8ropl9BjQhia3-KQQuUf/view?usp=drivesdk
+- Pieza B, ala (38 × 109 × 34 mm, 100 cm³): Hotel_Salut_MOLDE_B_ala_baja.stl. Enlace de solo lectura: https://drive.google.com/file/d/1NcuCrn3YQMTktvG6hqshtXKbA-V1FmDm/view?usp=drivesdk
 - Modelo entero (menos detalle): Hotel_Salut_15cm_MOLDE_baja.stl (en la misma carpeta).
 - Los modelos desmontables (tambor y base) **todavía no existen**. Se generan cuando Pablo confirme la división.
 
@@ -41,7 +41,7 @@ Enviar en Etsy tal cual o adaptados. No mandar nada sin revisarlo.
 > Hi Tania, thank you for your message. We have changed the plan: the model will be split into two interlocking parts (drum and base). We will send the final STL files soon. Meanwhile, could you give us the price and lead time for one mould per part (about 142 × 190 × 150 mm and 38 × 109 × 34 mm), including shipping to Badajoz, Spain? Thank you, Pablo
 
 **Texto 3 (3DDeluxeStore, en inglés)**
-> Hi Scott, thank you. Here is the 3D file of the current version (part A, closed mesh): https://drive.google.com/file/d/1topn7aZmwcl3bnqjx9znnLregA_Co2gm/view?usp=drivesdk . We are changing the plan into two interlocking parts, so updated files will follow. Could you quote one mould per part, including shipping to Spain? Please also tell us whether customs and import VAT would apply. Thank you, Pablo
+> Hi Scott, thank you. Here is the 3D file of the current version (part A, closed mesh): https://drive.google.com/file/d/1BgKnHon3PzwX8ropl9BjQhia3-KQQuUf/view?usp=drivesdk . We are changing the plan into two interlocking parts, so updated files will follow. Could you quote one mould per part, including shipping to Spain? Please also tell us whether customs and import VAT would apply. Thank you, Pablo
 
 **Texto 4 (StudioRollins, en inglés; revisar antes)**
 > Hi, thank you for your message. I will send you images of the model shortly. The piece is a 3D model of a hotel building, which we plan to cast in concrete. We are changing the plan into two parts, so the final images will follow once that is settled. Thank you, Pablo
@@ -75,3 +75,21 @@ Enviar en Etsy tal cual o adaptados. No mandar nada sin revisarlo.
   - PLAybelope (Razieh, 25/11): dice que el producto se enviaría desde Alemania, que no hay aduanas dentro de la UE y que el molde será en varias partes. El resto del mensaje no llega al correo.
   - StudioRollins (27/11): pide una imagen de cómo tiene que quedar la pieza.
 - **Hubs:** la pregunta de control de exportación sigue sin contestar (la contesta Pablo).
+
+## 8. Cambio de escala: 1:339 a 1:300 (30/11)
+- Decisión de Claude: escala 1:300 para que el tambor (27 a 28,8 m reales) mida 9,0 a 9,6 cm. Supuesto: el tambor de referencia es el de la torre.
+- Escalados (factor 339/300 = 1,13; volumen ×1,443; todos estancos, 0 aristas no manifold, 0 abiertas): Hotel_Salut_15cm_v3.stl (160,1 × 337,8 × 169,5 mm), Hotel_Salut_15cm_MOLDE.stl y _baja (143,6 × 344,1 × 169,5 mm), Hotel_Salut_MOLDE_A_torre.stl y _baja (160,2 × 214,8 × 169,5 mm), Hotel_Salut_MOLDE_B_ala.stl y _baja (42,5 × 122,9 × 38,4 mm), Hotel_Salut_molde_STL.zip.
+- Originales a 1:339 guardados en HISTORICO/1-339/.
+- Drive NO actualizado: los enlaces de solo lectura apuntan a los archivos de 1:339, que ya se han enviado a proveedores. Hay que decidir si se sustituyen.
+- Las cotizaciones y textos de Etsy usan medidas de 1:339 (142 × 190 × 150 mm, 38 × 109 × 34 mm). Hay que corregirlas en los próximos mensajes.
+
+## 9. Drive reemplazado (30/11)
+- Subidos a la carpeta «Stl salyt» a 1:300 (mismo nombre): Hotel_Salut_MOLDE_A_torre_baja.stl (1BgKnHon3PzwX8ropl9BjQhia3-KQQuUf), Hotel_Salut_MOLDE_B_ala_baja.stl (1NcuCrn3YQMTktvG6hqshtXKbA-V1FmDm), Hotel_Salut_15cm_MOLDE_baja.stl (14VCu_Y1BRv9gw4qNtoOv9lafXxP9qc6Z). Comprobada la suma SHA-256 de cada archivo.
+- Enviados a la papelera los archivos anteriores a 1:339 (1topn7..., 1W04Q6..., 1IoJeD...). Se recuperan desde la papelera de Drive durante 30 días.
+- **Los enlaces que ya están en los correos (Texto 3 a 3DDeluxeStore, y los enviados a MinghuiLink) apuntan a los IDs antiguos y ahora dan error.** Hay que mandar los enlaces nuevos a quien los tenga. Enlaces actualizados en la sección 4 y en la sección 2.
+
+## 10. Plan de trabajo (30/11)
+Primero se buscan todos los proveedores y todos los precios. El archivo se manda al final, con la reducción de escala que toque.
+- Claude no puede usar Etsy, Hubs ni Chrome desde esta sesión: no hay navegador, y las carpetas del Mac (Desktop, Workspace) no están disponibles desde la nube.
+- Claude sí puede: Drive (hecho), Gmail (cuando se aprueben los textos), búsqueda web.
+- Acciones de Pablo, una por una, en la sección 3 y en el chat del 30/11.

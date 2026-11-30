@@ -1,8 +1,8 @@
 {
  "n": 41,
- "plantas_exactas": 0.5853658536585366,
+ "plantas_exactas": 0.5609756097560976,
  "plantas_pm1": 0.8048780487804879,
- "paso_err_mediano": 0.04285714285714293,
+ "paso_err_mediano": 0.043048283885980254,
  "paso_dentro_3pct": 0.43902439024390244,
  "paso_dentro_10pct": 0.6829268292682927,
  "huecos_err_rel_mediano": 0.17857142857142858

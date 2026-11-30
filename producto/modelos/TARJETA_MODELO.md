@@ -1,5 +1,6 @@
 # Tarjeta del modelo: `segformer_b0_cmp`
 
+- **Publicado en:** <https://huggingface.co/PabloRamon/segformer-b0-fachadas-cmp>
 - **Arquitectura:** SegFormer-B0 (3,7 M parámetros), 12 clases + fondo. Peso: 14,9 MB (`model.safetensors`, 29/11/2026).
 - **Punto de partida:** `nvidia/segformer-b0-finetuned-ade-512-512` (ADE20K); cabeza de clasificación nueva (12 clases).
 - **Datos:** CMP Facade Database, base (378) + extended (228) = 606 imágenes. Reparto fijo (semilla 0): 506 entrenamiento, 40 validación, 60 prueba (`entrenamiento/comun.py`).

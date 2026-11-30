@@ -31,6 +31,23 @@ Otras fotos con el mismo método: F14 6 plantas (paso 40,5 px); F23 4 plantas (a
 6. No hay triaje: sin él, fotos como F18 o F47 dan una cifra sin sentido.
 7. No se hizo el sintético (2.2) ni el triaje (2.3).
 
+## Sintético desde el modelo verificado (sección 2.2): resultado NEGATIVO (29-30/11/2026)
+**Qué se hizo.** `sintetico/`: 1.000 vistas renderizadas (lanzado de rayos con Embree sobre la malla de `maqueta_salut/edificio.py`, sin tocarla) con etiquetas por píxel sacadas del catálogo de huecos `ventanas.py` y de las cotas. Grupos: A barril desde la plaza (405), B ala larga oblicua tipo F73 (371), C aéreas (224). Ajuste fino mixto desde el modelo CMP (8 épocas, 506 CMP + 400 sintéticas por época, aumentos de color, desenfoque, ruido y baja resolución). Selección por validación CMP + sintética; las fotos reales no se usaron para entrenar ni elegir. Supuestos de etiquetado (míos, no verdad de terreno): aletas = pilar, canto de forjado = balcón, poyete = antepecho.
+
+| Modelo | mIoU CMP prueba | mIoU sintético prueba | F09 | F01 | F02 | F14 | F73: ventanas del ala larga (11/7) |
+|---|---|---|---|---|---|---|---|
+| **CMP solo (el publicado)** | 0,462 | 0,154 | 6 plantas, +0,5 % | 6, −0,6 % | 6, −5,8 % | 6 | 0 detectadas |
+| Mixto CMP + sintético | 0,466 | 0,503 | **4 plantas, paso 85,6 px (el doble)** | **4, 79,6 px** | **4, 106,5 px** | **2, sin paso** | 0 detectadas |
+
+**Lectura sin maquillar.**
+- El sintético hace lo que se esperaba en su propio terreno (0,154 → 0,503 en prueba sintética) y no daña CMP (0,466).
+- **En fotos reales empeora lo que ya funcionaba**: el modelo mixto funde las bandas de ventanas del barril, así que el perfil vertical encuentra una de cada dos filas (4 plantas y paso doble en F09, F01 y F02; 2 en F14). Por eso **no se sustituye** el modelo publicado ni se publica el mixto.
+- **F73 sigue sin funcionar**: ni el modelo CMP ni el mixto detectan las ventanas del ala larga (0 de 18), aunque 371 vistas sintéticas las contienen. Incluso en sintético la IoU de ventana es solo 0,31: son huecos pequeños.
+- Hipótesis (**no comprobada**): el catálogo marca como «ventana» todo el vano suelo-techo entre forjados, mientras que en las fotos el vidrio visible es una banda más baja; el modelo aprende bandas anchas y las funde. Se podría comprobar etiquetando solo el vidrio visible (el modelo 3D no lo separa del vano).
+- Salto sintético→real: los renders son grises, sin entorno ni texturas; los aumentos no lo cubren.
+
+**Qué haría falta para F73:** etiquetar a mano unas 10–20 fotos reales del ala larga, o enriquecer los renders (texturas, entorno, vidrio visible distinto del vano) y volver a medir. Con menos mezcla sintética (10–20 %) tampoco hay garantía; no se ha probado.
+
 ## Medidas automáticas en el conjunto de prueba de CMP
 CMP no trae verdad de plantas. Se comparó el postproceso sobre la máscara predicha con el mismo sobre la máscara de verdad (49 de 60 imágenes tienen un ritmo medible en la verdad; 41 también en la predicción):
 plantas exactas 56 %, ±1 planta 80 %, paso a ±3 % 44 %, a ±10 % 68 % (error mediano 4,3 %), error mediano del nº de huecos 18 %. Es una medida de consistencia, no de verdad humana.

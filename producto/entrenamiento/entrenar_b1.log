@@ -13,3 +13,9 @@ Notes:
 Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 43.19it/s]
 {"ep": 2, "loss": 1.1676554783942208, "val_miou": 0.30108932254859516, "val_acc": 0.6972439236111111, "seg": 186.05527806282043}
 Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 14.78it/s]
+{"ep": 3, "loss": 0.9122608294562687, "val_miou": 0.3919782930432885, "val_acc": 0.7178080240885417, "seg": 189.9992868900299}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 15.00it/s]
+{"ep": 4, "loss": 0.815600073526776, "val_miou": 0.4331087549038754, "val_acc": 0.7402401394314236, "seg": 183.15753316879272}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 14.15it/s]
+{"ep": 5, "loss": 0.7461626671609425, "val_miou": 0.43802279682385376, "val_acc": 0.7457673814561632, "seg": 179.8363275527954}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 16.05it/s]

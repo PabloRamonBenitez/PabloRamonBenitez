@@ -10,15 +10,18 @@ Generado con `salut_desmontable.py` desde el modelo de máximo detalle (`edifici
 
 Montado: 143,5 × 343,8 × **169,4 mm** de alto.
 
-## El encaje
+## El encaje (versión sin costilla, 30/11)
 - **Corte:** plano horizontal a z = 13,71 m reales (45,7 mm), dentro del cuello, debajo del fondo del barril.
-- **Llave** (en A, hacia arriba): cilindro Ø 30,00 × 10,00 mm, con una **costilla** antigiro de 4,00 mm de ancho que sobresale 3,00 mm del cilindro, en el lado opuesto a la escalera.
-- **Alojamiento** (en B): hueco Ø 30,20 × 10,10 mm y canal de 4,20 mm de ancho para la costilla.
-- **Holgura:** 0,1 mm por lado en el modelo (resina), decisión de diseño tomada con la regla del 28/11. Comprobado: las dos partes no se solapan (A∩B = 0 m³) y cada una es un único cuerpo cerrado.
-- Sin llave desalineada: la costilla solo entra en una posición.
+- **Llave** (en A, hacia arriba): cilindro liso Ø 30,00 × 10,00 mm.
+- **Alojamiento** (en B): hueco Ø 30,20 × 10,10 mm.
+- **Holgura:** 0,1 mm por lado en el modelo (resina). Comprobado en el STL: radio de la llave 15,00 mm y del alojamiento 15,10 mm; las dos partes no se solapan (A∩B = 0 m³) y cada una es un único cuerpo cerrado.
+- **El tambor puede girar:** se alinea a ojo con la caja de escalera. La versión con costilla y canal antigiro (el tambor solo entra en una posición) existe como opción: `ANTIGIRO = True` en `salut_desmontable.py`. Se descartó por defecto porque añade una segunda superficie de ajuste, más riesgo de que la impresora la atasque.
+
+## Antes de imprimir las dos grandes: la probeta
+`Prueba_encaje_1-300.stl` (`prueba_encaje_1-300.py`): una llave igual que la del modelo y cuatro bloques con holgura de 0,05 · 0,10 · 0,15 · 0,20 mm (muescas en el borde: 1 a 4). Se imprime en pocos minutos con la misma impresora y resina; la holgura que mejor entre (con la mano, sin forzar y sin holgura visible) se pone en `HOLG_MM` y se regeneran las dos partes.
 
 ## Límites (sin redondear)
-- La holgura de 0,1 mm es una estimación para resina; no está contrastada con un proveedor. Está preguntada a Silicone AB en el chat del proyecto continuo. Con FDM habría que abrirla (0,2–0,3 mm).
+- La holgura de 0,1 mm es una estimación para resina; **no está contrastada con una impresora ni con un proveedor** (se preguntó a Silicone AB; sin respuesta). La geometría del STL es exacta; el ajuste real depende de la impresora (desviaciones de unas décimas de mm). Por eso la probeta. Con FDM habría que abrirla (0,2–0,3 mm).
 - **El detalle fino (lamas, barandillas, ventanas hundidas, 0,1–0,3 mm a esta escala) pide resina (SLA/DLP).** En FDM se pierde.
 - No se ha medido todavía el espesor mínimo de paredes de este modelo a 1:300.
 - La parte A mide 342 mm de largo: hace falta una impresora de formato grande (o girarla en diagonal).

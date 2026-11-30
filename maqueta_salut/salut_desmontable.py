@@ -1,13 +1,12 @@
 """SALUT DESMONTABLE 1:300 — modelo de máximo detalle en DOS PARTES ENCAJABLES para imprimir en 3D.
 
   Parte A (base): planta baja, ala larga y corta, rampa, columna y cuello hasta el plano de corte. Lleva una LLAVE cilíndrica
-                  hacia arriba con una costilla antigiro.
+                  hacia arriba (sin costilla: el usuario, 30/11, «un encaje sería suficiente»).
   Parte B (tambor): desde el plano de corte hacia arriba: barril, escalera, tambor, banda, visera y remate. Lleva el ALOJAMIENTO
-                  (hueco cilíndrico + canal para la costilla), con holgura.
+                  (hueco cilíndrico) con holgura. El tambor puede girar: se alinea a ojo con la caja de escalera.
 
   Corte: plano horizontal z = 13,71 m real, dentro del cuello (9,20 → 14,51), debajo del fondo del barril.
-  Llave: cilindro Ø 9,0 × 3,0 m, costilla 1,2 × 0,9 m en el lado opuesto a la escalera (decisión de diseño: aprobada por el usuario 28/11,
-  «eres el dueño de las holguras»). Holgura: 0,1 mm por lado EN EL MODELO (resina), es decir 0,03 m reales a 1:300.
+  Llave: cilindro Ø 9,0 × 3,0 m. Antigiro opcional (ANTIGIRO): costilla 1,2 × 0,9 m en el lado opuesto a la escalera, DESACTIVADO por defecto. Holgura: 0,1 mm por lado EN EL MODELO (resina), es decir 0,03 m reales a 1:300.
   Escala 1:300 → 1 m real = 3,333 mm de STL; altura total 169,4 mm."""
 import os, sys, math
 import numpy as np, trimesh
@@ -22,6 +21,7 @@ KW, KP = 1.2, 0.9                        # costilla: ancho y vuelo más allá de
 HOLG_MM = 0.1                            # holgura por lado en el modelo (mm)
 H = HOLG_MM / K                          # holgura por lado en metros reales
 DIR = 270.0                              # grados: costilla hacia -y, opuesta a la escalera (que sale hacia +y)
+ANTIGIRO = False                         # True: añade costilla y canal (el tambor solo entra en una posición)
 T = np.array(E.T)
 
 m = E.edificio()
@@ -40,11 +40,11 @@ B = Manifold.batch_boolean([m, arriba], OpType.Intersect)
 # --- llave en A (se hunde 0,6 m dentro del cuello para fundirse con él)
 llave = E.cil(T, RP, ZC - 0.6, ZC + HP)
 costilla = en_torre(E.caja(0.0, RP + KP, -KW / 2, KW / 2, ZC - 0.6, ZC + HP))
-A = A + llave + costilla
+A = A + llave + (costilla if ANTIGIRO else Manifold())
 # --- alojamiento en B: hueco cilíndrico + canal, con holgura por lado
 hueco = E.cil(T, RP + H, ZC - 0.05, ZC + HP + H)
 canal = en_torre(E.caja(0.0, RP + KP + H, -KW / 2 - H, KW / 2 + H, ZC - 0.05, ZC + HP + H))
-B = B - hueco - canal
+B = B - hueco - (canal if ANTIGIRO else Manifold())
 
 # --- comprobación geométrica del encaje (en metros reales)
 solape = Manifold.batch_boolean([A, B], OpType.Intersect).volume()
@@ -82,6 +82,5 @@ trimesh.util.concatenate([ta, tb]).export(f"{NOM}_montado_VISTA.stl")
 for par, f in (("A", f"{NOM}_A_base.stl"), ("B", f"{NOM}_B_tambor.stl")):
     t = trimesh.load(f); b = t.bounds[1] - t.bounds[0]
     print(f"parte {par}: caja {b[0]:.1f} × {b[1]:.1f} × {b[2]:.1f} mm · volumen {t.volume / 1000:.1f} cm³", flush=True)
-print("llave: Ø %.2f × %.2f mm · costilla %.2f × %.2f mm · alojamiento Ø %.2f mm, canal %.2f mm de ancho"
-      % (2 * RP * K, HP * K, KW * K, KP * K, 2 * (RP + H) * K, (KW + 2 * H) * K), flush=True)
+print("llave: Ø %.2f × %.2f mm · alojamiento Ø %.2f × %.2f mm" % (2 * RP * K, HP * K, 2 * (RP + H) * K, (HP + H) * K), flush=True)
 print("FIN", flush=True)

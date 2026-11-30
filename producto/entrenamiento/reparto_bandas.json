@@ -1,0 +1,41 @@
+{
+ "semilla": 20261130,
+ "nota": "Reparto fijado ANTES de desarrollar el contador por bandas. La parte 'prueba' no se mira hasta la evaluaci\u00f3n final.",
+ "desarrollo": [
+  "N02.jpg",
+  "N06.jpg",
+  "N10.jpg",
+  "N18.jpg",
+  "N19.jpg",
+  "N21.jpg",
+  "N22.jpg",
+  "N23.jpg",
+  "N24.jpg",
+  "N25.jpg",
+  "N27.jpg",
+  "N30.jpg",
+  "N35.jpg",
+  "N39.jpg",
+  "N40.jpg",
+  "N43.jpg"
+ ],
+ "prueba": [
+  "N01.jpg",
+  "N03.jpg",
+  "N05.jpg",
+  "N08.jpg",
+  "N09.jpg",
+  "N13.jpg",
+  "N15.jpg",
+  "N16.jpg",
+  "N17.jpg",
+  "N28.jpg",
+  "N29.jpg",
+  "N31.jpg",
+  "N32.jpg",
+  "N33.jpg",
+  "N36.jpg",
+  "N38.jpg",
+  "N42.jpg"
+ ]
+}

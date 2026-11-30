@@ -1,0 +1,14 @@
+frecuencias [0.18, 0.386, 0.128, 0.013, 0.035, 0.025, 0.04, 0.016, 0.022, 0.102, 0.022, 0.031] 
+pesos [0.45, 0.31, 0.54, 1.71, 1.03, 1.21, 0.95, 1.53, 1.29, 0.6, 1.28, 1.09]
+[transformers] You passed `num_labels=12` which is incompatible to the `id2label` map of length `150`.
+Loading weights:   0%|          | 0/208 [00:00<?, ?it/s]Loading weights: 100%|██████████| 208/208 [00:00<00:00, 11509.44it/s]
+[transformers] [1mSegformerForSemanticSegmentation LOAD REPORT[0m from: /root/.cache/huggingface/hub/models--nvidia--segformer-b0-finetuned-ade-512-512/snapshots/489d5cd81a0b59fab9b7ea758d3548ebe99677da
+Key                           | Status   |                                                                                                      
+------------------------------+----------+------------------------------------------------------------------------------------------------------
+decode_head.classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([150, 256, 1, 1]) vs model:torch.Size([12, 256, 1, 1])
+decode_head.classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([150]) vs model:torch.Size([12])                      
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+{"ep": 1, "loss": 2.30753507311382, "val_miou": 0.1444388247398116, "val_acc": 0.5625783284505208, "val_ventana": 0.39685126089169853, "seg": 167.48422598838806}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 45.53it/s]

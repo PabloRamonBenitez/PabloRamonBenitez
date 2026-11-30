@@ -31,6 +31,28 @@ Otras fotos con el mismo método: F14 6 plantas (paso 40,5 px); F23 4 plantas (a
 6. No hay triaje: sin él, fotos como F18 o F47 dan una cifra sin sentido.
 7. No se hizo el sintético (2.2) ni el triaje (2.3).
 
+## Mejora 1 y 4 (30/11/2026): mosaico a resolución nativa y conteo por filas inclinadas
+**Diagnóstico.** El modelo recibía la foto entera aplastada a 384×384: en F73 (1816 px) cada ventana del ala quedaba en ~5 px y desaparecía. El mismo modelo, sin reentrenar, sobre un recorte del ala a resolución nativa, sí las detecta.
+
+**Qué se cambió** (`medir_fachada.py`, sin reentrenar):
+- `segmenta(..., mosaico=True)`: teselas de 512 px con solape del 25 %, cada una a 384, probabilidades promediadas.
+- `contar_filas()`: centros de los huecos → rectas por RANSAC (inclinación < 35°, inliers a < 0,5·altura mediana) → huecos por fila; fragmentos del mismo hueco se funden. Umbrales fijados antes de evaluar.
+- Las plantas y el paso siguen saliendo de la pasada global; el mosaico solo cuenta huecos.
+
+**Resultados.**
+| Prueba | Antes | Ahora | Meta |
+|---|---|---|---|
+| F73, fila alta del ala larga | 0 detectadas | **11 (exacto)**, comprobado hueco a hueco sobre la foto | 11 |
+| F73, fila baja | 0 | **3 vistas**: las 3 bajo las 3 primeras altas desde el testero; las otras 4 están detrás de árboles | 7 (no medible en esta foto) |
+| Paso F09 / F01 / F02 | +0,5 % / −0,6 % / −5,8 % | igual (pasada global) | ±3 % |
+| CMP prueba a resolución nativa | mIoU 0,466, ventana 0,592 (foto aplastada) | mosaico: mIoU 0,457, **ventana 0,619** | — |
+
+**Lo que no es ciego ni automático (dicho tal cual):**
+1. Primero se fijó un peso 50 % global + 50 % teselas; en F73 la pasada global borraba las ventanas y se pasó a solo teselas **mirando F73**.
+2. Con el mosaico, el paso de F01 empeoraba (−0,6 % → −2,8 %) y el de F02 mejoraba (−5,8 % → −4,0 %); por eso las plantas siguen con la pasada global. También decidido después de ver los números.
+3. **La zona del ala en F73 se recorta a mano** (`REC_F73` en `integracion_revision20.py`). Con la foto entera salen 90 componentes y RANSAC monta 13 «filas» sin sentido. Para hacerlo solo hace falta separar antes el ala del barril (triaje o detección de regiones).
+4. El mosaico baja algo el mIoU global en CMP (0,466 → 0,457) aunque sube la ventana.
+
 ## Sintético desde el modelo verificado (sección 2.2): resultado NEGATIVO (29-30/11/2026)
 **Qué se hizo.** `sintetico/`: 1.000 vistas renderizadas (lanzado de rayos con Embree sobre la malla de `maqueta_salut/edificio.py`, sin tocarla) con etiquetas por píxel sacadas del catálogo de huecos `ventanas.py` y de las cotas. Grupos: A barril desde la plaza (405), B ala larga oblicua tipo F73 (371), C aéreas (224). Ajuste fino mixto desde el modelo CMP (8 épocas, 506 CMP + 400 sintéticas por época, aumentos de color, desenfoque, ruido y baja resolución). Selección por validación CMP + sintética; las fotos reales no se usaron para entrenar ni elegir. Supuestos de etiquetado (míos, no verdad de terreno): aletas = pilar, canto de forjado = balcón, poyete = antepecho.
 

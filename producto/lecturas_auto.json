@@ -61,7 +61,23 @@
    595.0,
    647.0
   ],
-  "n_huecos": 3
+  "n_huecos": 3,
+  "ala_larga_filas": [
+   {
+    "y": 153.6,
+    "vistos": 11
+   },
+   {
+    "y": 275.8,
+    "vistos": 3
+   }
+  ],
+  "recorte_ala": [
+   560,
+   650,
+   1000,
+   1000
+  ]
  },
  "F18": {
   "plantas": 3,

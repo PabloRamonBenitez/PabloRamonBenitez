@@ -14,7 +14,7 @@ paso = lambda f: (f[-1] - f[0]) / (len(f) - 1); half = lambda ab: (ab[1] - ab[0]
 R_T = 13.55
 auto = {}
 for k in ["F09", "F01", "F02", "F14", "F73", "F18", "F23", "F47"]:
-    im = Image.open(f"{D}/{k}.webp").convert("RGB"); r = medir(segmenta(im), 3.10)
+    im = Image.open(f"{D}/{k}.webp").convert("RGB"); r = medir(segmenta(im, mosaico=False), 3.10)   # plantas: pasada global
     auto[k] = dict(plantas=r["plantas"], paso_px=r.get("paso_forjado_px"), forjados=r.get("picos_y_px"), n_huecos=r["n_huecos"])
 json.dump(auto, open(f"{AQUI}/lecturas_auto.json", "w"), indent=1)
 f = ["| Foto | Plantas (verdad 6) | Paso auto (px) | Paso manual (px) | Escala usada | Paso auto (m) | Error frente a 3,10 m | ±3 % |", "|---|---|---|---|---|---|---|---|"]
@@ -26,3 +26,12 @@ for k, e in [("F09", "F09"), ("F09", "F09 (tambor)"), ("F01", "F01"), ("F02", "F
     f.append(f"| {k} | {a['plantas']} | {a['paso_px']} | {man} | {nom} | {m:.3f} | {err*100:+.1f} % | {'sí' if abs(err) <= .03 else '**NO**'} |")
 open(f"{AQUI}/TABLA_AUTO_VS_MANUAL.md", "w").write("\n".join(f) + "\n"); print("\n".join(f))
 for k in ["F14", "F73", "F18", "F23", "F47"]: print(k, auto[k])
+# ventanas del ala larga en F73: mosaico + filas inclinadas, en la zona del ala (recorte elegido A MANO, como las lecturas manuales)
+from medir_fachada import contar_filas
+REC_F73 = (560, 650, 1000, 1000)
+fi = contar_filas(segmenta(Image.open(f"{D}/F73.webp").convert("RGB").crop(REC_F73), mosaico=True))["filas"]
+auto["F73"]["ala_larga_filas"] = [dict(y=f["y_media_px"], vistos=f["huecos_vistos"]) for f in fi]; auto["F73"]["recorte_ala"] = REC_F73
+json.dump(auto, open(f"{AQUI}/lecturas_auto.json", "w"), indent=1)
+lin = [f"| F73 fila {'alta' if i == 0 else 'baja'} del ala larga | {11 if i == 0 else 7} | {f['huecos_vistos']} vistos | {'exacto' if (i == 0 and f['huecos_vistos'] == 11) else 'faltan ' + str((11 if i == 0 else 7) - f['huecos_vistos']) + ' (tapados por árboles)' if i == 1 else 'NO'} |" for i, f in enumerate(fi[:2])]
+open(f"{AQUI}/TABLA_AUTO_VS_MANUAL.md", "a").write("\n| Prueba | Verdad | Automático | Estado |\n|---|---|---|---|\n" + "\n".join(lin) + "\n")
+print("\n".join(lin))

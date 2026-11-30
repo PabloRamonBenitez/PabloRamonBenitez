@@ -38,14 +38,21 @@
  "por_triaje": {
   "fachada": 136,
   "aerea": 142,
-  "detalle": 77,
-  "maqueta_render": 29,
+  "detalle": 78,
+  "maqueta_render": 28,
   "mapa_satelite": 2
+ },
+ "vistas": {
+  "grupos_total": 30,
+  "pertinentes": 70,
+  "grupos_en_top": 28,
+  "pertinentes_en_top": 32,
+  "max_por_grupo_en_top": 3
  },
  "por_pertinencia": {
   "1.0": 70,
-  "0.5": 69,
-  "0.1": 188,
+  "0.5": 71,
+  "0.1": 186,
   "0.15": 59
  },
  "por_idioma_rendimiento": {
@@ -86,7 +93,7 @@
    "licencia": "Public domain"
   },
   {
-   "puntos": 0.7695,
+   "puntos": 0.7668,
    "pertinencia": 1.0,
    "titulo": "File:Pechers'kyi district, Kiev, Ukraine - panoramio (364).jpg",
    "fuente": "commons",
@@ -110,28 +117,6 @@
   {
    "puntos": 0.7152,
    "pertinencia": 1.0,
-   "titulo": "Интерьер гостиницы Салют",
-   "fuente": "pastvu",
-   "triaje": "fachada",
-   "anio": 1985,
-   "sector": null,
-   "pagina": "https://pastvu.com/p/2173521",
-   "licencia": "PastVu (ver página)"
-  },
-  {
-   "puntos": 0.7152,
-   "pertinencia": 1.0,
-   "titulo": "Фрагмент интерьера гостиницы «Салют»",
-   "fuente": "pastvu",
-   "triaje": "fachada",
-   "anio": 1986,
-   "sector": null,
-   "pagina": "https://pastvu.com/p/299044",
-   "licencia": "PastVu (ver página)"
-  },
-  {
-   "puntos": 0.7152,
-   "pertinencia": 1.0,
    "titulo": "Учения пожарных на гостинице \"Салют\"",
    "fuente": "pastvu",
    "triaje": "fachada",
@@ -141,14 +126,14 @@
    "licencia": "PastVu (ver página)"
   },
   {
-   "puntos": 0.7152,
+   "puntos": 0.6436,
    "pertinencia": 1.0,
-   "titulo": "Гостиница \"Салют\"",
+   "titulo": "Футбольні вболівальники в гостях у Києві. Біля готелю \"Салют\", що будується на п",
    "fuente": "pastvu",
    "triaje": "fachada",
-   "anio": 1983,
+   "anio": 1981,
    "sector": 3,
-   "pagina": "https://pastvu.com/p/1168144",
+   "pagina": "https://pastvu.com/p/1644464",
    "licencia": "PastVu (ver página)"
   },
   {
@@ -163,7 +148,7 @@
    "licencia": "CC BY 2.0"
   },
   {
-   "puntos": 0.5872,
+   "puntos": 0.5656,
    "pertinencia": 1.0,
    "titulo": "File:Готель Салют, Київ.jpg",
    "fuente": "commons",
@@ -172,6 +157,17 @@
    "sector": null,
    "pagina": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%82%D0%B5%D0%BB%D1%8C_%D0%A1%D0%B0%D0%BB%D1%8E%D1%82,_%D0%9A%D0%B8%D1%97%D0%B2.jpg",
    "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.5606,
+   "pertinencia": 1.0,
+   "titulo": "Интерьер гостиницы Салют",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1985,
+   "sector": null,
+   "pagina": "https://pastvu.com/p/2173521",
+   "licencia": "PastVu (ver página)"
   },
   {
    "puntos": 0.5331,
@@ -185,29 +181,7 @@
    "licencia": "CC BY-SA 3.0"
   },
   {
-   "puntos": 0.4827,
-   "pertinencia": 1.0,
-   "titulo": "Футбольні вболівальники в гостях у Києві. Біля готелю \"Салют\", що будується на п",
-   "fuente": "pastvu",
-   "triaje": "fachada",
-   "anio": 1981,
-   "sector": 3,
-   "pagina": "https://pastvu.com/p/1644464",
-   "licencia": "PastVu (ver página)"
-  },
-  {
-   "puntos": 0.4827,
-   "pertinencia": 1.0,
-   "titulo": "Будівництво готелю \"Салют\"",
-   "fuente": "pastvu",
-   "triaje": "fachada",
-   "anio": 1981,
-   "sector": 4,
-   "pagina": "https://pastvu.com/p/1836762",
-   "licencia": "PastVu (ver página)"
-  },
-  {
-   "puntos": 0.4252,
+   "puntos": 0.4784,
    "pertinencia": 1.0,
    "titulo": "File:Пам'ятник Пушкіну О.С., Суворова 1-20.JPG",
    "fuente": "commons",
@@ -218,15 +192,26 @@
    "licencia": "CC BY-SA 4.0"
   },
   {
-   "puntos": 0.3921,
+   "puntos": 0.365,
    "pertinencia": 1.0,
-   "titulo": " | tags: hotelsalut avraammiletskiy brutalistarchitecture kyiv kiev ukraine київ",
-   "fuente": "flickr",
+   "titulo": "Гостиница \"Салют\"",
+   "fuente": "pastvu",
    "triaje": "fachada",
-   "anio": 2000,
+   "anio": 1983,
+   "sector": 3,
+   "pagina": "https://pastvu.com/p/1168144",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.3218,
+   "pertinencia": 0.5,
+   "titulo": "Київський автомобільно-дорожній інститут",
+   "fuente": "pastvu",
+   "triaje": "aerea",
+   "anio": 1983,
    "sector": null,
-   "pagina": "https://www.flickr.com/photos/eubo/23260120233/",
-   "licencia": "Flickr (ver página)"
+   "pagina": "https://pastvu.com/p/2526964",
+   "licencia": "PastVu (ver página)"
   },
   {
    "puntos": 0.3218,
@@ -251,36 +236,58 @@
    "licencia": "CC BY-SA 3.0"
   },
   {
-   "puntos": 0.2916,
-   "pertinencia": 0.5,
-   "titulo": "File:Будинок готелю Військово-Микільського монастиря Київ Мазепи Івана вул., 11.",
-   "fuente": "commons",
-   "triaje": "aerea",
-   "anio": 2015,
-   "sector": 6,
-   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%B3%D0%BE%D1%82%D0%B5%D0%BB%D1%8E_%D0%92%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D0%B2%D0%BE-%D0%9C%D0%B8%D0%BA%D1%96%D0%BB%D1%8C%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80%D1%8F_%D0%9A%D0%B8%D1%97%D0%B2_%D0%9C%D0%B0%D0%B7%D0%B5%D0%BF%D0%B8_%D0%86%D0%B2%D0%B0%D0%BD%D0%B0_%D0%B2%D1%83%D0%BB.,_11.JPG",
-   "licencia": "CC BY-SA 4.0"
+   "puntos": 0.3057,
+   "pertinencia": 1.0,
+   "titulo": "Фрагмент интерьера гостиницы «Салют»",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1986,
+   "sector": null,
+   "pagina": "https://pastvu.com/p/299044",
+   "licencia": "PastVu (ver página)"
   },
   {
-   "puntos": 0.2628,
+   "puntos": 0.2685,
    "pertinencia": 1.0,
-   "titulo": "Hotel Salute | tags: hotelsalute",
+   "titulo": "Будівництво готелю \"Салют\"",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1981,
+   "sector": 4,
+   "pagina": "https://pastvu.com/p/1836762",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.2643,
+   "pertinencia": 1.0,
+   "titulo": " | tags: hotelsalut avraammiletskiy brutalistarchitecture kyiv kiev ukraine київ",
    "fuente": "flickr",
-   "triaje": "aerea",
-   "anio": 2012,
+   "triaje": "fachada",
+   "anio": 2000,
    "sector": null,
-   "pagina": "https://www.flickr.com/photos/jonathanwolfson/7767062108/",
+   "pagina": "https://www.flickr.com/photos/eubo/23260120233/",
    "licencia": "Flickr (ver página)"
+  },
+  {
+   "puntos": 0.2622,
+   "pertinencia": 1.0,
+   "titulo": "В кафе \"Салют\"",
+   "fuente": "pastvu",
+   "triaje": "detalle",
+   "anio": 1988,
+   "sector": 6,
+   "pagina": "https://pastvu.com/p/1468709",
+   "licencia": "PastVu (ver página)"
   },
   {
    "puntos": 0.2586,
    "pertinencia": 1.0,
-   "titulo": "Soviet Style Hotel Salute built in 1984 | tags: 2016 ukraine kiev kyiv city town",
+   "titulo": "Salut Hotel, Kiev | tags: building circle concrete hotel ukraine structure retro",
    "fuente": "flickr",
    "triaje": "fachada",
    "anio": 2016,
    "sector": null,
-   "pagina": "https://www.flickr.com/photos/roomman/30665731250/",
+   "pagina": "https://www.flickr.com/photos/djleekee/28225280391/",
    "licencia": "Flickr (ver página)"
   }
  ],

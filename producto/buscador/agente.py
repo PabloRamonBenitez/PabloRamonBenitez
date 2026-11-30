@@ -196,22 +196,44 @@ class Agente:
             if c.get("lat") and c.get("lon"):
                 d = math.dist((c["lat"], c["lon"] * math.cos(math.radians(self.lat))), (self.lat, self.lon * math.cos(math.radians(self.lat)))) * 111000
                 c["dist_m"] = round(d); c["sector"] = int(azimut(self.lat, self.lon, c["lat"], c["lon"]) // 45) if d > 15 else None
-        # orden voraz: cada foto elegida reduce la novedad de su sector
+        # orden voraz: cada foto elegida reduce la novedad de su sector (si tiene posición) y la de las fotos que se le PARECEN.
+        # Diversidad por imagen (añadida a petición de Pablo): Flickr, la categoría de Commons y casi todo PastVu no traen posición,
+        # así que los sectores no actuaban y salían decenas de tomas casi iguales. Se penaliza el parecido CLIP con lo ya elegido:
+        # parecido <= 0,75 → sin penalización; 0,95 → ×0,1. Solo cuentan como «ya elegidas» las fotos pertinentes (>= 0,5).
+        div = self.cfg.get("diversidad_imagen", True)
+        E = np.stack([c["_emb"] for c in val]) if val else np.zeros((0, 512)); maxsim = np.zeros(len(val)); idx = {id(c): i for i, c in enumerate(val)}
+        def s(c):
+            px = (c.get("ancho") or 600) * (c.get("alto") or 400); util = min(1.0, math.sqrt(px) / 1500) * 0.6 + 0.4
+            ep = 1.0 if not era or not c.get("anio") else (1.0 if era[0] <= c["anio"] <= era[1] else max(0.4, 1 - abs(c["anio"] - (era[0] + era[1]) / 2) / 60))
+            nov = 1.0 if c.get("sector") is None else 1.0 / (1 + sectores[c["sector"]])
+            ms = float(maxsim[idx[id(c)]]); nvi = float(np.clip((0.95 - ms) / 0.20, 0.1, 1.0)) if div else 1.0
+            nec = 1.0 + 0.5 * any(c.get("triaje") in n.get("vistas", []) for n in self.cfg.get("necesidades", []))
+            fu = PESO_FUENTE.get(c["fuente"].split(":")[0], 0.6)
+            per = c.get("pertinencia", 1.0)
+            return per * PESO_TRIAJE.get(c.get("triaje"), 0.5) * util * ep * (0.5 + 0.5 * nov) * nvi * nec * fu * lic_peso(c.get("licencia")), dict(pertinencia=per, util=round(util, 2), epoca=round(ep, 2), novedad=round(nov, 2), novedad_imagen=round(nvi, 2), parecido_max=round(ms, 3), necesidad=nec, fuente=fu)
         pend = list(val)
         while pend:
-            def s(c):
-                px = (c.get("ancho") or 600) * (c.get("alto") or 400); util = min(1.0, math.sqrt(px) / 1500) * 0.6 + 0.4
-                ep = 1.0 if not era or not c.get("anio") else (1.0 if era[0] <= c["anio"] <= era[1] else max(0.4, 1 - abs(c["anio"] - (era[0] + era[1]) / 2) / 60))
-                nov = 1.0 if c.get("sector") is None else 1.0 / (1 + sectores[c["sector"]])
-                nec = 1.0 + 0.5 * any(c.get("triaje") in n.get("vistas", []) for n in self.cfg.get("necesidades", []))
-                fu = PESO_FUENTE.get(c["fuente"].split(":")[0], 0.6)
-                per = c.get("pertinencia", 1.0)
-                return per * PESO_TRIAJE.get(c.get("triaje"), 0.5) * util * ep * (0.5 + 0.5 * nov) * nec * fu * lic_peso(c.get("licencia")), dict(pertinencia=per, util=round(util, 2), epoca=round(ep, 2), novedad=round(nov, 2), necesidad=nec, fuente=fu)
             pend.sort(key=lambda c: -s(c)[0]); c = pend.pop(0); c["puntos"], c["desglose"] = s(c); c["puntos"] = round(c["puntos"], 4)
             if c.get("sector") is not None: sectores[c["sector"]] += 1
+            if c.get("pertinencia", 1.0) >= 0.5: maxsim = np.maximum(maxsim, E @ c["_emb"])
             ord_.append(c)
         self.orden = ord_
-        self.nota(f"[criterio 3: prioridad] {len(ord_)} fotos útiles ordenadas; sectores cubiertos (0=N,1=NE…): {dict(sorted(sectores.items()))}")
+        self.vistas = self.cuenta_vistas()
+        self.nota(f"[criterio 3: prioridad] {len(ord_)} fotos útiles ordenadas (diversidad por imagen: {'sí' if div else 'no'}); sectores (0=N,1=NE…): {dict(sorted(sectores.items()))}")
+        self.nota(f"[vistas] {self.vistas}")
+
+    def cuenta_vistas(self, umbral=0.80, top=40):
+        """Grupos de «vista parecida» entre las fotos pertinentes (pertinencia 1): enlace medio, parecido CLIP > umbral.
+        Cuántos grupos distintos entran en las `top` primeras y cuántas fotos aporta el grupo más repetido. Es una aproximación:
+        CLIP mezcla punto de vista con luz, época y encuadre."""
+        from scipy.cluster.hierarchy import linkage, fcluster
+        per = [c for c in self.orden if c.get("pertinencia", 1.0) >= 1.0]
+        if len(per) < 2: return {}
+        X = np.stack([c["_emb"] for c in per]); Z = linkage(X, "average", metric="cosine"); g = fcluster(Z, 1 - umbral, "distance")
+        for c, k in zip(per, g): c["grupo_vista"] = int(k)
+        topc = [c.get("grupo_vista") for c in self.orden[:top] if c.get("grupo_vista")]
+        cnt = collections.Counter(topc)
+        return dict(grupos_total=int(g.max()), pertinentes=len(per), grupos_en_top=len(cnt), pertinentes_en_top=len(topc), max_por_grupo_en_top=max(cnt.values()) if cnt else 0)
 
     def guarda(self):
         cat = [{k: v for k, v in c.items() if not k.startswith("_")} for c in self.cands.values()]
@@ -219,6 +241,7 @@ class Agente:
                        candidatas=len(self.cands), con_miniatura=sum(1 for c in self.cands.values() if "min" in c),
                        utiles_ordenadas=len(self.orden), por_fuente=dict(collections.Counter(c["fuente"].split(":")[0] for c in self.orden)),
                        por_triaje=dict(collections.Counter(c.get("triaje") for c in self.orden)),
+                       vistas=getattr(self, "vistas", {}),
                        por_pertinencia=dict(collections.Counter(str(c.get("pertinencia")) for c in self.orden)),
                        por_idioma_rendimiento={l: [self.rend_idioma[l], self.cons_idioma[l]] for l in self.idiomas},
                        top20=[dict(puntos=c["puntos"], pertinencia=c.get("pertinencia"), titulo=(c.get("titulo") or "")[:80], fuente=c["fuente"], triaje=c.get("triaje"), anio=c.get("anio"), sector=c.get("sector"), pagina=c.get("pagina"), licencia=c.get("licencia")) for c in self.orden[:20]],

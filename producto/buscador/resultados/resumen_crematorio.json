@@ -33,17 +33,24 @@
   "flickr": 175
  },
  "por_triaje": {
-  "fachada": 98,
+  "fachada": 95,
   "aerea": 107,
-  "detalle": 71,
+  "detalle": 75,
   "maqueta_render": 36,
-  "mapa_satelite": 6
+  "mapa_satelite": 5
+ },
+ "vistas": {
+  "grupos_total": 36,
+  "pertinentes": 96,
+  "grupos_en_top": 25,
+  "pertinentes_en_top": 34,
+  "max_por_grupo_en_top": 4
  },
  "por_pertinencia": {
   "1.0": 96,
-  "0.5": 99,
-  "0.15": 77,
-  "0.1": 46
+  "0.5": 98,
+  "0.15": 79,
+  "0.1": 45
  },
  "por_idioma_rendimiento": {
   "uk": [
@@ -72,17 +79,6 @@
    "licencia": "PastVu (ver página)"
   },
   {
-   "puntos": 0.4768,
-   "pertinencia": 1.0,
-   "titulo": "Київський крематорій",
-   "fuente": "pastvu",
-   "triaje": "fachada",
-   "anio": 1975,
-   "sector": 2,
-   "pagina": "https://pastvu.com/p/2101002",
-   "licencia": "PastVu (ver página)"
-  },
-  {
    "puntos": 0.3888,
    "pertinencia": 1.0,
    "titulo": "File:Зали прощання, Київ, вул. Байкова, 16 01.jpg",
@@ -94,26 +90,15 @@
    "licencia": "CC BY-SA 4.0"
   },
   {
-   "puntos": 0.3888,
+   "puntos": 0.3757,
    "pertinencia": 1.0,
-   "titulo": "File:Зали прощання, Київ, вул. Байкова, 16 02.jpg",
-   "fuente": "commons",
-   "triaje": "aerea",
-   "anio": 2013,
-   "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8_%D0%BF%D1%80%D0%BE%D1%89%D0%B0%D0%BD%D0%BD%D1%8F,_%D0%9A%D0%B8%D1%97%D0%B2,_%D0%B2%D1%83%D0%BB._%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%B0,_16_02.jpg",
-   "licencia": "CC BY-SA 4.0"
-  },
-  {
-   "puntos": 0.3888,
-   "pertinencia": 1.0,
-   "titulo": "File:Зали прощання, Київ, вул. Байкова, 16 03.jpg",
-   "fuente": "commons",
-   "triaje": "aerea",
-   "anio": 2013,
-   "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8_%D0%BF%D1%80%D0%BE%D1%89%D0%B0%D0%BD%D0%BD%D1%8F,_%D0%9A%D0%B8%D1%97%D0%B2,_%D0%B2%D1%83%D0%BB._%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%B0,_16_03.jpg",
-   "licencia": "CC BY-SA 4.0"
+   "titulo": "Київський крематорій",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1975,
+   "sector": 2,
+   "pagina": "https://pastvu.com/p/2101002",
+   "licencia": "PastVu (ver página)"
   },
   {
    "puntos": 0.3576,
@@ -127,6 +112,17 @@
    "licencia": "PastVu (ver página)"
   },
   {
+   "puntos": 0.354,
+   "pertinencia": 1.0,
+   "titulo": "File:Зали прощання, Київ, вул. Байкова, 16 03.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2013,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8_%D0%BF%D1%80%D0%BE%D1%89%D0%B0%D0%BD%D0%BD%D1%8F,_%D0%9A%D0%B8%D1%97%D0%B2,_%D0%B2%D1%83%D0%BB._%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%B0,_16_03.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
    "puntos": 0.3523,
    "pertinencia": 1.0,
    "titulo": "File:Колумбарій на Байковому кладовищі - panoramio.jpg",
@@ -138,39 +134,6 @@
    "licencia": "CC BY 3.0"
   },
   {
-   "puntos": 0.3523,
-   "pertinencia": 1.0,
-   "titulo": "File:Колумбарій на Байковому кладовищі - panoramio (1).jpg",
-   "fuente": "commons",
-   "triaje": "aerea",
-   "anio": 2016,
-   "sector": 4,
-   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BB%D1%83%D0%BC%D0%B1%D0%B0%D1%80%D1%96%D0%B9_%D0%BD%D0%B0_%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%BE%D0%BC%D1%83_%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%B2%D0%B8%D1%89%D1%96_-_panoramio_(1).jpg",
-   "licencia": "CC BY 3.0"
-  },
-  {
-   "puntos": 0.3375,
-   "pertinencia": 1.0,
-   "titulo": "File:Байково кладбище крематорий.jpg",
-   "fuente": "commons",
-   "triaje": "fachada",
-   "anio": 2020,
-   "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%BE_%D0%BA%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B9.jpg",
-   "licencia": "CC BY-SA 4.0"
-  },
-  {
-   "puntos": 0.324,
-   "pertinencia": 1.0,
-   "titulo": "File:Київський крематорій 1.jpg",
-   "fuente": "commons",
-   "triaje": "fachada",
-   "anio": 2022,
-   "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_1.jpg",
-   "licencia": "CC BY-SA 4.0"
-  },
-  {
    "puntos": 0.324,
    "pertinencia": 1.0,
    "titulo": "File:Київський крематорій 5.jpg",
@@ -179,50 +142,6 @@
    "anio": 2022,
    "sector": 0,
    "pagina": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_5.jpg",
-   "licencia": "CC BY-SA 4.0"
-  },
-  {
-   "puntos": 0.3209,
-   "pertinencia": 1.0,
-   "titulo": "File:Киевский крематорий.jpg",
-   "fuente": "commons",
-   "triaje": "aerea",
-   "anio": 2010,
-   "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B9.jpg",
-   "licencia": "CC BY-SA 3.0"
-  },
-  {
-   "puntos": 0.3178,
-   "pertinencia": 1.0,
-   "titulo": "Будівля Київського крематорію на території Байкового цвинтаря",
-   "fuente": "pastvu",
-   "triaje": "fachada",
-   "anio": 1985,
-   "sector": 1,
-   "pagina": "https://pastvu.com/p/1277829",
-   "licencia": "PastVu (ver página)"
-  },
-  {
-   "puntos": 0.3159,
-   "pertinencia": 1.0,
-   "titulo": "File:Ритуальні зали крематорія.jpg",
-   "fuente": "commons",
-   "triaje": "aerea",
-   "anio": 2019,
-   "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B8%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%96_%D0%B7%D0%B0%D0%BB%D0%B8_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D1%8F.jpg",
-   "licencia": "CC BY-SA 4.0"
-  },
-  {
-   "puntos": 0.3038,
-   "pertinencia": 1.0,
-   "titulo": "File:Байково кладбище крематорий и колумбарий.jpg",
-   "fuente": "commons",
-   "triaje": "aerea",
-   "anio": 2020,
-   "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%BE_%D0%BA%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B9_%D0%B8_%D0%BA%D0%BE%D0%BB%D1%83%D0%BC%D0%B1%D0%B0%D1%80%D0%B8%D0%B9.jpg",
    "licencia": "CC BY-SA 4.0"
   },
   {
@@ -250,17 +169,6 @@
   {
    "puntos": 0.2916,
    "pertinencia": 1.0,
-   "titulo": "File:Київський крематорій 3.jpg",
-   "fuente": "commons",
-   "triaje": "aerea",
-   "anio": 2022,
-   "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_3.jpg",
-   "licencia": "CC BY-SA 4.0"
-  },
-  {
-   "puntos": 0.2916,
-   "pertinencia": 1.0,
    "titulo": "File:Київський крематорій 4.jpg",
    "fuente": "commons",
    "triaje": "aerea",
@@ -279,6 +187,105 @@
    "sector": 7,
    "pagina": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9.jpg",
    "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2872,
+   "pertinencia": 1.0,
+   "titulo": "File:Адміністративна будівля крематорія.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2019,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%B4%D0%BC%D1%96%D0%BD%D1%96%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%B0_%D0%B1%D1%83%D0%B4%D1%96%D0%B2%D0%BB%D1%8F_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D1%8F.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.277,
+   "pertinencia": 1.0,
+   "titulo": "Процес створення каркасу зі сталевих дротів для рельєфів «Стіни Пам’яті»",
+   "fuente": "pastvu",
+   "triaje": "aerea",
+   "anio": 1976,
+   "sector": 1,
+   "pagina": "https://pastvu.com/p/1397593",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.2709,
+   "pertinencia": 1.0,
+   "titulo": "File:Крематорій Києва.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2023,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_%D0%9A%D0%B8%D1%94%D0%B2%D0%B0.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2567,
+   "pertinencia": 1.0,
+   "titulo": "File:Байково кладбище крематорий.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2020,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%BE_%D0%BA%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B9.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2509,
+   "pertinencia": 1.0,
+   "titulo": "File:Київський крематорій 1.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2022,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_1.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2506,
+   "pertinencia": 1.0,
+   "titulo": "File:Парк Вечной Славы. Мемориал памяти жертв голодоморов на Украине - panoramio",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2012,
+   "sector": 1,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%BA_%D0%92%D0%B5%D1%87%D0%BD%D0%BE%D0%B9_%D0%A1%D0%BB%D0%B0%D0%B2%D1%8B._%D0%9C%D0%B5%D0%BC%D0%BE%D1%80%D0%B8%D0%B0%D0%BB_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8_%D0%B6%D0%B5%D1%80%D1%82%D0%B2_%D0%B3%D0%BE%D0%BB%D0%BE%D0%B4%D0%BE%D0%BC%D0%BE%D1%80%D0%BE%D0%B2_%D0%BD%D0%B0_%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B5_-_panoramio.jpg",
+   "licencia": "CC BY 3.0"
+  },
+  {
+   "puntos": 0.2504,
+   "pertinencia": 1.0,
+   "titulo": "File:Господарча будівля крематорія.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2019,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%81%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D1%87%D0%B0_%D0%B1%D1%83%D0%B4%D1%96%D0%B2%D0%BB%D1%8F_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D1%8F.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2462,
+   "pertinencia": 1.0,
+   "titulo": "File:Ритуальні зали крематорія.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2019,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B8%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%96_%D0%B7%D0%B0%D0%BB%D0%B8_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D1%8F.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2349,
+   "pertinencia": 1.0,
+   "titulo": "File:Крематорій увечері - panoramio.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2016,
+   "sector": 1,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_%D1%83%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D1%96_-_panoramio.jpg",
+   "licencia": "CC BY 3.0"
   }
  ],
  "revision_manual": [
@@ -308,12 +315,12 @@
  },
  "sectores": {
   "1": 44,
-  "2": 8,
   "null": 244,
+  "2": 8,
   "5": 2,
-  "4": 5,
   "0": 8,
   "7": 3,
+  "4": 5,
   "6": 3,
   "3": 1
  },

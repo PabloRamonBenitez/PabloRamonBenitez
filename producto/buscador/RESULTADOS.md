@@ -62,3 +62,16 @@ Los recuentos «a ojo» los hice yo mirando láminas de miniaturas; son aproxima
 3. **0/46 en el Salut**: el agente no encuentra las fotos concretas que se reunieron a mano (que venían sobre todo de webs, Alamy y otras fuentes que aquí no se alcanzan), pero sí ~50 fotos exteriores nuevas.
 4. La puntuación necesitaba saber si la foto es del edificio; la regla añadida se ajustó mirando estos dos casos y hay que validarla con un tercer edificio.
 5. Fallos pendientes: el tope de 400 miniaturas corta candidatas; Flickr y la categoría de Commons no dan posición de cámara, así que la «cobertura por sectores» apenas actúa; en el Salut el criterio de idiomas no aportó nada.
+
+## 5. Diversidad de puntos de vista (añadido tras la observación de Pablo, 30/11/2026)
+**Problema:** el reparto por sectores solo actúa con fotos geolocalizadas; Flickr, la categoría de Commons y casi todo PastVu no traen posición, así que el agente podía llenar la lista con muchas tomas casi iguales (en el Salut, unas 7 de la misma toma frontal entre las 40 primeras).
+**Cambio:** en el orden voraz, cada foto pertinente elegida penaliza a las que se le parecen (parecido CLIP ≤ 0,75 → sin penalización; 0,95 → ×0,1). Se mide con grupos de «vista parecida» (enlace medio, parecido > 0,80) entre las fotos con pertinencia 1.
+
+| | Grupos distintos en top-40 | Máx. fotos de un grupo | Pertinentes en top-40 | A ojo: exteriores del edificio en top-40 |
+|---|---|---|---|---|
+| Salut sin diversidad | 23 | 6 | 37 | 29 (muchas repetidas) |
+| Salut con diversidad | **28** | **3** | 32 | ~20 + ~5 interiores, vistas muy distintas |
+| Crematorio sin diversidad | 23 | 7 | 40 | ~30 (muchas repetidas) |
+| Crematorio con diversidad | **25** | **4** | 34 | ~24, vistas distintas |
+
+**Coste:** al apartar las repetidas entran 5–6 fotos que no son del edificio (calles, la Lavra). **Límite:** CLIP mezcla punto de vista con luz, época y encuadre; no es un ángulo de cámara. Lo correcto sería estimar el azimut de cada foto (encajándola contra el modelo 3D o la huella) y repartir por ángulos reales; no está hecho. Umbrales fijados mirando estos dos edificios.

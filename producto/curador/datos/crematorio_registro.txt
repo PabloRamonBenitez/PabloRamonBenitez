@@ -1,0 +1,20 @@
+11:56:42 [1] Kyiv Crematorium → Q16663299, ua, régimen B_no_street_level, estado extant, idiomas ['uk', 'ru', 'en'], radio 23 m, calles en 16 sectores
+11:56:42    aviso: huella de OSM (1547 m²) sin validar contra ortofoto (sección 13)
+11:56:42    aviso: calles por sector con Nominatim inverso (Overpass no respondió)
+11:56:42 [2] commons categoría: 29
+11:56:42 [2] commons alrededores: 19
+11:56:42 [2] pastvu: 30
+11:56:45 [2] flickr público: 20
+11:57:01 [2] artículos: 0
+11:57:01 [2] europeana: 0
+11:57:01 [2] manual_inbox: 0
+11:57:01 [2] openaerialmap: 0
+11:57:09 [2] web «Київський крематорій»: 40
+11:57:17 [2] web «Киевский крематорий»: 27
+11:57:19 [2] web «Kyiv crematorium»: 39
+12:16:13 reanudo desde la fase «recogido» con 204 candidatas
+12:34:21 [2.7] búsqueda inversa sobre 4 fotos: 31 candidatas nuevas
+12:56:49 [3/4] ronda 0: 47 válidas de 235; seleccionadas 47; sectores 10/16 (solo fotos con posición de cámara: 14); bandas {'street': 15, 'elevated_oblique': 25, 'top_down': 7}; estado partial
+12:59:44 [4] huecos [0, 6, 7, 9, 13, 15]: 423 candidatas nuevas
+13:15:16 reanudo desde la fase «hueco1» con 658 candidatas
+13:15:47    raíz P18 añadida: ['Київський крематорій.jpg']

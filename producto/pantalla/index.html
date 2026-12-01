@@ -70,8 +70,21 @@ h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spa
 .vista canvas{display:block;width:100%;height:100%;touch-action:none} .vista img.sup{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:fill}
 .vista .lectura{position:absolute;left:8px;bottom:8px;background:var(--hoja);border:1px solid var(--linea);border-radius:4px;padding:3px 8px;font:500 12px var(--m)}
 .fila{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0} .fila label,.herr label{display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap}
+#fescala label{white-space:normal;flex:1 1 auto;min-width:0} #refcota{flex:1 1 auto;min-width:0;max-width:100%;width:100%}
 .aviso{background:var(--cad-f);color:var(--tinta);border-left:3px solid var(--cad);padding:6px 10px;font-size:13px;margin:8px 0;border-radius:0 4px 4px 0}
 .vacio-pagina{padding:24px;text-align:center;color:var(--tinta2)}
+.s-·{background:var(--hueco);color:var(--tinta2)}
+#pfaltan{margin-bottom:12px} #pfaltan>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#pfaltan>summary::-webkit-details-marker{display:none} #pfaltan>summary h2{margin:0}
+#pfaltan>summary .n{font:500 12px var(--m);color:var(--lapiz)} #pfaltan>summary .ayuda{font-size:13px;color:var(--tinta2)}
+.falta{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.falta li{border:1px solid var(--linea);border-left:3px solid var(--lapiz);border-radius:4px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.falta .p{font:500 11px var(--m);color:var(--tinta2);text-transform:uppercase;letter-spacing:.05em} .falta .q{font-weight:600}
+.falta .pq{font-size:13px;color:var(--tinta2)} .falta .cm{font-size:13px} .falta .cm b{font-weight:600}
+.falta .sub{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px} .falta .sub .ya{font:400 11px var(--m);color:var(--ok)}
+.subidas{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} .subidas figure{margin:0;width:120px;font-size:11px;color:var(--tinta2)}
+.subidas img{width:120px;height:84px;object-fit:cover;border-radius:3px;border:1px solid var(--linea);display:block;background:var(--hueco)}
+.subidas figcaption{overflow-wrap:anywhere;margin-top:2px}
 @media (max-width:980px){
   .tabs{display:flex} .mesa{grid-template-columns:minmax(0,1fr)} .mesa>.panel{display:none} .mesa[data-v="zonas"]>#zonas,.mesa[data-v="foto"]>#centro,.mesa[data-v="modelo"]>#modelo{display:block}
   #zonas{position:static;max-height:none}
@@ -84,6 +97,13 @@ h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spa
     <div><h1 id="titulo">Mesa del edificio</h1><p id="sub">Cargando…</p></div>
     <div class="res" id="resumen" aria-label="Resumen de la matriz"></div>
   </div>
+  <details class="panel" id="pfaltan" open>
+    <summary><h2>Faltan fotos</h2><span class="n" id="nfaltan"></span><span class="ayuda">Partes del edificio que necesitan fotos y cómo hacerlas para que sirvan. Puedes subir fotos tuyas o encontradas.</span></summary>
+    <ul class="falta" id="falta"></ul>
+    <div class="fila"><button id="bSubirOtra">Subir otra foto</button><span class="msg" id="msubir" style="margin:0"></span></div>
+    <input type="file" id="archivo" accept="image/*" multiple hidden>
+    <div class="subidas" id="subidas" aria-label="Fotos subidas"></div>
+  </details>
   <div class="tabs" role="tablist" aria-label="Paneles">
     <button data-v="zonas" aria-pressed="true">Zonas</button><button data-v="foto" aria-pressed="false">Foto</button><button data-v="modelo" aria-pressed="false">Modelo</button>
   </div>
@@ -128,7 +148,7 @@ h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spa
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const ESTADOS = ["OK", "≈", "?", "NO"];
+const ESTADOS = ["OK", "≈", "?", "NO", "·"];
 const fmt = (x, d = 2) => Number(x).toFixed(d).replace(".", ",");
 const S = { D: null, zona: null, foto: null, herr: "ver", escala: {}, draft: null, obs: [], db: null, dbMsg: "", med: null, esc: null, vista3: "libre", p3: [] };
 const el = (tag, props = {}, ...hijos) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } hijos.flat().forEach(h => e.append(h)); return e; };
@@ -145,14 +165,16 @@ async function cargar() {
   D.col = Object.fromEntries(D.columnas.map(c => [c.id, c])); D.cota = Object.fromEntries(D.cotas.map(c => [c.id, c]));
   $("titulo").textContent = D.edificio.nombre || "Mesa del edificio";
   const cad = D.resumen["?"], tot = D.resumen.OK + D.resumen["≈"] + D.resumen["?"] + D.resumen.NO;
-  $("sub").textContent = `${D.zonas.length} zonas · ${D.columnas.length} fotos · ${tot} celdas contrastadas el ${D.fecha_base}; ${cad} caducadas porque cambió alguna medida desde entonces.`;
-  const r = $("resumen"); r.replaceChildren(...ESTADOS.map(s => el("span", { class: "ch s-" + s, text: `${s} ${D.resumen[s]}` })));
+  $("sub").textContent = D.sin_matriz ? `${D.zonas.length} partes · ${D.columnas.length} fotos y vistas aéreas · todavía sin matriz de zonas y fotos («·» = foto que mide esa parte, sin contrastar).`
+    : `${D.zonas.length} zonas · ${D.columnas.length} fotos · ${tot} celdas contrastadas el ${D.fecha_base}; ${cad} caducadas porque cambió alguna medida desde entonces.`;
+  const r = $("resumen"); r.replaceChildren(...ESTADOS.filter(s => D.resumen[s] != null).map(s => el("span", { class: "ch s-" + s, text: `${s} ${D.resumen[s]}` })));
+  pintarFaltan();
   pintarZonas(); const z0 = D.zonas.find(z => D.celdasPorZona[z.id]) || D.zonas[0]; elegirZona(z0.id);
   iniciar3D(); conectarDb();
 }
 
 /* ------------------------------------------------------------------ zonas */
-function conteo(zid) { const c = { OK: 0, "≈": 0, "?": 0, NO: 0 }; (S.D.celdasPorZona[zid] || []).forEach(x => c[x.vivo]++); return c; }
+function conteo(zid) { const c = { OK: 0, "≈": 0, "?": 0, NO: 0, "·": 0 }; (S.D.celdasPorZona[zid] || []).forEach(x => c[x.vivo]++); return c; }
 function pintarZonas() {
   const L = $("lista"); L.replaceChildren(); let g = null;
   S.D.zonas.forEach(z => {
@@ -170,7 +192,7 @@ function elegirZona(zid) {
   document.querySelectorAll(".zona").forEach(b => b.setAttribute("aria-current", String(b.dataset.z === zid)));
   const z = S.D.zonas.find(z => z.id === zid);
   const cab = $("zcab"); cab.replaceChildren(el("div", { style: "font:600 16px var(--d);margin-bottom:2px", text: `${z.id} · ${z.nombre}` }));
-  cab.append(el("p", { class: "msg", style: "margin:0 0 8px", text: z.cotas.length ? "Medidas que la afectan: " + z.cotas.map(c => `${S.D.cota[c].nombre} (${fmt(S.D.cota[c].valor)})`).join(" · ") : "Ninguna de las 40 medidas de la revisión toca esta zona: sus celdas no caducan solas." }));
+  cab.append(el("p", { class: "msg", style: "margin:0 0 8px", text: z.cotas.length ? "Medidas que la afectan: " + z.cotas.map(c => `${S.D.cota[c].nombre} (${fmt(S.D.cota[c].valor)})`).join(" · ") : "Ninguna medida del expediente toca esta zona: sus celdas no caducan solas." }));
   const tira = $("fotos"); tira.replaceChildren(); let primera = null;
   (S.D.celdasPorZona[zid] || []).forEach(ce => S.D.col[ce.columna].evidencias.forEach(ev => {
     const url = S.D.fotos[ev]; if (url && !primera) primera = { ev, col: ce.columna };
@@ -182,6 +204,11 @@ function elegirZona(zid) {
     tira.append(b);
   }));
   if (!tira.children.length) { tira.append(el("div", { class: "msg", text: "Esta zona no se ve en ninguna de las fotos de la matriz." })); }
+  S.subidas.filter(f => f.zona === zid && f.url).forEach(f => {
+    const ev = "subida:" + f.id; S.D.fotos[ev] = f.url;
+    tira.append(el("button", { class: "foto", role: "listitem", "data-ev": ev, "data-col": "", "aria-current": "false", "aria-label": "Foto subida", onclick: () => elegirFoto(ev, null) },
+      el("img", { src: f.url, alt: "", loading: "lazy" }), el("div", { class: "pie" }, el("span", { text: "subida" }), el("span", { class: "ch s-·", text: "·" }))));
+  });
   elegirFoto(primera ? primera.ev : null, primera ? primera.col : null); pintarObs();
 }
 function elegirFoto(ev, col) {
@@ -209,7 +236,7 @@ function herramienta(h) {
   document.querySelectorAll("#herr button[data-h]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.h === h)));
   $("lienzo").classList.toggle("activa", h !== "ver"); $("fescala").hidden = h !== "escala";
   const ayuda = { ver: "", rect: "Arrastra para encerrar la zona que no cuadra.", linea: "Arrastra de un extremo a otro de la línea que quieres señalar.", punto: "Toca el punto que quieres señalar.",
-    escala: "Elige una medida conocida y toca sus dos extremos en la foto.", medir: S.escala[S.foto] ? "Toca los dos extremos de lo que quieres medir." : "Primero fija la escala con «Fijar escala»; sin ella solo se pueden dar píxeles." };
+    escala: "Elige un objeto de tamaño conocido (persona, coche, puerta…) o una medida ya conocida, y toca sus dos extremos en la foto. El objeto tiene que estar a la misma distancia que lo que vas a medir.", medir: S.escala[S.foto] ? "Toca los dos extremos de lo que quieres medir." : "Primero fija la escala con «Fijar escala»; sin ella solo se pueden dar píxeles." };
   msg(ayuda[h]); pintar();
 }
 function pt(e) { const r = $("sv").getBoundingClientRect(), W = $("img").naturalWidth, H = $("img").naturalHeight; return [Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1), W, H]; }
@@ -233,12 +260,15 @@ function iniciarSvg() {
 function cerrarDosPuntos(k) {
   const [a, b] = S[k], W = $("img").naturalWidth, H = $("img").naturalHeight, px = dist(a, b, W, H);
   if (k === "esc") {
-    const c = S.D.cota[$("refcota").value]; S.escala[S.foto] = { pxPorM: px / c.valor, ref: c.nombre, valor: c.valor };
-    msg(`Escala fijada: ${c.nombre} = ${fmt(c.valor)} m son ${fmt(px, 0)} px (${fmt(px / c.valor, 1)} px/m). Ya puedes medir.`);
+    const v = $("refcota").value, o = v.startsWith("obj:") ? S.D.objetos_escala.find(x => x.id === v.slice(4)) : null;
+    const c = o ? { nombre: o.que + " (" + o.id.replace(/_/g, " ") + ")", valor: o.medida, margen: o.margen } : { ...S.D.cota[v], margen: 0 };
+    S.escala[S.foto] = { pxPorM: px / c.valor, ref: c.nombre, valor: c.valor, rel: Math.hypot(c.margen / c.valor, 2 / px) };
+    msg(`Escala fijada: ${c.nombre} = ${fmt(c.valor)} m son ${fmt(px, 0)} px (${fmt(px / c.valor, 1)} px/m)${o ? `, con un margen de ±${fmt(o.margen)} m del propio objeto` : ""}. Ya puedes medir.`);
   } else {
     const e = S.escala[S.foto];
     S.med.m = e ? px / e.pxPorM : null; S.med.px = px;
-    msg(e ? `Estimado: ${fmt(S.med.m)} m. Solo vale en el plano de la referencia («${e.ref}»); no corrige la perspectiva.` : `${fmt(px, 0)} px. Fija la escala para tener metros.`);
+    const mg = e ? S.med.m * Math.hypot(e.rel, 2 / px) : 0;
+    msg(e ? `Estimado: ${fmt(S.med.m)} ± ${fmt(mg)} m. Solo vale a la misma distancia de la cámara que la referencia («${e.ref}»); no corrige la perspectiva.` : `${fmt(px, 0)} px. Fija la escala para tener metros.`);
     if (e) { $("form").hidden = false; S.draft = { tipo: "medida", pts: [a, b], medida: { m: S.med.m, ref: e.ref, valor_ref: e.valor } }; $("texto").value = `Medida estimada ${fmt(S.med.m)} m`; }
   }
 }
@@ -261,10 +291,58 @@ function pintar() {
 }
 function zoom(v) { $("cont").style.width = (v * 100) + "%"; }
 
+/* ------------------------------------------------------------------ fotos que faltan y fotos subidas a mano */
+S.subidas = []; S.para = null;
+function pintarFaltan() {
+  const F = S.D.faltan || [], ul = $("falta"); ul.replaceChildren(); $("nfaltan").textContent = F.length ? `${F.length} partes` : "ninguna";
+  if (!F.length) { ul.append(el("li", {}, el("span", { class: "msg", text: "Todas las medidas tienen al menos dos referencias independientes." }))); return; }
+  F.forEach(f => {
+    const ya = S.subidas.filter(x => x.para === f.id).length;
+    ul.append(el("li", {}, el("div", { class: "p", text: `${f.id} · ${f.parte}` }), el("div", { class: "q", text: f.que }), el("div", { class: "pq", text: f.porque }),
+      el("div", { class: "cm" }, el("b", { text: "Cómo: " }), f.como),
+      el("div", { class: "sub" }, el("button", { text: "Subir foto para esto", onclick: () => elegirArchivo(f) }), ya ? el("span", { class: "ya", text: `${ya} subida${ya > 1 ? "s" : ""}` }) : "")));
+  });
+}
+function elegirArchivo(f) { S.para = f || null; $("archivo").value = ""; $("archivo").click(); }
+const msubir = t => { $("msubir").textContent = t; };
+async function subir(files) {
+  const f = S.para; S.para = null; if (!files.length) return;
+  const zona = f ? (S.D.zonas.find(z => z.cotas && z.cotas.includes(f.id)) || S.D.zonas.find(z => z.id === f.id) || {}).id || null : S.zona;
+  for (const file of files) {
+    if (!file.type.startsWith("image/")) { msubir(`${file.name}: no es una imagen.`); continue; }
+    if (file.size > 20 * 1024 * 1024) { msubir(`${file.name}: pesa más de 20 MB.`); continue; }
+    const fila = { para: f ? f.id : null, que: f ? f.que : "", zona, nombre: file.name.slice(0, 120), creada: Date.now() };
+    if (S.assets && S.db) {
+      msubir(`Subiendo ${file.name}…`);
+      try { const a = await S.assets.upload(file); fila.asset_id = a.id; fila.url = a.url; await S.db.collection("fotos_subidas").add(fila); msubir(`${file.name} subida. Claude la verá en la próxima revisión.`); }
+      catch (e) { msubir(`No se pudo subir ${file.name} (${(e && e.code) || "error"}).`); }
+    } else {
+      fila.id = "local" + Date.now(); fila.url = URL.createObjectURL(file); S.subidas.push(fila);
+      msubir("En este modo la foto solo se ve en esta pantalla: no se guarda ni le llega a Claude."); pintarSubidas();
+    }
+  }
+}
+function pintarSubidas() {
+  const d = $("subidas"); d.replaceChildren();
+  S.subidas.forEach(x => { const url = x.url || (x.asset_id ? "/_blob/" + x.asset_id : null); if (!url) return; x.url = url;
+    d.append(el("figure", {}, el("img", { src: url, alt: x.nombre || "Foto subida", loading: "lazy" }), el("figcaption", { text: (x.para ? `${x.para} · ${x.que}` : "sin parte indicada") }))); });
+  pintarFaltan();
+}
+async function conectarSubidas() {
+  try { S.assets = await window.claude.use("assets"); } catch (e) { S.assets = null; }
+  if (!S.assets) { $("bSubirOtra").title = "En este modo las fotos subidas no se guardan"; }
+  if (!S.db) return;
+  S.db.collection("fotos_subidas").orderBy("creada", "asc").onSnapshot(snap => { S.subidas = snap.docs.map(d => ({ id: d.id, ...d.data() })); pintarSubidas(); },
+    e => msubir("No se pudieron leer las fotos subidas (" + (e && e.code) + ")."));
+}
+$("bSubirOtra").addEventListener("click", () => elegirArchivo(null));
+$("archivo").addEventListener("change", e => subir([...e.target.files]));
+
 /* ------------------------------------------------------------------ marcas guardadas (db) */
 async function conectarDb() {
   try { const claude = window.claude; S.db = claude && claude.use ? await claude.use("db") : null; } catch (e) { S.db = null; }
-  if (!S.db) { S.dbMsg = "Las marcas no se pueden guardar en este modo (sin base de datos): se perderán al cerrar."; msg3(); pintarObs(); return; }
+  if (!S.db) { S.dbMsg = "Las marcas no se pueden guardar en este modo (sin base de datos): se perderán al cerrar."; msg3(); pintarObs(); conectarSubidas(); return; }
+  conectarSubidas();
   S.db.collection("observaciones").orderBy("creada", "asc").onSnapshot(snap => { S.obs = snap.docs.map(d => ({ id: d.id, ...d.data() })); pintarObs(); pintar(); pintarZonaTira(); },
     e => { S.dbMsg = "No se pudieron leer las marcas guardadas (" + (e && e.code) + ")."; pintarObs(); });
 }
@@ -300,7 +378,7 @@ function iniciar3D() {
   T3.sc.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, .85)); const dl = new THREE.DirectionalLight(0xffffff, .7); dl.position.set(-80, -120, 160); T3.sc.add(dl);
   T3.ctl = new THREE.OrbitControls(T3.cam, cv); T3.ctl.enableDamping = false; T3.ray = new THREE.Raycaster(); T3.pts = new THREE.Group(); T3.sc.add(T3.pts);
   cargarModelo().then(g => {
-    g.computeVertexNormals(); T3.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0xd9d8d2, flatShading: true })); T3.sc.add(T3.mesh);
+    g.computeVertexNormals(); g.computeBoundingBox(); T3.bb = g.boundingBox; T3.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0xd9d8d2, flatShading: true })); T3.sc.add(T3.mesh);
     T3.lin = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), new THREE.LineBasicMaterial({ color: 0x1b2a35 })); T3.lin.visible = $("cont3").checked; T3.sc.add(T3.lin);
     libre(); bucle(); actualizar3D();
   }).catch(() => { $("msg3").textContent = "No se pudo cargar el modelo."; });
@@ -322,8 +400,9 @@ function ajustar3D() { const v = $("vista"), w = v.clientWidth, h = v.clientHeig
 function bucle() { requestAnimationFrame(bucle); if (T3.ctl.enabled) T3.ctl.update(); T3.r.render(T3.sc, T3.cam); }
 function libre() {
   S.vista3 = "libre"; $("vista").style.aspectRatio = "4/3"; $("sup").hidden = true; T3.ctl.enabled = true; T3.cam.fov = 30; T3.cam.up.set(0, 0, 1);
-  const a = 25 * Math.PI / 180, e = 18 * Math.PI / 180, d = 330; T3.ctl.target.set(2, 38, 20);
-  T3.cam.position.set(2 + d * Math.sin(a) * Math.cos(e), 38 - d * Math.cos(a) * Math.cos(e), 20 + d * Math.sin(e)); T3.cam.lookAt(T3.ctl.target); T3.cam.updateProjectionMatrix(); ajustar3D(); $("bVista").setAttribute("aria-pressed", "false");
+  const bb = T3.bb, c = bb ? bb.getCenter(new THREE.Vector3()) : new THREE.Vector3(2, 38, 20), R = bb ? bb.getSize(new THREE.Vector3()).length() : 130;
+  const a = 25 * Math.PI / 180, e = 18 * Math.PI / 180, d = 2.5 * R; T3.ctl.target.copy(c);
+  T3.cam.position.set(c.x + d * Math.sin(a) * Math.cos(e), c.y - d * Math.cos(a) * Math.cos(e), c.z + d * Math.sin(e)); T3.cam.lookAt(T3.ctl.target); T3.cam.updateProjectionMatrix(); ajustar3D(); $("bVista").setAttribute("aria-pressed", "false");
 }
 function desdeFoto(c, img) {
   S.vista3 = "foto"; const asp = img.naturalWidth / img.naturalHeight; $("vista").style.aspectRatio = String(asp); T3.ctl.enabled = false;
@@ -364,6 +443,11 @@ $("bVista").addEventListener("click", () => { if (S.vista3 === "foto") libre(); 
 $("opa").addEventListener("input", e => { $("sup").style.opacity = e.target.value / 100; });
 $("cont3").addEventListener("change", e => { if (T3.lin) T3.lin.visible = e.target.checked; });
 $("bMed3").addEventListener("click", e => { S.med3 = !S.med3; e.target.setAttribute("aria-pressed", String(S.med3)); S.p3 = []; T3.pts && T3.pts.clear(); lectura3(""); $("msg3").textContent = S.med3 ? "Toca dos puntos del modelo para medir entre ellos." : ""; if (!S.med3) actualizar3D(); });
-function llenarRef() { const s = $("refcota"); if (s.children.length) return; S.D.cotas.filter(c => c.unidad === "m").forEach(c => s.append(el("option", { value: c.id, text: `${c.nombre} · ${fmt(c.valor)} m` }))); }
+function llenarRef() {
+  const s = $("refcota"); if (s.children.length) return;
+  const g1 = el("optgroup", { label: "Objetos de tamaño conocido" }); (S.D.objetos_escala || []).forEach(o => g1.append(el("option", { value: "obj:" + o.id, text: `${o.id.replace(/_/g, " ")}: ${o.que} · ${fmt(o.medida)} ± ${fmt(o.margen)} m` })));
+  const g2 = el("optgroup", { label: "Medidas del expediente" }); S.D.cotas.filter(c => c.unidad === "m").forEach(c => g2.append(el("option", { value: c.id, text: `${c.nombre} · ${fmt(c.valor)} m` })));
+  s.append(g1, g2);
+}
 iniciarSvg(); cargar().then(() => llenarRef());
 </script>

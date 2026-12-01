@@ -4,6 +4,11 @@
 
 ## Qué hace
 
+- **Faltan fotos** (arriba): qué partes del edificio necesitan fotos, por qué (medidas con menos de dos referencias independientes, zonas que no salen en ninguna foto) y cómo hacerlas para que sirvan. Lo genera `empaquetar.py` desde el expediente.
+- **Subir fotos a mano**, para una parte concreta o sueltas: el archivo va al almacén del artefacto (`assets`) y la anotación a la base de datos (colección `fotos_subidas`: para, qué, zona, nombre, asset_id, creada), donde Claude las lee.
+- **Escala con objetos de tamaño conocido** (persona, coche, rueda, puerta, escalón, ladrillo…; `expediente/escala.py`), con su margen arrastrado hasta la medida.
+- Edificios **sin matriz** todavía: las zonas son las partes de las medidas y las fotos del expediente salen «·» (sin contrastar).
+
 - **Zonas** con el recuento de sus celdas; las que tienen alguna medida cambiada salen con «?» y la foto explica qué medida cambió y de cuánto a cuánto.
 - **Fotos de la zona**, solo las que la ven; si una foto no está en el paquete se dice y se ve igualmente su estado y su nota.
 - **Marcar** sobre la foto una zona, una línea o un punto, con un texto. Se guarda en la base de datos del artefacto (colección `observaciones`: zona, foto, tipo, puntos normalizados 0–1, texto, estado). El sistema las lee de ahí.
@@ -15,7 +20,8 @@
 
 ```
 python volumen/modelo_salut.py                      # una vez: genera la malla del Salut (no está en git)
-python -m pantalla.empaquetar casos/salut DIR_FOTOS DIR_SALIDA
+python -m pantalla.empaquetar casos/salut DIR_FOTOS DIR_SALIDA            # el Salut
+python -m pantalla.empaquetar casos/crematorio DIR_FOTOS DIR_SALIDA casos/crematorio/crematorio_v0.stl   # cualquier otro, con su STL
 ```
 
 `DIR_FOTOS` tiene las fotos llamadas como su evidencia (`F01.webp`; `ALAMY.png` es `Alamy`). `DIR_SALIDA` tiene que estar **fuera del repositorio**: las fotos son de terceros y el empaquetador se niega a escribir dentro. Las fotos del Salut están en el artefacto privado de Pablo (`producto/fotos_salut/LEEME.md`).
@@ -37,3 +43,7 @@ Imprime un JSON con lo comprobado (zonas, marcas guardadas, escala, medidas, vis
 - Los vínculos entre zonas y medidas son un juicio de Claude (paso 2). Si un vínculo está mal, una celda caduca de más o de menos.
 - Las zonas no están ligadas a partes del modelo, así que no se resaltan en el 3D.
 - La foto y el modelo se comparan superpuestos o uno al lado del otro; no hay todavía una cámara para cada foto.
+
+Prueba de «Faltan fotos», subida y escala con objetos: `THREE_DIR=... PAGE_URL=... node pantalla/prueba_subida.js DIR_CAPTURAS` (almacén y base de datos simulados).
+
+Publicadas: Salut https://claude.ai/artifact/CkzSVcigf7BRKSNiiMt7FZ · crematorio https://claude.ai/artifact/VcE3kif96fviqM9PMfb8X1

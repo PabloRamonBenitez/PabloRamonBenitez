@@ -1,0 +1,372 @@
+{
+ "edificio": "Narkomfin building",
+ "wikidata": "Q671311",
+ "idiomas": [
+  "ru",
+  "en"
+ ],
+ "nombres": {
+  "ru": [
+   "Дом Наркомфина"
+  ],
+  "en": [
+   "Narkomfin building",
+   "Narkomfin Building"
+  ]
+ },
+ "candidatas": 428,
+ "con_miniatura": 418,
+ "utiles_ordenadas": 188,
+ "por_fuente": {
+  "commons": 81,
+  "pastvu": 23,
+  "articulo": 67,
+  "flickr": 17
+ },
+ "por_triaje": {
+  "fachada": 89,
+  "aerea": 61,
+  "maqueta_render": 11,
+  "detalle": 27
+ },
+ "tipo_info_top40": {
+  "archivo_bn": 6,
+  "maqueta": 3,
+  "obra": 6,
+  "plano_dibujo": 2,
+  "lateral_trasera": 14,
+  "frontal_calle": 5,
+  "cenital": 1,
+  "detalle": 1,
+  "interior": 1,
+  "aerea": 1
+ },
+ "tipo_info_pertinentes": {
+  "archivo_bn": 19,
+  "maqueta": 4,
+  "obra": 11,
+  "plano_dibujo": 3,
+  "lateral_trasera": 60,
+  "frontal_calle": 38,
+  "cenital": 1,
+  "detalle": 20,
+  "interior": 31,
+  "aerea": 1
+ },
+ "vistas": {
+  "grupos_total": 48,
+  "pertinentes": 188,
+  "grupos_en_top": 32,
+  "pertinentes_en_top": 40,
+  "max_por_grupo_en_top": 4
+ },
+ "por_pertinencia": {
+  "1.0": 188
+ },
+ "por_idioma_rendimiento": {
+  "ru": [
+   0,
+   5
+  ],
+  "en": [
+   0,
+   6
+  ]
+ },
+ "top20": [
+  {
+   "puntos": 0.72,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "File:Robert Byron 1930s Narkomfin building (Architect M. Ginzburg).png",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 1930,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Robert_Byron_1930s_Narkomfin_building_(Architect_M._Ginzburg).png",
+   "licencia": "Public domain"
+  },
+  {
+   "puntos": 0.4768,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "Строительство дома Наркомфина",
+   "fuente": "pastvu",
+   "triaje": "aerea",
+   "anio": 1930,
+   "sector": 0,
+   "pagina": "https://pastvu.com/p/2651",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.4291,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "Строительство дома Наркомфина. Кладка стен из бетонитовых камней Прохорова",
+   "fuente": "pastvu",
+   "triaje": "maqueta_render",
+   "anio": 1928,
+   "sector": null,
+   "pagina": "https://pastvu.com/p/1814332",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.405,
+   "pertinencia": 1.0,
+   "tipo_info": "plano_dibujo",
+   "titulo": "Moisei Ginzburg&#8217;s constructivist masterpiece: Narkomfin during the 1930s &",
+   "fuente": "articulo",
+   "triaje": "maqueta_render",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://thecharnelhouse.org/2015/07/19/moisei-ginzburgs-constructivist-masterpiece-narkomfin-during-the-1930s/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.3927,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "Дом Наркомфина",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1930,
+   "sector": 2,
+   "pagina": "https://pastvu.com/p/2529697",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.276,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Moscow, Narkomfin building in May 2021 01.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2021,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Moscow,_Narkomfin_building_in_May_2021_01.jpg",
+   "licencia": "CC0"
+  },
+  {
+   "puntos": 0.2592,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Moscow, Novinsky Boulevard 28-35 (21237233482).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2015,
+   "sector": 1,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Moscow,_Novinsky_Boulevard_28-35_(21237233482).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.2349,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "fuente": "articulo",
+   "triaje": "maqueta_render",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.2332,
+   "pertinencia": 1.0,
+   "tipo_info": "cenital",
+   "titulo": "Архнадзор &raquo; Архив  &raquo; Дом Наркомфина. Жизненные коллизии",
+   "fuente": "articulo",
+   "triaje": "maqueta_render",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://archnadzor.ru/?p=833",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.22,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "Коммунальный блок дома Наркомфина",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1931,
+   "sector": 3,
+   "pagina": "https://pastvu.com/p/317085",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.2191,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "Афиша Город: «Относиться к Наркомфину как к собственной даче самонадеянно»: отве",
+   "fuente": "articulo",
+   "triaje": "detalle",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://gorod.afisha.ru/architecture/otnositsya-k-narkomfinu-kak-k-sobstvennoy-dache-samonadeyanno-otvet-senatorovu/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.2112,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "File:Narkonfin-apartments-moscow-russia-architects-ginsburg-m-milinis-i-1928-192",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 1930,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Narkonfin-apartments-moscow-russia-architects-ginsburg-m-milinis-i-1928-1929-photograph-photographer-robert-byron3.png",
+   "licencia": "Public domain"
+  },
+  {
+   "puntos": 0.1951,
+   "pertinencia": 1.0,
+   "tipo_info": "interior",
+   "titulo": "File:Inside the Narkomfin building designed by Moisei Ginzburg in 1928.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Inside_the_Narkomfin_building_designed_by_Moisei_Ginzburg_in_1928.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.1911,
+   "pertinencia": 1.0,
+   "tipo_info": "plano_dibujo",
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1879,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Embassy of the United States, Moscow 2015-11 1448726040.webp",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2015,
+   "sector": 7,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Embassy_of_the_United_States,_Moscow_2015-11_1448726040.webp",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "puntos": 0.1841,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "Архнадзор &raquo; Архив  &raquo; Дом Наркомфина. Жизненные коллизии",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://archnadzor.ru/?p=833",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1676,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Moisei Ginzburg&#8217;s constructivist masterpiece: Narkomfin during the 1930s &",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://thecharnelhouse.org/2015/07/19/moisei-ginzburgs-constructivist-masterpiece-narkomfin-during-the-1930s/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1533,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Moscow, Narkomfin building laundry in May 2021 02.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2021,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Moscow,_Narkomfin_building_laundry_in_May_2021_02.jpg",
+   "licencia": "CC0"
+  },
+  {
+   "puntos": 0.1378,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Дом Наркомфина, панорама.jpeg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2013,
+   "sector": 4,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC_%D0%9D%D0%B0%D1%80%D0%BA%D0%BE%D0%BC%D1%84%D0%B8%D0%BD%D0%B0,_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.jpeg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.1335,
+   "pertinencia": 1.0,
+   "tipo_info": "aerea",
+   "titulo": "_QWZ5850 | tags: narkomfin architecture moscow москва roof",
+   "fuente": "flickr",
+   "triaje": "fachada",
+   "anio": 2020,
+   "sector": null,
+   "pagina": "https://www.flickr.com/photos/qwz/50430579183/",
+   "licencia": "Flickr (ver página)"
+  }
+ ],
+ "dudosas_aparte": 83,
+ "revision_manual": [],
+ "resultados_por_fuente_brutos": {
+  "pastvu": 30,
+  "commons_categoria «Narkomfin Building»": 51,
+  "commons_cerca 400 m": 200,
+  "flickr наркомфина,москва": 0,
+  "flickr наркомфина,moscow": 0,
+  "flickr наркомфин,москва": 1,
+  "flickr наркомфин,moscow": 0,
+  "flickr narkomfin,москва": 20,
+  "flickr narkomfin,moscow": 20,
+  "articulos": 332,
+  "commons_busca": 254,
+  "openverse": 0
+ },
+ "web": {
+  "brutos": 0,
+  "relevantes": 0
+ },
+ "hosts_bloqueados": {
+  "api.openverse.org": "429, retry-after 90 s ({\"detail\":\"Request was throttled. Expected available in 90 seconds.\"})",
+  "upload.wikimedia.org": "429, retry-after 600 s (<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Wikimedia Error</title>\n<style>\n* { m)"
+ },
+ "fallos": {
+  "archi.ru": 1,
+  "millionai3.nichost.ru": 1,
+  "mk.ru": 1,
+  "mos.memo.ru": 1,
+  "retromap.ru": 2,
+  "rosswolfe.wordpress.com": 1,
+  "wmf.org": 1,
+  "www.artandarchitecture.org.uk": 3,
+  "www.maps-moscow.com": 3,
+  "www.narkomfin.net": 1,
+  "www.pro-n.ru": 1,
+  "www.theguardian.com": 1,
+  "www.urbipedia.org": 1,
+  "api.openverse.org": 6,
+  "upload.wikimedia.org": 4
+ },
+ "sectores": {
+  "null": 108,
+  "0": 7,
+  "2": 8,
+  "1": 35,
+  "3": 15,
+  "7": 4,
+  "4": 10,
+  "6": 1
+ },
+ "por_idioma_utiles": {
+  "-": 188
+ }
+}

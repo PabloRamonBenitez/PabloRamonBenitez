@@ -1,0 +1,356 @@
+{
+ "edificio": "Hotel Panorama Štrbské Pleso",
+ "wikidata": "Q123571233",
+ "idiomas": [
+  "sk",
+  "en"
+ ],
+ "nombres": {
+  "sk": [
+   "Hotel Panorama"
+  ],
+  "en": [
+   "Hotel Panorama"
+  ]
+ },
+ "candidatas": 647,
+ "con_miniatura": 600,
+ "utiles_ordenadas": 92,
+ "por_fuente": {
+  "commons": 39,
+  "pastvu": 11,
+  "articulo": 42
+ },
+ "por_triaje": {
+  "aerea": 47,
+  "fachada": 39,
+  "detalle": 6
+ },
+ "tipo_info_top40": {
+  "aerea": 2,
+  "lateral_trasera": 17,
+  "obra": 4,
+  "archivo_bn": 5,
+  "frontal_calle": 4,
+  "maqueta": 3,
+  "detalle": 2,
+  "plano_dibujo": 3
+ },
+ "tipo_info_pertinentes": {
+  "aerea": 2,
+  "lateral_trasera": 42,
+  "obra": 5,
+  "archivo_bn": 12,
+  "frontal_calle": 12,
+  "maqueta": 4,
+  "detalle": 11,
+  "plano_dibujo": 3,
+  "interior": 1
+ },
+ "vistas": {
+  "grupos_total": 38,
+  "pertinentes": 92,
+  "grupos_en_top": 29,
+  "pertinentes_en_top": 40,
+  "max_por_grupo_en_top": 3
+ },
+ "por_pertinencia": {
+  "1.0": 92
+ },
+ "por_idioma_rendimiento": {
+  "sk": [
+   51,
+   4
+  ],
+  "en": [
+   122,
+   4
+  ]
+ },
+ "top20": [
+  {
+   "puntos": 0.81,
+   "pertinencia": 1.0,
+   "tipo_info": "aerea",
+   "titulo": "File:Štrbské Pleso Aerial 2018 1.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2018,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%C5%A0trbsk%C3%A9_Pleso_Aerial_2018_1.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.81,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Štrbské Pleso Hotel Panorama 2022.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2022,
+   "sector": 1,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%C5%A0trbsk%C3%A9_Pleso_Hotel_Panorama_2022.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.729,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:Štrbské Pleso15Slovakia1.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2015,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%C5%A0trbsk%C3%A9_Pleso15Slovakia1.JPG",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.648,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "File:Háttérben a Panorama Hotel. Fortepan 61316.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 1971,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:H%C3%A1tt%C3%A9rben_a_Panorama_Hotel._Fortepan_61316.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.5832,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:StrbskePleso11Slovakia9.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2011,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:StrbskePleso11Slovakia9.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.5589,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Slovakia High Tatras Sb61.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2008,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Slovakia_High_Tatras_Sb61.JPG",
+   "licencia": "CC BY 3.0"
+  },
+  {
+   "puntos": 0.4968,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "File:Bremerhaven, Atlantic Hotel Sail City -- 2024 -- 2145 (bw).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2024,
+   "sector": 6,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bremerhaven,_Atlantic_Hotel_Sail_City_--_2024_--_2145_(bw).jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.4768,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "Štrbské Pleso",
+   "fuente": "pastvu",
+   "triaje": "aerea",
+   "anio": 1977,
+   "sector": 4,
+   "pagina": "https://pastvu.com/p/1944998",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.4192,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:Štrbské Pleso, Slovakia - Building of the train station.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2023,
+   "sector": 1,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%C5%A0trbsk%C3%A9_Pleso,_Slovakia_-_Building_of_the_train_station.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.405,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "File:Panorama Hotel. Fortepan 61319.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 1971,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Panorama_Hotel._Fortepan_61319.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.4044,
+   "pertinencia": 1.0,
+   "tipo_info": "plano_dibujo",
+   "titulo": "Hotel Panorama | Architectuul",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://architectuul.com/architecture/hotel-panorama",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.3888,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Slovakia High Tatras Strbske Pleso 0379.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2006,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Slovakia_High_Tatras_Strbske_Pleso_0379.jpg",
+   "licencia": "CC BY 2.5"
+  },
+  {
+   "puntos": 0.3456,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "File:Panorama Hotel. Fortepan 60558.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 1972,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Panorama_Hotel._Fortepan_60558.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.3182,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://hotelpanorama.sk/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.3171,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Štrbské Pleso, dom liečebný II., 2020.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2018,
+   "sector": 6,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%C5%A0trbsk%C3%A9_Pleso,_dom_lie%C4%8Debn%C3%BD_II.,_2020.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.3159,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:Panorama Hotel. Fortepan 60090.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 1975,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Panorama_Hotel._Fortepan_60090.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.2914,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Štrbské Pleso 16Slovakia14.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2016,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%C5%A0trbsk%C3%A9_Pleso_16Slovakia14.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2883,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Štrbské pleso - panoramio - Draco QQQ (3).jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2016,
+   "sector": 7,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%C5%A0trbsk%C3%A9_pleso_-_panoramio_-_Draco_QQQ_(3).jpg",
+   "licencia": "CC BY 3.0"
+  },
+  {
+   "puntos": 0.236,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Restaurace a hotel Panorama, Štrbské pleso, srpen 2024.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2024,
+   "sector": 2,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Restaurace_a_hotel_Panorama,_%C5%A0trbsk%C3%A9_pleso,_srpen_2024.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2234,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:StrbskePleso10Slovakia44.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2010,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:StrbskePleso10Slovakia44.JPG",
+   "licencia": "CC BY-SA 3.0"
+  }
+ ],
+ "dudosas_aparte": 146,
+ "revision_manual": [],
+ "resultados_por_fuente_brutos": {
+  "pastvu": 30,
+  "commons_categoria «Hotel Panorama (Štrbské Pleso)»": 29,
+  "commons_cerca 400 m": 83,
+  "flickr panorama,štrba": 16,
+  "flickr panorama,strba": 1,
+  "articulos": 928,
+  "commons_busca": 255,
+  "openverse": 0
+ },
+ "web": {
+  "brutos": 0,
+  "relevantes": 0
+ },
+ "hosts_bloqueados": {
+  "api.openverse.org": "429, retry-after 30766 s ({\"detail\":\"Request was throttled. Expected available in 30766 seconds.\"})",
+  "upload.wikimedia.org": "429, retry-after 600 s (<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Wikimedia Error</title>\n<style>\n* { m)"
+ },
+ "fallos": {
+  "architektura-urbanizmus.sk": 1,
+  "autority.snk.sk": 2,
+  "spectator.sme.sk": 1,
+  "hotelce.com": 1,
+  "www.tripadvisor.ie": 1,
+  "api.openverse.org": 6,
+  "upload.wikimedia.org": 4
+ },
+ "sectores": {
+  "null": 66,
+  "1": 8,
+  "6": 8,
+  "4": 1,
+  "7": 1,
+  "2": 4,
+  "3": 3,
+  "0": 1
+ },
+ "por_idioma_utiles": {
+  "-": 85,
+  "en": 5,
+  "sk": 2
+ }
+}

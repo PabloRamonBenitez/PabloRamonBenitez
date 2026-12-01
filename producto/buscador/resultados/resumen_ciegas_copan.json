@@ -1,0 +1,376 @@
+{
+ "edificio": "Edifício Copan",
+ "wikidata": "Q632566",
+ "idiomas": [
+  "pt",
+  "en"
+ ],
+ "nombres": {
+  "pt": [
+   "Edifício Copan",
+   "Copan"
+  ],
+  "en": [
+   "Edifício Copan",
+   "Copan Building",
+   "Edificio Copan"
+  ]
+ },
+ "candidatas": 544,
+ "con_miniatura": 490,
+ "utiles_ordenadas": 225,
+ "por_fuente": {
+  "articulo": 18,
+  "pastvu": 3,
+  "commons": 191,
+  "flickr": 13
+ },
+ "por_triaje": {
+  "fachada": 70,
+  "detalle": 83,
+  "aerea": 71,
+  "maqueta_render": 1
+ },
+ "tipo_info_top40": {
+  "obra": 8,
+  "archivo_bn": 2,
+  "aerea": 7,
+  "maqueta": 3,
+  "frontal_calle": 7,
+  "cenital": 7,
+  "lateral_trasera": 4,
+  "detalle": 2
+ },
+ "tipo_info_pertinentes": {
+  "obra": 21,
+  "archivo_bn": 9,
+  "aerea": 28,
+  "maqueta": 4,
+  "frontal_calle": 65,
+  "cenital": 44,
+  "lateral_trasera": 16,
+  "detalle": 34,
+  "interior": 4
+ },
+ "vistas": {
+  "grupos_total": 53,
+  "pertinentes": 225,
+  "grupos_en_top": 31,
+  "pertinentes_en_top": 40,
+  "max_por_grupo_en_top": 4
+ },
+ "por_pertinencia": {
+  "1.0": 225
+ },
+ "por_idioma_rendimiento": {
+  "pt": [
+   25,
+   10
+  ],
+  "en": [
+   52,
+   11
+  ]
+ },
+ "top20": [
+  {
+   "puntos": 0.405,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "Edifício Copan &#8211; Metros nada quadrados",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://www.copansp.com.br/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.3814,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Sao Paulo street Anyangabau",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1948,
+   "sector": 2,
+   "pagina": "https://pastvu.com/p/554463",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.36,
+   "pertinencia": 1.0,
+   "tipo_info": "aerea",
+   "titulo": "File:Edifício Copan, São Paulo, Brazil (Unsplash).jpg",
+   "fuente": "commons",
+   "triaje": "detalle",
+   "anio": 2017,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_Copan,_S%C3%A3o_Paulo,_Brazil_(Unsplash).jpg",
+   "licencia": "CC0"
+  },
+  {
+   "puntos": 0.3516,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "File:ROGERIO CASSIMIRO Copan SAO PAULO SP (39780565480).jpg",
+   "fuente": "commons",
+   "triaje": "detalle",
+   "anio": 2018,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:ROGERIO_CASSIMIRO_Copan_SAO_PAULO_SP_(39780565480).jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "puntos": 0.3246,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "Edifício Copan &#8211; Metros nada quadrados",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://www.copansp.com.br/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.324,
+   "pertinencia": 1.0,
+   "tipo_info": "cenital",
+   "titulo": "File:Centro SP2.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2011,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Centro_SP2.jpg",
+   "licencia": "CC BY-SA 2.0"
+  },
+  {
+   "puntos": 0.2916,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Sao Paulo Italia Building.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2013,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Sao_Paulo_Italia_Building.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.2484,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "File:Edifício COPAN - panoramio.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2010,
+   "sector": 1,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_COPAN_-_panoramio.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.2484,
+   "pertinencia": 1.0,
+   "tipo_info": "aerea",
+   "titulo": "File:Igreja Nossa Senhora da Consolação - panoramio.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2010,
+   "sector": 0,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_Nossa_Senhora_da_Consola%C3%A7%C3%A3o_-_panoramio.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.2279,
+   "pertinencia": 1.0,
+   "tipo_info": "cenital",
+   "titulo": "File:República, São Paulo - SP, Brazil - panoramio (15).jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2016,
+   "sector": 6,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rep%C3%BAblica,_S%C3%A3o_Paulo_-_SP,_Brazil_-_panoramio_(15).jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.2236,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:COPAN 4.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2014,
+   "sector": 5,
+   "pagina": "https://commons.wikimedia.org/wiki/File:COPAN_4.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2184,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "Avenida Nove de Julho",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1974,
+   "sector": 4,
+   "pagina": "https://pastvu.com/p/2143715",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.1987,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:A 50 m (7483018678).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2012,
+   "sector": 7,
+   "pagina": "https://commons.wikimedia.org/wiki/File:A_50_m_(7483018678).jpg",
+   "licencia": "CC BY-SA 2.0"
+  },
+  {
+   "puntos": 0.1987,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "File:Consolação (2841585176).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2008,
+   "sector": 3,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Consola%C3%A7%C3%A3o_(2841585176).jpg",
+   "licencia": "CC BY-SA 2.0"
+  },
+  {
+   "puntos": 0.1703,
+   "pertinencia": 1.0,
+   "tipo_info": "cenital",
+   "titulo": "File:Werner Haberkorn - Vista aérea do Vale do Anhangabaú. São Paulo-SP 3.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2018,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Werner_Haberkorn_-_Vista_a%C3%A9rea_do_Vale_do_Anhangaba%C3%BA._S%C3%A3o_Paulo-SP_3.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "puntos": 0.162,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "File:Copan 1 2007 (46606540425).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2007,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Copan_1_2007_(46606540425).jpg",
+   "licencia": "CC BY-SA 2.0"
+  },
+  {
+   "puntos": 0.1575,
+   "pertinencia": 1.0,
+   "tipo_info": "aerea",
+   "titulo": "File:COPAN 3.jpg",
+   "fuente": "commons",
+   "triaje": "detalle",
+   "anio": 2015,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:COPAN_3.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.1555,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:Escadaria do Copan.jpg",
+   "fuente": "commons",
+   "triaje": "detalle",
+   "anio": 2016,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Escadaria_do_Copan.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.1463,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "Edificio Copan -\n                The Skyscraper Center",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://www.skyscrapercenter.com/building/wd/13949",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1355,
+   "pertinencia": 1.0,
+   "tipo_info": "cenital",
+   "titulo": "Edificio Copan -\n                The Skyscraper Center",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://www.skyscrapercenter.com/building/wd/13949",
+   "licencia": "ver página"
+  }
+ ],
+ "dudosas_aparte": 65,
+ "revision_manual": [],
+ "resultados_por_fuente_brutos": {
+  "pastvu": 27,
+  "commons_categoria «Edifício Copan»": 137,
+  "commons_cerca 400 m": 200,
+  "flickr copan,sãopaulo": 20,
+  "flickr copan,saopaulo": 20,
+  "articulos": 165,
+  "commons_busca": 523,
+  "openverse": 0
+ },
+ "web": {
+  "brutos": 0,
+  "relevantes": 0
+ },
+ "hosts_bloqueados": {
+  "api.openverse.org": "429, retry-after 29857 s ({\"detail\":\"Request was throttled. Expected available in 29857 seconds.\"})",
+  "upload.wikimedia.org": "429, retry-after 600 s (<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Wikimedia Error</title>\n<style>\n* { m)"
+ },
+ "fallos": {
+  "archive.is": 1,
+  "arquiteturaurbanismotodos.org.br": 1,
+  "cidadedesaopaulo.com": 1,
+  "en.structurae.de": 1,
+  "g1.globo.com": 3,
+  "id.loc.gov": 1,
+  "lccn.loc.gov": 1,
+  "noticias.uol.com.br": 1,
+  "oglobo.globo.com": 1,
+  "olduli.nli.org.il": 1,
+  "sampacentro.terra.com.br": 1,
+  "viaf.org": 1,
+  "www.aprenda450anos.com.br": 2,
+  "www.au.pini.com.br": 1,
+  "www.cidadedesaopaulo.com": 1,
+  "www.ebc.com.br": 1,
+  "www.guiadasemana.com.br": 1,
+  "www.vivaocentro.org.br": 1,
+  "archive.today": 1,
+  "api.openverse.org": 6,
+  "upload.wikimedia.org": 4
+ },
+ "sectores": {
+  "null": 95,
+  "2": 23,
+  "1": 26,
+  "0": 34,
+  "6": 15,
+  "5": 6,
+  "4": 3,
+  "7": 13,
+  "3": 10
+ },
+ "por_idioma_utiles": {
+  "-": 219,
+  "en": 3,
+  "pt": 3
+ }
+}

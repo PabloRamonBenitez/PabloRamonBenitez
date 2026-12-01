@@ -6,7 +6,7 @@ CACHE = os.environ.get("CURADOR_CACHE", os.path.expanduser("~/.cache/curador"))
 FALLOS = []
 
 
-def get(url, params=None, json_out=True, cache=True, timeout=45, intentos=4, method="GET", data=None, headers=None):
+def get(url, params=None, json_out=True, cache=True, timeout=45, intentos=6, method="GET", data=None, headers=None):
     key = hashlib.sha256(json.dumps([method, url, params, data], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     path = os.path.join(CACHE, key[:2], key)
     if cache and os.path.exists(path):
@@ -18,7 +18,7 @@ def get(url, params=None, json_out=True, cache=True, timeout=45, intentos=4, met
             if r.status_code in (429, 503):
                 ra = r.headers.get("retry-after"); err = f"{r.status_code}"
                 if ra and ra.isdigit() and int(ra) > 60: break
-                time.sleep(3 * (i + 1)); continue
+                time.sleep(min(60, max(int(ra) + 1 if ra and ra.isdigit() else 0, 3 * (i + 1)))); continue
             r.raise_for_status()
             if cache:
                 os.makedirs(os.path.dirname(path), exist_ok=True); open(path, "wb").write(r.content)

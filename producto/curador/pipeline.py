@@ -52,7 +52,8 @@ def curar(nombre, ciudad, salida, epoca=None, max_iter=3, objetivo=(30, 50)):
         if not b.p18 and b.wikidata_id:
             e = G._wd(b.wikidata_id); b.p18 = [v for v in G._claims(e, "P18") if isinstance(v, str)]
         if b.p18 and not any(c.query == "wikidata:P18" for c in cands):
-            raiz = C._commons_info(["File:" + f for f in b.p18], "wikidata:P18"); cands = raiz + cands; _log(salida, f"   raíz P18 añadida: {b.p18}")
+            raiz = C._commons_info(["File:" + f for f in b.p18], "wikidata:P18"); cands = raiz + cands
+            _log(salida, f"   raíz P18 añadida: {b.p18}" if raiz else f"   AVISO: la raíz P18 {b.p18} no se pudo descargar ({http.FALLOS[-1:]}); sin raíz no hay verificación")
     else:
         fase = "inicio"; b = G.resolve(nombre, ciudad, epoca)
         _log(salida, f"[1] {b.name} → {b.wikidata_id}, {b.country}, régimen {b.regime}, estado {b.building_status}, idiomas {b.languages}, radio {b.radius_m:.0f} m, calles en {len(b.streets_by_sector)} sectores")

@@ -283,12 +283,28 @@ class Agente:
     DESDE = re.compile(r"\b(desde|view from|views from|seen from|vista desde|вид с|вид із|pohľad z|pohled z|widok z|blick vom|vue depuis)\b", re.I)
     TIPOS_PROYECTO = ("maqueta", "plano_dibujo", "obra", "archivo_bn", "aerea", "cenital")
 
+    CIUDAD = ["a wide panoramic view over a city skyline with many buildings, seen from a high rooftop or window",
+              "a view of a city from above, with dozens of buildings and no single main building", "a cloudy sky over a distant city"]
+    EDIF = ["a photo of one building, the building fills most of the picture", "an aerial photo of a single building and its surroundings",
+            "a close-up of a building facade", "an old black and white photo of a building"]
+
+    def panoramicas(self, con):
+        """P(panorámica de ciudad sin edificio principal), CLIP sin entrenar. Solo se usa para QUITAR ANCLAS: la categoría del Copan
+        tiene decenas de vistas desde la azotea que se parecen entre sí y hacían pasar cualquier panorámica (AUC 0,70 → 0,80 sin ellas).
+        No se usa para descartar candidatas: tiraría también aéreas buenas (12–16 % de las propias en Torres Blancas y Copan)."""
+        import torch
+        M = self.T._modelo()
+        with torch.no_grad():
+            t = self.T._vec(M["m"].get_text_features(**M["p"](text=self.CIUDAD + self.EDIF, return_tensors="pt", padding=True))); t = (t / t.norm(dim=-1, keepdim=True)).numpy()
+        for c in con:
+            s = 100 * t @ c["_emb"]; p = np.exp(s - s.max()); p /= p.sum(); c["p_panoramica"] = round(float(p[:len(self.CIUDAD)].sum()), 3)
+
     def pertinencia(self):
         """¿La foto es DEL edificio?  (reescrita tras la prueba a ciegas en 4 edificios, 01/12/2026)
         Anclas = categoría de Commons del edificio + PastVu con el nombre en el título, MENOS las vistas «desde» el edificio
         (la categoría del Copan tiene «São Paulo desde Copan»: no se ve el edificio).
         Parecido = media de los 3 mayores parecidos DINOv2 con las anclas (una calle se parece a UNA foto; el edificio, a varias).
-        Umbral RELATIVO a cada edificio: percentil 10 del parecido de las propias anclas entre sí (sin contarse a sí mismas).
+        Umbral RELATIVO a cada edificio: percentil 20 del parecido de las propias anclas entre sí (sin contarse a sí mismas).
         Las anclas también pasan la prueba: la categoría trae la estación de Štrbské Pleso, nubes del Tatra…
           >= umbral → 1;  umbral−0,10 … umbral → 0,5 (dudosa, aparte);  por debajo → 0,1.
         Información de proyecto (maqueta, plano, obra, archivo, aérea) de una página que nombra el edificio y >= 600 px que no alcanza
@@ -296,8 +312,9 @@ class Agente:
         claves = set(self.claves())
         con = [c for c in self.cands.values() if "_dino" in c]
         titulo = lambda c: F.nombra(c.get("titulo") or "", claves)
+        self.panoramicas(con)
         anclas = [c for c in con if (c.get("consulta", "").startswith("categoría") or (c["fuente"] == "pastvu" and titulo(c)))
-                  and not self.DESDE.search(c.get("titulo") or "")]
+                  and not self.DESDE.search(c.get("titulo") or "") and c["p_panoramica"] <= 0.5]
         self.por_verificar = []
         if len(anclas) < 4:
             self.nota(f"[pertinencia] solo {len(anclas)} anclas: no se puede verificar por imagen; todo queda como dudoso")
@@ -309,14 +326,14 @@ class Agente:
             if id(c) in pos: s[pos[id(c)]] = -1
             return float(np.sort(s)[::-1][:3].mean())
         for c in con: c["sim_anclas"] = round(top3(c), 3)
-        u = float(np.percentile([c["sim_anclas"] for c in anclas], 10)); self.umbral = round(u, 3)
+        u = float(np.percentile([c["sim_anclas"] for c in anclas], 20)); self.umbral = round(u, 3)
         for c in con:
             s = c["sim_anclas"]; c["pertinencia"] = 1.0 if s >= u else (0.5 if s >= u - 0.10 else 0.1)
             grande = max(c.get("ancho") or 0, c.get("alto") or 0) >= 600
             if c["pertinencia"] < 1 and c["fuente"] == "articulo" and titulo(c) and grande and c.get("tipo_info") in self.TIPOS_PROYECTO and s >= u - 0.30:
                 c["por_verificar"] = True; self.por_verificar.append(c)
         fuera = [c for c in anclas if c["pertinencia"] < 1]
-        self.nota(f"[pertinencia] claves {sorted(claves)}; {len(anclas)} anclas (sin vistas «desde»); umbral DINOv2 {u:.3f} (p10 de las anclas); "
+        self.nota(f"[pertinencia] claves {sorted(claves)}; {len(anclas)} anclas (sin vistas «desde»); umbral DINOv2 {u:.3f} (p20 de las anclas); "
                   f"{len(fuera)} anclas no lo pasan: {[(c.get('titulo') or '')[:40] for c in fuera][:12]}")
         self.nota(f"[pertinencia] {dict(collections.Counter(c['pertinencia'] for c in con))}; por verificar (proyecto en páginas dedicadas): {len(self.por_verificar)}")
 

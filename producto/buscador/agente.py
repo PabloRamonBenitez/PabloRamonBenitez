@@ -13,8 +13,10 @@ import fuentes as F
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, "..", "triaje"))
 IDIOMAS_PAIS = {"ua": ["uk", "ru", "en"], "ru": ["ru", "en"], "by": ["be", "ru", "en"], "es": ["es", "en"], "fr": ["fr", "en"], "de": ["de", "en"], "it": ["it", "en"], "pl": ["pl", "en"]}
-EXTRA = {"uk": ["фото", "архітектура", "історія"], "ru": ["фото", "архитектура", "1980-е"], "en": ["photo", "architecture", "brutalism", "soviet modernism"],
-         "es": ["foto", "arquitectura"]}
+EXTRA = {"uk": ["фото", "архітектура", "історія"], "ru": ["фото", "архитектура", "история"], "en": ["photo", "architecture", "history"],
+         "es": ["foto", "arquitectura", "historia"], "pt": ["foto", "arquitetura", "história"], "fr": ["photo", "architecture", "histoire"],
+         "de": ["Foto", "Architektur", "Geschichte"], "it": ["foto", "architettura", "storia"], "pl": ["zdjęcie", "architektura", "historia"],
+         "sk": ["foto", "architektúra", "história"], "cs": ["foto", "architektura", "historie"]}
 PESO_FUENTE = {"articulo": 0.9, "pastvu": 1.0, "commons": 0.9, "openverse": 0.8, "flickr": 0.8, "web": 0.55}
 PESO_TIPO = {"archivo_bn": 0.8, "maqueta": 1.0, "aerea": 1.0, "cenital": 1.0, "lateral_trasera": 1.0, "obra": 0.9, "plano_dibujo": 0.9, "frontal_calle": 0.8, "detalle": 0.5, "interior": 0.3}
 PESO_TRIAJE = {"fachada": 1.0, "aerea": 0.9, "plano_dibujo": 0.8, "detalle": 0.55, "maqueta_render": 0.5, "mapa_satelite": 0.35, "irrelevante": 0.0}
@@ -44,38 +46,75 @@ class Agente:
 
     # ---------------- identidad y criterio 1: idiomas
     def identidad(self):
+        """Solo hace falta `nombre` en la configuración (y, opcional, lat/lon o wikidata). Todo lo demás se deduce:
+        Wikidata (por OSM o por búsqueda) → país → lenguas oficiales + inglés; nombres y alias en esas lenguas; ciudad (P131);
+        época (inauguración/construcción); ruso si es ex-URSS y anterior a 1992."""
         c = self.cfg; n = F.nominatim(c["nombre"]); self.osm = n or {}
-        qid = c.get("wikidata") or (n or {}).get("extratags", {}).get("wikidata")
+        la0 = float(c["lat"]) if c.get("lat") else (float(n["lat"]) if n else None); lo0 = float(c["lon"]) if c.get("lon") else (float(n["lon"]) if n else None)
+        qid = c.get("wikidata") or (n or {}).get("extratags", {}).get("wikidata") or F.wikidata_buscar(c["nombre"], la0, lo0)
         self.wd = F.wikidata(qid) if qid else {}
-        self.lat = float(c.get("lat") or self.wd.get("lat") or n["lat"]); self.lon = float(c.get("lon") or self.wd.get("lon") or n["lon"])
+        self.lat = float(c.get("lat") or self.wd.get("lat") or la0); self.lon = float(c.get("lon") or self.wd.get("lon") or lo0)
         pais = ((n or {}).get("address", {}) or {}).get("country_code") or c.get("pais", "")
-        if not pais and n: pais = "ua" if "Україна" in n.get("display_name", "") else ""
-        idi = list(dict.fromkeys(c.get("idiomas") or IDIOMAS_PAIS.get(pais, ["en"])))
+        idi = list(c.get("idiomas") or [])
+        if not idi and self.wd.get("pais_qid"):
+            try:   # como mucho 2 lenguas del país: las que tienen artículo sobre el edificio; códigos de 2 letras primero
+                lp = sorted(F.lenguas_pais(self.wd["pais_qid"]), key=lambda x: len(x) != 2)
+                art = set(F.articulos_por_lengua(self.wd["qid"])); con = [x for x in lp if x in art]
+                idi = (con or lp[:1])[:2]
+            except Exception as e: self.nota("  (lenguas del país:", e, ")")
+        if not idi: idi = IDIOMAS_PAIS.get(pais, [])
+        idi = list(dict.fromkeys(idi + ["en"]))
         anio = self.wd.get("anio") or c.get("anio")
-        if anio and anio < 1992 and pais in ("ua", "by", "kz", "ge", "am", "az", "lt", "lv", "ee", "md") and "ru" not in idi: idi.insert(1, "ru")   # época soviética
+        if (not anio or anio < 1992) and pais in ("ua", "by", "kz", "ge", "am", "az", "lt", "lv", "ee", "md", "uz", "kg", "tj", "tm") and "ru" not in idi: idi.insert(1, "ru")
         self.idiomas = idi
+        if not c.get("epoca_objetivo") and anio: c["epoca_objetivo"] = [anio - 5, anio + 10]
+        if not c.get("ciudad") and self.wd.get("lugar_qid"):
+            try: c["ciudad"] = F.etiquetas(F.ciudad_qid(self.wd["lugar_qid"]), idi)
+            except Exception: pass
+        if not c.get("ciudad") and n: c["ciudad"] = {l: (n.get("address", {}) or {}).get("city", "") for l in idi}
         nombres = collections.defaultdict(list)
         for l in idi:
             for v in [self.wd.get("etiquetas", {}).get(l)] + self.wd.get("alias", {}).get(l, []) + [(n or {}).get("namedetails", {}).get(f"name:{l}")]:
                 if v and v not in nombres[l]: nombres[l].append(v)
             for v in c.get("nombres_extra", {}).get(l, []):
                 if v not in nombres[l]: nombres[l].append(v)
+        if not any(nombres.values()): nombres["en"].append(c["nombre"])
         self.nombres = dict(nombres)
-        self.arq = self.wd.get("arquitectos", [])
-        self.nota(f"[identidad] {c['nombre']} → Wikidata {qid}, ({self.lat:.5f}, {self.lon:.5f}), país {pais}, año {anio}")
-        self.nota(f"[criterio 1: idiomas] {idi} (país + época); nombres: {json.dumps(self.nombres, ensure_ascii=False)}; arquitectos: {self.arq}")
+        self.arq = [{l: a[l] for l in idi if l in a} for a in self.wd.get("arquitectos", [])]
+        self.nota(f"[identidad] {c['nombre']} → Wikidata {qid}, ({self.lat:.5f}, {self.lon:.5f}), país {pais}, año {anio}, ciudad {c.get('ciudad')}")
+        self.nota(f"[criterio 1: idiomas] {idi} (lenguas oficiales del país + inglés); nombres: {json.dumps(self.nombres, ensure_ascii=False)}; arquitectos: {self.arq}")
+
+    def nombres_propios(self):
+        """Nombre propio de cada nombre: sin puntuación ni palabras de tipo (hotel, edificio, дом…) ni la ciudad. Frases, no palabras sueltas."""
+        import re
+        tipo = F.TIPOS_EDIFICIO | {re.sub(r"\W+", " ", v.lower()).strip() for v in self.cfg.get("ciudad", {}).values() if v}
+        out = []
+        for l in self.nombres.values():
+            for v in l:
+                t = [w for w in re.findall(r"\w+", v.lower()) if w not in tipo and len(w) >= 3]
+                f = " ".join(t)
+                if len(f) >= 4 and f not in out: out.append(f)
+                # lenguas que declinan (ru, uk, pl, sk, cs…): raíz sin la vocal final («наркомфина» → «наркомфин»); se compara como prefijo
+                if t and re.search(r"[а-яіїєґ]", f) or any(ch in f for ch in "ąęłńśźżčšžťďľĺŕ"):
+                    r_ = re.sub(r"[аяыиуюеоьйaeiouy]$", "", f)
+                    if len(r_) >= 4 and r_ not in out: out.append(r_)
+        return out
 
     def claves(self):
-        import re
-        k = {t.lower() for l in self.nombres.values() for v in l for t in re.findall(r"\w+", v) if len(t) >= 5 and t.lower() not in F.GENERICAS}
-        return sorted(k | {t.lower() for t in self.cfg.get("claves_titulo", [])})
+        """Claves para reconocer el edificio en títulos y páginas: el nombre propio completo como frase (antes: palabras sueltas,
+        y en «Torres Blancas» o «Hotel Panorama» la palabra sola coincide con cualquier cosa)."""
+        return sorted(set(self.nombres_propios()) | {t.lower() for t in self.cfg.get("claves_titulo", [])})
 
     def etiquetas_flickr(self):
         """Etiquetas de Flickr: cada palabra propia del nombre (todas las transliteraciones) con la ciudad, y pegada a «hotel»/«готель»…"""
         import re
-        propias = list(dict.fromkeys(t.lower() for l in self.nombres.values() for v in l for t in re.findall(r"\w+", v) if len(t) >= 4 and t.lower() not in F.GENERICAS))
+        np_ = self.nombres_propios()
+        propias = list(dict.fromkeys([f.replace(" ", "") for f in np_]))     # etiqueta de Flickr = nombre propio pegado («torresblancas»)
         propias += [t for t in self.cfg.get("etiquetas_flickr_extra", []) if t not in propias]
-        ciudades = list(dict.fromkeys(v.lower() for v in self.cfg.get("ciudad", {}).values())) + [c for c in self.cfg.get("ciudad_alias", []) if c]
+        import unicodedata
+        asc = lambda x: unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode()
+        ciudades = [re.sub(r"\W+", "", v.lower()) for v in self.cfg.get("ciudad", {}).values() if v] + list(self.cfg.get("ciudad_alias", []))
+        ciudades = list(dict.fromkeys([x for x in ciudades if x] + [asc(x) for x in ciudades if x and asc(x)]))
         tipo = self.cfg.get("tipo_flickr", [])
         out = [[p, c] for p in propias for c in ciudades] + [[t + p] for p in propias for t in tipo] + [[p + t] for p in propias for t in tipo]
         self.nota(f"  [flickr] {len(out)} consultas de etiquetas")
@@ -96,7 +135,7 @@ class Agente:
         if exurss or self.cfg.get("historico", True): p.insert(0, "pastvu")
         p.append("articulos")   # añadido 30/11: fuente de las imágenes con información distinta
         p.append("flickr")      # añadido tras la prueba: el canal público de Flickr sí tenía el Salyut
-        if self.cfg.get("web", True): p.append("web")
+        if self.cfg.get("web", False): p.append("web")     # por defecto NO: desde un servidor los motores devuelven resultados ajenos (ver RESULTADOS §1)
         self.nota(f"[criterio 2: fuentes] {p}  (PastVu {'sí' if 'pastvu' in p else 'no'}: ex-URSS/histórico; web: {'sí' if 'web' in p else 'no'})")
         return p
 
@@ -223,10 +262,9 @@ class Agente:
         """Añadido tras la primera ejecución del Salut: el radio de 400 m de Commons trae el barrio entero (Lavra, monumentos, actos)
         y la puntuación no lo distinguía. Anclas = título con el nombre del edificio o foto de su categoría de Commons.
         Resto: parecido CLIP con las anclas (máximo): > 0,80 → 1; 0,72–0,80 → 0,5; por debajo → 0,1."""
-        claves = {t.lower() for l in self.nombres.values() for v in l for t in __import__("re").findall(r"\w+", v) if len(t) >= 5 and t.lower() not in F.GENERICAS}
-        claves |= {t.lower() for t in self.cfg.get("claves_titulo", [])}
+        claves = set(self.claves())
         con = [c for c in self.cands.values() if "_emb" in c]
-        titulo = lambda c: any(k in (c.get("titulo") or "").lower() for k in claves)
+        titulo = lambda c: F.nombra(c.get("titulo") or "", claves)
         # anclas seguras: categoría de Commons del edificio y PastVu (situada a < 300 m) con el nombre en el título.
         # Un título con el nombre NO basta: en el crematorio «memory» metió 18 fotos de actos oficiales (2.ª iteración).
         anclas = [c for c in con if c.get("consulta", "").startswith("categoría") or (c["fuente"] == "pastvu" and titulo(c))]

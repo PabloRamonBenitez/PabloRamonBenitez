@@ -43,6 +43,12 @@ def ejecutar_revision(maqueta=MAQUETA, parches=None):
     return g, mags
 
 
+def tramos_tacon(P, L_L, fondo=10.0, corto=1.5):
+    """Tramos de menos de «corto» m del contorno P en los últimos «fondo» m del ala larga (y > L_L − fondo): un tacón en planta."""
+    P = [np.asarray(p, float) for p in P]; n = len(P)
+    return sum(1 for i in range(n) if max(P[i][1], P[(i + 1) % n][1]) > L_L - fondo and np.linalg.norm(P[(i + 1) % n] - P[i]) < corto)
+
+
 def magnitudes(g):
     """Valores del modelo que comprueban las decisiones cerradas de Pablo (ORDENES.md, grupo «Edificio»). Las definiciones son las de
     auditoria_planos.py, salvo D (esquina del testero), que se toma como en la revisión del 28/11: con el saliente de 0,60."""
@@ -58,8 +64,7 @@ def magnitudes(g):
     P = [np.array(p) for p in E.bloque_alto_poligono()]; A, B, C = P[0], P[1], P[2]; D = np.array([E.W_P, E.L_L + V["ESQ_D"]])
     # tacón: un quiebro corto del contorno P1 en los últimos 10 m del ala larga. El saliente de 0,60 del muro del testero (cota 36)
     # no está en P1 (el contorno termina en dos vértices a 90°), así que no cuenta: decisión de Pablo 01/12, «ala sin tacón en planta».
-    n1 = len(P1); tacon = sum(1 for i in range(n1) if max(P1[i][1], P1[(i + 1) % n1][1]) > E.L_L - 10
-                              and np.linalg.norm(P1[(i + 1) % n1] - P1[i]) < 1.5)
+    tacon = tramos_tacon(P1, E.L_L)
     M = [("esquinas_90_atras", "Esquinas a 90° en la parte de atrás de la L", n90, "n"),
          ("posterior_vs_chaflan", "Ángulo entre la línea posterior y el chaflán", math.degrees(math.acos(min(1.0, abs(float(d @ np.array(E.U)))))), "°"),
          ("tri_AB", "Triangulación A–B", float(np.linalg.norm(B - A)), "m"), ("tri_AC", "Triangulación A–C", float(np.linalg.norm(C - A)), "m"),

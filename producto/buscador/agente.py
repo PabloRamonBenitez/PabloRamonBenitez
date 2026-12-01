@@ -191,9 +191,18 @@ class Agente:
     def miniaturas(self, maxn=400):
         import triaje as T, torch
         self.T = T; ok = 0
+        # Prueba a ciegas (Torres Blancas): con el orden fijo por fuente, «artículos» trajo 618 imágenes, llenó el cupo de 600
+        # y la categoría de Commons no llegó a descargarse → 0 anclas → 0 fotos útiles. Ahora: primero las anclas posibles
+        # (categoría de Commons y PastVu), después las fuentes por turnos, para que ninguna se coma el cupo.
         prio = {"articulo": 0, "pastvu": 1, "commons": 2, "flickr": 3}
-        orden = sorted(self.cands.items(), key=lambda kv: (prio.get(kv[1]["fuente"].split(":")[0], 4), 0 if kv[1].get("consulta", "").startswith("categoría") else 1))
-        for k, c in orden[:maxn * 2]:
+        fuente = lambda c: "categoria" if c.get("consulta", "").startswith("categoría") or c["fuente"] == "pastvu" else c["fuente"].split(":")[0]
+        grupos = collections.defaultdict(list)
+        for kv in self.cands.items(): grupos[fuente(kv[1])].append(kv)
+        orden = grupos.pop("categoria", []); colas = [grupos[g] for g in sorted(grupos, key=lambda g: prio.get(g, 4))]
+        while any(colas):
+            for q in colas:
+                if q: orden.append(q.pop(0))
+        for k, c in orden:
             if ok >= maxn: break
             url = c.get("url_miniatura") or c["url_imagen"]
             try:

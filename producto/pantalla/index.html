@@ -1,0 +1,369 @@
+<title>Mesa del edificio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@600;700&display=swap">
+<style>
+/* Mesa de trabajo de arquitecto: papel gris azulado, tinta oscura, lápiz rojo para las marcas del usuario. Tres paneles: zonas, foto, modelo. */
+:root{
+  --papel:#eef1f3; --hoja:#ffffff; --tinta:#14202a; --tinta2:#566673; --linea:#cbd4da; --hueco:#e3e8eb;
+  --ok:#1f7a5c; --ok-f:#dcefe8; --apr:#9a6200; --apr-f:#f8ebcf; --cad:#5a4fa0; --cad-f:#e6e3f5; --no:#b3372f; --no-f:#f8dedb;
+  --lapiz:#d1361c; --medida:#1d5fa8;
+  --d:"Archivo","Helvetica Neue",Arial,sans-serif; --t:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif; --m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --papel:#0e1418; --hoja:#161e24; --tinta:#e6edf1; --tinta2:#9db0bb; --linea:#2f3d46; --hueco:#1f2a31;
+  --ok:#5fcfa6; --ok-f:#123027; --apr:#f0b955; --apr-f:#382b0d; --cad:#aaa2ee; --cad-f:#241f45; --no:#f08a80; --no-f:#3c1a17;
+  --lapiz:#ff6a4d; --medida:#7db3f0; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --papel:#0e1418; --hoja:#161e24; --tinta:#e6edf1; --tinta2:#9db0bb; --linea:#2f3d46; --hueco:#1f2a31;
+  --ok:#5fcfa6; --ok-f:#123027; --apr:#f0b955; --apr-f:#382b0d; --cad:#aaa2ee; --cad-f:#241f45; --no:#f08a80; --no-f:#3c1a17;
+  --lapiz:#ff6a4d; --medida:#7db3f0; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--papel);color:var(--tinta);font:14px/1.45 var(--t);margin:0;
+  padding-block:12px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--hoja);border:1px solid var(--linea);border-radius:4px;padding:5px 10px;cursor:pointer;min-height:32px}
+button:hover{border-color:var(--tinta2)} button[aria-pressed="true"]{background:var(--tinta);color:var(--hoja);border-color:var(--tinta)}
+button:disabled{opacity:.45;cursor:not-allowed} button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--medida);outline-offset:2px}
+select,input[type=text]{background:var(--hoja);border:1px solid var(--linea);border-radius:4px;padding:5px 8px;min-height:32px;min-width:0}
+h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta2);margin:0 0 8px}
+.cab{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.cab p{margin:0;color:var(--tinta2);font-size:13px}
+.res{display:flex;flex-wrap:wrap;gap:6px}
+.ch{font:500 12px/1 var(--m);padding:4px 7px;border-radius:3px;white-space:nowrap;border:1px solid transparent}
+.s-OK{background:var(--ok-f);color:var(--ok)} .s-≈{background:var(--apr-f);color:var(--apr)} .s-NO{background:var(--no-f);color:var(--no)}
+.s-\?{background:var(--cad-f);color:var(--cad);border:1px dashed var(--cad)}
+.tabs{display:none;gap:6px;margin-bottom:10px} .tabs button{flex:1}
+.mesa{display:grid;grid-template-columns:260px minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
+.panel{background:var(--hoja);border:1px solid var(--linea);border-radius:6px;padding:12px;min-width:0}
+#zonas{max-height:calc(100vh - 110px);overflow:auto;position:sticky;top:8px}
+.grupo{margin:10px 0 4px;font:500 11px/1 var(--m);color:var(--tinta2);letter-spacing:.06em;text-transform:uppercase}
+.zona{display:block;width:100%;text-align:left;margin:0 0 4px;padding:6px 8px;border-radius:4px;min-height:44px}
+.zona .z1{display:flex;gap:6px;align-items:baseline} .zona .zid{font:500 11px var(--m);color:var(--tinta2)}
+.zona .nom{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}
+.zona .barra{display:flex;gap:3px;margin-top:4px;flex-wrap:wrap}
+.zona .barra span{font:500 10px/1 var(--m);padding:2px 4px;border-radius:2px}
+.zona .sv{font:400 10px var(--m);color:var(--tinta2)}
+.zona[aria-current="true"]{border-color:var(--tinta);box-shadow:inset 3px 0 0 var(--tinta)}
+.fotos{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.foto{flex:0 0 auto;width:96px;min-width:0;padding:4px;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:0}
+.foto img,.foto .vacio{width:100%;height:68px;object-fit:cover;border-radius:3px;background:var(--hueco);display:block}
+.foto .vacio{display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--tinta2);text-align:center;padding:2px}
+.foto .pie{display:flex;justify-content:space-between;align-items:center;gap:4px;font:500 11px var(--m)}
+.foto[aria-current="true"]{border-color:var(--tinta);box-shadow:0 0 0 1px var(--tinta)} .foto.sin{opacity:.6}
+.detalle{border-left:3px solid var(--linea);padding:2px 0 2px 10px;margin:0 0 10px;font-size:13px}
+.detalle.cad{border-color:var(--cad)} .detalle .cam{font:400 12px var(--m);color:var(--cad);margin-top:4px}
+.herr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.herr .sep{width:1px;align-self:stretch;background:var(--linea);margin:0 2px}
+.lienzo{position:relative;border:1px solid var(--linea);border-radius:4px;background:var(--hueco);overflow:auto;max-height:68vh;touch-action:pan-x pan-y}
+.lienzo .cont{position:relative;display:block;transform-origin:0 0}
+.lienzo img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.lienzo svg{position:absolute;inset:0;width:100%;height:100%}
+.lienzo.activa svg{cursor:crosshair;touch-action:none}
+.msg{font-size:13px;color:var(--tinta2);margin:6px 0 0} .msg b{color:var(--tinta)}
+.form{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center} .form input{flex:1 1 200px}
+.obs{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.obs li{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--linea);border-radius:4px;padding:6px 8px}
+.obs li[aria-current="true"]{border-color:var(--lapiz)} .obs .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.obs .meta{font:400 11px var(--m);color:var(--tinta2)} .obs li.res-ok{opacity:.55}
+.obs button{min-height:28px;padding:2px 8px;font-size:12px}
+.vista{position:relative;width:100%;background:var(--hueco);border:1px solid var(--linea);border-radius:4px;overflow:hidden;aspect-ratio:4/3}
+.vista canvas{display:block;width:100%;height:100%;touch-action:none} .vista img.sup{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:fill}
+.vista .lectura{position:absolute;left:8px;bottom:8px;background:var(--hoja);border:1px solid var(--linea);border-radius:4px;padding:3px 8px;font:500 12px var(--m)}
+.fila{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0} .fila label,.herr label{display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap}
+.aviso{background:var(--cad-f);color:var(--tinta);border-left:3px solid var(--cad);padding:6px 10px;font-size:13px;margin:8px 0;border-radius:0 4px 4px 0}
+.vacio-pagina{padding:24px;text-align:center;color:var(--tinta2)}
+@media (max-width:980px){
+  .tabs{display:flex} .mesa{grid-template-columns:minmax(0,1fr)} .mesa>.panel{display:none} .mesa[data-v="zonas"]>#zonas,.mesa[data-v="foto"]>#centro,.mesa[data-v="modelo"]>#modelo{display:block}
+  #zonas{position:static;max-height:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div id="app">
+  <div class="cab">
+    <div><h1 id="titulo">Mesa del edificio</h1><p id="sub">Cargando…</p></div>
+    <div class="res" id="resumen" aria-label="Resumen de la matriz"></div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Paneles">
+    <button data-v="zonas" aria-pressed="true">Zonas</button><button data-v="foto" aria-pressed="false">Foto</button><button data-v="modelo" aria-pressed="false">Modelo</button>
+  </div>
+  <div class="mesa" id="mesa" data-v="zonas">
+    <aside class="panel" id="zonas" aria-label="Zonas del edificio"><h2>Zonas</h2><div id="lista"></div></aside>
+    <section class="panel" id="centro" aria-label="Fotos de la zona">
+      <h2>Fotos de la zona</h2>
+      <div id="zcab"></div>
+      <div class="fotos" id="fotos" role="list"></div>
+      <div id="det"></div>
+      <div class="herr" id="herr" role="toolbar" aria-label="Herramientas sobre la foto">
+        <button data-h="ver" aria-pressed="true">Ver</button><button data-h="rect" aria-pressed="false">Marcar zona</button><button data-h="linea" aria-pressed="false">Marcar línea</button><button data-h="punto" aria-pressed="false">Marcar punto</button>
+        <span class="sep"></span>
+        <button data-h="escala" aria-pressed="false">Fijar escala</button><button data-h="medir" aria-pressed="false">Medir</button>
+        <span class="sep"></span>
+        <label>Zoom <input type="range" id="zoom" min="1" max="4" step="0.25" value="1" aria-label="Zoom de la foto"></label>
+      </div>
+      <div class="fila" id="fescala" hidden><label>Referencia conocida <select id="refcota"></select></label></div>
+      <div class="lienzo" id="lienzo"><div class="cont" id="cont"><img id="img" alt="" decoding="async"><svg id="sv" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Marcas y medidas sobre la foto"></svg></div></div>
+      <p class="msg" id="msg"></p>
+      <div class="form" id="form" hidden><input type="text" id="texto" maxlength="300" placeholder="Qué no cuadra o qué quieres que mire el sistema" aria-label="Texto de la marca"><button id="guardar">Guardar marca</button><button id="descartar">Descartar</button></div>
+      <h2 style="margin-top:14px">Marcas de esta zona</h2>
+      <ul class="obs" id="obs"></ul>
+    </section>
+    <section class="panel" id="modelo" aria-label="Modelo 3D">
+      <h2>Modelo</h2>
+      <div class="vista" id="vista"><canvas id="cv"></canvas><img class="sup" id="sup" alt="" hidden><div class="lectura" id="lect" hidden></div></div>
+      <div class="fila">
+        <button id="bVista" aria-pressed="false">Desde la foto (aprox.)</button>
+        <label>Opacidad de la foto <input type="range" id="opa" min="0" max="100" value="50" aria-label="Opacidad de la foto sobre el modelo"></label>
+        <label><input type="checkbox" id="cont3"> Contornos</label>
+        <button id="bMed3" aria-pressed="false">Medir en el modelo</button>
+      </div>
+      <p class="msg" id="msg3"></p>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const ESTADOS = ["OK", "≈", "?", "NO"];
+const fmt = (x, d = 2) => Number(x).toFixed(d).replace(".", ",");
+const S = { D: null, zona: null, foto: null, herr: "ver", escala: {}, draft: null, obs: [], db: null, dbMsg: "", med: null, esc: null, vista3: "libre", p3: [] };
+const el = (tag, props = {}, ...hijos) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } hijos.flat().forEach(h => e.append(h)); return e; };
+const NS = "http://www.w3.org/2000/svg", sv = (tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+
+/* ------------------------------------------------------------------ datos */
+async function cargar() {
+  try {
+    const r = await fetch("datos.json"); if (!r.ok) throw new Error(r.status);
+    S.D = await r.json();
+  } catch (e) { $("sub").textContent = "No se pudieron cargar los datos del edificio (datos.json)."; return; }
+  const D = S.D;
+  D.celdasPorZona = {}; D.celdas.forEach(c => (D.celdasPorZona[c.zona] ||= []).push(c));
+  D.col = Object.fromEntries(D.columnas.map(c => [c.id, c])); D.cota = Object.fromEntries(D.cotas.map(c => [c.id, c]));
+  $("titulo").textContent = D.edificio.nombre || "Mesa del edificio";
+  const cad = D.resumen["?"], tot = D.resumen.OK + D.resumen["≈"] + D.resumen["?"] + D.resumen.NO;
+  $("sub").textContent = `${D.zonas.length} zonas · ${D.columnas.length} fotos · ${tot} celdas contrastadas el ${D.fecha_base}; ${cad} caducadas porque cambió alguna medida desde entonces.`;
+  const r = $("resumen"); r.replaceChildren(...ESTADOS.map(s => el("span", { class: "ch s-" + s, text: `${s} ${D.resumen[s]}` })));
+  pintarZonas(); const z0 = D.zonas.find(z => D.celdasPorZona[z.id]) || D.zonas[0]; elegirZona(z0.id);
+  iniciar3D(); conectarDb();
+}
+
+/* ------------------------------------------------------------------ zonas */
+function conteo(zid) { const c = { OK: 0, "≈": 0, "?": 0, NO: 0 }; (S.D.celdasPorZona[zid] || []).forEach(x => c[x.vivo]++); return c; }
+function pintarZonas() {
+  const L = $("lista"); L.replaceChildren(); let g = null;
+  S.D.zonas.forEach(z => {
+    if (z.grupo !== g) { g = z.grupo; L.append(el("div", { class: "grupo", text: g })); }
+    const c = conteo(z.id), n = (S.D.celdasPorZona[z.id] || []).length;
+    const barra = el("div", { class: "barra" }, ESTADOS.filter(s => c[s]).map(s => el("span", { class: "s-" + s, text: `${s} ${c[s]}` })));
+    if (!z.cotas.length) barra.append(el("span", { class: "sv", text: "sin medida vinculada" }));
+    const b = el("button", { class: "zona", "data-z": z.id, "aria-current": "false", onclick: () => { elegirZona(z.id); if (matchMedia("(max-width:980px)").matches) vista("foto"); } },
+      el("div", { class: "z1" }, el("span", { class: "zid", text: z.id }), el("span", { class: "nom", text: z.nombre })), n ? barra : el("div", { class: "sv", text: "no se ve en ninguna foto" }));
+    L.append(b);
+  });
+}
+function elegirZona(zid) {
+  S.zona = zid; S.draft = null; S.med = null; S.esc = null;
+  document.querySelectorAll(".zona").forEach(b => b.setAttribute("aria-current", String(b.dataset.z === zid)));
+  const z = S.D.zonas.find(z => z.id === zid);
+  const cab = $("zcab"); cab.replaceChildren(el("div", { style: "font:600 16px var(--d);margin-bottom:2px", text: `${z.id} · ${z.nombre}` }));
+  cab.append(el("p", { class: "msg", style: "margin:0 0 8px", text: z.cotas.length ? "Medidas que la afectan: " + z.cotas.map(c => `${S.D.cota[c].nombre} (${fmt(S.D.cota[c].valor)})`).join(" · ") : "Ninguna de las 40 medidas de la revisión toca esta zona: sus celdas no caducan solas." }));
+  const tira = $("fotos"); tira.replaceChildren(); let primera = null;
+  (S.D.celdasPorZona[zid] || []).forEach(ce => S.D.col[ce.columna].evidencias.forEach(ev => {
+    const url = S.D.fotos[ev]; if (url && !primera) primera = { ev, col: ce.columna };
+    const nObs = S.obs.filter(o => o.zona === zid && o.foto === ev).length;
+    const b = el("button", { class: "foto" + (url ? "" : " sin"), role: "listitem", "data-ev": ev, "data-col": ce.columna, "aria-current": "false", "aria-label": `${ev}, estado ${ce.vivo}${url ? "" : ", sin foto en este paquete"}`,
+        onclick: () => elegirFoto(ev, ce.columna) },
+      url ? el("img", { src: url, alt: "", loading: "lazy" }) : el("div", { class: "vacio", text: "sin foto en este paquete" }),
+      el("div", { class: "pie" }, el("span", { text: ev.length > 9 ? ev.slice(0, 8) + "…" : ev }), el("span", { class: "ch s-" + ce.vivo, text: nObs ? `${ce.vivo} ·${nObs}` : ce.vivo })));
+    tira.append(b);
+  }));
+  if (!tira.children.length) { tira.append(el("div", { class: "msg", text: "Esta zona no se ve en ninguna de las fotos de la matriz." })); }
+  elegirFoto(primera ? primera.ev : null, primera ? primera.col : null); pintarObs();
+}
+function elegirFoto(ev, col) {
+  S.foto = ev; S.col = col; S.draft = null; S.med = null; S.esc = null; $("form").hidden = true;
+  document.querySelectorAll(".foto").forEach(b => b.setAttribute("aria-current", String(b.dataset.ev === ev && b.dataset.col === col)));
+  const det = $("det"); det.replaceChildren();
+  const ce = (S.D.celdasPorZona[S.zona] || []).find(c => c.columna === col);
+  if (ce) {
+    const cad = ce.cambios.length;
+    det.append(el("div", { class: "detalle" + (cad ? " cad" : "") },
+      el("div", {}, el("span", { class: "ch s-" + ce.vivo, text: ce.vivo }), el("span", { text: ` ${ev} · ${S.D.col[col].para_que}` })),
+      ce.nota ? el("div", { class: "msg", text: ce.nota }) : "",
+      cad ? el("div", { class: "cam" }, `Estaba «${ce.guardado}» el ${S.D.fecha_base}. Caducada porque cambió: `, ce.cambios.map(c => `${c.nombre} ${c.antes == null ? "—" : fmt(c.antes)} → ${fmt(c.ahora)}`).join("; ")) : ""));
+  }
+  const img = $("img"), url = ev && S.D.fotos[ev];
+  if (url) { img.src = url; img.alt = `Foto ${ev}`; img.onload = () => { pintar(); actualizar3D(); }; $("lienzo").hidden = false; $("herr").hidden = false; }
+  else { img.removeAttribute("src"); img.alt = ""; $("lienzo").hidden = true; $("herr").hidden = true; msg(ev ? `La foto ${ev} no está en este paquete: solo se ven su estado y su nota.` : ""); }
+  if (url) { msg(""); } actualizar3D(); pintar(); pintarObs();
+}
+const msg = t => { $("msg").textContent = t; };
+
+/* ------------------------------------------------------------------ herramientas sobre la foto */
+function herramienta(h) {
+  S.herr = h; S.draft = null; S.med = null; $("form").hidden = true;
+  document.querySelectorAll("#herr button[data-h]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.h === h)));
+  $("lienzo").classList.toggle("activa", h !== "ver"); $("fescala").hidden = h !== "escala";
+  const ayuda = { ver: "", rect: "Arrastra para encerrar la zona que no cuadra.", linea: "Arrastra de un extremo a otro de la línea que quieres señalar.", punto: "Toca el punto que quieres señalar.",
+    escala: "Elige una medida conocida y toca sus dos extremos en la foto.", medir: S.escala[S.foto] ? "Toca los dos extremos de lo que quieres medir." : "Primero fija la escala con «Fijar escala»; sin ella solo se pueden dar píxeles." };
+  msg(ayuda[h]); pintar();
+}
+function pt(e) { const r = $("sv").getBoundingClientRect(), W = $("img").naturalWidth, H = $("img").naturalHeight; return [Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1), W, H]; }
+const dist = (a, b, W, H) => Math.hypot((a[0] - b[0]) * W, (a[1] - b[1]) * H);
+function iniciarSvg() {
+  const s = $("sv"); let arrastre = null;
+  s.addEventListener("pointerdown", e => {
+    if (S.herr === "ver" || !S.foto) return; e.preventDefault(); s.setPointerCapture(e.pointerId); const p = pt(e);
+    if (S.herr === "punto") { S.draft = { tipo: "punto", pts: [[p[0], p[1]]] }; abrirForm(); }
+    else if (S.herr === "rect" || S.herr === "linea") { arrastre = [p[0], p[1]]; S.draft = { tipo: S.herr, pts: [arrastre, arrastre] }; }
+    else { const k = S.herr === "escala" ? "esc" : "med"; const q = [p[0], p[1]]; if (!S[k] || S[k].length === 2) S[k] = [q]; else S[k].push(q); if (S[k].length === 2) cerrarDosPuntos(k); }
+    pintar();
+  });
+  s.addEventListener("pointermove", e => { if (!arrastre) return; const p = pt(e); S.draft.pts = [arrastre, [p[0], p[1]]]; pintar(); });
+  s.addEventListener("pointerup", e => {
+    if (!arrastre) return; const p = pt(e), a = arrastre; arrastre = null; const W = p[2], H = p[3];
+    if (dist(a, [p[0], p[1]], W, H) < 8) { S.draft = null; msg("Arrastra un poco más para marcar."); pintar(); return; }
+    S.draft.pts = [a, [p[0], p[1]]]; abrirForm(); pintar();
+  });
+}
+function cerrarDosPuntos(k) {
+  const [a, b] = S[k], W = $("img").naturalWidth, H = $("img").naturalHeight, px = dist(a, b, W, H);
+  if (k === "esc") {
+    const c = S.D.cota[$("refcota").value]; S.escala[S.foto] = { pxPorM: px / c.valor, ref: c.nombre, valor: c.valor };
+    msg(`Escala fijada: ${c.nombre} = ${fmt(c.valor)} m son ${fmt(px, 0)} px (${fmt(px / c.valor, 1)} px/m). Ya puedes medir.`);
+  } else {
+    const e = S.escala[S.foto];
+    S.med.m = e ? px / e.pxPorM : null; S.med.px = px;
+    msg(e ? `Estimado: ${fmt(S.med.m)} m. Solo vale en el plano de la referencia («${e.ref}»); no corrige la perspectiva.` : `${fmt(px, 0)} px. Fija la escala para tener metros.`);
+    if (e) { $("form").hidden = false; S.draft = { tipo: "medida", pts: [a, b], medida: { m: S.med.m, ref: e.ref, valor_ref: e.valor } }; $("texto").value = `Medida estimada ${fmt(S.med.m)} m`; }
+  }
+}
+function abrirForm() { $("form").hidden = false; $("texto").value = ""; $("texto").focus(); msg("Escribe qué no cuadra y guarda la marca."); }
+function forma(o, color, ancho = 3) {
+  const [W, H] = [$("img").naturalWidth, $("img").naturalHeight], g = sv("g", { stroke: color, fill: "none", "stroke-width": ancho * W / 800, "vector-effect": "non-scaling-stroke" });
+  const [a, b] = o.pts.map(p => [p[0] * W, p[1] * H]);
+  if (o.tipo === "rect") g.append(sv("rect", { x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), width: Math.abs(a[0] - b[0]), height: Math.abs(a[1] - b[1]), "fill-opacity": .08, fill: color }));
+  else if (o.tipo === "punto") { g.append(sv("circle", { cx: a[0], cy: a[1], r: 14 * W / 800 })); g.append(sv("circle", { cx: a[0], cy: a[1], r: 3 * W / 800, fill: color })); }
+  else g.append(sv("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }));
+  if (o.tipo === "medida") [a, b].forEach(p => g.append(sv("circle", { cx: p[0], cy: p[1], r: 4 * W / 800, fill: color })));
+  return g;
+}
+function pintar() {
+  const s = $("sv"); s.replaceChildren(); const img = $("img"); if (!S.foto || !img.naturalWidth) return;
+  s.setAttribute("viewBox", `0 0 ${img.naturalWidth} ${img.naturalHeight}`);
+  S.obs.filter(o => o.zona === S.zona && o.foto === S.foto).forEach(o => s.append(forma(o, o.tipo === "medida" ? "var(--medida)" : "var(--lapiz)", o.id === S.sel ? 5 : 3)));
+  if (S.draft) s.append(forma(S.draft, S.draft.tipo === "medida" ? "var(--medida)" : "var(--lapiz)", 3));
+  [["esc", "var(--cad)"], ["med", "var(--medida)"]].forEach(([k, c]) => { if (S[k] && S[k].length) s.append(forma({ tipo: S[k].length === 2 ? "medida" : "punto", pts: S[k].length === 2 ? S[k] : [S[k][0], S[k][0]] }, c, 3)); });
+}
+function zoom(v) { $("cont").style.width = (v * 100) + "%"; }
+
+/* ------------------------------------------------------------------ marcas guardadas (db) */
+async function conectarDb() {
+  try { const claude = window.claude; S.db = claude && claude.use ? await claude.use("db") : null; } catch (e) { S.db = null; }
+  if (!S.db) { S.dbMsg = "Las marcas no se pueden guardar en este modo (sin base de datos): se perderán al cerrar."; msg3(); pintarObs(); return; }
+  S.db.collection("observaciones").orderBy("creada", "asc").onSnapshot(snap => { S.obs = snap.docs.map(d => ({ id: d.id, ...d.data() })); pintarObs(); pintar(); pintarZonaTira(); },
+    e => { S.dbMsg = "No se pudieron leer las marcas guardadas (" + (e && e.code) + ")."; pintarObs(); });
+}
+const pintarZonaTira = () => document.querySelectorAll(".foto").forEach(b => { const n = S.obs.filter(o => o.zona === S.zona && o.foto === b.dataset.ev).length, ch = b.querySelector(".ch"); const base = ch.textContent.split(" ·")[0]; ch.textContent = n ? `${base} ·${n}` : base; });
+async function guardar() {
+  if (!S.draft) return; const t = $("texto").value.trim(); if (!t) { msg("Escribe el texto de la marca antes de guardarla."); $("texto").focus(); return; }
+  const o = { zona: S.zona, foto: S.foto, tipo: S.draft.tipo, pts: S.draft.pts.map(p => [Number(p[0].toFixed(5)), Number(p[1].toFixed(5))]), texto: t, estado: "abierta", creada: Date.now() };
+  if (S.draft.medida) o.medida = S.draft.medida;
+  if (S.db) { try { await S.db.collection("observaciones").add(o); msg("Marca guardada."); } catch (e) { msg("No se pudo guardar la marca (" + (e && e.code) + ")."); return; } }
+  else { o.id = "local" + Date.now(); S.obs.push(o); msg("Marca guardada solo en esta pantalla (sin base de datos)."); }
+  S.draft = null; $("form").hidden = true; pintar(); pintarObs(); pintarZonaTira();
+}
+function pintarObs() {
+  const ul = $("obs"); ul.replaceChildren(); const L = S.obs.filter(o => o.zona === S.zona);
+  if (!L.length) { ul.append(el("li", {}, el("span", { class: "msg", text: S.dbMsg || "Ninguna todavía. Marca sobre la foto lo que no cuadra." }))); return; }
+  L.forEach(o => {
+    const li = el("li", { "aria-current": String(o.id === S.sel), class: o.estado === "resuelta" ? "res-ok" : "" },
+      el("div", { class: "tx" }, el("div", { text: o.texto }), el("div", { class: "meta", text: `${o.foto} · ${{ rect: "zona", linea: "línea", punto: "punto", medida: "medida" }[o.tipo] || o.tipo} · ${o.estado}` })),
+      el("button", { text: "Ver", onclick: () => { S.sel = o.id; const b = document.querySelector(`.foto[data-ev="${CSS.escape(o.foto)}"]`); if (b) b.click(); else pintar(); S.sel = o.id; pintar(); pintarObs(); } }),
+      el("button", { text: o.estado === "resuelta" ? "Reabrir" : "Resuelta", onclick: () => cambiarEstado(o) }),
+      el("button", { text: "Borrar", "aria-label": "Borrar marca", onclick: () => borrar(o) }));
+    ul.append(li);
+  });
+}
+async function cambiarEstado(o) { const e = o.estado === "resuelta" ? "abierta" : "resuelta"; if (S.db && !String(o.id).startsWith("local")) await S.db.collection("observaciones").doc(o.id).update({ estado: e }); else { o.estado = e; pintarObs(); } }
+async function borrar(o) { if (S.db && !String(o.id).startsWith("local")) await S.db.collection("observaciones").doc(o.id).delete(); else { S.obs = S.obs.filter(x => x !== o); pintarObs(); pintar(); } }
+
+/* ------------------------------------------------------------------ modelo 3D */
+const T3 = {};
+function iniciar3D() {
+  const cv = $("cv"); T3.r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); T3.r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  T3.sc = new THREE.Scene(); T3.cam = new THREE.PerspectiveCamera(30, 4 / 3, 5, 3000); T3.cam.up.set(0, 0, 1);
+  T3.sc.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, .85)); const dl = new THREE.DirectionalLight(0xffffff, .7); dl.position.set(-80, -120, 160); T3.sc.add(dl);
+  T3.ctl = new THREE.OrbitControls(T3.cam, cv); T3.ctl.enableDamping = false; T3.ray = new THREE.Raycaster(); T3.pts = new THREE.Group(); T3.sc.add(T3.pts);
+  cargarModelo().then(g => {
+    g.computeVertexNormals(); T3.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0xd9d8d2, flatShading: true })); T3.sc.add(T3.mesh);
+    T3.lin = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), new THREE.LineBasicMaterial({ color: 0x1b2a35 })); T3.lin.visible = $("cont3").checked; T3.sc.add(T3.lin);
+    libre(); bucle(); actualizar3D();
+  }).catch(() => { $("msg3").textContent = "No se pudo cargar el modelo."; });
+  new ResizeObserver(ajustar3D).observe($("vista"));
+  let d0 = null; cv.addEventListener("pointerdown", e => { d0 = [e.clientX, e.clientY]; });
+  cv.addEventListener("pointerup", e => { if (d0 && Math.hypot(e.clientX - d0[0], e.clientY - d0[1]) < 4 && S.med3) pick(e); d0 = null; });
+}
+/* El STL va como archivo (modelo.stl) o, donde no se sirven STL, como texto en base64 (modelo_stl_base64.txt). */
+async function cargarModelo() {
+  let buf = null;
+  try { const r = await fetch("modelo.stl"); if (r.ok) buf = await r.arrayBuffer(); } catch (e) { buf = null; }
+  if (!buf || buf.byteLength < 84) {
+    const r = await fetch("modelo_stl_base64.txt"); if (!r.ok) throw new Error("sin modelo");
+    const bin = atob((await r.text()).trim()); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); buf = u.buffer;
+  }
+  return new THREE.STLLoader().parse(buf);
+}
+function ajustar3D() { const v = $("vista"), w = v.clientWidth, h = v.clientHeight; if (!w || !h || !T3.r) return; T3.r.setSize(w, h, false); T3.cam.aspect = w / h; T3.cam.updateProjectionMatrix(); }
+function bucle() { requestAnimationFrame(bucle); if (T3.ctl.enabled) T3.ctl.update(); T3.r.render(T3.sc, T3.cam); }
+function libre() {
+  S.vista3 = "libre"; $("vista").style.aspectRatio = "4/3"; $("sup").hidden = true; T3.ctl.enabled = true; T3.cam.fov = 30; T3.cam.up.set(0, 0, 1);
+  const a = 25 * Math.PI / 180, e = 18 * Math.PI / 180, d = 330; T3.ctl.target.set(2, 38, 20);
+  T3.cam.position.set(2 + d * Math.sin(a) * Math.cos(e), 38 - d * Math.cos(a) * Math.cos(e), 20 + d * Math.sin(e)); T3.cam.lookAt(T3.ctl.target); T3.cam.updateProjectionMatrix(); ajustar3D(); $("bVista").setAttribute("aria-pressed", "false");
+}
+function desdeFoto(c, img) {
+  S.vista3 = "foto"; const asp = img.naturalWidth / img.naturalHeight; $("vista").style.aspectRatio = String(asp); T3.ctl.enabled = false;
+  const r = x => x * Math.PI / 180, a = r(c.az), e = r(c.el), t = new THREE.Vector3(c.tx, c.ty, c.tz);
+  T3.cam.up.set(0, 0, 1); T3.cam.position.set(t.x + c.dist * Math.sin(a) * Math.cos(e), t.y - c.dist * Math.cos(a) * Math.cos(e), t.z + c.dist * Math.sin(e)); T3.cam.lookAt(t); T3.cam.rotateZ(r(c.roll));
+  T3.cam.fov = 2 * Math.atan(Math.tan(r(c.fov) / 2) / asp) * 180 / Math.PI; T3.cam.far = 3000; ajustar3D(); T3.cam.updateProjectionMatrix();
+  const s = $("sup"); s.src = img.src; s.hidden = false; s.style.opacity = $("opa").value / 100; $("bVista").setAttribute("aria-pressed", "true");
+}
+function camaraDe(ev) { return (S.D.camaras || []).find(c => c.evidencia === ev); }
+function actualizar3D() {
+  if (!T3.cam || !T3.mesh) return; const c = S.foto && camaraDe(S.foto), img = $("img"), m = $("msg3"); const b = $("bVista");
+  b.disabled = !(c && c.usable && S.D.fotos[S.foto]);
+  if (S.vista3 === "foto" && b.disabled) libre();
+  m.replaceChildren();
+  if (!S.foto) m.append("Elige una foto para compararla con el modelo.");
+  else if (!c) m.append(el("span", {}, el("b", { text: "Sin cámara calibrada para ", }), S.foto, ". El modelo se ve en vista libre; gíralo con el dedo o el ratón y compáralo con la foto de al lado."));
+  else if (!c.usable) m.append(el("span", {}, el("b", { text: `La cámara de ${S.foto} no es utilizable `, }), `(error de ${fmt(c.error_px, 1)} px): ${c.nota}.`));
+  else m.append(el("span", {}, el("b", { text: "Cámara aproximada " }), `(error de ajuste ${fmt(c.error_px, 1)} px): sirve para ver el modelo desde un punto parecido, no para verificar medidas (orden M5).`));
+}
+function lectura3(t) { const l = $("lect"); l.hidden = !t; l.textContent = t || ""; }
+function pick(e) {
+  if (!T3.mesh) return; const r = T3.r.domElement.getBoundingClientRect(); T3.ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), T3.cam);
+  const h = T3.ray.intersectObject(T3.mesh)[0]; if (!h) return;
+  if (S.p3.length >= 2) { S.p3 = []; T3.pts.clear(); lectura3(""); }
+  S.p3.push(h.point.clone()); const s = new THREE.Mesh(new THREE.SphereGeometry(.7, 12, 8), new THREE.MeshBasicMaterial({ color: 0x1d5fa8, depthTest: false })); s.position.copy(h.point); s.renderOrder = 9; T3.pts.add(s);
+  if (S.p3.length === 2) { const d = S.p3[0].distanceTo(S.p3[1]); T3.pts.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(S.p3), new THREE.LineBasicMaterial({ color: 0x1d5fa8, depthTest: false }))); lectura3(`${fmt(d)} m (medido en el modelo)`); }
+}
+const msg3 = () => { if (S.dbMsg) $("msg3").textContent = S.dbMsg; };
+
+/* ------------------------------------------------------------------ conexión de controles */
+function vista(v) { $("mesa").dataset.v = v; document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v))); if (v === "modelo") ajustar3D(); }
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => vista(b.dataset.v)));
+document.querySelectorAll("#herr button[data-h]").forEach(b => b.addEventListener("click", () => herramienta(b.dataset.h)));
+$("zoom").addEventListener("input", e => zoom(+e.target.value)); $("guardar").addEventListener("click", guardar);
+$("descartar").addEventListener("click", () => { S.draft = null; $("form").hidden = true; msg(""); pintar(); });
+$("texto").addEventListener("keydown", e => { if (e.key === "Enter") guardar(); });
+$("bVista").addEventListener("click", () => { if (S.vista3 === "foto") libre(); else { const c = camaraDe(S.foto); if (c && c.usable) desdeFoto(c, $("img")); } });
+$("opa").addEventListener("input", e => { $("sup").style.opacity = e.target.value / 100; });
+$("cont3").addEventListener("change", e => { if (T3.lin) T3.lin.visible = e.target.checked; });
+$("bMed3").addEventListener("click", e => { S.med3 = !S.med3; e.target.setAttribute("aria-pressed", String(S.med3)); S.p3 = []; T3.pts && T3.pts.clear(); lectura3(""); $("msg3").textContent = S.med3 ? "Toca dos puntos del modelo para medir entre ellos." : ""; if (!S.med3) actualizar3D(); });
+function llenarRef() { const s = $("refcota"); if (s.children.length) return; S.D.cotas.filter(c => c.unidad === "m").forEach(c => s.append(el("option", { value: c.id, text: `${c.nombre} · ${fmt(c.valor)} m` }))); }
+iniciarSvg(); cargar().then(() => llenarRef());
+</script>

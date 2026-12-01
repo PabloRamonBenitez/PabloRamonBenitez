@@ -8,6 +8,7 @@ Producto: escribes el nombre de un edificio y obtienes un STL que se ve, se mide
 | `expediente/` | **El expediente del edificio** (formato en `expediente/FORMATO.md`) y el comprobador de dos referencias, que sirve para cualquier edificio | Sí |
 | `casos/` | Expedientes de edificios concretos, sin fotos. `casos/salut/` se genera desde `maqueta_salut/` | Sí |
 | `docs/` | Definición del producto, informe de medición, idea original (`MVP_IA`), especificación del buscador, conversación sobre «building_curator», encargo detallado | Sí |
+| `pantalla/` | **La pantalla**: zonas, fotos con su estado, modelo 3D, marcas y medidas (`pantalla/LEEME.md`) | Sí |
 | `curador/` | **El buscador**: encuentra fotos, planos y medidas de un edificio. Incluye `fuentes.py`, `documentos.py`, `tests/` y `datos/` (candidatas del crematorio, sin imágenes) | Sí |
 | `medir_fachada.py`, `modelos/`, `entrenamiento/` | **El medidor entrenado** (SegFormer-B0 de fachadas) y cómo se entrenó | Sí. En `entrenamiento/`, `ckpt/` es el modelo válido; `ckpt_v2/`, `ckpt_syn/` y `ckpt_b1/` no lo sustituyen |
 | `integracion_revision20.py`, `lecturas_auto.json`, `TABLA_AUTO_VS_MANUAL.md` | Puente con la revisión de dos referencias del Salut | Se sustituye en el paso 1 del roadmap |
@@ -28,6 +29,7 @@ python -m expediente.exportar_salut          # rehace casos/salut/ desde maqueta
 python -m expediente.verificador casos/salut  # revisión de dos referencias → casos/salut/revision.md
 python -m expediente.importar_matriz_salut    # matriz zonas × fotos del Salut al expediente (necesita el historial de git)
 python -m expediente.matriz casos/salut       # matriz con el estado de hoy → casos/salut/matriz.md
+python -m pantalla.empaquetar casos/salut DIR_FOTOS DIR_FUERA_DEL_REPO   # datos de la pantalla (ver pantalla/LEEME.md)
 python medir_fachada.py foto.jpg --planta-m 3.1 --json salida.json
 python volumen/volumen.py
 python volumen/comparar_planta.py volumen/osm_salut_xy.json

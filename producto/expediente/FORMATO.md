@@ -13,12 +13,15 @@ Un expediente es una carpeta con archivos JSON de formato fijo. Va en el reposit
 | `cotas.json` | Cada medida del modelo: valor, unidad, tolerancia, parte del edificio | Representador |
 | `lecturas.json` | Cada referencia que apoya o contradice una cota: valor medido, de qué evidencias sale y con qué método | Medidor, usuario |
 | `ordenes.json` | Las órdenes y decisiones del usuario, con fecha y cómo se comprueban | Usuario, orquestador |
+| `camaras.json` | Cámaras aproximadas de algunas fotos, para ver el modelo desde un punto parecido. **Orientativas, no verifican** (orden M5) | Importador |
 | `zonas.json` | Las zonas del edificio, las fotos (columnas) y las juntas entre zonas. Cada zona dice qué medidas la afectan | Representador, usuario |
 | `matriz.json` | Qué se ha contrastado de cada zona en cada foto, y con qué valores de medida | Comprobador, usuario |
 | `revision.md` | La tabla de dos referencias | **Generado** por el comprobador; no se edita a mano |
 | `matriz.md` | La matriz zonas × fotos con el estado de hoy | **Generado**; no se edita a mano |
 
-Previstos para los pasos siguientes (no existen todavía): `dudas.json` y `observaciones.json` (paso 3), `modelo` (paso 5).
+Previstos para los pasos siguientes (no existen todavía): `dudas.json` (paso 3 pendiente) y `modelo` (paso 5).
+
+**Observaciones** (las marcas del usuario sobre una foto): hoy viven en la base de datos de la pantalla publicada, colección `observaciones`, con `zona`, `foto`, `tipo` (`rect`, `linea`, `punto`, `medida`), `pts` (coordenadas de 0 a 1 sobre la foto), `texto`, `estado` (`abierta` o `resuelta`), `creada` y, si es una medida, `medida`. **Todavía no hay forma de traerlas al expediente**; se leen con la herramienta de datos del artefacto.
 
 ## Campos
 
@@ -45,6 +48,8 @@ Todos los archivos llevan `"formato": 1` y una lista con su nombre (`evidencias`
 - `metodo`: cómo se obtuvo, si se sabe.
 
 **ordenes.json**, cada elemento: `id` (M1, R4, E8…), `grupo`, `texto`, `fechas`, `control` (`A` automática, `F` foto, `M` revisión manual, combinables) y `herramienta` (el script que la comprueba, si lo hay).
+
+**camaras.json**, cada elemento: `id`, `evidencia` (la foto), `az`, `el`, `dist`, `tx`, `ty`, `tz`, `fov` (horizontal, grados), `roll`, `error_px` (error del ajuste), `usable` (verdadero si es al menos orientativa), `origen`, `nota`.
 
 **zonas.json**: `zonas` (`id`, `nombre`, `grupo`, `cotas`: ids de las medidas que la afectan), `columnas` (`id`, `evidencias`, `para_que`) y `juntas` (`id`, `zonas`: las dos zonas que se tocan, `limite`).
 

@@ -1,0 +1,37 @@
+{
+ "formato": 1,
+ "camaras": [
+  {
+   "id": "CAM-F01",
+   "evidencia": "F01",
+   "az": 24.81661303356673,
+   "el": 10.921843016539546,
+   "dist": 257.62512987715735,
+   "tx": 6.356777465832053,
+   "ty": 27.169338072196446,
+   "tz": 18.967631504106137,
+   "fov": 16.129702581029537,
+   "roll": -0.26839858336888656,
+   "error_px": 12.291249699313425,
+   "usable": true,
+   "origen": "maqueta_salut/cam_F01_verif.json",
+   "nota": "orientativa: error de ajuste de unos 12 px"
+  },
+  {
+   "id": "CAM-F73",
+   "evidencia": "F73",
+   "az": 157.87786890075287,
+   "el": -9.999999999999464,
+   "dist": 143.43449782991794,
+   "tx": -28.864749594035942,
+   "ty": -13.86489304801804,
+   "tz": 27.292881802745548,
+   "fov": 55.54641408005474,
+   "roll": -3.919279340888635,
+   "error_px": 27.155776028165505,
+   "usable": false,
+   "origen": "maqueta_salut/cam_F73_verif.json",
+   "nota": "no usar: error de 27 px; METODO_VERIFICACION.md dice que sus resultados no valen"
+  }
+ ]
+}

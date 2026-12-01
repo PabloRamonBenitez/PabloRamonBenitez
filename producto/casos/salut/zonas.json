@@ -591,14 +591,14 @@
    "evidencias": [
     "F01"
    ],
-   "para_que": "F01"
+   "para_que": "aérea 1984 (triangulación A–B–C–D)"
   },
   {
    "id": "C02",
    "evidencias": [
     "F23"
    ],
-   "para_que": "F23"
+   "para_que": "aérea lejana 1984"
   },
   {
    "id": "C03",
@@ -606,42 +606,42 @@
     "F02",
     "F14"
    ],
-   "para_que": "F02/F14"
+   "para_que": "época, desde la plaza"
   },
   {
    "id": "C04",
    "evidencias": [
     "F09"
    ],
-   "para_que": "F09"
+   "para_que": "frontal teleobjetivo (7 forjados)"
   },
   {
    "id": "C05",
    "evidencias": [
     "F18"
    ],
-   "para_que": "F18"
+   "para_que": "color actual desde la plaza"
   },
   {
    "id": "C08",
    "evidencias": [
     "F15"
    ],
-   "para_que": "F15"
+   "para_que": "época, base con autobuses"
   },
   {
    "id": "C09",
    "evidencias": [
     "F19"
    ],
-   "para_que": "F19"
+   "para_que": "calle, lejos"
   },
   {
    "id": "C10",
    "evidencias": [
     "F08"
    ],
-   "para_que": "F08"
+   "para_que": "aérea desde detrás"
   },
   {
    "id": "C11",
@@ -649,147 +649,147 @@
     "F04",
     "F06"
    ],
-   "para_que": "F04/F06"
+   "para_que": "barril de cerca"
   },
   {
    "id": "C12",
    "evidencias": [
     "F10"
    ],
-   "para_que": "F10"
+   "para_que": "remate de cerca"
   },
   {
    "id": "C13",
    "evidencias": [
     "F11"
    ],
-   "para_que": "F11"
+   "para_que": "escalera de cerca"
   },
   {
    "id": "C14",
    "evidencias": [
     "F12"
    ],
-   "para_que": "F12"
+   "para_que": "encuentro escalera–barril"
   },
   {
    "id": "C15",
    "evidencias": [
     "F13"
    ],
-   "para_que": "F13"
+   "para_que": "escalera lateral"
   },
   {
    "id": "C16",
    "evidencias": [
     "F22"
    ],
-   "para_que": "F22"
+   "para_que": "maqueta (solo organización)"
   },
   {
    "id": "C17",
    "evidencias": [
     "F35"
    ],
-   "para_que": "F35"
+   "para_que": "Bing cenital"
   },
   {
    "id": "C18",
    "evidencias": [
     "F38"
    ],
-   "para_que": "F38"
+   "para_que": "Bing con medidas"
   },
   {
    "id": "C19",
    "evidencias": [
     "F47"
    ],
-   "para_que": "F47"
+   "para_que": "terraza y ala larga 1984"
   },
   {
    "id": "C20",
    "evidencias": [
     "F71"
    ],
-   "para_que": "F71"
+   "para_que": "rampa al techo del restaurante"
   },
   {
    "id": "C21",
    "evidencias": [
     "F73"
    ],
-   "para_que": "F73"
+   "para_que": "desde el testero"
   },
   {
    "id": "C22",
    "evidencias": [
     "F76"
    ],
-   "para_que": "F76"
+   "para_que": "maqueta: rampas"
   },
   {
    "id": "C23",
    "evidencias": [
     "F58"
    ],
-   "para_que": "F58"
+   "para_que": "cenital: escalera en el ala"
   },
   {
    "id": "C24",
    "evidencias": [
     "Alamy"
    ],
-   "para_que": "ALAMY"
+   "para_que": "casi alzado: código de la verdad de la torre"
   },
   {
    "id": "C25",
    "evidencias": [
     "F78"
    ],
-   "para_que": "F78"
+   "para_que": "base: cuello, lucernarios, pie de escalera"
   },
   {
    "id": "C26",
    "evidencias": [
     "ESC-LAT"
    ],
-   "para_que": "ESC-LAT"
+   "para_que": "escalera de frente/lateral (juntas = forjados)"
   },
   {
    "id": "C27",
    "evidencias": [
     "foto de frente"
    ],
-   "para_que": "ESC-FRENTE"
+   "para_que": "escalera de frente (2 fotos del usuario)"
   },
   {
    "id": "C28",
    "evidencias": [
     "dron"
    ],
-   "para_que": "DRON"
+   "para_que": "dron: tambor, terraza, muro inclinado, letras"
   },
   {
    "id": "C29",
    "evidencias": [
     "BOOKING"
    ],
-   "para_que": "BOOKING"
+   "para_que": "concha desde la plaza (líneas roja/amarilla/verde)"
   },
   {
    "id": "C30",
    "evidencias": [
     "FRONTAL"
    ],
-   "para_que": "FRONTAL"
+   "para_que": "ala corta frontal (logia, vuelo)"
   },
   {
    "id": "C31",
    "evidencias": [
     "F70"
    ],
-   "para_que": "F70"
+   "para_que": "postal 1984 frontal (paso de forjados)"
   }
  ],
  "origen_vinculos": "Asignados por Claude en el paso 2 (juicio mío, no medido). Solo cuentan las 40 medidas de la revisión. A revisar con Pablo."

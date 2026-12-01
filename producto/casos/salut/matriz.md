@@ -48,35 +48,35 @@ Celdas contrastadas el 2026-11-27. Resumen con el modelo de ahora: OK 59 · ≈ 
 
 | Col. | Evidencias | Para qué sirve |
 |---|---|---|
-| C01 | F01 | F01 |
-| C02 | F23 | F23 |
-| C03 | F02, F14 | F02/F14 |
-| C04 | F09 | F09 |
-| C05 | F18 | F18 |
-| C08 | F15 | F15 |
-| C09 | F19 | F19 |
-| C10 | F08 | F08 |
-| C11 | F04, F06 | F04/F06 |
-| C12 | F10 | F10 |
-| C13 | F11 | F11 |
-| C14 | F12 | F12 |
-| C15 | F13 | F13 |
-| C16 | F22 | F22 |
-| C17 | F35 | F35 |
-| C18 | F38 | F38 |
-| C19 | F47 | F47 |
-| C20 | F71 | F71 |
-| C21 | F73 | F73 |
-| C22 | F76 | F76 |
-| C23 | F58 | F58 |
-| C24 | Alamy | ALAMY |
-| C25 | F78 | F78 |
-| C26 | ESC-LAT | ESC-LAT |
-| C27 | foto de frente | ESC-FRENTE |
-| C28 | dron | DRON |
-| C29 | BOOKING | BOOKING |
-| C30 | FRONTAL | FRONTAL |
-| C31 | F70 | F70 |
+| C01 | F01 | aérea 1984 (triangulación A–B–C–D) |
+| C02 | F23 | aérea lejana 1984 |
+| C03 | F02, F14 | época, desde la plaza |
+| C04 | F09 | frontal teleobjetivo (7 forjados) |
+| C05 | F18 | color actual desde la plaza |
+| C08 | F15 | época, base con autobuses |
+| C09 | F19 | calle, lejos |
+| C10 | F08 | aérea desde detrás |
+| C11 | F04, F06 | barril de cerca |
+| C12 | F10 | remate de cerca |
+| C13 | F11 | escalera de cerca |
+| C14 | F12 | encuentro escalera–barril |
+| C15 | F13 | escalera lateral |
+| C16 | F22 | maqueta (solo organización) |
+| C17 | F35 | Bing cenital |
+| C18 | F38 | Bing con medidas |
+| C19 | F47 | terraza y ala larga 1984 |
+| C20 | F71 | rampa al techo del restaurante |
+| C21 | F73 | desde el testero |
+| C22 | F76 | maqueta: rampas |
+| C23 | F58 | cenital: escalera en el ala |
+| C24 | Alamy | casi alzado: código de la verdad de la torre |
+| C25 | F78 | base: cuello, lucernarios, pie de escalera |
+| C26 | ESC-LAT | escalera de frente/lateral (juntas = forjados) |
+| C27 | foto de frente | escalera de frente (2 fotos del usuario) |
+| C28 | dron | dron: tambor, terraza, muro inclinado, letras |
+| C29 | BOOKING | concha desde la plaza (líneas roja/amarilla/verde) |
+| C30 | FRONTAL | ala corta frontal (logia, vuelo) |
+| C31 | F70 | postal 1984 frontal (paso de forjados) |
 
 ## Celdas caducadas (56)
 

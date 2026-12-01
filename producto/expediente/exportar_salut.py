@@ -2,7 +2,7 @@
 Ejecuta revision_20.py en una COPIA temporal (porque al ejecutarse escribe REVISION_20.md) y traduce sus 40 puntos,
 sus lecturas en bruto y las órdenes de ORDENES.md al formato del expediente.
 Uso (desde producto/): python -m expediente.exportar_salut [carpeta_salida]   y después  python -m expediente.importar_matriz_salut"""
-import contextlib, io, os, re, runpy, shutil, sys, tempfile
+import contextlib, io, json, os, re, runpy, shutil, sys, tempfile
 import numpy as np
 from .formato import Expediente, guardar, validar
 
@@ -73,6 +73,21 @@ def ordenes():
     return out
 
 
+# Cámaras ajustadas de maqueta_salut. Son APROXIMADAS: la orden M5 dice que una cámara ajustada no verifica nada. Sirven solo para ver el modelo
+# más o menos desde donde se hizo la foto. «usable» dice si es siquiera orientativa; no es un umbral automático sino lo que dice la documentación.
+CAMARAS = [("F01", "cam_F01_verif.json", True, "orientativa: error de ajuste de unos 12 px"),
+           ("F73", "cam_F73_verif.json", False, "no usar: error de 27 px; METODO_VERIFICACION.md dice que sus resultados no valen")]
+
+
+def camaras():
+    out = []
+    for ev, archivo, usable, nota in CAMARAS:
+        d = json.load(open(os.path.join(MAQUETA, archivo), encoding="utf-8")); az, el, dist, tx, ty, tz, fov, roll = d["cam"][:8]
+        out.append(dict(id=f"CAM-{ev}", evidencia=ev, az=az, el=el, dist=dist, tx=tx, ty=ty, tz=tz, fov=fov, roll=roll,
+                        error_px=d["rms"], usable=usable, origen=f"maqueta_salut/{archivo}", nota=nota))
+    return out
+
+
 def exportar(salida):
     g = ejecutar_revision()
     brutos = {"F09": g["F09"], "F01": g["F01"], "F02": g["F02"], "Alamy": g["ALAMY"], "F15": g["F15"],
@@ -90,7 +105,7 @@ def exportar(salida):
                     edificio=dict(id="hotel_salut", nombre="Hotel Salut (Салют)", ciudad="Kyiv",
                                   version="el construido en 1984, no el proyecto original de 18 plantas", unidad_longitud="m",
                                   origen="Generado por producto/expediente/exportar_salut.py desde maqueta_salut/ (revision_20.py y ORDENES.md)"),
-                    evidencias=evidencias, cotas=cotas, lecturas=lecturas, ordenes=ordenes())
+                    evidencias=evidencias, cotas=cotas, lecturas=lecturas, ordenes=ordenes(), camaras=camaras())
     err = validar(ex)
     if err: raise SystemExit("El expediente exportado no es válido:\n" + "\n".join(err))
     guardar(ex, salida)

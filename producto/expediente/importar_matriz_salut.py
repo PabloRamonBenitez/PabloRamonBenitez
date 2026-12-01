@@ -50,7 +50,7 @@ def leer_hoja():
     wb = openpyxl.load_workbook(XLSX, data_only=True); ws = wb["Matriz v2"]
     cab = [str(c.value) for c in ws[1]]
     cols = [(i, h) for i, h in enumerate(cab) if re.match(r"^C\d\d\n", h)]
-    desc = {r[0]: r[1] for r in wb["Columnas (fotos)"].iter_rows(min_row=2, values_only=True)}
+    desc = {r[0]: r[2] for r in wb["Columnas (fotos)"].iter_rows(min_row=2, values_only=True)}      # Col., Foto, Para qué sirve
     columnas = []
     for i, h in cols:
         cid, fotos = h.split("\n", 1)
@@ -68,7 +68,7 @@ def leer_hoja():
             col_de[orig] = c["id"]
     notas = collections.defaultdict(list)
     for z, foto, est, nota in wb["Evidencias"].iter_rows(min_row=2, values_only=True):
-        if foto in col_de and nota: notas[(z, col_de[foto])].append(f"{foto}: {nota}")
+        if foto in col_de and nota: notas[(z, col_de[foto])].append(nota if str(nota).lstrip().startswith(str(foto)) else f"{foto}: {nota}")
     for ce in celdas: ce["nota"] = " · ".join(notas.get((ce["zona"], ce["columna"]), []))
     juntas = [dict(id=f"J{i:02d}", zonas=[a, b], limite=l) for i, (a, b, l) in enumerate(wb["Juntas"].iter_rows(min_row=2, values_only=True), 1) if a]
     conflictos = [dict(zona=z, que=q, datos=d, estado=e) for z, q, d, e in wb["Conflictos abiertos"].iter_rows(min_row=2, values_only=True) if z]

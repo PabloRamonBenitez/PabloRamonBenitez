@@ -41,3 +41,25 @@ class Inbox(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_verificacion_geometrica_rechaza_ajena(tmp_path):
+    """Una vista desplazada de la misma escena encaja; una escena distinta no."""
+    import numpy as np, cv2
+    from curador.modelos import Candidata
+    from curador import verificacion as V
+    rng = np.random.default_rng(0)
+    base = (rng.random((900, 1200)) * 255).astype(np.uint8)
+    base = cv2.GaussianBlur(base, (5, 5), 0)
+    for _ in range(300):
+        x, y = rng.integers(0, 1150), rng.integers(0, 850)
+        cv2.rectangle(base, (int(x), int(y)), (int(x) + 40, int(y) + 30), int(rng.integers(0, 255)), -1)
+    otra = cv2.GaussianBlur((np.random.default_rng(9).random((900, 1200)) * 255).astype(np.uint8), (5, 5), 0)
+    M = np.float32([[1, 0.05, 30], [0.02, 1, 20]])
+    vista = cv2.warpAffine(base, M, (1200, 900))
+    rutas = {}
+    for n, im in (("raiz", base), ("misma", vista), ("ajena", otra)):
+        rutas[n] = str(tmp_path / f"{n}.png"); cv2.imwrite(rutas[n], im)
+    cands = [Candidata(id=n, source="t", source_url="", image_url="", local_path=p) for n, p in rutas.items()]
+    r = V.verificar(cands, ["raiz"])
+    assert r["misma"][0] and not r["ajena"][0]

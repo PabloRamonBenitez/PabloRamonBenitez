@@ -63,6 +63,7 @@ def resolve(name, city, target_epoch=None):
             b.building_status, b.demolition_year, b.regime = "demolished", min(y for y in dem if y), "C_archival_demolished"
         b.inception_year = next((y for y in map(_year, _claims(e, "P571")) if y), None)
         b.commons_category = next(iter(_claims(e, "P373")), None)
+        b.p18 = [v for v in _claims(e, "P18") if isinstance(v, str)]
         b.architect_qids = [v["id"] for v in _claims(e, "P84") if isinstance(v, dict)]
         b.archive_qids = [v["id"] for v in _claims(e, "P485") if isinstance(v, dict)]
         for q in b.architect_qids[:4]:

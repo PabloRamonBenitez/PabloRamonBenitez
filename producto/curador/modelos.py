@@ -25,6 +25,7 @@ class Edificio:
     footprint: Optional[list] = None           # [[lon, lat], ...]
     footprint_source: str = ""
     commons_category: Optional[str] = None
+    p18: list = field(default_factory=list)            # imagen(es) oficial(es) de Wikidata: raíz de la verificación geométrica
     architect_qids: list = field(default_factory=list)
     architects: list = field(default_factory=list)
     archive_qids: list = field(default_factory=list)

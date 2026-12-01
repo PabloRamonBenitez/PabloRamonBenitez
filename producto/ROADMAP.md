@@ -44,6 +44,22 @@ El Salut no se hizo con reconstrucción automática. Se hizo así:
 
 Esto es el producto. Lo que falta es que no dependa de semanas de conversación ni esté escrito para un solo edificio: hoy las lecturas, las cotas y la revisión son código propio del Salut.
 
+## 2b. Lo que enseña la conversación del Salut (añadido tras leer los mensajes que pegó Pablo)
+
+Pablo pegó un tramo de la conversación de la semana del Salut. De ahí salen requisitos del producto que no estaban en el plan:
+
+1. **La comparación foto ↔ modelo desde el mismo punto de vista es el corazón de la interfaz.** Lo que funcionó fue: la foto a la izquierda, el modelo desde el mismo punto a la derecha, y zonas marcadas con recuadros de color. Las dudas explicadas solo con texto no se entendían.
+2. **El usuario corrige señalando en la foto**, no describiendo. Y el sistema pregunta igual: con la zona marcada sobre la foto.
+3. **Antes de tocar una pieza, el sistema mira todas las fotos donde sale esa pieza.** El fallo que más enfadó a Pablo fue trabajar solo con la última foto. Por tanto el expediente tiene que saber qué fotos muestran cada pieza.
+4. **El sistema no olvida.** Las decisiones tomadas, las reglas del usuario y lo ya comprobado se guardan en el expediente; no dependen de la memoria de una conversación. El usuario no repite nada.
+5. **Todo sale de una sola fuente.** Volumen, planos, alzados y STL derivan del mismo cuadro de cotas; nada dibujado a mano aparte. Hubo errores justo donde un plano no salía del 3D.
+6. **Comprobaciones automáticas de coherencia** tras cada cambio (en el Salut, 77 de coherencia y 18 reglas de planos) y regeneración de todo.
+7. **El producto entrega más que un STL:** planos (plantas, alzados, secciones en A3 y A4) y STL listos para imprimir (versión ligera, desmontable, molde).
+8. **Lo inventado se marca y no entra en el volumen.** Los interiores supuestos solo van en planos, con calidad de representación de arquitectura.
+9. **Calidad de representación** como requisito, no como adorno.
+
+Consecuencias en el plan: el expediente añade «piezas» (qué fotos muestran cada una), «decisiones» y «reglas del usuario»; la interfaz (paso 3) se centra en la comparación foto ↔ modelo con zonas marcadas; los planos pasan a ser un entregable, después del STL.
+
 ## 3. Arquitectura propuesta
 
 ```
@@ -79,7 +95,9 @@ Una carpeta por edificio, con archivos de formato fijo. Fuera del repositorio cu
 | `cotas.json` | Cada cota: valor, tolerancia, lecturas que la apoyan, estado (**OK**, **1 referencia**, **supuesto**, **no encaja**) | Representador |
 | `modelo.py` o `modelo.json` | Las piezas del edificio y de qué cotas depende cada una | Representador |
 | `revision.md` | La tabla de dos referencias, generada | Verificador |
-| `observaciones.json` | «En esta foto, esto no cuadra»: foto, zona, texto | Usuario, desde la interfaz |
+| `observaciones.json` | «En esta foto, esto no cuadra»: foto, zona marcada, texto | Usuario, desde la interfaz |
+| `piezas.json` | Las partes del edificio y **todas** las evidencias donde se ve cada una | Representador, lector |
+| `decisiones.json` | Decisiones cerradas y reglas del usuario, con fecha; se repasan antes de cada entrega | Usuario, orquestador |
 | `edificio.stl` | El resultado | Representador |
 
 Regla: ninguna pieza habla con otra directamente; todas leen y escriben el expediente. Así se puede sustituir una pieza (por ejemplo el lector manual por uno automático) sin tocar las demás.
@@ -154,11 +172,12 @@ Orden por dependencia. Todo se puede hacer sin GPU salvo el paso 7.
 | 0 | **Orden** | Mover carpetas según §5, un `LEEME.md` único, pruebas siguen pasando | 7 pruebas pasan, `medir_fachada` y el curador se ejecutan desde la nueva estructura | — |
 | 1 | **Expediente + Salut como prueba** | Definir el formato. Pasar las lecturas y cotas del Salut al formato (generadas desde `maqueta_salut/`, sin tocarla). Verificador genérico | El verificador genérico da **39 OK y 1 falta** con el expediente del Salut, igual que `revision_20.py` | 2, 3, 4 |
 | 2 | **Crematorio de punta a punta, nivel 1** | Buscador → evidencias verificadas; documentos → lecturas; huella y alturas por cuerpos → STL; revisión | Existe el expediente completo y un STL. Se informa: n.º de cotas OK / 1 referencia / supuestas, y fotos ajenas en las 30-50 (debe ser 0, contado a ojo) | 5 |
-| 3 | **Interfaz** | Visor + cuadro de cotas + fotos por cota + señalar foto | Con el expediente del Salut: al pulsar una cota se ven sus fotos y su estado; una observación queda guardada | 5 |
+| 3 | **Interfaz** | Visor + cuadro de cotas + **foto y modelo lado a lado desde el mismo punto de vista** + marcar una zona en la foto | Con el expediente del Salut: al elegir una pieza se ven todas sus fotos junto al modelo desde el mismo punto; una zona marcada queda guardada como observación | 5 |
 | 4 | **Identidad de las fotos** (en paralelo con 1-3) | Arreglar descarga (usar las reducidas de Wikimedia), etiquetar el crematorio, medir el método actual y mejorarlo (`curador/ENCARGO_FABLE.md`) | 0 ajenas en edificios no usados para ajustar; se informa cuántas verdaderas se pierden | 2 (en parte) |
 | 5 | **Representador nivel 2** | Biblioteca de piezas sacada de `edificio.py`. Reconstruir la torre del Salut solo desde su expediente | El modelo generado desde el expediente supera el **0,36** de IoU 3D que da hoy el mejor bloque extruido; se informa el valor | 6 |
 | 6 | **Segundo edificio a ciegas** | Un edificio con medidas publicadas, que no se haya usado para ajustar nada | Error de las cotas principales frente a las publicadas, informado sin redondear | — |
 | 7 | **Fotogrametría opcional** (GPU externa) | Solo si hay muchas fotos modernas solapadas | Fuera de este entorno | — |
+| 7b | **Planos** | Plantas, alzados y secciones generados del mismo modelo; STL ligero y desmontable para imprimir | Los planos del Salut salen del expediente sin dibujo a mano | — |
 | 8 | **Lecturas automáticas** | Más tipos de medida con el modelo entrenado; contar plantas con un método que generalice | Medido en fotos no usadas para ajustar | — |
 
 En paralelo se pueden hacer 1, 3 (con datos de ejemplo) y 4. El paso 2 necesita el 1.

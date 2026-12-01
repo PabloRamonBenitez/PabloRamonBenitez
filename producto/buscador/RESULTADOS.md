@@ -75,3 +75,30 @@ Los recuentos «a ojo» los hice yo mirando láminas de miniaturas; son aproxima
 | Crematorio con diversidad | **25** | **4** | 34 | ~24, vistas distintas |
 
 **Coste:** al apartar las repetidas entran 5–6 fotos que no son del edificio (calles, la Lavra). **Límite:** CLIP mezcla punto de vista con luz, época y encuadre; no es un ángulo de cámara. Lo correcto sería estimar el azimut de cada foto (encajándola contra el modelo 3D o la huella) y repartir por ángulos reales; no está hecho. Umbrales fijados mirando estos dos edificios.
+
+## 6. Buscar información DISTINTA, no fotos parecidas (01/12/2026, a raíz de los ejemplos de Pablo)
+**Qué faltaba.** Pablo enseñó 5 imágenes que el agente no había traído: lateral con el anexo de ladrillo y la panza del barril, maqueta de cerca (remate en espiral, estanque), maqueta del conjunto (rampa, bloque bajo), vista desde el patio (ala baja y núcleo de escalera) y aérea de los años 80. Todas aportan **partes del edificio que ninguna foto de calle enseña**. No estaban en Flickr ni en Commons: están en **artículos de historia de la arquitectura**.
+
+**Qué aprende el agente (código):**
+1. **Fuente `articulos`** (`fuentes.articulos`, `enlaces_wikipedia`): parte de los enlaces externos de todas las Wikipedias del edificio (vía Wikidata) + `paginas_semilla` opcionales; abre cada página, sigue un salto a enlaces que nombran el edificio, y extrae todas sus imágenes (también de PDF). Sin clave y válido para cualquier edificio con Wikipedia. Ningún buscador web responde sin clave desde el servidor (DuckDuckGo: captcha; Mojeek 403; Startpage sin resultados; Marginalia/Yandex sin respuesta).
+2. **Tipo de información** por imagen (CLIP sin entrenar): frontal de calle, lateral/trasera, aérea, cenital, maqueta, plano/dibujo, obra, detalle, interior, archivo en B/N. La clase «archivo B/N» se añadió porque sin ella 14 fotos antiguas salían como «maqueta» (comprobado a ojo en 41 imágenes: con el cambio, 5/5 maquetas bien y 0 falsas).
+3. **Selección por información nueva**: cada imagen elegida resta valor a las de su mismo tipo y zona; los tipos escasos (maqueta, aérea, cenital, trasera) pesan más que la fachada frontal.
+4. **Solo pertinencia alta en la lista.** Las dudosas van aparte (`dudosas_aparte`). Anclas coherentes: un ancla que no se parece a ninguna otra (< 0,78) se descarta (el autobús de 1981, panorámicas con el hotel diminuto). Un título o etiqueta con el nombre ya no basta (Flickr «salut» = cámaras, escultura, limusinas). En artículos, el umbral rebajado (0,75) solo vale para imágenes propias grandes (≥ 600 px): las miniaturas de «edificios relacionados» (416 px) no.
+
+**Resultado (lámina top-40, revisada a ojo):**
+| | Antes (v4) | Ahora |
+|---|---|---|
+| Salut: imágenes ajenas en top-40 | ~12 (autobús, parque, carreteras, otros edificios) → 8 en la v6 | **0** |
+| Salut: maquetas del proyecto | 0 | **4** (de cerca con espiral y estanque; conjunto con rampa; emplazamiento con relieve; versión de 18 plantas) |
+| Salut: obra / dibujos | 3 / 0 | **6 / 1** (perspectiva) |
+| Crematorio: imágenes ajenas | ~2–6 (actos, muro) | **0** |
+| Crematorio | — | estructura metálica de las conchas en obra, vistas de todos los lados, detalles |
+
+Tipos en top-40 del Salut: frontal 13, archivo B/N 8, obra 6, maqueta 4, interior 3, cenital 2, detalle 2, dibujo 1, lateral/trasera 1. Útiles 79, dudosas aparte 80.
+
+**Lo que sigue fallando (sin redondear):**
+- La **aérea de los años 80** (como la 5.ª de Pablo) queda en *dudosas*: una aérea se parece poco a las fotos de calle (0,70). Las **traseras y laterales** (1.ª y 4.ª de Pablo) siguen casi sin aparecer: 1 en top-40. Hace falta una fuente para ellas (Mapillary con token gratuito, o fotos geolocalizadas por zonas: `zonas.py`).
+- Las páginas semilla del Salut salieron bien porque sus Wikipedias enlazan fuentes especializadas; las del crematorio enlazan sobre todo noticias (25 imágenes).
+- Los umbrales y las clases se ajustaron mirando estos dos edificios: hay que comprobarlo con un tercero antes de fiarse.
+
+**Para el medidor (qué sacar de cada tipo):** maqueta → proporciones relativas y geometría del remate (sin escala; ojo: puede ser una versión no construida, como la de 18 plantas); aérea/cenital → planta, cubierta y relación con calles (escala con la ortofoto); lateral/trasera → núcleo vertical, alas y alturas de los cuerpos bajos; obra → estructura y número de forjados sin cerramientos; frontal → paso entre forjados del barril.

@@ -230,6 +230,12 @@ class Agente:
         # anclas seguras: categoría de Commons del edificio y PastVu (situada a < 300 m) con el nombre en el título.
         # Un título con el nombre NO basta: en el crematorio «memory» metió 18 fotos de actos oficiales (2.ª iteración).
         anclas = [c for c in con if c.get("consulta", "").startswith("categoría") or (c["fuente"] == "pastvu" and titulo(c))]
+        # coherencia: un ancla que no se parece a NINGUNA otra ancla (máx. < 0,78) no es del edificio aunque lo diga el título
+        # (Salut: «aficionados junto al hotel», 1981, solo se ve un autobús; panorámica de Panoramio en la categoría con el hotel diminuto)
+        if len(anclas) > 3:
+            X = np.stack([c["_emb"] for c in anclas]); S_ = X @ X.T; np.fill_diagonal(S_, 0)
+            fuera = [c for c, m in zip(anclas, S_.max(1)) if m < 0.78]; anclas = [c for c in anclas if c not in fuera]
+            self.nota(f"  [pertinencia] {len(fuera)} anclas descartadas por no parecerse a las demás: {[ (c.get('titulo') or '')[:40] for c in fuera]}")
         A = np.stack([c["_emb"] for c in anclas]) if anclas else None
         if A is not None:   # una expansión: lo muy parecido a las anclas pasa a ser ancla (así entran maquetas y dibujos del propio edificio)
             extra = [c for c in con if c not in anclas and float((A @ c["_emb"]).max()) > 0.84]
@@ -237,9 +243,10 @@ class Agente:
         for c in con:
             if c in anclas: c["pertinencia"], c["sim_anclas"] = 1.0, 1.0; continue
             sim = float(max((A @ c["_emb"]).max() if A is not None else 0, 0)); c["sim_anclas"] = round(sim, 3)
-            if c["fuente"] == "articulo" and titulo(c):   # página dedicada al edificio: las maquetas se parecen menos a las fotos (≈0,79)
-                c["pertinencia"] = 1.0 if sim > 0.76 else (0.5 if sim > 0.68 else 0.1)
-            elif titulo(c) and c["fuente"] != "articulo": c["pertinencia"] = 1.0 if sim > 0.72 else (0.5 if sim > 0.62 else 0.15)
+            grande = max(c.get("ancho") or 0, c.get("alto") or 0) >= 600
+            if c["fuente"] == "articulo" and titulo(c) and grande:   # imagen propia de una página dedicada (las maquetas se parecen menos: ≈0,76–0,80);
+                c["pertinencia"] = 1.0 if sim > 0.75 else (0.5 if sim > 0.68 else 0.1)   # las miniaturas < 600 px suelen ser «relacionados»
+            elif titulo(c): c["pertinencia"] = 1.0 if sim > 0.80 else (0.5 if sim > 0.68 else 0.15)   # el título/etiqueta ya NO basta
             else: c["pertinencia"] = 1.0 if sim > 0.80 else (0.5 if sim > 0.72 else 0.1)
         self.nota(f"[pertinencia] claves de título {sorted(claves)}; {len(anclas)} anclas seguras; pertinencia: {dict(collections.Counter(c['pertinencia'] for c in con))}")
 

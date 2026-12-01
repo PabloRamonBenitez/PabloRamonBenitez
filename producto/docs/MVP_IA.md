@@ -94,7 +94,7 @@ Si una meta no se cumple, **se dice**, con el número, y se propone qué hacer. 
 1. `producto/entrenamiento/`: scripts de datos, entrenamiento y evaluación reproducibles; configuración; curvas y métricas.
 2. `producto/modelos/`: pesos (si pesan < 25 MB, en el repositorio; si no, enlace y huella) + tarjeta del modelo (datos, métricas, límites).
 3. `producto/medir_fachada.py`: foto → máscaras → medidas (plantas, paso, huecos) en JSON.
-4. `producto/INFORME.md`: qué se entrenó, con qué datos, resultados **reales** frente a los criterios de la sección 4, y qué falla.
+4. `producto/docs/INFORME.md`: qué se entrenó, con qué datos, resultados **reales** frente a los criterios de la sección 4, y qué falla.
 5. Una **demostración**: tabla foto a foto de las medidas automáticas frente a las manuales de `REVISION_20.md`.
 
 Hacer commit y push de lo que vayas teniendo en tu rama; no abrir pull request salvo que el usuario lo pida.

@@ -1,5 +1,5 @@
 """Construye la malla del Hotel Salut verificado (maqueta_salut/edificio.py, SOLO LECTURA) y la guarda como .npz local.
-No modifica maqueta_salut. Uso: python modelo.py  → modelo_salut.npz (verts, caras) en coordenadas del modelo (metros)."""
+No modifica maqueta_salut. Uso: python modelo_salut.py  → modelo_salut.npz (verts, caras) en coordenadas del modelo (metros)."""
 import os, sys, time, numpy as np
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "maqueta_salut"))
 sys.path.insert(0, RAIZ); os.chdir(RAIZ)

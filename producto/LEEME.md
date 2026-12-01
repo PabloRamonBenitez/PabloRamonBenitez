@@ -1,0 +1,31 @@
+# producto/: mapa de carpetas
+
+Producto: escribes el nombre de un edificio y obtienes un STL que se ve, se mide y se corrige. Plan y estado: `ROADMAP.md`. Definición y arquitectura: `docs/DEFINICION_PRODUCTO.md`. Punto de entrada para otra sesión: `LEEME_FABLE.md`.
+
+| Carpeta o archivo | Qué es | Se mantiene |
+|---|---|---|
+| `ROADMAP.md`, `LEEME_FABLE.md`, `LEEME.md` | Plan, encargo vigente y este mapa | Sí |
+| `docs/` | Definición del producto, informe de medición, idea original (`MVP_IA`), especificación del buscador, conversación sobre «building_curator», encargo detallado | Sí |
+| `curador/` | **El buscador**: encuentra fotos, planos y medidas de un edificio. Incluye `fuentes.py`, `documentos.py`, `tests/` y `datos/` (candidatas del crematorio, sin imágenes) | Sí |
+| `medir_fachada.py`, `modelos/`, `entrenamiento/` | **El medidor entrenado** (SegFormer-B0 de fachadas) y cómo se entrenó | Sí. En `entrenamiento/`, `ckpt/` es el modelo válido; `ckpt_v2/`, `ckpt_syn/` y `ckpt_b1/` no lo sustituyen |
+| `integracion_revision20.py`, `lecturas_auto.json`, `TABLA_AUTO_VS_MANUAL.md` | Puente con la revisión de dos referencias del Salut | Se sustituye en el paso 1 del roadmap |
+| `volumen/` | Huella y altura → STL automático, y la malla verificada del Salut (`modelo_salut.py`) para comparar | Sí |
+| `herramientas/` | Visor de STL, render y reglas de lectura de fotos | Sí |
+| `dosier/` | Dosieres con medidas y su fuente | Sí |
+| `fotos_salut/` | Dónde están las fotos del Salut (no están en el repositorio) | Sí |
+| `experimentos/` | Lo probado y descartado o superado, con sus resultados: `buscador_anterior/`, `triaje/`, `sintetico/`, `asistente/`, `bandas.py` | No |
+
+El Hotel Salut hecho a mano está en `../maqueta_salut/` (solo lectura).
+
+## Cómo se ejecuta cada cosa (desde `producto/`)
+
+```
+python -m curador "Nombre" "Ciudad" --salida /ruta/fuera/del/repo --epoca 1975-2026
+python -m pytest -q curador/tests
+python medir_fachada.py foto.jpg --planta-m 3.1 --json salida.json
+python volumen/volumen.py
+python volumen/comparar_planta.py volumen/osm_salut_xy.json
+python -m curador.documentos "Nombre del edificio" /ruta/fuera/del/repo
+```
+
+La malla verificada del Salut (`volumen/modelo_salut.npz`) no está en git: se genera con `python volumen/modelo_salut.py`.

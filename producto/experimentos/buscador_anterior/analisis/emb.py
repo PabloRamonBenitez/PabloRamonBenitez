@@ -1,5 +1,5 @@
 import sys, json, numpy as np, torch
-sys.path.insert(0, "/home/user/PabloRamonBenitez/producto/triaje"); import triaje as T
+sys.path.insert(0, "/home/user/PabloRamonBenitez/producto/experimentos/triaje"); import triaje as T
 from PIL import Image
 M = T._modelo()
 for k in ["torres", "narkomfin", "panorama", "copan"]:

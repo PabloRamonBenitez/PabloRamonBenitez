@@ -1,8 +1,8 @@
 # Encargo para Fable 5.2: identidad del edificio en el curador
 
-> **Contexto importante:** el producto NO es este agente. El producto es un STL del edificio que el usuario ve, mide y corrige (`producto/DEFINICION_PRODUCTO.md`). Este encargo es solo la parte del buscador: que las fotos que alimentan el modelo sean todas del edificio.
+> **Contexto importante:** el producto NO es este agente. El producto es un STL del edificio que el usuario ve, mide y corrige (`producto/docs/DEFINICION_PRODUCTO.md`). Este encargo es solo la parte del buscador: que las fotos que alimentan el modelo sean todas del edificio.
 
-Visión general del producto, de su estado y de dónde hace falta ayuda: `producto/DEFINICION_PRODUCTO.md` (léelo primero).
+Visión general del producto, de su estado y de dónde hace falta ayuda: `producto/docs/DEFINICION_PRODUCTO.md` (léelo primero).
 
 Escrito por la sesión «Producto» (la que mantiene `producto/curador/`) para la sesión que va a ayudar con el código.
 Léelo entero antes de tocar nada. Todo lo que se cita está en este repositorio, rama `ccr-3578fcb9-cjje54`.
@@ -64,7 +64,7 @@ Ideas que puedes evaluar (ninguna está demostrada aquí):
 - Más de una raíz: P18, la imagen de la categoría de Commons, fotos con coordenadas de cámara a menos de 300 m que miran hacia el edificio, fotos de manual_inbox.
 - Preselección de pares por GPS y acimut, o por vecinos de embedding, para no comparar todo con todo.
 - Consistencia entre varias vistas: exigir que una foto encaje con dos fotos verificadas, o triangular con varias.
-- MegaLoc para agrupar fotos del mismo lugar (idea de `producto/buscador/INVESTIGACION_CONVERSACION.md`).
+- MegaLoc para agrupar fotos del mismo lugar (idea de `producto/docs/INVESTIGACION_CONVERSACION.md`).
 - Para fotos antiguas: CLAHE, o igualar histogramas antes de buscar puntos.
 
 **Regla de oro:** cualquier señal de parecido (CLIP, DINOv2, MegaLoc) puede servir para **ordenar o preseleccionar**, nunca para **aceptar**. Aceptar exige evidencia geométrica.
@@ -73,8 +73,8 @@ Ideas que puedes evaluar (ninguna está demostrada aquí):
 
 | Qué | Dónde |
 |---|---|
-| Especificación del agente (la investigación de Pablo, completa, más la versión 2; el §0 dice qué está hecho de verdad) | `producto/buscador/ESPECIFICACION_AGENTE.md` |
-| Conversación de Pablo con otro asistente sobre «building_curator». Ideas: MegaLoc, foto histórica como referencia, alineación Sim(3) con GPS, exportación COLMAP. **El código de building_curator no existe en este repositorio.** | `producto/buscador/INVESTIGACION_CONVERSACION.md` |
+| Especificación del agente (la investigación de Pablo, completa, más la versión 2; el §0 dice qué está hecho de verdad) | `producto/docs/ESPECIFICACION_AGENTE.md` |
+| Conversación de Pablo con otro asistente sobre «building_curator». Ideas: MegaLoc, foto histórica como referencia, alineación Sim(3) con GPS, exportación COLMAP. **El código de building_curator no existe en este repositorio.** | `producto/docs/INVESTIGACION_CONVERSACION.md` |
 | Curador (el agente que se mantiene) | `producto/curador/` |
 | ├ resolución del edificio: Wikidata (P18, P373, P576, P625…), Nominatim, calles alrededor | `curador/grounding.py` |
 | ├ fuentes: Commons (categoría y geosearch, con posición de cámara), PastVu (con dirección), Flickr público, artículos, OpenAerialMap, SerpAPI (imágenes y búsqueda inversa), Europeana, manual_inbox | `curador/colectores.py` |
@@ -82,16 +82,16 @@ Ideas que puedes evaluar (ninguna está demostrada aquí):
 | ├ **verificación geométrica (tu tarea)** | `curador/verificacion.py` |
 | ├ acimut de la cámara y selección por cobertura (16 sectores × 3 alturas: calle / oblicua elevada / cenital) | `curador/seleccion.py` |
 | ├ búsquedas para rellenar los huecos de cobertura | `curador/planificador.py` |
-| ├ documentación técnica y custodios (archivos, arquitectos, contactos sin inventar) | `curador/investigacion.py` y `producto/buscador/documentos.py` |
+| ├ documentación técnica y custodios (archivos, arquitectos, contactos sin inventar) | `curador/investigacion.py` y `producto/curador/documentos.py` |
 | ├ exportación (images/, manifest.json, coverage_report.json, contact_sheet.jpg…) | `curador/exportar.py` |
 | ├ flujo completo con puntos de control en `estado.json` | `curador/pipeline.py` |
 | └ pruebas (7, todas pasan) | `curador/tests/test_curador.py` |
 | Datos del crematorio de Kyiv: las 658 candidatas con URL, licencia, autor, posición de cámara, clasificación y rechazos (sin imágenes) | `curador/datos/crematorio_estado.json` |
 | Registro de la ejecución del crematorio | `curador/datos/crematorio_registro.txt` |
-| Método anterior (pertinencia por parecido con DINOv2): banco de pruebas, **no se mantiene** | `producto/buscador/` |
-| Pruebas a ciegas del método anterior (8 edificios), etiquetas a ojo y scripts de medición | `producto/buscador/RESULTADOS.md`, `producto/buscador/resultados/`, `producto/buscador/analisis/` (`lab.json`, `eval*.py`, `LEEME.md`) |
+| Método anterior (pertinencia por parecido con DINOv2): banco de pruebas, **no se mantiene** | `producto/experimentos/buscador_anterior/` |
+| Pruebas a ciegas del método anterior (8 edificios), etiquetas a ojo y scripts de medición | `producto/experimentos/buscador_anterior/RESULTADOS.md`, `producto/experimentos/buscador_anterior/resultados/`, `producto/experimentos/buscador_anterior/analisis/` (`lab.json`, `eval*.py`, `LEEME.md`) |
 | Dosieres con medidas y su fuente (crematorio, Salut) | `producto/dosier/` |
-| Informe general del producto (segmentación de fachadas, resultados honestos, lecciones de sobreajuste) | `producto/INFORME.md` |
+| Informe general del producto (segmentación de fachadas, resultados honestos, lecciones de sobreajuste) | `producto/docs/INFORME.md` |
 | Láminas (`*_top40.jpg`, `*_por_verificar.jpg`) y catálogos (`ciegas_<edificio>_catalogo.json`) de las pruebas a ciegas | Google Drive de Pablo, carpeta privada «buscador_laminas». Las láminas no van al repositorio porque son fotos de terceros. |
 | **No tocar** | `maqueta_salut/` (solo lectura) |
 
@@ -154,9 +154,9 @@ python3 -m pytest -q curador/tests
 ## 6. Cómo medir (lo que da por terminado el encargo)
 
 1. **Conjunto de evaluación con etiquetas a ojo:**
-   - `producto/buscador/analisis/lab.json`: etiquetas 1 (del edificio) / 0 (ajena) de las 40 primeras candidatas de **4 edificios**: Torres Blancas, Narkomfin, Panorama y Copan. Los otros 4 (Nakagin, Habitat 67, Casa del Fascio, Jugoslavija) están sin etiquetar.
+   - `producto/experimentos/buscador_anterior/analisis/lab.json`: etiquetas 1 (del edificio) / 0 (ajena) de las 40 primeras candidatas de **4 edificios**: Torres Blancas, Narkomfin, Panorama y Copan. Los otros 4 (Nakagin, Habitat 67, Casa del Fascio, Jugoslavija) están sin etiquetar.
    - Los IDs de `lab.json` se cruzan con los **catálogos** (URL, título, fuente de cada candidata). Los catálogos están en el Drive de Pablo, carpeta privada «buscador_laminas», archivos `ciegas_<edificio>_catalogo.json` (de 0,4 a 0,9 MB). Bájalos con el conector de Google Drive, si tu sesión lo tiene, a una carpeta fuera del repositorio. Si no puedes, pídeselos a Pablo. Contienen URLs, no imágenes; las imágenes se descargan de esas URLs.
-   - `producto/buscador/resultados/resumen_*.json` tiene un resumen por edificio con algunas URLs, pero no el catálogo completo.
+   - `producto/experimentos/buscador_anterior/resultados/resumen_*.json` tiene un resumen por edificio con algunas URLs, pero no el catálogo completo.
    - el crematorio de Kyiv, con las 658 candidatas de `curador/datos/crematorio_estado.json`. El crematorio todavía no está etiquetado a ojo: etiquétalo tú mirando las fotos y guarda las etiquetas, sin las imágenes.
 2. **Reparto:** antes de ajustar nada, elige qué edificios sirven para ajustar y cuáles para medir. Apúntalo en un commit.
 3. **Qué medir en cada edificio, comparando el método actual con el tuyo:**

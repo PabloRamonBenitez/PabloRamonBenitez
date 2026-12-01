@@ -2,7 +2,7 @@
 
 Reescrito el 01/12/2026 por la sesión «Producto» tras una corrección de Pablo: **el producto no es el agente de búsqueda. El producto es la maqueta 3D (STL) del edificio, que el usuario puede ver, medir y reconstruir.** El agente que busca fotos es solo una pieza que alimenta el resto. La versión anterior de este documento estaba escrita desde el agente y era un error de enfoque.
 
-Las cifras salen de `INFORME.md`, `buscador/RESULTADOS.md` y de las ejecuciones guardadas. Lo que no está medido se dice así.
+Las cifras salen de `docs/INFORME.md`, `experimentos/buscador_anterior/RESULTADOS.md` y de las ejecuciones guardadas. Lo que no está medido se dice así.
 
 ## 1. El producto (palabras de Pablo, 27/11, recogidas en `MVP_IA.md`)
 
@@ -50,7 +50,7 @@ Entorno de trabajo: 4 núcleos, sin tarjeta gráfica, con un proxy que solo deja
 
 ## 3. Estado real de cada pieza
 
-### 1. Buscador (`producto/curador/`, `producto/buscador/documentos.py`)
+### 1. Buscador (`producto/curador/`, `producto/curador/documentos.py`)
 - **Hecho:** identificar el edificio, recoger candidatas de Commons, PastVu, Flickr, artículos, búsqueda web, documentación técnica (Wikipedia en varios idiomas y licitaciones de Prozorro), selección por cobertura de ángulos, contactos de custodios. 7 pruebas pasan.
 - **Sin medir:** que las fotos sean del edificio. La verificación geométrica es nueva y no sé aún cuántas fotos buenas pierde ni si deja pasar alguna ajena. El método anterior dejaba pasar ajenas en las 40 primeras fotos: ≈ 11 en Torres Blancas, 6 en Narkomfin, 7 en Hotel Panorama, 14 en Copan.
 - **Por diseño no hace:** descargar de Instagram, Facebook, Google Images ni vídeos. Deja enlaces y una bandeja (`manual_inbox/`) para fotos que consiga Pablo.
@@ -112,15 +112,15 @@ Fable puede leer y ejecutar todo el repositorio.
 
 | Qué | Dónde |
 |---|---|
-| Idea original del producto y plan de IA | `producto/MVP_IA.md` |
-| Informe con todos los resultados, también los negativos | `producto/INFORME.md` |
+| Idea original del producto y plan de IA | `producto/docs/MVP_IA.md` |
+| Informe con todos los resultados, también los negativos | `producto/docs/INFORME.md` |
 | Implementación de referencia hecha a mano (Hotel Salut) | `maqueta_salut/` (solo lectura) |
 | Segmentación y medidas | `producto/medir_fachada.py`, `producto/entrenamiento/`, `producto/modelos/` |
 | Volumen automático y huella | `producto/volumen/` |
 | Visor de STL | `producto/herramientas/visor_stl.html` |
-| Buscador | `producto/curador/`, `producto/buscador/documentos.py` |
-| Especificación del buscador (investigación de Pablo y versión 2) | `producto/buscador/ESPECIFICACION_AGENTE.md` |
-| Conversación sobre «building_curator» (el código no está aquí) | `producto/buscador/INVESTIGACION_CONVERSACION.md` |
-| Encargo detallado sobre la identidad de las fotos | `producto/curador/ENCARGO_FABLE.md` |
+| Buscador | `producto/curador/`, `producto/curador/documentos.py` |
+| Especificación del buscador (investigación de Pablo y versión 2) | `producto/docs/ESPECIFICACION_AGENTE.md` |
+| Conversación sobre «building_curator» (el código no está aquí) | `producto/docs/INVESTIGACION_CONVERSACION.md` |
+| Encargo detallado sobre la identidad de las fotos | `producto/docs/ENCARGO_FABLE.md` |
 | Datos del crematorio, sin imágenes | `producto/curador/datos/`, `producto/dosier/` |
 | Catálogos y láminas de las pruebas a ciegas | Drive de Pablo, carpeta privada «buscador_laminas» |

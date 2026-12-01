@@ -1,5 +1,5 @@
 import sys, json, numpy as np, torch
-sys.path.insert(0, "/home/user/PabloRamonBenitez/producto/triaje"); import triaje as T
+sys.path.insert(0, "/home/user/PabloRamonBenitez/producto/experimentos/triaje"); import triaje as T
 lab = json.load(open("lab.json")); M = T._modelo()
 CIUDAD = ["a wide panoramic view over a city skyline with many buildings, seen from a high rooftop or window",
           "a view of a city from above, with dozens of buildings and no single main building", "a cloudy sky over a distant city"]

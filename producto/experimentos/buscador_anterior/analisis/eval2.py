@@ -1,5 +1,5 @@
 import sys, json, pickle, numpy as np, torch, cv2
-sys.path.insert(0, "/home/user/PabloRamonBenitez/producto/triaje"); import triaje as T
+sys.path.insert(0, "/home/user/PabloRamonBenitez/producto/experimentos/triaje"); import triaje as T
 from PIL import Image
 from transformers import AutoModel, AutoImageProcessor
 R = pickle.load(open("res.pkl", "rb"))

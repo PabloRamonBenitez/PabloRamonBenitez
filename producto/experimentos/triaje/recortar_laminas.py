@@ -1,7 +1,7 @@
 """Recorta cada miniatura de las láminas de maqueta_salut (celdas de 300×300, rótulo arriba) por su caja no blanca."""
 import os, numpy as np
 from PIL import Image
-AQUI = os.path.dirname(os.path.abspath(__file__)); L = os.path.join(AQUI, "..", "..", "maqueta_salut")
+AQUI = os.path.dirname(os.path.abspath(__file__)); L = os.path.join(AQUI, "..", "..", "..", "maqueta_salut")
 def miniaturas():
     out = {}
     for lam, n0 in (("fotos_F01-F24.png", 1), ("fotos_F25-F46.png", 25)):

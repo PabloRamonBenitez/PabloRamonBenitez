@@ -1,5 +1,5 @@
 import sys, json, numpy as np
-sys.path.insert(0, "/home/user/PabloRamonBenitez/producto/buscador"); import fuentes as F
+sys.path.insert(0, "/home/user/PabloRamonBenitez/producto/curador"); import fuentes as F
 AJ = {'torres':[7,9,10,21,24,25,28,29,31,37,39],'narkomfin':[7,8,14,20,29,40],'panorama':[6,7,9,18,21,38,39],'copan':[2,4,10,12,13,14,17,22,23,30,36,37]}
 DU = {'torres':[4,5,11,19,33],'narkomfin':[15,19,24,34,36,39],'panorama':[12,13,22,35,36],'copan':[6,15,29,31,34,39,40]}
 CL = {'torres':['torres blancas'],'narkomfin':['narkomfin','наркомфин','наркомфина'],'panorama':['panorama'],'copan':['copan']}

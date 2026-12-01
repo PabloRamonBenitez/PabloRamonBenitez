@@ -1,6 +1,8 @@
 # Informe: segmentación de fachadas entrenada → medidas (primera pasada, 29/11/2026)
 
-> **Especificación del agente buscador (v2, 01/12/2026):** `buscador/ESPECIFICACION_AGENTE.md` — la de Pablo ampliada con redes sociales, búsqueda inversa, archivos regionales, documentación técnica, época objetivo, escala, contaminaciones, entorno y licencias; su sección 0 dice qué fase está hecha y cuál no. Dosieres: `dosier/`.
+> **Nota de 01/12/2026:** las carpetas `triaje/`, `sintetico/`, `asistente/`, `buscador/` (anterior) y `bandas.py` que cita este informe están ahora en `producto/experimentos/`; `fuentes.py` y `documentos.py` en `producto/curador/`; `modelo.py` del sintético es `producto/volumen/modelo_salut.py`. El informe no se ha reescrito.
+
+> **Especificación del agente buscador (v2, 01/12/2026):** `docs/ESPECIFICACION_AGENTE.md` — la de Pablo ampliada con redes sociales, búsqueda inversa, archivos regionales, documentación técnica, época objetivo, escala, contaminaciones, entorno y licencias; su sección 0 dice qué fase está hecha y cuál no. Dosieres: `dosier/`.
 
 
 ## Qué se hizo

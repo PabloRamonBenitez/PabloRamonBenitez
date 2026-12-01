@@ -2,7 +2,7 @@
 > **Versión 2 (01/12/2026).** Especificación original de Pablo + ampliaciones de la sesión «Producto» (secciones 0, 2.6–2.8, 11–15). Las ampliaciones vienen de lo aprendido con el Hotel Salut, el Crematorio de Kyiv y la prueba a ciegas con Torres Blancas, Narkomfin, Hotel Panorama y Copan.
 
 ## 0. Estado REAL de la implementación en este repositorio (01/12/2026)
-El paquete `src/building_curator/` descrito en la sección 8 **no existe en este repositorio**; lo que hay es `producto/buscador/` (y `producto/triaje/`). Estado por fase, sin redondear:
+El paquete `src/building_curator/` descrito en la sección 8 **no existe en este repositorio**; lo que hay es `producto/experimentos/buscador_anterior/` (y `producto/experimentos/triaje/`). Estado por fase, sin redondear:
 
 | Fase | Estado | Dónde | Comentario |
 |---|---|---|---|
@@ -16,7 +16,7 @@ El paquete `src/building_curator/` descrito en la sección 8 **no existe en este
 | 2. Europeana, OpenAerialMap, ortofotos WMS | **No** | — | |
 | 2. Brave/SerpAPI | **No** | — | Ningún buscador responde sin clave desde el servidor (DuckDuckGo captcha, Mojeek 403…) |
 | 3.1 Pre-filtro (resolución, nitidez, pHash) | Parcial | `agente.py` | Duplicados por similitud CLIP, no pHash |
-| 3.2 Clasificación de vista y tipo | Parcial | `producto/triaje/`, `agente.py` | CLIP sin entrenar + sonda lineal; tipos frontal/lateral/aérea/maqueta/plano/obra/archivo. Sin VLM |
+| 3.2 Clasificación de vista y tipo | Parcial | `producto/experimentos/triaje/`, `agente.py` | CLIP sin entrenar + sonda lineal; tipos frontal/lateral/aérea/maqueta/plano/obra/archivo. Sin VLM |
 | 3.3 Deduplicación por punto de vista (VPR) | **No** | — | Se usa CLIP, que la especificación desaconseja con razón |
 | 3.4 Poses 3D (VGGT/MASt3R + GLOMAP) | **No** | — | El entorno es **solo CPU**: hace falta GPU externa (sección 15) |
 | 4. Bucle de huecos | Parcial | `agente.py`, `zonas.py` | Premia tipos y zonas que faltan; sin calles de OSM ni consultas dirigidas |

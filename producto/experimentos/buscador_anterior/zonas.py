@@ -12,7 +12,7 @@ Limitación: Flickr (sin clave), la web y casi toda la categoría de Commons no 
 import sys, os, json, math, time, io, collections
 import numpy as np, torch
 from PIL import Image, ImageDraw
-AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI); sys.path.insert(0, os.path.join(AQUI, "..", "triaje"))
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI); sys.path.insert(0, os.path.join(AQUI, "..", "triaje")); sys.path.insert(0, os.path.join(AQUI, "..", "..", "curador"))
 import fuentes as F, triaje as T
 
 SECT = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"]
@@ -121,5 +121,5 @@ def main(cfg, out):
 
 if __name__ == "__main__":
     cfg = json.load(open(sys.argv[1])); out = sys.argv[2]
-    assert not os.path.abspath(out).startswith(os.path.abspath(os.path.join(AQUI, "..", ".."))), "SALIDA fuera del repositorio"
+    assert not os.path.abspath(out).startswith(os.path.abspath(os.path.join(AQUI, "..", "..", ".."))), "SALIDA fuera del repositorio"
     main(cfg, out)

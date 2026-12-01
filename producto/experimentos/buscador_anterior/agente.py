@@ -9,9 +9,10 @@ Uso: python agente.py config.json SALIDA   (SALIDA debe estar FUERA del reposito
 import sys, os, json, math, time, hashlib, collections, io, re
 import numpy as np, requests
 from PIL import Image
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "curador"))   # fuentes.py vive ahora en curador/
 import fuentes as F
 
-AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, "..", "triaje"))
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, "..", "triaje")); sys.path.insert(0, os.path.join(AQUI, "..", "..", "curador"))
 IDIOMAS_PAIS = {"ua": ["uk", "ru", "en"], "ru": ["ru", "en"], "by": ["be", "ru", "en"], "es": ["es", "en"], "fr": ["fr", "en"], "de": ["de", "en"], "it": ["it", "en"], "pl": ["pl", "en"]}
 EXTRA = {"uk": ["фото", "архітектура", "історія"], "ru": ["фото", "архитектура", "история"], "en": ["photo", "architecture", "history"],
          "es": ["foto", "arquitectura", "historia"], "pt": ["foto", "arquitetura", "história"], "fr": ["photo", "architecture", "histoire"],
@@ -433,7 +434,7 @@ class Agente:
 
 if __name__ == "__main__":
     cfg = json.load(open(sys.argv[1])); out = sys.argv[2]
-    assert not os.path.abspath(out).startswith(os.path.abspath(os.path.join(AQUI, "..", ".."))), "SALIDA fuera del repositorio (fotos de terceros)"
+    assert not os.path.abspath(out).startswith(os.path.abspath(os.path.join(AQUI, "..", "..", ".."))), "SALIDA fuera del repositorio (fotos de terceros)"
     a = Agente(cfg, out); a.identidad()
     cache = f"{out}/busqueda.json"     # la búsqueda tarda ~20 min: se guarda y se reutiliza si se relanza sobre la misma SALIDA
     if os.path.exists(cache):

@@ -3,7 +3,7 @@ Cada píxel se etiqueta por el punto 3D que golpea el rayo (huecos del catálogo
 Los criterios de etiquetado son SUPUESTOS marcados abajo (p. ej. aletas → pilar, canto de forjado → balcón)."""
 import json, os, math, numpy as np, trimesh
 AQUI = os.path.dirname(os.path.abspath(__file__))
-D = np.load(f"{AQUI}/modelo_salut.npz"); J = json.load(open(f"{AQUI}/modelo_salut_cotas.json")); P = J["params"]; CAT = J["catalogo"]
+VOL = os.path.join(AQUI, "..", "..", "volumen"); D = np.load(f"{VOL}/modelo_salut.npz"); J = json.load(open(f"{VOL}/modelo_salut_cotas.json")); P = J["params"]; CAT = J["catalogo"]
 MESH = trimesh.Trimesh(D["v"], D["f"], process=False)
 from trimesh.ray.ray_pyembree import RayMeshIntersector
 RAY = RayMeshIntersector(MESH, scale_to_box=False)

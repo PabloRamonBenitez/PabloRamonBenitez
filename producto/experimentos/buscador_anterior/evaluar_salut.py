@@ -4,7 +4,7 @@ Coincidencia: similitud coseno CLIP (imagen) > 0,9 entre la miniatura F y alguna
 «Útil nueva»: candidata del agente con triaje fachada/aérea, no duplicada, y cuya similitud máxima con las 46 es < 0,85."""
 import sys, os, json, glob, numpy as np, torch
 from PIL import Image
-AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, "..", "triaje"))
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, "..", "triaje")); sys.path.insert(0, os.path.join(AQUI, "..", "..", "curador"))
 import triaje as T, recortar_laminas as R
 
 UMBRAL, DUDA = 0.90, 0.85

@@ -5,9 +5,9 @@
     proyecto, obra, restauración o levantamiento, baja pliegos y relaciones de partidas (PDF, DOC, DOCX) y extrae superficies,
     plantas y cantidades.
 Los documentos descargados quedan FUERA del repositorio (SALIDA); al repo solo va el resumen con datos y enlaces.
-Uso: python documentos.py "Kyiv Crematorium" SALIDA"""
+Uso (desde producto/): python -m curador.documentos "Kyiv Crematorium" SALIDA"""
 import sys, os, re, json, time, subprocess, collections
-import fuentes as F
+from . import fuentes as F
 
 UNID = r"(?:(?:кубічн\w*|квадратн\w*|кубическ\w*|квадратн\w*|square|cubic)\s+(?:метр\w*|meters|metres)|кубометр\w*|м²|м2|кв\.?\s?м|м³|м3|км|м(?![а-яіїєґ])|метр\w*|m²|m2|sq\.?\s?m|m³|metres|meters|m(?![a-z])|га(?![а-я])|ha(?![a-z])|поверх\w*|этаж\w*|storeys?|floors?|stories)"
 NUM = r"(\d{1,6}(?:[.,]\d+)?)"
@@ -131,7 +131,7 @@ def prozorro(nombres, direccion, salida, max_licit=12, max_mb=40):
 
 
 def escribe_dosier(R, ruta):
-    L = [f"# Dosier automático: {R['edificio']}", "", f"Generado por `producto/buscador/documentos.py` solo con el nombre. Wikidata {R['wikidata']}, país {R['pais']}, dirección «{R['direccion']}».", "",
+    L = [f"# Dosier automático: {R['edificio']}", "", f"Generado por `producto/curador/documentos.py` solo con el nombre. Wikidata {R['wikidata']}, país {R['pais']}, dirección «{R['direccion']}».", "",
          "## Medidas en textos (Wikipedia, todos los idiomas)", "| Valor | Contexto | Fuente |", "|---|---|---|"]
     vistos = set()
     for t in R["textos"]:

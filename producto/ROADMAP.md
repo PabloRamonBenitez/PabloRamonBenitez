@@ -119,7 +119,7 @@ Técnicas de medida que funcionaron: proporciones dentro de cada foto, una foto 
 | Buscador con el crematorio | Atascado: Wikimedia rechaza las fotos a tamaño original desde este servidor (las de 1024 px sí bajan). 529 de 658 candidatas vienen de la búsqueda web, la fuente con más riesgo de fotos ajenas |
 | Núcleo del producto (expediente, matriz viva, verificador genérico, tablero) | **No existe.** Existe solo como código propio del Salut |
 
-Lo que hay en `producto/` y su veredicto está en la versión anterior de este documento (historial de git, commit `da756b6`, §4 y §5): se conserva el plan de mover lo descartado a `experimentos/` sin borrar nada.
+La estructura de `producto/` se ordenó el 01/12/2026 (paso 0): mapa completo en `producto/LEEME.md`. Se movió lo descartado a `experimentos/`, la documentación a `docs/`, `fuentes.py` y `documentos.py` al paquete `curador/`; no se borró nada. Se dejaron donde estaban, a propósito, `medir_fachada.py`, `modelos/`, `entrenamiento/` e `integracion_revision20.py` (la carpeta `lector/` se creará en el paso 1) y los pesos descartados `ckpt_v2/` y `ckpt_syn/` (30 MB), porque borrarlos es decisión de Pablo.
 
 ## 6. Dónde va la IA entrenada
 
@@ -142,7 +142,7 @@ Sin GPU todo salvo el paso 8.
 
 | # | Paso | Terminado cuando |
 |---|---|---|
-| 0 | **Orden del repositorio** (mover, no borrar) | Las pruebas pasan desde la nueva estructura |
+| 0 | **Orden del repositorio** (mover, no borrar) | **Hecho el 01/12/2026.** 7 de 7 pruebas pasan y `medir_fachada.py` da el mismo resultado que antes |
 | 1 | **Expediente + verificador genérico, con el Salut** | El verificador da 39 OK y 1 falta con el expediente del Salut. Las órdenes de `ORDENES.md` que eran automáticas siguen siéndolo |
 | 2 | **Matriz viva** | Con el Salut: 35 zonas × fotos generada del expediente; al cambiar una cota, las celdas afectadas pasan a «?» |
 | 3 | **Tablero mínimo** | Con el Salut: se elige una zona y se ven todas sus fotos junto al modelo desde el mismo punto; una marca sobre la foto queda guardada; se mide |
@@ -152,7 +152,7 @@ Sin GPU todo salvo el paso 8.
 | 7 | **Edificio a ciegas con medidas publicadas** | Error de las cotas principales frente a las publicadas |
 | 8 | Opcionales: planos A3/A4 generales, GPU, fabricación (presupuestos de impresión y moldes) | — |
 
-En paralelo desde el paso 1: arreglar la identidad de las fotos del buscador (`curador/ENCARGO_FABLE.md`) y probar el comparador foto-modelo (§6).
+En paralelo desde el paso 1: arreglar la identidad de las fotos del buscador (`docs/ENCARGO_FABLE.md`) y probar el comparador foto-modelo (§6).
 
 **Riesgos:**
 - El representador con un agente solo está demostrado en el Salut, con semanas de ayuda de Pablo. Si en el paso 5 no supera al bloque extruido, el producto pasa a ser tablero más verificación, con el modelo escrito con ayuda de una persona.

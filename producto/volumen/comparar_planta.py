@@ -1,4 +1,4 @@
-"""Compara la huella de OSM (Nominatim, polígono) con la planta del modelo verificado (maqueta_salut, malla de sintetico/modelo.py).
+"""Compara la huella de OSM (Nominatim, polígono) con la planta del modelo verificado (maqueta_salut, malla de volumen/modelo_salut.py).
 Encaje rígido (giro + traslación) que maximiza la IoU. Salida: planta_osm_vs_modelo.json y .png."""
 import json, math, sys, os, numpy as np, trimesh
 from shapely.geometry import Polygon, MultiPolygon
@@ -7,7 +7,7 @@ from shapely import affinity
 from scipy.optimize import minimize
 AQUI = os.path.dirname(os.path.abspath(__file__))
 O = json.load(open(sys.argv[1])); osm = Polygon(O["xy"]).buffer(0)
-D = np.load(os.path.join(AQUI, "..", "sintetico", "modelo_salut.npz")); M = trimesh.Trimesh(D["v"], D["f"], process=False)
+D = np.load(os.path.join(AQUI, "modelo_salut.npz")); M = trimesh.Trimesh(D["v"], D["f"], process=False)
 
 
 def corte(z):

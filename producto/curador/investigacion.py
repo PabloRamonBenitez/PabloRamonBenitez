@@ -3,12 +3,11 @@ consultada (email_verified=True); si no, entrega la URL y email_verified=False. 
 import os, re, sys, collections
 from . import http
 from .colectores import _txt
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "buscador"))
 MAIL = re.compile(r"mailto:([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})")
 
 
 def documentacion(b, salida):
-    import documentos as D
+    from . import documentos as D
     out = dict(textos=[], licitaciones=[])
     if b.wikidata_id:
         for lang, tit in D.wikipedias(b.wikidata_id).items():

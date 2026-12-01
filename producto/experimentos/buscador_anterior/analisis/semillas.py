@@ -1,5 +1,5 @@
 import sys, json, io, numpy as np, torch
-sys.path.insert(0, "/home/user/PabloRamonBenitez/producto/buscador"); import fuentes as F
+sys.path.insert(0, "/home/user/PabloRamonBenitez/producto/curador"); import fuentes as F
 from PIL import Image
 from transformers import AutoModel, AutoImageProcessor
 dm = AutoModel.from_pretrained("facebook/dinov2-small").eval(); dp = AutoImageProcessor.from_pretrained("facebook/dinov2-small")

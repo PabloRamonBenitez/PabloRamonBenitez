@@ -138,3 +138,55 @@ Configuración idéntica para los cuatro: `{"nombre": "...", "max_miniaturas": 6
 2. Exigir que un ancla expandida se parezca a ≥ 2 anclas, no a una sola.
 3. No dar puntos de «aérea» a una foto en la que el edificio no domina.
 4. Probar después con otros 4 edificios distintos, también a ciegas.
+
+## 8. Pertinencia con DINOv2 y 2.ª prueba a ciegas (01/12/2026)
+
+**Correcciones a la sección 7** (al revisar las fotos con su título delante):
+- Mis cuentas a ojo tenían errores en los dos sentidos. En Panorama di por buenos el «Hotel Panorama» de Oberhof, el de Teplice y un sanatorio de Štrbské Pleso: son otros edificios.
+- En Copan, «Escadaria do Copan», «Copan em reforma» y una vista de la iglesia de la Consolação sí muestran el Copan.
+- Desde aquí cuento siempre con la lámina numerada **y el título** de cada foto.
+
+**Qué se cambió** (desarrollado sobre Torres Blancas, Narkomfin, Panorama y Copan; medido contra las etiquetas corregidas):
+- **Antes:** la pertinencia usaba el parecido CLIP. CLIP mide «escena parecida»: una calle de São Paulo pasaba por el Copan (AUC propias/ajenas 0,62–0,86).
+- **Ahora:** DINOv2 (facebook/dinov2-small), media de los 3 mayores parecidos con las anclas (AUC 0,80–0,96).
+- **Umbral relativo a cada edificio:** percentil 20 del parecido de las propias anclas entre sí. Las anclas también pasan la prueba.
+- **Se quitan de las anclas** las vistas «desde» el edificio (por título) y las panorámicas de ciudad (CLIP sin entrenar). En Copan, el AUC sube de 0,70 a 0,80.
+- **Lista aparte `por_verificar`:** maquetas, planos, obra y archivo de páginas que nombran el edificio que no pasan por imagen, con su lámina `lamina_por_verificar.jpg`.
+- **Probado y descartado** (salía peor):
+  - texto «una foto de <nombre>» (AUC 0,29–0,68);
+  - SIFT con verificación geométrica;
+  - semillas de Wikipedia/Wikidata;
+  - coincidencia de parches DINOv2;
+  - descartar todas las panorámicas (tiraba el 12–16 % de las aéreas buenas).
+
+**Resultado: fotos ajenas en las 40 primeras** (lámina numerada con título; «dudosas» = el edificio sale pequeño o no es seguro)
+
+| Edificio | Uso | Antes (sección 7) | Ahora | Notas |
+|---|---|---|---|---|
+| Torres Blancas | desarrollo | ~11 | **1** | queda una página de un libro en PDF; menos aéreas que antes |
+| Narkomfin | desarrollo | ~6 | **8** (+2 dudosas) | **empeora**: calles, autobuses y edificios vecinos de PastVu y Commons; el umbral sale bajo (0,49) porque las anclas mezclan archivo y color |
+| Hotel Panorama | desarrollo | ~10 (corregido) | **3** (+2) | hotel Panorama de Praga, otro de Novosibirsk, edificio Bata |
+| Copan | desarrollo | ~12 | **9** (+4) | siguen colándose vistas desde el edificio y desde el Edifício Itália |
+| Nakagin Capsule Tower | **a ciegas** | — | **3** (+5) | autopista de noche, edificio Shochiku, una calle; muchas fotos de interiores de cápsulas (son del edificio, aportan poco para medir) |
+| Habitat 67 | **a ciegas** | — | **9** | olas y surfistas del río: la ola se llama «Habitat 67» y está en su categoría; la clave del nombre quedó en «habitat» (se perdió el «67») |
+| Casa del Fascio (Como) | **a ciegas** | — | **1** | una vista del Duomo desde dentro del edificio |
+| Hotel Jugoslavija | **a ciegas** | — | **2** + 6 renders | los 6 renders son del proyecto que lo sustituye: no sirven para medir el edificio actual; solo 33 útiles (16 anclas) |
+
+**Tipos de información reales vistos a ojo (a ciegas):**
+- **Nakagin:** 2 de archivo, 2 planos de la disposición de cápsulas, 1 maqueta en realidad aumentada, cubierta, base y laterales.
+- **Habitat 67:** muchas vistas desde el río (alzado completo), 2 de archivo, patios; **sin maquetas, aéreas ni planos** en las 40 primeras.
+- **Casa del Fascio:** 8 de archivo, 3 interiores, laterales y trasera; sin planos ni aéreas.
+- **Jugoslavija:** 2 aéreas de archivo, postales antiguas, varios lados.
+- Las láminas `por_verificar` **no se han revisado todavía**.
+
+**Fallos de identidad vistos en la 2.ª tanda:**
+- Habitat 67: clave «habitat» sin el número; ciudad «Ville-Marie», que es el distrito, no Montreal.
+- Casa del Fascio: claves genéricas sacadas de los alias («vetro», «fascio»).
+
+**Hosts:** upload.wikimedia.org volvió a dar 429 (espera de 600 s) durante las descargas; api.openverse.org con el cupo agotado.
+
+**Conclusión sin redondear:**
+- **Mejora clara:** Torres Blancas, Panorama y Casa del Fascio quedan con 1–3 ajenas de 40.
+- **Siguen mal:** Copan (9) y Habitat 67 (9), por lo que trae la categoría de Commons, que no está curada. Narkomfin (8) ha empeorado.
+- **A ciegas, en total:** 15 ajenas de 160 (≈ 9 %), más 6 renders de otro proyecto.
+- **Siguiente fallo a atacar:** saber si el edificio *está* en la foto, no si la foto se parece a otras de su categoría. El parecido de imagen completa no basta.

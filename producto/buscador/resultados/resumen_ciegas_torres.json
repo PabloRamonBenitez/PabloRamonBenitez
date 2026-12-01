@@ -19,50 +19,44 @@
  },
  "candidatas": 907,
  "con_miniatura": 600,
- "utiles_ordenadas": 200,
+ "utiles_ordenadas": 134,
  "por_fuente": {
-  "pastvu": 11,
-  "articulo": 84,
-  "commons": 88,
-  "flickr": 17
+  "pastvu": 4,
+  "articulo": 48,
+  "commons": 66,
+  "flickr": 16
  },
  "por_triaje": {
-  "maqueta_render": 6,
-  "aerea": 75,
-  "fachada": 101,
-  "detalle": 18
+  "maqueta_render": 2,
+  "aerea": 49,
+  "fachada": 79,
+  "detalle": 4
  },
  "tipo_info_top40": {
   "cenital": 2,
-  "lateral_trasera": 12,
-  "archivo_bn": 3,
-  "obra": 8,
-  "maqueta": 2,
-  "aerea": 2,
-  "frontal_calle": 7,
-  "detalle": 3,
-  "interior": 1
+  "lateral_trasera": 9,
+  "obra": 6,
+  "frontal_calle": 11,
+  "detalle": 9,
+  "archivo_bn": 3
  },
  "tipo_info_pertinentes": {
   "cenital": 2,
-  "lateral_trasera": 28,
-  "archivo_bn": 6,
-  "obra": 16,
-  "maqueta": 2,
-  "aerea": 4,
-  "frontal_calle": 25,
-  "detalle": 114,
-  "interior": 3
+  "lateral_trasera": 10,
+  "obra": 9,
+  "frontal_calle": 18,
+  "detalle": 92,
+  "archivo_bn": 3
  },
  "vistas": {
-  "grupos_total": 41,
-  "pertinentes": 200,
-  "grupos_en_top": 30,
+  "grupos_total": 21,
+  "pertinentes": 134,
+  "grupos_en_top": 18,
   "pertinentes_en_top": 40,
-  "max_por_grupo_en_top": 4
+  "max_por_grupo_en_top": 16
  },
  "por_pertinencia": {
-  "1.0": 200
+  "1.0": 134
  },
  "por_idioma_rendimiento": {
   "es": [
@@ -104,141 +98,21 @@
    "licencia": "ver página"
   },
   {
-   "puntos": 0.3814,
-   "pertinencia": 1.0,
-   "tipo_info": "archivo_bn",
-   "titulo": "Edificio Torres Blancas",
-   "fuente": "pastvu",
-   "triaje": "fachada",
-   "anio": 1967,
-   "sector": 4,
-   "pagina": "https://pastvu.com/p/1908666",
-   "licencia": "PastVu (ver página)"
-  },
-  {
-   "puntos": 0.324,
+   "puntos": 0.2973,
    "pertinencia": 1.0,
    "tipo_info": "obra",
-   "titulo": "File:Madrid - Torres Blancas y Hotel Silken Puerta América.JPG",
-   "fuente": "commons",
-   "triaje": "aerea",
-   "anio": 2016,
-   "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:Madrid_-_Torres_Blancas_y_Hotel_Silken_Puerta_Am%C3%A9rica.JPG",
-   "licencia": "CC0"
-  },
-  {
-   "puntos": 0.3012,
-   "pertinencia": 1.0,
-   "tipo_info": "maqueta",
-   "titulo": "File:Madrid, Torres Blancas (022).jpg",
-   "fuente": "commons",
-   "triaje": "detalle",
-   "anio": 2022,
-   "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:Madrid,_Torres_Blancas_(022).jpg",
-   "licencia": "CC BY-SA 3.0"
-  },
-  {
-   "puntos": 0.2892,
-   "pertinencia": 1.0,
-   "tipo_info": "aerea",
    "titulo": "✅ White Towers - Data, Photos &amp; Plans - WikiArquitectura",
    "fuente": "articulo",
-   "triaje": "aerea",
+   "triaje": "fachada",
    "anio": null,
    "sector": null,
    "pagina": "https://en.wikiarquitectura.com/building/white-towers/",
    "licencia": "ver página"
   },
   {
-   "puntos": 0.2639,
-   "pertinencia": 1.0,
-   "tipo_info": "cenital",
-   "titulo": "File:Presentación del libro «La Blogosfera Hispana» (134230338).jpg",
-   "fuente": "commons",
-   "triaje": "maqueta_render",
-   "anio": 2006,
-   "sector": 1,
-   "pagina": "https://commons.wikimedia.org/wiki/File:Presentaci%C3%B3n_del_libro_%C2%ABLa_Blogosfera_Hispana%C2%BB_(134230338).jpg",
-   "licencia": "CC BY-SA 2.0"
-  },
-  {
    "puntos": 0.2592,
    "pertinencia": 1.0,
    "tipo_info": "frontal_calle",
-   "titulo": "File:Madrid, Torres Blancas (001).jpg",
-   "fuente": "commons",
-   "triaje": "fachada",
-   "anio": 2022,
-   "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:Madrid,_Torres_Blancas_(001).jpg",
-   "licencia": "CC BY-SA 3.0"
-  },
-  {
-   "puntos": 0.2389,
-   "pertinencia": 1.0,
-   "tipo_info": "obra",
-   "titulo": "Calle de Roberto Domingo",
-   "fuente": "pastvu",
-   "triaje": "fachada",
-   "anio": 1959,
-   "sector": 2,
-   "pagina": "https://pastvu.com/p/1529050",
-   "licencia": "PastVu (ver página)"
-  },
-  {
-   "puntos": 0.1987,
-   "pertinencia": 1.0,
-   "tipo_info": "frontal_calle",
-   "titulo": "File:Cartagena 56, Madrid.JPG",
-   "fuente": "commons",
-   "triaje": "fachada",
-   "anio": 2015,
-   "sector": 3,
-   "pagina": "https://commons.wikimedia.org/wiki/File:Cartagena_56,_Madrid.JPG",
-   "licencia": "CC BY-SA 3.0"
-  },
-  {
-   "puntos": 0.1879,
-   "pertinencia": 1.0,
-   "tipo_info": "lateral_trasera",
-   "titulo": "File:Madrid, Torres Blancas (003).jpg",
-   "fuente": "commons",
-   "triaje": "fachada",
-   "anio": 2022,
-   "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:Madrid,_Torres_Blancas_(003).jpg",
-   "licencia": "CC BY-SA 3.0"
-  },
-  {
-   "puntos": 0.1824,
-   "pertinencia": 1.0,
-   "tipo_info": "obra",
-   "titulo": "Edificio Torres Blancas",
-   "fuente": "pastvu",
-   "triaje": "fachada",
-   "anio": 1967,
-   "sector": 0,
-   "pagina": "https://pastvu.com/p/1908669",
-   "licencia": "PastVu (ver página)"
-  },
-  {
-   "puntos": 0.161,
-   "pertinencia": 1.0,
-   "tipo_info": "detalle",
-   "titulo": "Back to the future - Monocle",
-   "fuente": "articulo",
-   "triaje": "fachada",
-   "anio": null,
-   "sector": null,
-   "pagina": "https://monocle.com/design/architecture/torres-blancas-madrid-architecture/",
-   "licencia": "ver página"
-  },
-  {
-   "puntos": 0.1489,
-   "pertinencia": 1.0,
-   "tipo_info": "lateral_trasera",
    "titulo": "File:Madrid, Torres Blancas (008).jpg",
    "fuente": "commons",
    "triaje": "fachada",
@@ -248,7 +122,19 @@
    "licencia": "CC BY-SA 3.0"
   },
   {
-   "puntos": 0.1342,
+   "puntos": 0.1845,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Madrid, Torres Blancas (026).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2022,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Madrid,_Torres_Blancas_(026).jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.1741,
    "pertinencia": 1.0,
    "tipo_info": "frontal_calle",
    "titulo": "File:Torres Blancas around sunset.jpg",
@@ -260,9 +146,9 @@
    "licencia": "CC BY-SA 4.0"
   },
   {
-   "puntos": 0.1313,
+   "puntos": 0.1505,
    "pertinencia": 1.0,
-   "tipo_info": "aerea",
+   "tipo_info": "detalle",
    "titulo": "✅ White Towers - Data, Photos &amp; Plans - WikiArquitectura",
    "fuente": "articulo",
    "triaje": "aerea",
@@ -272,9 +158,45 @@
    "licencia": "ver página"
   },
   {
-   "puntos": 0.1261,
+   "puntos": 0.1488,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "Back to the future - Monocle",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://monocle.com/design/architecture/torres-blancas-madrid-architecture/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1449,
    "pertinencia": 1.0,
    "tipo_info": "archivo_bn",
+   "titulo": "File:006527 - Madrid (7684646400).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2012,
+   "sector": 1,
+   "pagina": "https://commons.wikimedia.org/wiki/File:006527_-_Madrid_(7684646400).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.1382,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Madrid, Torres Blancas (025).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2022,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Madrid,_Torres_Blancas_(025).jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.1282,
+   "pertinencia": 1.0,
+   "tipo_info": "cenital",
    "titulo": "Edificio Torres Blancas",
    "fuente": "pastvu",
    "triaje": "fachada",
@@ -284,43 +206,117 @@
    "licencia": "PastVu (ver página)"
   },
   {
-   "puntos": 0.1259,
+   "puntos": 0.1077,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Madrid, Torres Blancas (030).jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2022,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Madrid,_Torres_Blancas_(030).jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.1035,
    "pertinencia": 1.0,
    "tipo_info": "obra",
    "titulo": "✅ White Towers - Data, Photos &amp; Plans - WikiArquitectura",
    "fuente": "articulo",
-   "triaje": "detalle",
+   "triaje": "aerea",
    "anio": null,
    "sector": null,
    "pagina": "https://en.wikiarquitectura.com/building/white-towers/",
    "licencia": "ver página"
   },
   {
-   "puntos": 0.1166,
+   "puntos": 0.0938,
    "pertinencia": 1.0,
-   "tipo_info": "frontal_calle",
-   "titulo": "File:Madrid, Torres Blancas (014).jpg",
+   "tipo_info": "archivo_bn",
+   "titulo": "Edificio Torres Blancas",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1967,
+   "sector": 2,
+   "pagina": "https://pastvu.com/p/1908672",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.0895,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Madrid, Torres Blancas (029).jpg",
    "fuente": "commons",
    "triaje": "aerea",
    "anio": 2022,
    "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:Madrid,_Torres_Blancas_(014).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Madrid,_Torres_Blancas_(029).jpg",
    "licencia": "CC BY-SA 3.0"
   },
   {
-   "puntos": 0.1078,
+   "puntos": 0.0843,
    "pertinencia": 1.0,
-   "tipo_info": "maqueta",
-   "titulo": "File:Torres Blancas (3).jpg",
+   "tipo_info": "detalle",
+   "titulo": "✅ White Towers - Data, Photos &amp; Plans - WikiArquitectura",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://en.wikiarquitectura.com/building/white-towers/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.0796,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:Torres blancas.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2014,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Torres_blancas.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.0764,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Torres Blancas (14).jpg",
    "fuente": "commons",
    "triaje": "aerea",
    "anio": 2011,
    "sector": null,
-   "pagina": "https://commons.wikimedia.org/wiki/File:Torres_Blancas_(3).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Torres_Blancas_(14).jpg",
    "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.0681,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "PDF p. 153",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://doi.org/10.24427/978-83-65596-61-1",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.0639,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "Back to the future - Monocle",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://monocle.com/design/architecture/torres-blancas-madrid-architecture/",
+   "licencia": "ver página"
   }
  ],
- "dudosas_aparte": 135,
+ "dudosas_aparte": 32,
+ "umbral_dino": 0.679,
+ "por_verificar": [],
  "revision_manual": [],
  "resultados_por_fuente_brutos": {
   "pastvu": 30,
@@ -355,18 +351,13 @@
   "upload.wikimedia.org": 4
  },
  "sectores": {
-  "0": 27,
-  "null": 158,
-  "4": 4,
-  "1": 5,
-  "2": 2,
-  "3": 1,
+  "0": 25,
+  "null": 106,
   "6": 1,
-  "5": 2
+  "1": 1,
+  "2": 1
  },
  "por_idioma_utiles": {
-  "-": 198,
-  "en": 1,
-  "es": 1
+  "-": 134
  }
 }

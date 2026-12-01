@@ -16,52 +16,48 @@
  },
  "candidatas": 428,
  "con_miniatura": 418,
- "utiles_ordenadas": 188,
+ "utiles_ordenadas": 118,
  "por_fuente": {
-  "commons": 81,
-  "pastvu": 23,
-  "articulo": 67,
-  "flickr": 17
+  "commons": 49,
+  "pastvu": 20,
+  "articulo": 42,
+  "flickr": 7
  },
  "por_triaje": {
-  "fachada": 89,
-  "aerea": 61,
-  "maqueta_render": 11,
-  "detalle": 27
+  "fachada": 61,
+  "aerea": 41,
+  "maqueta_render": 4,
+  "detalle": 12
  },
  "tipo_info_top40": {
   "archivo_bn": 6,
-  "maqueta": 3,
-  "obra": 6,
-  "plano_dibujo": 2,
-  "lateral_trasera": 14,
-  "frontal_calle": 5,
-  "cenital": 1,
-  "detalle": 1,
-  "interior": 1,
-  "aerea": 1
+  "maqueta": 1,
+  "obra": 4,
+  "lateral_trasera": 15,
+  "frontal_calle": 8,
+  "detalle": 3,
+  "plano_dibujo": 1,
+  "interior": 2
  },
  "tipo_info_pertinentes": {
-  "archivo_bn": 19,
-  "maqueta": 4,
-  "obra": 11,
-  "plano_dibujo": 3,
-  "lateral_trasera": 60,
-  "frontal_calle": 38,
-  "cenital": 1,
-  "detalle": 20,
-  "interior": 31,
-  "aerea": 1
+  "archivo_bn": 18,
+  "maqueta": 1,
+  "obra": 8,
+  "lateral_trasera": 51,
+  "frontal_calle": 9,
+  "detalle": 18,
+  "plano_dibujo": 1,
+  "interior": 12
  },
  "vistas": {
-  "grupos_total": 48,
-  "pertinentes": 188,
-  "grupos_en_top": 32,
+  "grupos_total": 31,
+  "pertinentes": 118,
+  "grupos_en_top": 28,
   "pertinentes_en_top": 40,
-  "max_por_grupo_en_top": 4
+  "max_por_grupo_en_top": 5
  },
  "por_pertinencia": {
-  "1.0": 188
+  "1.0": 118
  },
  "por_idioma_rendimiento": {
   "ru": [
@@ -111,18 +107,6 @@
    "licencia": "PastVu (ver página)"
   },
   {
-   "puntos": 0.405,
-   "pertinencia": 1.0,
-   "tipo_info": "plano_dibujo",
-   "titulo": "Moisei Ginzburg&#8217;s constructivist masterpiece: Narkomfin during the 1930s &",
-   "fuente": "articulo",
-   "triaje": "maqueta_render",
-   "anio": null,
-   "sector": null,
-   "pagina": "http://thecharnelhouse.org/2015/07/19/moisei-ginzburgs-constructivist-masterpiece-narkomfin-during-the-1930s/",
-   "licencia": "ver página"
-  },
-  {
    "puntos": 0.3927,
    "pertinencia": 1.0,
    "tipo_info": "lateral_trasera",
@@ -150,40 +134,16 @@
    "puntos": 0.2592,
    "pertinencia": 1.0,
    "tipo_info": "frontal_calle",
-   "titulo": "File:Moscow, Novinsky Boulevard 28-35 (21237233482).jpg",
+   "titulo": "File:Moscow, Novinsky Boulevard 28-35 (16262049458).jpg",
    "fuente": "commons",
    "triaje": "fachada",
    "anio": 2015,
    "sector": 1,
-   "pagina": "https://commons.wikimedia.org/wiki/File:Moscow,_Novinsky_Boulevard_28-35_(21237233482).jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Moscow,_Novinsky_Boulevard_28-35_(16262049458).jpg",
    "licencia": "CC BY 2.0"
   },
   {
-   "puntos": 0.2349,
-   "pertinencia": 1.0,
-   "tipo_info": "obra",
-   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
-   "fuente": "articulo",
-   "triaje": "maqueta_render",
-   "anio": null,
-   "sector": null,
-   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
-   "licencia": "ver página"
-  },
-  {
-   "puntos": 0.2332,
-   "pertinencia": 1.0,
-   "tipo_info": "cenital",
-   "titulo": "Архнадзор &raquo; Архив  &raquo; Дом Наркомфина. Жизненные коллизии",
-   "fuente": "articulo",
-   "triaje": "maqueta_render",
-   "anio": null,
-   "sector": null,
-   "pagina": "http://archnadzor.ru/?p=833",
-   "licencia": "ver página"
-  },
-  {
-   "puntos": 0.22,
+   "puntos": 0.2201,
    "pertinencia": 1.0,
    "tipo_info": "lateral_trasera",
    "titulo": "Коммунальный блок дома Наркомфина",
@@ -195,19 +155,7 @@
    "licencia": "PastVu (ver página)"
   },
   {
-   "puntos": 0.2191,
-   "pertinencia": 1.0,
-   "tipo_info": "maqueta",
-   "titulo": "Афиша Город: «Относиться к Наркомфину как к собственной даче самонадеянно»: отве",
-   "fuente": "articulo",
-   "triaje": "detalle",
-   "anio": null,
-   "sector": null,
-   "pagina": "http://gorod.afisha.ru/architecture/otnositsya-k-narkomfinu-kak-k-sobstvennoy-dache-samonadeyanno-otvet-senatorovu/",
-   "licencia": "ver página"
-  },
-  {
-   "puntos": 0.2112,
+   "puntos": 0.2109,
    "pertinencia": 1.0,
    "tipo_info": "detalle",
    "titulo": "File:Narkonfin-apartments-moscow-russia-architects-ginsburg-m-milinis-i-1928-192",
@@ -219,7 +167,19 @@
    "licencia": "Public domain"
   },
   {
-   "puntos": 0.1951,
+   "puntos": 0.2018,
+   "pertinencia": 1.0,
+   "tipo_info": "plano_dibujo",
+   "titulo": "Moisei Ginzburg&#8217;s constructivist masterpiece: Narkomfin during the 1930s &",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://thecharnelhouse.org/2015/07/19/moisei-ginzburgs-constructivist-masterpiece-narkomfin-during-the-1930s/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1976,
    "pertinencia": 1.0,
    "tipo_info": "interior",
    "titulo": "File:Inside the Narkomfin building designed by Moisei Ginzburg in 1928.jpg",
@@ -231,15 +191,15 @@
    "licencia": "CC BY-SA 4.0"
   },
   {
-   "puntos": 0.1911,
+   "puntos": 0.1905,
    "pertinencia": 1.0,
-   "tipo_info": "plano_dibujo",
-   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "tipo_info": "frontal_calle",
+   "titulo": "Александр Сенаторов вернулся в конструктивизм - Коммерсантъ",
    "fuente": "articulo",
    "triaje": "fachada",
    "anio": null,
    "sector": null,
-   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "pagina": "http://www.kommersant.ru/doc/2441812",
    "licencia": "ver página"
   },
   {
@@ -255,21 +215,9 @@
    "licencia": "CC BY 4.0"
   },
   {
-   "puntos": 0.1841,
+   "puntos": 0.185,
    "pertinencia": 1.0,
-   "tipo_info": "frontal_calle",
-   "titulo": "Архнадзор &raquo; Архив  &raquo; Дом Наркомфина. Жизненные коллизии",
-   "fuente": "articulo",
-   "triaje": "aerea",
-   "anio": null,
-   "sector": null,
-   "pagina": "http://archnadzor.ru/?p=833",
-   "licencia": "ver página"
-  },
-  {
-   "puntos": 0.1676,
-   "pertinencia": 1.0,
-   "tipo_info": "archivo_bn",
+   "tipo_info": "obra",
    "titulo": "Moisei Ginzburg&#8217;s constructivist masterpiece: Narkomfin during the 1930s &",
    "fuente": "articulo",
    "triaje": "fachada",
@@ -279,7 +227,7 @@
    "licencia": "ver página"
   },
   {
-   "puntos": 0.1533,
+   "puntos": 0.1545,
    "pertinencia": 1.0,
    "tipo_info": "lateral_trasera",
    "titulo": "File:Moscow, Narkomfin building laundry in May 2021 02.jpg",
@@ -291,7 +239,19 @@
    "licencia": "CC0"
   },
   {
-   "puntos": 0.1378,
+   "puntos": 0.1516,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Moscow bus 05163 2013-02 1361025537 Zamorenova Street LiAZ-5292.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2013,
+   "sector": 6,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Moscow_bus_05163_2013-02_1361025537_Zamorenova_Street_LiAZ-5292.JPG",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "puntos": 0.1426,
    "pertinencia": 1.0,
    "tipo_info": "lateral_trasera",
    "titulo": "File:Дом Наркомфина, панорама.jpeg",
@@ -303,19 +263,247 @@
    "licencia": "CC BY-SA 3.0"
   },
   {
-   "puntos": 0.1335,
+   "puntos": 0.1374,
    "pertinencia": 1.0,
-   "tipo_info": "aerea",
-   "titulo": "_QWZ5850 | tags: narkomfin architecture moscow москва roof",
-   "fuente": "flickr",
+   "tipo_info": "archivo_bn",
+   "titulo": "File:Narkmomfinfoto2.jpg",
+   "fuente": "commons",
    "triaje": "fachada",
-   "anio": 2020,
+   "anio": 1930,
    "sector": null,
-   "pagina": "https://www.flickr.com/photos/qwz/50430579183/",
-   "licencia": "Flickr (ver página)"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Narkmomfinfoto2.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "puntos": 0.1138,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Narkomfin in 2015.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2015,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Narkomfin_in_2015.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.1127,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Moscow bus 05329 2011-01 1294148838 Barrikadnaya Street LiAZ-5292.webp",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2011,
+   "sector": 0,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Moscow_bus_05329_2011-01_1294148838_Barrikadnaya_Street_LiAZ-5292.webp",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "puntos": 0.1015,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "Дом-коммуна Наркомфина",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1930,
+   "sector": 1,
+   "pagina": "https://pastvu.com/p/818354",
+   "licencia": "PastVu (ver página)"
   }
  ],
- "dudosas_aparte": 83,
+ "dudosas_aparte": 95,
+ "umbral_dino": 0.49,
+ "por_verificar": [
+  {
+   "tipo_info": "cenital",
+   "sim": 0.26,
+   "titulo": "Архнадзор &raquo; Архив  &raquo; Дом Наркомфина. Жизненные коллизии",
+   "pagina": "http://archnadzor.ru/?p=833",
+   "min": "min/250095c62529681d.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.24,
+   "titulo": "Архнадзор &raquo; Архив  &raquo; Дом Наркомфина. Жизненные коллизии",
+   "pagina": "http://archnadzor.ru/?p=833",
+   "min": "min/6e60ba6f0a9ecd15.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.281,
+   "titulo": "Архнадзор &raquo; Архив  &raquo; Дом Наркомфина. Жизненные коллизии",
+   "pagina": "http://archnadzor.ru/?p=833",
+   "min": "min/0011c00f4c376d73.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.221,
+   "titulo": "Архнадзор &raquo; Архив  &raquo; Дом Наркомфина. Жизненные коллизии",
+   "pagina": "http://archnadzor.ru/?p=833",
+   "min": "min/7eee1af5ea0b4d6e.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.281,
+   "titulo": "Архнадзор &raquo; Архив  &raquo; Дом Наркомфина. Жизненные коллизии",
+   "pagina": "http://archnadzor.ru/?p=833",
+   "min": "min/14798a13d72ee339.jpg"
+  },
+  {
+   "tipo_info": "cenital",
+   "sim": 0.249,
+   "titulo": "Архнадзор &raquo; Архив  &raquo; Дом Наркомфина. Жизненные коллизии",
+   "pagina": "http://archnadzor.ru/?p=833",
+   "min": "min/f3df2ed15b5c30a7.jpg"
+  },
+  {
+   "tipo_info": "archivo_bn",
+   "sim": 0.399,
+   "titulo": "Архнадзор &raquo; Архив  &raquo; Дом Наркомфина. Жизненные коллизии",
+   "pagina": "http://archnadzor.ru/?p=833",
+   "min": "min/828a3048608009e4.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.269,
+   "titulo": "Афиша Город: «Относиться к Наркомфину как к собственной даче самонадеянно»: отве",
+   "pagina": "http://gorod.afisha.ru/architecture/otnositsya-k-narkomfinu-kak-k-sobstvennoy-dache-samonadeyanno-otvet-senatorovu/",
+   "min": "min/630e3c38052e01c3.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.368,
+   "titulo": "Дом Наркомфина",
+   "pagina": "http://narkomfin.ru/",
+   "min": "min/cd303132b83d01d7.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.202,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/acf10e7bb30f260a.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.222,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/37892e8fde296401.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.218,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/553b435b9edb1a48.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.22,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/f8763c456935cf44.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.326,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/e6e7eeb85048aef2.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.354,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/eb8962268e48c1a7.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.436,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/e39f86f9d0811e1f.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.197,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/b1fe29e67383e2df.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.203,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/9004cec4e3599879.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.198,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/a38d9e53a63bd626.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.253,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/4f89d19f1df0b60b.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.221,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/f0af041dbd5cd93d.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.199,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/a33e49cc46fd423a.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.224,
+   "titulo": "Dom Narkomfin in Moscow, 1929 &#8211; The Charnel-House",
+   "pagina": "http://thecharnelhouse.org/2013/10/05/dom-narkomfin-in-moscow-1929/",
+   "min": "min/7f0bcd61d9f3ce59.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.295,
+   "titulo": "Moisei Ginzburg&#8217;s constructivist masterpiece: Narkomfin during the 1930s &",
+   "pagina": "http://thecharnelhouse.org/2015/07/19/moisei-ginzburgs-constructivist-masterpiece-narkomfin-during-the-1930s/",
+   "min": "min/75ec4d9679b9c08c.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.23,
+   "titulo": "Moisei Ginzburg&#8217;s constructivist masterpiece: Narkomfin during the 1930s &",
+   "pagina": "http://thecharnelhouse.org/2015/07/19/moisei-ginzburgs-constructivist-masterpiece-narkomfin-during-the-1930s/",
+   "min": "min/64af9f023bbf208e.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.295,
+   "titulo": "Moisei Ginzburg&#8217;s constructivist masterpiece: Narkomfin during the 1930s &",
+   "pagina": "http://thecharnelhouse.org/2015/07/19/moisei-ginzburgs-constructivist-masterpiece-narkomfin-during-the-1930s/",
+   "min": "min/aa2954d388d9200b.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.47,
+   "titulo": "История дома Наркомфина: от советской мечты к развалине с привидениями | Аргумен",
+   "pagina": "http://www.aif.ru/realty/city/istoriya_doma_narkomfina_ot_sovetskoy_mechty_k_razvaline_s_privideniyami",
+   "min": "min/5c9f9d1afaacbe6b.jpg"
+  }
+ ],
  "revision_manual": [],
  "resultados_por_fuente_brutos": {
   "pastvu": 30,
@@ -357,16 +545,16 @@
   "upload.wikimedia.org": 4
  },
  "sectores": {
-  "null": 108,
-  "0": 7,
-  "2": 8,
-  "1": 35,
-  "3": 15,
-  "7": 4,
-  "4": 10,
-  "6": 1
+  "null": 68,
+  "0": 8,
+  "2": 2,
+  "1": 13,
+  "3": 13,
+  "7": 5,
+  "6": 2,
+  "4": 7
  },
  "por_idioma_utiles": {
-  "-": 188
+  "-": 118
  }
 }

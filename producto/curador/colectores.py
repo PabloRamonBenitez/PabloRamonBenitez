@@ -152,8 +152,12 @@ def reverse_search(image_url, engines=("google_lens", "yandex_images")):
         j = _serp(pr) or {}
         for x in (j.get("visual_matches") or j.get("image_results") or j.get("similar_images") or [])[:30]:
             img = x.get("image") or x.get("original") or x.get("thumbnail")
-            if img: out.append(Candidata(id=_id(img), source=f"reverse:{eng}", source_url=x.get("link", ""), image_url=img, thumb_url=x.get("thumbnail"),
-                                         license="desconocida (web)", title=x.get("title", ""), data_provider=x.get("source"), query=f"inversa {eng}"))
+            w = h = None
+            if isinstance(img, dict): w, h, img = img.get("width"), img.get("height"), img.get("link")     # Google Lens: {"link", "width", "height"}
+            th = x.get("thumbnail"); th = th.get("link") if isinstance(th, dict) else th
+            if isinstance(img, str) and img.startswith("http"):
+                out.append(Candidata(id=_id(img), source=f"reverse:{eng}", source_url=x.get("link", ""), image_url=img, thumb_url=th, width=w, height=h,
+                                     license="desconocida (web)", title=x.get("title", ""), data_provider=x.get("source"), query=f"inversa {eng}"))
     return out
 
 

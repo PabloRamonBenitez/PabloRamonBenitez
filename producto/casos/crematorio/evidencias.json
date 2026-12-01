@@ -49,6 +49,31 @@
    }
   },
   {
+   "id": "Fa37b6c",
+   "tipo": "foto",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_03.jpg (Kiyanka, CC BY-SA 4.0, 2013)",
+   "fecha": "2013",
+   "en_bruto": {
+    "personas_y": [
+     455.6,
+     481.9
+    ],
+    "sala_y": [
+     184,
+     470
+    ],
+    "sala_x": [
+     303,
+     805
+    ],
+    "porton_y": [
+     354,
+     470
+    ],
+    "escala": "persona_adulta"
+   }
+  },
+  {
    "id": "F33f8f2",
    "tipo": "foto",
    "fuente": "https://commons.wikimedia.org/wiki/File:Київський_крематорій_5.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)",

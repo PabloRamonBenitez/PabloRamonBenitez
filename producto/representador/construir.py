@@ -97,6 +97,18 @@ def construir(carpeta):
         elif p["tipo"] == "cilindro":
             c = cx.valor(p["centro"], f"{pid}.centro"); r = cx.valor(p["r"], f"{pid}.r")
             m = Manifold.cylinder(z1 - z0, r, r, 96).translate((c[0], c[1], z0)); dim = dict(r=r, centro=list(c))
+        elif p["tipo"] == "lamina":                     # una forma del catálogo (representador/formas.py) con espesor: cubiertas, conchas
+            from representador.formas import superficie, solido_lamina, CATALOGO
+            if p["forma"] not in CATALOGO: raise ValueError(f"{pid}: forma desconocida {p['forma']!r}")
+            par = {k: cx.valor(v, f"{pid}.{k}") for k, v in p["parametros"].items()}
+            faltan = set(CATALOGO[p["forma"]]["params"]) - set(par)
+            if faltan: raise ValueError(f"{pid}: a la forma {p['forma']} le faltan {sorted(faltan)}")
+            t = solido_lamina(superficie(p["forma"], par, n=48, extension=cx.valor(p["extension"], f"{pid}.extension")), cx.valor(p["espesor"], f"{pid}.espesor"))
+            t.apply_translation((0, 0, z0))
+            from manifold3d import Mesh
+            m = Manifold(Mesh(vert_properties=np.asarray(t.vertices, np.float32), tri_verts=np.asarray(t.faces, np.uint32)))
+            if m.status().name != "NoError" or m.volume() <= 0: raise ValueError(f"{pid}: la lámina no es un sólido cerrado ({m.status().name})")
+            dim = dict(forma=p["forma"], parametros={k: round(float(v), 3) for k, v in par.items()})
         else:
             raise ValueError(f"{pid}: tipo de pieza desconocido {p['tipo']!r}")
         piezas.append(dict(id=pid, tipo=p["tipo"], z0=z0, z1=z1, **dim))

@@ -24,6 +24,8 @@ EVIDENCIAS = [
                        plaza_x=[349, 759], plaza_y=[527, 917], m_px=MPX)),
     dict(id="F6aa35d", tipo="foto", fuente=C + "Київський_крематорій_1.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)", fecha="2022",
          en_bruto=dict(concha_x=[140, 822], suelo_y=605, coronacion_y=215)),
+    dict(id="Fa37b6c", tipo="foto", fuente=C + "Зали_прощання,_Київ,_вул._Байкова,_16_03.jpg (Kiyanka, CC BY-SA 4.0, 2013)", fecha="2013",
+         en_bruto=dict(personas_y=[455.6, 481.9], sala_y=[184, 470], sala_x=[303, 805], porton_y=[354, 470], escala="persona_adulta")),
     dict(id="F33f8f2", tipo="foto", fuente=C + "Київський_крематорій_5.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)", fecha="2022",
          en_bruto=dict(puerta_y=[528, 592], coronacion_sobre_pie_puerta_px=282)),
     dict(id="wikipedia_uk", tipo="documento", fuente="https://uk.wikipedia.org/wiki/Київський_крематорій", fecha=None, en_bruto=None),
@@ -34,7 +36,7 @@ EVIDENCIAS = [
 
 ancho_ew = (550 - 447) * MPX; ancho_ns = (805 - 700) * MPX; d_salas = ((536 - 498) ** 2 + (616 - 752) ** 2) ** 0.5 * MPX
 COTAS = [  # (id, parte, nombre, valor, unidad, tolerancia, nota, [(etiqueta, valor, evidencias, base)])
-    ("C01", "Salas", "Diámetro de la sala sur (planta)", round((ancho_ew + ancho_ns) / 2, 2), "m", 0.6,
+    ("C01", "Salas", "Diámetro del casquete de cubierta de la sala sur (planta; la concha es mayor)", round((ancho_ew + ancho_ns) / 2, 2), "m", 0.6,
      "las dos lecturas son de la misma ortofoto: una sola referencia",
      [("ortofoto E–O", ancho_ew, ["ortofoto"], "literal"), ("ortofoto N–S", ancho_ns, ["ortofoto"], "literal")]),
     ("C02", "Salas", "Distancia entre los centros de las dos salas", round(d_salas, 2), "m", 1.0, "",
@@ -42,10 +44,15 @@ COTAS = [  # (id, parte, nombre, valor, unidad, tolerancia, nota, [(etiqueta, va
     ("C03", "Plaza", "Diámetro de la plaza circular (podio)", round(((759 - 349) + (917 - 527)) / 2 * MPX, 1), "m", 2.0,
      "E–O 78,0 y N–S 74,2: no es un círculo perfecto, se toma la media",
      [("ortofoto E–O", (759 - 349) * MPX, ["ortofoto"], "literal"), ("ortofoto N–S", (917 - 527) * MPX, ["ortofoto"], "literal")]),
-    ("C04", "Salas", "Altura de las salas (coronación de la concha)", 10.5, "m", 1.0,
-     "tolerancia amplia: primera pasada; las conchas no son cilindros y cada foto ve una coronación distinta",
-     [("F6aa35d (0,572 × diámetro, escala: cota 1)", 0.572 * (ancho_ew + ancho_ns) / 2, ["F6aa35d", "ortofoto"], "escala_modelo"),
-      ("F33f8f2 (puerta de 2,20 supuesta)", 282 / 64 * 2.2, ["F33f8f2"], "literal")]),
+    ("C04", "Salas", "Altura de la sala grande (coronación de la concha)", 18.5, "m", 1.8,
+     "01/12, corregida: antes 10,5 (se escaló con el casquete de la cubierta, 19,8, en vez del ancho real de la concha, y con una «puerta» "
+     "de 2,20 que no es una puerta corriente). Ahora con las dos personas junto al portón (expediente/escala.py)",
+     [("Fa37b6c (dos personas junto al portón: 26,3 px = 1,70 m; sala 286 px)", 286 / 26.3 * 1.70, ["Fa37b6c"], "literal")]),
+    ("C07", "Salas", "Ancho de la concha de la sala grande, de frente", 32.4, "m", 3.0,
+     "misma foto y misma escala que la cota 4: no son independientes",
+     [("Fa37b6c (personas)", 502 / 26.3 * 1.70, ["Fa37b6c"], "literal")]),
+    ("C08", "Salas", "Alto del portón de la sala grande", 7.5, "m", 0.8, "",
+     [("Fa37b6c (personas)", 116 / 26.3 * 1.70, ["Fa37b6c"], "literal")]),
     ("C05", "Entorno", "Largo del Muro de la Memoria", 213.0, "m", 1.0, "no está en el volumen",
      [("Wikipedia", 213.0, ["wikipedia_uk"], "literal"), ("istpravda", 213.0, ["istpravda"], "literal")]),
     ("C06", "Plaza", "Altura del podio sobre el terreno", 1.0, "m", 0.5, "SUPUESTO: ninguna fuente la da", []),
@@ -59,11 +66,8 @@ def construir():
         for i, (et, v, evs, base) in enumerate(ls, 1):
             lecturas.append(dict(id=f"{cid}-L{i}", cota=cid, valor=round(float(v), 3), evidencias=evs, etiqueta=et, metodo=None, base=base))
     ordenes = [
-        dict(id="Q1", grupo="Preguntas a Pablo", texto="Las salas son conchas (superficies curvas con aristas), no cilindros. ¿Qué grado de forma quieres en esta primera maqueta?", control="M"),
-        dict(id="Q2", grupo="Preguntas a Pablo", texto="¿Puedes medir en Google la altura de una puerta o de una persona junto a la sala? La altura sale hoy de una puerta de 2,20 supuesta", control="M"),
-        dict(id="Q3", grupo="Preguntas a Pablo", texto="Planos: no están publicados. ¿Los pedimos al КП «Київський крематорій» o al Departamento de Patrimonio de la KMDA?", control="M"),
-        dict(id="Q4", grupo="Preguntas a Pablo", texto="¿La sala norte es igual que la sur? En la ortofoto la tapan su propia sombra y la aleta", control="M"),
-        dict(id="Q5", grupo="Preguntas a Pablo", texto="¿Qué altura tiene el podio sobre el terreno?", control="M"),
+        dict(id="T0", grupo="Pendiente (Claude)", texto="Las salas son conchas: reconocer su forma con representador/formas.py (Pablo, 01/12: «que el programa entienda de formas»)", control="M"),
+        dict(id="T1", grupo="Pendiente (Claude)", texto="Medir la sala norte y el podio en fotos con objetos de escala", control="M"),
     ]
     return Expediente(carpeta=SALIDA, edificio=dict(id="crematorio_kyiv", nombre="Crematorio de Kyiv (Київський крематорій)", ciudad="Kyiv",
                       version="salas de despedida, 1975 (A. Miletsky; Rybachuk y Melnychenko)", unidad_longitud="m",

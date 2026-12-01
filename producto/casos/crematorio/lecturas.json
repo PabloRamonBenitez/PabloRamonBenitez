@@ -59,23 +59,33 @@
   {
    "id": "C04-L1",
    "cota": "C04",
-   "valor": 11.321,
+   "valor": 18.487,
    "evidencias": [
-    "F6aa35d",
-    "ortofoto"
+    "Fa37b6c"
    ],
-   "etiqueta": "F6aa35d (0,572 × diámetro, escala: cota 1)",
+   "etiqueta": "Fa37b6c (dos personas junto al portón: 26,3 px = 1,70 m; sala 286 px)",
    "metodo": null,
-   "base": "escala_modelo"
+   "base": "literal"
   },
   {
-   "id": "C04-L2",
-   "cota": "C04",
-   "valor": 9.694,
+   "id": "C07-L1",
+   "cota": "C07",
+   "valor": 32.449,
    "evidencias": [
-    "F33f8f2"
+    "Fa37b6c"
    ],
-   "etiqueta": "F33f8f2 (puerta de 2,20 supuesta)",
+   "etiqueta": "Fa37b6c (personas)",
+   "metodo": null,
+   "base": "literal"
+  },
+  {
+   "id": "C08-L1",
+   "cota": "C08",
+   "valor": 7.498,
+   "evidencias": [
+    "Fa37b6c"
+   ],
+   "etiqueta": "Fa37b6c (personas)",
    "metodo": null,
    "base": "literal"
   },

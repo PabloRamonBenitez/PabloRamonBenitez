@@ -1,17 +1,98 @@
 {
  "formato": 1,
- "nota": "Primera pasada del crematorio (paso 6). Ejes: x al este, y al norte, origen en el centro de la sala sur, metros. Las salas son conchas; aquí van como cilindros (LOD bajo) hasta que Pablo conteste la pregunta Q1.",
+ "nota": "Primera pasada del crematorio (paso 6), corregida el 01/12 con escala de personas: salas de 18,5 m de alto y unos 32 m de frente. Ejes: x al este, y al norte, origen en el centro de la sala sur. Las conchas van como cilindros (supuesto declarado) hasta que representador/formas.py reconozca su forma.",
  "parametros": {
-  "T_S": {"valor": [0.0, 0.0], "tipo": "derivado", "fuente": "origen: centro de la sala sur en la ortofoto (498, 752) px"},
-  "T_N": {"valor": [7.23, 25.88], "tipo": "derivado", "fuente": "centro de la sala norte en la ortofoto (536, 616) px, a 0,1903 m/px"},
-  "T_P": {"valor": [10.66, 5.71], "tipo": "derivado", "fuente": "centro de la plaza en la ortofoto (554, 722) px"},
-  "IGUAL_N": {"valor": 1.0, "tipo": "supuesto", "fuente": "sala norte igual que la sur (pregunta Q4)"},
-  "H_P": {"expr": "C06", "fuente": "altura del podio, supuesta (cota 6, sin fuente)"}
+  "T_S": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "tipo": "derivado",
+   "fuente": "origen: centro de la sala sur en la ortofoto (498, 752) px"
+  },
+  "T_N": {
+   "valor": [
+    7.23,
+    25.88
+   ],
+   "tipo": "derivado",
+   "fuente": "centro de la sala norte en la ortofoto (536, 616) px, a 0,1903 m/px"
+  },
+  "T_P": {
+   "valor": [
+    10.66,
+    5.71
+   ],
+   "tipo": "derivado",
+   "fuente": "centro de la plaza en la ortofoto (554, 722) px"
+  },
+  "IGUAL_N": {
+   "valor": 1.0,
+   "tipo": "supuesto",
+   "fuente": "sala norte igual que la sur (pregunta Q4)"
+  },
+  "H_P": {
+   "expr": "C06",
+   "fuente": "altura del podio, supuesta (cota 6, sin fuente)"
+  },
+  "PLANTA_CIRC": {
+   "valor": 1.0,
+   "tipo": "supuesto",
+   "fuente": "la concha ocupa en planta un círculo de diámetro igual a su ancho de frente (cota 7); es una forma pendiente de reconocer"
+  }
  },
  "piezas": [
-  {"id": "plaza", "tipo": "cilindro", "centro": {"expr": "T_P"}, "r": {"expr": "C03 / 2"}, "z0": 0, "z1": {"cota": "C06"}},
-  {"id": "sala_sur", "tipo": "cilindro", "centro": {"expr": "T_S"}, "r": {"expr": "C01 / 2"}, "z0": {"cota": "C06"}, "z1": {"expr": "C06 + C04"}},
-  {"id": "sala_norte", "tipo": "cilindro", "centro": {"expr": "T_N"}, "r": {"expr": "IGUAL_N * C01 / 2"}, "z0": {"cota": "C06"}, "z1": {"expr": "C06 + C04"}}
+  {
+   "id": "plaza",
+   "tipo": "cilindro",
+   "centro": {
+    "expr": "T_P"
+   },
+   "r": {
+    "expr": "C03 / 2"
+   },
+   "z0": 0,
+   "z1": {
+    "cota": "C06"
+   }
+  },
+  {
+   "id": "sala_sur",
+   "tipo": "cilindro",
+   "centro": {
+    "expr": "T_S"
+   },
+   "r": {
+    "expr": "PLANTA_CIRC * C07 / 2"
+   },
+   "z0": {
+    "cota": "C06"
+   },
+   "z1": {
+    "expr": "C06 + C04"
+   }
+  },
+  {
+   "id": "sala_norte",
+   "tipo": "cilindro",
+   "centro": {
+    "expr": "T_N"
+   },
+   "r": {
+    "expr": "IGUAL_N * PLANTA_CIRC * C07 / 2"
+   },
+   "z0": {
+    "cota": "C06"
+   },
+   "z1": {
+    "expr": "C06 + C04"
+   }
+  }
  ],
- "no_representado": ["forma de concha de las salas y sus aletas", "galería de 75 m y hornos (subterráneos)", "Muro de la Memoria", "terrazas del talud"]
+ "no_representado": [
+  "forma de concha de las salas y sus aletas",
+  "galería de 75 m y hornos (subterráneos)",
+  "Muro de la Memoria",
+  "terrazas del talud"
+ ]
 }

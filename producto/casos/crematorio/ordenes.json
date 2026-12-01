@@ -2,33 +2,15 @@
  "formato": 1,
  "ordenes": [
   {
-   "id": "Q1",
-   "grupo": "Preguntas a Pablo",
-   "texto": "Las salas son conchas (superficies curvas con aristas), no cilindros. ¿Qué grado de forma quieres en esta primera maqueta?",
+   "id": "T0",
+   "grupo": "Pendiente (Claude)",
+   "texto": "Las salas son conchas: reconocer su forma con representador/formas.py (Pablo, 01/12: «que el programa entienda de formas»)",
    "control": "M"
   },
   {
-   "id": "Q2",
-   "grupo": "Preguntas a Pablo",
-   "texto": "¿Puedes medir en Google la altura de una puerta o de una persona junto a la sala? La altura sale hoy de una puerta de 2,20 supuesta",
-   "control": "M"
-  },
-  {
-   "id": "Q3",
-   "grupo": "Preguntas a Pablo",
-   "texto": "Planos: no están publicados. ¿Los pedimos al КП «Київський крематорій» o al Departamento de Patrimonio de la KMDA?",
-   "control": "M"
-  },
-  {
-   "id": "Q4",
-   "grupo": "Preguntas a Pablo",
-   "texto": "¿La sala norte es igual que la sur? En la ortofoto la tapan su propia sombra y la aleta",
-   "control": "M"
-  },
-  {
-   "id": "Q5",
-   "grupo": "Preguntas a Pablo",
-   "texto": "¿Qué altura tiene el podio sobre el terreno?",
+   "id": "T1",
+   "grupo": "Pendiente (Claude)",
+   "texto": "Medir la sala norte y el podio en fotos con objetos de escala",
    "control": "M"
   }
  ]

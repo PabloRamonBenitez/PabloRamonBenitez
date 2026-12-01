@@ -5,7 +5,7 @@
    "id": "C01",
    "n": 1,
    "parte": "Salas",
-   "nombre": "Diámetro de la sala sur (planta)",
+   "nombre": "Diámetro del casquete de cubierta de la sala sur (planta; la concha es mayor)",
    "valor": 19.79,
    "unidad": "m",
    "tolerancia": 0.6,
@@ -35,15 +35,35 @@
    "id": "C04",
    "n": 4,
    "parte": "Salas",
-   "nombre": "Altura de las salas (coronación de la concha)",
-   "valor": 10.5,
+   "nombre": "Altura de la sala grande (coronación de la concha)",
+   "valor": 18.5,
    "unidad": "m",
-   "tolerancia": 1.0,
-   "nota": "tolerancia amplia: primera pasada; las conchas no son cilindros y cada foto ve una coronación distinta"
+   "tolerancia": 1.8,
+   "nota": "01/12, corregida: antes 10,5 (se escaló con el casquete de la cubierta, 19,8, en vez del ancho real de la concha, y con una «puerta» de 2,20 que no es una puerta corriente). Ahora con las dos personas junto al portón (expediente/escala.py)"
+  },
+  {
+   "id": "C07",
+   "n": 5,
+   "parte": "Salas",
+   "nombre": "Ancho de la concha de la sala grande, de frente",
+   "valor": 32.4,
+   "unidad": "m",
+   "tolerancia": 3.0,
+   "nota": "misma foto y misma escala que la cota 4: no son independientes"
+  },
+  {
+   "id": "C08",
+   "n": 6,
+   "parte": "Salas",
+   "nombre": "Alto del portón de la sala grande",
+   "valor": 7.5,
+   "unidad": "m",
+   "tolerancia": 0.8,
+   "nota": ""
   },
   {
    "id": "C05",
-   "n": 5,
+   "n": 7,
    "parte": "Entorno",
    "nombre": "Largo del Muro de la Memoria",
    "valor": 213.0,
@@ -53,7 +73,7 @@
   },
   {
    "id": "C06",
-   "n": 6,
+   "n": 8,
    "parte": "Plaza",
    "nombre": "Altura del podio sobre el terreno",
    "valor": 1.0,

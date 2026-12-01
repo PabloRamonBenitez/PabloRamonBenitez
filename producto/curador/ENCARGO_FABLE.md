@@ -1,5 +1,7 @@
 # Encargo para Fable 5.2: identidad del edificio en el curador
 
+> **Contexto importante:** el producto NO es este agente. El producto es un STL del edificio que el usuario ve, mide y corrige (`producto/DEFINICION_PRODUCTO.md`). Este encargo es solo la parte del buscador: que las fotos que alimentan el modelo sean todas del edificio.
+
 Visión general del producto, de su estado y de dónde hace falta ayuda: `producto/DEFINICION_PRODUCTO.md` (léelo primero).
 
 Escrito por la sesión «Producto» (la que mantiene `producto/curador/`) para la sesión que va a ayudar con el código.
@@ -16,7 +18,7 @@ Con eso se reconstruye un modelo 3D (STL) que el usuario ve, compara y mide.
 
 El agente que reúne todo eso es el **curador** (`producto/curador/`).
 
-## 1b. Lo que recibe el usuario: entre 30 y 50 fotos, no cientos
+## 1b. Lo que entrega el buscador al resto del producto: entre 30 y 50 fotos, no cientos
 
 El resultado final es un **recopilatorio corto de 30 a 50 fotos muy buenas**, porque el usuario las tiene que revisar, medir y usar. Pablo lo ha dicho claro: cientos de fotos son inservibles.
 

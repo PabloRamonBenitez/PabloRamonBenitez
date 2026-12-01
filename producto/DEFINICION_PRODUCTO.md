@@ -1,123 +1,119 @@
-# Producto: definición, arquitectura, estado y dónde necesito ayuda
+# Producto: de un edificio a un STL que se ve, se mide y se corrige
 
-Escrito el 01/12/2026 por la sesión «Producto». Todas las cifras salen de `INFORME.md`, `buscador/RESULTADOS.md` y de las ejecuciones guardadas; las que no están medidas se dicen así.
+Reescrito el 01/12/2026 por la sesión «Producto» tras una corrección de Pablo: **el producto no es el agente de búsqueda. El producto es la maqueta 3D (STL) del edificio, que el usuario puede ver, medir y reconstruir.** El agente que busca fotos es solo una pieza que alimenta el resto. La versión anterior de este documento estaba escrita desde el agente y era un error de enfoque.
 
-## 1. Definición del producto
+Las cifras salen de `INFORME.md`, `buscador/RESULTADOS.md` y de las ejecuciones guardadas. Lo que no está medido se dice así.
 
-**Qué es.** El usuario escribe el nombre de un edificio, normalmente histórico y con pocas fotos antiguas. El sistema, sin hacerle preguntas, reúne la mejor información que existe y le entrega una maqueta 3D que puede ver, comparar con las fotos y medir.
+## 1. El producto (palabras de Pablo, 27/11, recogidas en `MVP_IA.md`)
 
-**Qué recibe el usuario:**
-1. **Un recopilatorio de 30 a 50 fotos** muy buenas: todas del edificio, desde ángulos distintos y de fuentes distintas. No cientos.
-2. **Planos y documentación técnica** (medidas con su fuente): licitaciones, textos de archivo, Wikipedia en varios idiomas.
-3. **Un modelo 3D (STL)** reconstruido con eso, con la escala validada por dos referencias independientes.
-4. **Una lista de custodios** (archivos, autores, propietarios) para pedir las fotos que no se pueden descargar, como las de Instagram.
+> Decir el nombre de un edificio y que un agente busque fotos y planos, otro lo represente, otro algoritmo haga todas las comprobaciones, otro orqueste; que el usuario **vea el STL**, **compare en la interfaz**, **sugiera cambios señalando fotos fácilmente** y pueda **medir**.
 
-**Para quién.** Quien necesita reconstruir o estudiar un edificio sin tener su documentación: arquitectos, restauradores, investigadores.
+**Qué hace el usuario:**
+1. Escribe el nombre de un edificio (casi siempre histórico, con pocas fotos antiguas).
+2. Obtiene un **modelo 3D en STL** del edificio.
+3. Lo ve junto a las fotos y los planos de los que salió, y compara.
+4. **Mide** sobre el modelo (distancias, alturas, plantas).
+5. Si algo no cuadra, **señala la foto** que lo contradice y el modelo se corrige.
+6. Exporta el STL (por ejemplo para una maqueta impresa).
 
-**Lo que NO es.** No es una herramienta en la que el usuario sube fotos y rellena datos (probamos una de «dos clics» y Pablo la rechazó). No descarga fotos automáticamente de Instagram, Facebook, Google Images ni vídeos. No envía correos ni inventa direcciones.
+**Referencia de lo que tiene que hacer solo:** el Hotel Salut (`maqueta_salut/`). Se hizo a mano, con 40 medidas, unas 80 fotos y semanas de trabajo, y dio un STL a 1:300 verificado. El producto es eso mismo, hecho automáticamente.
 
-**Criterio de calidad que manda sobre todo lo demás:** cero fotos de otros edificios. Una sola foto ajena estropea la reconstrucción.
+**Calidad que manda:** cada medida del modelo se confirma con **dos referencias independientes** (regla M9). Una foto de otro edificio entre las fuentes estropea el modelo, así que el agente de búsqueda tiene una tolerancia cero a las fotos ajenas.
 
-## 2. Arquitectura
+**Lo que NO es el producto:** una herramienta donde el usuario sube fotos y rellena datos. Probamos una de «dos clics» y Pablo la rechazó.
+
+## 2. Arquitectura: cinco piezas
 
 ```
-nombre + ciudad
-   │
-   ▼
-[1] Identificación          Wikidata (año, estado, demolición, foto oficial P18, arquitectos, archivos)
-                            Nominatim (posición, calles de alrededor)         → curador/grounding.py
-   │
-   ▼
-[2] Recogida de candidatas  Commons (categoría + alrededores, con posición de cámara), PastVu (con dirección),
-                            Flickr público, artículos de Wikipedia, ortofotos, Europeana, búsqueda web
-                            e inversa (SerpAPI, 25 búsquedas por edificio), manual_inbox/ (fotos de Pablo)
-                                                                              → curador/colectores.py
-   │
-   ▼
-[3] Filtrado                resolución, nitidez, duplicados; CLIP (exterior, foto/maqueta/plano, altura de toma)
-                                                                              → curador/filtros.py
-   │
-   ▼
-[4] VERIFICACIÓN DE IDENTIDAD   una foto solo entra si encaja geométricamente (SIFT + MAGSAC)
-                            con la foto oficial de Wikidata o con una ya verificada  → curador/verificacion.py
-   │
-   ▼
-[5] Selección por cobertura 16 sectores de acimut × 3 alturas (calle, oblicua elevada, cenital):
-                            se eligen 30-50 fotos que aportan ángulos nuevos           → curador/seleccion.py
-   │         ▲
-   │         └── huecos: búsquedas dirigidas a los sectores vacíos (calles traseras, «aerial»)
-   │                                                                              → curador/planificador.py
-   ▼
-[6] Documentación + custodios   Wikipedia multilingüe, licitaciones Prozorro, archivos, contactos
-                                                                  → curador/investigacion.py, buscador/documentos.py
-   │
-   ▼
-[7] Exportación             images/, manifest.json (fuente, licencia, autor), coverage_report.json,
-                            outreach_leads.json, contact_sheet.jpg                    → curador/exportar.py
-   │
-   ▼
-[8] Reconstrucción 3D       fotos → poses (VGGT/MASt3R) → malla → STL                       NO HECHO (hace falta GPU)
-   │
-   ▼
-[9] Medición                SegFormer sobre la fachada → plantas, ventanas, paso → comparación con la regla
-                            de las dos referencias (medir_fachada.py, integracion_revision20.py)
-                            + maqueta por volumen (volumen/, sintetico/)
+ nombre del edificio
+        │
+        ▼
+ ┌───────────────┐   fotos (30-50), planos, medidas con fuente, custodios
+ │ 1. BUSCADOR   │─────────────────────────────────────────────┐
+ └───────────────┘                                              ▼
+                                                     ┌─────────────────┐
+                                                     │ 2. REPRESENTADOR│  fotos + planos + medidas → modelo 3D (STL)
+                                                     └────────┬────────┘
+                                                              ▼
+                                                     ┌─────────────────┐
+                                                     │ 3. VERIFICADOR  │  mide en las fotos y comprueba cada cota
+                                                     └────────┬────────┘  con dos referencias independientes
+                                                              ▼
+                                                     ┌─────────────────┐
+                                                     │ 4. INTERFAZ     │  ver el STL, compararlo con las fotos,
+                                                     └────────┬────────┘  medir, señalar una foto y pedir un cambio
+                                                              ▼
+ 5. ORQUESTADOR: encadena las cuatro piezas y decide qué repetir  ──→  vuelve al buscador si faltan ángulos o al representador si una cota falla
 ```
 
-Entorno: una máquina con 4 núcleos y sin GPU, con un proxy que solo deja pasar una lista de sitios.
+Entorno de trabajo: 4 núcleos, sin tarjeta gráfica, con un proxy que solo deja pasar una lista de sitios.
 
-## 3. Qué está hecho, qué no y qué falla
+## 3. Estado real de cada pieza
 
-### Agente de búsqueda (curador)
-| Pieza | Estado |
-|---|---|
-| Identificación, fuentes, filtrado, selección por cobertura, documentación, custodios, exportación | **Hecho**, con 7 pruebas que pasan |
-| Verificación de identidad por geometría | **Hecho, sin medir.** No sé aún cuántas fotos verdaderas pierde ni si deja pasar alguna ajena |
-| Instagram, Facebook, VK, Telegram | **Solo enlaces** y bandeja `manual_inbox/`, por diseño |
-| Poses 3D (VGGT/MASt3R) | **No**: sin GPU |
-| Aceptación en edificios nuevos | **No medida.** La prueba a ciegas del método anterior (pertinencia por parecido) dejó pasar ajenas en las 40 primeras fotos: ≈ 11 en Torres Blancas, 6 en Narkomfin, 7 en Hotel Panorama, 14 en Copan |
+### 1. Buscador (`producto/curador/`, `producto/buscador/documentos.py`)
+- **Hecho:** identificar el edificio, recoger candidatas de Commons, PastVu, Flickr, artículos, búsqueda web, documentación técnica (Wikipedia en varios idiomas y licitaciones de Prozorro), selección por cobertura de ángulos, contactos de custodios. 7 pruebas pasan.
+- **Sin medir:** que las fotos sean del edificio. La verificación geométrica es nueva y no sé aún cuántas fotos buenas pierde ni si deja pasar alguna ajena. El método anterior dejaba pasar ajenas en las 40 primeras fotos: ≈ 11 en Torres Blancas, 6 en Narkomfin, 7 en Hotel Panorama, 14 en Copan.
+- **Por diseño no hace:** descargar de Instagram, Facebook, Google Images ni vídeos. Deja enlaces y una bandeja (`manual_inbox/`) para fotos que consiga Pablo.
 
-Crematorio de Kyiv, ejecución de hoy: con el método anterior se seleccionaron 47 fotos y cubrían 10 de 16 sectores, pero su identidad no estaba comprobada. La repetición con verificación geométrica está en marcha y todavía no tiene resultado. Hoy se descubrió que la foto oficial de referencia nunca llegaba a descargarse (Wikimedia rechazaba las peticiones) y el registro lo daba por bueno; ya está corregido.
+### 2. Representador (de fotos y planos a STL): **la pieza más débil**
+- **Hecho:** el modelo paramétrico del Salut, construido a mano (`maqueta_salut/edificio.py` y los STL). Y un volumen automático «huella × altura» (`volumen/`).
+- **Medido:** ese volumen automático da un IoU 3D de 0,22 a 0,26 frente al modelo verificado. Incluso con la huella perfecta no pasa de 0,36, porque falta la torre, que es la mitad del volumen y no sale en ningún mapa. En el Salut la huella de OpenStreetMap mide 72 m y el ala real, 97 m.
+- **No hay:** nada que convierta fotos y planos en un modelo con torres, cúpulas, cuerpos singulares ni fachadas. Las poses 3D desde fotos (VGGT/MASt3R) no se pueden ejecutar sin tarjeta gráfica.
 
-### Medición de fachadas (entrenamiento)
-| Pieza | Estado |
-|---|---|
-| Segmentación SegFormer-B0 (CMP Facade) | **Hecho.** mIoU 0,462 en la prueba de CMP |
-| Tamaño de ventana y paso entre ventanas | Funciona en el Hotel Salut, **con pocas fotos y ya miradas** |
-| Contar plantas | **No generaliza.** Acertaba 6 de 6 en las fotos de desarrollo y un 27 % en fotos nuevas. El método por bandas fue rechazado (7 de 20 y luego 0 de 17) |
-| SegFormer-B1 y reentrenamiento v2 | Segmentan mejor CMP pero miden peor el Salut: **no sustituyen** a B0 |
-| Datos sintéticos desde el modelo del Salut | **Resultado negativo** |
-| Triaje de fotos (CLIP + sonda lineal), planta desde OpenStreetMap, volumen LOD1 | Hechos, con limitaciones en el informe |
-| Maqueta del Salut | `maqueta_salut/` (solo lectura) |
+### 3. Verificador (mide en las fotos y comprueba con dos referencias)
+- **Hecho:** la regla de las dos referencias aplicada al Salut (`maqueta_salut/revision_20.py`, `integracion_revision20.py`), con las lecturas en las fotos escritas a mano. El modelo de segmentación de fachadas está entrenado (SegFormer-B0, mIoU 0,462 en CMP) y mide tamaño y paso de las ventanas.
+- **No funciona:** contar plantas. Acertaba 6 de 6 en las fotos de desarrollo y un 27 % en fotos nuevas. El método por bandas se rechazó. B1, el reentrenamiento v2 y los datos sintéticos no mejoraron las medidas.
+- **Pendiente:** que las lecturas salgan solas foto a foto y alimenten la regla sin intervención humana.
 
-## 4. Dónde me atranco y cómo puede ayudar Fable
+### 4. Interfaz
+- **Existe:** un visor de STL básico (`producto/herramientas/visor_stl.html`, 13 KB; menciona «Medir» pero no he comprobado qué mide ni cómo).
+- **No hay:** comparar el modelo con las fotos, señalar una foto para pedir un cambio, ni medir con la escala validada. La interfaz de «dos clics» se descartó.
 
-Fable puede leer y ejecutar todo el repositorio. Empezar por `curador/ENCARGO_FABLE.md`.
+### 5. Orquestador
+- **Hecho solo para el buscador:** `curador/pipeline.py` encadena las fases de búsqueda con puntos de control.
+- **No hay:** el bucle completo que conecte buscador, representador, verificador e interfaz.
 
-**1. Identidad del edificio (lo más importante).** Necesito un método que acepte más fotos verdaderas (vistas traseras, aéreas, fotos antiguas en blanco y negro) sin dejar pasar ninguna ajena, y que funcione en CPU. Aquí SIFT falla con diferencias grandes de luz, de época o de altura. Ideas a evaluar: LightGlue o LoFTR en CPU, varias fotos de referencia en lugar de una, preselección de pares por GPS y acimut, consistencia entre varias vistas.
+### Crematorio de Kyiv: el caso de prueba
+- Buscador: con el método anterior se seleccionaron 47 fotos y cubrían 10 de 16 sectores, sin identidad comprobada. La repetición con la verificación geométrica está en marcha y todavía no tiene resultado.
+- Representador y verificador: no se ha intentado el modelo.
+- Datos: dosier con medidas en `dosier/crematorio_kyiv.md` y `crematorio_kyiv_AUTO.md`.
 
-**2. Evaluación.** Solo hay etiquetas a ojo de 40 fotos en 4 edificios. Hace falta etiquetar el crematorio (658 candidatas ya guardadas en `curador/datos/`) y los otros 4 edificios de la prueba a ciegas, y fijar el reparto entre edificios para ajustar y edificios para medir. Ya me sobreajusté una vez.
+## 4. Ruta hasta el producto
 
-**3. Orientación de las fotos.** De 47 fotos seleccionadas, solo 14 tienen posición de cámara. Sin orientación, la cobertura de ángulos se estima mal. Hace falta inferir el acimut de las demás (por geometría con las que sí lo tienen).
+El camino crítico es el **representador y la interfaz**, no el buscador. El buscador solo tiene que ser lo bastante bueno (cero fotos ajenas, ángulos variados) para alimentar el modelo.
 
-**4. Contar plantas.** El punto que no generaliza. Probar métodos distintos (líneas de forjado, perspectiva) con una evaluación en fotos que no se usaron para ajustar.
+| Paso | Qué | Estado |
+|---|---|---|
+| 1 | Una pasada de punta a punta en un edificio: nombre → fotos y planos → STL → medir. Aunque sea tosca, con cada paso honesto sobre lo que no sabe | **No hecho.** Es lo que falta para tener producto |
+| 2 | Representador: más allá del bloque extruido (torres, cuerpos singulares, fachadas a partir de lo medido) | Abierto |
+| 3 | Interfaz: ver el STL junto a las fotos, medir, señalar una foto | Abierto |
+| 4 | Verificador automático: lecturas que salen solas, y contar plantas con un método que generalice | Parcial |
+| 5 | Buscador: fotos verificadas, más ángulos | En curso |
+| 6 | Poses 3D con tarjeta gráfica externa | Fuera de este entorno |
 
-**5. Poses 3D sin GPU.** VGGT y MASt3R necesitan GPU. Fable puede evaluar alternativas en CPU (COLMAP o GLOMAP con los puntos de la verificación) o preparar el trabajo para lanzarlo en una GPU externa.
+## 5. Dónde puede ayudar Fable
 
-**6. Clasificación de las fotos.** CLIP confunde hormigón con maquetas; hoy se arregla con una regla por título. Mejorable con un clasificador entrenado con las fotos ya etiquetadas.
+Fable puede leer y ejecutar todo el repositorio.
 
-**Qué sigo haciendo yo:** ejecutar el crematorio con el método actual para tener la cifra de referencia, mantener los datos, y no tocar `maqueta_salut/`.
+1. **Pasada de punta a punta (paso 1).** Es lo más valioso: obliga a conectar las piezas y a descubrir cuál bloquea de verdad. Con el crematorio de Kyiv: huella y alturas con fuente, STL, y un visor donde se mida.
+2. **Representador.** Diseñar cómo pasar de «huella + alturas + piezas medidas en fotos» a un STL con cuerpos singulares, y cómo se corrige cuando una cota falla.
+3. **Interfaz.** Ver el STL junto a las fotos, medir y señalar una foto, partiendo de `herramientas/visor_stl.html`.
+4. **Identidad de las fotos.** Mejorar `curador/verificacion.py` (más fotos verdaderas aceptadas sin dejar pasar ninguna ajena, solo con CPU). El encargo detallado está en `curador/ENCARGO_FABLE.md`.
+5. **Contar plantas** con un método que generalice y esté medido en fotos nuevas.
 
-## 5. Dónde está la documentación
+## 6. Dónde está cada cosa
 
 | Qué | Dónde |
 |---|---|
-| Encargo para Fable (contexto, criterios, cómo medir) | `producto/curador/ENCARGO_FABLE.md` |
-| Especificación del agente (investigación de Pablo + versión 2) | `producto/buscador/ESPECIFICACION_AGENTE.md` |
+| Idea original del producto y plan de IA | `producto/MVP_IA.md` |
+| Informe con todos los resultados, también los negativos | `producto/INFORME.md` |
+| Implementación de referencia hecha a mano (Hotel Salut) | `maqueta_salut/` (solo lectura) |
+| Segmentación y medidas | `producto/medir_fachada.py`, `producto/entrenamiento/`, `producto/modelos/` |
+| Volumen automático y huella | `producto/volumen/` |
+| Visor de STL | `producto/herramientas/visor_stl.html` |
+| Buscador | `producto/curador/`, `producto/buscador/documentos.py` |
+| Especificación del buscador (investigación de Pablo y versión 2) | `producto/buscador/ESPECIFICACION_AGENTE.md` |
 | Conversación sobre «building_curator» (el código no está aquí) | `producto/buscador/INVESTIGACION_CONVERSACION.md` |
-| Resultados del método anterior y pruebas a ciegas | `producto/buscador/RESULTADOS.md`, `producto/buscador/analisis/` |
-| Informe de medición con todos los resultados, también los negativos | `producto/INFORME.md` |
-| Tarjeta del modelo | `producto/modelos/TARJETA_MODELO.md` |
-| Dosieres con medidas y su fuente | `producto/dosier/` |
-| Datos del crematorio (sin imágenes) | `producto/curador/datos/` |
+| Encargo detallado sobre la identidad de las fotos | `producto/curador/ENCARGO_FABLE.md` |
+| Datos del crematorio, sin imágenes | `producto/curador/datos/`, `producto/dosier/` |
 | Catálogos y láminas de las pruebas a ciegas | Drive de Pablo, carpeta privada «buscador_laminas» |

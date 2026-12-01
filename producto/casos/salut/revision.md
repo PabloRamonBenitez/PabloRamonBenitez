@@ -12,10 +12,10 @@ Con la regla anterior (contando las ⟲): FALTA 2ª REF.: 1 · OK: 39
 |---|---|---|---|---|---|---|---|---|
 | 1 | Torre | Radio del tambor (escala: aletas R_AL) | 13,55 | F09: 13,57 · F01: 13,49 · F02: 13,11 | ±0,40 | **OK · F02 discordante** | = |  |
 | 2 | Torre | Radio del remate | 5,10 | F09: 5,10 · F01: 5,02 | ±0,35 | **OK** | = |  |
-| 3 | Torre | Radio de la visera | 12,18 | satélite (Ø 24,35): 12,18 · Alamy (escala del remate): 12,29 | ±0,40 | **OK** | = | F09 en bruto 12.78: desde la plaza la visera está más cerca de la cámara y se ve mayor |
-| 4 | Torre | Radio de la banda acristalada (escala: visera) | 9,70 | F09: 9,85 · F02: 9,53 · Alamy: 9,70 | ±0,30 | **OK** | = |  |
+| 3 | Torre | Radio de la visera | 12,23 | satélite (Ø 24,35): 12,18 · Alamy (escala del remate): 12,29 · F01 (cámara calibrada): 12,62 | ±0,40 | **OK** | = | F09 en bruto 12.78: desde la plaza la visera está más cerca de la cámara y se ve mayor |
+| 4 | Torre | Radio de la banda acristalada (escala: visera) | 9,70 | F09: 9,89 · F02: 9,57 · Alamy: 9,74 | ±0,30 | **OK** | = |  |
 | 5 | Torre | Desplazamiento de la visera según el chaflán (U) | -2,40 | F09: -2,54 · F02: -2,79 | ±0,50 | **OK** | = | F02 tomada desde casi la misma dirección que F09 |
-| 6 | Torre | Desplazamiento de la visera en la vista de Alamy | 4,46 | Alamy: 4,57 · dron: 4,90 | ±0,50 | **OK** | = |  |
+| 6 | Torre | Desplazamiento de la visera en la vista de Alamy | 4,46 | Alamy: 4,57 · dron: 4,95 | ±0,50 | **OK** | = |  |
 | 7 | Torre | Desplazamiento de la banda según el chaflán (U) | -1,70 | F09: -1,71 · F02: -1,77 | ±0,40 | **OK** | = |  |
 | 8 | Torre | Altura de planta del barril | 3,10 | F09: 3,11 · F01: 3,10 · Alamy (canto+hueco+poyete+ranura): 3,10 | ±0,08 | **OK** | = |  |
 | 9 | Torre | Tambor: altura vista sobre la cubierta del barril | 5,64 | Alamy: 5,68 · F09: 5,59 | ±0,25 | **OK** | = |  |
@@ -32,8 +32,8 @@ Con la regla anterior (contando las ⟲): FALTA 2ª REF.: 1 · OK: 39
 | 20 | Ala larga | Largo del ala larga | 97,40 | satélite A–D + A–E (posición de A): 97,38 · satélite D–C: 97,85 · Google (94,82, medido a otro punto): 94,82 | ±0,60 | **OK · Google (94,82, medido a otro punto) discordante** | = | A del satélite frente a la del modelo: x -18.76/-18.65 |
 | 21 | Planta | A–D: medianera → esquina del testero (con saliente) | 106,67 | satélite PDF: 106,69 · satélite F61: 106,60 · satélite F60: 105,88 | ±0,90 | **OK** | = | fija el largo del ala larga junto con A–E 102,96 |
 | 22 | Torre | Remate centrado en el tambor (desplazamiento según U) | -0,07 | F09: 0,07 · F14: -0,22 · F02: 0,00 · F01: -0,30 | ±0,35 | **OK** | = | lecturas anteriores registradas en cotas |
-| 23 | Torre | Proporción visera / remate (diámetros) | 2,39 | Alamy: 2,41 · satélite ÷ F09: 2,39 | ±0,10 | **OK** | = |  |
-| 24 | Torre | Vuelo de la visera fuera del tambor, lado plaza (vista F09) | 1,03 | F09 (corregida la perspectiva): 1,05 · F02 (corregida la perspectiva): 1,32 | ±0,50 | **OK** | = | la perspectiva se corrige con el tamaño real de la visera (satélite) |
+| 23 | Torre | Proporción visera / remate (diámetros) | 2,40 | Alamy: 2,41 · satélite ÷ F09: 2,39 | ±0,10 | **OK** | = |  |
+| 24 | Torre | Vuelo de la visera fuera del tambor, lado plaza (vista F09) | 1,08 | F09 (corregida la perspectiva): 1,11 · F02 (corregida la perspectiva): 1,38 | ±0,50 | **OK** | = | la perspectiva se corrige con el tamaño real de la visera (satélite) |
 | 25 | Base | Banda del hotel en el chaflán (HOT_L) | 10,10 | F09 (130 px / 12,9): 10,08 · F18 (4 y pico paños de 2,45): 10,29 | ±0,50 | **OK** | = |  |
 | 26 | Base | Banda del restaurante en el chaflán (REST_L) | 12,80 | F09 (165 px / 12,9): 12,79 · F18 (5 y pico paños de 2,45): 12,74 | ±0,50 | **OK** | = |  |
 | 27 | Ala corta | Altura del bloque alto | 11,50 | F01: 11,50 · sección AA del usuario: 11,50 | ±0,40 | **OK** | = |  |
@@ -64,8 +64,9 @@ Con la regla anterior (contando las ⟲): FALTA 2ª REF.: 1 · OK: 39
 | D-E3b | E3 | Triangulación A–C 16,66 | 16,66 | == 16.66 ± 0.05 | OK |
 | D-E3c | E3 | Triangulación A–D 106,69 | 106,67 | == 106.69 ± 0.1 | OK |
 | D-E3d | E3 | D–C con error ≤ 1,5 % | 0,48 | <= 1.5 | OK |
+| D-E4 | E4 | Ala larga sin tacón en planta (el muro del testero sale 0,60, cota 36: eso no es tacón) | 0,00 | == 0 | OK |
+| D-E8 | E8 | Visera medida, no de memoria: 12,23 (planta y alzado, 01/12) | 12,23 | == 12.23 ± 0.01 | OK |
 | D-E5 | E5 | Base de la torre en ángulo recto: fondo del barril plano | 0,00 | == 0.0 ± 0.01 | OK |
 | D-E7a | E7 | Letrero САЛЮТ ×2 | 2,00 | == 2 | OK |
 | D-E7b | E7 | Letrero en arco (no plano) | 120,00 | > 0.0 | OK |
-| D-E4 | E4 | Ala larga sin tacón (auditoria_planos.py lo comprueba como «saliente del testero = 0») |  |  | **en duda**: El 28/11 Pablo pidió un saliente de 0,60 en el testero (cota 36). La comprobación automática de auditoria_planos.py sigue dando error. ¿El saliente es un tacón o no? |
-| D-E8 | E8 | Visera R 12,9 |  |  | **en duda**: El 28/11 se cambió a 12,18 por el disco de 24,35 m medido en satélite (cota 3). ORDENES.md no se actualizó. |
+| D-E8-antigua | E8 | Visera R 12,9 (ORDENES.md) |  |  | **en duda**: Sustituida: Pablo (01/12) no la recuerda y pide medirla. Medida en planta y alzado: 12,23 (decisión D-E8). |

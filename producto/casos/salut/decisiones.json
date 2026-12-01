@@ -72,6 +72,26 @@
    "vigente": true
   },
   {
+   "id": "D-E4",
+   "orden": "E4",
+   "texto": "Ala larga sin tacón en planta (el muro del testero sale 0,60, cota 36: eso no es tacón)",
+   "magnitud": "tramos_tacon",
+   "op": "==",
+   "valor": 0,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E8",
+   "orden": "E8",
+   "texto": "Visera medida, no de memoria: 12,23 (planta y alzado, 01/12)",
+   "magnitud": "radio_visera",
+   "op": "==",
+   "valor": 12.23,
+   "tolerancia": 0.01,
+   "vigente": true
+  },
+  {
    "id": "D-E5",
    "orden": "E5",
    "texto": "Base de la torre en ángulo recto: fondo del barril plano",
@@ -102,26 +122,15 @@
    "vigente": true
   },
   {
-   "id": "D-E4",
-   "orden": "E4",
-   "texto": "Ala larga sin tacón (auditoria_planos.py lo comprueba como «saliente del testero = 0»)",
-   "magnitud": null,
-   "op": null,
-   "valor": null,
-   "tolerancia": null,
-   "vigente": false,
-   "nota": "El 28/11 Pablo pidió un saliente de 0,60 en el testero (cota 36). La comprobación automática de auditoria_planos.py sigue dando error. ¿El saliente es un tacón o no?"
-  },
-  {
-   "id": "D-E8",
+   "id": "D-E8-antigua",
    "orden": "E8",
-   "texto": "Visera R 12,9",
+   "texto": "Visera R 12,9 (ORDENES.md)",
    "magnitud": null,
    "op": null,
    "valor": null,
    "tolerancia": null,
    "vigente": false,
-   "nota": "El 28/11 se cambió a 12,18 por el disco de 24,35 m medido en satélite (cota 3). ORDENES.md no se actualizó."
+   "nota": "Sustituida: Pablo (01/12) no la recuerda y pide medirla. Medida en planta y alzado: 12,23 (decisión D-E8)."
   }
  ]
 }

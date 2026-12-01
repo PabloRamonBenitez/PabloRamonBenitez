@@ -51,6 +51,20 @@
    "origen": "maqueta_salut (modelo)"
   },
   {
+   "id": "tramos_tacon",
+   "nombre": "Tramos de menos de 1,5 m del contorno P1 en los últimos 10 m del ala larga",
+   "valor": 0,
+   "unidad": "n",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
+   "id": "radio_visera",
+   "nombre": "Radio de la visera",
+   "valor": 12.23,
+   "unidad": "m",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
    "id": "n_aletas",
    "nombre": "Aletas del barril",
    "valor": 19,

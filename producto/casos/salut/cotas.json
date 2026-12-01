@@ -26,7 +26,7 @@
    "n": 3,
    "parte": "Torre",
    "nombre": "Radio de la visera",
-   "valor": 12.18,
+   "valor": 12.23,
    "unidad": "m",
    "tolerancia": 0.4,
    "nota": "F09 en bruto 12.78: desde la plaza la visera está más cerca de la cámara y se ve mayor"
@@ -226,7 +226,7 @@
    "n": 23,
    "parte": "Torre",
    "nombre": "Proporción visera / remate (diámetros)",
-   "valor": 2.388235294117647,
+   "valor": 2.398039215686275,
    "unidad": "cociente",
    "tolerancia": 0.1,
    "nota": ""
@@ -236,7 +236,7 @@
    "n": 24,
    "parte": "Torre",
    "nombre": "Vuelo de la visera fuera del tambor, lado plaza (vista F09)",
-   "valor": 1.0299999999999994,
+   "valor": 1.08,
    "unidad": "m",
    "tolerancia": 0.5,
    "nota": "la perspectiva se corrige con el tamaño real de la visera (satélite)"

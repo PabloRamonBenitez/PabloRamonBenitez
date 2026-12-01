@@ -10,8 +10,16 @@ SALUT = os.path.join(os.path.dirname(__file__), "..", "..", "casos", "salut")
 
 def test_decisiones_del_salut_hoy():
     dec = comprobar_decisiones(cargar(SALUT))
-    assert sum(1 for *_, ok in dec if ok) == 10 and not [d for d, v, ok in dec if ok is False]
-    assert sorted(d["id"] for d, v, ok in dec if ok is None) == ["D-E4", "D-E8"]          # contradichas por decisiones del 28/11
+    assert sum(1 for *_, ok in dec if ok) == 12 and not [d for d, v, ok in dec if ok is False]
+    assert sorted(d["id"] for d, v, ok in dec if ok is None) == ["D-E8-antigua"]          # la visera de 12,9 de memoria, sustituida por la medida
+
+
+def test_tacon_en_planta():
+    # el saliente de 0,60 del muro no es tacón; un quiebro corto en el contorno del extremo del ala sí
+    ex = copy.deepcopy(cargar(SALUT)); m = next(m for m in ex.magnitudes if m["id"] == "tramos_tacon")
+    assert m["valor"] == 0 and next(c for c in ex.cotas if c["n"] == 36)["valor"] == 0.6
+    m["valor"] = 2
+    assert [d["id"] for d, v, ok in comprobar_decisiones(ex) if ok is False] == ["D-E4"]
 
 
 def test_una_decision_incumplida_se_detecta():

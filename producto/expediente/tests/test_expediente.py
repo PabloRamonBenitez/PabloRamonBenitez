@@ -98,4 +98,4 @@ def test_una_lectura_interna_no_cuenta():
 def test_lecturas_del_salut_llevan_su_base():
     import collections
     c = collections.Counter(l["base"] for l in cargar(SALUT).lecturas)
-    assert c == {"literal": 62, "escala_modelo": 26, "interna": 4}
+    assert c == {"literal": 62, "escala_modelo": 27, "interna": 4}

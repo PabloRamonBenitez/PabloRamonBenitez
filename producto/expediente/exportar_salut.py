@@ -56,12 +56,18 @@ def magnitudes(g):
         if abs(ang - 90) < 3 and b[0] < 0.5 and 5 < b[1] < 50: n90 += 1
     IC = np.array(pl["IC"]); F1 = np.array(E.SWP(-V["L_C"], V["W_C"])); d = (IC - F1) / np.linalg.norm(IC - F1)
     P = [np.array(p) for p in E.bloque_alto_poligono()]; A, B, C = P[0], P[1], P[2]; D = np.array([E.W_P, E.L_L + V["ESQ_D"]])
+    # tacón: un quiebro corto del contorno P1 en los últimos 10 m del ala larga. El saliente de 0,60 del muro del testero (cota 36)
+    # no está en P1 (el contorno termina en dos vértices a 90°), así que no cuenta: decisión de Pablo 01/12, «ala sin tacón en planta».
+    n1 = len(P1); tacon = sum(1 for i in range(n1) if max(P1[i][1], P1[(i + 1) % n1][1]) > E.L_L - 10
+                              and np.linalg.norm(P1[(i + 1) % n1] - P1[i]) < 1.5)
     M = [("esquinas_90_atras", "Esquinas a 90° en la parte de atrás de la L", n90, "n"),
          ("posterior_vs_chaflan", "Ángulo entre la línea posterior y el chaflán", math.degrees(math.acos(min(1.0, abs(float(d @ np.array(E.U)))))), "°"),
          ("tri_AB", "Triangulación A–B", float(np.linalg.norm(B - A)), "m"), ("tri_AC", "Triangulación A–C", float(np.linalg.norm(C - A)), "m"),
          ("tri_AD", "Triangulación A–D (D con el saliente)", float(np.linalg.norm(D - A)), "m"),
          ("tri_DC_error", "Error de D–C frente al satélite (95,17 m)", float(abs(np.linalg.norm(D - C) / 95.17 - 1) * 100), "%"),
          ("fondo_barril", "Desnivel del fondo del barril (Z_CU1 − Z_BI)", float(V["Z_CU1"] - V["Z_BI"]), "m"),
+         ("tramos_tacon", "Tramos de menos de 1,5 m del contorno P1 en los últimos 10 m del ala larga", tacon, "n"),
+         ("radio_visera", "Radio de la visera", float(V["R_V"]), "m"),
          ("n_aletas", "Aletas del barril", int(V["N_AL"]), "n"),
          ("letrero_palabras", "Palabras del letrero", len({V["SIG_A0"], V["SIG_A1"]}), "n"),
          ("letrero_arco", "Arco que ocupa cada palabra del letrero", float(V["SIG_AW"]), "°")]
@@ -78,16 +84,21 @@ DECISIONES = [
     ("D-E3b", "E3", "Triangulación A–C 16,66", "tri_AC", "==", 16.66, 0.05),
     ("D-E3c", "E3", "Triangulación A–D 106,69", "tri_AD", "==", 106.69, 0.1),
     ("D-E3d", "E3", "D–C con error ≤ 1,5 %", "tri_DC_error", "<=", 1.5, 0),
+    ("D-E4", "E4", "Ala larga sin tacón en planta (el muro del testero sale 0,60, cota 36: eso no es tacón)", "tramos_tacon", "==", 0, 0),
+    ("D-E8", "E8", "Visera medida, no de memoria: 12,23 (planta y alzado, 01/12)", "radio_visera", "==", 12.23, 0.01),
     ("D-E5", "E5", "Base de la torre en ángulo recto: fondo del barril plano", "fondo_barril", "==", 0.0, 0.01),
     ("D-E7a", "E7", "Letrero САЛЮТ ×2", "letrero_palabras", "==", 2, 0),
     ("D-E7b", "E7", "Letrero en arco (no plano)", "letrero_arco", ">", 0.0, 0),
 ]
 NO_VIGENTES = [
-    ("D-E4", "E4", "Ala larga sin tacón (auditoria_planos.py lo comprueba como «saliente del testero = 0»)",
-     "El 28/11 Pablo pidió un saliente de 0,60 en el testero (cota 36). La comprobación automática de auditoria_planos.py sigue dando error. ¿El saliente es un tacón o no?"),
-    ("D-E8", "E8", "Visera R 12,9",
-     "El 28/11 se cambió a 12,18 por el disco de 24,35 m medido en satélite (cota 3). ORDENES.md no se actualizó."),
+    ("D-E8-antigua", "E8", "Visera R 12,9 (ORDENES.md)",
+     "Sustituida: Pablo (01/12) no la recuerda y pide medirla. Medida en planta y alzado: 12,23 (decisión D-E8)."),
 ]
+
+# Lecturas añadidas en el producto (no están en revision_20.py). {nº de medida: [(etiqueta, valor, evidencias, base)]}
+LECTURAS_PROPIAS = {3: [("F01 (cámara calibrada)", (12.49 + 12.75) / 2, ["F01"], "escala_modelo")]}
+# F01: visera 317 px de ancho (x 218–535); con cam_F01_verif.json eso es R 12,75; reescalado con el tambor (335 px en la foto, 329 en la
+# cámara) 12,49. Se guarda la media. Depende de la cámara y de R_T: por eso «escala_modelo».
 
 
 def decisiones():
@@ -172,6 +183,10 @@ def exportar(salida, maqueta=MAQUETA, parches=None, borrar_matriz=True):
             metodo = etiqueta[len(etiqueta.split(" (")[0]):].strip(" ()") or None
             lecturas.append(dict(id=f"{cid}-L{i}", cota=cid, valor=float(valor), evidencias=evs, etiqueta=etiqueta, metodo=metodo,
                                  base=_BASE.get(BASE.get(n, {}).get(i), "literal")))
+        for j, (etiqueta, valor, evs, base) in enumerate(LECTURAS_PROPIAS.get(n, []), len(refs) + 1):
+            usadas += [e for e in evs if e not in usadas]
+            lecturas.append(dict(id=f"{cid}-L{j}", cota=cid, valor=float(valor), evidencias=evs, etiqueta=etiqueta,
+                                 metodo=etiqueta[len(etiqueta.split(" (")[0]):].strip(" ()") or None, base=base, propia=True))
     evidencias = [dict(id=e, tipo=tipo_de(e), fuente=None, fecha=None, en_bruto=_num(brutos.get(e))) for e in usadas]
     ex = Expediente(carpeta=salida,
                     edificio=dict(id="hotel_salut", nombre="Hotel Salut (Салют)", ciudad="Kyiv",

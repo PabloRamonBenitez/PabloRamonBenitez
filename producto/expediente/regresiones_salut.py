@@ -10,7 +10,7 @@ from .verificador import revisar, comprobar_decisiones, NO
 ERRORES = [
     ("R01", "Distancia X del ala corta antigua (22,74 m en vez de 17,76)", {"L_C": 23.85}, "git 4432b23 (28/11): L_C 23,85 → 18,87"),
     ("R02", "Ala larga de 94,8 m (Google) en vez de 97,4", {"L_L": 94.8}, "git 7771326 (28/11)"),
-    ("R03", "Visera de radio 12,9 en vez de 12,18", {"R_V": 12.9}, "git aa89f43 (28/11)"),
+    ("R03", "Visera de radio 12,9 en vez de 12,23", {"R_V": 12.9}, "git aa89f43 (28/11)"),
     ("R04", "Banda acristalada de radio 9,45 en vez de 9,7", {"R_G": 9.45}, "git 7be880c (28/11)"),
     ("R05", "Cuello de radio 9,0 en vez de 8,6", {"R_CU": 9.0}, "git 7be880c (28/11)"),
     ("R06", "Garaje de 2,6 m en vez de 3,5", {"GAR_W": 2.6}, "git edd371c (28/11)"),

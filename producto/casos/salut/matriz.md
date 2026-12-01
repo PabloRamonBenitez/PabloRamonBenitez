@@ -84,18 +84,18 @@ Estaban contrastadas y alguna medida de su zona ha cambiado desde entonces.
 
 | Zona | Foto | Estado guardado | Medida que cambió (antes → ahora) |
 |---|---|---|---|
-| Z02 | C01 | OK | C03 Radio de la visera: 12.9 → 12.18; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.38824; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.03 |
-| Z02 | C02 | OK | C03 Radio de la visera: 12.9 → 12.18; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.38824; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.03 |
-| Z02 | C03 | OK | C03 Radio de la visera: 12.9 → 12.18; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.38824; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.03 |
-| Z02 | C04 | OK | C03 Radio de la visera: 12.9 → 12.18; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.38824; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.03 |
-| Z02 | C05 | ≈ | C03 Radio de la visera: 12.9 → 12.18; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.38824; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.03 |
-| Z02 | C09 | ≈ | C03 Radio de la visera: 12.9 → 12.18; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.38824; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.03 |
-| Z02 | C10 | ≈ | C03 Radio de la visera: 12.9 → 12.18; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.38824; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.03 |
-| Z02 | C12 | ≈ | C03 Radio de la visera: 12.9 → 12.18; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.38824; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.03 |
-| Z02 | C17 | ≈ | C03 Radio de la visera: 12.9 → 12.18; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.38824; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.03 |
-| Z02 | C21 | ≈ | C03 Radio de la visera: 12.9 → 12.18; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.38824; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.03 |
-| Z02 | C24 | ≈ | C03 Radio de la visera: 12.9 → 12.18; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.38824; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.03 |
-| Z02 | C28 | OK | C03 Radio de la visera: 12.9 → 12.18; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.38824; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.03 |
+| Z02 | C01 | OK | C03 Radio de la visera: 12.9 → 12.23; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.39804; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.08 |
+| Z02 | C02 | OK | C03 Radio de la visera: 12.9 → 12.23; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.39804; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.08 |
+| Z02 | C03 | OK | C03 Radio de la visera: 12.9 → 12.23; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.39804; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.08 |
+| Z02 | C04 | OK | C03 Radio de la visera: 12.9 → 12.23; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.39804; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.08 |
+| Z02 | C05 | ≈ | C03 Radio de la visera: 12.9 → 12.23; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.39804; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.08 |
+| Z02 | C09 | ≈ | C03 Radio de la visera: 12.9 → 12.23; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.39804; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.08 |
+| Z02 | C10 | ≈ | C03 Radio de la visera: 12.9 → 12.23; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.39804; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.08 |
+| Z02 | C12 | ≈ | C03 Radio de la visera: 12.9 → 12.23; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.39804; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.08 |
+| Z02 | C17 | ≈ | C03 Radio de la visera: 12.9 → 12.23; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.39804; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.08 |
+| Z02 | C21 | ≈ | C03 Radio de la visera: 12.9 → 12.23; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.39804; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.08 |
+| Z02 | C24 | ≈ | C03 Radio de la visera: 12.9 → 12.23; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.39804; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.08 |
+| Z02 | C28 | OK | C03 Radio de la visera: 12.9 → 12.23; C23 Proporción visera / remate (diámet: 2.5294117647058827 → 2.39804; C24 Vuelo de la visera fuera del tambo: 1.75 → 1.08 |
 | Z03 | C01 | ≈ | C04 Radio de la banda acristalada (esc: 9.45 → 9.7 |
 | Z03 | C02 | ≈ | C04 Radio de la banda acristalada (esc: 9.45 → 9.7 |
 | Z03 | C03 | OK | C04 Radio de la banda acristalada (esc: 9.45 → 9.7 |

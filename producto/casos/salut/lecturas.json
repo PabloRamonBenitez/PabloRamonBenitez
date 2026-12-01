@@ -79,9 +79,21 @@
    "base": "escala_modelo"
   },
   {
+   "id": "C03-L3",
+   "cota": "C03",
+   "valor": 12.620000000000001,
+   "evidencias": [
+    "F01"
+   ],
+   "etiqueta": "F01 (cámara calibrada)",
+   "metodo": "cámara calibrada",
+   "base": "escala_modelo",
+   "propia": true
+  },
+  {
    "id": "C04-L1",
    "cota": "C04",
-   "valor": 9.85039156626506,
+   "valor": 9.890828313253012,
    "evidencias": [
     "F09"
    ],
@@ -92,7 +104,7 @@
   {
    "id": "C04-L2",
    "cota": "C04",
-   "valor": 9.529349263921484,
+   "valor": 9.568468103264347,
    "evidencias": [
     "F02"
    ],
@@ -103,7 +115,7 @@
   {
    "id": "C04-L3",
    "cota": "C04",
-   "valor": 9.704105344694035,
+   "valor": 9.743941573531039,
    "evidencias": [
     "Alamy"
    ],
@@ -147,7 +159,7 @@
   {
    "id": "C06-L2",
    "cota": "C06",
-   "valor": 4.8999999999999995,
+   "valor": 4.95,
    "evidencias": [
     "dron"
    ],
@@ -632,7 +644,7 @@
   {
    "id": "C24-L1",
    "cota": "C24",
-   "valor": 1.0513253012048178,
+   "valor": 1.1112650602409655,
    "evidencias": [
     "F09"
    ],
@@ -643,7 +655,7 @@
   {
    "id": "C24-L2",
    "cota": "C24",
-   "valor": 1.3170322167697837,
+   "valor": 1.3780627266908443,
    "evidencias": [
     "F02"
    ],

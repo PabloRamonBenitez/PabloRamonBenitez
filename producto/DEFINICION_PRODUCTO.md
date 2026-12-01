@@ -65,6 +65,13 @@ Entorno de trabajo: 4 núcleos, sin tarjeta gráfica, con un proxy que solo deja
 - **No funciona:** contar plantas. Acertaba 6 de 6 en las fotos de desarrollo y un 27 % en fotos nuevas. El método por bandas se rechazó. B1, el reentrenamiento v2 y los datos sintéticos no mejoraron las medidas.
 - **Pendiente:** que las lecturas salgan solas foto a foto y alimenten la regla sin intervención humana.
 
+**El algoritmo entrenado (SegFormer-B0 sobre CMP Facade):**
+- **Pesos:** `producto/modelos/segformer_b0_cmp/` (15 MB, ya en el repositorio) y publicados en <https://huggingface.co/PabloRamon/segformer-b0-fachadas-cmp> (público, comprobado hoy). Es idéntico a `entrenamiento/ckpt/mejor/`. Tarjeta: `modelos/TARJETA_MODELO.md`.
+- **Uso:** `python3 producto/medir_fachada.py foto.jpg [--planta-m 3.1] [--json salida.json] [--mascara m.png]`. De una foto de fachada saca máscaras de ventana, balcón, puerta, comisa, etc. y medidas de proporción (plantas, paso, ritmo de huecos); con una referencia conocida salen metros.
+- **Cómo se entrenó y cómo se mide:** `producto/entrenamiento/` (`entrenar.py`, `evaluar*.py`, curvas y registros). Reparto de datos fijo: 506 entrenamiento, 40 validación, 60 prueba.
+- **Otros modelos entrenados, que NO sustituyen al anterior:** B1 (`entrenamiento/ckpt_b1/`), v2 (`ckpt_v2/`) y el sintético (`ckpt_syn/`). Segmentan algo mejor CMP pero miden peor el Salut.
+- **Límites:** entrada a 384 px; entrenado con fotos rectificadas de fachadas europeas; las bandas continuas de ventanas se funden y contar plantas no generaliza.
+
 ### 4. Interfaz
 - **Existe:** un visor de STL básico (`producto/herramientas/visor_stl.html`, 13 KB; menciona «Medir» pero no he comprobado qué mide ni cómo).
 - **No hay:** comparar el modelo con las fotos, señalar una foto para pedir un cambio, ni medir con la escala validada. La interfaz de «dos clics» se descartó.

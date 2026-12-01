@@ -190,3 +190,66 @@ def flickr_etiquetas(tags, idioma=""):
                         titulo=(x.get("title") or "") + " | tags: " + (x.get("tags") or "")[:200], autor=x.get("author", "")[:120],
                         licencia="Flickr (ver página)", anio=int(a.group(0)) if a else None, consulta="flickr:" + ",".join(tags), idioma=idioma))
     return out
+
+
+# ------------------------------------------------------------------ Artículos: imágenes de páginas que HABLAN del edificio (sin buscador)
+# Motivo (30/11/2026): las fotos que aportan información distinta (maquetas del proyecto, perspectivas, aéreas del remate, traseras)
+# no están en Flickr ni en Commons sino en artículos de historia de la arquitectura. Ningún buscador web responde sin clave desde
+# un servidor, pero las Wikipedias del edificio enlazan esas fuentes. Se sigue un salto más a enlaces que nombran el edificio.
+NO_PAGINA = ("geohack", "maps.google", "openstreetmap.org", "yandex.ru/maps", "booking.com", "web.archive.org", "facebook.com", "instagram.com",
+             "twitter.com", "x.com/", "youtube.com", "google.com/search", "wikipedia.org", "wikimedia.org", "wikidata.org")
+NAVEGADOR = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"}
+
+
+def enlaces_wikipedia(qid):
+    e = _get(f"https://www.wikidata.org/wiki/Special:EntityData/{qid}.json").json()["entities"][qid].get("sitelinks", {})
+    urls = set()
+    for k, v in e.items():
+        if not k.endswith("wiki") or k == "commonswiki": continue
+        api = f"https://{k[:-4].replace('_', '-')}.wikipedia.org/w/api.php"
+        try: r = _get(api, params=dict(action="query", format="json", titles=v["title"], prop="extlinks", ellimit=500)).json()
+        except Exception: continue
+        for p in r.get("query", {}).get("pages", {}).values():
+            urls |= {l["*"] for l in p.get("extlinks", [])}
+    return sorted(u for u in urls if u.startswith("http") and not any(b in u for b in NO_PAGINA))
+
+
+def _imagenes_html(url, html):
+    urls = set(re.findall(r'(?:src|data-src|data-lazy-src|data-original|content|href)=["\']([^"\']+\.(?:jpe?g|png|webp)(?:\?[^"\']*)?)["\']', html, re.I))
+    for s in re.findall(r'srcset=["\']([^"\']+)["\']', html): urls |= {x.strip().split(" ")[0] for x in s.split(",") if x.strip()}
+    return {urllib.parse.urljoin(url, u.replace("&amp;", "&")) for u in urls if not re.search(r"logo|icon|avatar|sprite|favicon|banner", u, re.I)}
+
+
+def articulos(semillas, claves, saltos=1, max_paginas=40):
+    """Devuelve candidatos (fuente=articulo) con la imagen YA descargada en `_bytes` (las webs no siempre dejan volver a pedirla)."""
+    vistas, cola, out = set(), [(u, 0) for u in semillas], []
+    while cola and len(vistas) < max_paginas:
+        url, d = cola.pop(0)
+        if url in vistas: continue
+        vistas.add(url)
+        try: r = S.get(url, timeout=40, headers=NAVEGADOR); r.raise_for_status()
+        except Exception as e: FALLOS.append((url.split("/")[2], f"articulo: {str(e)[:80]}")); continue
+        ct = r.headers.get("content-type", "")
+        if "pdf" in ct or url.lower().endswith(".pdf"):
+            try:
+                import fitz
+                doc = fitz.open(stream=r.content, filetype="pdf")
+                for pg in doc:
+                    for im in pg.get_images(full=True):
+                        x = doc.extract_image(im[0]); out.append(cand(fuente="articulo", url_imagen=f"{url}#p{pg.number + 1}-{im[0]}", pagina=url,
+                                                                       titulo=f"PDF p. {pg.number + 1}", licencia="ver página", consulta="articulo", _bytes=x["image"]))
+            except Exception as e: FALLOS.append((url.split("/")[2], f"pdf: {str(e)[:80]}"))
+            continue
+        html = r.text; titulo = (re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S) or [None, ""])[1].strip()[:120]
+        nombra = any(k in html.lower() for k in claves)
+        if not nombra: continue
+        for u in _imagenes_html(url, html):
+            try: b = S.get(u, timeout=30, headers=NAVEGADOR).content
+            except Exception: continue
+            out.append(cand(fuente="articulo", url_imagen=u, pagina=url, titulo=titulo, licencia="ver página", consulta="articulo", _bytes=b)); time.sleep(0.15)
+        if d < saltos:   # un salto: enlaces cuyo texto o URL nombra el edificio
+            for href, txt in re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', html, re.I | re.S):
+                h = urllib.parse.urljoin(url, href)
+                if h.startswith("http") and not any(b in h for b in NO_PAGINA) and any(k in (urllib.parse.unquote(h) + " " + txt).lower() for k in claves):
+                    cola.append((h.split("#")[0], d + 1))
+    return out

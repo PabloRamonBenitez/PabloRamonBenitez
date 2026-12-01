@@ -15,7 +15,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 IDIOMAS_PAIS = {"ua": ["uk", "ru", "en"], "ru": ["ru", "en"], "by": ["be", "ru", "en"], "es": ["es", "en"], "fr": ["fr", "en"], "de": ["de", "en"], "it": ["it", "en"], "pl": ["pl", "en"]}
 EXTRA = {"uk": ["фото", "архітектура", "історія"], "ru": ["фото", "архитектура", "1980-е"], "en": ["photo", "architecture", "brutalism", "soviet modernism"],
          "es": ["foto", "arquitectura"]}
-PESO_FUENTE = {"pastvu": 1.0, "commons": 0.9, "openverse": 0.8, "flickr": 0.8, "web": 0.55}
+PESO_FUENTE = {"articulo": 0.9, "pastvu": 1.0, "commons": 0.9, "openverse": 0.8, "flickr": 0.8, "web": 0.55}
+PESO_TIPO = {"archivo_bn": 0.8, "maqueta": 1.0, "aerea": 1.0, "cenital": 1.0, "lateral_trasera": 1.0, "obra": 0.9, "plano_dibujo": 0.9, "frontal_calle": 0.8, "detalle": 0.5, "interior": 0.3}
 PESO_TRIAJE = {"fachada": 1.0, "aerea": 0.9, "plano_dibujo": 0.8, "detalle": 0.55, "maqueta_render": 0.5, "mapa_satelite": 0.35, "irrelevante": 0.0}
 
 
@@ -64,6 +65,11 @@ class Agente:
         self.nota(f"[identidad] {c['nombre']} → Wikidata {qid}, ({self.lat:.5f}, {self.lon:.5f}), país {pais}, año {anio}")
         self.nota(f"[criterio 1: idiomas] {idi} (país + época); nombres: {json.dumps(self.nombres, ensure_ascii=False)}; arquitectos: {self.arq}")
 
+    def claves(self):
+        import re
+        k = {t.lower() for l in self.nombres.values() for v in l for t in re.findall(r"\w+", v) if len(t) >= 5 and t.lower() not in F.GENERICAS}
+        return sorted(k | {t.lower() for t in self.cfg.get("claves_titulo", [])})
+
     def etiquetas_flickr(self):
         """Etiquetas de Flickr: cada palabra propia del nombre (todas las transliteraciones) con la ciudad, y pegada a «hotel»/«готель»…"""
         import re
@@ -88,6 +94,7 @@ class Agente:
         p = ["commons_categoria", "commons_cerca", "commons_busca", "openverse"]
         exurss = self.osm and any(k in self.osm.get("display_name", "") for k in ("Україна", "Россия", "Беларусь", "Ukraine"))
         if exurss or self.cfg.get("historico", True): p.insert(0, "pastvu")
+        p.append("articulos")   # añadido 30/11: fuente de las imágenes con información distinta
         p.append("flickr")      # añadido tras la prueba: el canal público de Flickr sí tenía el Salyut
         if self.cfg.get("web", True): p.append("web")
         self.nota(f"[criterio 2: fuentes] {p}  (PastVu {'sí' if 'pastvu' in p else 'no'}: ex-URSS/histórico; web: {'sí' if 'web' in p else 'no'})")
@@ -98,7 +105,12 @@ class Agente:
         for c in lst:
             if not c.get("url_imagen"): continue
             k = hashlib.md5(c["url_imagen"].encode()).hexdigest()[:16]
-            if k not in self.cands: c["id"] = k; c["idioma"] = c.get("idioma") or l; self.cands[k] = c; nuevos += 1
+            if k not in self.cands:
+                if c.get("_bytes"):   # artículos: la imagen ya viene descargada; se guarda ya la miniatura (la caché es JSON)
+                    try: im = Image.open(io.BytesIO(c.pop("_bytes"))).convert("RGB"); assert min(im.size) >= 180
+                    except Exception: continue
+                    c["ancho"], c["alto"] = im.size; im.thumbnail((640, 640)); im.save(f"{self.out}/min/{k}.jpg", quality=90)
+                c["id"] = k; c["idioma"] = c.get("idioma") or l; self.cands[k] = c; nuevos += 1
         return nuevos
 
     def buscar(self):
@@ -113,6 +125,12 @@ class Agente:
         if "flickr" in plan:
             for tags in self.etiquetas_flickr():
                 seguro("flickr " + ",".join(tags), F.flickr_etiquetas, tags); time.sleep(1)
+        if "articulos" in plan:   # imágenes de artículos que hablan del edificio (maquetas, perspectivas, aéreas, traseras)
+            semillas = list(self.cfg.get("paginas_semilla", []))
+            try: semillas += F.enlaces_wikipedia(self.wd["qid"]) if self.wd.get("qid") else []
+            except Exception as e: self.nota(f"    ! enlaces de Wikipedia: {e}")
+            self.nota(f"  [articulos] {len(semillas)} páginas semilla (Wikipedias del edificio + config)")
+            seguro("articulos", F.articulos, list(dict.fromkeys(semillas)), self.claves(), 1, int(self.cfg.get("max_paginas", 40)))
         for ronda in (1, 2):
             orden = self.idiomas if ronda == 1 else sorted(self.idiomas, key=lambda l: -(self.rend_idioma[l] + 1) / (self.cons_idioma[l] + 1))
             for l in orden:
@@ -134,12 +152,16 @@ class Agente:
     def miniaturas(self, maxn=400):
         import triaje as T, torch
         self.T = T; ok = 0
-        for k, c in list(self.cands.items())[:maxn * 2]:
+        prio = {"articulo": 0, "pastvu": 1, "commons": 2, "flickr": 3}
+        orden = sorted(self.cands.items(), key=lambda kv: (prio.get(kv[1]["fuente"].split(":")[0], 4), 0 if kv[1].get("consulta", "").startswith("categoría") else 1))
+        for k, c in orden[:maxn * 2]:
             if ok >= maxn: break
             url = c.get("url_miniatura") or c["url_imagen"]
             try:
                 if os.path.exists(f"{self.out}/min/{k}.jpg"): im = Image.open(f"{self.out}/min/{k}.jpg").convert("RGB")   # relanzamiento
+                elif c.get("_bytes"): im = Image.open(io.BytesIO(c["_bytes"])).convert("RGB")
                 else: r = F._get(url, intentos=3); im = Image.open(io.BytesIO(r.content)).convert("RGB")
+                if min(im.size) < 180: c["error"] = "imagen pequeña"; continue
             except Exception as e:
                 c["error"] = f"descarga: {type(e).__name__}: {str(e)[:80]}"; continue
             im.thumbnail((640, 640)); im.save(f"{self.out}/min/{k}.jpg", quality=88); c["min"] = f"min/{k}.jpg"; ok += 1
@@ -149,6 +171,7 @@ class Agente:
                 f = T._vec(M["m"].get_image_features(**M["p"](images=im, return_tensors="pt"))); f = (f / f.norm(dim=-1, keepdim=True))[0].numpy()
             c["_emb"] = f; tr = T.clasifica(im); c["triaje"] = tr["clase"]; c["triaje_prob"] = tr["prob"]
         self.nota(f"[miniaturas] {ok} descargadas de {len(self.cands)} candidatas")
+        self.tipo_informacion()
         # sonda del triaje si existe (mejor en fachadas)
         try:
             import joblib; sonda = joblib.load(os.path.join(AQUI, "..", "triaje", "sonda_triaje.joblib"))
@@ -167,6 +190,34 @@ class Agente:
                     (b if pa >= pb else a)["duplicado_de"] = (a if pa >= pb else b)["id"]; dup += 1
         self.nota(f"[duplicados] {dup} marcados (similitud CLIP > 0,95)")
 
+    # ---------------- tipo de información que aporta cada imagen
+    TIPOS = {"frontal_calle": ["a street-level photo of the main facade of a building", "a photo of a building taken from the street in front of it"],
+             "lateral_trasera": ["a photo of the back or side of a building with a service yard, annex or courtyard", "a photo of the rear of a building with low annex buildings"],
+             "aerea": ["an aerial photo looking down at a building and its roof from a high viewpoint", "a drone photo of a building roof and its surroundings"],
+             "cenital": ["a satellite or top-down view of a building roof", "an orthophoto of a city block seen from directly above"],
+             "maqueta": ["a photo of a small architectural scale model made of cardboard or plaster, seen from above on a table",
+                         "a miniature architectural model of a building complex with tiny trees and cars"],
+             # sin esta clase, las fotos antiguas en blanco y negro salían como «maqueta» (14 falsas de 41 en la lámina del Salut)
+             "archivo_bn": ["an old black and white archival photograph of a real building in a city street", "a vintage monochrome photo of a real building with cars and people"],
+             "plano_dibujo": ["an architectural drawing, perspective sketch, plan or section", "a technical drawing of a building"],
+             "obra": ["a building under construction with scaffolding or a bare concrete frame", "a construction site of a building"],
+             "detalle": ["a close-up detail of part of a facade", "a close-up of windows, balconies or concrete elements"],
+             "interior": ["an interior photo of a room, hall or staircase", "a hotel lobby or restaurant interior"]}
+
+    def tipo_informacion(self):
+        """Clasificación sin entrenar (CLIP) del TIPO de información: lo que el medidor puede sacar de cada imagen es distinto
+        (maqueta → proporciones y remate; aérea/cenital → planta y cubierta; lateral/trasera → núcleo y alas; obra → estructura y plantas)."""
+        import torch
+        M = self.T._modelo(); txt = [t for v in self.TIPOS.values() for t in v]
+        with torch.no_grad():
+            e = self.T._vec(M["m"].get_text_features(**M["p"](text=txt, return_tensors="pt", padding=True))); e = (e / e.norm(dim=-1, keepdim=True)).numpy()
+        for c in self.cands.values():
+            if "_emb" not in c: continue
+            s = 100 * e @ c["_emb"]; k = 0; por = {}
+            for t, v in self.TIPOS.items(): por[t] = float(s[k:k + len(v)].max()); k += len(v)
+            c["tipo_info"] = max(por, key=por.get)
+        self.nota(f"[tipo de información] {dict(collections.Counter(c.get('tipo_info') for c in self.cands.values() if '_emb' in c))}")
+
     # ---------------- pertinencia: ¿la foto es DEL edificio?
     def pertinencia(self):
         """Añadido tras la primera ejecución del Salut: el radio de 400 m de Commons trae el barrio entero (Lavra, monumentos, actos)
@@ -179,11 +230,23 @@ class Agente:
         # anclas seguras: categoría de Commons del edificio y PastVu (situada a < 300 m) con el nombre en el título.
         # Un título con el nombre NO basta: en el crematorio «memory» metió 18 fotos de actos oficiales (2.ª iteración).
         anclas = [c for c in con if c.get("consulta", "").startswith("categoría") or (c["fuente"] == "pastvu" and titulo(c))]
+        # coherencia: un ancla que no se parece a NINGUNA otra ancla (máx. < 0,78) no es del edificio aunque lo diga el título
+        # (Salut: «aficionados junto al hotel», 1981, solo se ve un autobús; panorámica de Panoramio en la categoría con el hotel diminuto)
+        if len(anclas) > 3:
+            X = np.stack([c["_emb"] for c in anclas]); S_ = X @ X.T; np.fill_diagonal(S_, 0)
+            fuera = [c for c, m in zip(anclas, S_.max(1)) if m < 0.78]; anclas = [c for c in anclas if c not in fuera]
+            self.nota(f"  [pertinencia] {len(fuera)} anclas descartadas por no parecerse a las demás: {[ (c.get('titulo') or '')[:40] for c in fuera]}")
         A = np.stack([c["_emb"] for c in anclas]) if anclas else None
+        if A is not None:   # una expansión: lo muy parecido a las anclas pasa a ser ancla (así entran maquetas y dibujos del propio edificio)
+            extra = [c for c in con if c not in anclas and float((A @ c["_emb"]).max()) > 0.84]
+            anclas += extra; A = np.stack([c["_emb"] for c in anclas]); self.nota(f"  [pertinencia] {len(extra)} anclas añadidas por parecido > 0,84")
         for c in con:
             if c in anclas: c["pertinencia"], c["sim_anclas"] = 1.0, 1.0; continue
             sim = float(max((A @ c["_emb"]).max() if A is not None else 0, 0)); c["sim_anclas"] = round(sim, 3)
-            if titulo(c): c["pertinencia"] = 1.0 if sim > 0.72 else (0.5 if sim > 0.62 else 0.15)
+            grande = max(c.get("ancho") or 0, c.get("alto") or 0) >= 600
+            if c["fuente"] == "articulo" and titulo(c) and grande:   # imagen propia de una página dedicada (las maquetas se parecen menos: ≈0,76–0,80);
+                c["pertinencia"] = 1.0 if sim > 0.75 else (0.5 if sim > 0.68 else 0.1)   # las miniaturas < 600 px suelen ser «relacionados»
+            elif titulo(c): c["pertinencia"] = 1.0 if sim > 0.80 else (0.5 if sim > 0.68 else 0.15)   # el título/etiqueta ya NO basta
             else: c["pertinencia"] = 1.0 if sim > 0.80 else (0.5 if sim > 0.72 else 0.1)
         self.nota(f"[pertinencia] claves de título {sorted(claves)}; {len(anclas)} anclas seguras; pertinencia: {dict(collections.Counter(c['pertinencia'] for c in con))}")
 
@@ -191,7 +254,10 @@ class Agente:
     def puntua(self):
         era = self.cfg.get("epoca_objetivo")      # p. ej. [1980, 1990]
         sectores = collections.Counter(); ord_ = []
-        val = [c for c in self.cands.values() if "_emb" in c and not c.get("duplicado_de") and c.get("triaje") != "irrelevante"]
+        todas = [c for c in self.cands.values() if "_emb" in c and not c.get("duplicado_de") and c.get("triaje") != "irrelevante"]
+        # SOLO pertinencia alta entra en la lista (antes competían todas y se colaban fotos ajenas: autobús, parque, otros edificios)
+        val = [c for c in todas if c.get("pertinencia", 1.0) >= 1.0]
+        self.dudosas = [c for c in todas if 0.5 <= c.get("pertinencia", 1.0) < 1.0]
         for c in val:
             if c.get("lat") and c.get("lon"):
                 d = math.dist((c["lat"], c["lon"] * math.cos(math.radians(self.lat))), (self.lat, self.lon * math.cos(math.radians(self.lat)))) * 111000
@@ -202,20 +268,26 @@ class Agente:
         # parecido <= 0,75 → sin penalización; 0,95 → ×0,1. Solo cuentan como «ya elegidas» las fotos pertinentes (>= 0,5).
         div = self.cfg.get("diversidad_imagen", True)
         E = np.stack([c["_emb"] for c in val]) if val else np.zeros((0, 512)); maxsim = np.zeros(len(val)); idx = {id(c): i for i, c in enumerate(val)}
+        tipos_elegidos = collections.Counter()
         def s(c):
             px = (c.get("ancho") or 600) * (c.get("alto") or 400); util = min(1.0, math.sqrt(px) / 1500) * 0.6 + 0.4
             ep = 1.0 if not era or not c.get("anio") else (1.0 if era[0] <= c["anio"] <= era[1] else max(0.4, 1 - abs(c["anio"] - (era[0] + era[1]) / 2) / 60))
             nov = 1.0 if c.get("sector") is None else 1.0 / (1 + sectores[c["sector"]])
             ms = float(maxsim[idx[id(c)]]); nvi = float(np.clip((0.95 - ms) / 0.20, 0.1, 1.0)) if div else 1.0
+            # información nueva: cada imagen ya elegida del mismo TIPO (y zona, si se sabe) resta valor; los tipos escasos pesan más
+            ti = c.get("tipo_info"); nti = 1.0 / (1 + tipos_elegidos[(ti, c.get("sector"))] + 0.5 * tipos_elegidos[ti]) if div else 1.0
+            nvi *= PESO_TIPO.get(ti, 0.7) * (0.3 + 0.7 * nti)
             nec = 1.0 + 0.5 * any(c.get("triaje") in n.get("vistas", []) for n in self.cfg.get("necesidades", []))
             fu = PESO_FUENTE.get(c["fuente"].split(":")[0], 0.6)
             per = c.get("pertinencia", 1.0)
-            return per * PESO_TRIAJE.get(c.get("triaje"), 0.5) * util * ep * (0.5 + 0.5 * nov) * nvi * nec * fu * lic_peso(c.get("licencia")), dict(pertinencia=per, util=round(util, 2), epoca=round(ep, 2), novedad=round(nov, 2), novedad_imagen=round(nvi, 2), parecido_max=round(ms, 3), necesidad=nec, fuente=fu)
+            pt = 1.0 if c.get("tipo_info") in ("maqueta", "plano_dibujo", "aerea", "cenital", "obra") else PESO_TRIAJE.get(c.get("triaje"), 0.5)
+            return per * pt * util * ep * (0.5 + 0.5 * nov) * nvi * nec * fu * lic_peso(c.get("licencia")), dict(pertinencia=per, util=round(util, 2), epoca=round(ep, 2), novedad=round(nov, 2), novedad_imagen=round(nvi, 2), parecido_max=round(ms, 3), necesidad=nec, fuente=fu)
         pend = list(val)
         while pend:
             pend.sort(key=lambda c: -s(c)[0]); c = pend.pop(0); c["puntos"], c["desglose"] = s(c); c["puntos"] = round(c["puntos"], 4)
             if c.get("sector") is not None: sectores[c["sector"]] += 1
-            if c.get("pertinencia", 1.0) >= 0.5: maxsim = np.maximum(maxsim, E @ c["_emb"])
+            if c.get("pertinencia", 1.0) >= 0.5:
+                maxsim = np.maximum(maxsim, E @ c["_emb"]); tipos_elegidos[(c.get("tipo_info"), c.get("sector"))] += 1; tipos_elegidos[c.get("tipo_info")] += 1
             ord_.append(c)
         self.orden = ord_
         self.vistas = self.cuenta_vistas()
@@ -241,10 +313,13 @@ class Agente:
                        candidatas=len(self.cands), con_miniatura=sum(1 for c in self.cands.values() if "min" in c),
                        utiles_ordenadas=len(self.orden), por_fuente=dict(collections.Counter(c["fuente"].split(":")[0] for c in self.orden)),
                        por_triaje=dict(collections.Counter(c.get("triaje") for c in self.orden)),
+                       tipo_info_top40=dict(collections.Counter(c.get("tipo_info") for c in self.orden[:40])),
+                       tipo_info_pertinentes=dict(collections.Counter(c.get("tipo_info") for c in self.orden if c.get("pertinencia", 0) >= 1)),
                        vistas=getattr(self, "vistas", {}),
                        por_pertinencia=dict(collections.Counter(str(c.get("pertinencia")) for c in self.orden)),
                        por_idioma_rendimiento={l: [self.rend_idioma[l], self.cons_idioma[l]] for l in self.idiomas},
-                       top20=[dict(puntos=c["puntos"], pertinencia=c.get("pertinencia"), titulo=(c.get("titulo") or "")[:80], fuente=c["fuente"], triaje=c.get("triaje"), anio=c.get("anio"), sector=c.get("sector"), pagina=c.get("pagina"), licencia=c.get("licencia")) for c in self.orden[:20]],
+                       top20=[dict(puntos=c["puntos"], pertinencia=c.get("pertinencia"), tipo_info=c.get("tipo_info"), titulo=(c.get("titulo") or "")[:80], fuente=c["fuente"], triaje=c.get("triaje"), anio=c.get("anio"), sector=c.get("sector"), pagina=c.get("pagina"), licencia=c.get("licencia")) for c in self.orden[:20]],
+                       dudosas_aparte=len(getattr(self, "dudosas", [])),
                        revision_manual=self.cfg.get("revision_manual", []),
                        resultados_por_fuente_brutos=dict(self.por_consulta), web=F.WEB_STATS, hosts_bloqueados=F.BLOQUEADOS,
                        fallos=collections.Counter(h for h, _ in F.FALLOS), sectores=dict(collections.Counter(c.get("sector") for c in self.orden)),

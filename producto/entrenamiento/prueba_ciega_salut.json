@@ -1,0 +1,617 @@
+[
+ {
+  "foto": "N01.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal cercano desde la calle (contrapicado)",
+  "v1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N02.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, lejano desde la avenida",
+  "v1": {
+   "plantas": 3,
+   "paso": 43.0,
+   "irregularidad_pct": 1.1
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N03.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, lejano al fondo de una calle",
+  "v1": {
+   "plantas": 0,
+   "paso": null,
+   "irregularidad_pct": null
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N04.jpg",
+  "tipo": "parcial",
+  "nota": "barril parcial, contrapicado oblicuo muy cercano",
+  "v1": {
+   "plantas": 0,
+   "paso": null,
+   "irregularidad_pct": null
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N05.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal cercano",
+  "v1": {
+   "plantas": 6,
+   "paso": 53.4,
+   "irregularidad_pct": 2.2
+  },
+  "b1": {
+   "plantas": 3,
+   "paso": 229.5,
+   "irregularidad_pct": 2.8
+  }
+ },
+ {
+  "foto": "N06.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal de noche",
+  "v1": {
+   "plantas": 3,
+   "paso": 299.0,
+   "irregularidad_pct": 1.4
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N08.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal desde la plaza (B/N)",
+  "v1": {
+   "plantas": 3,
+   "paso": 54.5,
+   "irregularidad_pct": 1.3
+  },
+  "b1": {
+   "plantas": 6,
+   "paso": 39.91,
+   "irregularidad_pct": 2.2
+  }
+ },
+ {
+  "foto": "N09.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, oblicuo al atardecer",
+  "v1": {
+   "plantas": 6,
+   "paso": 40.83,
+   "irregularidad_pct": 3.3
+  },
+  "b1": {
+   "plantas": 3,
+   "paso": 78.5,
+   "irregularidad_pct": 2.7
+  }
+ },
+ {
+  "foto": "N10.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, contrapicado con árboles delante",
+  "v1": {
+   "plantas": 4,
+   "paso": 54.7,
+   "irregularidad_pct": 1.9
+  },
+  "b1": {
+   "plantas": 4,
+   "paso": 54.9,
+   "irregularidad_pct": 1.5
+  }
+ },
+ {
+  "foto": "N11.jpg",
+  "tipo": "parcial",
+  "nota": "barril parcial, oblicuo cercano",
+  "v1": {
+   "plantas": 3,
+   "paso": 74.5,
+   "irregularidad_pct": 0.3
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N12.jpg",
+  "tipo": "parcial",
+  "nota": "barril parcial (plantas altas y remate), oblicuo",
+  "v1": {
+   "plantas": 4,
+   "paso": 49.4,
+   "irregularidad_pct": 0.5
+  },
+  "b1": {
+   "plantas": 4,
+   "paso": 60.9,
+   "irregularidad_pct": 6.3
+  }
+ },
+ {
+  "foto": "N13.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal desde abajo con la base",
+  "v1": {
+   "plantas": 6,
+   "paso": 59.46,
+   "irregularidad_pct": 1.9
+  },
+  "b1": {
+   "plantas": 7,
+   "paso": 60.43,
+   "irregularidad_pct": 4.0
+  }
+ },
+ {
+  "foto": "N15.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal cercano contrapicado",
+  "v1": {
+   "plantas": 3,
+   "paso": 86.5,
+   "irregularidad_pct": 0.8
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N16.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, oblicuo medio con árboles",
+  "v1": {
+   "plantas": 6,
+   "paso": 35.46,
+   "irregularidad_pct": 3.2
+  },
+  "b1": {
+   "plantas": 7,
+   "paso": 35.93,
+   "irregularidad_pct": 2.9
+  }
+ },
+ {
+  "foto": "N17.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal medio (calle)",
+  "v1": {
+   "plantas": 5,
+   "paso": 42.1,
+   "irregularidad_pct": 1.7
+  },
+  "b1": {
+   "plantas": 4,
+   "paso": 42.2,
+   "irregularidad_pct": 2.6
+  }
+ },
+ {
+  "foto": "N18.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, contrapicado desde la escalera del metro",
+  "v1": {
+   "plantas": 3,
+   "paso": 235.5,
+   "irregularidad_pct": 5.1
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N19.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, oblicuo medio con persona delante (B/N)",
+  "v1": {
+   "plantas": 6,
+   "paso": 36.66,
+   "irregularidad_pct": 4.1
+  },
+  "b1": {
+   "plantas": 6,
+   "paso": 36.69,
+   "irregularidad_pct": 1.2
+  }
+ },
+ {
+  "foto": "N20.jpg",
+  "tipo": "excluida: dibujo",
+  "nota": "barril entero, frontal cercano (textura de papel)",
+  "v1": {
+   "plantas": 6,
+   "paso": 34.31,
+   "irregularidad_pct": 3.3
+  },
+  "b1": {
+   "plantas": 7,
+   "paso": 33.96,
+   "irregularidad_pct": 4.7
+  }
+ },
+ {
+  "foto": "N21.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, desde la escalera del metro",
+  "v1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N22.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal desde la plaza",
+  "v1": {
+   "plantas": 6,
+   "paso": 34.8,
+   "irregularidad_pct": 2.9
+  },
+  "b1": {
+   "plantas": 6,
+   "paso": 34.83,
+   "irregularidad_pct": 3.1
+  }
+ },
+ {
+  "foto": "N23.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, oblicuo con árbol",
+  "v1": {
+   "plantas": 3,
+   "paso": 47.0,
+   "irregularidad_pct": 0.0
+  },
+  "b1": {
+   "plantas": 3,
+   "paso": 113.5,
+   "irregularidad_pct": 3.9
+  }
+ },
+ {
+  "foto": "N24.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal desde el aparcamiento (B/N)",
+  "v1": {
+   "plantas": 5,
+   "paso": 44.3,
+   "irregularidad_pct": 3.2
+  },
+  "b1": {
+   "plantas": 6,
+   "paso": 41.49,
+   "irregularidad_pct": 3.2
+  }
+ },
+ {
+  "foto": "N25.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, lejano desde la calle (B/N)",
+  "v1": {
+   "plantas": 0,
+   "paso": null,
+   "irregularidad_pct": null
+  },
+  "b1": {
+   "plantas": 0,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N26.jpg",
+  "tipo": "parcial",
+  "nota": "barril parcial, contrapicado muy cercano",
+  "v1": {
+   "plantas": 4,
+   "paso": 129.6,
+   "irregularidad_pct": 3.5
+  },
+  "b1": {
+   "plantas": 5,
+   "paso": 179.5,
+   "irregularidad_pct": 6.6
+  }
+ },
+ {
+  "foto": "N27.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, contrapicado con la terraza",
+  "v1": {
+   "plantas": 3,
+   "paso": 395.5,
+   "irregularidad_pct": 2.3
+  },
+  "b1": {
+   "plantas": 3,
+   "paso": 379.5,
+   "irregularidad_pct": 0.1
+  }
+ },
+ {
+  "foto": "N28.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, lejano en color",
+  "v1": {
+   "plantas": 3,
+   "paso": 62.5,
+   "irregularidad_pct": 0.4
+  },
+  "b1": {
+   "plantas": 3,
+   "paso": 95.5,
+   "irregularidad_pct": 3.2
+  }
+ },
+ {
+  "foto": "N29.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, contrapicado desde la escalera del metro",
+  "v1": {
+   "plantas": 3,
+   "paso": 259.5,
+   "irregularidad_pct": 1.9
+  },
+  "b1": {
+   "plantas": 3,
+   "paso": 256.0,
+   "irregularidad_pct": 3.1
+  }
+ },
+ {
+  "foto": "N30.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal medio con la base",
+  "v1": {
+   "plantas": 6,
+   "paso": 45.69,
+   "irregularidad_pct": 3.3
+  },
+  "b1": {
+   "plantas": 5,
+   "paso": 44.8,
+   "irregularidad_pct": 1.3
+  }
+ },
+ {
+  "foto": "N31.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, contrapicado con la escultura",
+  "v1": {
+   "plantas": 0,
+   "paso": null,
+   "irregularidad_pct": null
+  },
+  "b1": {
+   "plantas": 3,
+   "paso": 281.5,
+   "irregularidad_pct": 3.4
+  }
+ },
+ {
+  "foto": "N32.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal medio desde la calle",
+  "v1": {
+   "plantas": 6,
+   "paso": 96.2,
+   "irregularidad_pct": 4.7
+  },
+  "b1": {
+   "plantas": 6,
+   "paso": 45.37,
+   "irregularidad_pct": 3.0
+  }
+ },
+ {
+  "foto": "N33.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, oblicuo lejano con coches",
+  "v1": {
+   "plantas": 6,
+   "paso": 29.49,
+   "irregularidad_pct": 2.3
+  },
+  "b1": {
+   "plantas": 7,
+   "paso": 29.86,
+   "irregularidad_pct": 2.8
+  }
+ },
+ {
+  "foto": "N34.jpg",
+  "tipo": "excluida: construcción",
+  "nota": "barril en construcción (estructura, 1981)",
+  "v1": {
+   "plantas": 3,
+   "paso": 326.5,
+   "irregularidad_pct": 2.1
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N35.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal (1983)",
+  "v1": {
+   "plantas": 0,
+   "paso": null,
+   "irregularidad_pct": null
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N36.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, frontal con simulacro de bomberos (1986)",
+  "v1": {
+   "plantas": 4,
+   "paso": 58.3,
+   "irregularidad_pct": 4.2
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N37.jpg",
+  "tipo": "parcial",
+  "nota": "barril parcial, contrapicado oblicuo",
+  "v1": {
+   "plantas": 0,
+   "paso": null,
+   "irregularidad_pct": null
+  },
+  "b1": {
+   "plantas": 0,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N38.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, oblicuo con cielo (procesado)",
+  "v1": {
+   "plantas": 7,
+   "paso": 46.29,
+   "irregularidad_pct": 4.1
+  },
+  "b1": {
+   "plantas": 3,
+   "paso": 42.5,
+   "irregularidad_pct": 1.7
+  }
+ },
+ {
+  "foto": "N39.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, oblicuo lejano entre edificios",
+  "v1": {
+   "plantas": 7,
+   "paso": 32.14,
+   "irregularidad_pct": 4.7
+  },
+  "b1": {
+   "plantas": 4,
+   "paso": 33.6,
+   "irregularidad_pct": 1.6
+  }
+ },
+ {
+  "foto": "N40.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, oblicuo (colores muy procesados)",
+  "v1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  },
+  "b1": {
+   "plantas": 4,
+   "paso": 31.2,
+   "irregularidad_pct": 5.0
+  }
+ },
+ {
+  "foto": "N41.jpg",
+  "tipo": "parcial",
+  "nota": "barril parcial, plantas en primer plano (B/N)",
+  "v1": {
+   "plantas": 4,
+   "paso": 177.6,
+   "irregularidad_pct": 3.4
+  },
+  "b1": {
+   "plantas": 0,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ },
+ {
+  "foto": "N42.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, contrapicado (B/N)",
+  "v1": {
+   "plantas": 3,
+   "paso": 30.0,
+   "irregularidad_pct": 0.0
+  },
+  "b1": {
+   "plantas": 3,
+   "paso": 146.0,
+   "irregularidad_pct": 4.2
+  }
+ },
+ {
+  "foto": "N43.jpg",
+  "tipo": "entero",
+  "nota": "barril entero, contrapicado de noche",
+  "v1": {
+   "plantas": 4,
+   "paso": 178.5,
+   "irregularidad_pct": 2.7
+  },
+  "b1": {
+   "plantas": 2,
+   "paso": null,
+   "irregularidad_pct": null
+  }
+ }
+]

@@ -1,0 +1,140 @@
+{
+ "filas": [
+  {
+   "foto": "N01.jpg",
+   "bandas": 3,
+   "bandas_cadena": 2,
+   "ciclos": 4.88,
+   "ventanas_v1": 2
+  },
+  {
+   "foto": "N03.jpg",
+   "bandas": 5,
+   "bandas_cadena": 7,
+   "ciclos": 7.36,
+   "ventanas_v1": 0
+  },
+  {
+   "foto": "N05.jpg",
+   "bandas": 5,
+   "bandas_cadena": 6,
+   "ciclos": 7.43,
+   "ventanas_v1": 6
+  },
+  {
+   "foto": "N08.jpg",
+   "bandas": 9,
+   "bandas_cadena": 7,
+   "ciclos": 10.56,
+   "ventanas_v1": 3
+  },
+  {
+   "foto": "N09.jpg",
+   "bandas": 4,
+   "bandas_cadena": 4,
+   "ciclos": 5.88,
+   "ventanas_v1": 6
+  },
+  {
+   "foto": "N13.jpg",
+   "bandas": 8,
+   "bandas_cadena": 5,
+   "ciclos": 9.85,
+   "ventanas_v1": 6
+  },
+  {
+   "foto": "N15.jpg",
+   "bandas": 5,
+   "bandas_cadena": 2,
+   "ciclos": 6.63,
+   "ventanas_v1": 3
+  },
+  {
+   "foto": "N16.jpg",
+   "bandas": 8,
+   "bandas_cadena": 5,
+   "ciclos": 10.35,
+   "ventanas_v1": 6
+  },
+  {
+   "foto": "N17.jpg",
+   "bandas": 9,
+   "bandas_cadena": 5,
+   "ciclos": 10.63,
+   "ventanas_v1": 5
+  },
+  {
+   "foto": "N28.jpg",
+   "bandas": 5,
+   "bandas_cadena": 5,
+   "ciclos": 6.93,
+   "ventanas_v1": 3
+  },
+  {
+   "foto": "N29.jpg",
+   "bandas": 2,
+   "bandas_cadena": 1,
+   "ciclos": 4.49,
+   "ventanas_v1": 3
+  },
+  {
+   "foto": "N31.jpg",
+   "bandas": 3,
+   "bandas_cadena": 1,
+   "ciclos": 5.01,
+   "ventanas_v1": 0
+  },
+  {
+   "foto": "N32.jpg",
+   "bandas": 5,
+   "bandas_cadena": 0,
+   "ciclos": 6.51,
+   "ventanas_v1": 6
+  },
+  {
+   "foto": "N33.jpg",
+   "bandas": 7,
+   "bandas_cadena": 7,
+   "ciclos": 8.6,
+   "ventanas_v1": 6
+  },
+  {
+   "foto": "N36.jpg",
+   "bandas": 5,
+   "bandas_cadena": 5,
+   "ciclos": 7.07,
+   "ventanas_v1": 4
+  },
+  {
+   "foto": "N38.jpg",
+   "bandas": 5,
+   "bandas_cadena": 5,
+   "ciclos": 7.49,
+   "ventanas_v1": 7
+  },
+  {
+   "foto": "N42.jpg",
+   "bandas": 4,
+   "bandas_cadena": 0,
+   "ciclos": 6.0,
+   "ventanas_v1": 3
+  }
+ ],
+ "resumen": {
+  "bandas": {
+   "exactas": 0,
+   "pm1": 8,
+   "n": 17
+  },
+  "bandas_cadena": {
+   "exactas": 1,
+   "pm1": 10,
+   "n": 17
+  },
+  "ventanas_v1": {
+   "exactas": 6,
+   "pm1": 8,
+   "n": 17
+  }
+ }
+}

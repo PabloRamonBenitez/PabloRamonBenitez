@@ -31,6 +31,52 @@ Otras fotos con el mismo método: F14 6 plantas (paso 40,5 px); F23 4 plantas (a
 6. No hay triaje: sin él, fotos como F18 o F47 dan una cifra sin sentido.
 7. No se hizo el sintético (2.2) ni el triaje (2.3).
 
+## Asistente de dos clics (30/11/2026)
+Página privada: <https://claude.ai/artifact/4i9kLYCd9ZiXFoAbZW1KRN> (fuente: `asistente/asistente_dos_clics.html`; algoritmo `asistente/dos_clics.py` y `dos_clics.js`, idénticos).
+La persona hace clic en el primer y el último forjado; el programa toma una franja vertical entre los clics, saca el periodo de las bandas por autocorrelación del brillo, cuenta n = distancia / periodo, dibuja y numera cada forjado y, con la altura de planta, da la escala (cm/px) para medir con dos clics más. ±1 manual si hace falta. Las fotos no salen del navegador.
+
+Validación con las lecturas manuales de `revision_20.py` (`asistente/validacion.json`):
+| Foto | Intervalos verdad | Resultado | Robustez (clics desplazados ±4/±8 px en vertical, ±20 px en horizontal) |
+|---|---|---|---|
+| F09 | 5 | 5, paso 40,40 px (manual 40,4) | 75/75 |
+| F01 | 5 | 5, paso 38,26 px (manual 38,26) | 72/75 |
+
+El paso coincide con el manual por construcción (distancia entre clics / n); lo que se prueba es que n sea el correcto. Con clics desviados ±8 px el paso varía ±8 %. La versión JavaScript da los mismos números con el gris que ve la página. Todavía no se ha probado con las fotos nuevas (haría falta que alguien marque los dos clics en cada una).
+
+## Contador de plantas por bandas (30/11/2026): NO funciona en la prueba
+Reparto fijado y subido antes de desarrollar (`entrenamiento/reparto_bandas.json`, 16 desarrollo / 17 prueba). `bandas.py`: localiza el barril con un mapa de energía de bandas horizontales, saca el periodo del perfil de brillo (autocorrelación) y cuenta ciclos (demodulación) con «plantas = ciclos − 2». Variantes probadas en desarrollo: bordes (3/20), franja por periodicidad (3/20), cadena de picos (6/20), demodulación (7/20 exactas, 15/20 a ±1, elegida). Congelada y subida (commit 3fc5b44) antes de evaluar la prueba una sola vez (`entrenamiento/prueba_bandas_resultado.json`):
+
+| Método, 17 fotos de prueba | 6 exactas | ±1 |
+|---|---|---|
+| Bandas (congelada) | **0** | 8 |
+| Bandas, cadena de picos | 1 | 10 |
+| Ventanas (v1) | **6** | 8 |
+
+**Conclusión.** La mejora en desarrollo (7/20) era ruido y ajuste a esas fotos: en la prueba el método nuevo es peor que el de ventanas. Con las 33 fotos nuevas, el medidor de ventanas v1 acierta 9 (3 de las 16 de desarrollo y 6 de las 17 de prueba). **No se adopta el contador por bandas.**
+
+**Lo que sí se ha aprendido:** la localización del barril por energía de bandas funciona bien a ojo (cae sobre el barril en casi todas las fotos) y el perfil de brillo es claramente periódico (el periodo, es decir el paso entre plantas en píxeles, se ve sin ambigüedad). Lo que falla es **dónde empieza y acaba** el barril dentro del perfil: confundir la banda de ojos de buey, el remate o el arranque con una planta más o menos.
+
+**Qué haría falta de verdad:**
+1. Datos etiquetados: marcar a mano la línea de cada forjado en 40–60 fotos (por ejemplo, estas 33 más otras) y entrenar un detector de líneas de forjado; con 16 fotos y reglas a mano no se generaliza.
+2. O, en el producto, que la persona confirme con dos clics el primer y el último forjado; el programa daría el resto (periodo, paso, plantas intermedias), que sí se ve claro.
+
+## PRUEBA CIEGA con fotos nuevas del Salut (30/11/2026): el medidor de plantas NO generaliza
+41 fotos nuevas que trajo el agente buscador (38 Flickr, 3 PastVu), elegidas solo por «se ve el barril», sin medir, ninguna de las 46 de desarrollo (artefacto privado; no están en el repo). Reglas fijadas antes de medir: válidas las marcadas «barril entero» (33); excluidas N34 (construcción) y N20 (dibujo); parciales aparte. Verdad: 6 plantas. Medida: la pasada global, como en el medidor. Detalle: `entrenamiento/prueba_ciega_salut.json`.
+
+| Modelo | 6 exactas | ±1 | ≤ 3 plantas | Sin medida |
+|---|---|---|---|---|
+| v1 (publicado) | **9 / 33 (27 %)** | 13 / 33 | 17 / 33 | 4 |
+| B1 | 5 / 33 (15 %) | 9 / 33 | 20 / 33 | 1 |
+
+**Conclusión sin redondear.** El 6/6 en F09, F01, F02 y F14 estaba ajustado a esas fotos: en fotos nuevas el medidor acierta una de cada cuatro. B1 es peor que v1 también aquí, así que v1 se queda, pero ninguno sirve todavía para contar plantas en fotos cualesquiera.
+
+**Por qué falla** (mirado en N02, N05, N15 y N27):
+- Fotos lejanas: el barril es pequeño a 384 px y las bandas de ventanas se funden (sale la mitad de plantas).
+- Contrapicados cercanos (la mayoría de las fotos actuales): las ventanas quedan escondidas tras los balcones profundos y el modelo apenas ve ventanas; **las plantas sí se ven claramente como bandas de forjado**. El medidor cuenta plantas por ventanas, que en este edificio es la pista equivocada.
+- Cuando acierta, el paso es regular (irregularidad mediana del 3 %).
+
+**Siguiente paso propuesto.** Contar plantas por la periodicidad de las bandas horizontales (forjados, balcones, antepechos y bordes horizontales de la imagen) dentro de la fachada, y usar el mosaico en fotos lejanas. Para no repetir el error: desarrollar con la mitad de estas fotos y medir con la otra mitad, sin tocarla antes.
+
 ## Mejora 3 (30/11/2026): SegFormer-B1 (13,7 M parámetros) con la receta de v1 — resultado MIXTO, no sustituye a v1 todavía
 `BASE=segformer-b1-finetuned-ade-512-512 CKPT=ckpt_b1 python entrenar.py 20` (misma receta que v1, 20 épocas, ~190 s/época). Mejor época por validación: 15 (0,496; v1 0,481). Pesos en `entrenamiento/ckpt_b1/mejor` (55 MB, fuera de git).
 

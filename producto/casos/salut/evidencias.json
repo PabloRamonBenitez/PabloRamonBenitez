@@ -1,0 +1,332 @@
+{
+ "formato": 1,
+ "evidencias": [
+  {
+   "id": "F09",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": {
+    "barril": [
+     105,
+     502
+    ],
+    "tambor": [
+     133,
+     485
+    ],
+    "visera": [
+     110,
+     442
+    ],
+    "banda": [
+     152.5,
+     421
+    ],
+    "remate": [
+     250.4,
+     383.0
+    ],
+    "forjados": [
+     373,
+     413,
+     453,
+     493,
+     533,
+     575
+    ],
+    "columna": [
+     246,
+     330
+    ],
+    "tambor_alto_px": 72.9,
+    "visera_canto_px": 25,
+    "columna_centro": 287.5,
+    "rest_izq": 75,
+    "bloque_der": 165,
+    "px_m": 12.9
+   }
+  },
+  {
+   "id": "F01",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": {
+    "barril": [
+     170,
+     550
+    ],
+    "tambor": [
+     190,
+     525
+    ],
+    "remate": [
+     293,
+     417
+    ],
+    "forjados": [
+     281.7,
+     320,
+     358.3,
+     396.7,
+     435,
+     473
+    ]
+   }
+  },
+  {
+   "id": "F02",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": {
+    "barril": [
+     780,
+     1365
+    ],
+    "tambor": [
+     818.7,
+     1320
+    ],
+    "visera": [
+     783.3,
+     1252
+    ],
+    "banda": [
+     853.3,
+     1220
+    ]
+   }
+  },
+  {
+   "id": "satélite",
+   "tipo": "satelite",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "Alamy",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": {
+    "visera": [
+     186.9,
+     638.75
+    ],
+    "banda": [
+     203.75,
+     563.75
+    ],
+    "tambor_der": 593,
+    "remate": [
+     227.5,
+     415
+    ],
+    "alturas": {
+     "tambor": 5.68,
+     "banda": 2.56,
+     "visera": 1.89,
+     "remate": 7.62,
+     "planta": 3.0999999999999996
+    }
+   }
+  },
+  {
+   "id": "dron",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": {
+    "visera_der_m": 7.28
+   }
+  },
+  {
+   "id": "F15",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": {
+    "rest": [
+     97,
+     323
+    ],
+    "columna": [
+     323,
+     440
+    ],
+    "bloque_der": 214
+   }
+  },
+  {
+   "id": "F14",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F70",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "foto de frente",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F78",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F73",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F47",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "satélite A–D + A–E",
+   "tipo": "satelite",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "satélite D–C",
+   "tipo": "satelite",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "Google",
+   "tipo": "mapa",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "satélite PDF",
+   "tipo": "satelite",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "satélite F61",
+   "tipo": "satelite",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "satélite F60",
+   "tipo": "satelite",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F18",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "sección AA del usuario",
+   "tipo": "usuario",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F76",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "usuario + fotos 25/11",
+   "tipo": "usuario",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "foto lateral",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "usuario",
+   "tipo": "usuario",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "Bing",
+   "tipo": "mapa",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F72",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "usuario 28/11",
+   "tipo": "usuario",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "satélite F37",
+   "tipo": "satelite",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "satélite F36",
+   "tipo": "satelite",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F23",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  }
+ ]
+}

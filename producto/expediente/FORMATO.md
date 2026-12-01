@@ -1,0 +1,62 @@
+# Formato del expediente del edificio (versión 1)
+
+El expediente es la memoria del producto: todo lo que se sabe de un edificio, de dónde sale y en qué estado está. Ninguna pieza (buscador, medidor, representador, comprobador, pantalla) habla con otra directamente: todas leen y escriben aquí. Así, lo que se decide no se olvida aunque cambie la conversación o el modelo de IA.
+
+Un expediente es una carpeta con archivos JSON de formato fijo. Va en el repositorio solo si no contiene fotos ni datos privados: las fotos se citan por su identificador y su fuente, nunca se copian.
+
+## Archivos
+
+| Archivo | Qué guarda | Quién escribe |
+|---|---|---|
+| `edificio.json` | Qué edificio, qué versión se representa, unidades | Usuario / buscador |
+| `evidencias.json` | Cada foto, satélite, plano, maqueta o medida del usuario, con su tipo, fuente, fecha y lecturas en bruto | Buscador, usuario |
+| `cotas.json` | Cada medida del modelo: valor, unidad, tolerancia, parte del edificio | Representador |
+| `lecturas.json` | Cada referencia que apoya o contradice una cota: valor medido, de qué evidencias sale y con qué método | Medidor, usuario |
+| `ordenes.json` | Las órdenes y decisiones del usuario, con fecha y cómo se comprueban | Usuario, orquestador |
+| `revision.md` | La tabla de dos referencias | **Generado** por el comprobador; no se edita a mano |
+
+Previstos para los pasos siguientes (no existen todavía): `zonas.json` y `matriz.json` (paso 2), `dudas.json` y `observaciones.json` (paso 3), `modelo` (paso 5).
+
+## Campos
+
+Todos los archivos llevan `"formato": 1` y una lista con su nombre (`evidencias`, `cotas`, …). Los identificadores son únicos dentro del expediente.
+
+**edificio.json**: `id`, `nombre`, `ciudad`, `version` (qué se representa, p. ej. «construido en 1984, no el proyecto de 18 plantas»), `unidad_longitud` (`m`).
+
+**evidencias.json**, cada elemento:
+- `id`: como se cita (`F09`, `Alamy`, `satélite F61`, `usuario 28/11`).
+- `tipo`: `foto`, `satelite`, `mapa`, `plano`, `maqueta`, `usuario`.
+- `fuente`, `fecha`: `null` si no se sabe. **No se inventan.**
+- `en_bruto`: las lecturas originales (píxeles, escala de la propia foto), si las hay.
+
+**cotas.json**, cada elemento:
+- `id`, `n` (orden), `parte` (Torre, Base, Ala larga…), `nombre`.
+- `valor` (lo que tiene el modelo), `unidad` (`m`, `n` para recuentos, `cociente` para proporciones), `tolerancia` (misma unidad).
+- `nota`: texto libre.
+
+**lecturas.json**, cada elemento:
+- `id`, `cota` (id de la cota a la que se refiere).
+- `valor`: lo que dice esta referencia, en la unidad de la cota.
+- `evidencias`: lista de ids de evidencias de las que sale (una lectura puede combinar dos fotos).
+- `etiqueta`: como se muestra al usuario (`F09 (escala: columna)`).
+- `metodo`: cómo se obtuvo, si se sabe.
+
+**ordenes.json**, cada elemento: `id` (M1, R4, E8…), `grupo`, `texto`, `fechas`, `control` (`A` automática, `F` foto, `M` revisión manual, combinables) y `herramienta` (el script que la comprueba, si lo hay).
+
+## La regla del comprobador (dos referencias)
+
+Para cada cota se miran sus lecturas:
+
+1. Se cuentan las lecturas **independientes**: dos lecturas lo son si no comparten ninguna evidencia.
+2. Menos de 2 independientes → **FALTA 2ª REF.**
+3. Todas dentro de la tolerancia → **OK**.
+4. Al menos 2 dentro y alguna fuera → **OK · X discordante** (se señala la que discrepa).
+5. Menos de 2 dentro → **NO ENCAJA**.
+
+Es la regla M9 de `maqueta_salut/ORDENES.md`, la misma que aplica `maqueta_salut/revision_20.py`, con un añadido: el punto 1. Antes, dos lecturas de la misma foto contaban como dos referencias.
+
+## Límites de la versión 1
+
+- Las lecturas guardan el **valor ya calculado** y la evidencia de la que sale. Las fórmulas que convierten píxeles en metros siguen en `maqueta_salut/revision_20.py`; los píxeles en bruto quedan copiados en `evidencias.json` para que se pueda rehacer el cálculo.
+- Las órdenes se registran con su forma de control, pero sus comprobaciones automáticas siguen siendo los scripts de `maqueta_salut/` (`auditoria_planos.py`, `coherencia_vistas.py`…). Pasarlas al comprobador genérico es el paso 4 del roadmap.
+- Fuente y fecha de muchas evidencias del Salut están en `null`: no constan en el código y no se inventan.

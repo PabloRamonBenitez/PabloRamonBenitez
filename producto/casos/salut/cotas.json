@@ -1,0 +1,405 @@
+{
+ "formato": 1,
+ "cotas": [
+  {
+   "id": "C01",
+   "n": 1,
+   "parte": "Torre",
+   "nombre": "Radio del tambor (escala: aletas R_AL)",
+   "valor": 13.55,
+   "unidad": "m",
+   "tolerancia": 0.4,
+   "nota": ""
+  },
+  {
+   "id": "C02",
+   "n": 2,
+   "parte": "Torre",
+   "nombre": "Radio del remate",
+   "valor": 5.1,
+   "unidad": "m",
+   "tolerancia": 0.35,
+   "nota": ""
+  },
+  {
+   "id": "C03",
+   "n": 3,
+   "parte": "Torre",
+   "nombre": "Radio de la visera",
+   "valor": 12.18,
+   "unidad": "m",
+   "tolerancia": 0.4,
+   "nota": "F09 en bruto 12.78: desde la plaza la visera está más cerca de la cámara y se ve mayor"
+  },
+  {
+   "id": "C04",
+   "n": 4,
+   "parte": "Torre",
+   "nombre": "Radio de la banda acristalada (escala: visera)",
+   "valor": 9.7,
+   "unidad": "m",
+   "tolerancia": 0.3,
+   "nota": ""
+  },
+  {
+   "id": "C05",
+   "n": 5,
+   "parte": "Torre",
+   "nombre": "Desplazamiento de la visera según el chaflán (U)",
+   "valor": -2.4,
+   "unidad": "m",
+   "tolerancia": 0.5,
+   "nota": "F02 tomada desde casi la misma dirección que F09"
+  },
+  {
+   "id": "C06",
+   "n": 6,
+   "parte": "Torre",
+   "nombre": "Desplazamiento de la visera en la vista de Alamy",
+   "valor": 4.459119305751341,
+   "unidad": "m",
+   "tolerancia": 0.5,
+   "nota": ""
+  },
+  {
+   "id": "C07",
+   "n": 7,
+   "parte": "Torre",
+   "nombre": "Desplazamiento de la banda según el chaflán (U)",
+   "valor": -1.7,
+   "unidad": "m",
+   "tolerancia": 0.4,
+   "nota": ""
+  },
+  {
+   "id": "C08",
+   "n": 8,
+   "parte": "Torre",
+   "nombre": "Altura de planta del barril",
+   "valor": 3.1,
+   "unidad": "m",
+   "tolerancia": 0.08,
+   "nota": ""
+  },
+  {
+   "id": "C09",
+   "n": 9,
+   "parte": "Torre",
+   "nombre": "Tambor: altura vista sobre la cubierta del barril",
+   "valor": 5.639999999999997,
+   "unidad": "m",
+   "tolerancia": 0.25,
+   "nota": ""
+  },
+  {
+   "id": "C10",
+   "n": 10,
+   "parte": "Torre",
+   "nombre": "Canto de la visera",
+   "valor": 1.8900000000000006,
+   "unidad": "m",
+   "tolerancia": 0.2,
+   "nota": ""
+  },
+  {
+   "id": "C11",
+   "n": 11,
+   "parte": "Torre",
+   "nombre": "Banda acristalada: altura vista",
+   "valor": 2.5600000000000023,
+   "unidad": "m",
+   "tolerancia": 0.6,
+   "nota": "desde abajo el peto del tambor tapa parte de la banda"
+  },
+  {
+   "id": "C12",
+   "n": 12,
+   "parte": "Base",
+   "nombre": "Diámetro de la columna",
+   "valor": 6.5,
+   "unidad": "m",
+   "tolerancia": 0.3,
+   "nota": ""
+  },
+  {
+   "id": "C13",
+   "n": 13,
+   "parte": "Base",
+   "nombre": "Chaflán: arranque en la calle → columna (en la vista frontal)",
+   "valor": 16.050681899999997,
+   "unidad": "m",
+   "tolerancia": 0.6,
+   "nota": ""
+  },
+  {
+   "id": "C14",
+   "n": 14,
+   "parte": "Base",
+   "nombre": "Ala corta (X): fin del bloque alto → columna (vista frontal)",
+   "valor": 10.10184089145538,
+   "unidad": "m",
+   "tolerancia": 1.0,
+   "nota": "X = 17.76 m"
+  },
+  {
+   "id": "C15",
+   "n": 15,
+   "parte": "Base",
+   "nombre": "Cota de la terraza (planta primera)",
+   "valor": 7.2,
+   "unidad": "m",
+   "tolerancia": 0.3,
+   "nota": ""
+  },
+  {
+   "id": "C16",
+   "n": 16,
+   "parte": "Torre",
+   "nombre": "Arranque del cuello (cara inferior)",
+   "valor": 9.2,
+   "unidad": "m",
+   "tolerancia": 0.3,
+   "nota": ""
+  },
+  {
+   "id": "C17",
+   "n": 17,
+   "parte": "Torre",
+   "nombre": "Radio del cuello",
+   "valor": 8.6,
+   "unidad": "m",
+   "tolerancia": 0.4,
+   "nota": "F02 (escaneo de 1984 deformado) discrepa de F09 y F01"
+  },
+  {
+   "id": "C18",
+   "n": 18,
+   "parte": "Escalera",
+   "nombre": "Arranque del cuerpo de lamas (losa blanca)",
+   "valor": 11.6,
+   "unidad": "m",
+   "tolerancia": 0.4,
+   "nota": ""
+  },
+  {
+   "id": "C19",
+   "n": 19,
+   "parte": "Ala larga",
+   "nombre": "Ventanas de la fila alta (número)",
+   "valor": 11.0,
+   "unidad": "n",
+   "tolerancia": 0.0,
+   "nota": "intereje 3.4 m (F73 proyectivo; Bing 2,94–3,55)"
+  },
+  {
+   "id": "C20",
+   "n": 20,
+   "parte": "Ala larga",
+   "nombre": "Largo del ala larga",
+   "valor": 97.4,
+   "unidad": "m",
+   "tolerancia": 0.6,
+   "nota": "A del satélite frente a la del modelo: x -18.76/-18.65"
+  },
+  {
+   "id": "C21",
+   "n": 21,
+   "parte": "Planta",
+   "nombre": "A–D: medianera → esquina del testero (con saliente)",
+   "valor": 106.67200066807061,
+   "unidad": "m",
+   "tolerancia": 0.9,
+   "nota": "fija el largo del ala larga junto con A–E 102,96"
+  },
+  {
+   "id": "C22",
+   "n": 22,
+   "parte": "Torre",
+   "nombre": "Remate centrado en el tambor (desplazamiento según U)",
+   "valor": -0.07,
+   "unidad": "m",
+   "tolerancia": 0.35,
+   "nota": "lecturas anteriores registradas en cotas"
+  },
+  {
+   "id": "C23",
+   "n": 23,
+   "parte": "Torre",
+   "nombre": "Proporción visera / remate (diámetros)",
+   "valor": 2.388235294117647,
+   "unidad": "cociente",
+   "tolerancia": 0.1,
+   "nota": ""
+  },
+  {
+   "id": "C24",
+   "n": 24,
+   "parte": "Torre",
+   "nombre": "Vuelo de la visera fuera del tambor, lado plaza (vista F09)",
+   "valor": 1.0299999999999994,
+   "unidad": "m",
+   "tolerancia": 0.5,
+   "nota": "la perspectiva se corrige con el tamaño real de la visera (satélite)"
+  },
+  {
+   "id": "C25",
+   "n": 25,
+   "parte": "Base",
+   "nombre": "Banda del hotel en el chaflán (HOT_L)",
+   "valor": 10.1,
+   "unidad": "m",
+   "tolerancia": 0.5,
+   "nota": ""
+  },
+  {
+   "id": "C26",
+   "n": 26,
+   "parte": "Base",
+   "nombre": "Banda del restaurante en el chaflán (REST_L)",
+   "valor": 12.8,
+   "unidad": "m",
+   "tolerancia": 0.5,
+   "nota": ""
+  },
+  {
+   "id": "C27",
+   "n": 27,
+   "parte": "Ala corta",
+   "nombre": "Altura del bloque alto",
+   "valor": 11.5,
+   "unidad": "m",
+   "tolerancia": 0.4,
+   "nota": ""
+  },
+  {
+   "id": "C28",
+   "n": 28,
+   "parte": "Ala larga",
+   "nombre": "Coronación del peto del ala larga",
+   "valor": 8.5,
+   "unidad": "m",
+   "tolerancia": 0.5,
+   "nota": ""
+  },
+  {
+   "id": "C29",
+   "n": 29,
+   "parte": "Ala larga",
+   "nombre": "Coronación del testero",
+   "valor": 7.2,
+   "unidad": "m",
+   "tolerancia": 0.5,
+   "nota": ""
+  },
+  {
+   "id": "C30",
+   "n": 30,
+   "parte": "Escalera",
+   "nombre": "Frente de la caja de escalera (cuerda)",
+   "valor": 5.57666188972519,
+   "unidad": "m",
+   "tolerancia": 0.4,
+   "nota": ""
+  },
+  {
+   "id": "C31",
+   "n": 31,
+   "parte": "Torre",
+   "nombre": "Borde inferior del barril (arranque)",
+   "valor": 14.51,
+   "unidad": "m",
+   "tolerancia": 0.4,
+   "nota": ""
+  },
+  {
+   "id": "C32",
+   "n": 32,
+   "parte": "Ala larga",
+   "nombre": "Ventanas de la fila baja (número)",
+   "valor": 7.0,
+   "unidad": "n",
+   "tolerancia": 0.0,
+   "nota": ""
+  },
+  {
+   "id": "C33",
+   "n": 33,
+   "parte": "Torre",
+   "nombre": "Aletas / muros radiales del barril (número)",
+   "valor": 19.0,
+   "unidad": "n",
+   "tolerancia": 0.0,
+   "nota": ""
+  },
+  {
+   "id": "C34",
+   "n": 34,
+   "parte": "Rampa",
+   "nombre": "Pie de la rampa sobre la fachada",
+   "valor": 58.9,
+   "unidad": "m",
+   "tolerancia": 1.0,
+   "nota": ""
+  },
+  {
+   "id": "C35",
+   "n": 35,
+   "parte": "Ala corta",
+   "nombre": "Hueco del garaje bajo la logia",
+   "valor": 3.5,
+   "unidad": "m",
+   "tolerancia": 0.3,
+   "nota": ""
+  },
+  {
+   "id": "C36",
+   "n": 36,
+   "parte": "Ala larga",
+   "nombre": "Saliente del muro pasado el testero",
+   "valor": 0.6,
+   "unidad": "m",
+   "tolerancia": 0.2,
+   "nota": ""
+  },
+  {
+   "id": "C37",
+   "n": 37,
+   "parte": "Ala larga",
+   "nombre": "Ancho del bar",
+   "valor": 6.21,
+   "unidad": "m",
+   "tolerancia": 0.3,
+   "nota": ""
+  },
+  {
+   "id": "C38",
+   "n": 38,
+   "parte": "Ala larga",
+   "nombre": "Fin del bar desde el testero",
+   "valor": 7.81,
+   "unidad": "m",
+   "tolerancia": 0.8,
+   "nota": ""
+  },
+  {
+   "id": "C39",
+   "n": 39,
+   "parte": "Torre",
+   "nombre": "Radio del remate (otras tres fotos)",
+   "valor": 5.1,
+   "unidad": "m",
+   "tolerancia": 0.35,
+   "nota": ""
+  },
+  {
+   "id": "C40",
+   "n": 40,
+   "parte": "Torre",
+   "nombre": "Altura del remate (aproximada)",
+   "valor": 7.630000000000003,
+   "unidad": "m",
+   "tolerancia": 0.3,
+   "nota": "aproximada: desde abajo la visera tapa la base del remate"
+  }
+ ]
+}

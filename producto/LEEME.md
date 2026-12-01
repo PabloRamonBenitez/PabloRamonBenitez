@@ -5,6 +5,8 @@ Producto: escribes el nombre de un edificio y obtienes un STL que se ve, se mide
 | Carpeta o archivo | Qué es | Se mantiene |
 |---|---|---|
 | `ROADMAP.md`, `LEEME_FABLE.md`, `LEEME.md` | Plan, encargo vigente y este mapa | Sí |
+| `expediente/` | **El expediente del edificio** (formato en `expediente/FORMATO.md`) y el comprobador de dos referencias, que sirve para cualquier edificio | Sí |
+| `casos/` | Expedientes de edificios concretos, sin fotos. `casos/salut/` se genera desde `maqueta_salut/` | Sí |
 | `docs/` | Definición del producto, informe de medición, idea original (`MVP_IA`), especificación del buscador, conversación sobre «building_curator», encargo detallado | Sí |
 | `curador/` | **El buscador**: encuentra fotos, planos y medidas de un edificio. Incluye `fuentes.py`, `documentos.py`, `tests/` y `datos/` (candidatas del crematorio, sin imágenes) | Sí |
 | `medir_fachada.py`, `modelos/`, `entrenamiento/` | **El medidor entrenado** (SegFormer-B0 de fachadas) y cómo se entrenó | Sí. En `entrenamiento/`, `ckpt/` es el modelo válido; `ckpt_v2/`, `ckpt_syn/` y `ckpt_b1/` no lo sustituyen |
@@ -21,7 +23,9 @@ El Hotel Salut hecho a mano está en `../maqueta_salut/` (solo lectura).
 
 ```
 python -m curador "Nombre" "Ciudad" --salida /ruta/fuera/del/repo --epoca 1975-2026
-python -m pytest -q curador/tests
+python -m pytest -q curador/tests expediente/tests
+python -m expediente.exportar_salut          # rehace casos/salut/ desde maqueta_salut/ (sin escribir en ella)
+python -m expediente.verificador casos/salut  # revisión de dos referencias → casos/salut/revision.md
 python medir_fachada.py foto.jpg --planta-m 3.1 --json salida.json
 python volumen/volumen.py
 python volumen/comparar_planta.py volumen/osm_salut_xy.json

@@ -72,7 +72,7 @@ Para cada cota se miran sus lecturas:
 4. Al menos 2 dentro y alguna fuera → **OK · X discordante** (se señala la que discrepa).
 5. Menos de 2 dentro → **NO ENCAJA**.
 
-**Lectura estricta:** el comprobador da además el estado sin contar las lecturas `interna`. En el Salut la regla normal da 39 OK y 1 falta; la estricta, 35 OK y 5 faltas (las medidas 34, 35, 37 y 38 tienen una sola referencia externa).
+**Las lecturas `interna` no cuentan** (decisión de Pablo, 01/12/2026): una referencia calculada con el propio modelo no confirma nada. En el Salut: 35 OK y 5 con una sola referencia (medidas 34, 35, 37, 38 y 40). Con la regla anterior, la de `revision_20.py`, salían 39 OK y 1; el comprobador sigue dando esa cifra al lado, para comparar.
 
 Es la regla M9 de `maqueta_salut/ORDENES.md`, la misma que aplica `maqueta_salut/revision_20.py`, con un añadido: el punto 1. Antes, dos lecturas de la misma foto contaban como dos referencias.
 

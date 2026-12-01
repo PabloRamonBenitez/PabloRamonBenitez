@@ -2,13 +2,13 @@
 
 Generado por `producto/expediente/verificador.py` a partir del expediente. No se edita a mano.
 
-**Regla:** toda medida del modelo tiene que encajar con al menos dos referencias independientes (que no compartan foto ni fuente). Con una sola no se da por buena.
+**Regla:** toda medida del modelo tiene que encajar con al menos dos referencias independientes (que no compartan foto ni fuente). Con una sola no se da por buena. Las lecturas marcadas con ⟲ se calculan solo con otras medidas del propio modelo: no son referencias y no cuentan (decisión de Pablo, 01/12/2026).
 
-Resumen: FALTA 2ª REF.: 1 · OK: 39
+Resumen: FALTA 2ª REF.: 5 · OK: 35
 
-Lectura estricta (sin contar las referencias que se calculan solo con otras medidas del propio modelo, marcadas con ⟲): FALTA 2ª REF.: 5 · OK: 35
+Con la regla anterior (contando las ⟲): FALTA 2ª REF.: 1 · OK: 39
 
-| # | Parte | Medida | Modelo | Referencias | Tolerancia | Estado | Estricto | Nota |
+| # | Parte | Medida | Modelo | Referencias | Tolerancia | Estado | Regla anterior | Nota |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Torre | Radio del tambor (escala: aletas R_AL) | 13,55 | F09: 13,57 · F01: 13,49 · F02: 13,11 | ±0,40 | **OK · F02 discordante** | = |  |
 | 2 | Torre | Radio del remate | 5,10 | F09: 5,10 · F01: 5,02 | ±0,35 | **OK** | = |  |
@@ -43,10 +43,10 @@ Lectura estricta (sin contar las referencias que se calculan solo con otras medi
 | 31 | Torre | Borde inferior del barril (arranque) | 14,51 | F09 (banda + pavés): 14,51 · F14 / F18: 14,40 | ±0,40 | **OK** | = |  |
 | 32 | Ala larga | Ventanas de la fila baja (número) | 7,00 | F01: 7,00 · F47: 7,00 · usuario: 7,00 | ±0,00 | **OK** | = |  |
 | 33 | Torre | Aletas / muros radiales del barril (número) | 19,00 | F09: 19,00 · Alamy (MGF): 19,00 | ±0,00 | **OK** | = |  |
-| 34 | Rampa | Pie de la rampa sobre la fachada | 58,90 | Bing: 59,67 · ⟲ F73 (el hueco 11 asoma por encima de la rampa: su arranque): 58,86 | ±1,00 | **OK** | FALTA 2ª REF. |  |
-| 35 | Ala corta | Hueco del garaje bajo la logia | 3,50 | ⟲ F72 (todo el tramo pilar–muro final): 3,50 · usuario 28/11: 3,50 | ±0,30 | **OK** | FALTA 2ª REF. |  |
+| 34 | Rampa | Pie de la rampa sobre la fachada | 58,90 | Bing: 59,67 · ⟲ F73 (el hueco 11 asoma por encima de la rampa: su arranque): 58,86 | ±1,00 | **FALTA 2ª REF.** | OK |  |
+| 35 | Ala corta | Hueco del garaje bajo la logia | 3,50 | ⟲ F72 (todo el tramo pilar–muro final): 3,50 · usuario 28/11: 3,50 | ±0,30 | **FALTA 2ª REF.** | OK |  |
 | 36 | Ala larga | Saliente del muro pasado el testero | 0,60 | usuario 28/11: 0,60 · F73: 0,60 | ±0,20 | **OK** | = |  |
-| 37 | Ala larga | Ancho del bar | 6,21 | satélite F37: 6,21 · ⟲ F47 (mitad interior del ala): 6,37 | ±0,30 | **OK** | FALTA 2ª REF. |  |
-| 38 | Ala larga | Fin del bar desde el testero | 7,81 | satélite F36: 7,81 · ⟲ F01 / F47 (acaba sobre el 2.º hueco): 7,14 | ±0,80 | **OK** | FALTA 2ª REF. |  |
+| 37 | Ala larga | Ancho del bar | 6,21 | satélite F37: 6,21 · ⟲ F47 (mitad interior del ala): 6,37 | ±0,30 | **FALTA 2ª REF.** | OK |  |
+| 38 | Ala larga | Fin del bar desde el testero | 7,81 | satélite F36: 7,81 · ⟲ F01 / F47 (acaba sobre el 2.º hueco): 7,14 | ±0,80 | **FALTA 2ª REF.** | OK |  |
 | 39 | Torre | Radio del remate (otras tres fotos) | 5,10 | F02: 5,09 · F14: 5,11 · F23: 5,24 | ±0,35 | **OK** | = |  |
 | 40 | Torre | Altura del remate (aproximada) | 7,63 | Alamy: 7,62 | ±0,30 | **FALTA 2ª REF.** | = | aproximada: desde abajo la visera tapa la base del remate |

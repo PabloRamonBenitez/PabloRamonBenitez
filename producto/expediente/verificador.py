@@ -17,10 +17,11 @@ def independientes(lecturas):
     return mejor(0, frozenset())
 
 
-def estado(cota, lecturas, estricto=False):
+def estado(cota, lecturas, contar_internas=False):
     """Estado de una cota según sus lecturas. Devuelve (estado, etiquetas_discordantes).
-    estricto=True: no cuentan las lecturas «internas» (las que se calculan solo con otras medidas del propio modelo)."""
-    if estricto: lecturas = [l for l in lecturas if l.get("base") != "interna"]
+    Regla estricta (decisión de Pablo, 01/12/2026): las lecturas «internas», que se calculan solo con otras medidas del propio modelo,
+    no son referencias y no cuentan. contar_internas=True aplica la regla anterior (la de maqueta_salut/revision_20.py)."""
+    if not contar_internas: lecturas = [l for l in lecturas if l.get("base") != "interna"]
     if independientes(lecturas) < 2:
         return FALTA, []
     tol = cota["tolerancia"] + 1e-9
@@ -48,28 +49,29 @@ def revisar(ex):
         ls = ex.lecturas_de(c["id"]); est, disc = estado(c, ls)
         cuenta[est] += 1
         filas.append(dict(cota=c, lecturas=ls, estado=est, discordantes=disc, texto=texto_estado(est, disc),
-                          estricto=texto_estado(*estado(c, ls, estricto=True))))
+                          anterior=texto_estado(*estado(c, ls, contar_internas=True))))
     return filas, cuenta
 
 
-def cuenta_estricta(filas):
-    return dict(collections.Counter(f["estricto"].split(" ·")[0] for f in filas))
+def cuenta_anterior(filas):
+    """Recuento con la regla anterior (contando las lecturas internas), para comparar con maqueta_salut/REVISION_20.md."""
+    return dict(collections.Counter(f["anterior"].split(" ·")[0] for f in filas))
 
 
 def escribir_revision(ex, filas, cuenta, ruta):
     md = [f"# Revisión de dos referencias: {ex.edificio.get('nombre', '')}", "",
           "Generado por `producto/expediente/verificador.py` a partir del expediente. No se edita a mano.", "",
           "**Regla:** toda medida del modelo tiene que encajar con al menos dos referencias independientes "
-          "(que no compartan foto ni fuente). Con una sola no se da por buena.", "",
+          "(que no compartan foto ni fuente). Con una sola no se da por buena. Las lecturas marcadas con ⟲ se calculan solo con otras "
+          "medidas del propio modelo: no son referencias y no cuentan (decisión de Pablo, 01/12/2026).", "",
           "Resumen: " + " · ".join(f"{k}: {v}" for k, v in sorted(cuenta.items())), "",
-          "Lectura estricta (sin contar las referencias que se calculan solo con otras medidas del propio modelo, marcadas con ⟲): "
-          + " · ".join(f"{k}: {v}" for k, v in sorted(cuenta_estricta(filas).items())), "",
-          "| # | Parte | Medida | Modelo | Referencias | Tolerancia | Estado | Estricto | Nota |", "|---|---|---|---|---|---|---|---|---|"]
+          "Con la regla anterior (contando las ⟲): " + " · ".join(f"{k}: {v}" for k, v in sorted(cuenta_anterior(filas).items())), "",
+          "| # | Parte | Medida | Modelo | Referencias | Tolerancia | Estado | Regla anterior | Nota |", "|---|---|---|---|---|---|---|---|---|"]
     for f in filas:
         c = f["cota"]
         refs = " · ".join(f"{'⟲ ' if l.get('base') == 'interna' else ''}{l['etiqueta']}: {_fmt(float(l['valor']))}" for l in f["lecturas"])
         md.append(f"| {c.get('n', '')} | {c.get('parte', '')} | {c['nombre']} | {_fmt(float(c['valor']))} | {refs} | "
-                  f"±{_fmt(float(c['tolerancia']))} | **{f['texto']}** | {f['estricto'] if f['estricto'] != f['texto'] else '='} | {c.get('nota', '')} |")
+                  f"±{_fmt(float(c['tolerancia']))} | **{f['texto']}** | {f['anterior'] if f['anterior'] != f['texto'] else '='} | {c.get('nota', '')} |")
     open(ruta, "w", encoding="utf-8").write("\n".join(md) + "\n")
 
 
@@ -79,7 +81,7 @@ def main(carpeta):
         print("El expediente tiene errores; no se revisa:"); [print(" -", e) for e in err]; return 1
     filas, cuenta = revisar(ex)
     escribir_revision(ex, filas, cuenta, os.path.join(carpeta, "revision.md"))
-    print("Resumen:", dict(sorted(cuenta.items())), "| estricto:", cuenta_estricta(filas))
+    print("Resumen:", dict(sorted(cuenta.items())), "| con la regla anterior:", cuenta_anterior(filas))
     return 0 if not cuenta.get(NO) else 2
 
 

@@ -24,15 +24,23 @@ def test_expediente_salut_valido():
     assert len(ex.cotas) == 40 and len(ex.lecturas) > 80 and len(ex.ordenes) > 40
 
 
-def test_salut_mismo_total_que_la_revision_manual():
+def test_salut_regla_estricta():
+    # regla vigente: las 4 referencias internas (medidas 34, 35, 37 y 38) no cuentan
     filas, cuenta = revisar(cargar(SALUT))
-    assert dict(cuenta) == {OK: 39, FALTA: 1}
+    assert dict(cuenta) == {OK: 35, FALTA: 4 + 1}
+    assert sorted(f["cota"]["n"] for f in filas if f["estado"] == FALTA) == [34, 35, 37, 38, 40]
 
 
-def test_salut_mismo_estado_fila_a_fila():
+def test_salut_regla_anterior_igual_que_la_revision_manual():
+    from expediente.verificador import cuenta_anterior
+    filas, _ = revisar(cargar(SALUT))
+    assert cuenta_anterior(filas) == {OK: 39, FALTA: 1}
+
+
+def test_salut_regla_anterior_mismo_estado_fila_a_fila():
     manual = _estados_manual(); assert len(manual) == 40
     filas, _ = revisar(cargar(SALUT))
-    auto = {f["cota"]["n"]: f["texto"] for f in filas}
+    auto = {f["cota"]["n"]: f["anterior"] for f in filas}          # la revisión manual contaba las lecturas internas
     distintas = {n: (manual[n], auto.get(n)) for n in manual if manual[n] != auto.get(n)}
     assert distintas == {}, distintas
 
@@ -81,12 +89,10 @@ def test_independencia_exacta_no_depende_del_orden():
     assert estado(_c(), ls)[0] == OK
 
 
-def test_lectura_estricta_del_salut():
-    # 4 «referencias» del Salut se calculan solo con otras medidas del modelo (34, 35, 37 y 38): sin ellas quedan con una sola referencia
-    from expediente.verificador import cuenta_estricta
-    filas, cuenta = revisar(cargar(SALUT))
-    assert cuenta_estricta(filas) == {OK: 35, FALTA: 5}
-    assert sorted(f["cota"]["n"] for f in filas if f["estricto"] == FALTA and f["estado"] == OK) == [34, 35, 37, 38]
+def test_una_lectura_interna_no_cuenta():
+    li = dict(_l(10.0, "MODELO"), base="interna")
+    assert estado(_c(), [_l(10.1, "F1"), li])[0] == FALTA
+    assert estado(_c(), [_l(10.1, "F1"), li], contar_internas=True)[0] == OK
 
 
 def test_lecturas_del_salut_llevan_su_base():

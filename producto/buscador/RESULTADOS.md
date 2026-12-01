@@ -1,5 +1,7 @@
 # Buscador de fotos: primera ejecución real (30/11/2026)
 
+> La especificación completa y el estado por fase están en `ESPECIFICACION_AGENTE.md`.
+
 Entorno `pabloramonbenitez-buscador` con red abierta. Salidas en `/tmp/buscador/<edificio>` (fuera del repo; **no se ha subido ninguna imagen**). Aquí solo van los `resumen.json` (`resultados/`), que contienen enlaces y metadatos, no fotos.
 Los recuentos «a ojo» los hice yo mirando láminas de miniaturas; son aproximados y lo indico.
 
@@ -102,3 +104,37 @@ Tipos en top-40 del Salut: frontal 13, archivo B/N 8, obra 6, maqueta 4, interio
 - Los umbrales y las clases se ajustaron mirando estos dos edificios: hay que comprobarlo con un tercero antes de fiarse.
 
 **Para el medidor (qué sacar de cada tipo):** maqueta → proporciones relativas y geometría del remate (sin escala; ojo: puede ser una versión no construida, como la de 18 plantas); aérea/cenital → planta, cubierta y relación con calles (escala con la ortofoto); lateral/trasera → núcleo vertical, alas y alturas de los cuerpos bajos; obra → estructura y número de forjados sin cerramientos; frontal → paso entre forjados del barril.
+
+## 7. Prueba a ciegas: 4 edificios nuevos, solo con el nombre (01/12/2026)
+
+Configuración idéntica para los cuatro: `{"nombre": "...", "max_miniaturas": 600}`. No hay coordenadas, idiomas ni palabras clave escritas a mano. No se tocó nada entre un edificio y otro. Edificios: Torres Blancas (Madrid, 1969), Edificio Narkomfin (Moscú, 1930), Hotel Panorama (Štrbské Pleso, 1970), Edifício Copan (São Paulo, 1966).
+
+**La identidad salió sola en los cuatro:** Wikidata, ciudad, idiomas (es/eu/en, ru/en, sk/en, pt/en), año y arquitecto.
+
+**Fallo encontrado en la 1.ª pasada y corregido** (no es un ajuste de umbrales; es estructural):
+- En Torres Blancas la fuente «artículos» trajo 618 imágenes y llenó el cupo de 600 miniaturas, que iba por orden de fuente. La categoría de Commons no llegó a descargarse: 0 anclas, **0 fotos útiles**.
+- Ahora las anclas posibles (categoría de Commons y PastVu) entran primero, y el resto de fuentes se alternan por turnos.
+- Se repitieron los cuatro con el mismo código. La búsqueda estaba en caché, así que las candidatas son las mismas; solo cambian las miniaturas y la puntuación.
+
+**Recuento a ojo de las 40 primeras** (`lamina_top40.jpg`, fuera del repositorio):
+
+| Edificio | Candidatas | Útiles | Del edificio | Claramente ajenas | Dudosas | Tipos reales vistos a ojo |
+|---|---|---|---|---|---|---|
+| Torres Blancas | 907 | 200 | ~24 | **~11** (otros edificios de Madrid, uno rojo y azul, oficinas, bloque blanco) | ~5 | 2 aéreas (una en obra), 3 de archivo B/N, jardín de la base, vista bajo los voladizos; **ninguna maqueta ni plano** |
+| Narkomfin | 428 | 188 | ~28 | **~6** (edificio de ladrillo rojo, dos pinturas de otros proyectos, calles con autobús o trolebús) | ~6 | 3 de obra, 1 axonometría, 1 plano de emplazamiento, 1 maqueta de la célula, cubierta (3), pasillo, archivo |
+| Hotel Panorama | 647 | 92 | ~28 | **~7** (estación, villa, torre curva, hotel antiguo, edificio de madera) | ~5 | 3 aéreas del conjunto, 5 de archivo, 1 hoja de revista con alzados, laterales y traseras |
+| Copan | 544 | 225 | ~20 | **~14** (panorámicas de São Paulo, otras torres, paso de cebra, cielo) | ~6 | 1 de obra, ~4 aéreas con el edificio, 2 de archivo |
+
+**Lo que muestra (sin redondear):**
+- El resultado **no se sostiene** fuera de los dos edificios con los que se ajustó: 0 ajenas en Salut y crematorio, frente a 6–14 de 40 aquí.
+- **Causa principal, en Copan:** la categoría de Commons incluye las **vistas DESDE el edificio** (desde la azotea del Copan). Entran como anclas, y la expansión (> 0,84) arrastra más panorámicas de la ciudad. Además el clasificador de tipos las cuenta como «aérea» o «cenital», así que la puntuación las premia. Las cifras de `tipo_info_top40` del resumen están infladas por esto: no son tipos reales.
+- **En Torres Blancas,** los artículos sobre Sáenz de Oiza traen **otras obras del mismo arquitecto** y de Madrid. La coherencia de anclas no basta con una sola palabra clave genérica.
+- **En Panorama,** la clave del título es solo «panorama» (palabra común). Entran la estación y otros edificios de Štrbské Pleso.
+- **Lo que sí funciona en los cuatro:** salen tipos distintos a la foto de calle (obra, archivo, aéreas, dibujos y, en Narkomfin, una maqueta). Las fuentes se reparten bien (Commons, artículos, PastVu, Flickr).
+- **Hosts que fallaron en las cuatro ejecuciones:** api.openverse.org (cupo anónimo agotado, 429 con espera de hasta 32 717 s) y upload.wikimedia.org (429, espera de 600 s, 4 descargas perdidas por edificio). También fallaron webs sueltas de artículos (theguardian.com, g1.globo.com, docomomoiberico.com…; lista en cada `resumen_ciegas_*.json`).
+
+**Siguiente paso propuesto** (no hecho):
+1. Excluir de las anclas las vistas desde el edificio: título con «view from», «vista desde», «вид с» o subcategorías «Views from».
+2. Exigir que un ancla expandida se parezca a ≥ 2 anclas, no a una sola.
+3. No dar puntos de «aérea» a una foto en la que el edificio no domina.
+4. Probar después con otros 4 edificios distintos, también a ciegas.

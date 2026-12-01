@@ -72,7 +72,8 @@ def main(cfg, out):
     def nota(*a): s = " ".join(map(str, a)); print(s, flush=True); log.append(s)
     n = F.nominatim(cfg["nombre"]); lat, lon = float(cfg.get("lat") or n["lat"]), float(cfg.get("lon") or n["lon"])
     cat = json.load(open(f"{out}/catalogo.json")); por_url = {c["url_imagen"]: c for c in cat}
-    claves = {k.lower() for k in cfg.get("claves_titulo", [])} | {"салют", "salut", "salyut", "saljut", "salute", "крематор", "crematori"}
+    import agente as AG
+    ag = AG.Agente(cfg, out); ag.identidad(); claves = set(ag.claves())   # antes había palabras del Salut y del crematorio escritas a mano
     anc = [c for c in cat if c.get("min") and (c.get("consulta", "").startswith("categoría") or (c["fuente"] == "pastvu" and any(k in (c.get("titulo") or "").lower() for k in claves)))]
     A = np.stack([emb(Image.open(f"{out}/{c['min']}")) for c in anc]); nota(f"[zonas] {len(anc)} anclas")
     nuevos = [c for c in recoge(lat, lon, nota) if c.get("url_imagen") and c["url_imagen"] not in por_url]

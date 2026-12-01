@@ -40,22 +40,85 @@ def nominatim(nombre):
     time.sleep(1.1); return r[0] if r else None
 
 
+def _entidad(qid):
+    return _get(f"https://www.wikidata.org/wiki/Special:EntityData/{qid}.json").json()["entities"][qid]
+
+
+def _vals(e, p):
+    return [c["mainsnak"].get("datavalue", {}).get("value") for c in e.get("claims", {}).get(p, [])]
+
+
+def wikidata_buscar(nombre, lat=None, lon=None):
+    """Elemento de Wikidata por nombre (en varias lenguas); si hay coordenadas de OSM, el más cercano a menos de 2 km."""
+    vistos = []
+    for l in ("en", "es", "fr", "de", "it", "pt", "ru", "uk", "pl"):
+        try: r = _get("https://www.wikidata.org/w/api.php", params=dict(action="wbsearchentities", search=nombre, language=l, uselang=l, limit=5, format="json")).json()
+        except Exception: continue
+        vistos += [x["id"] for x in r.get("search", []) if x["id"] not in vistos]
+        if len(vistos) >= 8: break
+    mejor = None
+    for q in vistos[:8]:
+        try: e = _entidad(q)
+        except Exception: continue
+        co = (_vals(e, "P625") or [None])[0]
+        if not co: continue
+        if lat is None: return q
+        d = ((co["latitude"] - lat) ** 2 + ((co["longitude"] - lon) * 0.7) ** 2) ** 0.5 * 111
+        if d < 2 and (mejor is None or d < mejor[1]): mejor = (q, d)
+    return mejor[0] if mejor else None
+
+
+def lenguas_pais(pais_qid):
+    """Lenguas oficiales del país (P37) como códigos de Wikipedia (P424) o ISO 639-1 (P218)."""
+    out = []
+    for v in _vals(_entidad(pais_qid), "P37"):
+        try:
+            el = _entidad(v["id"]); c = (_vals(el, "P424") or _vals(el, "P218") or [None])[0]
+            if c and len(c) <= 3 and c not in out: out.append(c)
+        except Exception: pass
+    return out
+
+
+CIUDAD_P31 = {"Q515", "Q1549591", "Q5119", "Q1637706", "Q200250", "Q174844", "Q3957", "Q2264924", "Q15284", "Q7930989", "Q486972", "Q1093829", "Q13218690", "Q747074"}
+
+
+def ciudad_qid(lugar_qid, niveles=4):
+    """Sube por P131 (situado en) hasta una entidad que sea ciudad/pueblo; si no la hay, devuelve el primer nivel."""
+    q = lugar_qid
+    for _ in range(niveles):
+        if not q: break
+        try: e = _entidad(q)
+        except Exception: break
+        if {v.get("id") for v in _vals(e, "P31") if isinstance(v, dict)} & CIUDAD_P31: return q
+        q = ((_vals(e, "P131") or [{}])[0] or {}).get("id")
+    return lugar_qid
+
+
+def articulos_por_lengua(qid):
+    e = _entidad(qid); return [k[:-4].replace("_", "-") for k in e.get("sitelinks", {}) if k.endswith("wiki") and k != "commonswiki"]
+
+
+def etiquetas(qid, lenguas):
+    e = _entidad(qid); lab = e.get("labels", {})
+    return {l: lab[l]["value"] for l in lenguas if l in lab}
+
+
 def wikidata(qid):
-    e = _get(f"https://www.wikidata.org/wiki/Special:EntityData/{qid}.json").json()["entities"][qid]
-    val = lambda p: [c["mainsnak"].get("datavalue", {}).get("value") for c in e.get("claims", {}).get(p, [])]
+    e = _entidad(qid); val = lambda p: _vals(e, p)
     labels = {k: v["value"] for k, v in e.get("labels", {}).items()}
     aliases = {k: [a["value"] for a in v] for k, v in e.get("aliases", {}).items()}
     arq = []
     for a in val("P84"):
         if isinstance(a, dict) and "id" in a:
-            try:
-                ea = _get(f"https://www.wikidata.org/wiki/Special:EntityData/{a['id']}.json").json()["entities"][a["id"]]
-                arq.append({k: v["value"] for k, v in ea.get("labels", {}).items() if k in ("uk", "ru", "en")})
+            try: arq.append({k: v["value"] for k, v in _entidad(a["id"]).get("labels", {}).items()})
             except Exception: pass
-    coord = (val("P625") or [None])[0]; inicio = (val("P571") or [None])[0]
+    coord = (val("P625") or [None])[0]
+    fechas = [v for p in ("P571", "P1619", "P580", "P729") for v in val(p) if isinstance(v, dict) and v.get("time")]
+    anio = int(fechas[0]["time"][1:5]) if fechas else None
+    pid = lambda p: ((val(p) or [{}])[0] or {}).get("id")
     return dict(qid=qid, etiquetas=labels, alias=aliases, categoria_commons=(val("P373") or [None])[0], imagen=(val("P18") or [None])[0],
-                lat=coord["latitude"] if coord else None, lon=coord["longitude"] if coord else None, arquitectos=arq,
-                anio=int(inicio["time"][1:5]) if inicio and inicio.get("time") else None)
+                lat=coord["latitude"] if coord else None, lon=coord["longitude"] if coord else None, arquitectos=arq, anio=anio,
+                pais_qid=pid("P17"), lugar_qid=pid("P131"))
 
 
 # ------------------------------------------------------------------ Wikimedia Commons
@@ -145,6 +208,9 @@ def pastvu(lat, lon, n=100):
 
 
 # ------------------------------------------------------------------ búsqueda web de imágenes (opcional; requiere red abierta)
+TIPOS_EDIFICIO = {"hotel", "готель", "гостиница", "building", "edificio", "edifício", "edifici", "дом", "будинок", "здание", "будівля", "torre", "tower",
+                  "casa", "house", "palace", "palacio", "палац", "дворец", "church", "iglesia", "museum", "museo", "музей", "station", "estación", "kyiv", "kiev",
+                  "київ", "киев", "the", "of", "de", "la", "el", "del", "do", "da"}
 GENERICAS = {"hotel", "готель", "гостиница", "київ", "киев", "kyiv", "kiev", "фото", "photo", "architecture", "архітектура", "архитектура",
              "історія", "brutalism", "soviet", "modernism", "park", "парк", "wall", "стена", "стіна", "1980-е"}
 WEB_STATS = {"brutos": 0, "relevantes": 0}
@@ -201,6 +267,15 @@ NO_PAGINA = ("geohack", "maps.google", "openstreetmap.org", "yandex.ru/maps", "b
 NAVEGADOR = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"}
 
 
+def normaliza(t):
+    return " " + re.sub(r"[\W_]+", " ", urllib.parse.unquote(t or "").lower()) + " "
+
+
+def nombra(texto, claves):
+    """¿El texto nombra el edificio? Busca cada nombre propio como frase entera (con límites de palabra) en el texto normalizado."""
+    t = normaliza(texto); return any(f" {k}" in t for k in claves)   # límite de palabra a la izquierda: admite declinaciones
+
+
 def enlaces_wikipedia(qid):
     e = _get(f"https://www.wikidata.org/wiki/Special:EntityData/{qid}.json").json()["entities"][qid].get("sitelinks", {})
     urls = set()
@@ -241,8 +316,7 @@ def articulos(semillas, claves, saltos=1, max_paginas=40):
             except Exception as e: FALLOS.append((url.split("/")[2], f"pdf: {str(e)[:80]}"))
             continue
         html = r.text; titulo = (re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S) or [None, ""])[1].strip()[:120]
-        nombra = any(k in html.lower() for k in claves)
-        if not nombra: continue
+        if not nombra(re.sub(r"<[^>]+>", " ", html), claves): continue
         for u in _imagenes_html(url, html):
             try: b = S.get(u, timeout=30, headers=NAVEGADOR).content
             except Exception: continue
@@ -250,6 +324,6 @@ def articulos(semillas, claves, saltos=1, max_paginas=40):
         if d < saltos:   # un salto: enlaces cuyo texto o URL nombra el edificio
             for href, txt in re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', html, re.I | re.S):
                 h = urllib.parse.urljoin(url, href)
-                if h.startswith("http") and not any(b in h for b in NO_PAGINA) and any(k in (urllib.parse.unquote(h) + " " + txt).lower() for k in claves):
+                if h.startswith("http") and not any(b in h for b in NO_PAGINA) and nombra(h + " " + re.sub(r"<[^>]+>", " ", txt), claves):
                     cola.append((h.split("#")[0], d + 1))
     return out

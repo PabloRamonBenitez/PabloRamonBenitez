@@ -3,7 +3,8 @@ import json, os
 from dataclasses import dataclass, field
 
 FORMATO = 1
-ARCHIVOS = ("edificio", "evidencias", "cotas", "lecturas", "ordenes", "camaras", "zonas", "matriz")
+ARCHIVOS = ("edificio", "evidencias", "cotas", "lecturas", "ordenes", "magnitudes", "decisiones", "camaras", "zonas", "matriz")
+OPERADORES = {"==", "<=", ">=", "<", ">"}
 ARCHIVOS_DICT = {"edificio", "zonas", "matriz"}      # archivos que son un objeto y no una lista
 ESTADOS_CELDA = {"OK", "≈", "NO", "?", "–"}
 TIPOS_EVIDENCIA = {"foto", "satelite", "mapa", "plano", "maqueta", "usuario"}
@@ -18,6 +19,8 @@ class Expediente:
     cotas: list = field(default_factory=list)
     lecturas: list = field(default_factory=list)
     ordenes: list = field(default_factory=list)
+    magnitudes: list = field(default_factory=list)   # valores sacados del modelo para comprobar decisiones
+    decisiones: list = field(default_factory=list)   # decisiones cerradas del usuario, con su comprobación
     camaras: list = field(default_factory=list)     # cámaras aproximadas de algunas fotos (orientativas, no verifican)
     zonas: dict = field(default_factory=dict)       # {zonas, juntas, columnas}
     matriz: dict = field(default_factory=dict)      # {fecha_base, cotas_base, celdas, conflictos}
@@ -81,6 +84,10 @@ def validar(ex):
         if not evs: err.append(f"lectura {l.get('id')!r}: sin evidencias")
         for e in evs:
             if e not in ids_ev: err.append(f"lectura {l.get('id')!r}: evidencia {e!r} no existe")
+    ids_mag = unicos(ex.magnitudes, "magnitudes"); unicos(ex.decisiones, "decisiones")
+    for d in ex.decisiones:
+        if d.get("vigente") and (d.get("magnitud") not in ids_mag or d.get("op") not in OPERADORES):
+            err.append(f"decisión {d.get('id')!r}: magnitud {d.get('magnitud')!r} u operador {d.get('op')!r} no válidos")
     unicos(ex.camaras, "camaras")
     for c in ex.camaras:
         if c.get("evidencia") not in ids_ev: err.append(f"cámara {c.get('id')!r}: evidencia {c.get('evidencia')!r} no existe")

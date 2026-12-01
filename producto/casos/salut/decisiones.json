@@ -1,0 +1,127 @@
+{
+ "formato": 1,
+ "decisiones": [
+  {
+   "id": "D-E1",
+   "orden": "E1",
+   "texto": "19 módulos (aletas)",
+   "magnitud": "n_aletas",
+   "op": "==",
+   "valor": 19,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E2a",
+   "orden": "E2",
+   "texto": "Sin ángulo de 90° en la parte de atrás de la L",
+   "magnitud": "esquinas_90_atras",
+   "op": "==",
+   "valor": 0,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E2b",
+   "orden": "E2",
+   "texto": "Línea posterior paralela al chaflán",
+   "magnitud": "posterior_vs_chaflan",
+   "op": "<=",
+   "valor": 3.6,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E3a",
+   "orden": "E3",
+   "texto": "Triangulación A–B 7,3",
+   "magnitud": "tri_AB",
+   "op": "==",
+   "valor": 7.3,
+   "tolerancia": 0.05,
+   "vigente": true
+  },
+  {
+   "id": "D-E3b",
+   "orden": "E3",
+   "texto": "Triangulación A–C 16,66",
+   "magnitud": "tri_AC",
+   "op": "==",
+   "valor": 16.66,
+   "tolerancia": 0.05,
+   "vigente": true
+  },
+  {
+   "id": "D-E3c",
+   "orden": "E3",
+   "texto": "Triangulación A–D 106,69",
+   "magnitud": "tri_AD",
+   "op": "==",
+   "valor": 106.69,
+   "tolerancia": 0.1,
+   "vigente": true
+  },
+  {
+   "id": "D-E3d",
+   "orden": "E3",
+   "texto": "D–C con error ≤ 1,5 %",
+   "magnitud": "tri_DC_error",
+   "op": "<=",
+   "valor": 1.5,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E5",
+   "orden": "E5",
+   "texto": "Base de la torre en ángulo recto: fondo del barril plano",
+   "magnitud": "fondo_barril",
+   "op": "==",
+   "valor": 0.0,
+   "tolerancia": 0.01,
+   "vigente": true
+  },
+  {
+   "id": "D-E7a",
+   "orden": "E7",
+   "texto": "Letrero САЛЮТ ×2",
+   "magnitud": "letrero_palabras",
+   "op": "==",
+   "valor": 2,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E7b",
+   "orden": "E7",
+   "texto": "Letrero en arco (no plano)",
+   "magnitud": "letrero_arco",
+   "op": ">",
+   "valor": 0.0,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E4",
+   "orden": "E4",
+   "texto": "Ala larga sin tacón (auditoria_planos.py lo comprueba como «saliente del testero = 0»)",
+   "magnitud": null,
+   "op": null,
+   "valor": null,
+   "tolerancia": null,
+   "vigente": false,
+   "nota": "El 28/11 Pablo pidió un saliente de 0,60 en el testero (cota 36). La comprobación automática de auditoria_planos.py sigue dando error. ¿El saliente es un tacón o no?"
+  },
+  {
+   "id": "D-E8",
+   "orden": "E8",
+   "texto": "Visera R 12,9",
+   "magnitud": null,
+   "op": null,
+   "valor": null,
+   "tolerancia": null,
+   "vigente": false,
+   "nota": "El 28/11 se cambió a 12,18 por el disco de 24,35 m medido en satélite (cota 3). ORDENES.md no se actualizó."
+  }
+ ]
+}

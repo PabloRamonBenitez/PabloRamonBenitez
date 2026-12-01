@@ -1,0 +1,39 @@
+"""Paso 4: decisiones cerradas y regresiones del Salut. Si un cambio del sistema hace que deje de detectar un error histórico, falla aquí."""
+import copy, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+from expediente.formato import cargar, validar
+from expediente.verificador import comprobar_decisiones, estado, FALTA, NO
+from expediente import regresiones_salut as R
+
+SALUT = os.path.join(os.path.dirname(__file__), "..", "..", "casos", "salut")
+
+
+def test_decisiones_del_salut_hoy():
+    dec = comprobar_decisiones(cargar(SALUT))
+    assert sum(1 for *_, ok in dec if ok) == 10 and not [d for d, v, ok in dec if ok is False]
+    assert sorted(d["id"] for d, v, ok in dec if ok is None) == ["D-E4", "D-E8"]          # contradichas por decisiones del 28/11
+
+
+def test_una_decision_incumplida_se_detecta():
+    ex = copy.deepcopy(cargar(SALUT)); next(m for m in ex.magnitudes if m["id"] == "esquinas_90_atras")["valor"] = 1
+    assert [d["id"] for d, v, ok in comprobar_decisiones(ex) if ok is False] == ["D-E2a"]
+
+
+def test_validacion_de_decisiones():
+    ex = copy.deepcopy(cargar(SALUT)); ex.decisiones.append(dict(id="X", orden="E0", texto="x", magnitud="no_existe", op="≈", valor=1, vigente=True))
+    assert any("decisión 'X'" in e for e in validar(ex))
+
+
+def test_una_sola_referencia_que_contradice_es_conflicto():
+    c = dict(id="C", nombre="x", valor=10.0, unidad="m", tolerancia=0.5)
+    assert estado(c, [dict(id="L", cota="C", valor=10.2, evidencias=["F1"], etiqueta="F1")])[0] == FALTA
+    assert estado(c, [dict(id="L", cota="C", valor=12.0, evidencias=["F1"], etiqueta="F1")])[0] == NO
+
+
+def test_regresiones_historicas():
+    base, res = R.ejecutar()
+    assert base == (set(), set())                                        # el modelo de hoy no tiene fallos
+    det = {r["id"] for r in res if r["detectado"]}
+    assert det == {"R01", "R02", "R03", "R05", "R06", "R07", "R08", "R09", "R10", "R11"}
+    # R04 (banda 9,45) cabe en la tolerancia de sus referencias; R12 (pirámide de la visera) no la comprueba ninguna medida
+    assert {r["id"] for r in res if not r["detectado"]} == {"R04", "R12"}

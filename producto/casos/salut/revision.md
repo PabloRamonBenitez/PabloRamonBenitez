@@ -50,3 +50,22 @@ Con la regla anterior (contando las ⟲): FALTA 2ª REF.: 1 · OK: 39
 | 38 | Ala larga | Fin del bar desde el testero | 7,81 | satélite F36: 7,81 · ⟲ F01 / F47 (acaba sobre el 2.º hueco): 7,14 | ±0,80 | **FALTA 2ª REF.** | OK |  |
 | 39 | Torre | Radio del remate (otras tres fotos) | 5,10 | F02: 5,09 · F14: 5,11 · F23: 5,24 | ±0,35 | **OK** | = |  |
 | 40 | Torre | Altura del remate (aproximada) | 7,63 | Alamy: 7,62 | ±0,30 | **FALTA 2ª REF.** | = | aproximada: desde abajo la visera tapa la base del remate |
+
+## Decisiones cerradas
+
+Órdenes del usuario que no se pueden perder, comprobadas con un valor del modelo. Las «en duda» las contradice una decisión posterior: hay que preguntar.
+
+| Id | Orden | Decisión | Valor del modelo | Condición | Estado |
+|---|---|---|---|---|---|
+| D-E1 | E1 | 19 módulos (aletas) | 19,00 | == 19 | OK |
+| D-E2a | E2 | Sin ángulo de 90° en la parte de atrás de la L | 0,00 | == 0 | OK |
+| D-E2b | E2 | Línea posterior paralela al chaflán | 0,00 | <= 3.6 | OK |
+| D-E3a | E3 | Triangulación A–B 7,3 | 7,30 | == 7.3 ± 0.05 | OK |
+| D-E3b | E3 | Triangulación A–C 16,66 | 16,66 | == 16.66 ± 0.05 | OK |
+| D-E3c | E3 | Triangulación A–D 106,69 | 106,67 | == 106.69 ± 0.1 | OK |
+| D-E3d | E3 | D–C con error ≤ 1,5 % | 0,48 | <= 1.5 | OK |
+| D-E5 | E5 | Base de la torre en ángulo recto: fondo del barril plano | 0,00 | == 0.0 ± 0.01 | OK |
+| D-E7a | E7 | Letrero САЛЮТ ×2 | 2,00 | == 2 | OK |
+| D-E7b | E7 | Letrero en arco (no plano) | 120,00 | > 0.0 | OK |
+| D-E4 | E4 | Ala larga sin tacón (auditoria_planos.py lo comprueba como «saliente del testero = 0») |  |  | **en duda**: El 28/11 Pablo pidió un saliente de 0,60 en el testero (cota 36). La comprobación automática de auditoria_planos.py sigue dando error. ¿El saliente es un tacón o no? |
+| D-E8 | E8 | Visera R 12,9 |  |  | **en duda**: El 28/11 se cambió a 12,18 por el disco de 24,35 m medido en satélite (cota 3). ORDENES.md no se actualizó. |

@@ -13,6 +13,8 @@ Un expediente es una carpeta con archivos JSON de formato fijo. Va en el reposit
 | `cotas.json` | Cada medida del modelo: valor, unidad, tolerancia, parte del edificio | Representador |
 | `lecturas.json` | Cada referencia que apoya o contradice una cota: valor medido, de qué evidencias sale y con qué método | Medidor, usuario |
 | `ordenes.json` | Las órdenes y decisiones del usuario, con fecha y cómo se comprueban | Usuario, orquestador |
+| `magnitudes.json` | Valores sacados del modelo para comprobar decisiones (ángulos, triangulación, número de aletas…) | Exportador del modelo |
+| `decisiones.json` | Decisiones cerradas del usuario con su comprobación automática, o «en duda» si otra posterior la contradice | Usuario, orquestador |
 | `camaras.json` | Cámaras aproximadas de algunas fotos, para ver el modelo desde un punto parecido. **Orientativas, no verifican** (orden M5) | Importador |
 | `zonas.json` | Las zonas del edificio, las fotos (columnas) y las juntas entre zonas. Cada zona dice qué medidas la afectan | Representador, usuario |
 | `matriz.json` | Qué se ha contrastado de cada zona en cada foto, y con qué valores de medida | Comprobador, usuario |
@@ -50,6 +52,10 @@ Todos los archivos llevan `"formato": 1` y una lista con su nombre (`evidencias`
 
 **ordenes.json**, cada elemento: `id` (M1, R4, E8…), `grupo`, `texto`, `fechas`, `control` (`A` automática, `F` foto, `M` revisión manual, combinables) y `herramienta` (el script que la comprueba, si lo hay).
 
+**magnitudes.json**, cada elemento: `id`, `nombre`, `valor`, `unidad`, `origen`.
+
+**decisiones.json**, cada elemento: `id`, `orden` (la de ORDENES.md), `texto`, `magnitud`, `op` (`==`, `<=`, `>=`, `<`, `>`), `valor`, `tolerancia`, `vigente`. Una decisión no vigente lleva `nota` con la decisión posterior que la contradice; no se comprueba hasta que el usuario decida.
+
 **camaras.json**, cada elemento: `id`, `evidencia` (la foto), `az`, `el`, `dist`, `tx`, `ty`, `tz`, `fov` (horizontal, grados), `roll`, `error_px` (error del ajuste), `usable` (verdadero si es al menos orientativa), `origen`, `nota`.
 
 **zonas.json**: `zonas` (`id`, `nombre`, `grupo`, `cotas`: ids de las medidas que la afectan), `columnas` (`id`, `evidencias`, `para_que`) y `juntas` (`id`, `zonas`: las dos zonas que se tocan, `limite`).
@@ -71,6 +77,11 @@ Para cada cota se miran sus lecturas:
 3. Todas dentro de la tolerancia → **OK**.
 4. Al menos 2 dentro y alguna fuera → **OK · X discordante** (se señala la que discrepa).
 5. Menos de 2 dentro → **NO ENCAJA**.
+6. Con una sola referencia independiente: si esa referencia contradice el modelo, **NO ENCAJA** (no «falta»).
+
+**Decisiones cerradas:** cada una se comprueba contra su magnitud del modelo. La revisión las lista con su estado.
+
+**Regresiones:** `python -m expediente.regresiones_salut` reintroduce en una copia del modelo 12 errores ya corregidos del Salut y comprueba cuáles detecta (`casos/salut/regresiones.md`).
 
 **Las lecturas `interna` no cuentan** (decisión de Pablo, 01/12/2026): una referencia calculada con el propio modelo no confirma nada. En el Salut: 35 OK y 5 con una sola referencia (medidas 34, 35, 37, 38 y 40). Con la regla anterior, la de `revision_20.py`, salían 39 OK y 1; el comprobador sigue dando esa cifra al lado, para comparar.
 

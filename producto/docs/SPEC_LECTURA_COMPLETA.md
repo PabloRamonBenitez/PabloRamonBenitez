@@ -2,6 +2,8 @@
 
 Estado: propuesta para aprobar (01/12/2026). Vale para cualquier edificio.
 
+**No es una acción suelta: es cómo se «abren casillas» dentro del proceso del buscaminas (`PROCESO_BUSCAMINAS.md`).** Pasos 1 a 3 del ciclo: leer entera, situar y emparejar. El proceso decide qué leer, propaga lo aprendido y repite.
+
 ## 1. Problema
 
 Hoy el sistema solo saca de una foto la medida que alguien (yo) decidió buscar en ella. Todo lo demás que la foto enseña se pierde: circunferencias en el suelo, rectas, juntas, gradas, sombras, coches, personas. Por eso faltan segundas referencias que ya estaban en las fotos, y por eso al usuario se le acaban pidiendo fotos que no hacían falta.

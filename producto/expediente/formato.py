@@ -7,7 +7,7 @@ ARCHIVOS = ("edificio", "evidencias", "cotas", "lecturas", "ordenes", "magnitude
 OPERADORES = {"==", "<=", ">=", "<", ">"}
 ARCHIVOS_DICT = {"edificio", "zonas", "matriz"}      # archivos que son un objeto y no una lista
 ESTADOS_CELDA = {"OK", "≈", "NO", "?", "–"}
-TIPOS_EVIDENCIA = {"foto", "satelite", "mapa", "plano", "maqueta", "usuario"}
+TIPOS_EVIDENCIA = {"foto", "satelite", "mapa", "plano", "maqueta", "usuario", "documento"}
 UNIDADES = {"m", "n", "cociente"}
 
 

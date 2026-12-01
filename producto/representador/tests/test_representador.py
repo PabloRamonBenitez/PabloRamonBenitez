@@ -48,3 +48,13 @@ def test_supera_la_linea_base():
     D = np.load(NPZ); B = trimesh.Trimesh(D["v"], D["f"], process=False)
     i, _, _ = iou3d(a_trimesh(construir(SALUT)[0]), B)
     assert i > 0.36 and i > 0.7
+
+
+def test_crematorio_primera_pasada():
+    from expediente.verificador import revisar
+    cr = os.path.join(os.path.dirname(__file__), "..", "..", "casos", "crematorio")
+    ex = cargar(cr); filas, cuenta = revisar(ex)
+    assert len(ex.cotas) == 6 and sum(1 for f in filas if f["estado"] == "OK") == 2
+    m, piezas, cx = construir(cr)
+    assert [p["id"] for p in piezas] == ["plaza", "sala_sur", "sala_norte"] and cx.origen["sala_norte.r"][0] == "supuesto"
+    assert len([o for o in ex.ordenes if o["grupo"] == "Preguntas a Pablo"]) == 5

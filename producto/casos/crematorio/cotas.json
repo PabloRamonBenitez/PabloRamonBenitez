@@ -1,0 +1,65 @@
+{
+ "formato": 1,
+ "cotas": [
+  {
+   "id": "C01",
+   "n": 1,
+   "parte": "Salas",
+   "nombre": "Diámetro de la sala sur (planta)",
+   "valor": 19.79,
+   "unidad": "m",
+   "tolerancia": 0.6,
+   "nota": "las dos lecturas son de la misma ortofoto: una sola referencia"
+  },
+  {
+   "id": "C02",
+   "n": 2,
+   "parte": "Salas",
+   "nombre": "Distancia entre los centros de las dos salas",
+   "valor": 26.87,
+   "unidad": "m",
+   "tolerancia": 1.0,
+   "nota": ""
+  },
+  {
+   "id": "C03",
+   "n": 3,
+   "parte": "Plaza",
+   "nombre": "Diámetro de la plaza circular (podio)",
+   "valor": 76.1,
+   "unidad": "m",
+   "tolerancia": 2.0,
+   "nota": "E–O 78,0 y N–S 74,2: no es un círculo perfecto, se toma la media"
+  },
+  {
+   "id": "C04",
+   "n": 4,
+   "parte": "Salas",
+   "nombre": "Altura de las salas (coronación de la concha)",
+   "valor": 10.5,
+   "unidad": "m",
+   "tolerancia": 1.0,
+   "nota": "tolerancia amplia: primera pasada; las conchas no son cilindros y cada foto ve una coronación distinta"
+  },
+  {
+   "id": "C05",
+   "n": 5,
+   "parte": "Entorno",
+   "nombre": "Largo del Muro de la Memoria",
+   "valor": 213.0,
+   "unidad": "m",
+   "tolerancia": 1.0,
+   "nota": "no está en el volumen"
+  },
+  {
+   "id": "C06",
+   "n": 6,
+   "parte": "Plaza",
+   "nombre": "Altura del podio sobre el terreno",
+   "valor": 1.0,
+   "unidad": "m",
+   "tolerancia": 0.5,
+   "nota": "SUPUESTO: ninguna fuente la da"
+  }
+ ]
+}

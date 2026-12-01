@@ -1,0 +1,105 @@
+{
+ "formato": 1,
+ "lecturas": [
+  {
+   "id": "C01-L1",
+   "cota": "C01",
+   "valor": 19.601,
+   "evidencias": [
+    "ortofoto"
+   ],
+   "etiqueta": "ortofoto E–O",
+   "metodo": null,
+   "base": "literal"
+  },
+  {
+   "id": "C01-L2",
+   "cota": "C01",
+   "valor": 19.982,
+   "evidencias": [
+    "ortofoto"
+   ],
+   "etiqueta": "ortofoto N–S",
+   "metodo": null,
+   "base": "literal"
+  },
+  {
+   "id": "C02-L1",
+   "cota": "C02",
+   "valor": 26.872,
+   "evidencias": [
+    "ortofoto"
+   ],
+   "etiqueta": "ortofoto",
+   "metodo": null,
+   "base": "literal"
+  },
+  {
+   "id": "C03-L1",
+   "cota": "C03",
+   "valor": 78.023,
+   "evidencias": [
+    "ortofoto"
+   ],
+   "etiqueta": "ortofoto E–O",
+   "metodo": null,
+   "base": "literal"
+  },
+  {
+   "id": "C03-L2",
+   "cota": "C03",
+   "valor": 74.217,
+   "evidencias": [
+    "ortofoto"
+   ],
+   "etiqueta": "ortofoto N–S",
+   "metodo": null,
+   "base": "literal"
+  },
+  {
+   "id": "C04-L1",
+   "cota": "C04",
+   "valor": 11.321,
+   "evidencias": [
+    "F6aa35d",
+    "ortofoto"
+   ],
+   "etiqueta": "F6aa35d (0,572 × diámetro, escala: cota 1)",
+   "metodo": null,
+   "base": "escala_modelo"
+  },
+  {
+   "id": "C04-L2",
+   "cota": "C04",
+   "valor": 9.694,
+   "evidencias": [
+    "F33f8f2"
+   ],
+   "etiqueta": "F33f8f2 (puerta de 2,20 supuesta)",
+   "metodo": null,
+   "base": "literal"
+  },
+  {
+   "id": "C05-L1",
+   "cota": "C05",
+   "valor": 213.0,
+   "evidencias": [
+    "wikipedia_uk"
+   ],
+   "etiqueta": "Wikipedia",
+   "metodo": null,
+   "base": "literal"
+  },
+  {
+   "id": "C05-L2",
+   "cota": "C05",
+   "valor": 213.0,
+   "evidencias": [
+    "istpravda"
+   ],
+   "etiqueta": "istpravda",
+   "metodo": null,
+   "base": "literal"
+  }
+ ]
+}

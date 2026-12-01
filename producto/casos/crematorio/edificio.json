@@ -1,0 +1,9 @@
+{
+ "formato": 1,
+ "id": "crematorio_kyiv",
+ "nombre": "Crematorio de Kyiv (Київський крематорій)",
+ "ciudad": "Kyiv",
+ "version": "salas de despedida, 1975 (A. Miletsky; Rybachuk y Melnychenko)",
+ "unidad_longitud": "m",
+ "origen": "Generado por producto/expediente/exportar_crematorio.py (paso 6, primera pasada)"
+}

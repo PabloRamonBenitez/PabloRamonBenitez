@@ -1,0 +1,78 @@
+"""Expediente del crematorio de Kyiv (paso 6, primera pasada, 01/12/2026). Cada número lleva aquí cómo se leyó; las fotos no se guardan
+en el repositorio (son de terceros): solo su dirección y su autor.
+
+Medidas tomadas por Claude:
+  - Ortofoto Esri World Imagery, zoom 19 (0,1903 m/px), centrada en 50.41518, 30.50227 (mosaico de 5 × 5 teselas). La mancha negra al
+    norte de cada sala es su sombra, no cubierta. Sala sur: contorno de la cubierta nervada de x 447 a 550 y de y 700 a 805 px.
+    Centro de la sala norte (cubierta gris): (536, 616) px; sala sur (498, 752) px. Plaza: de x 349 a 759 y de y 527 a 917 px.
+  - Foto 6aa35d (Commons, «Київський крематорій 1», frontal de la sala con el portón): ancho de la concha en el suelo 682 px
+    (x 140–822), altura 390 px (y 605 → 215): alto = 0,572 × ancho.
+  - Foto 33f8f2 (Commons, «Київський крематорій 5», trasera): puerta de servicio 64 px de alto (y 528–592), coronación de la concha
+    282 px por encima del pie de la puerta; con la puerta de 2,20 m (SUPUESTO) da 9,7 m.
+Uso (desde producto/): python -m expediente.exportar_crematorio"""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from expediente.formato import Expediente, guardar, validar
+
+AQUI = os.path.dirname(os.path.abspath(__file__)); SALIDA = os.path.join(AQUI, "..", "casos", "crematorio")
+MPX = 0.1903          # m por píxel de la ortofoto
+C = "https://commons.wikimedia.org/wiki/File:"
+
+EVIDENCIAS = [
+    dict(id="ortofoto", tipo="satelite", fuente="Esri World Imagery, zoom 19, 0,1903 m/px", fecha=None,
+         en_bruto=dict(sala_sur_x=[447, 550], sala_sur_y=[700, 805], centro_sala_norte=[536, 616], centro_sala_sur=[498, 752],
+                       plaza_x=[349, 759], plaza_y=[527, 917], m_px=MPX)),
+    dict(id="F6aa35d", tipo="foto", fuente=C + "Київський_крематорій_1.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)", fecha="2022",
+         en_bruto=dict(concha_x=[140, 822], suelo_y=605, coronacion_y=215)),
+    dict(id="F33f8f2", tipo="foto", fuente=C + "Київський_крематорій_5.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)", fecha="2022",
+         en_bruto=dict(puerta_y=[528, 592], coronacion_sobre_pie_puerta_px=282)),
+    dict(id="wikipedia_uk", tipo="documento", fuente="https://uk.wikipedia.org/wiki/Київський_крематорій", fecha=None, en_bruto=None),
+    dict(id="istpravda", tipo="documento", fuente="istpravda.com.ua (Muro de la Memoria)", fecha=None, en_bruto=None),
+    dict(id="prozorro_2026", tipo="documento", fuente="https://prozorro.gov.ua/tender/UA-2026-11-12-007018-a (pliego de diseño)", fecha="2026-11",
+         en_bruto=dict(superficie_salas_m2=444.2, plantas=1, parcela_ha=0.419)),
+]
+
+ancho_ew = (550 - 447) * MPX; ancho_ns = (805 - 700) * MPX; d_salas = ((536 - 498) ** 2 + (616 - 752) ** 2) ** 0.5 * MPX
+COTAS = [  # (id, parte, nombre, valor, unidad, tolerancia, nota, [(etiqueta, valor, evidencias, base)])
+    ("C01", "Salas", "Diámetro de la sala sur (planta)", round((ancho_ew + ancho_ns) / 2, 2), "m", 0.6,
+     "las dos lecturas son de la misma ortofoto: una sola referencia",
+     [("ortofoto E–O", ancho_ew, ["ortofoto"], "literal"), ("ortofoto N–S", ancho_ns, ["ortofoto"], "literal")]),
+    ("C02", "Salas", "Distancia entre los centros de las dos salas", round(d_salas, 2), "m", 1.0, "",
+     [("ortofoto", d_salas, ["ortofoto"], "literal")]),
+    ("C03", "Plaza", "Diámetro de la plaza circular (podio)", round(((759 - 349) + (917 - 527)) / 2 * MPX, 1), "m", 2.0,
+     "E–O 78,0 y N–S 74,2: no es un círculo perfecto, se toma la media",
+     [("ortofoto E–O", (759 - 349) * MPX, ["ortofoto"], "literal"), ("ortofoto N–S", (917 - 527) * MPX, ["ortofoto"], "literal")]),
+    ("C04", "Salas", "Altura de las salas (coronación de la concha)", 10.5, "m", 1.0,
+     "tolerancia amplia: primera pasada; las conchas no son cilindros y cada foto ve una coronación distinta",
+     [("F6aa35d (0,572 × diámetro, escala: cota 1)", 0.572 * (ancho_ew + ancho_ns) / 2, ["F6aa35d", "ortofoto"], "escala_modelo"),
+      ("F33f8f2 (puerta de 2,20 supuesta)", 282 / 64 * 2.2, ["F33f8f2"], "literal")]),
+    ("C05", "Entorno", "Largo del Muro de la Memoria", 213.0, "m", 1.0, "no está en el volumen",
+     [("Wikipedia", 213.0, ["wikipedia_uk"], "literal"), ("istpravda", 213.0, ["istpravda"], "literal")]),
+    ("C06", "Plaza", "Altura del podio sobre el terreno", 1.0, "m", 0.5, "SUPUESTO: ninguna fuente la da", []),
+]
+
+
+def construir():
+    cotas, lecturas = [], []
+    for n, (cid, parte, nombre, valor, unidad, tol, nota, ls) in enumerate(COTAS, 1):
+        cotas.append(dict(id=cid, n=n, parte=parte, nombre=nombre, valor=float(valor), unidad=unidad, tolerancia=tol, nota=nota))
+        for i, (et, v, evs, base) in enumerate(ls, 1):
+            lecturas.append(dict(id=f"{cid}-L{i}", cota=cid, valor=round(float(v), 3), evidencias=evs, etiqueta=et, metodo=None, base=base))
+    ordenes = [
+        dict(id="Q1", grupo="Preguntas a Pablo", texto="Las salas son conchas (superficies curvas con aristas), no cilindros. ¿Qué grado de forma quieres en esta primera maqueta?", control="M"),
+        dict(id="Q2", grupo="Preguntas a Pablo", texto="¿Puedes medir en Google la altura de una puerta o de una persona junto a la sala? La altura sale hoy de una puerta de 2,20 supuesta", control="M"),
+        dict(id="Q3", grupo="Preguntas a Pablo", texto="Planos: no están publicados. ¿Los pedimos al КП «Київський крематорій» o al Departamento de Patrimonio de la KMDA?", control="M"),
+        dict(id="Q4", grupo="Preguntas a Pablo", texto="¿La sala norte es igual que la sur? En la ortofoto la tapan su propia sombra y la aleta", control="M"),
+        dict(id="Q5", grupo="Preguntas a Pablo", texto="¿Qué altura tiene el podio sobre el terreno?", control="M"),
+    ]
+    return Expediente(carpeta=SALIDA, edificio=dict(id="crematorio_kyiv", nombre="Crematorio de Kyiv (Київський крематорій)", ciudad="Kyiv",
+                      version="salas de despedida, 1975 (A. Miletsky; Rybachuk y Melnychenko)", unidad_longitud="m",
+                      origen="Generado por producto/expediente/exportar_crematorio.py (paso 6, primera pasada)"),
+                      evidencias=EVIDENCIAS, cotas=cotas, lecturas=lecturas, ordenes=ordenes, magnitudes=[], decisiones=[], camaras=[])
+
+
+if __name__ == "__main__":
+    ex = construir(); err = validar(ex)
+    if err: raise SystemExit("\n".join(err))
+    os.makedirs(SALIDA, exist_ok=True); guardar(ex, SALIDA)
+    print(SALIDA, len(ex.cotas), "cotas", len(ex.lecturas), "lecturas", len(ex.evidencias), "evidencias")

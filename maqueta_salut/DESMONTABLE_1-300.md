@@ -26,3 +26,19 @@ Montado: 143,5 × 343,8 × **169,4 mm** de alto. Archivo único para presupuesto
 - No se ha medido todavía el espesor mínimo de paredes de este modelo a 1:300.
 - La parte A mide 342 mm de largo: hace falta una impresora de formato grande (o girarla en diagonal).
 - Comprobado con cortes: en A, el área de la sección es la misma (2.959,6 mm²) desde 0,05 m por debajo del plano hasta 1 m por debajo; en B es 3.675,4 mm² pegada al plano y solo sube cuando empiezan las vigas (+0,11 m).
+
+## Versión de menos detalle (la del molde) y los cuatro modelos finales (30/11)
+`SALUT_MOLDE=1 python3 salut_desmontable.py` hace el mismo corte (13,60 m), la misma llave y la misma holgura sobre el edificio de menos detalle del molde; `python3 disponer_placa.py <nombre>` junta A y B en una plataforma (B a la derecha, 10 mm de separación).
+
+| Modelo | Archivo | Escala | Caja (mm) | Volumen |
+|---|---|---|---|---|
+| 1. Completo, máximo detalle | `Salut_completo.stl` (ligera: `_ENVIO`) | 1:300 | 143,5 × 343,8 × 169,4 | 1186,9 cm³ |
+| 2. Completo, menos detalle (molde) | `Hotel_Salut_15cm_MOLDE.stl` (ligera: `_baja`) | 1:300 | 143,6 × 344,1 × 169,5 | 1221,7 cm³ |
+| 3. Desmontable, máximo detalle | `Salut_desmontable_1-300_A+B_para_presupuesto.stl` | 1:300 | 238,2 × 342,2 × 124,0 (plataforma) | 1186,7 cm³ |
+| 4. Desmontable, menos detalle | `Salut_desmontable_MOLDE_1-300_A+B_para_presupuesto.stl` | 1:300 | 238,3 × 342,2 × 124,0 (plataforma) | 1218,7 cm³ |
+
+- Partes sueltas del 4: `Salut_desmontable_MOLDE_1-300_A_base.stl` (126,4 × 342,2 × 55,3 mm, 585,0 cm³) y `_B_tambor.stl` (101,8 × 108,5 × 124,0 mm, 633,6 cm³).
+- Todos estancos, 0 aristas no manifold, 0 abiertas. A y B no se solapan (A∩B = 0). Sin láminas ni «pelos» en el corte (secciones a 0,05–3 mm de él, sin lazos pequeños); renders de la base y del tambor mirados.
+- `Salut_completo.stl` estaba a 1:339 (150 mm) hasta hoy: regenerado a 1:300. Los antiguos, en `HISTORICO/1-339/`.
+- El molde (modelo 2) mide 169,5 mm de alto y el resto 169,4 mm: 0,1 mm de diferencia porque se reescaló con 339/300 en lugar de 1000/300.
+- Microgrietas de 0,27 × 0,05 mm (12, junto a la caja de escalera) que ya existen en el modelo completo; son anteriores al corte y no se ven al imprimir.

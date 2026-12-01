@@ -1,11 +1,12 @@
-"""SALUT COMPLETO (detalle completo): exporta el modelo de máximo detalle como Salut_completo.stl (15 cm de alto, 1:339)
+"""SALUT COMPLETO (detalle completo): exporta el modelo de máximo detalle como Salut_completo.stl (1:300, 169,4 mm de alto; hasta el 30/11 estaba a 1:339)
 y su versión ligera Salut_completo_ENVIO.stl. Pasa la misma comprobación que los STL de molde (stl_limpio).
 Un solo cuerpo: las piezas que no están unidas al edificio se quitan antes de exportar y se listan."""
 import os
 import numpy as np, trimesh
 import edificio as E, stl_limpio as SL
 
-K = 150.0 / E.Z_R1                                    # mm de STL por metro real
+ESCALA = 300.0
+K = 1000.0 / ESCALA                                   # mm de STL por metro real (1:300 → 3,333)
 
 
 def cuerpo_unico(V, F, nombre):

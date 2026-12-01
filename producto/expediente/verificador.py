@@ -7,17 +7,20 @@ FALTA, OK, NO = "FALTA 2ª REF.", "OK", "NO ENCAJA"
 
 
 def independientes(lecturas):
-    """Número de lecturas que no comparten evidencias entre sí (se cuentan en orden, de forma voraz)."""
-    usadas, n = set(), 0
-    for l in lecturas:
-        ev = set(l["evidencias"])
-        if not ev & usadas:
-            n += 1; usadas |= ev
-    return n
+    """Mayor número de lecturas que no comparten ninguna evidencia entre sí (búsqueda exacta; hay pocas lecturas por cota)."""
+    evs = [set(l["evidencias"]) for l in lecturas]
+
+    def mejor(i, usadas):
+        if i == len(evs): return 0
+        sin = mejor(i + 1, usadas)
+        return sin if evs[i] & usadas else max(sin, 1 + mejor(i + 1, usadas | evs[i]))
+    return mejor(0, frozenset())
 
 
-def estado(cota, lecturas):
-    """Estado de una cota según sus lecturas. Devuelve (estado, etiquetas_discordantes)."""
+def estado(cota, lecturas, estricto=False):
+    """Estado de una cota según sus lecturas. Devuelve (estado, etiquetas_discordantes).
+    estricto=True: no cuentan las lecturas «internas» (las que se calculan solo con otras medidas del propio modelo)."""
+    if estricto: lecturas = [l for l in lecturas if l.get("base") != "interna"]
     if independientes(lecturas) < 2:
         return FALTA, []
     tol = cota["tolerancia"] + 1e-9
@@ -44,8 +47,13 @@ def revisar(ex):
     for c in sorted(ex.cotas, key=lambda c: c.get("n", 0)):
         ls = ex.lecturas_de(c["id"]); est, disc = estado(c, ls)
         cuenta[est] += 1
-        filas.append(dict(cota=c, lecturas=ls, estado=est, discordantes=disc, texto=texto_estado(est, disc)))
+        filas.append(dict(cota=c, lecturas=ls, estado=est, discordantes=disc, texto=texto_estado(est, disc),
+                          estricto=texto_estado(*estado(c, ls, estricto=True))))
     return filas, cuenta
+
+
+def cuenta_estricta(filas):
+    return dict(collections.Counter(f["estricto"].split(" ·")[0] for f in filas))
 
 
 def escribir_revision(ex, filas, cuenta, ruta):
@@ -54,12 +62,14 @@ def escribir_revision(ex, filas, cuenta, ruta):
           "**Regla:** toda medida del modelo tiene que encajar con al menos dos referencias independientes "
           "(que no compartan foto ni fuente). Con una sola no se da por buena.", "",
           "Resumen: " + " · ".join(f"{k}: {v}" for k, v in sorted(cuenta.items())), "",
-          "| # | Parte | Medida | Modelo | Referencias | Tolerancia | Estado | Nota |", "|---|---|---|---|---|---|---|---|"]
+          "Lectura estricta (sin contar las referencias que se calculan solo con otras medidas del propio modelo, marcadas con ⟲): "
+          + " · ".join(f"{k}: {v}" for k, v in sorted(cuenta_estricta(filas).items())), "",
+          "| # | Parte | Medida | Modelo | Referencias | Tolerancia | Estado | Estricto | Nota |", "|---|---|---|---|---|---|---|---|---|"]
     for f in filas:
         c = f["cota"]
-        refs = " · ".join(f"{l['etiqueta']}: {_fmt(float(l['valor']))}" for l in f["lecturas"])
+        refs = " · ".join(f"{'⟲ ' if l.get('base') == 'interna' else ''}{l['etiqueta']}: {_fmt(float(l['valor']))}" for l in f["lecturas"])
         md.append(f"| {c.get('n', '')} | {c.get('parte', '')} | {c['nombre']} | {_fmt(float(c['valor']))} | {refs} | "
-                  f"±{_fmt(float(c['tolerancia']))} | **{f['texto']}** | {c.get('nota', '')} |")
+                  f"±{_fmt(float(c['tolerancia']))} | **{f['texto']}** | {f['estricto'] if f['estricto'] != f['texto'] else '='} | {c.get('nota', '')} |")
     open(ruta, "w", encoding="utf-8").write("\n".join(md) + "\n")
 
 
@@ -69,7 +79,7 @@ def main(carpeta):
         print("El expediente tiene errores; no se revisa:"); [print(" -", e) for e in err]; return 1
     filas, cuenta = revisar(ex)
     escribir_revision(ex, filas, cuenta, os.path.join(carpeta, "revision.md"))
-    print("Resumen:", dict(sorted(cuenta.items())))
+    print("Resumen:", dict(sorted(cuenta.items())), "| estricto:", cuenta_estricta(filas))
     return 0 if not cuenta.get(NO) else 2
 
 

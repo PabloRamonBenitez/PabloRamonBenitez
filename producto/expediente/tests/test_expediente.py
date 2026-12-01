@@ -71,3 +71,25 @@ def test_un_cambio_de_modelo_se_detecta():
     c["valor"] = 3.40
     filas, cuenta = revisar(ex)
     assert next(f for f in filas if f["cota"]["n"] == 8)["estado"] == NO and cuenta[NO] == 1
+
+
+def test_independencia_exacta_no_depende_del_orden():
+    # {A,B}, {A}, {B}: hay dos independientes ({A} y {B}) aunque la primera lectura comparta con ambas
+    from expediente.verificador import independientes
+    ls = [_l(10, "A", "B"), _l(10, "A"), _l(10, "B")]
+    assert independientes(ls) == 2 and independientes(ls[::-1]) == 2
+    assert estado(_c(), ls)[0] == OK
+
+
+def test_lectura_estricta_del_salut():
+    # 4 «referencias» del Salut se calculan solo con otras medidas del modelo (34, 35, 37 y 38): sin ellas quedan con una sola referencia
+    from expediente.verificador import cuenta_estricta
+    filas, cuenta = revisar(cargar(SALUT))
+    assert cuenta_estricta(filas) == {OK: 35, FALTA: 5}
+    assert sorted(f["cota"]["n"] for f in filas if f["estricto"] == FALTA and f["estado"] == OK) == [34, 35, 37, 38]
+
+
+def test_lecturas_del_salut_llevan_su_base():
+    import collections
+    c = collections.Counter(l["base"] for l in cargar(SALUT).lecturas)
+    assert c == {"literal": 62, "escala_modelo": 26, "interna": 4}

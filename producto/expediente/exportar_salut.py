@@ -88,6 +88,16 @@ def camaras():
     return out
 
 
+# De qué depende el valor de cada lectura, leído a mano en revision_20.py (01/12/2026). {nº de medida: {nº de lectura: base}}
+#  «interna»: se calcula SOLO con otras medidas del modelo (no es una lectura de foto): no debería contar como referencia.
+#  «escala_modelo»: lectura de foto pasada a metros con otra medida del modelo (radio del tambor, de la visera…): si esa cambia, esta cambia.
+#  Las demás son «literal»: un número leído y escrito tal cual.
+BASE = {1: {1: "e", 2: "e", 3: "e"}, 2: {1: "e", 2: "e"}, 3: {2: "e"}, 4: {1: "e", 2: "e", 3: "e"}, 5: {1: "e", 2: "e"}, 6: {1: "e", 2: "e"},
+        7: {1: "e", 2: "e"}, 8: {1: "e", 2: "e"}, 12: {1: "e", 2: "e"}, 13: {2: "e"}, 14: {2: "e"}, 20: {1: "e", 2: "e"}, 23: {2: "e"},
+        24: {1: "e", 2: "e"}, 34: {2: "i"}, 35: {1: "i"}, 37: {2: "i"}, 38: {2: "i"}}
+_BASE = {"e": "escala_modelo", "i": "interna"}
+
+
 def exportar(salida):
     g = ejecutar_revision()
     brutos = {"F09": g["F09"], "F01": g["F01"], "F02": g["F02"], "Alamy": g["ALAMY"], "F15": g["F15"],
@@ -99,7 +109,8 @@ def exportar(salida):
         for i, (etiqueta, valor) in enumerate(refs, 1):
             evs = ids_de(etiqueta); usadas += [e for e in evs if e not in usadas]
             metodo = etiqueta[len(etiqueta.split(" (")[0]):].strip(" ()") or None
-            lecturas.append(dict(id=f"{cid}-L{i}", cota=cid, valor=float(valor), evidencias=evs, etiqueta=etiqueta, metodo=metodo))
+            lecturas.append(dict(id=f"{cid}-L{i}", cota=cid, valor=float(valor), evidencias=evs, etiqueta=etiqueta, metodo=metodo,
+                                 base=_BASE.get(BASE.get(n, {}).get(i), "literal")))
     evidencias = [dict(id=e, tipo=tipo_de(e), fuente=None, fecha=None, en_bruto=_num(brutos.get(e))) for e in usadas]
     ex = Expediente(carpeta=salida,
                     edificio=dict(id="hotel_salut", nombre="Hotel Salut (Салют)", ciudad="Kyiv",

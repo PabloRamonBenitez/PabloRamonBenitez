@@ -62,10 +62,10 @@ def leer_hoja():
         for c in columnas:
             celdas.append(dict(zona=r[0], columna=c["id"], estado=r[c["_i"]], nota=""))
     # notas: hoja Evidencias (zona, foto, estado, nota); una columna puede reunir varias fotos
-    col_de = {}
-    for c in columnas:
-        for f, orig in zip(c["evidencias"], [x for x in re.split(r"/", [h for i, h in cols if f"C{c['id'][1:]}" == h.split("\n")[0]][0].split("\n", 1)[1])]):
-            col_de[orig] = c["id"]
+    col_de = {}                                   # la hoja Evidencias nombra la foto como en la cabecera: «F09» o «F02/F14»
+    for i, h in cols:
+        cid, fotos = h.split("\n", 1); col_de[fotos] = cid
+        for f in fotos.split("/"): col_de.setdefault(f, cid)
     notas = collections.defaultdict(list)
     for z, foto, est, nota in wb["Evidencias"].iter_rows(min_row=2, values_only=True):
         if foto in col_de and nota: notas[(z, col_de[foto])].append(nota if str(nota).lstrip().startswith(str(foto)) else f"{foto}: {nota}")

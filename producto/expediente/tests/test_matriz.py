@@ -1,5 +1,5 @@
-"""Pruebas de la matriz viva. La principal: con las medidas del 27/11 la matriz reproduce celda a celda la hoja de maqueta_salut;
-con las de hoy, caducan exactamente las celdas de las zonas cuyas medidas han cambiado."""
+"""Pruebas de la matriz viva. Con las medidas del 27/11 la matriz coincide celda a celda con la hoja de maqueta_salut (esto solo demuestra
+que la importación es fiel, no que la hoja sea correcta); con las de hoy, caducan las celdas de las zonas cuyas medidas han cambiado."""
 import copy, os, sys
 import openpyxl
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))

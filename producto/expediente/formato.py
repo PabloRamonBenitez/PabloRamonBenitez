@@ -76,6 +76,7 @@ def validar(ex):
     for l in ex.lecturas:
         if l.get("cota") not in ids_co: err.append(f"lectura {l.get('id')!r}: cota {l.get('cota')!r} no existe")
         if not isinstance(l.get("valor"), (int, float)): err.append(f"lectura {l.get('id')!r}: valor no numérico")
+        if l.get("base", "literal") not in ("literal", "escala_modelo", "interna"): err.append(f"lectura {l.get('id')!r}: base {l.get('base')!r} desconocida")
         evs = l.get("evidencias") or []
         if not evs: err.append(f"lectura {l.get('id')!r}: sin evidencias")
         for e in evs:

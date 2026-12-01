@@ -9,7 +9,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C01-L2",
@@ -19,7 +20,8 @@
     "F01"
    ],
    "etiqueta": "F01",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C01-L3",
@@ -29,7 +31,8 @@
     "F02"
    ],
    "etiqueta": "F02",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C02-L1",
@@ -39,7 +42,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C02-L2",
@@ -49,7 +53,8 @@
     "F01"
    ],
    "etiqueta": "F01",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C03-L1",
@@ -59,7 +64,8 @@
     "satélite"
    ],
    "etiqueta": "satélite (Ø 24,35)",
-   "metodo": "Ø 24,35"
+   "metodo": "Ø 24,35",
+   "base": "literal"
   },
   {
    "id": "C03-L2",
@@ -69,7 +75,8 @@
     "Alamy"
    ],
    "etiqueta": "Alamy (escala del remate)",
-   "metodo": "escala del remate"
+   "metodo": "escala del remate",
+   "base": "escala_modelo"
   },
   {
    "id": "C04-L1",
@@ -79,7 +86,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C04-L2",
@@ -89,7 +97,8 @@
     "F02"
    ],
    "etiqueta": "F02",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C04-L3",
@@ -99,7 +108,8 @@
     "Alamy"
    ],
    "etiqueta": "Alamy",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C05-L1",
@@ -109,7 +119,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C05-L2",
@@ -119,7 +130,8 @@
     "F02"
    ],
    "etiqueta": "F02",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C06-L1",
@@ -129,7 +141,8 @@
     "Alamy"
    ],
    "etiqueta": "Alamy",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C06-L2",
@@ -139,7 +152,8 @@
     "dron"
    ],
    "etiqueta": "dron",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C07-L1",
@@ -149,7 +163,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C07-L2",
@@ -159,7 +174,8 @@
     "F02"
    ],
    "etiqueta": "F02",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C08-L1",
@@ -169,7 +185,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C08-L2",
@@ -179,7 +196,8 @@
     "F01"
    ],
    "etiqueta": "F01",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C08-L3",
@@ -189,7 +207,8 @@
     "Alamy"
    ],
    "etiqueta": "Alamy (canto+hueco+poyete+ranura)",
-   "metodo": "canto+hueco+poyete+ranura"
+   "metodo": "canto+hueco+poyete+ranura",
+   "base": "literal"
   },
   {
    "id": "C09-L1",
@@ -199,7 +218,8 @@
     "Alamy"
    ],
    "etiqueta": "Alamy",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C09-L2",
@@ -209,7 +229,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C10-L1",
@@ -219,7 +240,8 @@
     "Alamy"
    ],
    "etiqueta": "Alamy",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C10-L2",
@@ -229,7 +251,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C11-L1",
@@ -239,7 +262,8 @@
     "Alamy"
    ],
    "etiqueta": "Alamy",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C11-L2",
@@ -249,7 +273,8 @@
     "F09"
    ],
    "etiqueta": "F09 (peto incluido)",
-   "metodo": "peto incluido"
+   "metodo": "peto incluido",
+   "base": "literal"
   },
   {
    "id": "C12-L1",
@@ -259,7 +284,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C12-L2",
@@ -269,7 +295,8 @@
     "F15"
    ],
    "etiqueta": "F15 (escala: restaurante)",
-   "metodo": "escala: restaurante"
+   "metodo": "escala: restaurante",
+   "base": "escala_modelo"
   },
   {
    "id": "C13-L1",
@@ -279,7 +306,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C13-L2",
@@ -289,7 +317,8 @@
     "F15"
    ],
    "etiqueta": "F15",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C14-L1",
@@ -299,7 +328,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C14-L2",
@@ -309,7 +339,8 @@
     "F15"
    ],
    "etiqueta": "F15",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C15-L1",
@@ -319,7 +350,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C15-L2",
@@ -329,7 +361,8 @@
     "F14"
    ],
    "etiqueta": "F14",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C15-L3",
@@ -339,7 +372,8 @@
     "F15"
    ],
    "etiqueta": "F15",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C16-L1",
@@ -349,7 +383,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C16-L2",
@@ -359,7 +394,8 @@
     "F70"
    ],
    "etiqueta": "F70",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C16-L3",
@@ -369,7 +405,8 @@
     "F14"
    ],
    "etiqueta": "F14",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C17-L1",
@@ -379,7 +416,8 @@
     "F09"
    ],
    "etiqueta": "F09 (escala: columna)",
-   "metodo": "escala: columna"
+   "metodo": "escala: columna",
+   "base": "literal"
   },
   {
    "id": "C17-L2",
@@ -389,7 +427,8 @@
     "F01"
    ],
    "etiqueta": "F01",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C17-L3",
@@ -399,7 +438,8 @@
     "F02"
    ],
    "etiqueta": "F02",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C18-L1",
@@ -409,7 +449,8 @@
     "foto de frente"
    ],
    "etiqueta": "foto de frente",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C18-L2",
@@ -419,7 +460,8 @@
     "F78"
    ],
    "etiqueta": "F78",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C19-L1",
@@ -429,7 +471,8 @@
     "F73"
    ],
    "etiqueta": "F73",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C19-L2",
@@ -439,7 +482,8 @@
     "F01"
    ],
    "etiqueta": "F01",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C19-L3",
@@ -449,7 +493,8 @@
     "F47"
    ],
    "etiqueta": "F47",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C20-L1",
@@ -459,7 +504,8 @@
     "satélite A–D + A–E"
    ],
    "etiqueta": "satélite A–D + A–E (posición de A)",
-   "metodo": "posición de A"
+   "metodo": "posición de A",
+   "base": "escala_modelo"
   },
   {
    "id": "C20-L2",
@@ -469,7 +515,8 @@
     "satélite D–C"
    ],
    "etiqueta": "satélite D–C",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C20-L3",
@@ -479,7 +526,8 @@
     "Google"
    ],
    "etiqueta": "Google (94,82, medido a otro punto)",
-   "metodo": "94,82, medido a otro punto"
+   "metodo": "94,82, medido a otro punto",
+   "base": "literal"
   },
   {
    "id": "C21-L1",
@@ -489,7 +537,8 @@
     "satélite PDF"
    ],
    "etiqueta": "satélite PDF",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C21-L2",
@@ -499,7 +548,8 @@
     "satélite F61"
    ],
    "etiqueta": "satélite F61",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C21-L3",
@@ -509,7 +559,8 @@
     "satélite F60"
    ],
    "etiqueta": "satélite F60",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C22-L1",
@@ -519,7 +570,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C22-L2",
@@ -529,7 +581,8 @@
     "F14"
    ],
    "etiqueta": "F14",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C22-L3",
@@ -539,7 +592,8 @@
     "F02"
    ],
    "etiqueta": "F02",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C22-L4",
@@ -549,7 +603,8 @@
     "F01"
    ],
    "etiqueta": "F01",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C23-L1",
@@ -559,7 +614,8 @@
     "Alamy"
    ],
    "etiqueta": "Alamy",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C23-L2",
@@ -570,7 +626,8 @@
     "F09"
    ],
    "etiqueta": "satélite ÷ F09",
-   "metodo": null
+   "metodo": null,
+   "base": "escala_modelo"
   },
   {
    "id": "C24-L1",
@@ -580,7 +637,8 @@
     "F09"
    ],
    "etiqueta": "F09 (corregida la perspectiva)",
-   "metodo": "corregida la perspectiva"
+   "metodo": "corregida la perspectiva",
+   "base": "escala_modelo"
   },
   {
    "id": "C24-L2",
@@ -590,7 +648,8 @@
     "F02"
    ],
    "etiqueta": "F02 (corregida la perspectiva)",
-   "metodo": "corregida la perspectiva"
+   "metodo": "corregida la perspectiva",
+   "base": "escala_modelo"
   },
   {
    "id": "C25-L1",
@@ -600,7 +659,8 @@
     "F09"
    ],
    "etiqueta": "F09 (130 px / 12,9)",
-   "metodo": "130 px / 12,9"
+   "metodo": "130 px / 12,9",
+   "base": "literal"
   },
   {
    "id": "C25-L2",
@@ -610,7 +670,8 @@
     "F18"
    ],
    "etiqueta": "F18 (4 y pico paños de 2,45)",
-   "metodo": "4 y pico paños de 2,45"
+   "metodo": "4 y pico paños de 2,45",
+   "base": "literal"
   },
   {
    "id": "C26-L1",
@@ -620,7 +681,8 @@
     "F09"
    ],
    "etiqueta": "F09 (165 px / 12,9)",
-   "metodo": "165 px / 12,9"
+   "metodo": "165 px / 12,9",
+   "base": "literal"
   },
   {
    "id": "C26-L2",
@@ -630,7 +692,8 @@
     "F18"
    ],
    "etiqueta": "F18 (5 y pico paños de 2,45)",
-   "metodo": "5 y pico paños de 2,45"
+   "metodo": "5 y pico paños de 2,45",
+   "base": "literal"
   },
   {
    "id": "C27-L1",
@@ -640,7 +703,8 @@
     "F01"
    ],
    "etiqueta": "F01",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C27-L2",
@@ -650,7 +714,8 @@
     "sección AA del usuario"
    ],
    "etiqueta": "sección AA del usuario",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C28-L1",
@@ -660,7 +725,8 @@
     "F73"
    ],
    "etiqueta": "F73",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C28-L2",
@@ -670,7 +736,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C29-L1",
@@ -680,7 +747,8 @@
     "F73"
    ],
    "etiqueta": "F73",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C29-L2",
@@ -690,7 +758,8 @@
     "F76"
    ],
    "etiqueta": "F76 (a cota de terraza)",
-   "metodo": "a cota de terraza"
+   "metodo": "a cota de terraza",
+   "base": "literal"
   },
   {
    "id": "C30-L1",
@@ -700,7 +769,8 @@
     "usuario + fotos 25/11"
    ],
    "etiqueta": "usuario + fotos 25/11",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C30-L2",
@@ -710,7 +780,8 @@
     "foto lateral"
    ],
    "etiqueta": "foto lateral",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C31-L1",
@@ -720,7 +791,8 @@
     "F09"
    ],
    "etiqueta": "F09 (banda + pavés)",
-   "metodo": "banda + pavés"
+   "metodo": "banda + pavés",
+   "base": "literal"
   },
   {
    "id": "C31-L2",
@@ -731,7 +803,8 @@
     "F18"
    ],
    "etiqueta": "F14 / F18",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C32-L1",
@@ -741,7 +814,8 @@
     "F01"
    ],
    "etiqueta": "F01",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C32-L2",
@@ -751,7 +825,8 @@
     "F47"
    ],
    "etiqueta": "F47",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C32-L3",
@@ -761,7 +836,8 @@
     "usuario"
    ],
    "etiqueta": "usuario",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C33-L1",
@@ -771,7 +847,8 @@
     "F09"
    ],
    "etiqueta": "F09",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C33-L2",
@@ -781,7 +858,8 @@
     "Alamy"
    ],
    "etiqueta": "Alamy (MGF)",
-   "metodo": "MGF"
+   "metodo": "MGF",
+   "base": "literal"
   },
   {
    "id": "C34-L1",
@@ -791,7 +869,8 @@
     "Bing"
    ],
    "etiqueta": "Bing",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C34-L2",
@@ -801,7 +880,8 @@
     "F73"
    ],
    "etiqueta": "F73 (el hueco 11 asoma por encima de la rampa: su arranque)",
-   "metodo": "el hueco 11 asoma por encima de la rampa: su arranque"
+   "metodo": "el hueco 11 asoma por encima de la rampa: su arranque",
+   "base": "interna"
   },
   {
    "id": "C35-L1",
@@ -811,7 +891,8 @@
     "F72"
    ],
    "etiqueta": "F72 (todo el tramo pilar–muro final)",
-   "metodo": "todo el tramo pilar–muro final"
+   "metodo": "todo el tramo pilar–muro final",
+   "base": "interna"
   },
   {
    "id": "C35-L2",
@@ -821,7 +902,8 @@
     "usuario 28/11"
    ],
    "etiqueta": "usuario 28/11",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C36-L1",
@@ -831,7 +913,8 @@
     "usuario 28/11"
    ],
    "etiqueta": "usuario 28/11",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C36-L2",
@@ -841,7 +924,8 @@
     "F73"
    ],
    "etiqueta": "F73",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C37-L1",
@@ -851,7 +935,8 @@
     "satélite F37"
    ],
    "etiqueta": "satélite F37",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C37-L2",
@@ -861,7 +946,8 @@
     "F47"
    ],
    "etiqueta": "F47 (mitad interior del ala)",
-   "metodo": "mitad interior del ala"
+   "metodo": "mitad interior del ala",
+   "base": "interna"
   },
   {
    "id": "C38-L1",
@@ -871,7 +957,8 @@
     "satélite F36"
    ],
    "etiqueta": "satélite F36",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C38-L2",
@@ -882,7 +969,8 @@
     "F47"
    ],
    "etiqueta": "F01 / F47 (acaba sobre el 2.º hueco)",
-   "metodo": "acaba sobre el 2.º hueco"
+   "metodo": "acaba sobre el 2.º hueco",
+   "base": "interna"
   },
   {
    "id": "C39-L1",
@@ -892,7 +980,8 @@
     "F02"
    ],
    "etiqueta": "F02",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C39-L2",
@@ -902,7 +991,8 @@
     "F14"
    ],
    "etiqueta": "F14",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C39-L3",
@@ -912,7 +1002,8 @@
     "F23"
    ],
    "etiqueta": "F23",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   },
   {
    "id": "C40-L1",
@@ -922,7 +1013,8 @@
     "Alamy"
    ],
    "etiqueta": "Alamy",
-   "metodo": null
+   "metodo": null,
+   "base": "literal"
   }
  ]
 }

@@ -46,6 +46,7 @@ Todos los archivos llevan `"formato": 1` y una lista con su nombre (`evidencias`
 - `evidencias`: lista de ids de evidencias de las que sale (una lectura puede combinar dos fotos).
 - `etiqueta`: como se muestra al usuario (`F09 (escala: columna)`).
 - `metodo`: cómo se obtuvo, si se sabe.
+- `base`: de qué depende el valor. `literal` (un número leído y escrito tal cual), `escala_modelo` (lectura de foto pasada a metros con otra medida del modelo: si esa cambia, esta deja de valer) o `interna` (calculada solo con otras medidas del modelo: no es una referencia).
 
 **ordenes.json**, cada elemento: `id` (M1, R4, E8…), `grupo`, `texto`, `fechas`, `control` (`A` automática, `F` foto, `M` revisión manual, combinables) y `herramienta` (el script que la comprueba, si lo hay).
 
@@ -71,10 +72,14 @@ Para cada cota se miran sus lecturas:
 4. Al menos 2 dentro y alguna fuera → **OK · X discordante** (se señala la que discrepa).
 5. Menos de 2 dentro → **NO ENCAJA**.
 
+**Lectura estricta:** el comprobador da además el estado sin contar las lecturas `interna`. En el Salut la regla normal da 39 OK y 1 falta; la estricta, 35 OK y 5 faltas (las medidas 34, 35, 37 y 38 tienen una sola referencia externa).
+
 Es la regla M9 de `maqueta_salut/ORDENES.md`, la misma que aplica `maqueta_salut/revision_20.py`, con un añadido: el punto 1. Antes, dos lecturas de la misma foto contaban como dos referencias.
 
 ## Límites de la versión 1
 
+- 26 de las 92 lecturas del Salut son `escala_modelo`: su valor en metros se congeló al exportar. Si cambia la medida que les sirve de escala, el expediente **no lo detecta** todavía. La clasificación `base` la hice leyendo `revision_20.py` a mano.
+- La independencia entre referencias se decide por el nombre de la evidencia: dos fuentes con nombres distintos (por ejemplo dos capturas de satélite) cuentan como independientes aunque vengan del mismo origen.
 - Las lecturas guardan el **valor ya calculado** y la evidencia de la que sale. Las fórmulas que convierten píxeles en metros siguen en `maqueta_salut/revision_20.py`; los píxeles en bruto quedan copiados en `evidencias.json` para que se pueda rehacer el cálculo.
 - Las órdenes se registran con su forma de control, pero sus comprobaciones automáticas siguen siendo los scripts de `maqueta_salut/` (`auditoria_planos.py`, `coherencia_vistas.py`…). Pasarlas al comprobador genérico es el paso 4 del roadmap.
 - Los vínculos zona → medida del Salut los asigné yo (paso 2) a partir de las 40 medidas de la revisión; son un juicio, no un dato medido, y hay que revisarlos con Pablo. Una zona real depende de muchas más medidas que esas 40.

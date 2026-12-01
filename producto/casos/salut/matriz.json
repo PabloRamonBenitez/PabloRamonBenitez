@@ -73,7 +73,7 @@
    "zona": "Z01",
    "columna": "C03",
    "estado": "OK",
-   "nota": "",
+   "nota": "F02/F14: F02 0,376 · F14 0,377; centrado (0,0 / −0,22)",
    "con": {
     "C02": 5.1,
     "C22": -0.07,
@@ -330,7 +330,7 @@
    "zona": "Z02",
    "columna": "C03",
    "estado": "OK",
-   "nota": "",
+   "nota": "F02/F14: F14 0,953 (canto 1,88/1,89) · F02 0,944; centro F14 −2,87",
    "con": {
     "C03": 12.9,
     "C05": -2.4,
@@ -611,7 +611,7 @@
    "zona": "Z03",
    "columna": "C03",
    "estado": "OK",
-   "nota": "",
+   "nota": "F02/F14: F14: ancho 0,70 del tambor = Alamy (R 9,45); centro −1,94",
    "con": {
     "C04": 9.45,
     "C07": -1.7,
@@ -848,7 +848,7 @@
    "zona": "Z04",
    "columna": "C03",
    "estado": "≈",
-   "nota": "",
+   "nota": "F02/F14: F14/F02: forma, número y posición coinciden; sin medida fiable (vista desde abajo)",
    "con": {
     "C01": 13.55,
     "C09": 5.639999999999997
@@ -905,7 +905,7 @@
    "zona": "Z04",
    "columna": "C11",
    "estado": "≈",
-   "nota": "",
+   "nota": "F04/F06: módulo del barril, ojos y barandilla",
    "con": {
     "C01": 13.55,
     "C09": 5.639999999999997
@@ -1088,7 +1088,7 @@
    "zona": "Z05",
    "columna": "C03",
    "estado": "≈",
-   "nota": "",
+   "nota": "F02/F14: F14/F02: forma, número y posición coinciden; sin medida fiable (vista desde abajo)",
    "con": {
     "C09": 5.639999999999997
    }
@@ -1138,7 +1138,7 @@
    "zona": "Z05",
    "columna": "C11",
    "estado": "≈",
-   "nota": "",
+   "nota": "F04/F06: módulo del barril, ojos y barandilla",
    "con": {
     "C09": 5.639999999999997
    }
@@ -1313,7 +1313,7 @@
    "zona": "Z06",
    "columna": "C03",
    "estado": "OK",
-   "nota": "",
+   "nota": "F02/F14: F14: 7 forjados equidistantes, paso 41,2 px (3,10 m); 19 módulos",
    "con": {
     "C08": 3.1,
     "C33": 19.0
@@ -1370,7 +1370,7 @@
    "zona": "Z06",
    "columna": "C11",
    "estado": "≈",
-   "nota": "",
+   "nota": "F04/F06: módulo del barril, ojos y barandilla",
    "con": {
     "C08": 3.1,
     "C33": 19.0
@@ -1561,7 +1561,7 @@
    "zona": "Z07",
    "columna": "C03",
    "estado": "OK",
-   "nota": "",
+   "nota": "F02/F14: F14 (13,29 px/m): pavés 1,43 · banda 1,13 · borde +14,44 (independiente de F09); escalón de las aletas en la 2.ª planta",
    "con": {
     "C08": 3.1,
     "C31": 14.51
@@ -1785,7 +1785,7 @@
    "zona": "Z08",
    "columna": "C03",
    "estado": "OK",
-   "nota": "",
+   "nota": "F02/F14: F14: base del cuello +9,0/9,4 (duda 1); ménsulas bajo el barril",
    "con": {
     "C31": 14.51,
     "C33": 19.0
@@ -2006,7 +2006,7 @@
    "zona": "Z09",
    "columna": "C03",
    "estado": "OK",
-   "nota": "",
+   "nota": "F02/F14: F14: +9,02 aparente / ≈ +9,4",
    "con": {
     "C16": 9.2,
     "C17": 9.0
@@ -2234,7 +2234,7 @@
    "zona": "Z10",
    "columna": "C03",
    "estado": "OK",
-   "nota": "",
+   "nota": "F02/F14: F14 (13,29 px/m): columna 80 px = 6,0 m (modelo 6,5 ± 0,6); asoma delante de la banda del restaurante",
    "con": {
     "C12": 6.5
    }
@@ -2451,7 +2451,7 @@
    "zona": "Z11",
    "columna": "C03",
    "estado": "≈",
-   "nota": "",
+   "nota": "F02/F14: F14/F02: forma, número y posición coinciden; sin medida fiable (vista desde abajo)",
    "con": {
     "C13": 16.050681899999997,
     "C15": 7.2,
@@ -2678,7 +2678,7 @@
    "zona": "Z12",
    "columna": "C03",
    "estado": "≈",
-   "nota": "",
+   "nota": "F02/F14: F14/F02: forma, número y posición coinciden; sin medida fiable (vista desde abajo)",
    "con": {}
   },
   {
@@ -2885,7 +2885,7 @@
    "zona": "Z13",
    "columna": "C03",
    "estado": "≈",
-   "nota": "",
+   "nota": "F02/F14: F14/F02: forma, número y posición coinciden; sin medida fiable (vista desde abajo)",
    "con": {
     "C13": 16.050681899999997,
     "C15": 7.2,
@@ -3104,7 +3104,7 @@
    "zona": "Z14",
    "columna": "C03",
    "estado": "≈",
-   "nota": "",
+   "nota": "F02/F14: F14/F02: forma, número y posición coinciden; sin medida fiable (vista desde abajo)",
    "con": {}
   },
   {
@@ -3307,7 +3307,7 @@
    "zona": "Z15",
    "columna": "C03",
    "estado": "≈",
-   "nota": "",
+   "nota": "F02/F14: F14: chorros en abanico a la izquierda de la columna (6,5 m), la derecha tapada por el autobús; bordillo bajo",
    "con": {}
   },
   {
@@ -3514,7 +3514,7 @@
    "zona": "Z16",
    "columna": "C03",
    "estado": "≈",
-   "nota": "",
+   "nota": "F02/F14: F14/F02: forma, número y posición coinciden; sin medida fiable (vista desde abajo)",
    "con": {
     "C35": 2.6
    }
@@ -3729,7 +3729,7 @@
    "zona": "Z17",
    "columna": "C03",
    "estado": "≈",
-   "nota": "",
+   "nota": "F02/F14: F14/F02: forma, número y posición coinciden; sin medida fiable (vista desde abajo)",
    "con": {
     "C35": 2.6
    }
@@ -3946,7 +3946,7 @@
    "zona": "Z18",
    "columna": "C03",
    "estado": "≈",
-   "nota": "",
+   "nota": "F02/F14: F14/F02: forma, número y posición coinciden; sin medida fiable (vista desde abajo)",
    "con": {
     "C14": 13.364134775067154,
     "C27": 11.5
@@ -4364,7 +4364,7 @@
    "zona": "Z20",
    "columna": "C03",
    "estado": "≈",
-   "nota": "",
+   "nota": "F02/F14: F14/F02: forma, número y posición coinciden; sin medida fiable (vista desde abajo)",
    "con": {}
   },
   {

@@ -58,6 +58,20 @@ Pablo pegó un tramo de la conversación de la semana del Salut. De ahí salen r
 8. **Lo inventado se marca y no entra en el volumen.** Los interiores supuestos solo van en planos, con calidad de representación de arquitectura.
 9. **Calidad de representación** como requisito, no como adorno.
 
+Del segundo tramo de conversación que pegó Pablo salen más:
+
+10. **La matriz zonas × fotos es el tablero del producto.** En el Salut: 35 zonas y 37 juntas (los límites entre zonas) contra 28 fotos; cada celda es OK (medido o superpuesto), ≈ (coincide en forma), NO (conflicto) o ? (se ve pero no se ha contrastado). El fallo fue que se creó y no se mantuvo: se cambió el modelo durante días sin volver a ella. En el producto la matriz se actualiza sola: **cuando cambia una pieza, sus celdas vuelven a «?»** hasta que se contrastan de nuevo.
+11. **Las dudas se plantean como lámina de opciones.** Cada opción (A, B, C) proyectada sobre cada foto, con ✔ o ✘, y lo que implica elegirla. El usuario decide; el modelo no se toca hasta entonces.
+12. **Hipótesis con evidencia antes de cambiar.** Una medida se cambia cuando varias fotos independientes coinciden (cinco fotos frente a una discordante en la visera), no por una sola lectura. Nunca se pisa un dato firme con una foto suelta.
+13. **Medir por cocientes dentro de cada foto** (visera/tambor) permite detectar una foto con sesgo (Alamy salía un 10 % más estrecha por encima del tambor).
+14. **Los elementos repetidos engañan.** Las aletas cada 18,9° escondían una dirección de vista equivocada. La dirección se fija con referencias que no se repiten (escalera, letras). Vale también para verificar la identidad de las fotos.
+15. **Tres niveles de certeza, cada uno con su sitio:** el volumen solo lleva lo comprobado; los planos pueden llevar supuestos si el usuario los autoriza, marcados; del exterior no se inventa nada.
+16. **Solo se entrega lo regenerado.** Los errores «que ya estaban corregidos» venían de láminas antiguas reenviadas. Lo anterior va a un histórico.
+17. **El usuario también dibuja:** croquis y trazos sobre una foto o un plano (el camino en verde) son una entrada, no solo marcar una zona.
+18. **Variantes del resultado según el uso:** detalle, molde (grosores mínimos según la escala), desmontable; idioma de los rótulos; normas de representación.
+19. **Regenerar tiene que ser rápido y callado.** En esa semana hubo decenas de mensajes de «sigue en marcha» y se agotó el límite semanal. El producto regenera solo lo que depende de lo cambiado e informa una vez, al terminar.
+20. **Las instrucciones del usuario son datos.** Hubo que releer 214 mensajes para recuperar indicaciones no aplicadas. Cada indicación se guarda al darla, con su estado (aplicada, pendiente, anulada).
+
 Consecuencias en el plan: el expediente añade «piezas» (qué fotos muestran cada una), «decisiones» y «reglas del usuario»; la interfaz (paso 3) se centra en la comparación foto ↔ modelo con zonas marcadas; los planos pasan a ser un entregable, después del STL.
 
 ## 3. Arquitectura propuesta
@@ -97,6 +111,7 @@ Una carpeta por edificio, con archivos de formato fijo. Fuera del repositorio cu
 | `revision.md` | La tabla de dos referencias, generada | Verificador |
 | `observaciones.json` | «En esta foto, esto no cuadra»: foto, zona marcada, texto | Usuario, desde la interfaz |
 | `piezas.json` | Las partes del edificio y **todas** las evidencias donde se ve cada una | Representador, lector |
+| `matriz.json` | Zonas y juntas × evidencias, con el estado de cada celda; se invalida sola al cambiar una pieza | Verificador |
 | `decisiones.json` | Decisiones cerradas y reglas del usuario, con fecha; se repasan antes de cada entrega | Usuario, orquestador |
 | `edificio.stl` | El resultado | Representador |
 

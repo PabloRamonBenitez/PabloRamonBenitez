@@ -260,7 +260,7 @@
   },
   {
    "id": "F76",
-   "tipo": "foto",
+   "tipo": "maqueta",
    "fuente": null,
    "fecha": null,
    "en_bruto": null
@@ -323,6 +323,118 @@
   },
   {
    "id": "F23",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F19",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F08",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F04",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F06",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F10",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F11",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F12",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F13",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F22",
+   "tipo": "maqueta",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F35",
+   "tipo": "mapa",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F38",
+   "tipo": "mapa",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F71",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "F58",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "ESC-LAT",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "BOOKING",
+   "tipo": "foto",
+   "fuente": null,
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "FRONTAL",
    "tipo": "foto",
    "fuente": null,
    "fecha": null,

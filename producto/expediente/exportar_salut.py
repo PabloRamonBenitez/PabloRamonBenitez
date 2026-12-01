@@ -1,7 +1,7 @@
 """Crea el expediente del Hotel Salut (casos/salut/) a partir de maqueta_salut/, sin escribir nada en ella.
 Ejecuta revision_20.py en una COPIA temporal (porque al ejecutarse escribe REVISION_20.md) y traduce sus 40 puntos,
 sus lecturas en bruto y las órdenes de ORDENES.md al formato del expediente.
-Uso (desde producto/): python -m expediente.exportar_salut [carpeta_salida]"""
+Uso (desde producto/): python -m expediente.exportar_salut [carpeta_salida]   y después  python -m expediente.importar_matriz_salut"""
 import contextlib, io, os, re, runpy, shutil, sys, tempfile
 import numpy as np
 from .formato import Expediente, guardar, validar
@@ -94,6 +94,8 @@ def exportar(salida):
     err = validar(ex)
     if err: raise SystemExit("El expediente exportado no es válido:\n" + "\n".join(err))
     guardar(ex, salida)
+    for f in ("zonas.json", "matriz.json", "matriz.md"):        # la matriz depende de este expediente: se rehace con importar_matriz_salut
+        if os.path.exists(os.path.join(salida, f)): os.remove(os.path.join(salida, f))
     return ex
 
 

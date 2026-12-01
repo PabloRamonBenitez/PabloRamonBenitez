@@ -13,9 +13,12 @@ Un expediente es una carpeta con archivos JSON de formato fijo. Va en el reposit
 | `cotas.json` | Cada medida del modelo: valor, unidad, tolerancia, parte del edificio | Representador |
 | `lecturas.json` | Cada referencia que apoya o contradice una cota: valor medido, de qué evidencias sale y con qué método | Medidor, usuario |
 | `ordenes.json` | Las órdenes y decisiones del usuario, con fecha y cómo se comprueban | Usuario, orquestador |
+| `zonas.json` | Las zonas del edificio, las fotos (columnas) y las juntas entre zonas. Cada zona dice qué medidas la afectan | Representador, usuario |
+| `matriz.json` | Qué se ha contrastado de cada zona en cada foto, y con qué valores de medida | Comprobador, usuario |
 | `revision.md` | La tabla de dos referencias | **Generado** por el comprobador; no se edita a mano |
+| `matriz.md` | La matriz zonas × fotos con el estado de hoy | **Generado**; no se edita a mano |
 
-Previstos para los pasos siguientes (no existen todavía): `zonas.json` y `matriz.json` (paso 2), `dudas.json` y `observaciones.json` (paso 3), `modelo` (paso 5).
+Previstos para los pasos siguientes (no existen todavía): `dudas.json` y `observaciones.json` (paso 3), `modelo` (paso 5).
 
 ## Campos
 
@@ -43,6 +46,16 @@ Todos los archivos llevan `"formato": 1` y una lista con su nombre (`evidencias`
 
 **ordenes.json**, cada elemento: `id` (M1, R4, E8…), `grupo`, `texto`, `fechas`, `control` (`A` automática, `F` foto, `M` revisión manual, combinables) y `herramienta` (el script que la comprueba, si lo hay).
 
+**zonas.json**: `zonas` (`id`, `nombre`, `grupo`, `cotas`: ids de las medidas que la afectan), `columnas` (`id`, `evidencias`, `para_que`) y `juntas` (`id`, `zonas`: las dos zonas que se tocan, `limite`).
+
+**matriz.json**: `fecha_base`, `cotas_base` (valor de cada medida en esa fecha), `conflictos` y `celdas`. Cada celda: `zona`, `columna`, `estado`, `nota` y `con` (el valor de cada medida de su zona **cuando se contrastó**).
+
+## La matriz viva
+
+Estados de celda: **OK** contrastada (medida o superposición) · **≈** coincide en forma, medida aproximada · **NO** conflicto abierto · **?** caducada o sin contrastar con el modelo actual · **–** la zona no se ve en esa foto.
+
+Nadie pone «?» a mano. Una celda guarda con qué valores se contrastó (`con`). Si alguna de las medidas de su zona vale hoy otra cosa, su estado vivo es «?» hasta que se vuelva a contrastar (`matriz.contrastar`). Las celdas «–» nunca caducan. Una zona sin ninguna medida vinculada tampoco caduca sola; la lista de esas zonas sale en `matriz.md`.
+
 ## La regla del comprobador (dos referencias)
 
 Para cada cota se miran sus lecturas:
@@ -59,4 +72,5 @@ Es la regla M9 de `maqueta_salut/ORDENES.md`, la misma que aplica `maqueta_salut
 
 - Las lecturas guardan el **valor ya calculado** y la evidencia de la que sale. Las fórmulas que convierten píxeles en metros siguen en `maqueta_salut/revision_20.py`; los píxeles en bruto quedan copiados en `evidencias.json` para que se pueda rehacer el cálculo.
 - Las órdenes se registran con su forma de control, pero sus comprobaciones automáticas siguen siendo los scripts de `maqueta_salut/` (`auditoria_planos.py`, `coherencia_vistas.py`…). Pasarlas al comprobador genérico es el paso 4 del roadmap.
+- Los vínculos zona → medida del Salut los asigné yo (paso 2) a partir de las 40 medidas de la revisión; son un juicio, no un dato medido, y hay que revisarlos con Pablo. Una zona real depende de muchas más medidas que esas 40.
 - Fuente y fecha de muchas evidencias del Salut están en `null`: no constan en el código y no se inventan.

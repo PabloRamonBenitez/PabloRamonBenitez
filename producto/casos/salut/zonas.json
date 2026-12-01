@@ -1,0 +1,796 @@
+{
+ "formato": 1,
+ "zonas": [
+  {
+   "id": "Z01",
+   "nombre": "Remate, zócalo y letrero САЛЮТ ×2 en arco",
+   "grupo": "Torre",
+   "cotas": [
+    "C02",
+    "C22",
+    "C39",
+    "C40"
+   ]
+  },
+  {
+   "id": "Z02",
+   "nombre": "Visera desplazada, barandilla abierta y lucernario",
+   "grupo": "Torre",
+   "cotas": [
+    "C03",
+    "C05",
+    "C06",
+    "C10",
+    "C23",
+    "C24"
+   ]
+  },
+  {
+   "id": "Z03",
+   "nombre": "Banda acristalada con montantes",
+   "grupo": "Torre",
+   "cotas": [
+    "C04",
+    "C07",
+    "C11"
+   ]
+  },
+  {
+   "id": "Z04",
+   "nombre": "Tambor: 13 ojos con tubos, lado ciego y puerta",
+   "grupo": "Torre",
+   "cotas": [
+    "C01",
+    "C09"
+   ]
+  },
+  {
+   "id": "Z05",
+   "nombre": "Cubierta del barril: barandilla abierta, peto cortado en la escalera",
+   "grupo": "Torre",
+   "cotas": [
+    "C09"
+   ]
+  },
+  {
+   "id": "Z06",
+   "nombre": "Barril: forjados, canto, poyete, ranura, 19 aletas y gárgolas",
+   "grupo": "Torre",
+   "cotas": [
+    "C08",
+    "C33"
+   ]
+  },
+  {
+   "id": "Z07",
+   "nombre": "Barril: 1.ª planta (pavés 1,40, banda 1,09 sin ranura)",
+   "grupo": "Torre",
+   "cotas": [
+    "C08",
+    "C31"
+   ]
+  },
+  {
+   "id": "Z08",
+   "nombre": "Vigas radiales y fondo plano (+14,51), aletas con escalón",
+   "grupo": "Torre",
+   "cotas": [
+    "C31",
+    "C33"
+   ]
+  },
+  {
+   "id": "Z09",
+   "nombre": "Cuello (sin losa volada, ángulo recto)",
+   "grupo": "Torre",
+   "cotas": [
+    "C16",
+    "C17"
+   ]
+  },
+  {
+   "id": "Z10",
+   "nombre": "Columna",
+   "grupo": "Torre",
+   "cotas": [
+    "C12"
+   ]
+  },
+  {
+   "id": "Z11",
+   "nombre": "Chaflán: banda del restaurante (P1, franja de ventanas)",
+   "grupo": "Chaflán",
+   "cotas": [
+    "C13",
+    "C15",
+    "C26"
+   ]
+  },
+  {
+   "id": "Z12",
+   "nombre": "Chaflán: PB del restaurante hundida",
+   "grupo": "Chaflán",
+   "cotas": []
+  },
+  {
+   "id": "Z13",
+   "nombre": "Chaflán: banda del hotel y esquina a 90° volada",
+   "grupo": "Chaflán",
+   "cotas": [
+    "C13",
+    "C15",
+    "C25"
+   ]
+  },
+  {
+   "id": "Z14",
+   "nombre": "Chaflán: entrada del hotel en hueco (PB)",
+   "grupo": "Chaflán",
+   "cotas": []
+  },
+  {
+   "id": "Z15",
+   "nombre": "Pie de columna",
+   "grupo": "Chaflán",
+   "cotas": []
+  },
+  {
+   "id": "Z16",
+   "nombre": "Ala corta P1: logia (medianera, pilar, vidrio) y ladrillo ciego",
+   "grupo": "Ala corta",
+   "cotas": [
+    "C35"
+   ]
+  },
+  {
+   "id": "Z17",
+   "nombre": "Ala corta: PB a la calle",
+   "grupo": "Ala corta",
+   "cotas": [
+    "C35"
+   ]
+  },
+  {
+   "id": "Z18",
+   "nombre": "Ala corta: bloque alto (A–B 7,3, diagonal, arco por C)",
+   "grupo": "Ala corta",
+   "cotas": [
+    "C14",
+    "C27"
+   ]
+  },
+  {
+   "id": "Z19",
+   "nombre": "Ala corta: cuerpo volado y medianera",
+   "grupo": "Ala corta",
+   "cotas": []
+  },
+  {
+   "id": "Z20",
+   "nombre": "Rincón: línea posterior paralela al chaflán (teoría)",
+   "grupo": "Ala corta",
+   "cotas": []
+  },
+  {
+   "id": "Z21",
+   "nombre": "Concha: rampa de acceso con muro del relieve",
+   "grupo": "Ala larga",
+   "cotas": [
+    "C34"
+   ]
+  },
+  {
+   "id": "Z22",
+   "nombre": "PB en sombra bajo la concha",
+   "grupo": "Ala larga",
+   "cotas": []
+  },
+  {
+   "id": "Z23",
+   "nombre": "Ala larga: tramo ciego junto a la torre",
+   "grupo": "Ala larga",
+   "cotas": []
+  },
+  {
+   "id": "Z24",
+   "nombre": "Ala larga: fachada exterior con ventanas",
+   "grupo": "Ala larga",
+   "cotas": [
+    "C19",
+    "C20",
+    "C21",
+    "C28",
+    "C32"
+   ]
+  },
+  {
+   "id": "Z25",
+   "nombre": "Bar: planta sobre la terraza con cubierta volada",
+   "grupo": "Ala larga",
+   "cotas": [
+    "C37",
+    "C38"
+   ]
+  },
+  {
+   "id": "Z26",
+   "nombre": "Terraza de las sombrillas y peto",
+   "grupo": "Ala larga",
+   "cotas": [
+    "C15",
+    "C28"
+   ]
+  },
+  {
+   "id": "Z27",
+   "nombre": "Tramo final sin bar, testero y porche",
+   "grupo": "Ala larga",
+   "cotas": [
+    "C20",
+    "C21",
+    "C29",
+    "C36",
+    "C38"
+   ]
+  },
+  {
+   "id": "Z28",
+   "nombre": "Fachada interior del ala larga (patio)",
+   "grupo": "Ala larga",
+   "cotas": []
+  },
+  {
+   "id": "Z29",
+   "nombre": "Escalera: cuña 20,2°, 16 lamas, remate y muro inclinado",
+   "grupo": "Escalera",
+   "cotas": [
+    "C18",
+    "C30"
+   ]
+  },
+  {
+   "id": "Z30",
+   "nombre": "Escalera, lado izq.: puerta del tambor, cristalera, rellanos; lado dcho. lamas",
+   "grupo": "Escalera",
+   "cotas": []
+  },
+  {
+   "id": "Z32",
+   "nombre": "Lucernarios piramidales bajo el cuello",
+   "grupo": "Torre",
+   "cotas": []
+  },
+  {
+   "id": "Z33",
+   "nombre": "Pie de la escalera: losa blanca, núcleo y celosía baja",
+   "grupo": "Escalera",
+   "cotas": [
+    "C18"
+   ]
+  },
+  {
+   "id": "Z34",
+   "nombre": "10 lucernarios piramidales: 2 filas de 5 paralelas a la medianera, a tresbolillo (F01; H1 decidida 27/11)",
+   "grupo": "Ala corta",
+   "cotas": []
+  },
+  {
+   "id": "Z35",
+   "nombre": "Techo del restaurante en rampa (+7,20 → +11,50)",
+   "grupo": "Ala larga",
+   "cotas": []
+  },
+  {
+   "id": "Z31",
+   "nombre": "Patio interior de la L",
+   "grupo": "Escalera",
+   "cotas": []
+  }
+ ],
+ "juntas": [
+  {
+   "id": "J01",
+   "zonas": [
+    "Z01",
+    "Z02"
+   ],
+   "limite": "+43,7 apoyo del remate sobre la visera"
+  },
+  {
+   "id": "J02",
+   "zonas": [
+    "Z02",
+    "Z03"
+   ],
+   "limite": "+40,5 visera sobre la banda"
+  },
+  {
+   "id": "J03",
+   "zonas": [
+    "Z03",
+    "Z04"
+   ],
+   "limite": "+38,2 banda sobre el tambor"
+  },
+  {
+   "id": "J04",
+   "zonas": [
+    "Z04",
+    "Z05"
+   ],
+   "limite": "pie del tambor y terraza de servicio"
+  },
+  {
+   "id": "J05",
+   "zonas": [
+    "Z05",
+    "Z06"
+   ],
+   "limite": "+32,6 cubierta del barril"
+  },
+  {
+   "id": "J06",
+   "zonas": [
+    "Z06",
+    "Z07"
+   ],
+   "limite": "+18,1 pavés / plantas tipo"
+  },
+  {
+   "id": "J07",
+   "zonas": [
+    "Z07",
+    "Z08"
+   ],
+   "limite": "+15,2 canto inferior del barril y ménsulas"
+  },
+  {
+   "id": "J08",
+   "zonas": [
+    "Z08",
+    "Z09"
+   ],
+   "limite": "ménsulas que mueren en el cuello"
+  },
+  {
+   "id": "J09",
+   "zonas": [
+    "Z09",
+    "Z10"
+   ],
+   "limite": "+10,4 losa del cuello sobre la columna"
+  },
+  {
+   "id": "J10",
+   "zonas": [
+    "Z10",
+    "Z11"
+   ],
+   "limite": "columna entre la banda del restaurante"
+  },
+  {
+   "id": "J11",
+   "zonas": [
+    "Z10",
+    "Z13"
+   ],
+   "limite": "columna y banda del hotel"
+  },
+  {
+   "id": "J12",
+   "zonas": [
+    "Z10",
+    "Z15"
+   ],
+   "limite": "pie de la columna y fuente"
+  },
+  {
+   "id": "J13",
+   "zonas": [
+    "Z11",
+    "Z12"
+   ],
+   "limite": "vuelo de la banda del restaurante sobre la PB"
+  },
+  {
+   "id": "J14",
+   "zonas": [
+    "Z13",
+    "Z14"
+   ],
+   "limite": "vuelo de la banda del hotel sobre la entrada"
+  },
+  {
+   "id": "J15",
+   "zonas": [
+    "Z11",
+    "Z16"
+   ],
+   "limite": "arranque del chaflán en la calle"
+  },
+  {
+   "id": "J16",
+   "zonas": [
+    "Z16",
+    "Z17"
+   ],
+   "limite": "vuelo de la banda a la calle"
+  },
+  {
+   "id": "J17",
+   "zonas": [
+    "Z16",
+    "Z18"
+   ],
+   "limite": "banda a la calle y bloque alto"
+  },
+  {
+   "id": "J18",
+   "zonas": [
+    "Z18",
+    "Z19"
+   ],
+   "limite": "bloque alto y ladrillo"
+  },
+  {
+   "id": "J19",
+   "zonas": [
+    "Z18",
+    "Z20"
+   ],
+   "limite": "bloque alto y rincón"
+  },
+  {
+   "id": "J20",
+   "zonas": [
+    "Z20",
+    "Z28"
+   ],
+   "limite": "rincón y fachada interior del ala larga"
+  },
+  {
+   "id": "J21",
+   "zonas": [
+    "Z13",
+    "Z21"
+   ],
+   "limite": "esquina a 90° y arranque de la concha"
+  },
+  {
+   "id": "J22",
+   "zonas": [
+    "Z21",
+    "Z22"
+   ],
+   "limite": "concha y PB en sombra"
+  },
+  {
+   "id": "J23",
+   "zonas": [
+    "Z21",
+    "Z23"
+   ],
+   "limite": "concha contra el tramo ciego"
+  },
+  {
+   "id": "J24",
+   "zonas": [
+    "Z23",
+    "Z24"
+   ],
+   "limite": "fin de la fachada ciega, inicio de ventanas"
+  },
+  {
+   "id": "J25",
+   "zonas": [
+    "Z24",
+    "Z27"
+   ],
+   "limite": "ventanas y testero"
+  },
+  {
+   "id": "J26",
+   "zonas": [
+    "Z25",
+    "Z26"
+   ],
+   "limite": "voladizo del bar sobre la terraza"
+  },
+  {
+   "id": "J27",
+   "zonas": [
+    "Z25",
+    "Z27"
+   ],
+   "limite": "fin del bar"
+  },
+  {
+   "id": "J28",
+   "zonas": [
+    "Z26",
+    "Z27"
+   ],
+   "limite": "peto del testero"
+  },
+  {
+   "id": "J29",
+   "zonas": [
+    "Z06",
+    "Z29"
+   ],
+   "limite": "escalera pegada al barril"
+  },
+  {
+   "id": "J30",
+   "zonas": [
+    "Z29",
+    "Z30"
+   ],
+   "limite": "escalera y su encuentro"
+  },
+  {
+   "id": "J31",
+   "zonas": [
+    "Z30",
+    "Z25"
+   ],
+   "limite": "escalera entrando en el bar"
+  },
+  {
+   "id": "J32",
+   "zonas": [
+    "Z05",
+    "Z29"
+   ],
+   "limite": "puertas de servicio junto a la escalera"
+  },
+  {
+   "id": "J33",
+   "zonas": [
+    "Z28",
+    "Z31"
+   ],
+   "limite": "fachada interior y patio"
+  },
+  {
+   "id": "J34",
+   "zonas": [
+    "Z09",
+    "Z32"
+   ],
+   "limite": "lucernarios bajo el vuelo del cuello"
+  },
+  {
+   "id": "J35",
+   "zonas": [
+    "Z29",
+    "Z33"
+   ],
+   "limite": "losa blanca: fin de las lamas, núcleo debajo"
+  },
+  {
+   "id": "J36",
+   "zonas": [
+    "Z33",
+    "Z35"
+   ],
+   "limite": "la rampa del techo pasa junto al núcleo"
+  },
+  {
+   "id": "J37",
+   "zonas": [
+    "Z18",
+    "Z34"
+   ],
+   "limite": "claraboyas detrás del bloque alto"
+  }
+ ],
+ "columnas": [
+  {
+   "id": "C01",
+   "evidencias": [
+    "F01"
+   ],
+   "para_que": "F01"
+  },
+  {
+   "id": "C02",
+   "evidencias": [
+    "F23"
+   ],
+   "para_que": "F23"
+  },
+  {
+   "id": "C03",
+   "evidencias": [
+    "F02",
+    "F14"
+   ],
+   "para_que": "F02/F14"
+  },
+  {
+   "id": "C04",
+   "evidencias": [
+    "F09"
+   ],
+   "para_que": "F09"
+  },
+  {
+   "id": "C05",
+   "evidencias": [
+    "F18"
+   ],
+   "para_que": "F18"
+  },
+  {
+   "id": "C08",
+   "evidencias": [
+    "F15"
+   ],
+   "para_que": "F15"
+  },
+  {
+   "id": "C09",
+   "evidencias": [
+    "F19"
+   ],
+   "para_que": "F19"
+  },
+  {
+   "id": "C10",
+   "evidencias": [
+    "F08"
+   ],
+   "para_que": "F08"
+  },
+  {
+   "id": "C11",
+   "evidencias": [
+    "F04",
+    "F06"
+   ],
+   "para_que": "F04/F06"
+  },
+  {
+   "id": "C12",
+   "evidencias": [
+    "F10"
+   ],
+   "para_que": "F10"
+  },
+  {
+   "id": "C13",
+   "evidencias": [
+    "F11"
+   ],
+   "para_que": "F11"
+  },
+  {
+   "id": "C14",
+   "evidencias": [
+    "F12"
+   ],
+   "para_que": "F12"
+  },
+  {
+   "id": "C15",
+   "evidencias": [
+    "F13"
+   ],
+   "para_que": "F13"
+  },
+  {
+   "id": "C16",
+   "evidencias": [
+    "F22"
+   ],
+   "para_que": "F22"
+  },
+  {
+   "id": "C17",
+   "evidencias": [
+    "F35"
+   ],
+   "para_que": "F35"
+  },
+  {
+   "id": "C18",
+   "evidencias": [
+    "F38"
+   ],
+   "para_que": "F38"
+  },
+  {
+   "id": "C19",
+   "evidencias": [
+    "F47"
+   ],
+   "para_que": "F47"
+  },
+  {
+   "id": "C20",
+   "evidencias": [
+    "F71"
+   ],
+   "para_que": "F71"
+  },
+  {
+   "id": "C21",
+   "evidencias": [
+    "F73"
+   ],
+   "para_que": "F73"
+  },
+  {
+   "id": "C22",
+   "evidencias": [
+    "F76"
+   ],
+   "para_que": "F76"
+  },
+  {
+   "id": "C23",
+   "evidencias": [
+    "F58"
+   ],
+   "para_que": "F58"
+  },
+  {
+   "id": "C24",
+   "evidencias": [
+    "Alamy"
+   ],
+   "para_que": "ALAMY"
+  },
+  {
+   "id": "C25",
+   "evidencias": [
+    "F78"
+   ],
+   "para_que": "F78"
+  },
+  {
+   "id": "C26",
+   "evidencias": [
+    "ESC-LAT"
+   ],
+   "para_que": "ESC-LAT"
+  },
+  {
+   "id": "C27",
+   "evidencias": [
+    "foto de frente"
+   ],
+   "para_que": "ESC-FRENTE"
+  },
+  {
+   "id": "C28",
+   "evidencias": [
+    "dron"
+   ],
+   "para_que": "DRON"
+  },
+  {
+   "id": "C29",
+   "evidencias": [
+    "BOOKING"
+   ],
+   "para_que": "BOOKING"
+  },
+  {
+   "id": "C30",
+   "evidencias": [
+    "FRONTAL"
+   ],
+   "para_que": "FRONTAL"
+  },
+  {
+   "id": "C31",
+   "evidencias": [
+    "F70"
+   ],
+   "para_que": "F70"
+  }
+ ],
+ "origen_vinculos": "Asignados por Claude en el paso 2 (juicio mío, no medido). Solo cuentan las 40 medidas de la revisión. A revisar con Pablo."
+}

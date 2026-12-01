@@ -144,7 +144,7 @@ Sin GPU todo salvo el paso 8.
 |---|---|---|
 | 0 | **Orden del repositorio** (mover, no borrar) | **Hecho el 01/12/2026.** 7 de 7 pruebas pasan y `medir_fachada.py` da el mismo resultado que antes |
 | 1 | **Expediente + verificador genérico, con el Salut** | **Hecho el 01/12/2026.** Con el expediente del Salut el comprobador genérico da 39 OK y 1 falta, y el mismo estado que `revision_20.py` en las 40 filas. Las órdenes de `ORDENES.md` quedan registradas con su forma de control; sus comprobaciones automáticas siguen en `maqueta_salut/` hasta el paso 4 |
-| 2 | **Matriz viva** | Con el Salut: 35 zonas × fotos generada del expediente; al cambiar una cota, las celdas afectadas pasan a «?» |
+| 2 | **Matriz viva** | **Hecho el 01/12/2026.** Con el modelo del 27/11 reproduce las 1.015 celdas de la hoja del Salut una a una; con el de hoy, 56 de sus 224 celdas contrastadas quedan en «?» porque 10 de las 40 medidas cambiaron. Los vínculos zona → medida son un juicio mío a revisar; 13 de las 35 zonas no tienen ninguna medida vinculada |
 | 3 | **Tablero mínimo** | Con el Salut: se elige una zona y se ven todas sus fotos junto al modelo desde el mismo punto; una marca sobre la foto queda guardada; se mide |
 | 4 | **Prueba de regresiones** | Se reintroducen a propósito 10 errores históricos del Salut (el ángulo de 90°, la X antigua…) y el verificador detecta los 10 |
 | 5 | **Representador, primera prueba: la torre del Salut desde su expediente** | Supera el 0,36 de coincidencia del mejor bloque extruido; se informa el valor |

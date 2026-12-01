@@ -3,7 +3,9 @@ import json, os
 from dataclasses import dataclass, field
 
 FORMATO = 1
-ARCHIVOS = ("edificio", "evidencias", "cotas", "lecturas", "ordenes")
+ARCHIVOS = ("edificio", "evidencias", "cotas", "lecturas", "ordenes", "zonas", "matriz")
+ARCHIVOS_DICT = {"edificio", "zonas", "matriz"}      # archivos que son un objeto y no una lista
+ESTADOS_CELDA = {"OK", "≈", "NO", "?", "–"}
 TIPOS_EVIDENCIA = {"foto", "satelite", "mapa", "plano", "maqueta", "usuario"}
 UNIDADES = {"m", "n", "cociente"}
 
@@ -16,6 +18,8 @@ class Expediente:
     cotas: list = field(default_factory=list)
     lecturas: list = field(default_factory=list)
     ordenes: list = field(default_factory=list)
+    zonas: dict = field(default_factory=dict)       # {zonas, juntas, columnas}
+    matriz: dict = field(default_factory=dict)      # {fecha_base, cotas_base, celdas, conflictos}
 
     def lecturas_de(self, cota_id):
         return [l for l in self.lecturas if l["cota"] == cota_id]
@@ -30,7 +34,7 @@ def cargar(carpeta):
         d = json.load(open(ruta, encoding="utf-8"))
         if d.get("formato") != FORMATO:
             raise ValueError(f"{ruta}: formato {d.get('formato')!r}, se esperaba {FORMATO}")
-        setattr(ex, nombre, d if nombre == "edificio" else d.get(nombre, []))
+        setattr(ex, nombre, {k: x for k, x in d.items() if k != "formato"} if nombre in ARCHIVOS_DICT else d.get(nombre, []))
     return ex
 
 
@@ -38,7 +42,8 @@ def guardar(ex, carpeta=None):
     carpeta = carpeta or ex.carpeta; os.makedirs(carpeta, exist_ok=True)
     for nombre in ARCHIVOS:
         v = getattr(ex, nombre)
-        if nombre == "edificio":
+        if nombre in ARCHIVOS_DICT:
+            if not v: continue                                  # zonas y matriz son opcionales
             d = {"formato": FORMATO, **{k: x for k, x in v.items() if k != "formato"}}
         else:
             d = {"formato": FORMATO, nombre: v}
@@ -74,4 +79,34 @@ def validar(ex):
         if not evs: err.append(f"lectura {l.get('id')!r}: sin evidencias")
         for e in evs:
             if e not in ids_ev: err.append(f"lectura {l.get('id')!r}: evidencia {e!r} no existe")
+    err += _validar_matriz(ex, ids_ev, ids_co)
+    return err
+
+
+def _validar_matriz(ex, ids_ev, ids_co):
+    err = []
+    if not ex.zonas and not ex.matriz: return err
+    zs = ex.zonas.get("zonas", []); cols = ex.zonas.get("columnas", [])
+    ids_z = {z.get("id") for z in zs}; ids_c = {c.get("id") for c in cols}
+    if len(ids_z) != len(zs): err.append("zonas: ids repetidos")
+    if len(ids_c) != len(cols): err.append("columnas: ids repetidos")
+    for z in zs:
+        for c in z.get("cotas", []):
+            if c not in ids_co: err.append(f"zona {z['id']!r}: cota {c!r} no existe")
+    for c in cols:
+        for e in c.get("evidencias", []):
+            if e not in ids_ev: err.append(f"columna {c['id']!r}: evidencia {e!r} no existe")
+    for j in ex.zonas.get("juntas", []):
+        for z in j.get("zonas", []):
+            if z not in ids_z: err.append(f"junta {j.get('zonas')}: zona {z!r} no existe")
+    vistos = set()
+    for ce in ex.matriz.get("celdas", []):
+        k = (ce.get("zona"), ce.get("columna"))
+        if k in vistos: err.append(f"celda repetida {k}")
+        vistos.add(k)
+        if ce.get("zona") not in ids_z: err.append(f"celda {k}: zona no existe")
+        if ce.get("columna") not in ids_c: err.append(f"celda {k}: columna no existe")
+        if ce.get("estado") not in ESTADOS_CELDA: err.append(f"celda {k}: estado {ce.get('estado')!r} no válido")
+        for c in (ce.get("con") or {}):
+            if c not in ids_co: err.append(f"celda {k}: 'con' cita la cota {c!r}, que no existe")
     return err

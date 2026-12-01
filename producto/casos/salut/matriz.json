@@ -1,0 +1,7830 @@
+{
+ "formato": 1,
+ "fecha_base": "2026-11-27",
+ "origen": "maqueta_salut/MATRIZ_ZONAS_FOTOS_v2.xlsx (commit d355f20)",
+ "cotas_base": {
+  "C01": 13.55,
+  "C02": 5.1,
+  "C03": 12.9,
+  "C04": 9.45,
+  "C05": -2.4,
+  "C06": 4.459119305751341,
+  "C07": -1.7,
+  "C08": 3.1,
+  "C09": 5.639999999999997,
+  "C10": 1.8900000000000006,
+  "C11": 2.5600000000000023,
+  "C12": 6.5,
+  "C13": 16.050681899999997,
+  "C14": 13.364134775067154,
+  "C15": 7.2,
+  "C16": 9.2,
+  "C17": 9.0,
+  "C18": 11.6,
+  "C19": 11.0,
+  "C20": 94.8,
+  "C21": 105.63428489564821,
+  "C22": -0.07,
+  "C23": 2.5294117647058827,
+  "C24": 1.75,
+  "C25": 10.1,
+  "C26": 12.8,
+  "C27": 11.5,
+  "C28": 8.5,
+  "C29": 7.2,
+  "C30": 5.57666188972519,
+  "C31": 14.51,
+  "C32": 7.0,
+  "C33": 19.0,
+  "C34": 58.9,
+  "C35": 2.6,
+  "C36": 0.0,
+  "C37": 6.21,
+  "C38": 7.81,
+  "C39": 5.1,
+  "C40": 7.630000000000003
+ },
+ "celdas": [
+  {
+   "zona": "Z01",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: F01: remate/tambor 0,382; «ЮТ … liso … С»: hueco entre las dos palabras",
+   "con": {
+    "C02": 5.1,
+    "C22": -0.07,
+    "C39": 5.1,
+    "C40": 7.630000000000003
+   }
+  },
+  {
+   "zona": "Z01",
+   "columna": "C02",
+   "estado": "OK",
+   "nota": "F23: F23: remate/tambor 0,387",
+   "con": {
+    "C02": 5.1,
+    "C22": -0.07,
+    "C39": 5.1,
+    "C40": 7.630000000000003
+   }
+  },
+  {
+   "zona": "Z01",
+   "columna": "C03",
+   "estado": "OK",
+   "nota": "",
+   "con": {
+    "C02": 5.1,
+    "C22": -0.07,
+    "C39": 5.1,
+    "C40": 7.630000000000003
+   }
+  },
+  {
+   "zona": "Z01",
+   "columna": "C04",
+   "estado": "OK",
+   "nota": "F09: F09: remate/tambor 0,375 → R 5,1; centrado (+0,07); САЛ con la С a +15° → 2.ª palabra (az 330°)",
+   "con": {
+    "C02": 5.1,
+    "C22": -0.07,
+    "C39": 5.1,
+    "C40": 7.630000000000003
+   }
+  },
+  {
+   "zona": "Z01",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C09",
+   "estado": "≈",
+   "nota": "F19: F19: САЛЮТ sigue la curva del remate (С de canto, Т girando); ГОТЕЛЬ es reciente → fuera",
+   "con": {
+    "C02": 5.1,
+    "C22": -0.07,
+    "C39": 5.1,
+    "C40": 7.630000000000003
+   }
+  },
+  {
+   "zona": "Z01",
+   "columna": "C10",
+   "estado": "≈",
+   "nota": "F08: F08: …АЛЮТ y otra С a la derecha → la palabra se repite",
+   "con": {
+    "C02": 5.1,
+    "C22": -0.07,
+    "C39": 5.1,
+    "C40": 7.630000000000003
+   }
+  },
+  {
+   "zona": "Z01",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C12",
+   "estado": "≈",
+   "nota": "F10: F10: letras sobre el remate, visera con barandilla, banda acristalada, ojos con tubos",
+   "con": {
+    "C02": 5.1,
+    "C22": -0.07,
+    "C39": 5.1,
+    "C40": 7.630000000000003
+   }
+  },
+  {
+   "zona": "Z01",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C21",
+   "estado": "≈",
+   "nota": "F73: F73: 0/5 puntos sobre aristas (0 %) · F73 calibrada con rms 27 px (débil); en F01 y Alamy el remate encaja",
+   "con": {
+    "C02": 5.1,
+    "C22": -0.07,
+    "C39": 5.1,
+    "C40": 7.630000000000003
+   }
+  },
+  {
+   "zona": "Z01",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C24",
+   "estado": "≈",
+   "nota": "ALAMY: alturas OK (MGF); ancho 4,6 = −10 % (Alamy comprimida por encima del tambor: 5 fotos contra 1); palabra 1 de −90° a +38°",
+   "con": {
+    "C02": 5.1,
+    "C22": -0.07,
+    "C39": 5.1,
+    "C40": 7.630000000000003
+   }
+  },
+  {
+   "zona": "Z01",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C28",
+   "estado": "OK",
+   "nota": "DRON: dron del usuario 26/11: САЛЮТ entero y de frente desde el patio = 2.ª palabra del arco",
+   "con": {
+    "C02": 5.1,
+    "C22": -0.07,
+    "C39": 5.1,
+    "C40": 7.630000000000003
+   }
+  },
+  {
+   "zona": "Z01",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z01",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: F01: visera/tambor 0,953",
+   "con": {
+    "C03": 12.9,
+    "C05": -2.4,
+    "C06": 4.459119305751341,
+    "C10": 1.8900000000000006,
+    "C23": 2.5294117647058827,
+    "C24": 1.75
+   }
+  },
+  {
+   "zona": "Z02",
+   "columna": "C02",
+   "estado": "OK",
+   "nota": "F23: F23: visera/tambor 0,958",
+   "con": {
+    "C03": 12.9,
+    "C05": -2.4,
+    "C06": 4.459119305751341,
+    "C10": 1.8900000000000006,
+    "C23": 2.5294117647058827,
+    "C24": 1.75
+   }
+  },
+  {
+   "zona": "Z02",
+   "columna": "C03",
+   "estado": "OK",
+   "nota": "",
+   "con": {
+    "C03": 12.9,
+    "C05": -2.4,
+    "C06": 4.459119305751341,
+    "C10": 1.8900000000000006,
+    "C23": 2.5294117647058827,
+    "C24": 1.75
+   }
+  },
+  {
+   "zona": "Z02",
+   "columna": "C04",
+   "estado": "OK",
+   "nota": "F09: F09: visera/tambor 0,948 → R 12,9; vuela 0,9 m fuera del peto del barril (modelo 0,90); centro −2,37 según U",
+   "con": {
+    "C03": 12.9,
+    "C05": -2.4,
+    "C06": 4.459119305751341,
+    "C10": 1.8900000000000006,
+    "C23": 2.5294117647058827,
+    "C24": 1.75
+   }
+  },
+  {
+   "zona": "Z02",
+   "columna": "C05",
+   "estado": "≈",
+   "nota": "F18: F18: cuello, ménsulas, bandas, concha con relieve; coincide en forma",
+   "con": {
+    "C03": 12.9,
+    "C05": -2.4,
+    "C06": 4.459119305751341,
+    "C10": 1.8900000000000006,
+    "C23": 2.5294117647058827,
+    "C24": 1.75
+   }
+  },
+  {
+   "zona": "Z02",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C09",
+   "estado": "≈",
+   "nota": "F19: F19: silueta desde la calle; letrero sobre el remate y rótulo ГОТЕЛЬ en la visera (actual)",
+   "con": {
+    "C03": 12.9,
+    "C05": -2.4,
+    "C06": 4.459119305751341,
+    "C10": 1.8900000000000006,
+    "C23": 2.5294117647058827,
+    "C24": 1.75
+   }
+  },
+  {
+   "zona": "Z02",
+   "columna": "C10",
+   "estado": "≈",
+   "nota": "F08: F08: tambor con ojos, banda, escalera con lamas y muro inclinado",
+   "con": {
+    "C03": 12.9,
+    "C05": -2.4,
+    "C06": 4.459119305751341,
+    "C10": 1.8900000000000006,
+    "C23": 2.5294117647058827,
+    "C24": 1.75
+   }
+  },
+  {
+   "zona": "Z02",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C12",
+   "estado": "≈",
+   "nota": "F10: F10: letras sobre el remate, visera con barandilla, banda acristalada, ojos con tubos",
+   "con": {
+    "C03": 12.9,
+    "C05": -2.4,
+    "C06": 4.459119305751341,
+    "C10": 1.8900000000000006,
+    "C23": 2.5294117647058827,
+    "C24": 1.75
+   }
+  },
+  {
+   "zona": "Z02",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: F35: cenital orientativa; organización en planta coincide",
+   "con": {
+    "C03": 12.9,
+    "C05": -2.4,
+    "C06": 4.459119305751341,
+    "C10": 1.8900000000000006,
+    "C23": 2.5294117647058827,
+    "C24": 1.75
+   }
+  },
+  {
+   "zona": "Z02",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C21",
+   "estado": "≈",
+   "nota": "F73: F73: 11/15 puntos sobre aristas (73 %)",
+   "con": {
+    "C03": 12.9,
+    "C05": -2.4,
+    "C06": 4.459119305751341,
+    "C10": 1.8900000000000006,
+    "C23": 2.5294117647058827,
+    "C24": 1.75
+   }
+  },
+  {
+   "zona": "Z02",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C24",
+   "estado": "≈",
+   "nota": "ALAMY: canto 1,89 y cotas OK; R 11,4 calibrada con los ojos (−10 %, ver Z01)",
+   "con": {
+    "C03": 12.9,
+    "C05": -2.4,
+    "C06": 4.459119305751341,
+    "C10": 1.8900000000000006,
+    "C23": 2.5294117647058827,
+    "C24": 1.75
+   }
+  },
+  {
+   "zona": "Z02",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C28",
+   "estado": "OK",
+   "nota": "DRON: dron del usuario 26/11: claraboya hacia la plaza (az 320°), a ≈130° de la escalera",
+   "con": {
+    "C03": 12.9,
+    "C05": -2.4,
+    "C06": 4.459119305751341,
+    "C10": 1.8900000000000006,
+    "C23": 2.5294117647058827,
+    "C24": 1.75
+   }
+  },
+  {
+   "zona": "Z02",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z02",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: F01: visibles y coincidentes en forma (fuera del barrido por puntos)",
+   "con": {
+    "C04": 9.45,
+    "C07": -1.7,
+    "C11": 2.5600000000000023
+   }
+  },
+  {
+   "zona": "Z03",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C04": 9.45,
+    "C07": -1.7,
+    "C11": 2.5600000000000023
+   }
+  },
+  {
+   "zona": "Z03",
+   "columna": "C03",
+   "estado": "OK",
+   "nota": "",
+   "con": {
+    "C04": 9.45,
+    "C07": -1.7,
+    "C11": 2.5600000000000023
+   }
+  },
+  {
+   "zona": "Z03",
+   "columna": "C04",
+   "estado": "OK",
+   "nota": "F09: F09: centro −1,55 según U (antes −0,5 supuesto) → OB (−1,7, −2,26) con el lateral de Alamy 2,75",
+   "con": {
+    "C04": 9.45,
+    "C07": -1.7,
+    "C11": 2.5600000000000023
+   }
+  },
+  {
+   "zona": "Z03",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C09",
+   "estado": "≈",
+   "nota": "F19: F19: silueta desde la calle; letrero sobre el remate y rótulo ГОТЕЛЬ en la visera (actual)",
+   "con": {
+    "C04": 9.45,
+    "C07": -1.7,
+    "C11": 2.5600000000000023
+   }
+  },
+  {
+   "zona": "Z03",
+   "columna": "C10",
+   "estado": "≈",
+   "nota": "F08: F08: tambor con ojos, banda, escalera con lamas y muro inclinado",
+   "con": {
+    "C04": 9.45,
+    "C07": -1.7,
+    "C11": 2.5600000000000023
+   }
+  },
+  {
+   "zona": "Z03",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C12",
+   "estado": "≈",
+   "nota": "F10: F10: letras sobre el remate, visera con barandilla, banda acristalada, ojos con tubos",
+   "con": {
+    "C04": 9.45,
+    "C07": -1.7,
+    "C11": 2.5600000000000023
+   }
+  },
+  {
+   "zona": "Z03",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 5/6 puntos sobre aristas (83 %)",
+   "con": {
+    "C04": 9.45,
+    "C07": -1.7,
+    "C11": 2.5600000000000023
+   }
+  },
+  {
+   "zona": "Z03",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C24",
+   "estado": "OK",
+   "nota": "ALAMY: 2,56; R 9,45; eje 2,75",
+   "con": {
+    "C04": 9.45,
+    "C07": -1.7,
+    "C11": 2.5600000000000023
+   }
+  },
+  {
+   "zona": "Z03",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z03",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: F01: 13/13 puntos sobre aristas (100 %)",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C03",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C04",
+   "estado": "OK",
+   "nota": "F09: F09: 8 ojos cada ≈19°; ojo frontal 20 px = 1,55 m (modelo 1,60)",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C05",
+   "estado": "≈",
+   "nota": "F18: F18: cuello, ménsulas, bandas, concha con relieve; coincide en forma",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C09",
+   "estado": "≈",
+   "nota": "F19: F19: silueta desde la calle; letrero sobre el remate y rótulo ГОТЕЛЬ en la visera (actual)",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C10",
+   "estado": "≈",
+   "nota": "F08: F08: tambor con ojos, banda, escalera con lamas y muro inclinado",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C11",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C12",
+   "estado": "≈",
+   "nota": "F10: F10: letras sobre el remate, visera con barandilla, banda acristalada, ojos con tubos",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C21",
+   "estado": "≈",
+   "nota": "F73: F73: 8/12 puntos sobre aristas (67 %)",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C24",
+   "estado": "OK",
+   "nota": "ALAMY: 5 ojos visibles (OJ08–OJ12) ajustan con residuo ±5 px: vista 179,7° y fase de ojos confirmadas; R 13,54 por el borde",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C27",
+   "estado": "OK",
+   "nota": "ESC-FRENTE: puerta del tambor en lugar de ojo",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C28",
+   "estado": "≈",
+   "nota": "DRON: tubos de ojos",
+   "con": {
+    "C01": 13.55,
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z04",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z04",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: F01: visibles y coincidentes en forma (fuera del barrido por puntos)",
+   "con": {
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z05",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z05",
+   "columna": "C03",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z05",
+   "columna": "C04",
+   "estado": "OK",
+   "nota": "F09: F09: tambor +38,73 (corr. profundidad), barandilla de la cubierta del barril",
+   "con": {
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z05",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C09",
+   "estado": "≈",
+   "nota": "F19: F19: silueta desde la calle; letrero sobre el remate y rótulo ГОТЕЛЬ en la visera (actual)",
+   "con": {
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z05",
+   "columna": "C10",
+   "estado": "≈",
+   "nota": "F08: F08: tambor con ojos, banda, escalera con lamas y muro inclinado",
+   "con": {
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z05",
+   "columna": "C11",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z05",
+   "columna": "C12",
+   "estado": "≈",
+   "nota": "F10: F10: letras sobre el remate, visera con barandilla, banda acristalada, ojos con tubos",
+   "con": {
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z05",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C24",
+   "estado": "OK",
+   "nota": "ALAMY: barandilla 0,85",
+   "con": {
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z05",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C28",
+   "estado": "OK",
+   "nota": "DRON: peto cortado en la escalera",
+   "con": {
+    "C09": 5.639999999999997
+   }
+  },
+  {
+   "zona": "Z05",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z05",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: F01: 67/71 puntos sobre aristas (94 %)",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C03",
+   "estado": "OK",
+   "nota": "",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C04",
+   "estado": "OK",
+   "nota": "F09: F09: peto del barril/tambor 368/349 = 1,054 (modelo 1,063)",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C05",
+   "estado": "OK",
+   "nota": "F18: F18: gárgolas, una por módulo y planta en el canto bajo la ranura (modelo 17 × 6, solo en planos)",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C09",
+   "estado": "≈",
+   "nota": "F19: F19: silueta desde la calle; letrero sobre el remate y rótulo ГОТЕЛЬ en la visera (actual)",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C10",
+   "estado": "≈",
+   "nota": "F08: F08: gárgola centrada entre aletas en el canto de la cubierta del barril",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C11",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C13",
+   "estado": "≈",
+   "nota": "F11: F11: rellanos tras las lamas",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C14",
+   "estado": "≈",
+   "nota": "F12: F12: encuentro escalera–barril–cubierta",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C15",
+   "estado": "≈",
+   "nota": "F13: F13: escalera con lamas y borde del barril",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: F35: cenital orientativa; organización en planta coincide",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 45/52 puntos sobre aristas (87 %)",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C24",
+   "estado": "OK",
+   "nota": "ALAMY: forjados ≤0,05; canto 0,59, poyete 0,78, ranura 0,27; 19 aletas, giro 14,21°",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C26",
+   "estado": "OK",
+   "nota": "ESC-LAT: juntas de lamas cada 3,10",
+   "con": {
+    "C08": 3.1,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z06",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z06",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: F01: visibles y coincidentes en forma (fuera del barrido por puntos)",
+   "con": {
+    "C08": 3.1,
+    "C31": 14.51
+   }
+  },
+  {
+   "zona": "Z07",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C08": 3.1,
+    "C31": 14.51
+   }
+  },
+  {
+   "zona": "Z07",
+   "columna": "C03",
+   "estado": "OK",
+   "nota": "",
+   "con": {
+    "C08": 3.1,
+    "C31": 14.51
+   }
+  },
+  {
+   "zona": "Z07",
+   "columna": "C04",
+   "estado": "OK",
+   "nota": "F09: F09 (12,9 px/m): banda 1,09 SIN ranura + pavés 1,40; borde inferior +14,51; collage: aletas enrasadas en la 1.ª planta",
+   "con": {
+    "C08": 3.1,
+    "C31": 14.51
+   }
+  },
+  {
+   "zona": "Z07",
+   "columna": "C05",
+   "estado": "OK",
+   "nota": "F18: F18: techo visible sobre el pavés (retranqueado, en el plano de las ventanas); banda continua",
+   "con": {
+    "C08": 3.1,
+    "C31": 14.51
+   }
+  },
+  {
+   "zona": "Z07",
+   "columna": "C08",
+   "estado": "≈",
+   "nota": "F15: F15: base, fuente, columna, bandas y PB hundida en forma",
+   "con": {
+    "C08": 3.1,
+    "C31": 14.51
+   }
+  },
+  {
+   "zona": "Z07",
+   "columna": "C09",
+   "estado": "≈",
+   "nota": "F19: F19: silueta desde la calle; letrero sobre el remate y rótulo ГОТЕЛЬ en la visera (actual)",
+   "con": {
+    "C08": 3.1,
+    "C31": 14.51
+   }
+  },
+  {
+   "zona": "Z07",
+   "columna": "C10",
+   "estado": "≈",
+   "nota": "F08: F08: tambor con ojos, banda, escalera con lamas y muro inclinado",
+   "con": {
+    "C08": 3.1,
+    "C31": 14.51
+   }
+  },
+  {
+   "zona": "Z07",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z07",
+   "columna": "C31",
+   "estado": "OK",
+   "nota": "F70: postal 1984 (usuario 26/11): pavés en la 1.ª planta, banda continua debajo y ménsulas",
+   "con": {
+    "C08": 3.1,
+    "C31": 14.51
+   }
+  },
+  {
+   "zona": "Z08",
+   "columna": "C01",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C03",
+   "estado": "OK",
+   "nota": "",
+   "con": {
+    "C31": 14.51,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z08",
+   "columna": "C04",
+   "estado": "OK",
+   "nota": "F09: F09/F14: fondo PLANO a +14,5 con vigas radiales rectas (1,1 m en sombra bajo la banda); las diagonales de F18/F14 son las vigas en perspectiva",
+   "con": {
+    "C31": 14.51,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z08",
+   "columna": "C05",
+   "estado": "OK",
+   "nota": "F18: F18: 19 vigas bajo el fondo, de la aleta al cuello, convergiendo en perspectiva; croquis del usuario: fondo horizontal, ángulo recto",
+   "con": {
+    "C31": 14.51,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z08",
+   "columna": "C08",
+   "estado": "≈",
+   "nota": "F15: F15: base, fuente, columna, bandas y PB hundida en forma",
+   "con": {
+    "C31": 14.51,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z08",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C25",
+   "estado": "≈",
+   "nota": "F78: aristas de las aletas bajo el barril",
+   "con": {
+    "C31": 14.51,
+    "C33": 19.0
+   }
+  },
+  {
+   "zona": "Z08",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z08",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: F01: 5/8 puntos sobre aristas (62 %)",
+   "con": {
+    "C16": 9.2,
+    "C17": 9.0
+   }
+  },
+  {
+   "zona": "Z09",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C03",
+   "estado": "OK",
+   "nota": "",
+   "con": {
+    "C16": 9.2,
+    "C17": 9.0
+   }
+  },
+  {
+   "zona": "Z09",
+   "columna": "C04",
+   "estado": "OK",
+   "nota": "F09: F09: cuello 223 px = 17,3 m (modelo 18,0; ±1); F18: sin losa volada, acaba en ángulo recto",
+   "con": {
+    "C16": 9.2,
+    "C17": 9.0
+   }
+  },
+  {
+   "zona": "Z09",
+   "columna": "C05",
+   "estado": "≈",
+   "nota": "F18: F18: cuello, ménsulas, bandas, concha con relieve; coincide en forma",
+   "con": {
+    "C16": 9.2,
+    "C17": 9.0
+   }
+  },
+  {
+   "zona": "Z09",
+   "columna": "C08",
+   "estado": "≈",
+   "nota": "F15: F15: base, fuente, columna, bandas y PB hundida en forma",
+   "con": {
+    "C16": 9.2,
+    "C17": 9.0
+   }
+  },
+  {
+   "zona": "Z09",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 3/3 puntos sobre aristas (100 %)",
+   "con": {
+    "C16": 9.2,
+    "C17": 9.0
+   }
+  },
+  {
+   "zona": "Z09",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C25",
+   "estado": "≈",
+   "nota": "F78: pirámides casi tocan el cuello",
+   "con": {
+    "C16": 9.2,
+    "C17": 9.0
+   }
+  },
+  {
+   "zona": "Z09",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z09",
+   "columna": "C31",
+   "estado": "OK",
+   "nota": "F70: +9,05 aparente / +9,2",
+   "con": {
+    "C16": 9.2,
+    "C17": 9.0
+   }
+  },
+  {
+   "zona": "Z10",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: F01: 2/6 puntos sobre aristas (33 %) · pie de la columna tapado por la fuente y los árboles",
+   "con": {
+    "C12": 6.5
+   }
+  },
+  {
+   "zona": "Z10",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C12": 6.5
+   }
+  },
+  {
+   "zona": "Z10",
+   "columna": "C03",
+   "estado": "OK",
+   "nota": "",
+   "con": {
+    "C12": 6.5
+   }
+  },
+  {
+   "zona": "Z10",
+   "columna": "C04",
+   "estado": "≈",
+   "nota": "F09: F09: base del chaflán, columna y concha en forma",
+   "con": {
+    "C12": 6.5
+   }
+  },
+  {
+   "zona": "Z10",
+   "columna": "C05",
+   "estado": "≈",
+   "nota": "F18: F18: cuello, ménsulas, bandas, concha con relieve; coincide en forma",
+   "con": {
+    "C12": 6.5
+   }
+  },
+  {
+   "zona": "Z10",
+   "columna": "C08",
+   "estado": "≈",
+   "nota": "F15: F15: base, fuente, columna, bandas y PB hundida en forma",
+   "con": {
+    "C12": 6.5
+   }
+  },
+  {
+   "zona": "Z10",
+   "columna": "C09",
+   "estado": "≈",
+   "nota": "F19: F19: silueta desde la calle; letrero sobre el remate y rótulo ГОТЕЛЬ en la visera (actual)",
+   "con": {
+    "C12": 6.5
+   }
+  },
+  {
+   "zona": "Z10",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z10",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: F01: 2/5 puntos sobre aristas (40 %) · los 3 fallos están a 0,7–0,9 m (umbral 0,6): casi",
+   "con": {
+    "C13": 16.050681899999997,
+    "C15": 7.2,
+    "C26": 12.8
+   }
+  },
+  {
+   "zona": "Z11",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C03",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C13": 16.050681899999997,
+    "C15": 7.2,
+    "C26": 12.8
+   }
+  },
+  {
+   "zona": "Z11",
+   "columna": "C04",
+   "estado": "OK",
+   "nota": "F09: X 12,8; 6 paños",
+   "con": {
+    "C13": 16.050681899999997,
+    "C15": 7.2,
+    "C26": 12.8
+   }
+  },
+  {
+   "zona": "Z11",
+   "columna": "C05",
+   "estado": "OK",
+   "nota": "F18: 5 y pico",
+   "con": {
+    "C13": 16.050681899999997,
+    "C15": 7.2,
+    "C26": 12.8
+   }
+  },
+  {
+   "zona": "Z11",
+   "columna": "C08",
+   "estado": "≈",
+   "nota": "F15: F15: base, fuente, columna, bandas y PB hundida en forma",
+   "con": {
+    "C13": 16.050681899999997,
+    "C15": 7.2,
+    "C26": 12.8
+   }
+  },
+  {
+   "zona": "Z11",
+   "columna": "C09",
+   "estado": "≈",
+   "nota": "F19: F19: silueta desde la calle; letrero sobre el remate y rótulo ГОТЕЛЬ en la visera (actual)",
+   "con": {
+    "C13": 16.050681899999997,
+    "C15": 7.2,
+    "C26": 12.8
+   }
+  },
+  {
+   "zona": "Z11",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 15/15 puntos sobre aristas (100 %)",
+   "con": {
+    "C13": 16.050681899999997,
+    "C15": 7.2,
+    "C26": 12.8
+   }
+  },
+  {
+   "zona": "Z11",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z11",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: F01: 5/6 puntos sobre aristas (83 %)",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C03",
+   "estado": "≈",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C04",
+   "estado": "≈",
+   "nota": "F09: F09: base del chaflán, columna y concha en forma",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C05",
+   "estado": "≈",
+   "nota": "F18: F18: cuello, ménsulas, bandas, concha con relieve; coincide en forma",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C08",
+   "estado": "≈",
+   "nota": "F15: F15: base, fuente, columna, bandas y PB hundida en forma",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 4/4 puntos sobre aristas (100 %)",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z12",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: F01: visibles y coincidentes en forma (fuera del barrido por puntos)",
+   "con": {
+    "C13": 16.050681899999997,
+    "C15": 7.2,
+    "C25": 10.1
+   }
+  },
+  {
+   "zona": "Z13",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C03",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C13": 16.050681899999997,
+    "C15": 7.2,
+    "C25": 10.1
+   }
+  },
+  {
+   "zona": "Z13",
+   "columna": "C04",
+   "estado": "OK",
+   "nota": "F09: Y 10,1; 4 paños",
+   "con": {
+    "C13": 16.050681899999997,
+    "C15": 7.2,
+    "C25": 10.1
+   }
+  },
+  {
+   "zona": "Z13",
+   "columna": "C05",
+   "estado": "OK",
+   "nota": "F18: 4 y pico; esquina a 90°",
+   "con": {
+    "C13": 16.050681899999997,
+    "C15": 7.2,
+    "C25": 10.1
+   }
+  },
+  {
+   "zona": "Z13",
+   "columna": "C08",
+   "estado": "≈",
+   "nota": "F15: F15: base, fuente, columna, bandas y PB hundida en forma",
+   "con": {
+    "C13": 16.050681899999997,
+    "C15": 7.2,
+    "C25": 10.1
+   }
+  },
+  {
+   "zona": "Z13",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z13",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: F01: visibles y coincidentes en forma (fuera del barrido por puntos)",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C03",
+   "estado": "≈",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C04",
+   "estado": "≈",
+   "nota": "F09: F09: base del chaflán, columna y concha en forma",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C05",
+   "estado": "≈",
+   "nota": "F18: F18: cuello, ménsulas, bandas, concha con relieve; coincide en forma",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C08",
+   "estado": "OK",
+   "nota": "F15: F15: techo de PB +3,20 con el autobús como escala; PB oscura retranqueada bajo la banda",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z14",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: F01: vaso en media luna, cuerda 145 px frente a la columna 83 px (6,5 m) → 11,4 m (R 5,7)",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C03",
+   "estado": "≈",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C04",
+   "estado": "≈",
+   "nota": "F09: F09: base del chaflán, columna y concha en forma",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C05",
+   "estado": "≈",
+   "nota": "F18: F18: cuello, ménsulas, bandas, concha con relieve; coincide en forma",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C08",
+   "estado": "≈",
+   "nota": "F15: F15: chorros en abanico",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: F35: cenital orientativa; organización en planta coincide",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z15",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: triangulación A–B",
+   "con": {
+    "C35": 2.6
+   }
+  },
+  {
+   "zona": "Z16",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C35": 2.6
+   }
+  },
+  {
+   "zona": "Z16",
+   "columna": "C03",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C35": 2.6
+   }
+  },
+  {
+   "zona": "Z16",
+   "columna": "C04",
+   "estado": "≈",
+   "nota": "F09: F09: base del chaflán, columna y concha en forma",
+   "con": {
+    "C35": 2.6
+   }
+  },
+  {
+   "zona": "Z16",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C08",
+   "estado": "≈",
+   "nota": "F15: F15: base, fuente, columna, bandas y PB hundida en forma",
+   "con": {
+    "C35": 2.6
+   }
+  },
+  {
+   "zona": "Z16",
+   "columna": "C09",
+   "estado": "≈",
+   "nota": "F19: F19: silueta desde la calle; letrero sobre el remate y rótulo ГОТЕЛЬ en la visera (actual)",
+   "con": {
+    "C35": 2.6
+   }
+  },
+  {
+   "zona": "Z16",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: F35: cenital orientativa; organización en planta coincide",
+   "con": {
+    "C35": 2.6
+   }
+  },
+  {
+   "zona": "Z16",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z16",
+   "columna": "C30",
+   "estado": "OK",
+   "nota": "FRONTAL: logia, pilar, ladrillo ciego",
+   "con": {
+    "C35": 2.6
+   }
+  },
+  {
+   "zona": "Z16",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C01",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C03",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C35": 2.6
+   }
+  },
+  {
+   "zona": "Z17",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C08",
+   "estado": "≈",
+   "nota": "F15: F15: base, fuente, columna, bandas y PB hundida en forma",
+   "con": {
+    "C35": 2.6
+   }
+  },
+  {
+   "zona": "Z17",
+   "columna": "C09",
+   "estado": "≈",
+   "nota": "F19: F19: silueta desde la calle; letrero sobre el remate y rótulo ГОТЕЛЬ en la visera (actual)",
+   "con": {
+    "C35": 2.6
+   }
+  },
+  {
+   "zona": "Z17",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z17",
+   "columna": "C30",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C35": 2.6
+   }
+  },
+  {
+   "zona": "Z17",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: A–B 7,3 · A–C 16,66 · A–D 106,5/106,7 · D–C 1,5 %",
+   "con": {
+    "C14": 13.364134775067154,
+    "C27": 11.5
+   }
+  },
+  {
+   "zona": "Z18",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C14": 13.364134775067154,
+    "C27": 11.5
+   }
+  },
+  {
+   "zona": "Z18",
+   "columna": "C03",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C14": 13.364134775067154,
+    "C27": 11.5
+   }
+  },
+  {
+   "zona": "Z18",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C10",
+   "estado": "≈",
+   "nota": "F08: F08: ala corta desde detrás, parcialmente tapada",
+   "con": {
+    "C14": 13.364134775067154,
+    "C27": 11.5
+   }
+  },
+  {
+   "zona": "Z18",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: F35: cenital orientativa; organización en planta coincide",
+   "con": {
+    "C14": 13.364134775067154,
+    "C27": 11.5
+   }
+  },
+  {
+   "zona": "Z18",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z18",
+   "columna": "C30",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C14": 13.364134775067154,
+    "C27": 11.5
+   }
+  },
+  {
+   "zona": "Z18",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: vuelo 1,2",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C09",
+   "estado": "≈",
+   "nota": "F19: F19: silueta desde la calle; letrero sobre el remate y rótulo ГОТЕЛЬ en la visera (actual)",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: F35: cenital orientativa; organización en planta coincide",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C30",
+   "estado": "≈",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z19",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: línea posterior paralela al chaflán; fondo 12,74 decidido (H2)",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C03",
+   "estado": "≈",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C10",
+   "estado": "≈",
+   "nota": "F08: F08: ala corta desde detrás, parcialmente tapada",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z20",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: F01: 2/21 puntos sobre aristas (10 %) · borde de la concha de bajo contraste: la silueta roja sigue el perfil gris, el detector de aristas no lo encuentra",
+   "con": {
+    "C34": 58.9
+   }
+  },
+  {
+   "zona": "Z21",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C34": 58.9
+   }
+  },
+  {
+   "zona": "Z21",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C04",
+   "estado": "≈",
+   "nota": "F09: F09: base del chaflán, columna y concha en forma",
+   "con": {
+    "C34": 58.9
+   }
+  },
+  {
+   "zona": "Z21",
+   "columna": "C05",
+   "estado": "≈",
+   "nota": "F18: F18: cuello, ménsulas, bandas, concha con relieve; coincide en forma",
+   "con": {
+    "C34": 58.9
+   }
+  },
+  {
+   "zona": "Z21",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C16",
+   "estado": "≈",
+   "nota": "F22: maqueta: giro de la rampa y techo inclinado coinciden en organización",
+   "con": {
+    "C34": 58.9
+   }
+  },
+  {
+   "zona": "Z21",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: F35: cenital orientativa; organización en planta coincide",
+   "con": {
+    "C34": 58.9
+   }
+  },
+  {
+   "zona": "Z21",
+   "columna": "C18",
+   "estado": "≈",
+   "nota": "F38: F38: medidas de planta del ala larga ya incorporadas (12,74 · 6,21 · 7,81 · 35,13)",
+   "con": {
+    "C34": 58.9
+   }
+  },
+  {
+   "zona": "Z21",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C20",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C34": 58.9
+   }
+  },
+  {
+   "zona": "Z21",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 20/20 puntos sobre aristas (100 %)",
+   "con": {
+    "C34": 58.9
+   }
+  },
+  {
+   "zona": "Z21",
+   "columna": "C22",
+   "estado": "≈",
+   "nota": "F76: giro H1 confirmado",
+   "con": {
+    "C34": 58.9
+   }
+  },
+  {
+   "zona": "Z21",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C29",
+   "estado": "OK",
+   "nota": "BOOKING: rojo P2 convexo y verde G3 (usuario 26/11); sin retranqueo de PB tras el arco",
+   "con": {
+    "C34": 58.9
+   }
+  },
+  {
+   "zona": "Z21",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z21",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: F01: 14/20 puntos sobre aristas (70 %)",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C04",
+   "estado": "≈",
+   "nota": "F09: F09: base del chaflán, columna y concha en forma",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C05",
+   "estado": "≈",
+   "nota": "F18: F18: cuello, ménsulas, bandas, concha con relieve; coincide en forma",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 21/21 puntos sobre aristas (100 %)",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z22",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: pie de fachada: resuelto por el usuario (fachada de ventanas 0,80 por dentro del borde volado); la prueba por cámara ajustada queda descartada",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C18",
+   "estado": "≈",
+   "nota": "F38: F38: medidas de planta del ala larga ya incorporadas (12,74 · 6,21 · 7,81 · 35,13)",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 14/14 puntos sobre aristas (100 %)",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z23",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: 11/7",
+   "con": {
+    "C19": 11.0,
+    "C20": 94.8,
+    "C21": 105.63428489564821,
+    "C28": 8.5,
+    "C32": 7.0
+   }
+  },
+  {
+   "zona": "Z24",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C19": 11.0,
+    "C20": 94.8,
+    "C21": 105.63428489564821,
+    "C28": 8.5,
+    "C32": 7.0
+   }
+  },
+  {
+   "zona": "Z24",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C19",
+   "estado": "OK",
+   "nota": "F47: 11/7",
+   "con": {
+    "C19": 11.0,
+    "C20": 94.8,
+    "C21": 105.63428489564821,
+    "C28": 8.5,
+    "C32": 7.0
+   }
+  },
+  {
+   "zona": "Z24",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: 11 + 7 huecos, alturas exactas",
+   "con": {
+    "C19": 11.0,
+    "C20": 94.8,
+    "C21": 105.63428489564821,
+    "C28": 8.5,
+    "C32": 7.0
+   }
+  },
+  {
+   "zona": "Z24",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z24",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: F01: 9/9 puntos sobre aristas (100 %)",
+   "con": {
+    "C37": 6.21,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z25",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C37": 6.21,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z25",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C14",
+   "estado": "≈",
+   "nota": "F12: F12: encuentro escalera–barril–cubierta",
+   "con": {
+    "C37": 6.21,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z25",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: F35: cenital orientativa; organización en planta coincide",
+   "con": {
+    "C37": 6.21,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z25",
+   "columna": "C18",
+   "estado": "OK",
+   "nota": "F38: bar 6,21; tramo sin bar 7,81",
+   "con": {
+    "C37": 6.21,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z25",
+   "columna": "C19",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C37": 6.21,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z25",
+   "columna": "C20",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C37": 6.21,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z25",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 15/17 puntos sobre aristas (88 %)",
+   "con": {
+    "C37": 6.21,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z25",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z25",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C01",
+   "estado": "≈",
+   "nota": "F01: F01: 17/24 puntos sobre aristas (71 %)",
+   "con": {
+    "C15": 7.2,
+    "C28": 8.5
+   }
+  },
+  {
+   "zona": "Z26",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C15": 7.2,
+    "C28": 8.5
+   }
+  },
+  {
+   "zona": "Z26",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C14",
+   "estado": "≈",
+   "nota": "F12: F12: encuentro escalera–barril–cubierta",
+   "con": {
+    "C15": 7.2,
+    "C28": 8.5
+   }
+  },
+  {
+   "zona": "Z26",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: F35: cenital orientativa; organización en planta coincide",
+   "con": {
+    "C15": 7.2,
+    "C28": 8.5
+   }
+  },
+  {
+   "zona": "Z26",
+   "columna": "C18",
+   "estado": "≈",
+   "nota": "F38: F38: medidas de planta del ala larga ya incorporadas (12,74 · 6,21 · 7,81 · 35,13)",
+   "con": {
+    "C15": 7.2,
+    "C28": 8.5
+   }
+  },
+  {
+   "zona": "Z26",
+   "columna": "C19",
+   "estado": "≈",
+   "nota": "",
+   "con": {
+    "C15": 7.2,
+    "C28": 8.5
+   }
+  },
+  {
+   "zona": "Z26",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 31/31 puntos sobre aristas (100 %)",
+   "con": {
+    "C15": 7.2,
+    "C28": 8.5
+   }
+  },
+  {
+   "zona": "Z26",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z26",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: F01: 2/2 puntos sobre aristas (100 %)",
+   "con": {
+    "C20": 94.8,
+    "C21": 105.63428489564821,
+    "C29": 7.2,
+    "C36": 0.0,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z27",
+   "columna": "C02",
+   "estado": "≈",
+   "nota": "F23: F23: igual que F01 desde más lejos; organización y proporciones coinciden",
+   "con": {
+    "C20": 94.8,
+    "C21": 105.63428489564821,
+    "C29": 7.2,
+    "C36": 0.0,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z27",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: F35: cenital orientativa; organización en planta coincide",
+   "con": {
+    "C20": 94.8,
+    "C21": 105.63428489564821,
+    "C29": 7.2,
+    "C36": 0.0,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z27",
+   "columna": "C18",
+   "estado": "≈",
+   "nota": "F38: F38: medidas de planta del ala larga ya incorporadas (12,74 · 6,21 · 7,81 · 35,13)",
+   "con": {
+    "C20": 94.8,
+    "C21": 105.63428489564821,
+    "C29": 7.2,
+    "C36": 0.0,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z27",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: testero, puerta, porche",
+   "con": {
+    "C20": 94.8,
+    "C21": 105.63428489564821,
+    "C29": 7.2,
+    "C36": 0.0,
+    "C38": 7.81
+   }
+  },
+  {
+   "zona": "Z27",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z27",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C01",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C15",
+   "estado": "≈",
+   "nota": "F13: F13: escalera con lamas y borde del barril",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z28",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: F01: 1/1 puntos sobre aristas (100 %)",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C04",
+   "estado": "OK",
+   "nota": "F09: F09: con el muro sobre el tambor (eje de la cuña, hasta r 13,85) no asoma a la derecha de la visera (antes sí: DUDA 7)",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C10",
+   "estado": "≈",
+   "nota": "F08: F08: tambor con ojos, banda, escalera con lamas y muro inclinado",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C13",
+   "estado": "≈",
+   "nota": "F11: F11: rellanos tras las lamas",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C14",
+   "estado": "≈",
+   "nota": "F12: F12: encuentro escalera–barril–cubierta",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C15",
+   "estado": "≈",
+   "nota": "F13: F13: escalera con lamas y borde del barril",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: F35: cenital orientativa; organización en planta coincide",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 1/1 puntos sobre aristas (100 %)",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C23",
+   "estado": "≈",
+   "nota": "F58: dentro del ala",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C24",
+   "estado": "≈",
+   "nota": "ALAMY: Alamy: coronación +40,6 → +41,7 OK; su extremo exterior ≈ 1,5 m más fuera que el muro (Alamy por encima del tambor)",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C26",
+   "estado": "OK",
+   "nota": "ESC-LAT: remate 2,97; frente 6,0",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C27",
+   "estado": "OK",
+   "nota": "ESC-FRENTE: 16 lamas; cuña 20,2°; 2 m hasta el corte",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C28",
+   "estado": "OK",
+   "nota": "DRON: dron del usuario 26/11: muro sobre la terraza del tambor, acaba en su borde (fuera solo lamas), coronación que vierte hacia dentro",
+   "con": {
+    "C18": 11.6,
+    "C30": 5.57666188972519
+   }
+  },
+  {
+   "zona": "Z29",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z29",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C01",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C10",
+   "estado": "≈",
+   "nota": "F08: F08: tambor con ojos, banda, escalera con lamas y muro inclinado",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C13",
+   "estado": "≈",
+   "nota": "F11: F11: rellanos tras las lamas",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C14",
+   "estado": "≈",
+   "nota": "F12: F12: encuentro escalera–barril–cubierta",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C15",
+   "estado": "≈",
+   "nota": "F13: F13: escalera con lamas y borde del barril",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 2/2 puntos sobre aristas (100 %)",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C27",
+   "estado": "OK",
+   "nota": "ESC-FRENTE: cristalera con dintel, rellanos, borde dcho. con lamas",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z30",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C01",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C25",
+   "estado": "OK",
+   "nota": "F78: 6 pequeñas, 33°–100°, en el camino de la rampa (usuario 26/11)",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z32",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C01",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C25",
+   "estado": "OK",
+   "nota": "F78: losa +11,1–11,6",
+   "con": {
+    "C18": 11.6
+   }
+  },
+  {
+   "zona": "Z33",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C27",
+   "estado": "OK",
+   "nota": "ESC-FRENTE: losa +11,1/+11,6 por el paso de forjados (173 px); núcleo baja a +7,2",
+   "con": {
+    "C18": 11.6
+   }
+  },
+  {
+   "zona": "Z33",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z33",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C01",
+   "estado": "OK",
+   "nota": "F01: F01 (1984): recuento 5 en línea + 5 escalonados (usuario 26/11)",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: aéreas actuales",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z34",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C01",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C17",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C20",
+   "estado": "OK",
+   "nota": "F71: rampa al techo (usuario)",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C21",
+   "estado": "OK",
+   "nota": "F73: F73: 1/1 puntos sobre aristas (100 %)",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C22",
+   "estado": "≈",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z35",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C01",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C02",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C03",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C04",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C05",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C08",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C09",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C10",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C11",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C12",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C13",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C14",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C15",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C16",
+   "estado": "–",
+   "nota": "F22: maqueta: solo organización (no es lo construido)",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C17",
+   "estado": "≈",
+   "nota": "F35: F35: cenital orientativa; organización en planta coincide",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C18",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C19",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C20",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C21",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C22",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C23",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C24",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C25",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C26",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C27",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C28",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C29",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C30",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  },
+  {
+   "zona": "Z31",
+   "columna": "C31",
+   "estado": "–",
+   "nota": "",
+   "con": {}
+  }
+ ],
+ "conflictos": [
+  {
+   "zona": "Z09",
+   "que": "Base del cuello",
+   "datos": "F09 +9,03 · F70 +9,2 · F14 +9,0/9,4",
+   "estado": "RESUELTO 26/11: Z_CU0 = 9,20 (DUDA1_BASE_CUELLO.png)"
+  },
+  {
+   "zona": "Z21",
+   "que": "Perfil de la concha",
+   "datos": "Booking + F24",
+   "estado": "RESUELTO 26/11: P2 convexo (z = 7,2 (1 − u²)) y arco G3 (horizontal 27 %, al suelo 42 %)"
+  },
+  {
+   "zona": "Z32",
+   "que": "Lucernarios bajo el cuello",
+   "datos": "F78 + usuario",
+   "estado": "RESUELTO 26/11: 6 de 1,0 m, r 4,7, 33°–100°"
+  },
+  {
+   "zona": "Z33",
+   "que": "Losa de arranque de la escalera",
+   "datos": "foto de frente + F78",
+   "estado": "RESUELTO 26/11: losa +11,1 → +11,6"
+  },
+  {
+   "zona": "Z20",
+   "que": "Línea posterior del ala corta",
+   "datos": "teoría del usuario + duda 6",
+   "estado": "DECIDIDO 26/11: H2, fondo 12,74 (sin foto que lo mida)"
+  },
+  {
+   "zona": "Z02",
+   "que": "Cara superior de la visera",
+   "datos": "Alamy +43,18 / F09 +43,6",
+   "estado": "RESUELTO: manda Alamy (código de la verdad de la torre)"
+  },
+  {
+   "zona": "Z02 Z01",
+   "que": "Radios de visera y remate",
+   "datos": "F01, F02, F09, F14, F23 (0,951 / 0,379) frente a Alamy (0,842 / 0,34)",
+   "estado": "RESUELTO 26/11: 5 fotos contra 1 → R_V 12,9, R_R 5,1; alturas de Alamy sin tocar"
+  },
+  {
+   "zona": "Z03",
+   "que": "Banda: desplazamiento",
+   "datos": "F09 −1,55 · F14 −1,94 · Alamy lateral 2,75",
+   "estado": "RESUELTO 26/11: OB (−1,7, −2,26) por dos vistas"
+  },
+  {
+   "zona": "Z01",
+   "que": "Letrero",
+   "datos": "Alamy, F09, F08, F01, F19 + usuario 22/11",
+   "estado": "RESUELTO 26/11: САЛЮТ ×2 en arco (r R_R+1,5; az 90° y 330°, 120° cada una)"
+  },
+  {
+   "zona": "Z29",
+   "que": "Coronación de la escalera vista desde F09",
+   "datos": "F09 cielo / modelo asoma; dron del usuario",
+   "estado": "RESUELTO 26/11 (DUDA7_RESUELTA.png): muro sobre la cubierta del tambor, en el eje, hasta su borde; vierte hacia dentro"
+  },
+  {
+   "zona": "—",
+   "que": "U de 180° y curva abierta de la rampa",
+   "datos": "F78 + maqueta F76 + usuario",
+   "estado": "RESUELTO 26/11: peto con curva abierta y final en U"
+  }
+ ]
+}

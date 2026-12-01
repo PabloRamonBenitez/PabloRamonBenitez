@@ -6,7 +6,7 @@
  3) PRIORIDAD: puntuación = novedad de punto de vista × utilidad para medir × época × fiabilidad × licencia.
     La «novedad» la manda la cobertura: sectores alrededor del edificio y necesidades que el verificador marca sin 2.ª referencia.
 Uso: python agente.py config.json SALIDA   (SALIDA debe estar FUERA del repositorio: las fotos son de terceros)"""
-import sys, os, json, math, time, hashlib, collections, io
+import sys, os, json, math, time, hashlib, collections, io, re
 import numpy as np, requests
 from PIL import Image
 import fuentes as F
@@ -219,6 +219,7 @@ class Agente:
                 f = T._vec(M["m"].get_image_features(**M["p"](images=im, return_tensors="pt"))); f = (f / f.norm(dim=-1, keepdim=True))[0].numpy()
             c["_emb"] = f; tr = T.clasifica(im); c["triaje"] = tr["clase"]; c["triaje_prob"] = tr["prob"]
         self.nota(f"[miniaturas] {ok} descargadas de {len(self.cands)} candidatas")
+        self.dino()
         self.tipo_informacion()
         # sonda del triaje si existe (mejor en fachadas)
         try:
@@ -252,6 +253,18 @@ class Agente:
              "detalle": ["a close-up detail of part of a facade", "a close-up of windows, balconies or concrete elements"],
              "interior": ["an interior photo of a room, hall or staircase", "a hotel lobby or restaurant interior"]}
 
+    def dino(self):
+        """Huella DINOv2 (facebook/dinov2-small; CLS + media de parches) de cada miniatura, para la PERTINENCIA.
+        Prueba a ciegas (4 edificios): CLIP mide «escena parecida» y una calle de la misma ciudad pasaba por el edificio
+        (AUC propias/ajenas 0,62–0,86); DINOv2 reconoce mejor el MISMO objeto (AUC 0,80–0,89)."""
+        import torch
+        from transformers import AutoModel, AutoImageProcessor
+        m = AutoModel.from_pretrained("facebook/dinov2-small").eval(); p = AutoImageProcessor.from_pretrained("facebook/dinov2-small")
+        for c in self.cands.values():
+            if "_emb" not in c: continue
+            with torch.no_grad(): o = m(**p(images=Image.open(f"{self.out}/{c['min']}").convert("RGB"), return_tensors="pt"))
+            v = torch.cat([o.last_hidden_state[:, 0], o.last_hidden_state[:, 1:].mean(1)], 1)[0].numpy(); c["_dino"] = v / np.linalg.norm(v)
+
     def tipo_informacion(self):
         """Clasificación sin entrenar (CLIP) del TIPO de información: lo que el medidor puede sacar de cada imagen es distinto
         (maqueta → proporciones y remate; aérea/cenital → planta y cubierta; lateral/trasera → núcleo y alas; obra → estructura y plantas)."""
@@ -267,35 +280,45 @@ class Agente:
         self.nota(f"[tipo de información] {dict(collections.Counter(c.get('tipo_info') for c in self.cands.values() if '_emb' in c))}")
 
     # ---------------- pertinencia: ¿la foto es DEL edificio?
+    DESDE = re.compile(r"\b(desde|view from|views from|seen from|vista desde|вид с|вид із|pohľad z|pohled z|widok z|blick vom|vue depuis)\b", re.I)
+    TIPOS_PROYECTO = ("maqueta", "plano_dibujo", "obra", "archivo_bn", "aerea", "cenital")
+
     def pertinencia(self):
-        """Añadido tras la primera ejecución del Salut: el radio de 400 m de Commons trae el barrio entero (Lavra, monumentos, actos)
-        y la puntuación no lo distinguía. Anclas = título con el nombre del edificio o foto de su categoría de Commons.
-        Resto: parecido CLIP con las anclas (máximo): > 0,80 → 1; 0,72–0,80 → 0,5; por debajo → 0,1."""
+        """¿La foto es DEL edificio?  (reescrita tras la prueba a ciegas en 4 edificios, 01/12/2026)
+        Anclas = categoría de Commons del edificio + PastVu con el nombre en el título, MENOS las vistas «desde» el edificio
+        (la categoría del Copan tiene «São Paulo desde Copan»: no se ve el edificio).
+        Parecido = media de los 3 mayores parecidos DINOv2 con las anclas (una calle se parece a UNA foto; el edificio, a varias).
+        Umbral RELATIVO a cada edificio: percentil 10 del parecido de las propias anclas entre sí (sin contarse a sí mismas).
+        Las anclas también pasan la prueba: la categoría trae la estación de Štrbské Pleso, nubes del Tatra…
+          >= umbral → 1;  umbral−0,10 … umbral → 0,5 (dudosa, aparte);  por debajo → 0,1.
+        Información de proyecto (maqueta, plano, obra, archivo, aérea) de una página que nombra el edificio y >= 600 px que no alcanza
+        el umbral (una maqueta o un plano no se parece a las fotos): lista aparte POR VERIFICAR; no entra en la lista principal."""
         claves = set(self.claves())
-        con = [c for c in self.cands.values() if "_emb" in c]
+        con = [c for c in self.cands.values() if "_dino" in c]
         titulo = lambda c: F.nombra(c.get("titulo") or "", claves)
-        # anclas seguras: categoría de Commons del edificio y PastVu (situada a < 300 m) con el nombre en el título.
-        # Un título con el nombre NO basta: en el crematorio «memory» metió 18 fotos de actos oficiales (2.ª iteración).
-        anclas = [c for c in con if c.get("consulta", "").startswith("categoría") or (c["fuente"] == "pastvu" and titulo(c))]
-        # coherencia: un ancla que no se parece a NINGUNA otra ancla (máx. < 0,78) no es del edificio aunque lo diga el título
-        # (Salut: «aficionados junto al hotel», 1981, solo se ve un autobús; panorámica de Panoramio en la categoría con el hotel diminuto)
-        if len(anclas) > 3:
-            X = np.stack([c["_emb"] for c in anclas]); S_ = X @ X.T; np.fill_diagonal(S_, 0)
-            fuera = [c for c, m in zip(anclas, S_.max(1)) if m < 0.78]; anclas = [c for c in anclas if c not in fuera]
-            self.nota(f"  [pertinencia] {len(fuera)} anclas descartadas por no parecerse a las demás: {[ (c.get('titulo') or '')[:40] for c in fuera]}")
-        A = np.stack([c["_emb"] for c in anclas]) if anclas else None
-        if A is not None:   # una expansión: lo muy parecido a las anclas pasa a ser ancla (así entran maquetas y dibujos del propio edificio)
-            extra = [c for c in con if c not in anclas and float((A @ c["_emb"]).max()) > 0.84]
-            anclas += extra; A = np.stack([c["_emb"] for c in anclas]); self.nota(f"  [pertinencia] {len(extra)} anclas añadidas por parecido > 0,84")
+        anclas = [c for c in con if (c.get("consulta", "").startswith("categoría") or (c["fuente"] == "pastvu" and titulo(c)))
+                  and not self.DESDE.search(c.get("titulo") or "")]
+        self.por_verificar = []
+        if len(anclas) < 4:
+            self.nota(f"[pertinencia] solo {len(anclas)} anclas: no se puede verificar por imagen; todo queda como dudoso")
+            for c in con: c["pertinencia"], c["sim_anclas"] = 0.5, None
+            return
+        A = np.stack([c["_dino"] for c in anclas]); pos = {id(c): n for n, c in enumerate(anclas)}
+        def top3(c):
+            s = A @ c["_dino"]
+            if id(c) in pos: s[pos[id(c)]] = -1
+            return float(np.sort(s)[::-1][:3].mean())
+        for c in con: c["sim_anclas"] = round(top3(c), 3)
+        u = float(np.percentile([c["sim_anclas"] for c in anclas], 10)); self.umbral = round(u, 3)
         for c in con:
-            if c in anclas: c["pertinencia"], c["sim_anclas"] = 1.0, 1.0; continue
-            sim = float(max((A @ c["_emb"]).max() if A is not None else 0, 0)); c["sim_anclas"] = round(sim, 3)
+            s = c["sim_anclas"]; c["pertinencia"] = 1.0 if s >= u else (0.5 if s >= u - 0.10 else 0.1)
             grande = max(c.get("ancho") or 0, c.get("alto") or 0) >= 600
-            if c["fuente"] == "articulo" and titulo(c) and grande:   # imagen propia de una página dedicada (las maquetas se parecen menos: ≈0,76–0,80);
-                c["pertinencia"] = 1.0 if sim > 0.75 else (0.5 if sim > 0.68 else 0.1)   # las miniaturas < 600 px suelen ser «relacionados»
-            elif titulo(c): c["pertinencia"] = 1.0 if sim > 0.80 else (0.5 if sim > 0.68 else 0.15)   # el título/etiqueta ya NO basta
-            else: c["pertinencia"] = 1.0 if sim > 0.80 else (0.5 if sim > 0.72 else 0.1)
-        self.nota(f"[pertinencia] claves de título {sorted(claves)}; {len(anclas)} anclas seguras; pertinencia: {dict(collections.Counter(c['pertinencia'] for c in con))}")
+            if c["pertinencia"] < 1 and c["fuente"] == "articulo" and titulo(c) and grande and c.get("tipo_info") in self.TIPOS_PROYECTO and s >= u - 0.30:
+                c["por_verificar"] = True; self.por_verificar.append(c)
+        fuera = [c for c in anclas if c["pertinencia"] < 1]
+        self.nota(f"[pertinencia] claves {sorted(claves)}; {len(anclas)} anclas (sin vistas «desde»); umbral DINOv2 {u:.3f} (p10 de las anclas); "
+                  f"{len(fuera)} anclas no lo pasan: {[(c.get('titulo') or '')[:40] for c in fuera][:12]}")
+        self.nota(f"[pertinencia] {dict(collections.Counter(c['pertinencia'] for c in con))}; por verificar (proyecto en páginas dedicadas): {len(self.por_verificar)}")
 
     # ---------------- criterio 3: prioridad con cobertura
     def puntua(self):
@@ -366,7 +389,8 @@ class Agente:
                        por_pertinencia=dict(collections.Counter(str(c.get("pertinencia")) for c in self.orden)),
                        por_idioma_rendimiento={l: [self.rend_idioma[l], self.cons_idioma[l]] for l in self.idiomas},
                        top20=[dict(puntos=c["puntos"], pertinencia=c.get("pertinencia"), tipo_info=c.get("tipo_info"), titulo=(c.get("titulo") or "")[:80], fuente=c["fuente"], triaje=c.get("triaje"), anio=c.get("anio"), sector=c.get("sector"), pagina=c.get("pagina"), licencia=c.get("licencia")) for c in self.orden[:20]],
-                       dudosas_aparte=len(getattr(self, "dudosas", [])),
+                       dudosas_aparte=len(getattr(self, "dudosas", [])), umbral_dino=getattr(self, "umbral", None),
+                       por_verificar=[dict(tipo_info=c.get("tipo_info"), sim=c.get("sim_anclas"), titulo=(c.get("titulo") or "")[:80], pagina=c.get("pagina"), min=c.get("min")) for c in getattr(self, "por_verificar", [])],
                        revision_manual=self.cfg.get("revision_manual", []),
                        resultados_por_fuente_brutos=dict(self.por_consulta), web=F.WEB_STATS, hosts_bloqueados=F.BLOQUEADOS,
                        fallos=collections.Counter(h for h, _ in F.FALLOS), sectores=dict(collections.Counter(c.get("sector") for c in self.orden)),
@@ -381,6 +405,12 @@ class Agente:
             for i, im in enumerate(ims):
                 im = im.copy(); im.thumbnail((t - 6, t - 6)); L.paste(im, ((i % W) * t + 3, (i // W) * t + 3))
             L.save(f"{self.out}/lamina_top40.jpg", quality=85)
+        pv = [Image.open(f"{self.out}/{c['min']}") for c in getattr(self, "por_verificar", [])[:40]]
+        if pv:
+            W = 8; t = 200; L = Image.new("RGB", (W * t, ((len(pv) - 1) // W + 1) * t), "white")
+            for i, im in enumerate(pv):
+                im = im.copy(); im.thumbnail((t - 6, t - 6)); L.paste(im, ((i % W) * t + 3, (i // W) * t + 3))
+            L.save(f"{self.out}/lamina_por_verificar.jpg", quality=85)
         return resumen
 
 

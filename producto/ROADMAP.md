@@ -167,3 +167,42 @@ En paralelo desde el paso 1: arreglar la identidad de las fotos del buscador (`c
 3. Planta y escala del segundo edificio: ¿la mides tú en Google o Bing como en el Salut?
 4. Edificio a ciegas del paso 7: Casa del Fascio, Narkomfin o Torres Blancas.
 5. IA entrenada: ¿de acuerdo en probar primero el comparador foto-modelo antes de entrenar nada más?
+
+## 9. Qué modelo usar en cada paso (para no gastar de más)
+
+Precios de la API por millón de tokens, entrada / salida (tabla del 03/11/2026): Haiku 5.5 0,10 $ / 0,50 $ · Sonnet 5.5 2 $ / 10 $ · Opus 5.5 4 $ / 20 $ · Fable 5.2 8 $ / 40 $. Fable cuesta el doble que Opus, cuatro veces Sonnet y ochenta veces Haiku. No hay medido todavía el gasto real de ningún paso: se mide desde el paso 1.
+
+Reglas:
+1. **Comprobar con código, no con un modelo.** Cada paso termina con una prueba automática (un número). Eso cuesta cero.
+2. **Empezar por el modelo barato y subir solo si la prueba falla** dos veces seguidas.
+3. **Fable solo para decidir y para desatascar**, nunca para picar código ni para tareas repetidas.
+4. **Haiku para todo lo que se repite por foto o por documento.**
+5. Sin mensajes de «sigue en marcha»: un aviso al terminar.
+
+### Construir el producto (sesiones de trabajo)
+
+| Paso | Crear con | Comprobar con | Subir a |
+|---|---|---|---|
+| 0. Ordenar el repositorio | Sonnet | Las pruebas existentes | — |
+| 1. Formato del expediente (diseño, una vez) | Opus | Revisión de Pablo | Fable si hay duda de fondo |
+| 1. Expediente y verificador genérico (código) | Sonnet | Prueba: 39 OK y 1 falta con el Salut | Opus |
+| 2. Matriz viva | Sonnet | Prueba: cambiar una cota pone sus celdas en «?» | Opus |
+| 3. Pantalla | Sonnet | Captura de pantalla y ojo de Pablo | Opus |
+| 4. Prueba de regresiones | Sonnet | Detecta 10 de 10 errores reintroducidos | — |
+| 5. Representador: torre del Salut | Opus | Número: coincidencia 3D frente al modelo verificado (> 0,36) | Fable si Opus no lo supera |
+| 6. Segundo edificio de punta a punta | Opus dirige; Haiku y Sonnet ejecutan | Recuento de cotas por estado; lámina de fotos a ojo | Fable para los atascos |
+| Replantear arquitectura o roadmap | Fable | Pablo | — |
+
+### El producto funcionando (por cada edificio)
+
+| Tarea | Modelo | Por qué |
+|---|---|---|
+| Elegir idiomas y escribir las búsquedas | Haiku | Corta y repetida |
+| Clasificar fotos, leer pies de foto, sacar medidas de textos y licitaciones | Haiku, en lote | Cientos de piezas pequeñas; en lote cuesta la mitad |
+| ¿Es del edificio? | Código (geometría); Sonnet con visión solo para las dudosas | La mayoría se resuelve sin modelo |
+| Medir ventanas y pasos | El modelo entrenado propio (SegFormer) | Corre en la máquina, sin coste por uso |
+| Comparar foto con modelo y señalar diferencias | Sonnet con visión; Opus si no basta | Hay que medirlo con el Salut |
+| Escribir o cambiar el modelo 3D | Opus | Lo más difícil del producto |
+| Redactar una duda con sus opciones | Sonnet | |
+| Coherencia, dos referencias, regresiones | Código | Cero coste |
+| Desatascar cuando Opus falla dos veces | Fable | Poco frecuente |

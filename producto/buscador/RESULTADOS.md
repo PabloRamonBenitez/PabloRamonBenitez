@@ -1,5 +1,7 @@
 # Buscador de fotos: primera ejecución real (30/11/2026)
 
+> La especificación completa y el estado por fase están en `ESPECIFICACION_AGENTE.md`.
+
 Entorno `pabloramonbenitez-buscador` con red abierta. Salidas en `/tmp/buscador/<edificio>` (fuera del repo; **no se ha subido ninguna imagen**). Aquí solo van los `resumen.json` (`resultados/`), que contienen enlaces y metadatos, no fotos.
 Los recuentos «a ojo» los hice yo mirando láminas de miniaturas; son aproximados y lo indico.
 

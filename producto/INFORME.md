@@ -1,5 +1,8 @@
 # Informe: segmentación de fachadas entrenada → medidas (primera pasada, 29/11/2026)
 
+> **Especificación del agente buscador (v2, 01/12/2026):** `buscador/ESPECIFICACION_AGENTE.md` — la de Pablo ampliada con redes sociales, búsqueda inversa, archivos regionales, documentación técnica, época objetivo, escala, contaminaciones, entorno y licencias; su sección 0 dice qué fase está hecha y cuál no. Dosieres: `dosier/`.
+
+
 ## Qué se hizo
 SegFormer-B0 ajustado en CMP Facade (606 imágenes, reparto 506/40/60) en CPU, 30 épocas, más el postproceso `medir_fachada.py` (foto → máscaras → JSON con plantas, paso entre forjados, huecos, ritmo, hueco/macizo). Código en `entrenamiento/`, pesos y tarjeta en `modelos/`. Curva: `modelos/curva.png`.
 

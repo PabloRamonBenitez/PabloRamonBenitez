@@ -35,14 +35,14 @@ def test_la_camara_de_f73_se_marca_no_utilizable():
 
 def test_no_deja_fotos_dentro_del_repositorio():
     with pytest.raises(SystemExit):
-        empaquetar(SALUT, SALUT, os.path.join(RAIZ, "producto", "pantalla_tmp"))
+        empaquetar(SALUT, SALUT, os.path.join(RAIZ, "producto", "pantalla_tmp"), NPZ)
 
 
 @pytest.mark.skipif(not os.path.exists(NPZ), reason="falta volumen/modelo_salut.npz (python volumen/modelo_salut.py)")
 def test_empaqueta_fotos_solo_de_evidencias_conocidas(tmp_path):
     fotos = tmp_path / "in"; fotos.mkdir()
     for n in ("ALAMY.png", "F01.webp", "F99.webp", "notas.txt"): (fotos / n).write_bytes(b"x")
-    r = empaquetar(SALUT, str(fotos), str(tmp_path / "out"))
+    r = empaquetar(SALUT, str(fotos), str(tmp_path / "out"), NPZ)
     d = json.load(open(tmp_path / "out" / "datos.json", encoding="utf-8"))
     assert d["fotos"] == {"Alamy": "fotos/ALAMY.png", "F01": "fotos/F01.webp"} and r["fotos"] == 2
     assert (tmp_path / "out" / "modelo.stl").stat().st_size > 1_000_000 and (tmp_path / "out" / "index.html").exists()

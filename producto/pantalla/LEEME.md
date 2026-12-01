@@ -20,7 +20,7 @@
 
 ```
 python volumen/modelo_salut.py                      # una vez: genera la malla del Salut (no está en git)
-python -m pantalla.empaquetar casos/salut DIR_FOTOS DIR_SALIDA            # el Salut
+python -m pantalla.empaquetar casos/salut DIR_FOTOS DIR_SALIDA volumen/modelo_salut.npz   # el Salut
 python -m pantalla.empaquetar casos/crematorio DIR_FOTOS DIR_SALIDA casos/crematorio/crematorio_v0.stl   # cualquier otro, con su STL
 ```
 

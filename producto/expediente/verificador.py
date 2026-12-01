@@ -1,5 +1,5 @@
 """Comprobador genérico de dos referencias (regla M9). Lee solo el expediente; no sabe de qué edificio se trata.
-Uso (desde producto/): python -m expediente.verificador casos/salut   → escribe casos/salut/revision.md y muestra el resumen."""
+Uso (desde producto/): python -m expediente.verificador casos/<edificio>   → escribe casos/<edificio>/revision.md y muestra el resumen."""
 import os, sys, collections
 from .formato import cargar, validar
 
@@ -20,7 +20,7 @@ def independientes(lecturas):
 def estado(cota, lecturas, contar_internas=False):
     """Estado de una cota según sus lecturas. Devuelve (estado, etiquetas_discordantes).
     Regla estricta (decisión de Pablo, 01/12/2026): las lecturas «internas», que se calculan solo con otras medidas del propio modelo,
-    no son referencias y no cuentan. contar_internas=True aplica la regla anterior (la de maqueta_salut/revision_20.py)."""
+    no son referencias y no cuentan. contar_internas=True aplica la regla anterior (la de la revisión manual de cada caso)."""
     if not contar_internas: lecturas = [l for l in lecturas if l.get("base") != "interna"]
     tol = cota["tolerancia"] + 1e-9
     fuera = [l for l in lecturas if abs(l["valor"] - cota["valor"]) > tol]
@@ -65,7 +65,7 @@ def revisar(ex):
 
 
 def cuenta_anterior(filas):
-    """Recuento con la regla anterior (contando las lecturas internas), para comparar con maqueta_salut/REVISION_20.md."""
+    """Recuento con la regla anterior (contando las lecturas internas), para comparar con la revisión manual de cada caso."""
     return dict(collections.Counter(f["anterior"].split(" ·")[0] for f in filas))
 
 

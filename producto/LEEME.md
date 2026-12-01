@@ -30,7 +30,7 @@ python -m expediente.verificador casos/salut  # revisión de dos referencias →
 python -m expediente.regresiones_salut        # reintroduce 12 errores históricos y comprueba cuáles detecta → casos/salut/regresiones.md
 python -m expediente.importar_matriz_salut    # matriz zonas × fotos del Salut al expediente (necesita el historial de git)
 python -m expediente.matriz casos/salut       # matriz con el estado de hoy → casos/salut/matriz.md
-python -m pantalla.empaquetar casos/salut DIR_FOTOS DIR_FUERA_DEL_REPO   # datos de la pantalla (ver pantalla/LEEME.md)
+python -m pantalla.empaquetar casos/salut DIR_FOTOS DIR_FUERA_DEL_REPO volumen/modelo_salut.npz   # datos de la pantalla (ver pantalla/LEEME.md)
 python medir_fachada.py foto.jpg --planta-m 3.1 --json salida.json
 python volumen/volumen.py
 python volumen/comparar_planta.py volumen/osm_salut_xy.json

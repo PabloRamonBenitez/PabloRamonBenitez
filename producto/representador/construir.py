@@ -9,7 +9,7 @@ radio × alturas) cuyas dimensiones se escriben como referencias al expediente, 
   - {"valor": 6, "tipo": "supuesto", "fuente": "…"} → lo que el expediente no dice; se declara y se cuenta aparte
 
 Cada parámetro sale con su procedencia (cota, derivado, supuesto), para que el informe diga cuánto del volumen es medido y cuánto supuesto.
-Uso (desde producto/): python -m representador.construir casos/salut SALIDA.stl"""
+Uso (desde producto/): python -m representador.construir casos/<edificio> SALIDA.stl"""
 import ast, json, math, os, sys
 import numpy as np
 from manifold3d import Manifold, CrossSection, Mesh

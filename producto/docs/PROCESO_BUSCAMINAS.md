@@ -108,18 +108,36 @@ Cada jugada se valora por **cuánto estrecharía los rangos abiertos** (las inc�
 | `tablero.json` | El estado de cada casilla zona × fuente y de cada junta (lo que hoy es `matriz.json`) |
 | `diario.json` | Cada vuelta del ciclo: disparador, casillas abiertas, rangos cerrados, minas, jugada elegida |
 
-## 9. Cómo se da por bueno
+## 9. Cómo se da por bueno: un método para cualquier edificio, no para dos
 
-1. **Salut, repetición:** se le dan al proceso las fuentes del Salut en el orden en que llegaron y sin las lecturas escritas a mano. Se informa cuántas incógnitas cierra solo, cuántas minas encuentra y si encuentra las que Pablo encontró a ojo (las 12 regresiones de la prueba del paso 4).
-2. **Crematorio:** cuántas piezas pasan de rojo o ámbar a verde solo con las fuentes que ya se tienen, sin pedir nada a nadie.
-3. **Una fuente nueva** dispara el ciclo sola y el diario explica qué cambió.
+**Riesgo:** afinar el proceso para el Salut y el crematorio hasta que funcione con ellos y no con otro. Ya pasó con el contador de plantas, que acertaba en las fotos de desarrollo y en las nuevas acertó 9 de 33.
+
+**Reglas:**
+
+1. **Edificios de desarrollo y edificios de prueba, separados y fijados antes de construir.**
+   - **Desarrollo** (se puede mirar todo): Hotel Salut, crematorio de Kyiv.
+   - **Prueba** (no se mira nada hasta el final): varios edificios de tipos distintos, elegidos y escritos en `casos/PRUEBA.md` antes de empezar, con un commit que lo demuestre: un bloque de viviendas, una torre con muro cortina, uno con cúpula o láminas curvas, uno de ladrillo con huecos repetidos, uno con planta irregular. En cada uno tiene que haber medidas publicadas: alturas, largos, número de plantas, diámetros.
+   - Las medidas publicadas de los edificios de prueba no las ve el proceso. Solo se usan para puntuar.
+2. **El código se congela** (un commit con fecha) antes de pasar los edificios de prueba, y se pasan **una sola vez**. Si después se cambia algo, hace falta otro edificio de prueba nuevo.
+3. **Ningún código lleva el nombre de un edificio** ni números propios de uno. Lo de cada edificio va solo en sus datos (expediente, fuentes). Una prueba automática busca nombres de edificios en el código del proceso y falla si encuentra alguno.
+4. **Las mismas medidas para todos:**
+   - qué parte de las medidas del modelo se cierra sola con dos fuentes;
+   - error frente a las medidas publicadas;
+   - emparejamientos falsos;
+   - minas falsas (algo marcado como que no encaja que luego sí encajaba);
+   - cuántas cosas hubo que pedir a la persona;
+   - tiempo y coste.
+5. **Se informa todo, también lo que sale mal**, sin elegir el mejor de varios intentos.
+
+**Comprobaciones durante el desarrollo** (no valen como prueba): el Salut, repitiendo sus fuentes en el orden en que llegaron sin las lecturas escritas a mano, y viendo si encuentra los 12 errores que Pablo encontró a ojo; el crematorio, contando cuántas piezas pasan a verde sin pedir nada.
 
 ## 10. Orden de construcción
 
+0. Elegir y fijar los edificios de prueba (`casos/PRUEBA.md`) y la prueba automática contra nombres de edificios en el código. Antes de escribir nada del proceso.
 1. `rangos.json` y el cruce de rangos sobre las medidas que ya existen. Sustituye al «valor + tolerancia» sin perder nada.
 2. Lectura completa en vistas de satélite y emparejamiento (pasos 1 a 5 de `SPEC_LECTURA_COMPLETA.md`).
 3. Reglas de propagación: mismo elemento, centros comunes, juntas, simetrías.
 4. El ciclo con su diario, disparado por fuente nueva.
 5. Elección de jugada y buscador dirigido.
 6. Pantalla: tablero sobre el modelo, diario y petición dibujada.
-7. Pruebas del apartado 9, con números.
+7. Antes de este punto, `casos/PRUEBA.md` fijado y el código congelado. Después, la prueba del apartado 9, una vez, con números.

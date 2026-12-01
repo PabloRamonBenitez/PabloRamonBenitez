@@ -167,14 +167,14 @@ def reconocer(P, candidatas=None, ruido=None):
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------
-# Superficies regladas generales (las de las conchas del crematorio de Kyiv, según la construcción geométrica de A. Podgorny publicada
-# en socialistmodernism.com/memory-park-kiev): trozos de CONO (rectas que pasan por un vértice), de CILINDRO (rectas paralelas) o
+# Superficies regladas generales (las de las láminas de hormigón construidas por paños, como las de muchos edificios de los años 60 y 70):
+# trozos de CONO (rectas que pasan por un vértice), de
 # reglados entre dos arcos directrices. Son desarrollables (K = 0): se encofran con tablas rectas.
 CATALOGO.update({
     "reglada": dict(que="Superficie reglada entre dos curvas", ecuacion="P(u, t) = (1 − t)·C1(u) + t·C2(u)", K="≤ 0 (0 si es desarrollable)",
                     rectas="una familia", params=("c1", "c2"), ejemplos="conchas, alas, bóvedas de transición"),
     "cono_general": dict(que="Cono de vértice cualquiera sobre una curva", ecuacion="P(u, t) = V + t·(C(u) − V)", K="0", rectas="una familia (por V)",
-                         params=("V", "c", "t0", "t1"), ejemplos="los paños de las conchas del crematorio de Kyiv"),
+                         params=("V", "c", "t0", "t1"), ejemplos="paños de láminas de hormigón, conchas"),
     "cilindro_general": dict(que="Cilindro de dirección cualquiera sobre una curva", ecuacion="P(u, t) = C(u) + t·d", K="0",
                              rectas="una familia (paralelas a d)", params=("c", "d", "t0", "t1"), ejemplos="bóvedas, paños de concha"),
 })

@@ -1,7 +1,7 @@
 """Estado del modelo para enseñárselo a una persona: cada pieza en verde (todas sus medidas con dos referencias independientes),
 ámbar (alguna medida con una sola) o rojo (depende de algo supuesto, sin medir), dibujado en planta y en perspectiva, y explicado en frases
 normales, sin códigos. Lo usa pantalla/empaquetar.py.
-Uso suelto (desde producto/): python -m representador.estado casos/crematorio SALIDA.png [ORTOFOTO.png m_por_px x0 y0]"""
+Uso suelto (desde producto/): python -m representador.estado casos/<edificio> SALIDA.png [ORTOFOTO.png m_por_px x0 y0]"""
 import json, os, sys
 import numpy as np
 

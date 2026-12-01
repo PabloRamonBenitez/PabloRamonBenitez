@@ -1,7 +1,7 @@
 """Prepara los datos de la pantalla a partir de un expediente: datos.json (zonas, matriz con su estado de HOY, medidas, cámaras), modelo.stl y
 las fotos que existan. Las fotos son de terceros: se copian a una carpeta FUERA del repositorio, nunca al repositorio.
-Uso (desde producto/): python -m pantalla.empaquetar casos/salut DIR_FOTOS DIR_SALIDA [MODELO.stl]
-  DIR_FOTOS: carpeta con fotos llamadas <id de evidencia>.<ext> (ALAMY.png se asocia a «Alamy»). DIR_SALIDA: carpeta fuera del repositorio."""
+Uso (desde producto/): python -m pantalla.empaquetar casos/<edificio> DIR_FOTOS DIR_SALIDA MODELO.stl|MODELO.npz
+  DIR_FOTOS: carpeta con fotos llamadas <id de evidencia>.<ext>; se busca sin distinguir mayúsculas. DIR_SALIDA: carpeta fuera del repositorio."""
 import json, os, shutil, sys
 from expediente.formato import cargar, validar
 from expediente.matriz import cambios, estado_vivo, resumen
@@ -9,7 +9,6 @@ from expediente.matriz import cambios, estado_vivo, resumen
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.abspath(os.path.join(AQUI, "..", ".."))
 EXT = (".webp", ".png", ".jpg", ".jpeg")
-ALIAS = {"ALAMY": "Alamy"}
 
 
 def faltan(ex):
@@ -64,15 +63,14 @@ def datos(ex, fotos):
                 objetos_escala=[dict(id=k, medida=v[0], margen=v[1], que=v[2], nota=v[3]) for k, v in OBJETOS.items()])
 
 
-def modelo_stl(destino, stl=None):
-    """STL en metros: el indicado, o el modelo verificado del Salut (volumen/modelo_salut.npz, se genera con python volumen/modelo_salut.py)."""
+def modelo_stl(destino, modelo):
+    """Copia el modelo a la salida como STL en metros. Acepta un .stl o un .npz con vértices «v» y caras «f»."""
     import numpy as np, trimesh
-    if stl:
-        m = trimesh.load(stl); m.export(destino); return len(m.faces)
-    npz = os.path.join(RAIZ, "producto", "volumen", "modelo_salut.npz")
-    if not os.path.exists(npz): raise SystemExit("Falta volumen/modelo_salut.npz: ejecuta  python volumen/modelo_salut.py")
-    d = np.load(npz); m = trimesh.Trimesh(d["v"], d["f"], process=False); m.export(destino)
-    return len(m.faces)
+    if modelo.endswith(".npz"):
+        d = np.load(modelo); m = trimesh.Trimesh(d["v"], d["f"], process=False)
+    else:
+        m = trimesh.load(modelo)
+    m.export(destino); return len(m.faces)
 
 
 def estado_piezas(carpeta_caso, ex, fotos, dir_fotos, salida):
@@ -87,7 +85,7 @@ def estado_piezas(carpeta_caso, ex, fotos, dir_fotos, salida):
     return [dict(id=p["id"], nombre=p["nombre"], estado=p["estado"], dice=p["dice"], frases=p["frases"], fotos=[f for f in p["fotos"] if f in fotos]) for p in pz]
 
 
-def empaquetar(carpeta_caso, dir_fotos, salida, stl=None):
+def empaquetar(carpeta_caso, dir_fotos, salida, stl):
     if os.path.abspath(salida).startswith(RAIZ + os.sep):
         raise SystemExit("La salida lleva fotos de terceros: tiene que estar FUERA del repositorio.")
     ex = cargar(carpeta_caso); err = validar(ex)
@@ -97,8 +95,8 @@ def empaquetar(carpeta_caso, dir_fotos, salida, stl=None):
     for f in sorted(os.listdir(dir_fotos)):
         base, ext = os.path.splitext(f)
         if ext.lower() not in EXT: continue
-        ev = ALIAS.get(base, base)
-        if ev not in ids: continue
+        ev = base if base in ids else next((i for i in ids if i.lower() == base.lower()), None)
+        if ev is None: continue
         shutil.copy(os.path.join(dir_fotos, f), os.path.join(salida, "fotos", f)); fotos[ev] = f"fotos/{f}"
     json.dump(datos(ex, fotos), open(os.path.join(salida, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     n = modelo_stl(os.path.join(salida, "modelo.stl"), stl)
@@ -111,4 +109,4 @@ def empaquetar(carpeta_caso, dir_fotos, salida, stl=None):
 
 
 if __name__ == "__main__":
-    r = empaquetar(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None); print(r)
+    r = empaquetar(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]); print(r)

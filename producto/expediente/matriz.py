@@ -3,7 +3,7 @@ Si alguna de esas medidas cambia, la celda pasa sola a «?» hasta que se vuelva
 
 Estados de celda: OK = contrastada (medida o superposición) · ≈ = coincide en forma, medida aproximada · NO = conflicto abierto ·
 ? = se ve en la foto pero no está contrastada con el modelo actual · – = la zona no se ve en esa foto.
-Uso (desde producto/): python -m expediente.matriz casos/salut   → escribe casos/salut/matriz.md"""
+Uso (desde producto/): python -m expediente.matriz casos/<edificio>   → escribe casos/<edificio>/matriz.md"""
 import collections, os, sys
 from .formato import cargar, guardar, validar
 

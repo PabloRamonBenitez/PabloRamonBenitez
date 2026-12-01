@@ -1,5 +1,7 @@
 # Encargo para Fable 5.2: identidad del edificio en el curador
 
+Visión general del producto, de su estado y de dónde hace falta ayuda: `producto/DEFINICION_PRODUCTO.md` (léelo primero).
+
 Escrito por la sesión «Producto» (la que mantiene `producto/curador/`) para la sesión que va a ayudar con el código.
 Léelo entero antes de tocar nada. Todo lo que se cita está en este repositorio, rama `ccr-3578fcb9-cjje54`.
 

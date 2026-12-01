@@ -14,6 +14,19 @@ Con eso se reconstruye un modelo 3D (STL) que el usuario ve, compara y mide.
 
 El agente que reúne todo eso es el **curador** (`producto/curador/`).
 
+## 1b. Lo que recibe el usuario: entre 30 y 50 fotos, no cientos
+
+El resultado final es un **recopilatorio corto de 30 a 50 fotos muy buenas**, porque el usuario las tiene que revisar, medir y usar. Pablo lo ha dicho claro: cientos de fotos son inservibles.
+
+Las fotos tienen que cumplir las tres condiciones a la vez:
+- **todas del edificio** (cero ajenas);
+- **ángulos distintos** (cubrir los 16 sectores y las tres alturas de toma, hasta donde haya fotos);
+- **fuentes distintas** (Commons, PastVu, archivos, web, redes sociales, lo que haya), sin que una sola fuente llene el recopilatorio.
+
+Las cientos de candidatas (658 en el crematorio) son solo la materia prima que el agente descarta por dentro. Nunca se le entregan al usuario. Prioridad al elegir: calidad (nitidez, resolución, sin oclusiones) y aporte de un ángulo nuevo. Un edificio con pocas fotos buenas entrega pocas, y se dice cuántas hay y qué ángulos faltan en lugar de rellenar.
+
+Redes sociales (Instagram, Facebook, VK, Telegram): el agente **no las descarga automáticamente** (lo prohíben sus condiciones y bloquean el acceso). Encuentra cuentas y publicaciones con búsquedas indexadas, deja los enlaces en `outreach_leads.json` y las fotos que Pablo consiga entran por `manual_inbox/`.
+
 ## 2. El problema que tienes que resolver
 
 **Se colaban fotos de otros edificios.** Pablo lo considera inaceptable, con razón: una sola foto ajena en la reconstrucción 3D lo estropea todo.
@@ -39,7 +52,7 @@ El agente que reúne todo eso es el **curador** (`producto/curador/`).
 
 **Lo que te pido:**
 - un método de verificación que mantenga **cero fotos ajenas** y recupere más vistas verdaderas (traseras, aéreas, antiguas);
-- que funcione **solo con CPU** en menos de unos 30 minutos para unas 700 candidatas;
+- que funcione **solo con CPU** en menos de unos 30 minutos para unas 700 candidatas (el proceso interno; lo que se entrega son 30-50 fotos);
 - medido con datos (§6).
 
 Ideas que puedes evaluar (ninguna está demostrada aquí):

@@ -9,8 +9,8 @@ El paquete `src/building_curator/` descrito en la sección 8 **no existe en este
 | 1. Grounding (Wikidata, Nominatim, idiomas, año) | **Hecho** | `fuentes.py`, `agente.py` | Probado en 6 edificios. Sin SPARQL ni desambiguación por puntuación; sin P576 (demolidos) ni OpenHistoricalMap |
 | 1. Huella OSM y calles por sector | Parcial | `volumen/comparar_planta.py` | Huella vía Nominatim. Overpass falla por el proxy del entorno. En el Salut la huella de OSM mide 72 m frente a 97 m reales; en el crematorio es un círculo a mano alzada → **hay que validar con ortofoto** |
 | 2. Commons (categoría, alrededores, búsqueda) | **Hecho** | `fuentes.py` | Sin `heading` ni posición de cámara de los EXIF todavía |
-| 2. Flickr | Parcial | `fuentes.flickr_etiquetas` | Canal público sin clave, máx. 1024 px, sin licencia ni GPS. La API con clave daría `has_geo`, licencias y muestreo por sector |
-| 2. Mapillary | **No** | — | Necesita token gratuito |
+| 2. Flickr | Parcial | `fuentes.flickr_etiquetas` | Canal público **sin clave** (la API con clave no se puede conseguir gratis): máx. 1024 px, sin licencia ni GPS. La API con clave queda como **opcional** |
+| 2. Mapillary | **Fuera** | — | Pablo no puede conseguir el token gratis: fuente **opcional**, desactivada. Traseras y laterales se buscan con Commons (posición de cámara), búsqueda inversa y calles de OSM |
 | 2. PastVu (archivo ex-URSS, fecha y dirección) | **Hecho** | `fuentes.pastvu` | Ha dado las mejores fotos históricas del Salut |
 | 2. Artículos (enlaces de las Wikipedias → imágenes, también PDF) | **Hecho** | `fuentes.articulos` | Maquetas, obra y perspectivas que ninguna foto de calle da |
 | 2. Europeana, OpenAerialMap, ortofotos WMS | **No** | — | |
@@ -95,6 +95,9 @@ Dado que vas a **entrenar un algoritmo** con estas fotos, la procedencia y la li
 | **Ortofotos públicas nacionales** (ej. IGN PNOA en España) | Vista cenital de cubierta y contexto urbano de alta resolución | Garantiza geometría exacta de tejados/patios interiores desde arriba | CC-BY / abierta según país | Gratis |
 | **Brave Images API / SerpAPI** (Google Images, DuckDuckGo Images) | Relleno de huecos difíciles: fotos de dron, terrazas, vistas oblicuas y calles específicas | Acceso a internet abierto cuando faltan ángulos elevados o fachadas concretas | **Atención:** Imágenes web mixtas (copyright variado). Útil para evaluación o curación; revisar derechos si se redistribuye | De pago por uso / freemium |
 | **Google Street View Static API / Aerial View API / 3D Tiles** *(Opcional con cautela)* | Cobertura street-level (`location` + auto-`heading` + `pitch` + `fov`) o vídeos tipo dron | Técnicamente resuelve cualquier fachada accesible por coche | **Prohibido por ToS** almacenar masivamente o entrenar modelos ML con sus imágenes sin acuerdo explícito | Pago por uso |
+
+> [!NOTE]
+> **v2:** Flickr (API con clave) y Mapillary pasan a **opcionales**: sus claves no se pueden conseguir gratis. Ver sección 0 y 15.
 
 > [!WARNING]
 > **Recomendación sobre licencias:** Para un pipeline cuyo fin es **entrenar un modelo propio**, prioriza **Wikimedia Commons + Flickr (CC) + Mapillary + OpenAerialMap/Ortofotos públicas** como núcleo de entrenamiento, y reserva **Brave/SerpAPI** como fuente secundaria de relleno (guardando siempre `source_url` y `license` en el manifiesto). No uses Google Street View para entrenar modelos.
@@ -589,6 +592,6 @@ Contaminaciones vistas en la práctica, cada una con su regla:
 ## 15. Entorno real, coste y licencias
 - **Cómputo:** el entorno actual es solo CPU (4 núcleos). VGGT/MASt3R/DINOv2 grandes necesitan GPU: usar GPU bajo demanda (Modal, RunPod, Replicate) llamada desde el orquestador, o dejar la fase 3.4 desactivada y avisarlo.
 - **Red:** la salida está filtrada por lista de dominios; cada fuente nueva necesita su dominio aprobado (Prozorro usa tres: `prozorro.gov.ua`, `public-docs.prozorro.gov.ua`, `swift-prod.prozorro.gov.ua`). Overpass falla por el túnel; Openverse y `upload.wikimedia.org` devuelven 429 a la IP compartida.
-- **Claves que debe crear una persona** (guardadas en el entorno, nunca en el chat): Flickr, Mapillary, SerpAPI o Brave, Europeana.
+- **Claves:** la única que se considera necesaria es **una** de SerpAPI o Brave (planes gratuitos limitados; comprobar condiciones al crear la cuenta). Europeana: clave gratuita, opcional. **Flickr y Mapillary son opcionales**: no se pueden conseguir gratis, y el agente debe funcionar sin ellas (Flickr por su canal público; Mapillary desactivado). Las claves se guardan en el entorno, nunca en el chat.
 - **Licencias:** las fotos de terceros se guardan fuera del repositorio público (artefacto privado o almacenamiento propio); en el repositorio solo van enlaces, metadatos y medidas. Para entrenar, solo CC/dominio público o permiso escrito.
 - **Producto:** la salida no es solo un dataset; la persona tiene que **ver, comparar y señalar** en las fotos (interfaz) para corregir, como pedía la idea original.

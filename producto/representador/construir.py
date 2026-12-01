@@ -12,7 +12,7 @@ Cada parámetro sale con su procedencia (cota, derivado, supuesto), para que el 
 Uso (desde producto/): python -m representador.construir casos/salut SALIDA.stl"""
 import ast, json, math, os, sys
 import numpy as np
-from manifold3d import Manifold, CrossSection
+from manifold3d import Manifold, CrossSection, Mesh
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from expediente.formato import cargar
@@ -97,6 +97,17 @@ def construir(carpeta):
         elif p["tipo"] == "cilindro":
             c = cx.valor(p["centro"], f"{pid}.centro"); r = cx.valor(p["r"], f"{pid}.r")
             m = Manifold.cylinder(z1 - z0, r, r, 96).translate((c[0], c[1], z0)); dim = dict(r=r, centro=list(c))
+        elif p["tipo"] == "tronco_arcos":                 # sólido entre dos arcos de elipse paralelos (cono elíptico truncado): una concha maciza
+            from representador.formas import arco
+            import trimesh
+            c = np.asarray(cx.valor(p["centro"], f"{pid}.centro"), float); az = math.radians(cx.valor(p["azimut"], f"{pid}.azimut"))
+            a1, b1 = cx.valor(p["a"], f"{pid}.a"), cx.valor(p["b"], f"{pid}.b"); k = cx.valor(p["k"], f"{pid}.k"); L = cx.valor(p["L"], f"{pid}.L")
+            f = np.array([math.sin(az), math.cos(az), 0.0]); u = np.array([math.cos(az), -math.sin(az), 0.0])     # f: hacia donde mira el arco
+            frente = np.array([c[0], c[1], z0]) + f * L / 2; atras = frente - f * L
+            P = np.vstack([arco(frente, u, [0, 0, 1], a1, b1), arco(atras, u, [0, 0, 1], a1 * k, b1 * k)])
+            h = trimesh.convex.convex_hull(P)
+            m = Manifold(Mesh(vert_properties=np.asarray(h.vertices, np.float32), tri_verts=np.asarray(h.faces, np.uint32)))
+            dim = dict(a=a1, b=b1, k=k, L=L, azimut=math.degrees(az), centro=list(c))
         elif p["tipo"] == "lamina":                     # una forma del catálogo (representador/formas.py) con espesor: cubiertas, conchas
             from representador.formas import superficie, solido_lamina, CATALOGO
             if p["forma"] not in CATALOGO: raise ValueError(f"{pid}: forma desconocida {p['forma']!r}")
@@ -105,7 +116,6 @@ def construir(carpeta):
             if faltan: raise ValueError(f"{pid}: a la forma {p['forma']} le faltan {sorted(faltan)}")
             t = solido_lamina(superficie(p["forma"], par, n=48, extension=cx.valor(p["extension"], f"{pid}.extension")), cx.valor(p["espesor"], f"{pid}.espesor"))
             t.apply_translation((0, 0, z0))
-            from manifold3d import Mesh
             m = Manifold(Mesh(vert_properties=np.asarray(t.vertices, np.float32), tri_verts=np.asarray(t.faces, np.uint32)))
             if m.status().name != "NoError" or m.volume() <= 0: raise ValueError(f"{pid}: la lámina no es un sólido cerrado ({m.status().name})")
             dim = dict(forma=p["forma"], parametros={k: round(float(v), 3) for k, v in par.items()})

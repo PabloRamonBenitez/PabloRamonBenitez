@@ -58,19 +58,38 @@
      455.6,
      481.9
     ],
-    "sala_y": [
+    "arco_exterior_y": [
      184,
-     470
+     460
     ],
-    "sala_x": [
-     303,
-     805
+    "arco_exterior_x": [
+     335,
+     687
+    ],
+    "porton_x": [
+     445,
+     545
     ],
     "porton_y": [
-     354,
-     470
+     350,
+     460
+    ],
+    "marco_x": [
+     365,
+     642
     ],
     "escala": "persona_adulta"
+   }
+  },
+  {
+   "id": "F0c6c71",
+   "tipo": "foto",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_01.jpg (Kiyanka, CC BY-SA 4.0, 2013)",
+   "fecha": "2013",
+   "en_bruto": {
+    "base_y": 663,
+    "coronacion_delante_y": 185,
+    "coronacion_detras_y": 285
    }
   },
   {

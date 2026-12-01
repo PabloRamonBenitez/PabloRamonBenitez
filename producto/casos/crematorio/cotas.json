@@ -35,35 +35,65 @@
    "id": "C04",
    "n": 4,
    "parte": "Salas",
-   "nombre": "Altura de la sala grande (coronación de la concha)",
-   "valor": 18.5,
+   "nombre": "Altura del arco exterior de la concha (sala de Fa37b6c)",
+   "valor": 17.8,
    "unidad": "m",
-   "tolerancia": 1.8,
-   "nota": "01/12, corregida: antes 10,5 (se escaló con el casquete de la cubierta, 19,8, en vez del ancho real de la concha, y con una «puerta» de 2,20 que no es una puerta corriente). Ahora con las dos personas junto al portón (expediente/escala.py)"
+   "tolerancia": 1.5,
+   "nota": "01/12, segunda corrección: base en el pie de la fachada (y 460 px), no en el suelo de delante. Escala: dos personas junto al portón (26,3 px = 1,70 m); están unos metros por delante de la fachada, así que las medidas pueden quedar algo cortas"
   },
   {
    "id": "C07",
    "n": 5,
    "parte": "Salas",
-   "nombre": "Ancho de la concha de la sala grande, de frente",
-   "valor": 32.4,
+   "nombre": "Ancho del arco exterior de la concha, en la base",
+   "valor": 22.8,
    "unidad": "m",
-   "tolerancia": 3.0,
-   "nota": "misma foto y misma escala que la cota 4: no son independientes"
+   "tolerancia": 2.0,
+   "nota": "antes 32,4: incluía las aletas laterales. Misma foto y escala que la cota 4"
   },
   {
    "id": "C08",
    "n": 6,
    "parte": "Salas",
-   "nombre": "Alto del portón de la sala grande",
-   "valor": 7.5,
+   "nombre": "Alto del portón",
+   "valor": 7.1,
    "unidad": "m",
-   "tolerancia": 0.8,
+   "tolerancia": 0.7,
    "nota": ""
   },
   {
-   "id": "C05",
+   "id": "C09",
    "n": 7,
+   "parte": "Salas",
+   "nombre": "Ancho del portón",
+   "valor": 6.5,
+   "unidad": "m",
+   "tolerancia": 0.7,
+   "nota": ""
+  },
+  {
+   "id": "C10",
+   "n": 8,
+   "parte": "Salas",
+   "nombre": "Arco intermedio (marco del portón): ancho",
+   "valor": 17.9,
+   "unidad": "m",
+   "tolerancia": 1.5,
+   "nota": ""
+  },
+  {
+   "id": "C11",
+   "n": 9,
+   "parte": "Salas",
+   "nombre": "Arco trasero / arco delantero (alto)",
+   "valor": 0.8,
+   "unidad": "cociente",
+   "tolerancia": 0.1,
+   "nota": "de perfil; sin corregir el escorzo"
+  },
+  {
+   "id": "C05",
+   "n": 10,
    "parte": "Entorno",
    "nombre": "Largo del Muro de la Memoria",
    "valor": 213.0,
@@ -73,7 +103,7 @@
   },
   {
    "id": "C06",
-   "n": 8,
+   "n": 11,
    "parte": "Plaza",
    "nombre": "Altura del podio sobre el terreno",
    "valor": 1.0,

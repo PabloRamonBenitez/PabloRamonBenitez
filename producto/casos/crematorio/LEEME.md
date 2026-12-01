@@ -1,12 +1,14 @@
 # Crematorio de Kyiv: paso 6, primera pasada (01/12/2026, corregida el mismo día)
 
-> **Corrección:** la altura de las salas era 10,5 y es **18,5 m** (± 1,8). La primera vez escalé con el casquete de la cubierta (19,8 m, visto desde arriba) en vez del ancho real de la concha (≈ 32 m de frente), y con una «puerta» de 2,20 que no es una puerta corriente. La corrección sale de dos personas junto al portón (`expediente/escala.py`). El recuento de abajo es el nuevo.
+> **Correcciones del 01/12:** (1) la altura era 10,5 por escalar con el casquete de la cubierta y con una «puerta» de 2,20 que no lo es. (2) Con dos personas junto al portón como escala (`expediente/escala.py`), el arco exterior de la concha mide **22,8 m de ancho y 17,8 m de alto**; el portón, 6,5 × 7,1 m. Una primera lectura de 32,4 × 18,5 incluía las aletas laterales y medía hasta un suelo más adelantado que la fachada.
 
 Segundo edificio de punta a punta con las mismas piezas que el Salut: expediente → comprobador → representador → STL.
 
 **Cómo se hizo.** La planta se midió en ortofoto (Esri World Imagery, 0,19 m/px; en el Salut la medía Pablo a mano). Las alturas, en dos fotos de Commons del buscador. Los datos de documentos salen del dosier del agente (Prozorro, Wikipedia). Las fotos no se guardan en el repositorio: solo su dirección y su autor (`evidencias.json`). Cómo se leyó cada número: `expediente/exportar_crematorio.py`.
 
-**Recuento (regla de las dos referencias):** 8 cotas. 1 confirmada (Muro de la Memoria, 213, no está en el volumen). 6 con una sola referencia: altura de la sala grande 18,5, ancho de su concha 32,4 y alto del portón 7,5 (las tres de la misma foto con personas), diámetro del casquete de la sala sur 19,8, distancia entre salas 26,9 y plaza 76,1 (las tres de la ortofoto). 1 supuesta: el podio. Supuestos del volumen: sala norte igual que la sur y planta circular de la concha.
+**Recuento (regla de las dos referencias):** 11 cotas. 1 confirmada (Muro de la Memoria, 213; no entra en el volumen). 9 con una sola referencia: los arcos de la fachada, el portón y el marco (una foto con personas), el arco trasero (una foto de perfil), y el casquete, la distancia entre salas y la plaza (ortofoto). 1 supuesta: el podio.
+
+**Volumen (`crematorio_v0.stl`):** cada sala es un tronco de cono elíptico entre el arco de la fachada y un arco trasero al 80 %. Así son los paños de cono de la construcción de Podgorny, en macizo para imprimir. Supuestos declarados: orientación de los portones (≈ 150°, por la forma del casquete en la ortofoto), salas paralelas e iguales, y fondo de la concha igual al casquete. Faltan las aletas, el marco rehundido y el portón.
 
 **Preguntas a Pablo: ninguna pendiente.** Pablo (01/12): la escala se saca de objetos de tamaño conocido de las fotos, la sala norte y el podio los mide Claude, no se piden planos por ahora, y el programa tiene que entender de formas.
 

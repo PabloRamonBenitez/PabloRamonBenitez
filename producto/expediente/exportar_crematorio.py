@@ -21,7 +21,7 @@ C = "https://commons.wikimedia.org/wiki/File:"
 EVIDENCIAS = [
     dict(id="ortofoto", tipo="satelite", fuente="Esri World Imagery, zoom 19, 0,1903 m/px", fecha=None,
          en_bruto=dict(sala_sur_x=[447, 550], sala_sur_y=[700, 805], centro_sala_norte=[536, 616], centro_sala_sur=[498, 752],
-                       plaza_x=[349, 759], plaza_y=[527, 917], m_px=MPX)),
+                       plaza_x=[349, 759], plaza_y=[527, 917], m_px=MPX, origen_modelo_px=[498, 752])),
     dict(id="F6aa35d", tipo="foto", fuente=C + "Київський_крематорій_1.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)", fecha="2022",
          en_bruto=dict(concha_x=[140, 822], suelo_y=605, coronacion_y=215)),
     dict(id="Fa37b6c", tipo="foto", fuente=C + "Зали_прощання,_Київ,_вул._Байкова,_16_03.jpg (Kiyanka, CC BY-SA 4.0, 2013)", fecha="2013",
@@ -38,29 +38,29 @@ EVIDENCIAS = [
 
 ancho_ew = (550 - 447) * MPX; ancho_ns = (805 - 700) * MPX; d_salas = ((536 - 498) ** 2 + (616 - 752) ** 2) ** 0.5 * MPX
 COTAS = [  # (id, parte, nombre, valor, unidad, tolerancia, nota, [(etiqueta, valor, evidencias, base)])
-    ("C01", "Salas", "Diámetro del casquete de cubierta de la sala sur (planta; la concha es mayor)", round((ancho_ew + ancho_ns) / 2, 2), "m", 0.6,
+    ("C01", "Salas", "Ancho de la cubierta de la sala sur, vista desde arriba", round((ancho_ew + ancho_ns) / 2, 2), "m", 0.6,
      "las dos lecturas son de la misma ortofoto: una sola referencia",
      [("ortofoto E–O", ancho_ew, ["ortofoto"], "literal"), ("ortofoto N–S", ancho_ns, ["ortofoto"], "literal")]),
-    ("C02", "Salas", "Distancia entre los centros de las dos salas", round(d_salas, 2), "m", 1.0, "",
+    ("C02", "Salas", "Distancia entre las dos salas", round(d_salas, 2), "m", 1.0, "",
      [("ortofoto", d_salas, ["ortofoto"], "literal")]),
-    ("C03", "Plaza", "Diámetro de la plaza circular (podio)", round(((759 - 349) + (917 - 527)) / 2 * MPX, 1), "m", 2.0,
+    ("C03", "Plaza", "Diámetro de la plaza", round(((759 - 349) + (917 - 527)) / 2 * MPX, 1), "m", 2.0,
      "E–O 78,0 y N–S 74,2: no es un círculo perfecto, se toma la media",
      [("ortofoto E–O", (759 - 349) * MPX, ["ortofoto"], "literal"), ("ortofoto N–S", (917 - 527) * MPX, ["ortofoto"], "literal")]),
-    ("C04", "Salas", "Altura del arco exterior de la concha (sala de Fa37b6c)", 17.8, "m", 1.5,
+    ("C04", "Salas", "Alto de la fachada de la sala", 17.8, "m", 1.5,
      "01/12, segunda corrección: base en el pie de la fachada (y 460 px), no en el suelo de delante. Escala: dos personas junto al portón "
      "(26,3 px = 1,70 m); están unos metros por delante de la fachada, así que las medidas pueden quedar algo cortas",
      [("Fa37b6c (personas; arco 184 → 460 px)", (460 - 184) / 26.3 * 1.70, ["Fa37b6c"], "literal")]),
-    ("C07", "Salas", "Ancho del arco exterior de la concha, en la base", 22.8, "m", 2.0,
+    ("C07", "Salas", "Ancho de la fachada de la sala", 22.8, "m", 2.0,
      "antes 32,4: incluía las aletas laterales. Misma foto y escala que la cota 4",
      [("Fa37b6c (personas; x 335 → 687 px)", (687 - 335) / 26.3 * 1.70, ["Fa37b6c"], "literal")]),
     ("C08", "Salas", "Alto del portón", 7.1, "m", 0.7, "", [("Fa37b6c (personas)", (460 - 350) / 26.3 * 1.70, ["Fa37b6c"], "literal")]),
     ("C09", "Salas", "Ancho del portón", 6.5, "m", 0.7, "", [("Fa37b6c (personas)", (545 - 445) / 26.3 * 1.70, ["Fa37b6c"], "literal")]),
-    ("C10", "Salas", "Arco intermedio (marco del portón): ancho", 17.9, "m", 1.5, "", [("Fa37b6c (personas)", (642 - 365) / 26.3 * 1.70, ["Fa37b6c"], "literal")]),
-    ("C11", "Salas", "Arco trasero / arco delantero (alto)", 0.80, "cociente", 0.1,
+    ("C10", "Salas", "Ancho del marco del portón", 17.9, "m", 1.5, "", [("Fa37b6c (personas)", (642 - 365) / 26.3 * 1.70, ["Fa37b6c"], "literal")]),
+    ("C11", "Salas", "Cuánto baja la sala hacia atrás", 0.80, "cociente", 0.1,
      "de perfil; sin corregir el escorzo", [("F0c6c71 (perfil: coronación 185 y 285 px sobre la base 663)", (663 - 285) / (663 - 185), ["F0c6c71"], "literal")]),
     ("C05", "Entorno", "Largo del Muro de la Memoria", 213.0, "m", 1.0, "no está en el volumen",
      [("Wikipedia", 213.0, ["wikipedia_uk"], "literal"), ("istpravda", 213.0, ["istpravda"], "literal")]),
-    ("C06", "Plaza", "Altura del podio sobre el terreno", 1.0, "m", 0.5, "SUPUESTO: ninguna fuente la da", []),
+    ("C06", "Plaza", "Altura del podio", 1.0, "m", 0.5, "SUPUESTO: ninguna fuente la da", []),
 ]
 
 

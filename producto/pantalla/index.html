@@ -74,6 +74,13 @@ h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spa
 .aviso{background:var(--cad-f);color:var(--tinta);border-left:3px solid var(--cad);padding:6px 10px;font-size:13px;margin:8px 0;border-radius:0 4px 4px 0}
 .vacio-pagina{padding:24px;text-align:center;color:var(--tinta2)}
 .s-·{background:var(--hueco);color:var(--tinta2)}
+#pestado{margin-bottom:12px} #iestado{width:100%;max-width:1100px;height:auto;display:block;margin:0 auto 10px;border-radius:4px;background:#fff}
+.piezas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.pieza{border:1px solid var(--linea);border-left:6px solid var(--c);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pieza .t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap} .pieza .t b{font:600 16px var(--d)} .pieza .t span{font-size:13px;color:var(--c);font-weight:600}
+.pieza ul{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:3px} .pieza .mini{display:flex;gap:6px;flex-wrap:wrap}
+.pieza .mini img{width:72px;height:54px;object-fit:cover;border-radius:3px;border:1px solid var(--linea)} .pieza .ya{font:400 12px var(--m);color:var(--ok)}
+.e-verde{--c:#2e8b57} .e-ambar{--c:#b07d00} .e-rojo{--c:#d1361c}
 #pfaltan{margin-bottom:12px} #pfaltan>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 #pfaltan>summary::-webkit-details-marker{display:none} #pfaltan>summary h2{margin:0}
 #pfaltan>summary .n{font:500 12px var(--m);color:var(--lapiz)} #pfaltan>summary .ayuda{font-size:13px;color:var(--tinta2)}
@@ -97,13 +104,14 @@ h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spa
     <div><h1 id="titulo">Mesa del edificio</h1><p id="sub">Cargando…</p></div>
     <div class="res" id="resumen" aria-label="Resumen de la matriz"></div>
   </div>
-  <details class="panel" id="pfaltan" open>
-    <summary><h2>Faltan fotos</h2><span class="n" id="nfaltan"></span><span class="ayuda">Partes del edificio que necesitan fotos y cómo hacerlas para que sirvan. Puedes subir fotos tuyas o encontradas.</span></summary>
-    <ul class="falta" id="falta"></ul>
-    <div class="fila"><button id="bSubirOtra">Subir otra foto</button><span class="msg" id="msubir" style="margin:0"></span></div>
+  <section class="panel" id="pestado" aria-label="Qué está medido y qué no">
+    <h2>Qué está medido y qué no</h2>
+    <img id="iestado" alt="Planta y perspectiva del modelo, cada pieza pintada según lo medida que está" hidden>
+    <div class="piezas" id="piezas"></div>
+    <div class="fila"><button id="bSubirOtra">Subir una foto del edificio</button><span class="msg" id="msubir" style="margin:0"></span></div>
     <input type="file" id="archivo" accept="image/*" multiple hidden>
     <div class="subidas" id="subidas" aria-label="Fotos subidas"></div>
-  </details>
+  </section>
   <div class="tabs" role="tablist" aria-label="Paneles">
     <button data-v="zonas" aria-pressed="true">Zonas</button><button data-v="foto" aria-pressed="false">Foto</button><button data-v="modelo" aria-pressed="false">Modelo</button>
   </div>
@@ -165,9 +173,9 @@ async function cargar() {
   D.col = Object.fromEntries(D.columnas.map(c => [c.id, c])); D.cota = Object.fromEntries(D.cotas.map(c => [c.id, c]));
   $("titulo").textContent = D.edificio.nombre || "Mesa del edificio";
   const cad = D.resumen["?"], tot = D.resumen.OK + D.resumen["≈"] + D.resumen["?"] + D.resumen.NO;
-  $("sub").textContent = D.sin_matriz ? `${D.zonas.length} partes · ${D.columnas.length} fotos y vistas aéreas · todavía sin matriz de zonas y fotos («·» = foto que mide esa parte, sin contrastar).`
+  $("sub").textContent = D.sin_matriz ? `Modelo en construcción · ${(D.piezas || []).length} piezas · ${Object.keys(D.fotos).length} fotos y vistas de satélite usadas para medir.`
     : `${D.zonas.length} zonas · ${D.columnas.length} fotos · ${tot} celdas contrastadas el ${D.fecha_base}; ${cad} caducadas porque cambió alguna medida desde entonces.`;
-  const r = $("resumen"); r.replaceChildren(...ESTADOS.filter(s => D.resumen[s] != null).map(s => el("span", { class: "ch s-" + s, text: `${s} ${D.resumen[s]}` })));
+  const r = $("resumen"); if (!D.sin_matriz) r.replaceChildren(...ESTADOS.filter(s => D.resumen[s] != null).map(s => el("span", { class: "ch s-" + s, text: `${s} ${D.resumen[s]}` })));
   pintarFaltan();
   pintarZonas(); const z0 = D.zonas.find(z => D.celdasPorZona[z.id]) || D.zonas[0]; elegirZona(z0.id);
   iniciar3D(); conectarDb();
@@ -294,20 +302,22 @@ function zoom(v) { $("cont").style.width = (v * 100) + "%"; }
 /* ------------------------------------------------------------------ fotos que faltan y fotos subidas a mano */
 S.subidas = []; S.para = null;
 function pintarFaltan() {
-  const F = S.D.faltan || [], ul = $("falta"); ul.replaceChildren(); $("nfaltan").textContent = F.length ? `${F.length} partes` : "ninguna";
-  if (!F.length) { ul.append(el("li", {}, el("span", { class: "msg", text: "Todas las medidas tienen al menos dos referencias independientes." }))); return; }
-  F.forEach(f => {
-    const ya = S.subidas.filter(x => x.para === f.id).length;
-    ul.append(el("li", {}, el("div", { class: "p", text: `${f.id} · ${f.parte}` }), el("div", { class: "q", text: f.que }), el("div", { class: "pq", text: f.porque }),
-      el("div", { class: "cm" }, el("b", { text: "Cómo: " }), f.como),
-      el("div", { class: "sub" }, el("button", { text: "Subir foto para esto", onclick: () => elegirArchivo(f) }), ya ? el("span", { class: "ya", text: `${ya} subida${ya > 1 ? "s" : ""}` }) : "")));
+  const P = S.D.piezas || [], d = $("piezas"); d.replaceChildren();
+  const im = $("iestado"); if (P.length) { im.src = "estado.png"; im.hidden = false; }
+  P.forEach(p => {
+    const ya = S.subidas.filter(x => x.para === p.id).length;
+    d.append(el("div", { class: "pieza e-" + p.estado },
+      el("div", { class: "t" }, el("b", { text: p.nombre }), el("span", { text: p.dice })),
+      el("ul", {}, p.frases.map(f => el("li", { text: f }))),
+      p.fotos.length ? el("div", { class: "mini" }, p.fotos.map(f => el("img", { src: S.D.fotos[f], alt: "Foto usada para medir " + p.nombre, loading: "lazy" }))) : "",
+      el("div", { class: "sub" }, el("button", { text: "Tengo una foto de esto", onclick: () => elegirArchivo({ id: p.id, que: p.nombre }) }), ya ? el("span", { class: "ya", text: ` ${ya} subida${ya > 1 ? "s" : ""}` }) : "")));
   });
 }
 function elegirArchivo(f) { S.para = f || null; $("archivo").value = ""; $("archivo").click(); }
 const msubir = t => { $("msubir").textContent = t; };
 async function subir(files) {
   const f = S.para; S.para = null; if (!files.length) return;
-  const zona = f ? (S.D.zonas.find(z => z.cotas && z.cotas.includes(f.id)) || S.D.zonas.find(z => z.id === f.id) || {}).id || null : S.zona;
+  const zona = S.zona;
   for (const file of files) {
     if (!file.type.startsWith("image/")) { msubir(`${file.name}: no es una imagen.`); continue; }
     if (file.size > 20 * 1024 * 1024) { msubir(`${file.name}: pesa más de 20 MB.`); continue; }
@@ -325,7 +335,7 @@ async function subir(files) {
 function pintarSubidas() {
   const d = $("subidas"); d.replaceChildren();
   S.subidas.forEach(x => { const url = x.url || (x.asset_id ? "/_blob/" + x.asset_id : null); if (!url) return; x.url = url;
-    d.append(el("figure", {}, el("img", { src: url, alt: x.nombre || "Foto subida", loading: "lazy" }), el("figcaption", { text: (x.para ? `${x.para} · ${x.que}` : "sin parte indicada") }))); });
+    d.append(el("figure", {}, el("img", { src: url, alt: x.nombre || "Foto subida", loading: "lazy" }), el("figcaption", { text: (x.que || "sin parte indicada") }))); });
   pintarFaltan();
 }
 async function conectarSubidas() {

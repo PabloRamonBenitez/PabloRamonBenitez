@@ -486,7 +486,8 @@
    "z0": 0,
    "z1": {
     "cota": "C15"
-   }
+   },
+   "nombre": "Base (planta baja y alas)"
   },
   {
    "id": "columna",
@@ -500,7 +501,8 @@
    "z0": 0,
    "z1": {
     "cota": "C16"
-   }
+   },
+   "nombre": "Columna"
   },
   {
    "id": "cuello",
@@ -516,7 +518,8 @@
    },
    "z1": {
     "cota": "C31"
-   }
+   },
+   "nombre": "Cuello"
   },
   {
    "id": "barril",
@@ -532,7 +535,8 @@
    },
    "z1": {
     "expr": "Z_B1"
-   }
+   },
+   "nombre": "Barril"
   },
   {
    "id": "tambor",
@@ -548,7 +552,8 @@
    },
    "z1": {
     "expr": "Z_T1"
-   }
+   },
+   "nombre": "Tambor"
   },
   {
    "id": "banda",
@@ -564,7 +569,8 @@
    },
    "z1": {
     "expr": "Z_G1"
-   }
+   },
+   "nombre": "Banda acristalada"
   },
   {
    "id": "visera",
@@ -580,7 +586,8 @@
    },
    "z1": {
     "expr": "Z_V1"
-   }
+   },
+   "nombre": "Visera"
   },
   {
    "id": "remate",
@@ -596,7 +603,8 @@
    },
    "z1": {
     "expr": "Z_R1"
-   }
+   },
+   "nombre": "Remate"
   }
  ],
  "no_representado": [

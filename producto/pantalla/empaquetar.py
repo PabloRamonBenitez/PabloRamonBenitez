@@ -75,6 +75,18 @@ def modelo_stl(destino, stl=None):
     return len(m.faces)
 
 
+def estado_piezas(carpeta_caso, ex, fotos, dir_fotos, salida):
+    """Dibujo del modelo pintado por estado (estado.png) y una explicación por pieza en lenguaje normal (representador/estado.py)."""
+    if not os.path.exists(os.path.join(carpeta_caso, "representacion.json")): return []
+    from representador.estado import evaluar, dibujar
+    pz, _ = evaluar(carpeta_caso); orto = None
+    o = next((e for e in ex.evidencias if e["tipo"] == "satelite" and isinstance(e.get("en_bruto"), dict) and e["en_bruto"].get("origen_modelo_px")), None)
+    if o and o["id"] in fotos:
+        b = o["en_bruto"]; orto = (os.path.join(salida, fotos[o["id"]]), b["m_px"], *b["origen_modelo_px"])
+    dibujar(pz, os.path.join(salida, "estado.png"), orto)
+    return [dict(id=p["id"], nombre=p["nombre"], estado=p["estado"], dice=p["dice"], frases=p["frases"], fotos=[f for f in p["fotos"] if f in fotos]) for p in pz]
+
+
 def empaquetar(carpeta_caso, dir_fotos, salida, stl=None):
     if os.path.abspath(salida).startswith(RAIZ + os.sep):
         raise SystemExit("La salida lleva fotos de terceros: tiene que estar FUERA del repositorio.")
@@ -90,6 +102,8 @@ def empaquetar(carpeta_caso, dir_fotos, salida, stl=None):
         shutil.copy(os.path.join(dir_fotos, f), os.path.join(salida, "fotos", f)); fotos[ev] = f"fotos/{f}"
     json.dump(datos(ex, fotos), open(os.path.join(salida, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     n = modelo_stl(os.path.join(salida, "modelo.stl"), stl)
+    d = json.load(open(os.path.join(salida, "datos.json"), encoding="utf-8")); d["piezas"] = estado_piezas(carpeta_caso, ex, fotos, dir_fotos, salida)
+    json.dump(d, open(os.path.join(salida, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     import base64     # donde no se sirven STL (artefactos de Claude) el modelo viaja como texto
     open(os.path.join(salida, "modelo_stl_base64.txt"), "w").write(base64.b64encode(open(os.path.join(salida, "modelo.stl"), "rb").read()).decode())
     shutil.copy(os.path.join(AQUI, "index.html"), os.path.join(salida, "index.html"))

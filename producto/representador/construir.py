@@ -31,7 +31,7 @@ class Contexto:
         self.ex, self.rep = ex, rep
         self.cotas = {c["id"]: c for c in ex.cotas}
         self.bruto = {e["id"]: e.get("en_bruto") or {} for e in ex.evidencias}
-        self.param, self.origen = {}, {}          # nombre → valor, nombre → (tipo, de dónde)
+        self.param, self.origen, self.dep = {}, {}, {}          # dep: nombre → (cotas de las que depende, supuestos de los que depende)          # nombre → valor, nombre → (tipo, de dónde)
         for k, v in rep.get("parametros", {}).items():
             self.param[k] = self.valor(v, k)
 
@@ -56,7 +56,7 @@ class Contexto:
             return 0.0
         if "cota" in v:
             c = self.cotas[v["cota"]]
-            if nombre: self.origen[nombre] = ("cota", f"{c['id']} {c['nombre']}")
+            if nombre: self.origen[nombre] = ("cota", f"{c['id']} {c['nombre']}"); self.dep[nombre] = ({c["id"]}, set())
             return float(c["valor"])
         if "expr" in v:
             arbol = self._nombres(v["expr"]); usadas, evs = set(), set()
@@ -71,11 +71,17 @@ class Contexto:
                 tipos = {self.origen.get(q, ("derivado",))[0] for q in params}
                 tipo = "supuesto" if "supuesto" in tipos else ("derivado" if evs or "derivado" in tipos else "cota")
                 self.origen[nombre] = (tipo, v.get("fuente") or v["expr"])
+                cs, ss = set(usadas), set()
+                for q in params:
+                    c2, s2 = self.dep.get(q, (set(), set())); cs |= c2; ss |= s2
+                self.dep[nombre] = (cs, ss)
             return r
         if "valor" in v:
             if v.get("tipo") not in ("supuesto", "derivado") or not v.get("fuente"):
                 raise ValueError(f"{nombre}: un valor escrito a mano tiene que decir tipo (supuesto/derivado) y fuente")
-            if nombre: self.origen[nombre] = (v["tipo"], v["fuente"])
+            if nombre:
+                self.origen[nombre] = (v["tipo"], v["fuente"])
+                self.dep[nombre] = (set(), {nombre} if v["tipo"] == "supuesto" else set())
             return v["valor"]
         raise ValueError(f"{nombre}: valor no reconocido {v!r}")
 
@@ -121,7 +127,10 @@ def construir(carpeta):
             dim = dict(forma=p["forma"], parametros={k: round(float(v), 3) for k, v in par.items()})
         else:
             raise ValueError(f"{pid}: tipo de pieza desconocido {p['tipo']!r}")
-        piezas.append(dict(id=pid, tipo=p["tipo"], z0=z0, z1=z1, **dim))
+        cs, ss = set(), set()
+        for k, (c2, s2) in cx.dep.items():
+            if k.startswith(pid + "."): cs |= c2; ss |= s2
+        piezas.append(dict(id=pid, tipo=p["tipo"], z0=z0, z1=z1, nombre=p.get("nombre", pid), cotas=sorted(cs), supuestos=sorted(ss), malla=m, **dim))
         total = m if total is None else total + m
     return total, piezas, cx
 
@@ -134,5 +143,5 @@ def a_trimesh(m):
 if __name__ == "__main__":
     m, piezas, cx = construir(sys.argv[1])
     a_trimesh(m).export(sys.argv[2])
-    for p in piezas: print(p)
+    for p in piezas: print({k: v for k, v in p.items() if k != "malla"})
     for k, (t, f) in cx.origen.items(): print(f"{k:16s} {t:9s} {f}")

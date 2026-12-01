@@ -27,6 +27,7 @@ def variante(cambio):
 
 def medir(carpeta, B):
     m, piezas, cx = construir(carpeta); A = a_trimesh(m); i, va, vb = iou3d(A, B)
+    piezas = [{k: v for k, v in p.items() if k != "malla"} for p in piezas]
     return dict(iou=round(i, 3), vol=round(va), vol_ver=round(vb), piezas=piezas, origen=cx.origen), A
 
 

@@ -29,7 +29,7 @@
   "IGUAL_N": {
    "valor": 1.0,
    "tipo": "supuesto",
-   "fuente": "sala norte igual que la sur (pregunta Q4)"
+   "fuente": "que la sala norte sea igual que la sur: desde arriba la tapa su propia sombra"
   },
   "H_P": {
    "expr": "C06",
@@ -38,12 +38,12 @@
   "AZ": {
    "valor": 150.0,
    "tipo": "supuesto",
-   "fuente": "ortofoto: el casquete de la sala sur es un óvalo con el extremo ancho al SE; el arco de fachada es el más ancho y alto, así que el portón mira al SE (≈150°). Las dos salas paralelas (foto trasera F33f8f2). La sala norte no se ve bien: pendiente"
+   "fuente": "hacia dónde miran los portones: al sureste, deducido de la forma de la cubierta vista desde arriba"
   },
   "FONDO": {
    "valor": 1.0,
    "tipo": "supuesto",
-   "fuente": "el fondo de la concha es el casquete visto desde arriba"
+   "fuente": "el fondo de cada sala: tomado igual al ancho de su cubierta vista desde arriba"
   },
   "L_S": {
    "expr": "FONDO * C01",
@@ -63,7 +63,8 @@
    "z0": 0,
    "z1": {
     "cota": "C06"
-   }
+   },
+   "nombre": "Plaza (podio)"
   },
   {
    "id": "sala_sur",
@@ -91,7 +92,8 @@
    },
    "z1": {
     "expr": "C06 + C04"
-   }
+   },
+   "nombre": "Sala sur"
   },
   {
    "id": "sala_norte",
@@ -119,7 +121,8 @@
    },
    "z1": {
     "expr": "C06 + IGUAL_N * C04"
-   }
+   },
+   "nombre": "Sala norte"
   }
  ],
  "no_representado": [

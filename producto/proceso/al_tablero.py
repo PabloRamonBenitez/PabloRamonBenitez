@@ -7,7 +7,8 @@ Qué sabe leer hoy de la carpeta:
   - `planos.json` (qué planos hay, su lectura con `proceso/leer_plano.py` y dónde cae cada pieza en el dibujo) → medidas escritas (cotas,
     niveles) y medidas tomadas a escala sobre el dibujo. Todas las de un mismo plano comparten mecanismo: es un solo dibujo.
   - `textos.json` (lo que dicen los documentos: número de plantas…) → rangos de partida, marcados como supuesto.
-  - `vistas_arriba.json` y `vistas_arriba_lecturas.json` (círculos medidos en vistas de satélite y lecturas sobre la huella del mapa).
+  - `vistas_arriba.json` y `vistas_arriba_lecturas.json` (círculos medidos en vistas de satélite y lecturas sobre la huella del mapa;
+    y, en «alturas», sombras y desplomes señalados en una vista: con una pieza de altura conocida dan la de las demás, proceso/sombras.py).
   - `fuentes.json` (o, si no está, `seleccion.json`: los hechos cruzados entre fotos: «son simétricas», «apoya sobre», «está detrás de») → relaciones entre piezas. Solo
     entran los hechos cerrados (vistos por dos fuentes independientes). Son relaciones vistas, no medidas: propagan, pero no cierran un
     dato hasta que las medidas de los dos lados las comprueban; y si las medidas las desmienten, se dice.
@@ -253,15 +254,21 @@ def construir(carpeta):
     T = dict(formato=1, piezas=list(piezas.values()), medidas=medidas, reglas=reglas, sin_trasladar=notas)
     if vistos["fuera"]: T["hechos_que_no_entran"] = vistos["fuera"]
     if base.get("epoca"): T["epoca"] = base["epoca"]                # la época del proyecto: las medidas de otra época no se cruzan a ciegas
-    # abatimientos con marcas de otras piezas: necesitan el tablero ya resuelto (las esquinas conocidas salen de él), así que van en una segunda pasada
+    # lo que se mide apoyándose en lo que el tablero ya sabe (una cara abatida, una altura por sombra) va en una segunda pasada, con el tablero resuelto
     ab = [a for a in (_lee(carpeta, "abatimientos.json") or {}).get("abatimientos", []) if a.get("marcas") and a.get("cara_del_tablero")]
-    if ab:
+    al = (_lee(carpeta, "vistas_arriba.json") or {}).get("alturas", [])
+    if ab or al:
         from proceso.tablero import resolver
         from proceso.abatir import medidas_para_el_tablero
-        E = resolver(T).informe()
+        from proceso.sombras import medidas_para_el_tablero as alturas_para_el_tablero
+        E = resolver(T).informe(); nuevas_todas = []
         for a in ab:
             nuevas, nota = medidas_para_el_tablero(E, a["foto"], a["pieza"], a["cara_del_tablero"], a["referencia_px"], a["marcas"], a.get("error_al_senalar_px", 2.0), formas={p["id"]: p.get("forma") for p in piezas.values()})
-            T["medidas"] += [m for m in nuevas if m["pieza"] in piezas]; T.setdefault("notas_de_abatimiento", []).append(f"{a['foto']}: {nota}")
+            nuevas_todas += nuevas; T.setdefault("notas_de_abatimiento", []).append(f"{a['foto']}: {nota}")
+        for v in al:                                               # alturas por sombra o por desplome, en una vista desde arriba
+            nuevas, notas_v = alturas_para_el_tablero(E, dict(v, epoca=v.get("epoca", (_lee(carpeta, "vistas_arriba.json") or {}).get("epoca"))))
+            nuevas_todas += nuevas; T.setdefault("notas_de_alturas", []).extend(f"{v['id']}: {n}" for n in notas_v)
+        T["medidas"] += [m for m in nuevas_todas if m["pieza"] in piezas]
     return T
 
 

@@ -12,6 +12,8 @@ CONTRATO DE DATOS (`<proyecto>/tablero.json`), el que comparten todos los lector
   - Toda pieza tiene las variables x, y, z (posición de su origen), W, D, H (tamaño en X, Y, Z) y zt (cota superior), más las propias
     de su forma. Cada variable pertenece a un eje: X, Y, Z, o XY si vale para los dos de la planta (un radio).
   - Una MEDIDA es un rango de una variable, con su fuente, su método y quién la leyó.
+  - APOYADA_EN (opcional): mecanismos de los que depende una medida sacada con ayuda de otra (una altura por sombra a partir de la altura
+    de otra pieza; un ancho abatido sobre una cara de medidas conocidas). Junto a ellos, esa medida no cuenta como apoyo independiente.
   - MECANISMO: lo que hace que dos medidas compartan error. Por defecto, método + fuente. Dos medidas del mismo mecanismo cuentan
     como una sola para cerrar (regla R5: en metros, independencia de método, no de autor). Si empieza por «proyecto:», viene de un
     plano o maqueta de proyecto: cuenta, pero no cierra sin al menos un mecanismo de lo construido (regla R7).
@@ -141,6 +143,9 @@ class Tablero:
                         if mejor is None or len(firmes) > mejor[0]: mejor = (len(firmes), g, lo, hi)
                 if mejor: break
             _, g, lo, hi = mejor
+            v["apoyos"] = {}                                                   # una medida sacada con ayuda de otra (una altura por sombra, a partir de la altura de otra pieza) se apoya en ella
+            for m in g:
+                if m.get("apoyada_en") and not m.get("supuesto"): v["apoyos"].setdefault(_mec(m), set()).update(m["apoyada_en"])
             v.update(lo=lo, hi=hi, medidas=[m.get("id") for m in g], discordantes=[m.get("id") for m in ms if m not in g])
             v["mecanismos"] = {_mec(m) for m in g if not m.get("supuesto")}; v["fuentes"] = {m.get("fuente") for m in g}; v["supuesto"] = not v["mecanismos"]
             if any(m.get("convenio") for m in g): v["mecanismos"] = {"convenio"}; v["supuesto"] = False        # el origen de coordenadas: una definición, no una incógnita
@@ -148,7 +153,7 @@ class Tablero:
             firmes_g = [m for m in g if not m.get("supuesto")]
             v["otra_epoca"] = bool(firmes_g) and all(id(m) in self._ajenas_adoptadas for m in firmes_g)       # solo se conoce por fuentes de otra época
             fuera = [m for m in ms if m not in g and not m.get("supuesto")]
-            if fuera and len(v["mecanismos"]) >= 2:                            # la mayoría tiene dos apoyos independientes: la que discrepa es una lectura discordante, no una mina
+            if fuera and len(self._independientes(v)) >= 2:                            # la mayoría tiene dos apoyos independientes: la que discrepa es una lectura discordante, no una mina
                 self.discordancias.append(dict(pieza=k[0], variable=k[1], medidas=[m.get("id") for m in fuera],
                                                texto=f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: {len(v['mecanismos'])} fuentes coinciden en {lo:.2f}–{hi:.2f} m; se aparta la lectura de {', '.join(str(m.get('fuente')) for m in fuera)}"))
             elif fuera:
@@ -159,7 +164,7 @@ class Tablero:
     # ---------- propagación en cascada ----------
     def _despejar(self, ec, objetivo):
         """Rango del término `objetivo` de la ecuación a partir de los demás (aritmética de intervalos). None si falta alguno."""
-        lo, hi = ec.get("rango") or (ec["c"] - ec["margen"], ec["c"] + ec["margen"]); mec, fu, sup, rai = set(), set(), False, set(); self._flojo = not ec.get("firme", False); self._ajeno = False
+        lo, hi = ec.get("rango") or (ec["c"] - ec["margen"], ec["c"] + ec["margen"]); mec, fu, sup, rai = set(), set(), False, set(); self._flojo = not ec.get("firme", False); self._ajeno = False; self._apoyos = {}
         for v, k in ec["terminos"]:
             if v == objetivo[0]: continue
             x = self.vars[v]
@@ -167,7 +172,7 @@ class Tablero:
             a, b = sorted((k * x["lo"], k * x["hi"]))
             if "razon" in ec and k != 1.0:                                    # la razón también tiene margen
                 r, g = ec["razon"]; ext = [-(r + s) * q for s in (-g, g) for q in (x["lo"], x["hi"])]; a, b = min(ext), max(ext)
-            lo, hi = lo - b, hi - a; mec |= x["mecanismos"]; fu |= x["fuentes"]; sup = sup or x["supuesto"]; rai |= x["raices"]; self._flojo = self._flojo or x["sin_comprobar"]; self._ajeno = self._ajeno or x.get("otra_epoca", False)
+            lo, hi = lo - b, hi - a; mec |= x["mecanismos"]; fu |= x["fuentes"]; [self._apoyos.setdefault(q, set()).update(d) for q, d in (x.get("apoyos") or {}).items()]; sup = sup or x["supuesto"]; rai |= x["raices"]; self._flojo = self._flojo or x["sin_comprobar"]; self._ajeno = self._ajeno or x.get("otra_epoca", False)
         k = objetivo[1]
         if "razon" in ec and k != 1.0:
             r, g = ec["razon"]; ext = [q / (r + s) for s in (-g, g) for q in (-hi, -lo) if abs(r + s) > 1e-9]; return min(ext), max(ext), mec, fu, sup, rai
@@ -181,7 +186,7 @@ class Tablero:
                 for obj in ec["terminos"]:
                     r = self._despejar(ec, obj)
                     if r is None: continue
-                    lo, hi, mec, fu, sup, rai = r; flojo = self._flojo; ajeno = self._ajeno; v = self.vars[obj[0]]
+                    lo, hi, mec, fu, sup, rai = r; flojo = self._flojo; ajeno = self._ajeno; apo = self._apoyos; v = self.vars[obj[0]]
                     if lo > v["hi"] + 1e-6 or hi < v["lo"] - 1e-6:
                         self._mina_de_regla(v["raices"] | rai, ec); continue
                     finito = math.isfinite(lo) and math.isfinite(hi); vfin = math.isfinite(v["lo"]) and math.isfinite(v["hi"])
@@ -189,7 +194,7 @@ class Tablero:
                     if vfin and not v["supuesto"] and (sup or (flojo and self._estado(v) == "cerrada")): continue
                     if vfin and v["supuesto"] and finito and not sup:          # y al revés: lo que sale de medidas SUSTITUYE al supuesto, no se cruza con él
                         if (v["lo"], v["hi"]) != (lo, hi):
-                            antes = (v["lo"], v["hi"]); v.update(lo=lo, hi=hi, mecanismos=set(mec), fuentes=set(fu), raices=set(rai), supuesto=False, sin_comprobar=flojo, deducida_de=[ec["texto"]])
+                            antes = (v["lo"], v["hi"]); v.update(lo=lo, hi=hi, mecanismos=set(mec), fuentes=set(fu), raices=set(rai), supuesto=False, sin_comprobar=flojo, deducida_de=[ec["texto"]], apoyos={q: set(d) for q, d in apo.items()})
                             if ajeno and not v["medidas"]: v["otra_epoca"] = True
                             self.cascada.append(dict(pieza=obj[0][0], variable=obj[0][1], regla=ec["texto"], antes=antes, despues=(lo, hi),
                                                      texto=f"{self.nombre[obj[0][0]]}, {NOMBRE.get(obj[0][1], obj[0][1])}: {lo:.2f}–{hi:.2f} m por «{ec['texto']}», en lugar del supuesto de {antes[0]:.2f}–{antes[1]:.2f} m"))
@@ -201,6 +206,7 @@ class Tablero:
                     if estrecha or nuevos:
                         antes = (v["lo"], v["hi"]); era_niebla = not math.isfinite(v["lo"]) or not math.isfinite(v["hi"])
                         v.update(lo=nlo, hi=nhi); v["mecanismos"] |= mec; v["fuentes"] |= fu; v["raices"] |= rai
+                        for q, d in apo.items(): v.setdefault("apoyos", {}).setdefault(q, set()).update(d)
                         if estrecha: v["sin_comprobar"] = v["sin_comprobar"] or flojo
                         if estrecha and ajeno and not v["medidas"]: v["otra_epoca"] = True
                         if era_niebla: v["supuesto"] = sup
@@ -240,7 +246,12 @@ class Tablero:
         if v.get("otra_epoca"): return "acotada"                                             # solo se conoce por fuentes de otra época: no cierra
         if v["sin_comprobar"]: return "acotada"                                              # deducida a través de una relación declarada y no comprobada
         construido = any(not m.startswith("proyecto:") for m in v["mecanismos"])          # R7: un plano o maqueta de proyecto no cierra sin algo de lo construido
-        return "cerrada" if len(v["mecanismos"] - {"convenio"}) >= 2 and construido and v["hi"] - v["lo"] <= 2 * tol + 1e-9 else "acotada"
+        return "cerrada" if len(self._independientes(v)) >= 2 and construido and v["hi"] - v["lo"] <= 2 * tol + 1e-9 else "acotada"
+
+    def _independientes(self, v):
+        """De los mecanismos de una variable, los que cuentan como apoyos independientes: el que se apoya en otro de los suyos no suma."""
+        M = set(v["mecanismos"]) - {"convenio"}; ap = v.get("apoyos") or {}
+        return {m for m in M if not (ap.get(m, set()) & (M - {m}))}
 
     def _comprobar_relaciones(self):
         """Una relación declarada o vista («apoya sobre», «son iguales», «está detrás de») se comprueba cuando todas sus variables se conocen
@@ -273,7 +284,7 @@ class Tablero:
         for _ in range(8):                                                     # se repite si hubo que descartar algún supuesto
             self.minas, self.cascada, self.discordancias, self._repetir = [], [], [], False
             for v in self.vars.values():
-                v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), sin_comprobar=False, otra_epoca=False, medidas=[], discordantes=[], deducida_de=[]); v.pop("directo", None)
+                v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), sin_comprobar=False, otra_epoca=False, medidas=[], discordantes=[], deducida_de=[], apoyos={}); v.pop("directo", None)
             self._cruzar()
             for ec in self.ecuaciones: ec.setdefault("firme0", ec.get("firme", False)); ec["firme"] = ec["firme0"]; ec["activa"] = ec["firme0"]
             self._propagar()                                                   # primero, solo lo seguro: medidas y definiciones

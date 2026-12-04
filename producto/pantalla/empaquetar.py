@@ -151,7 +151,7 @@ def tablero_para_pantalla(carpeta_caso, salida):
     return dict(epoca=E["epoca_del_proyecto"], piezas=sum(1 for p in T["piezas"] if not p.get("solo")), resumen=E["resumen"],
                 lineas=dict(confirmadas=cuenta("continua"), una_fuente=cuenta("discontinua"), supuestas=cuenta("punteada"), otra_epoca=cuenta("otra_epoca")),
                 minas=[m["texto"] for m in E["minas"]], cambios=[c["texto"] for c in E["cambios_entre_epocas"]], discordantes=[x["texto"] for x in E["lecturas_discordantes"]],
-                descartados=[x["texto"] for x in E["supuestos_descartados"]], avisos=P["avisos"], vistas=[_vista_en_palabras(r) for r in E.get("relaciones_vistas", [])],
+                descartados=[x["texto"] for x in E["supuestos_descartados"]], avisos=P["avisos"] + T.get("notas_de_alturas", []), vistas=[_vista_en_palabras(r) for r in E.get("relaciones_vistas", [])],
                 no_entran=T.get("hechos_que_no_entran", []),
                 no_se_puede=[dict(vista=v, nombre=x["nombre"], falta=x["falta"]) for v, D in P["vistas"].items() for x in D["no_se_puede"]],
                 peticiones=agrupar(J, {p["id"]: p.get("nombre", p["id"]) for p in T["piezas"]}), peticiones_total=len(J))

@@ -91,7 +91,9 @@ def medidas_para_el_tablero(estado, foto, pieza_ref, cara, ref_px, marcas, ruido
     R = medir_en_cara(ref_px, E["puntos"], [m["px"] for m in marcas], E["margenes"], ruido_px); eh, ev = E["ejes"]; por = {}
     for m, lo, hi in zip(marcas, R["min"], R["max"]):
         k = 0 if m["que"] in ("izquierda", "derecha") else 1; por.setdefault(m["pieza"], {})[m["que"]] = (lo[k], hi[k])
-    mec = f"abatimiento@{foto}:{pieza_ref}.{cara}"; base = dict(fuente=foto, metodo="abatimiento_con_puntos_conocidos", lector="abatir", mecanismo=mec); M = []
+    # lo que sale de abatir una cara se apoya en las medidas que dieron las esquinas de esa cara: junto a ellas no cuenta como fuente aparte
+    apoyo = sorted({x for v in estado["variables"] if v["pieza"] == pieza_ref and v["variable"] in CARAS[cara][2] for x in v.get("mecanismos", [])} - {"convenio"})
+    mec = f"abatimiento@{foto}:{pieza_ref}.{cara}"; base = dict(fuente=foto, metodo="abatimiento_con_puntos_conocidos", lector="abatir", mecanismo=mec, apoyada_en=apoyo); M = []
     def med(pieza, var, lo, hi):
         m = dict(base, id=f"{foto}:{pieza}.{var}", pieza=pieza, variable=var, min=float(lo), max=float(hi), valor=float((lo + hi) / 2))
         if plano[pieza][0] == "no_se_sabe": m.update(supuesto=True, condicion="vale si la pieza está en el mismo plano que la cara abatida; no se sabe")

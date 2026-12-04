@@ -2,10 +2,11 @@
 
 | | |
 |---|---|
-| **Versión** | 1.0 — 04/12/2026 |
+| **Versión** | 1.1 — 05/12/2026 (la 1.0 es del 04/12/2026) |
 | **Qué es este documento** | La referencia única del producto: qué es, para quién, cómo funciona, qué exige, qué hay construido y en qué orden se sigue |
-| **A quién sustituye** | Ordena y pone al día `DEFINICION_PRODUCTO.md`, `ESTADO_Y_ROADMAP.md`, `PROCESO_BUSCAMINAS.md`, `SPEC_LECTURA_COMPLETA.md`, `SPEC_FUSION_FUENTES.md` e `INTERFAZ_BUSCAMINAS.md`. Esos documentos quedan como detalle o historia (apartado 16) |
-| **Cómo se ha hecho** | Revisando el repositorio el 04/12: módulos, casos y pruebas (85 pruebas automáticas, las 85 pasan). Lo que no está comprobado se dice |
+| **Qué cambia en la 1.1** | Recoge lo construido el 04/12 y esa noche: el tablero, los planos sacados de él, las peticiones, la geometría descriptiva, las vistas desde arriba y las épocas. Se han rehecho el resumen, el recorrido, los componentes, los datos, los requisitos y el estado; las secciones 2 a 6 y 12 no cambian |
+| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 131 pruebas automáticas, las 131 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
+| **Decisiones de Pablo (04/12)** | Este documento es la referencia única · El tercer edificio de desarrollo es el de torre, bloque y sala en forma de disco; los tres reservados no cambian · Los proyectos en la pantalla van en el paso 5 |
 
 ---
 
@@ -15,17 +16,18 @@
 puede comparar con las fotos, medir y corregir señalando sobre ellas. Sirve para cualquier edificio, sin planos previos.
 
 **Cómo lo consigue.** Un agente busca entre 30 y 50 fotos y documentos. Varios lectores sacan de cada uno medidas y hechos. Un tablero
-tridimensional, el **buscaminas**, guarda lo que se sabe de cada pieza del edificio en cada eje, con su fuente; cierra lo que confirman
-dos fuentes independientes, marca lo que se contradice y dice qué falta y desde dónde habría que verlo. Los planos y el volumen salen
-de ese tablero.
+tridimensional, el **buscaminas**, guarda lo que se sabe de cada pieza del edificio en cada eje, con su fuente, su método y su época;
+cierra lo que confirman dos mecanismos de medida independientes, marca lo que se contradice y dice qué falta y desde dónde habría que
+verlo. Los planos y el volumen salen de ese tablero.
 
-**Dónde está hoy.** Existen las piezas sueltas y funcionan por separado: el buscador, el expediente con su comprobador, la lectura de
-vistas desde arriba, el lector de planos acotados, el cruce de hechos entre fotos y la pantalla. **No existe todavía el tablero que las
-une**, ni la propagación entre medidas, ni el paso de simular el modelo sobre las fotos. Ningún edificio se ha resuelto de punta a
-punta sin intervención manual.
+**Dónde está hoy.** El tablero existe y los tres edificios de desarrollo se cargan en él con el mismo código. De él salen ya planta,
+alzado, sección y volumen, con un trazo distinto según lo seguro que es cada dato, y la lista de lo que falta convertida en peticiones.
+Hay tres lectores que escriben en él (planos acotados, vistas desde arriba y el expediente anterior) y una primera herramienta de
+geometría descriptiva (abatir una cara conocida y medir sobre ella). **Lo que no hay:** nadie lee las fotos sin intervención (los
+puntos se señalan a mano), el buscador no ha ejecutado todavía ninguna petición del tablero, la pantalla no enseña nada de esto y
+ningún edificio se ha resuelto de punta a punta.
 
-**Por dónde se sigue.** Por el tablero en su forma sencilla (piezas × ejes), empezando por el contrato de datos que comparten todos
-los lectores. El razonamiento está en el apartado 14.
+**Por dónde se sigue.** Por enseñar el tablero en la pantalla y por cerrar el lazo con el buscador (apartado 16).
 
 ---
 
@@ -101,8 +103,13 @@ Son las decisiones de Pablo que todo lo demás respeta.
 | **Hecho** | Algo que no es un número: «son simétricas», «apoya sobre», «hay tres cuerpos» |
 | **Regla** | Relación entre variables que propaga información: apilamiento, igualdad, simetría, centro común, suma de una cadena de cotas |
 | **Tablero (buscaminas)** | Todo lo que se sabe y no se sabe del edificio, por pieza y por eje, con sus fuentes |
-| **Niebla / acotada / cerrada** | Estados de una variable: sin datos; con un rango aún ancho o de una sola fuente; confirmada por dos fuentes independientes dentro de tolerancia |
+| **Niebla / supuesta / acotada / cerrada** | Estados de una variable: sin datos; solo un supuesto; con un rango aún ancho o de un solo mecanismo; confirmada por dos mecanismos independientes dentro de tolerancia |
 | **Mina** | Dos fuentes fiables que se contradicen |
+| **Mecanismo** | Lo que hace que dos medidas compartan error: el mismo plano, la misma vista de satélite, la misma foto con las mismas referencias. Dos medidas del mismo mecanismo cuentan como una |
+| **Época** | El momento del edificio que describe una fuente. El proyecto declara la suya |
+| **Cambio** | Una diferencia entre lo que dice una fuente de la época del proyecto y otra de otra época. No es una mina |
+| **Supuesto** | Un valor sin fuente, declarado como tal. No puede cerrar nada y se descarta si choca con una medida |
+| **Abatir** | Llevar una cara del edificio a verdadera magnitud, vista de frente, a partir de puntos conocidos de ella en una foto |
 | **Jugada** | Lo siguiente que conviene hacer: qué buscar, desde qué lado y a qué altura, o qué preguntar |
 | **Expediente** | Los archivos de un proyecto donde queda todo lo anterior |
 
@@ -115,13 +122,13 @@ Son las decisiones de Pablo que todo lo demás respeta.
 | 1 | Usuario | Escribe el nombre del edificio y la época | A mano en archivos; no hay pantalla de proyectos |
 | 2 | Agente | Busca y enseña 30–50 fotos, planos y medidas | Busca y filtra; la selección final no se ha ejecutado de punta a punta en un caso real |
 | 3 | Usuario | Acepta, rechaza y añade las suyas | Puede subir fotos; no puede aceptar ni rechazar |
-| 4 | Sistema | Divide el edificio en piezas | No existe: las piezas las escribo yo |
-| 5 | Sistema | Lee cada fuente y rellena el tablero | Parcial: lee planos acotados y vistas desde arriba; las fotos las leo yo |
-| 6 | Sistema | Dibuja planta, sección y alzado | Solo una planta de cubiertas, y no es válida |
-| 7 | Sistema | Levanta el volumen y genera el STL | Lo construye desde el expediente, con una descripción de piezas escrita por mí |
+| 4 | Sistema | Divide el edificio en piezas | No existe: las piezas se declaran |
+| 5 | Sistema | Lee cada fuente y rellena el tablero | Parcial: planos acotados, vistas desde arriba y expediente anterior entran solos; en fotos, los puntos se señalan a mano |
+| 6 | Sistema | Dibuja planta, sección y alzado | Hecho desde el tablero, con el trazo según el estado de cada dato; tres formas en el registro |
+| 7 | Sistema | Levanta el volumen y genera el STL | Hecho desde el tablero para las piezas con los tres ejes conocidos |
 | 8 | Usuario | Compara con las fotos y señala lo que no cuadra | Ve, marca y mide; comparar desde el mismo punto de vista, solo en una foto |
-| 9 | Sistema | Vuelve a comprobar y pide lo que falta | Comprueba y avisa; no busca solo lo que falta |
-| 10 | Usuario | Mide y descarga | STL y medir, sí; planos, no |
+| 9 | Sistema | Vuelve a comprobar y pide lo que falta | Genera las peticiones (leer una imagen que ya hay, o buscar una nueva); el buscador las acepta pero no se ha lanzado |
+| 10 | Usuario | Mide y descarga | STL y medir, sí; planos, como imagen, fuera de la pantalla |
 
 Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 
@@ -130,14 +137,14 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 ## 8. Cómo funciona: tres papeles y un tablero
 
 ```
-            ┌──────────────────────── lo que falta, con lado y altura ───────────────────────┐
+            ┌──────────────────────── lo que falta, con lado, altura y época ────────────────┐
             ▼                                                                                │
    ┌─────────────────┐     fuentes      ┌──────────────────┐   medidas y hechos   ┌──────────┴─────────┐
    │ EL QUE BUSCA    │ ───────────────► │ LOS QUE LEEN     │ ───────────────────► │ EL QUE DECIDE      │
    │ agente buscador │   (30–50)        │ lectores         │   con su fuente      │ tablero buscaminas │
    └─────────────────┘                  └──────────────────┘                      └──────────┬─────────┘
             ▲                                    ▲                                           │
-            │ fotos propias                      │ ¿encaja el modelo con cada foto?          ▼
+            │ fotos propias                      │ caras conocidas para abatir               ▼
         Usuario ◄──── pantalla: planos, modelo, dudas dibujadas ◄──────────────── planos y volumen
 ```
 
@@ -148,25 +155,25 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 
 | Componente | Qué hace | Dónde está | Estado |
 |---|---|---|---|
-| Buscador | Localiza el edificio, reúne candidatas de varias fuentes, filtra, quita duplicados, selecciona por lados y alturas; busca documentos y medidas publicadas | `curador/` | Funciona; en el caso real se equivocó en 22 de 91 al decidir si era el edificio; la selección no está conectada con el resto |
-| Selección por cobertura y cruce de hechos | Elige fuentes para que cada pieza tenga dos independientes; cruza hechos; trata el proyecto aparte | `proceso/fuentes.py` | Funciona; trabaja al margen del tope de 30–50 del buscador |
-| Lector de planos acotados | Cotas, cadenas, niveles y escala, comprobando cada número contra el dibujo | `proceso/leer_plano.py` | Funciona en un plano inventado y en uno real; no asigna medidas a piezas |
-| Lector de vistas desde arriba | Círculos, rectas, manchas; relaciones entre ellos | `proceso/inventario_planta.py`, `planta_cubiertas.py` | Funciona; confunde sombra con cubierta oscura |
-| Comparador de vistas desde arriba | Distingue lo que está en planta de lo que es alto e inclinado; comprueba cada tramo en cada vista | `proceso/comparar_vistas.py` | Funciona entre dos vistas; tosco en zonas con textura |
-| Lector de fotos | Medidas y hechos de cada foto | — | **No existe como programa**: lectura visual con formato fijo |
-| Escala por objetos | Personas, coches, puertas, escalones como referencia de tamaño | `expediente/escala.py` | Catálogo hecho; la medición en la foto es manual |
-| Situar cámaras | Coloca una foto en el espacio | `proceso/situar_foto.py` | Funciona en sintético; falló en una foto real |
-| Expediente y comprobador | Guarda medidas con su fuente; comprueba el modelo contra cada una | `expediente/` | Funciona |
-| Rangos | Cruza las lecturas de cada medida; cerrada, abierta, mina | `expediente/rangos.py` | Funciona, medida a medida; sin ejes ni propagación |
-| Ciclo | Memoria de lo leído, emparejar entre fuentes, diario, preguntas | `proceso/ciclo.py` | Versión mínima: solo empareja círculos entre vistas desde arriba |
-| **Tablero 3D** | Piezas × ejes, reglas que propagan, jugadas con dirección | `proceso/tablero.py` | Capa 1 hecha y probada con un edificio inventado; sin conectar a los lectores ni a ningún caso real |
-| Formas | Reconoce y construye formas matemáticas | `representador/formas.py` | Funciona |
-| Constructor del volumen | Levanta el modelo desde el expediente | `representador/construir.py` | Funciona; la descripción de piezas se escribe a mano |
-| Abatimiento | Lleva una cara conocida a verdadera magnitud y mide sobre ella en una foto | `proceso/abatir.py` | Funciona con una cámara inventada; sin probar con fotos reales; los puntos se señalan a mano |
-| Siguiente jugada | De lo que falta a una petición: leer una imagen que ya hay, o buscar una nueva | `proceso/jugadas.py` | Genera las peticiones; el buscador aún no las ejecuta |
-| Simulador | Calcula cómo se vería el modelo en cada foto | — | **No existe**; hay un borrador externo revisado (pasa 4 de 6 de sus pruebas) |
-| Planos | Planta, sección y alzado como salidas | `proceso/planta_*.py` | Solo planta de cubiertas, no válida |
-| Pantalla | Ver, comparar, medir, subir fotos, preguntas | `pantalla/` | Funciona; no enseña el tablero |
+| Buscador | Localiza el edificio, reúne candidatas, filtra, quita duplicados, selecciona por lados y alturas; busca documentos | `curador/` | Funciona; acepta las peticiones del tablero (`--jugadas`), sin ejecutar aún; en el caso real se equivocó en 22 de 91 al decidir si era el edificio |
+| Selección por cobertura y cruce de hechos | Elige fuentes para que cada pieza tenga dos independientes; cruza hechos | `proceso/fuentes.py` | Funciona; al margen del tope de 30–50 del buscador |
+| Lector de planos acotados | Cotas, cadenas, niveles y escala, comprobando cada número contra el dibujo | `proceso/leer_plano.py` | Funciona en un plano inventado y en uno real; dónde cae cada pieza en el dibujo se declara |
+| Vistas desde arriba | Mosaico de satélite con su escala, huella del mapa, ejes del edificio, círculos con pista y aviso de fiabilidad | `proceso/vista_arriba.py` | Funciona; un caso real; los rectángulos no se miden solos |
+| Lector de vistas desde arriba (anterior) | Círculos, rectas, manchas; comparación entre dos vistas | `proceso/inventario_planta.py`, `planta_cubiertas.py`, `comparar_vistas.py` | Funciona; no escribe en el tablero; confunde sombra con cubierta oscura |
+| Geometría descriptiva | Abatir una cara conocida y medir sobre ella; curvas planas; de una cara a la contigua; detectar y corregir un recorte | `proceso/abatir.py` | Funciona con cámara inventada; una prueba real; los puntos se señalan a mano |
+| Lector de fotos | Medidas y hechos de cada foto | — | **No existe como programa** |
+| Escala por objetos | Personas, coches, puertas como referencia de tamaño | `expediente/escala.py` | Catálogo hecho; la medición es manual |
+| Situar cámaras | Coloca una foto en el espacio | `proceso/situar_foto.py` | Funciona en sintético; falló en una foto real. El abatimiento evita necesitarlo para medir en una cara |
+| Expediente y comprobador | Guarda medidas con su fuente; comprueba un modelo contra cada una | `expediente/` | Funciona (formato anterior, medida a medida) |
+| De las fuentes al tablero | Lleva al tablero lo que haya en la carpeta del proyecto | `proceso/al_tablero.py` | Funciona con los tres edificios |
+| **Tablero** | Piezas × ejes, mecanismos, reglas en cascada, minas, épocas, relaciones comprobadas, lo que falta | `proceso/tablero.py` | Capa 1 hecha; capa 2 (celdas) sin empezar |
+| Planos y volumen | Planta, alzado, sección y malla desde el tablero | `proceso/planos_tablero.py` | Funciona; tres formas; sin giros ni cortes elegidos |
+| Siguiente jugada | De lo que falta a una petición: leer una imagen que ya hay, o buscar | `proceso/jugadas.py` | Genera las peticiones |
+| Ciclo | Memoria de lo leído, diario, preguntas | `proceso/ciclo.py` | Versión mínima anterior al tablero; sin unir a él |
+| Formas | Reconoce y construye formas matemáticas | `representador/formas.py` | Funciona; sin unir al registro de formas de los planos |
+| Constructor del volumen (anterior) | Levanta el modelo desde el expediente | `representador/construir.py` | Funciona; descripción de piezas a mano |
+| Simulador | Calcula cómo se vería el modelo en cada foto | — | **No existe**; hay un borrador externo revisado |
+| Pantalla | Ver, comparar, medir, subir fotos, preguntas | `pantalla/` | Funciona; **no enseña el tablero, los planos nuevos ni las peticiones** |
 | Proyectos | Lista, crear, guardar fuentes y versiones | — | **No existe** |
 
 ---
@@ -196,10 +203,18 @@ nadie**.
 | Proporción | una altura es tantas veces otra, leída en una foto |
 | Oficio | alturas de planta, escalones, petos, como rangos de partida declarados |
 
-- **Mina:** dos rangos fiables que no se tocan. Se marca; no se corrige (R9).
+- **Mina:** dos rangos fiables que no se tocan. Se marca; no se corrige (R9). Si la mayoría tiene dos apoyos independientes, la que
+  discrepa es una «lectura discordante», no una mina. Un supuesto que choca con medidas se descarta y se dice.
+- **Mecanismo:** lo que hace que dos medidas compartan error (el mismo plano, la misma vista de satélite, la misma foto con las mismas
+  referencias). Dos medidas del mismo mecanismo cuentan como una. Para cerrar hacen falta dos mecanismos, y al menos uno de lo construido.
+- **Origen:** la posición de una pieza de referencia es un convenio, no una incógnita.
+- **Épocas:** el proyecto declara su época y cada medida la suya. Una medida de otra época se adopta si no había nada (y no cierra),
+  apoya si coincide, o se anota como cambio si no coincide. Nunca es una mina.
+- **Estado de cada relación:** segura (una definición), comprobada (las medidas de sus dos lados la cumplen: ya puede cerrar datos),
+  compatible (cabe, pero con margen ancho), sin comprobar, o desmentida (deja de propagar).
 - **Lo que queda libre:** cuántas variables siguen sin atar, y en qué eje.
-- **Las relaciones se prueban, no se declaran:** se atan dos piezas y, si las fuentes se explican igual con menos números, la relación
-  se queda.
+- **Las relaciones se prueban, no se declaran.** Hoy se comprueban cuando hay medidas a los dos lados. Proponerlas solo (atar dos
+  piezas y ver si las fuentes se explican igual con menos números) está pendiente.
 
 ### 9.3 Capa 2 — el espacio en celdas
 
@@ -221,25 +236,26 @@ nadie**.
 
 ## 10. Datos
 
-| Entidad | Contenido | Hoy |
+Cada proyecto es una carpeta. El contrato que comparten todos los lectores ya existe:
+
+> medida = pieza · variable · eje · rango · fuente · método · mecanismo · época · lector
+
+| Entidad | Contenido | Dónde |
 |---|---|---|
-| Proyecto | Edificio, época, estado | Una carpeta por caso; sin gestión |
-| Fuente | Tipo, papel, autor, licencia, dirección, construido o proyecto | `evidencias.json`, `fuentes.json` (dos listas sin unificar) |
-| Pieza | Nombre, forma, piezas de las que depende | `representacion.json`, escrita a mano |
-| Variable | Pieza, nombre, eje, rango, estado | **No existe**: hoy hay «cotas» sueltas con texto libre |
-| Medida | Variable, rango, fuente, método, quién la leyó | `lecturas.json`: tiene fuente; no tiene eje ni método formal |
-| Hecho | Tipo, piezas, fuentes, estado | `seleccion.json` |
-| Regla | Tipo, variables, origen | **No existe** |
-| Mina | Variable, las dos fuentes, diferencia | Dentro de `rangos.json` |
-| Jugada, pregunta, diario | Qué falta, qué se preguntó, qué cambió | `preguntas.json`, `diario.json` (mínimos) |
-| Plano | Tipo, elementos, estado de cada línea | Solo `planta_cubiertas.json` |
-| Volumen | Malla, versión, fecha | STL sin versiones |
+| Proyecto | Edificio, época | Una carpeta por caso; sin gestión desde la pantalla |
+| Pieza | Nombre, forma, variables propias | `tablero.json` (de `tablero_base.json` o del modelo anterior) |
+| Variable | Pieza, nombre, eje, rango, estado, mecanismos, de qué se dedujo | `tablero_estado.json` |
+| Medida | El contrato de arriba | `tablero.json` |
+| Regla | Tipo, variables, si está comprobada | `tablero.json`; su estado, en `tablero_estado.json` |
+| Mina, lectura discordante, supuesto descartado, cambio entre épocas | Qué fuentes, qué valores | `tablero_estado.json` |
+| Plano | Tramos con su trazo y de qué dependen; lo que no se puede dibujar | `planos_tablero.json` |
+| Petición | Leer o buscar, pieza, eje, cómo | `jugadas.json` |
+| Lecturas de cada lector | Plano leído, vistas desde arriba, abatimientos, textos | `plano_*.json`, `vistas_arriba*.json`, `abatimientos*.json`, `textos.json` |
+| Fuente | Tipo, papel, autor, licencia, dirección | `fuentes.json` y `evidencias.json` (dos listas sin unificar) |
+| Hecho | Tipo, piezas, fuentes | `seleccion.json` (sin unir al tablero) |
+| Volumen | Malla | STL fuera del repositorio, sin versiones |
 
-**El contrato que falta y del que depende todo lo demás:**
-
-> medida = pieza · variable · eje · rango · fuente · método de medida · lector
-
-Con él, cualquier lector puede escribir en el tablero y cualquier regla puede propagar.
+Pendiente: unificar las dos listas de fuentes, llevar los hechos al tablero como reglas, y guardar versiones.
 
 ---
 
@@ -258,41 +274,44 @@ Estado: **H** hecho · **P** parcial · **N** no existe.
 | F11 | Filtrar, quitar duplicados y decidir si es el edificio | P (falla a menudo) |
 | F12 | Entregar 30–50 fuentes repartidas por lados y alturas | P (no ejecutado de punta a punta) |
 | F13 | Encontrar documentos con medidas publicadas | H |
-| F14 | Buscar lo que el tablero pide, con lado y altura | N |
+| F14 | Buscar lo que el tablero pide, con lado, altura y época | P (las peticiones se generan y el buscador las acepta; no se ha lanzado) |
 | F15 | Admitir fuentes subidas por el usuario | H |
 | F16 | Proponer a quién pedir material de archivo, sin enviar nada | P |
 | **Leer** | | |
-| F20 | Clasificar cada fuente por papel y por construido o proyecto | P (manual) |
-| F21 | Leer un plano acotado y comprobar sus números | P |
+| F20 | Clasificar cada fuente por papel, por construido o proyecto y por época | P (manual) |
+| F21 | Leer un plano acotado y comprobar sus números | P (falta situar las piezas en el dibujo) |
 | F22 | Leer una vista desde arriba | P |
 | F23 | Leer una foto: medidas y hechos | N (manual) |
 | F24 | Sacar la escala de objetos reconocibles | P |
 | F25 | Comparar vistas entre sí y separar planta de altura | P |
 | F26 | Situar la cámara de una foto | P |
+| F27 | Abatir una cara conocida y medir sobre ella, también curvas planas | P (puntos a mano; una prueba real) |
+| F28 | Pasar de una cara a la contigua y detectar una foto recortada | P (solo con cámara inventada) |
 | **Tablero** | | |
-| F30 | Dividir el edificio en piezas con variables por eje | N |
-| F31 | Guardar cada medida como rango con fuente y método | P |
-| F32 | Cerrar con dos fuentes independientes (autor para hechos, método para metros) | P (solo por autor) |
-| F33 | Propagar con reglas en cascada | N |
-| F34 | Detectar y enseñar minas | P (medida a medida) |
-| F35 | Probar relaciones (igualdad, simetría) en vez de declararlas | N |
-| F36 | Decir qué queda libre y en qué eje | N |
-| F37 | Proponer la siguiente jugada con lado y altura | N |
+| F30 | Dividir el edificio en piezas con variables por eje | P (las piezas se declaran) |
+| F31 | Guardar cada medida como rango con fuente, método, mecanismo y época | H |
+| F32 | Cerrar con dos mecanismos independientes, uno al menos de lo construido | H |
+| F33 | Propagar con reglas en cascada | H |
+| F34 | Detectar y enseñar minas, lecturas discordantes y supuestos descartados | H |
+| F35 | Probar relaciones en vez de declararlas | P (se comprueban con medidas a los dos lados; no se proponen solas) |
+| F36 | Decir qué queda libre y en qué eje | H |
+| F37 | Proponer la siguiente jugada con lado y altura | P (sin ejecutar) |
 | F38 | Tablero en celdas (capa 2) | N |
-| F39 | Memoria, caducidad y diario | P |
+| F39 | Memoria, caducidad y diario | P (anterior al tablero) |
+| F45 | Separar épocas: adoptar, apoyar o anotar un cambio | H |
 | **Planos y volumen** | | |
-| F40 | Planta, sección y alzado desde el tablero, con continuo y discontinuo | N |
-| F41 | Volumen desde el tablero | P (piezas escritas a mano) |
+| F40 | Planta, sección y alzado desde el tablero, con el trazo según el estado | P (tres formas; sin giros; sección sin corte elegido) |
+| F41 | Volumen desde el tablero | P (mismas tres formas) |
 | F42 | Simular el modelo en cada foto y medir cuánto encaja | N |
 | F43 | Comprobar el modelo contra cada medida | H |
-| F44 | Descargar STL y planos | P (solo STL) |
+| F44 | Descargar STL y planos | P (STL; planos como imagen) |
 | **Pantalla** | | |
 | F50 | Ver modelo y fotos, y medir | H |
 | F51 | Señalar lo que no cuadra | P |
 | F52 | Enseñar lo que falta y preguntar, dibujado y sin códigos | P |
-| F53 | Enseñar el tablero y el diario | N |
+| F53 | Enseñar el tablero, los planos y las peticiones | N |
 
-Resumen: **5 hechos, 17 parciales, 14 sin empezar**, de 36.
+Resumen: **11 hechos, 21 parciales, 7 sin empezar**, de 39. En la versión 1.0 eran 5, 17 y 14, de 36.
 
 ---
 
@@ -305,7 +324,7 @@ Resumen: **5 hechos, 17 parciales, 14 sin empezar**, de 36.
 | C3 | Honestidad: lo dudoso se ve como dudoso | Revisión de planos y pantalla | Incumplido el 04/12: se publicó una planta sin comprobar |
 | C4 | Funciona sin tarjeta gráfica y sin entrenar modelos | Entorno actual | Hecho, con dos salvedades: el filtro del buscador usa un modelo ya entrenado, y hay un modelo de fachadas entrenado aparte, hoy parado |
 | C5 | Licencias y privacidad | Fotos fuera del repositorio; sin claves en archivos | Hecho |
-| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 85 pruebas |
+| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 131 pruebas |
 | C7 | Coste conocido | Medir el gasto por edificio | Sin medir |
 
 ---
@@ -314,133 +333,41 @@ Resumen: **5 hechos, 17 parciales, 14 sin empezar**, de 36.
 
 1. **Cada pieza del sistema** se prueba primero con un edificio inventado, del que se conoce la respuesta.
 2. **Tres edificios de desarrollo**, que se pueden mirar: un hotel con torre cilíndrica, un conjunto de láminas de hormigón, y un
-   conjunto de torre, bloque y cubierta de revolución. Una pieza es general si pasa por los tres sin tocar el código entre uno y otro.
+   conjunto de torre, bloque y sala en forma de disco. Una pieza es general si pasa por los tres sin tocar el código entre uno y otro.
 3. **Tres edificios reservados**, que no se miran hasta el final (`casos/PRUEBA.md`). Con el código congelado, el proceso los
-   resuelve una sola vez y se informa de todo: aciertos, errores frente a medidas publicadas y preguntas hechas.
+   resuelve una sola vez y se informa de todo.
 
-**Estado de los casos de desarrollo**
+**Los tres edificios de desarrollo en el tablero (05/12/2026)**
 
-| Caso | Medidas | Volumen | Planos |
+| | Hotel | Láminas | Torre, bloque y sala |
 |---|---|---|---|
-| Hotel | 40: 34 cerradas, 5 abiertas, 1 mina | Coincide un 77,5 % con la maqueta hecha a mano | No |
-| Láminas | 13: 2 cerradas, 9 abiertas, 2 supuestas | No válido | Una planta, no válida |
-| Torre, bloque y cubierta | Un alzado leído (8 cotas y 3 niveles); sin expediente | No | No |
+| Piezas | 8 | 4 | 3 |
+| Medidas | 59 | 28 | 26 |
+| Variables cerradas | 13 | 3 | 1 (el origen) |
+| Acotadas | 1 | 5 | 23 |
+| Supuestas | 35 | 20 | 2 |
+| En niebla | 14 | 8 | 2 |
+| Minas | 0 | 0 | 0 |
+| Cambios entre épocas | — | — | 3 |
+| Lecturas discordantes | 1 | 0 | 0 |
+| Planta / alzado / sección (piezas dibujadas) | 8 / 8 / 8 | 4 / 4 / 4 | 2 / 3 / 2 |
+| Líneas continuas | 10 | 0 | 0 |
+| Peticiones | 39 buscar | 24 leer | 9 leer, 2 buscar |
+
+Cómo leerlo:
+- **Hotel:** lo cerrado son cotas y radios confirmados por fotos distintas. Lo supuesto son las posiciones y los tamaños que el modelo
+  anterior usaba sin fuente trazable: el tablero los enseña como lo que son. No tiene lista de imágenes en el formato nuevo, y por eso
+  todas sus peticiones son «buscar».
+- **Láminas:** casi todo es supuesto. Sus salas se dibujan como su caja, porque su forma no está en el registro.
+- **Torre, bloque y sala:** todo viene de un alzado de proyecto y de una vista de satélite de hoy; nada puede cerrarse aún. Falta el
+  fondo de la torre.
+
+Ningún edificio está resuelto. El método da resultados distintos con datos distintos y no rellena lo que no sabe: eso es lo que se
+ha comprobado.
 
 ---
 
-## 14. Decisión: por dónde empezar
-
-### 14.1 Opciones
-
-| Opción | Qué desbloquea | De qué depende | Riesgo |
-|---|---|---|---|
-| **A. Tablero, capa 1** (piezas × ejes, reglas, minas, lo que queda libre) | El contrato de datos común; la propagación; la jugada con dirección; los planos desde el tablero; el volumen sin escribir piezas a mano | De nada que no exista: usa planos y vistas desde arriba, que ya se leen | Hay que decir de dónde salen las piezas (hoy, de una lectura) |
-| B. Conectar los lectores al expediente actual | Que el lector de planos sirva ya | Del formato actual, que no tiene ejes | Se haría dos veces: el formato cambia con A |
-| C. Simulador y cámaras | Comprobar el modelo contra las fotos | De situar cámaras, lo más frágil que hay | Alto; y sin tablero no hay dónde anotar lo que encuentre |
-| D. Tablero, capa 2 (celdas) | Formas libres, planos como cortes | De C | Alto |
-| E. Lector automático de fotos | Quitarme a mí del proceso | De un formato de salida estable, que define A | Medio |
-| F. Proyectos | Varios edificios en la pantalla | De nada | Bajo; pero guardaría datos con un formato que A va a cambiar |
-
-### 14.2 Conclusión
-
-**Sí: la capa 1 es la mejor manera de empezar**, con tres condiciones.
-
-1. **Empieza por el contrato de datos** (apartado 10), no por el algoritmo. Es lo que necesitan todos los lectores para escribir en
-   el mismo sitio, y es la mitad del trabajo.
-2. **Se construye sobre lo que ya funciona**, no se copia el borrador externo: los rangos, la independencia de fuentes y el
-   comprobador ya existen. Se añaden los ejes, las reglas en cascada y lo que queda libre.
-3. **Las piezas entran declaradas** en esta primera versión, y se dice. Dividir el edificio en piezas sin ayuda (F30 completo) es
-   posterior.
-
-**Por qué esta y no otra**
-- Es la única opción de la que dependen las demás: B, E y F necesitan su formato; C y D necesitan dónde anotar.
-- No depende de situar cámaras, que es lo que más ha fallado.
-- Aprovecha de inmediato las fuentes más fiables que ya se leen: planos acotados y vistas desde arriba.
-- Se prueba entera con un edificio inventado, sin fotos.
-- Es la propagación que `PROCESO_BUSCAMINAS.md` pedía desde el 03/12 (paso 3 de su orden) y que nunca se construyó.
-
-**Qué no resuelve**
-- No lee fotos, no sitúa cámaras y no hace formas libres.
-- Con piezas tipo caja o cilindro va bien; una lámina curva necesita variables propias de su forma, que salen del catálogo de formas.
-
-### 14.3 Orden que resulta
-
-| Paso | Entrega | Se da por bueno cuando |
-|---|---|---|
-| 1 | Contrato de datos y tablero capa 1 | Con un edificio inventado: propaga en cascada, detecta una mina puesta a propósito y dice qué eje queda libre |
-| 2 | Los lectores que ya existen escriben en el tablero (planos, vistas desde arriba, objetos de escala) | Los tres edificios de desarrollo cargan sin tocar el código entre uno y otro |
-| 3 | Planos y volumen desde el tablero, con continuo y discontinuo | Planta, sección y alzado de los tres, coherentes con el volumen |
-| 4 | Siguiente jugada con lado y altura, conectada al buscador | Pide una vista concreta y esa vista cierra una variable |
-| 5 | Proyectos y tablero en la pantalla | Se abre un edificio nuevo desde la pantalla y se ve qué falta |
-| 6 | Simulador y cámaras; después, capa 2 | Tres fotos reales situadas con error conocido |
-| 7 | Lector automático de fotos | Entrega lo mismo que la lectura visual en los tres edificios |
-| 8 | Prueba a ciegas | Informe completo de los tres edificios reservados |
-
----
-
-## 15. Riesgos y decisiones pendientes
-
-| Riesgo | Efecto | Qué se hace |
-|---|---|---|
-| Situar cámaras de fotos reales no sale | Las fotos solo aportarían hechos y proporciones, no posiciones | Se sabrá en el paso 6; hasta entonces no se depende de ello |
-| El sistema se ajusta a tres edificios | No serviría para otros | Regla R2 y prueba a ciegas |
-| La lectura de fotos sigue siendo manual | No hay producto autónomo | Paso 7; se dice en cada resultado quién leyó |
-| Una pieza con la forma equivocada | El modelo cuadra con números y no se parece | Residuo por foto en el paso 6; revisión visual |
-| Sombra confundida con cubierta | Plantas falsas | Las sombras pasan a ser dato (posición en el suelo), pendiente |
-| Dos sesiones escriben en la misma rama | Conflictos | Traer cambios antes de subir |
-
-**Decisiones de Pablo (04/12/2026)**
-1. Este documento es la referencia única. **Confirmado.**
-2. El tercer edificio de desarrollo es el Instituto de Información de Kyiv (torre, bloque y sala en forma de disco). **Confirmado.** Los
-   tres reservados no cambian.
-3. Los proyectos en la pantalla van en el paso 5. **Confirmado.**
-
-**Avance del paso 1 (04/12/2026).** Existe el contrato de datos y el tablero de piezas × ejes (`proceso/tablero.py`): medidas con
-fuente, método y mecanismo; reglas en cascada (identidad, apoyo, cadena, igualdad, centro común, proporción); minas de medida y de
-regla, que nombran las medidas originales que no pueden ser ciertas a la vez; lo que queda en niebla por eje; y jugadas en palabras
-corrientes, por pieza y eje. Probado con un edificio inventado. Las relaciones se declaran; probarlas en vez de declararlas (F35)
-sigue pendiente.
-
-**Avance del paso 2 (04/12/2026).** `proceso/al_tablero.py` lleva al tablero lo que hay en la carpeta de cada proyecto: el expediente
-que ya existía (por la relación que el constructor del volumen tiene entre piezas y medidas), los planos leídos (con dónde cae cada
-pieza en el dibujo, declarado) y los textos (número de plantas, como supuesto). Los tres edificios de desarrollo cargan con el mismo
-código:
-
-| Edificio | Piezas | Medidas | Cerradas | Acotadas | Supuestas | En niebla | Notas |
-|---|---|---|---|---|---|---|---|
-| Hotel | 8 | 29 | 11 | 1 | 0 | 51 | 1 lectura discordante (la misma que ya señalaba el sistema anterior). De sus 40 medidas, solo las que alimentan una pieza del modelo de 8 piezas llegan al tablero |
-| Láminas | 4 | 12 | 1 | 5 | 5 | 25 | La cerrada es el radio de la plataforma (dos vistas de satélite) |
-| Torre, bloque y sala | 3 (+7 tramos) | 20 | 0 | 20 | 2 | 6 | Todo viene de un solo alzado de proyecto: nada puede cerrarse. La niebla es toda del eje de fondo: falta una planta o una vista desde arriba. Se descartó solo el supuesto «2 plantas de altura normal» para el bloque, que chocaba con el nivel escrito |
-
-Límites: las posiciones de las piezas casi no llegan al tablero (en el expediente antiguo son valores derivados); dónde cae cada pieza
-en un plano se declara a mano; las vistas desde arriba y las fotos solo entran por las lecturas que ya estaban en el expediente.
-
-**Avance del paso 3 (04/12/2026).** `proceso/planos_tablero.py` saca de cualquier tablero la planta, el alzado, la sección y el volumen,
-todos con los mismos números. Reglas generales que aplica:
-- cada línea la sitúa una coordenada, y lleva el trazo del estado de esa coordenada (continua, discontinua o punteada);
-- una pieza solo se dibuja en una vista si se conocen sus dos ejes; si no, se dice qué falta;
-- las formas están en un registro ampliable (caja, cuerpo redondo, cuerpo de revolución); una forma sin registrar se dibuja como su
-  caja y se avisa.
-
-Tres reglas del tablero que salieron al hacerlo: el origen de coordenadas es un convenio y no una incógnita; una relación declarada y
-no comprobada no puede cerrar un dato; lo que el modelo antiguo usaba sin fuente trazable entra como supuesto y se dibuja punteado.
-
-| Edificio | Planta | Alzado | Sección | Volumen | Líneas continuas |
-|---|---|---|---|---|---|
-| Hotel | 8 piezas | 8 piezas | 8 piezas | Sí | 2 en planta, 6 en alzado, 6 en sección: las cotas confirmadas y el origen. El resto, punteado: posiciones y tamaños sin fuente trazable |
-| Láminas | 4 piezas | 4 piezas | 4 piezas | Sí | Ninguna. Las salas salen como su caja (su forma no está en el registro) |
-| Torre, bloque y sala | No se puede: falta el fondo | 3 piezas, en discontinua | No se puede: falta el fondo | No: ninguna pieza tiene los tres ejes | Ninguna: una sola fuente, y de proyecto |
-
-Límites: el registro tiene tres formas; las piezas giradas respecto a los ejes no se dibujan giradas; la sección es la proyección de
-lado, no un corte por un plano elegido; la pantalla aún no enseña estos planos.
-
-**Avance del paso 4 (04/12/2026).** `proceso/jugadas.py` convierte cada hueco del tablero en una petición: qué vista lo enseñaría; si
-entre las imágenes del proyecto ya hay una sin leer que sirva (y cómo sacarle el dato: midiendo en planta con su escala, o abatiendo
-una cara conocida); y, si no la hay, qué pedir al agente buscador (altura de cámara, lado y palabras de búsqueda). Probado con un
-edificio inventado y pasado por los tres de desarrollo. **Lo que falta para cerrar el lazo:** que el buscador ejecute esas peticiones
-y que la imagen, una vez leída, vuelva sola al tablero; hoy la petición se genera y la lectura sigue siendo manual.
-
-### 14.4 Geometría descriptiva dentro del sistema
+## 14. Geometría descriptiva dentro del sistema
 
 El tablero es un sistema diédrico: la planta es el plano horizontal de proyección, el alzado el vertical y la sección el de perfil.
 Las operaciones clásicas para obtener verdaderas magnitudes tienen su sitio en el método:
@@ -478,48 +405,79 @@ Una superficie de doble curvatura no se abate entera: se describe por sus curvas
 Las caras conocidas salen del tablero y lo medido vuelve a él con su margen y su mecanismo («abatimiento sobre esta foto con estas
 referencias»): el tablero sabe que esa medida hereda el error de las esquinas de referencia.
 
-### 14.5 Vistas desde arriba como lector general (04/12/2026)
+---
 
-`proceso/vista_arriba.py` baja, para cualquier latitud y longitud, el mosaico de satélite de dos proveedores con su escala, y la huella
-del edificio en el mapa abierto; gira las medidas a los ejes del edificio y busca círculos partiendo de una pista de otra fuente,
-diciendo cuánto contorno ve y si la lectura es fiable. Lo leído entra en el tablero por `al_tablero.py`.
+## 15. El método, pieza a pieza
 
-Primera aplicación al tercer edificio de desarrollo, con tres resultados que afectan al método:
+| Pieza del método | Regla general | Probado con | Límite conocido |
+|---|---|---|---|
+| Contrato de la medida | Toda medida lleva pieza, variable, eje, rango, fuente, método, mecanismo, época y lector | Edificio inventado; tres de desarrollo | No todos los lectores antiguos escriben así |
+| Cierre | Dos mecanismos independientes, uno al menos de lo construido, y rango dentro de tolerancia | Inventado; hotel | — |
+| Cascada | Identidad, apoyo, cadena, igualdad, centro común, proporción | Inventado; tercer edificio (el alto de una pieza sale de dos niveles) | La simetría solo como igualdad de medidas |
+| Minas | Dos rangos fiables que no se tocan; nombra las medidas originales | Inventado | — |
+| Supuestos | Lo que no tiene fuente entra como supuesto; si choca, se descarta y se dice | Inventado; tercer edificio (descartó «2 plantas de altura normal») | — |
+| Origen | La posición de la pieza de referencia es un convenio | Inventado; hotel; tercer edificio | — |
+| Relaciones | Segura, comprobada, compatible, sin comprobar o desmentida | Inventado | En los tres edificios aún no hay ninguna con medidas independientes a los dos lados |
+| Épocas | Adoptar, apoyar o anotar un cambio; nunca una mina | Inventado; tercer edificio (3 cambios) | La época de cada fuente se declara a mano |
+| Planos | Cada línea lleva el trazo de la coordenada que la sitúa; lo que falta no se dibuja y se dice | Inventado; tres de desarrollo | Tres formas; sin giros; sección sin corte elegido |
+| Peticiones | Leer una imagen que ya hay (y cómo) o buscar (lado, altura, época, palabras) | Inventado; tres de desarrollo | El buscador no se ha lanzado con ellas |
+| Lector de planos | No se fía de lo que lee: escala, cadenas y niveles se comprueban entre sí | Plano inventado; un alzado real (8 cotas, cadena que suma, un nivel mal leído señalado) | Dos convenciones de marca; situar las piezas en el dibujo es manual |
+| Vistas desde arriba | Escala de la proyección del mapa; círculo con pista y aviso de fiabilidad; la huella del mapa no es fuente aparte si coincide con una vista | Imágenes inventadas; tercer edificio (una lectura buena, una mala descartada por su ajuste) | Rectángulos y alturas no se miden solos |
+| Geometría descriptiva | Apartado 14 | Cámara inventada; una fachada real | Puntos señalados a mano |
+| Mismo plano | Solo se mide por abatimiento lo que está en el plano de la cara; si no se sabe, es un supuesto | Inventado; tercer edificio | — |
+| Foto recortada | Tres direcciones de una caja dan el eje de la cámara; se detecta y se corrige | Cámara inventada | Sin probar con fotos reales |
 
-1. **Cada fuente tiene su época.** La vista de hoy no es el edificio de 1971: se ha construido alrededor y del bloque bajo quedan dos
-   tramos (104 m de huella frente a 166 m del alzado). El tablero aún no separa épocas: hoy solo se han metido medidas de lo que sigue
-   en pie. Es un requisito nuevo: **cada medida lleva su época y el proyecto declara cuál es la suya** (F31 ampliado).
-2. **Una mina real, encontrada sola.** Diámetro de la sala en forma de disco: el alzado de proyecto dice 37,44 m; la vista de satélite
-   de lo construido, entre 33,3 y 35,2 m. No se corrige: queda para resolver con una tercera fuente.
-3. **Una lectura automática mala, descartada por su propio ajuste.** En una de las dos vistas el programa se enganchó al borde de la
-   sombra (radio 19,6 m, 66 % de contorno, ajuste 0,47 m) y la marcó como no fiable. La huella del mapa coincide al decímetro con la
-   otra vista: se da por trazada sobre ella y no cuenta como fuente independiente.
-
-Con esto el tercer edificio pasa de no poder dibujar planta ni sección a dibujarlas para dos de sus tres piezas (en discontinua). Falta
-la torre: su cubierta se ve en el satélite y sus lados no están medidos.
-
-### 14.6 Cinco piezas de método añadidas (noche del 04/12/2026)
-
-Detalle y resultados en `COLA_DE_TRABAJO.md`. Todas probadas con edificio inventado y pasadas por los tres de desarrollo.
-
-| Pieza | Regla general |
-|---|---|
-| Épocas | El proyecto declara su época y cada medida la suya. Una medida de otra época se adopta si no había nada (y no cierra), apoya si coincide, o se anota como cambio si no coincide. Nunca es una mina |
-| Relaciones comprobadas | Una relación declarada pasa a comprobada, desmentida o compatible cuando todas sus variables tienen medida propia. Solo una comprobada puede cerrar datos; una desmentida deja de propagar |
-| Mismo plano | Solo se mide por abatimiento lo que está en el plano de la cara abatida. Si no se sabe, lo medido es un supuesto. Un cuerpo redondo nunca |
-| Foto recortada | Las tres direcciones de una caja dan el eje de la cámara: se detecta el recorte y se corrige la medida. Sin verticales señaladas, se dice que no se ha comprobado |
-| Trazos | Continua solo para lo confirmado por dos fuentes de la época del proyecto. El origen de medidas y lo de otra época tienen trazo propio |
-
-Requisitos que cambian de estado: F31 (medida con fuente, método **y época**) y F35 (relaciones probadas) pasan a parcial avanzado; F32
-(cierre por mecanismos independientes) queda hecho en el tablero.
+**Tres cosas que los casos reales enseñaron al método**
+1. Una vista de satélite no es una planta para un edificio alto o curvo, y la vista de hoy puede no ser el edificio de la época.
+2. Un plano de proyecto y lo construido no coinciden siempre: en el tercer edificio, el diámetro de la sala (37,44 m en el alzado; de
+   33 a 36 m en el satélite) y la altura de la banda entre plantas.
+3. Un lector automático se equivoca; lo que importa es que su propio ajuste lo delate (nivel mal leído, círculo enganchado a una sombra).
 
 ---
 
-## 16. Mapa de documentos
+## 16. Orden de trabajo
+
+La decisión del 04/12 fue empezar por el tablero de piezas × ejes, y por su contrato de datos, porque de él dependen los demás pasos y
+no depende de situar cámaras. Estado de cada paso:
+
+| Paso | Entrega | Estado |
+|---|---|---|
+| 1 | Contrato de datos y tablero capa 1 | **Hecho** |
+| 2 | Los lectores escriben en el tablero | **Hecho** para planos, vistas desde arriba, textos y expediente anterior. Falta: fotos, hechos cruzados, lector anterior de vistas desde arriba |
+| 3 | Planos y volumen desde el tablero | **Hecho** con tres formas |
+| 4 | Siguiente jugada, conectada al buscador | **A medias**: peticiones generadas y buscador preparado; sin lanzar; lo leído no vuelve solo |
+| 5 | Proyectos y tablero en la pantalla | Sin empezar. **Es lo siguiente** |
+| 6 | Simulador y cámaras; después, capa 2 | Sin empezar. El abatimiento cubre parte de lo que se esperaba de este paso |
+| 7 | Lector automático de fotos (incluye encontrar solo los puntos que hoy se señalan a mano) | Sin empezar |
+| 8 | Prueba a ciegas con los tres edificios reservados | Al final |
+
+---
+
+## 17. Riesgos y decisiones pendientes
+
+| Riesgo | Efecto | Qué se hace |
+|---|---|---|
+| Los puntos de las fotos se señalan a mano | No hay producto autónomo; el margen depende de quién señala | Paso 7; entre tanto, que los señale el usuario en la pantalla |
+| El sistema se ajusta a tres edificios | No serviría para otros | Regla R2 y prueba a ciegas |
+| Una pieza con la forma equivocada | El modelo cuadra con números y no se parece | El registro de formas tiene tres; unirlo al catálogo de formas |
+| Suponer que una cara es rectangular o que una foto no está recortada | Medidas falsas sin aviso | El recorte ya se detecta con verticales señaladas; la rectangularidad no se comprueba |
+| Sombra confundida con cubierta | Lecturas falsas desde arriba | El ajuste delata algunas; usar la sombra como dato está pendiente |
+| Mezclar épocas | Contradicciones falsas | Resuelto en el tablero; la época de cada fuente aún se declara a mano |
+| Dos sesiones escriben en la misma rama | Conflictos | Traer cambios antes de subir |
+
+**Decisiones de Pablo pendientes** (detalle en `COLA_DE_TRABAJO.md`)
+1. ¿De qué época es el alzado «propuesta» del tercer edificio?
+2. ¿Quién señala los puntos en las fotos: el usuario en la pantalla, o se intenta que los encuentre el sistema?
+3. ¿Se lanza el buscador con las peticiones del tablero? Consume cuota de pago.
+
+---
+
+## 18. Mapa de documentos
 
 | Documento | Para qué queda |
 |---|---|
 | **`DOCUMENTACION_PRODUCTO.md`** (este) | Referencia vigente |
+| `COLA_DE_TRABAJO.md` | Lo hecho punto a punto en cada tanda de trabajo, y las decisiones que quedan |
 | `PROCESO_BUSCAMINAS.md` | Detalle del ciclo; su tablero de «zonas × fuentes» queda sustituido por el del apartado 9 |
 | `SPEC_FUSION_FUENTES.md`, `SPEC_LECTURA_COMPLETA.md` | Detalle de la selección y de la lectura de fuentes |
 | `INTERFAZ_BUSCAMINAS.md` | Detalle de la pantalla |

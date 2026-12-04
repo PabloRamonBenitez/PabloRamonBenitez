@@ -89,3 +89,42 @@ def test_gana_la_curva_mas_simple_que_explica_los_puntos():
     x = np.linspace(0, 10, 20); assert reconocer_curva(np.c_[x, 0.5 * x + 1])["tipo"] == "recta"
     t = np.linspace(0, 2 * np.pi, 40, endpoint=False); assert reconocer_curva(np.c_[8 * np.cos(t), 3 * np.sin(t)])["tipo"] == "elipse"
     assert reconocer_curva(np.c_[4 * np.cos(t), 4 * np.sin(t)])["tipo"] == "circunferencia"            # un círculo también es una elipse: gana lo simple
+
+
+def test_un_abatimiento_guardado_en_el_proyecto_entra_solo_en_el_tablero(tmp_path):
+    import json
+    from proceso.al_tablero import construir
+    M = []
+    for var, val in dict(x=0, W=60, z=0, zt=8).items(): M.append(dict(_m("bloque", var, val, "plano", "cota_escrita")))
+    json.dump(dict(piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="torre", nombre="Torre", forma="prisma")], reglas=[]), open(tmp_path / "tablero_base.json", "w"))
+    (tmp_path / "planos.json").write_text('{"planos": []}')
+    marcas = [dict(pieza="torre", que="izquierda", px=_px([[10, 20]])[0].tolist()), dict(pieza="torre", que="derecha", px=_px([[30, 20]])[0].tolist()), dict(pieza="torre", que="arriba", px=_px([[20, 48]])[0].tolist())]
+    json.dump(dict(abatimientos=[dict(foto="foto_7", pieza="bloque", cara_del_tablero="frente", referencia_px=_px(REF_M).tolist(), marcas=marcas)]), open(tmp_path / "abatimientos.json", "w"))
+    T = construir(str(tmp_path)); assert not [m for m in T["medidas"] if m["pieza"] == "torre"]            # sin esquinas conocidas no hay nada que abatir
+    json.dump(dict(piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="torre", nombre="Torre", forma="prisma")], reglas=[], medidas_declaradas=M), open(tmp_path / "tablero_base.json", "w"))
+    T = construir(str(tmp_path)); v = {m["variable"]: m for m in T["medidas"] if m["pieza"] == "torre"}
+    assert set(v) == {"x", "W", "zt"} and v["W"]["min"] <= 20 <= v["W"]["max"] and v["zt"]["min"] <= 48 <= v["zt"]["max"]
+
+
+# ---------- de una cara a la contigua ----------
+from proceso.abatir import proporcion_de_rectangulo, lado_por_charnela
+TAM = (4000, 3000)                                          # la cámara inventada mira por el centro de una imagen de 4000 × 3000
+
+
+def _cubierta(pts): return CAM(np.array([[p[0], p[1], 8.0] for p in pts]))       # la cubierta del bloque, a 8 m: (a lo ancho, en fondo)
+CAM_ALTA = _camara([95.0, -70.0, 45.0], [25.0, 5.0, 8.0])                        # otra cámara, más alta, para ver la cubierta
+
+
+def test_el_fondo_sale_de_la_arista_comun_y_el_angulo_recto():
+    esq = CAM_ALTA(np.array([[0, 0, 8.0], [60, 0, 8.0], [60, 14, 8.0], [0, 14, 8.0]]))                  # arista de fachada (60 m) y luego el fondo
+    r, f = proporcion_de_rectangulo(esq, TAM); assert abs(r - 60 / 14) < 1e-6 and abs(f - 2600) < 1e-3   # recupera también la focal, sin que nadie se la dé
+    R = lado_por_charnela(esq, TAM, 60.0, ruido_px=1.0); assert abs(R["valor_m"] - 14.0) < 1e-6 and R["min"] <= 14.0 <= R["max"] and R["max"] - R["min"] < 2.0
+
+
+def test_si_no_es_un_rectangulo_o_la_foto_esta_recortada_no_da_un_numero_falso_sin_avisar():
+    esq = CAM_ALTA(np.array([[0, 0, 8.0], [60, 0, 8.0], [60, 14, 8.0], [0, 14, 8.0]]))
+    r_recorte, _ = proporcion_de_rectangulo(esq - [300, 100], (2200, 2000))                             # la misma foto, recortada: el centro ya no es el eje
+    assert abs(r_recorte - 60 / 14) > 0.2                                                                # el resultado cambia: por eso hay que saber si es un recorte
+    import pytest
+    with pytest.raises(ValueError): proporcion_de_rectangulo([[109, 107], [301, 124], [292, 216], [78, 245]], (400, 300))      # este no puede ser un rectángulo
+    # OJO: muchos cuadriláteros que no son rectángulos pasan sin error. Esta operación no demuestra que la cara sea rectangular: lo supone.

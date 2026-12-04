@@ -449,12 +449,29 @@ Las operaciones clásicas para obtener verdaderas magnitudes tienen su sitio en 
 |---|---|---|
 | **Abatir un plano** para verlo en verdadera magnitud | Una cara de una pieza de la que se conocen puntos se lleva a vista de frente y se mide sobre ella. En una foto (proyección cónica) bastan cuatro puntos conocidos del plano, sin saber nada de la cámara | Hecho: `proceso/abatir.py`. Con una cámara inventada recupera las medidas; con 1 píxel de error al señalar, ±0,3 m junto a la referencia y ±1 m a 40 m de ella |
 | **Abatir una curva plana** punto a punto y unirla | Un arco de fachada, un anillo del suelo o el borde de una lámina se abaten como cualquier figura de su plano; en verdadera magnitud se reconoce qué curva es (recta, circunferencia, parábola, elipse: gana la más simple) y se miden su radio, su luz y su flecha. Es la vía de entrada de los edificios curvos: por sus curvas planas | Hecho: `proceso/abatir.py`. Un arco de 5 m de radio visto en escorzo vuelve a ser circunferencia; un círculo del suelo, visto como elipse, también |
-| **La charnela no se mueve** | La arista que comparten dos caras pertenece a las dos: lo medido en una cara da puntos conocidos de la siguiente. Es la cascada del buscaminas, de cara en cara | Pendiente |
+| **La charnela no se mueve** | La arista que comparten dos caras pertenece a las dos. Si la cara contigua es un rectángulo, el ángulo recto fija su proporción en la foto, y con el largo conocido de la arista sale el otro lado (por ejemplo, el fondo a partir de la fachada) | Primera versión hecha (`lado_por_charnela`): con la cámara inventada, 14,0 m de fondo con ±0,3 m a 1 píxel de error. **Dos riesgos sin resolver:** supone que la cara es rectangular (no lo comprueba) y que la foto no está recortada (un recorte descentrado dio 17,4 m en vez de 14 sin avisar) |
 | **Afinidad** entre la proyección y la figura abatida | En planos y vistas desde arriba (proyección cilíndrica), para un plano inclinado basta la charnela y la cota de un punto: menos puntos conocidos que en una foto | Pendiente |
 | **Comprobar que el punto pertenece al plano** antes de abatirlo | Lo que sobresale o se retira del plano da una medida falsa. Antes de aceptar un punto hay que comprobar que está en la cara | Pendiente: hoy se confía en quien señala |
 | **Cambio de plano** | Un alzado auxiliar paralelo a una pieza girada respecto a los ejes del edificio | Pendiente: hoy las piezas giradas no se dibujan giradas |
 | **Giro** | Lo mismo, girando la pieza en vez del plano | Pendiente |
 | **Desabatir**: de la verdadera magnitud a las proyecciones | Proponer una forma en su plano (un círculo, un polígono regular) y calcular cómo se vería en cada foto y en cada plano, para compararla con lo que se ve. Es el paso «simular» | Pendiente (paso 6) |
+
+**Primera prueba con una foto real (04/12/2026).** Foto aérea de época del tercer edificio de desarrollo, 1550 px de ancho, puntos
+señalados a mano con ±3 píxeles. Se abatió la fachada principal del bloque bajo con las medidas del alzado (165,9 m de largo, 11,50 m
+de alto; el encuentro con el suelo, con ±1,5 m porque la calle tiene pendiente) y se midió sobre ella:
+
+| Qué | Por abatimiento en la foto | El alzado dice | |
+|---|---|---|---|
+| Posición de la puerta de entrada | 41,3 m (33 a 49) | puertas entre 34,3 y 45,4 m | cuadra |
+| Suelo delante de la entrada | 0,2 m (−1,7 a 1,7) | 0,000 | cuadra |
+| Borde de arriba de la banda entre plantas | 6,2 m (5,0 a 7,3) | 7,5 a 8,1 m | no cuadra |
+| Borde de abajo de la banda entre plantas | 4,2 m (2,9 a 5,4) | 6,1 a 6,7 m | no cuadra |
+
+Lo que enseña: el método corre sobre una foto real y da márgenes; los márgenes son anchos (±8 m a lo ancho) porque la foto es pequeña
+y el edificio muy largo; la torre y el disco no están en el plano de la fachada y no se pueden medir así; y la banda entre plantas no
+coincide entre el alzado (que es una propuesta) y la foto de lo construido: es justo la diferencia entre proyecto y construido de la
+regla R7, o un error mío al señalar, y hace falta una foto mejor para decidirlo. El fondo del bloque no se pudo sacar de esta foto: el
+borde trasero de la cubierta no se lee con seguridad a esa resolución.
 
 Una superficie de doble curvatura no se abate entera: se describe por sus curvas planas (bordes, arcos, secciones), y cada una sí.
 

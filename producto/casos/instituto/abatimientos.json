@@ -1,0 +1,113 @@
+{
+ "formato": 1,
+ "nota": "Puntos señalados por Claude sobre la foto (04/12/2026), con un error estimado de ±3 píxeles. La foto no se guarda en el repositorio.",
+ "abatimientos": [
+  {
+   "foto": "aerea_bn_aportada_por_pablo",
+   "origen": "foto aérea en blanco y negro aportada por Pablo el 04/12/2026 (1550 × 962 px)",
+   "cara": "fachada principal del bloque bajo",
+   "pieza": "bloque_bajo",
+   "error_al_senalar_px": 3.0,
+   "nota_referencia": "Esquinas de la fachada: arriba, la línea de coronación (11,50 m en el alzado); abajo, el encuentro con el suelo en cada extremo, que no está a cota 0 segura porque la calle tiene pendiente: se le da ±1,5 m. Columnas: a lo ancho, altura, margen a lo ancho, margen en altura.",
+   "referencia_px": [
+    [
+     214,
+     807
+    ],
+    [
+     1320,
+     614
+    ],
+    [
+     1318,
+     553
+    ],
+    [
+     211,
+     725
+    ]
+   ],
+   "referencia_m": [
+    [
+     0,
+     0,
+     0.2,
+     1.5
+    ],
+    [
+     165.9,
+     0,
+     0.2,
+     1.5
+    ],
+    [
+     165.9,
+     11.5,
+     0.2,
+     0.05
+    ],
+    [
+     0,
+     11.5,
+     0.2,
+     0.05
+    ]
+   ],
+   "puntos": [
+    {
+     "nombre": "Puerta de entrada (centro)",
+     "px": [
+      555,
+      737
+     ],
+     "mide": "a_lo_ancho",
+     "comparar": {
+      "de": "el alzado (puertas dibujadas entre 34,3 y 45,4 m)",
+      "min": 34.3,
+      "max": 45.4
+     }
+    },
+    {
+     "nombre": "Borde de arriba de la banda entre plantas",
+     "px": [
+      540,
+      709
+     ],
+     "mide": "altura",
+     "comparar": {
+      "de": "el alzado, medido a escala",
+      "min": 7.5,
+      "max": 8.1
+     }
+    },
+    {
+     "nombre": "Borde de abajo de la banda entre plantas",
+     "px": [
+      540,
+      722
+     ],
+     "mide": "altura",
+     "comparar": {
+      "de": "el alzado, medido a escala",
+      "min": 6.1,
+      "max": 6.7
+     }
+    },
+    {
+     "nombre": "Suelo delante de la entrada",
+     "px": [
+      545,
+      748
+     ],
+     "mide": "altura",
+     "comparar": {
+      "de": "el alzado (nivel 0,000)",
+      "min": -0.3,
+      "max": 0.3
+     }
+    }
+   ],
+   "nota_fuera_del_plano": "La torre (retirada) y el disco (vuela por delante) no están en el plano de la fachada: no se miden aquí."
+  }
+ ]
+}

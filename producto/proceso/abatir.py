@@ -146,3 +146,61 @@ def abatir_curva(ref_px, ref_m, curva_px, ref_margen_m=None, ruido_px=1.0, n=120
     R["margenes"] = {k: [round(float(np.percentile(v, 2.5)), 3), round(float(np.percentile(v, 97.5)), 3)] for k, v in S.items() if v and (k != "radio" or R["tipo"] == "circunferencia")}
     R["puntos_m"] = np.round(P, 3).tolist(); R["error_de_ajuste_de_la_referencia_m"] = err
     return R
+
+
+# ---------- abatimientos guardados de un proyecto ----------
+def ejecutar(carpeta):
+    """Lee `<proyecto>/abatimientos.json` (qué cara se abate en qué foto, con qué puntos señalados) y devuelve lo medido, con su margen y,
+    si se da un valor de otra fuente con el que comparar, si cuadran. Las fotos no hacen falta: bastan los píxeles señalados."""
+    import json, os
+    A = json.load(open(os.path.join(carpeta, "abatimientos.json"), encoding="utf-8")); out = []
+    for a in A["abatimientos"]:
+        ref_m = [r[:2] for r in a["referencia_m"]]; gm = [r[2:4] if len(r) >= 4 else [0, 0] for r in a["referencia_m"]]
+        R = medir_en_cara(a["referencia_px"], ref_m, [p["px"] for p in a["puntos"]], gm, ruido_px=a.get("error_al_senalar_px", 2.0)); filas = []
+        for p, c, lo, hi in zip(a["puntos"], R["puntos"], R["min"], R["max"]):
+            k = 0 if p["mide"] == "a_lo_ancho" else 1; f = dict(nombre=p["nombre"], mide=p["mide"], valor_m=round(c[k], 2), min=round(lo[k], 2), max=round(hi[k], 2))
+            if "comparar" in p:
+                q = p["comparar"]; f.update(otra_fuente=q["de"], otra_min=q["min"], otra_max=q["max"], cuadra=bool(lo[k] <= q["max"] and hi[k] >= q["min"]))
+            filas.append(f)
+        out.append(dict(foto=a["foto"], cara=a["cara"], medidas=filas))
+    return out
+
+
+if __name__ == "__main__":
+    import json, os, sys
+    R = ejecutar(sys.argv[1]); json.dump(dict(formato=1, resultados=R), open(os.path.join(sys.argv[1], "abatimientos_resultado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for r in R:
+        print(f"Foto «{r['foto']}», cara abatida: {r['cara']}")
+        for f in r["medidas"]:
+            t = f"  {f['nombre']}: {f['valor_m']:.1f} m (entre {f['min']:.1f} y {f['max']:.1f})"
+            if "cuadra" in f: t += f" — {f['otra_fuente']} dice {f['otra_min']:.1f}–{f['otra_max']:.1f}: " + ("cuadra" if f["cuadra"] else "NO cuadra")
+            print(t)
+
+
+# ---------- de una cara a la contigua por la arista común (la charnela) ----------
+def proporcion_de_rectangulo(esquinas_px, tamano_imagen):
+    """Proporción lado1 / lado2 de un rectángulo visto en perspectiva, a partir de sus cuatro esquinas en la foto.
+    Orden de las esquinas: A, B, C, D recorriendo el contorno; lado1 = AB (la arista conocida), lado2 = BC.
+    Se apoya en que el rectángulo tiene ángulos rectos y en que la foto no está recortada ni deformada (el eje de la cámara pasa por el
+    centro de la imagen). Si la foto es un recorte, el resultado no vale: hay que decirlo al usarla. Devuelve (proporción, focal en px)."""
+    W, H = tamano_imagen; A, B, C, D = [np.array([p[0] - W / 2, p[1] - H / 2, 1.0]) for p in esquinas_px]
+    m1, m2, m3, m4 = A, B, D, C                                   # m1 —lado1→ m2 ; m1 —lado2→ m3 ; m4 opuesta a m1
+    k2 = np.dot(np.cross(m1, m4), m3) / np.dot(np.cross(m2, m4), m3); k3 = np.dot(np.cross(m1, m4), m2) / np.dot(np.cross(m3, m4), m2)
+    n2, n3 = k2 * m2 - m1, k3 * m3 - m1
+    if abs(n2[2]) < 1e-9 or abs(n3[2]) < 1e-9:                    # sin perspectiva apreciable en algún lado
+        return float(np.hypot(n2[0], n2[1]) / np.hypot(n3[0], n3[1])), None
+    f2 = -(n2[0] * n3[0] + n2[1] * n3[1]) / (n2[2] * n3[2])
+    if f2 <= 0: raise ValueError("las esquinas señaladas no corresponden a un rectángulo visto por una cámara sin recortar")
+    r2 = (n2[0] ** 2 + n2[1] ** 2 + f2 * n2[2] ** 2) / (n3[0] ** 2 + n3[1] ** 2 + f2 * n3[2] ** 2)
+    return float(np.sqrt(r2)), float(np.sqrt(f2))
+
+
+def lado_por_charnela(esquinas_px, tamano_imagen, largo_conocido_m, margen_largo_m=0.0, ruido_px=1.0, n=300, semilla=0):
+    """El otro lado de una cara rectangular, conocido el largo de la arista que comparte con una cara ya medida. Con su margen."""
+    r, f = proporcion_de_rectangulo(esquinas_px, tamano_imagen); P = np.asarray(esquinas_px, float); rng = np.random.default_rng(semilla); S = []
+    for _ in range(n):
+        try: rk, _ = proporcion_de_rectangulo(P + rng.normal(0, ruido_px, P.shape), tamano_imagen)
+        except ValueError: continue
+        S.append((largo_conocido_m + rng.uniform(-1, 1) * margen_largo_m) / rk)
+    if len(S) < n / 2: raise ValueError("con ese error al señalar, la mitad de las veces las esquinas no dan un rectángulo: la foto no sirve para esto")
+    return dict(valor_m=float(largo_conocido_m / r), min=float(np.percentile(S, 2.5)), max=float(np.percentile(S, 97.5)), focal_px=f)

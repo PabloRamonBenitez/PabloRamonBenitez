@@ -8,6 +8,8 @@ Qué sabe leer hoy de la carpeta:
     niveles) y medidas tomadas a escala sobre el dibujo. Todas las de un mismo plano comparten mecanismo: es un solo dibujo.
   - `textos.json` (lo que dicen los documentos: número de plantas…) → rangos de partida, marcados como supuesto.
   - `tablero_base.json` (piezas y reglas declaradas, cuando no hay representación).
+  - `abatimientos.json` (caras abatidas en fotos, con los bordes de otras piezas señalados) → medidas por geometría descriptiva, tomando
+    las esquinas conocidas del propio tablero (proceso/abatir.py).
 
 Lo que NO hace todavía: decidir solo qué pieza es cada cosa. Dónde cae cada pieza en un plano se declara en `planos.json`.
 Uso (desde producto/): python -m proceso.al_tablero casos/<proyecto>"""
@@ -141,7 +143,7 @@ def construir(carpeta):
     piezas, medidas, reglas, notas = {}, [], [], []
     base = _lee(carpeta, "tablero_base.json") or {}
     for p in base.get("piezas", []): piezas[p["id"]] = p
-    reglas += base.get("reglas", [])
+    reglas += base.get("reglas", []); medidas += base.get("medidas_declaradas", [])
     if os.path.exists(os.path.join(carpeta, "representacion.json")):
         d = desde_expediente(carpeta); medidas += d["medidas"]; reglas += d["reglas"]; notas += d["sin_trasladar"]
         for p in d["piezas"]: piezas.setdefault(p["id"], p)
@@ -150,7 +152,17 @@ def construir(carpeta):
         for p in d["piezas"]: piezas[p["id"]] = p
     medidas += desde_textos((_lee(carpeta, "textos.json") or {}).get("textos", []))
     medidas = [m for m in medidas if m["pieza"] in piezas]
-    return dict(formato=1, piezas=list(piezas.values()), medidas=medidas, reglas=reglas, sin_trasladar=notas)
+    T = dict(formato=1, piezas=list(piezas.values()), medidas=medidas, reglas=reglas, sin_trasladar=notas)
+    # abatimientos con marcas de otras piezas: necesitan el tablero ya resuelto (las esquinas conocidas salen de él), así que van en una segunda pasada
+    ab = [a for a in (_lee(carpeta, "abatimientos.json") or {}).get("abatimientos", []) if a.get("marcas") and a.get("cara_del_tablero")]
+    if ab:
+        from proceso.tablero import resolver
+        from proceso.abatir import medidas_para_el_tablero
+        E = resolver(T).informe()
+        for a in ab:
+            nuevas, nota = medidas_para_el_tablero(E, a["foto"], a["pieza"], a["cara_del_tablero"], a["referencia_px"], a["marcas"], a.get("error_al_senalar_px", 2.0))
+            T["medidas"] += [m for m in nuevas if m["pieza"] in piezas]; T.setdefault("notas_de_abatimiento", []).append(f"{a['foto']}: {nota}")
+    return T
 
 
 if __name__ == "__main__":

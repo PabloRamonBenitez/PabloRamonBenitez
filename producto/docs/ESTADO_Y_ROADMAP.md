@@ -1,77 +1,198 @@
-# Arquitectura, estado y roadmap (04/12/2026)
+# Estado y roadmap del producto (rehecho el 04/12/2026)
 
-Sustituye como guía de trabajo al apartado 7 de `ROADMAP.md` (que queda como historia). Detalle de cada parte: `PROCESO_BUSCAMINAS.md`, `SPEC_LECTURA_COMPLETA.md`, `INTERFAZ_BUSCAMINAS.md`, `../casos/PRUEBA.md`.
+Este documento reúne, en un solo sitio, **lo que ya habíamos hablado** y dónde estamos. Se rehízo a partir de:
 
-## 1. Arquitectura
+- **La conversación completa** (21/11 al 04/12) y las palabras de Pablo en ella.
+- **El roadmap anterior (v2, 01/12)**: `ROADMAP.md`; la versión original está en git, commit `5c7f610`.
+- **El diagrama anterior, el «Mapa del producto» (01/12)**: arquitectura, línea temporal de 9 pasos, servicios y reparto de modelos. Copia **sin cambios** en `docs/MAPA_PRODUCTO_01DIC.html` (ábrelo en el navegador) y publicado en https://claude.ai/artifact/LGRGJ1PLk8jDN3r1Bnszhw
+- **Lo hecho y lo que Pablo fue corrigiendo desde entonces**: `PROCESO_BUSCAMINAS.md`, `SPEC_LECTURA_COMPLETA.md`, `INTERFAZ_BUSCAMINAS.md`, `../casos/PRUEBA.md`.
 
-El producto: se dice el nombre de un edificio y sale un STL que se puede ver, comparar con las fotos, medir y corregir.
+## 1. El producto, con las palabras de Pablo
+
+**Qué es.** Se dice el nombre de un edificio y sale un **STL** que se ve, se compara con las fotos, se mide y se corrige señalando fotos. Vale para **cualquier** edificio: el Hotel Salut y el crematorio de Kyiv son solo ejemplos (27/11 y 02/12).
+
+**Lo que Pablo fue precisando, en orden:**
+
+| Cuándo | Qué dijo | Qué cambió |
+|---|---|---|
+| 21–22/11 | «La maqueta del proyecto construido». «Primero plantas, luego volumen». «Compruébalo todo lentamente» | El método de la semana del Salut |
+| 22/11 | **La matriz es «como un buscaminas»**: lo que no se sabe es incógnita y no para el trabajo; «acaba en un método exacto por probabilidades»: rangos que se cierran | Hoy se llama **el proceso del buscaminas** |
+| 27–28/11 | Dos referencias por medida; «eres el dueño de las holguras y de los planos» | La regla de las dos referencias |
+| 29/11 | «El MVP no tenía la IA necesaria y el algoritmo entrenado» | Modelo entrenado de fachadas (SegFormer) |
+| 01/12 | **«El producto es el STL, no el agente.»** El agente que él piensa es el de **búsqueda de imágenes** | Un solo agente (buscador). Planos y volumen son una pieza del sistema |
+| 02/12 | «Que el programa **entienda de matemáticas** y reconozca formas»; la escala sale de **cualquier objeto reconocible** (personas, coches) | Catálogo de formas; escala con objetos de tamaño conocido |
+| 03/12 | «Tienes que coger **TODA la información de cada foto**»; «esto tiene que ser un **proceso**, no una acción» | Lectura completa de cada fuente; el ciclo del buscaminas |
+| 03/12 | «No le pidas a la persona que entienda tu nomenclatura»; lo que falta, **dibujado** | La interfaz del proceso: el modelo es el tablero, preguntas visuales |
+| 03/12 | «Me da miedo que se centre en dos ejemplos»: un método **para cualquier edificio** | Edificios de prueba fijados antes de construir (`casos/PRUEBA.md`) |
+
+**Reglas que siguen vigentes:** anotar, no corregir el modelo sin permiso; no regenerar todo; lo que no se sabe es incógnita y no frena; las zonas tienen que coincidir entre ellas; «como si trabajases para mí, no al revés».
+
+## 2. El diagrama que ya teníamos, y cómo se lee
+
+Es el «Mapa del producto» del 01/12. Se lee de izquierda a derecha y está hecho para que cada caja diga **qué es, de qué color está y con quién habla**:
 
 ```
- BUSCADOR ──► FUENTES ──► LEER ENTERA ──► SITUAR ──► EMPAREJAR ──► RANGOS ──► MODELO ──► STL
- (fotos,      (fotos,     (inventario:    (escala,   (lo mismo      (cada      (formas     y planos
- satélite,    satélite,   rectas, arcos,  cámara)    visto en dos   medida     matemá-
- documentos)  dibujos,    sombras,                   fuentes)       se cierra) ticas)
-     ▲        documentos) objetos de escala)                           │
-     │                                                                 ▼
-     └──────── SIGUIENTE JUGADA ◄──────── PROPAGAR (reglas) ◄──── MINAS / INCÓGNITAS
-                    │
-                    ▼
-               LA PERSONA (pantalla): ve el modelo pintado, confirma parejas, decide en las minas, sube fotos
+ TÚ ──nombre──►  AGENTE DE BÚSQUEDA (azul) ◄─responden─  FUENTES QUE CONSULTA
+                 1 identifica edificio y época           Wikidata, Nominatim,
+                 2 recoge fotos, planos, textos          Commons, PastVu, Flickr,
+                 3 filtra y clasifica                    SerpAPI, Wikipedia,
+                 4 comprueba que es del edificio         Prozorro, bandeja manual
+                 5 elige 30–50                                   
+                      │ evidencias                  ┌─ MEDIDOR ENTRENADO ─ ventanas y paso entre plantas
+                      ▼                             │
+                 ┌──────────────┐  ◄───────────────┼─ PLANOS Y VOLUMEN ─ medidas → planos → STL
+                 │  EXPEDIENTE  │  (centro: todo    │
+                 │ del edificio │   lee y escribe   └─ COMPROBADOR ─ dos referencias por medida
+                 └──────────────┘   aquí)
+                      ▲ qué zona no tiene foto (trazos: el buscador se guía por los huecos)
+                      │ lo que ves / lo que corriges
+                 PANTALLA ◄──── TÚ: ves el STL junto a las fotos, mides, señalas
 ```
 
-Todo lee y escribe el **expediente** del edificio (una carpeta de datos). El ciclo no para mientras quede algo por saber.
+**Cómo leerlo, en cuatro frases:**
+1. El **agente de búsqueda** (único agente) recibe el nombre y trae fotos, planos y medidas de las fuentes.
+2. Todo lo que encuentra y todo lo que se mide se guarda en el **expediente del edificio**, que es el centro: ninguna pieza habla con otra, todas leen y escriben ahí.
+3. Tres piezas trabajan sobre el expediente: el **medidor entrenado** (mide en fotos), **planos y volumen** (construye el STL) y el **comprobador** (exige dos referencias).
+4. La **pantalla** enseña el STL con las fotos y devuelve al expediente lo que tú señalas. La línea a trazos es el cambio clave: el buscador deja de buscar «ángulos» en abstracto y busca **la zona que aún no tiene foto**.
 
-## 2. Estado de cada pieza
+**Estado de cada caja: el 01/12 y hoy**
 
-| Pieza | Estado | Dónde |
+| Caja | 01/12 | Hoy (04/12) |
 |---|---|---|
-| Expediente y comprobador (dos referencias) | Hecho | `expediente/` |
-| Medidas como rangos, minas anotadas | Hecho. Falta el margen propio de cada lectura | `expediente/rangos.py` |
-| Buscador de fotos y documentos | Hecho, pero no recibe órdenes del tablero | `curador/` |
-| Leer entera una vista de satélite | A medias: arcos, anillos, rectas, ejes. Faltan sombras, coches, simetrías, quitar ruido | `proceso/inventario_planta.py` |
-| Leer entera una foto desde el suelo | Sin empezar | — |
-| Situar fotos | Hecho en escenas sintéticas. Con una foto real falló (gran angular sin verticales) | `proceso/situar_foto.py` |
-| Emparejar entre fuentes | Sin empezar | — |
-| Reglas que propagan | Sin empezar | — |
-| El ciclo con su diario y la siguiente jugada | Sin empezar | — |
-| Modelo con formas matemáticas | Hecho: prismas, cilindros, láminas, troncos entre arcos, catálogo que reconoce 8 formas | `representador/` |
-| Escala con objetos de tamaño conocido | Hecho como catálogo y en la pantalla. No detecta los objetos solo | `expediente/escala.py` |
-| Pantalla | A medias: modelo pintado por estado, lectura dibujada sobre la foto, subir fotos, medir. Falta la interfaz del proceso (confirmar parejas, minas, diario) | `pantalla/` |
-| Modelo entrenado (ventanas y fachadas) | Parado. Sirve para una medida del Salut | `modelos/`, `medir_fachada.py` |
-| Prueba con edificios que no se han mirado | Fijados cuatro. Sin pasar | `casos/PRUEBA.md` |
+| Agente de búsqueda, pasos 1–3 | hecho | hecho |
+| Agente, paso 4 (¿es del edificio?) y 5 (elegir 30–50) | a medias | a medias; **no recibe órdenes del tablero** |
+| Fuentes | hecho | hecho; añadidas ortofoto (Esri, Bing) y la web de geometría de las conchas |
+| **Expediente** (centro) | **no existía** | **hecho**: carpeta por edificio, formato v1, Salut y crematorio |
+| Medidor entrenado | hecho (1 de 40 medidas) | parado; sirve para una medida del Salut |
+| **Planos y volumen** | solo Salut, a mano | **parte**: el volumen se construye **desde el expediente**, con formas matemáticas. Salut: coincide 0,775 con el modelo verificado (bloque extruido: 0,355). Crematorio: tosco, no se parece aún |
+| **Comprobador** | solo Salut | **hecho y genérico**: 35 de 40 con dos referencias; 12 decisiones cerradas; regresiones 10 de 12; **medidas como rangos con minas** |
+| **Pantalla** | visor + medir | **a medias**: zonas, fotos, marcas, modelo 3D pintado por estado, **lectura del programa dibujada sobre la foto**, subir fotos a mano, escala con objetos. **Falta la interfaz del proceso** (parejas, minas, diario) |
+| *(nuevo)* Leer entera una foto | — | **a medias**: vista desde arriba sí (anillos, rectas, ejes); desde el suelo no |
+| *(nuevo)* Situar una foto | — | **a medias**: funciona en escenas sintéticas; **el único intento real falló** |
+| *(nuevo)* Emparejar entre fuentes, propagar, ciclo | — | **no existe** |
 
-Edificios de desarrollo: Salut (35 de 40 medidas con dos referencias; desde su expediente el volumen coincide 0,775 con el modelo hecho a mano) y crematorio (13 medidas, 1 con dos referencias; el 3D aún no se parece al edificio).
+## 3. La línea temporal del usuario (9 pasos) y dónde está cada uno
 
-**Dónde estamos:** las piezas sueltas existen; **falta el lazo que las une** (emparejar, propagar, ciclo). Hoy lo que el programa lee solo llega al modelo si lo paso yo a mano.
+La del mapa del 01/12, con su estado hoy:
 
-## 3. Roadmap
+| # | Quién | Paso | Hoy |
+|---|---|---|---|
+| 1 | Tú | Escribes el nombre del edificio (y la versión) | Sí, a mano en el expediente |
+| 2 | Agente | Busca y te enseña 30–50 fotos, planos y medidas | A medias (funciona; falta medir fotos ajenas) |
+| 3 | Tú | Aceptas, rechazas y añades las tuyas | **A medias: ya puedes subir fotos** a la pantalla (no hay aceptar/rechazar) |
+| 4 | Sistema | Propone «el juego» del edificio y lo divide en zonas | No existe (las zonas del Salut se importaron; el crematorio tiene 3 partes) |
+| 5 | Sistema | Mide en las fotos y dibuja plantas, secciones y alzados | A medias: lee la vista de satélite sola; el resto a mano |
+| 6 | Sistema | Levanta el volumen y genera el STL | **A medias: lo construye desde el expediente** (representación escrita por mí) |
+| 7 | Tú | Comparas el modelo con las fotos y señalas lo que no cuadra | A medias: foto y modelo, marcar y medir; **«desde el mismo punto» solo en 1 foto del Salut** |
+| 8 | Sistema | Corrige, comprueba todo otra vez, te avisa una sola vez | A medias: comprueba y caduca; **no se corrige solo** |
+| 9 | Tú | Mides y descargas | A medias: STL y medir sí; planos no |
 
-Cada etapa termina con un número o una prueba, no con una opinión.
+**Lo que cambia con el buscaminas:** los pasos 4 a 8 dejan de ser una cadena que se recorre una vez y pasan a ser **un ciclo** que se repite solo cada vez que entra una fuente nueva (`PROCESO_BUSCAMINAS.md`).
 
-| # | Etapa | Terminada cuando |
+## 4. El método de la semana del Salut (11 fases) y sus fallos, con su estado
+
+| Fase | Qué se hace | Estado en el producto |
 |---|---|---|
-| A | **Cerrar el lazo en pequeño.** Emparejar un elemento entre dos fuentes y que su medida pase sola a tener dos referencias. `fisicos.json`, regla «mismo elemento», margen propio por lectura | En escena sintética y en un caso real, una medida pasa de una a dos referencias sin intervención |
-| B | **Situar fotos reales.** Elegir por foto el método que le sirve (verticales, puntos de fuga, anillo) y descartar pronto las que no valen. Corregir la deformación de lente si hace falta | Tres fotos reales situadas con error conocido; las que no valen, descartadas con su motivo |
-| C | **Leer entera una foto desde el suelo.** Rectas y puntos de fuga, elipses, siluetas, personas y vehículos con un detector ya entrenado | Inventario de las fotos de los dos edificios de desarrollo, con su tasa de falsos |
-| D | **Completar la lectura desde arriba.** Sombras (alturas), coches (escala), simetrías, quitar ruido por coherencia | La carretera del crematorio deja de salir como anillo; una altura medida por sombra |
-| E | **Propagar y ciclo.** Reglas (centros comunes, juntas, simetrías, normas de la época), diario, disparo automático al entrar una fuente | Se añade una foto y el diario cuenta solo qué cambió |
-| F | **Siguiente jugada y buscador dirigido.** El tablero le dice al buscador qué zona falta y desde dónde | El buscador trae una foto pedida por el tablero y esa foto cierra una medida |
-| G | **La interfaz del proceso.** «¿Es lo mismo?», decidir en una mina, diario, corregir el inventario, petición dibujada | Pablo cierra una mina y confirma una pareja sin leer un código |
-| H | **Del rango al modelo sin manos.** El proceso propone las piezas y sus formas a partir de lo emparejado (hoy la representación la escribo yo) | El modelo del crematorio se regenera solo al cerrarse una medida |
-| I | **Prueba a ciegas.** Código congelado, los cuatro edificios de prueba una sola vez | Informe con aciertos, errores frente a medidas publicadas y preguntas que hubo que hacer |
+| 0 Identificar | Edificio, versión, época | Edificio y versión en el expediente |
+| 1 Reunir evidencias | Fotos, satélite, planos, documentos | Buscador; ortofoto; documentos (Prozorro, web) |
+| 2 Entender la composición | El «juego» del edificio | **Sin hacer** (lo escribo yo en `representacion.json`) |
+| 3 Zonas y juntas | Zonas con nombre y juntas | Salut importado; crematorio: 3 partes |
+| 4 Planimetría antes que volumen | Plantas, secciones, alzados, cuadro de cotas | Cuadro de cotas sí; planos del Salut a mano |
+| 5 Pasadas | Comparar cada zona con **todas** sus fotos | Matriz viva (Salut) |
+| 6 Dudas | Aislar, hipótesis dibujadas | **Parcial**: el modelo pintado; sin cola de dudas |
+| 7 Medidas firmes | No se pisan | **Hecho**: regla de dos referencias, rangos, decisiones cerradas |
+| 8 Volumen | Solo lo comprobado | **Hecho**: pieza con supuestos marcados en rojo |
+| 9 Revisión absoluta | Dos referencias por medida | Hecho (Salut 35 de 40) |
+| 10 Salidas | STL, planos | STL sí; planos no |
 
-Orden: A → B → C → D → E → F, con G en paralelo desde A (cada capacidad nueva entra en la pantalla en cuanto existe) y H tras E. La I es la última.
+| Fallo de la semana | Remedio previsto | Estado |
+|---|---|---|
+| Reaparecían errores ya corregidos | Decisiones cerradas como comprobaciones | **Hecho** (12 decisiones; regresiones 10 de 12) |
+| Se miraba solo la última foto | La zona abre todas sus fotos | **Hecho** (matriz del Salut) |
+| La matriz no se mantenía | Caduca sola | **Hecho** |
+| Se pisaban datos firmes | Jerarquía de evidencias | **Hecho** (regla estricta, rangos) |
+| Se corregía en vez de anotar | Minas anotadas | **Hecho** en rangos; falta el «antes y después» en bloque |
+| La memoria se perdía | Todo en el expediente | **Hecho** |
+| Dudas solo con texto | Zona marcada y opciones dibujadas | **Parcial** |
+| Se preguntaba lo que no tocaba | El sistema decide lo técnico | Regla vigente |
+| Láminas antiguas reenviadas | Solo lo generado del estado actual | Sin hacer |
+| Regenerar todo | Rehacer solo lo que depende | Sin hacer |
+| Cámaras a ojo | Proporciones y puntos fijos | **Parcial** (situar fotos) |
+| Cosas inventadas | Tres niveles: comprobado, supuesto autorizado, inventado | **Parcial** (verde, ámbar, rojo en la pantalla) |
+| Confusión de sitios | Un solo sitio | **Parcial** (la pantalla) |
 
-## 4. Lo siguiente (etapa A, y el principio de B)
+## 5. El roadmap anterior (v2, 01/12) y cómo acabó cada paso
 
-1. `fisicos.json` y la regla «mismo elemento en dos fuentes», con su prueba sintética.
-2. Margen propio de cada lectura (píxeles, escala, objeto de escala), para que los rangos sean de verdad.
-3. Caso real: situar la foto frontal y la lateral de 2013 del crematorio (lente normal, verticales del portón) y emparejar con la vista de satélite.
-4. En la pantalla: la primera pregunta «¿Es lo mismo?».
+| # | Paso | Terminó con |
+|---|---|---|
+| 0 | Orden del repositorio | **Hecho** (`producto/` ordenado, sin borrar) |
+| 1 | Expediente + comprobador genérico | **Hecho**: 39 de 40 con la regla anterior; con la **regla estricta que Pablo aprobó, 35 de 40** |
+| 2 | Matriz viva | **Hecho**: reproduce las 1.015 celdas; con el modelo de hoy caducan 56 |
+| 3 | Tablero mínimo | **Hecho con límites** |
+| 4 | Prueba de regresiones | **Hecho: 10 de 12** (no detecta la banda 9,45 ni la pirámide de la visera) |
+| 5 | Representador: torre del Salut desde su expediente | **Hecho: 0,775** (objetivo: más de 0,36). Con la planta del modelo verificado; la torre sola: 0,697 |
+| 6 | Segundo edificio de punta a punta (crematorio) | **Primera pasada, no terminada**: 13 medidas (1 con dos referencias, 10 con una, 2 supuestas); el 3D no se parece; planta medida en ortofoto, no por Pablo |
+| 7 | Edificio a ciegas con medidas publicadas | **Pendiente**: ahora son **cuatro** (Instituto de Kyiv, Torres Blancas, Narkomfin, Casa de las Flores), fijados |
+| 8 | Opcionales (planos, GPU, fabricación) | Pendiente |
 
-## 5. Riesgos
+Además, desde el 01/12: la **visera del Salut se midió y se cambió a 12,23 m** en `maqueta_salut/cotas.py` y se regeneraron todos los STL; en el Salut el proceso de rangos encontró **una mina nueva** (radio del tambor).
 
-- **Situar fotos reales es lo más frágil.** El único intento real falló. Si no se resuelve en la etapa B, el proceso depende de que la persona marque verticales o parejas a mano, y habría que decirlo así.
-- **Afinar para dos edificios.** Lo controla la prueba a ciegas de la etapa I.
-- **Formas complejas.** Las conchas del crematorio siguen sin parecerse; el paso H decide si el modelo sale solo o con ayuda de una persona.
-- **Dos sesiones en la misma rama** (esta y la de la maqueta del Salut): cada una toca su carpeta; hay que traer los cambios antes de subir.
+## 6. Lo que se añadió después: el proceso del buscaminas
+
+El roadmap v2 llegaba hasta «un segundo edificio». Lo que Pablo pidió después lo convierte en un **proceso que no para**, y es lo que falta para que el paso 6 sea un producto y no un caso hecho a mano. Hoy lo que el programa lee solo llega al modelo si lo paso yo a mano.
+
+**El ciclo** (`PROCESO_BUSCAMINAS.md`): leer entera cada fuente → situarla → emparejar sus elementos con los del edificio → cruzar rangos (abrir casillas) → propagar por las reglas (mismo elemento, centros comunes, juntas, simetrías, normas de la época) → caducar lo que cambió → elegir la siguiente jugada → anotar en el diario. Se dispara con cada fuente nueva.
+
+**La siguiente jugada**, de barata a cara: usar lo ya leído → leer una fuente que se tiene → el buscador trae la foto que falta → pedírsela a Pablo, **dibujada**, solo si lo demás no da nada.
+
+### Roadmap actual (etapas A–I)
+
+Cada etapa termina con una prueba, no con una opinión.
+
+| | Etapa | Terminada cuando | Estado |
+|---|---|---|---|
+| — | **Paso 0 del proceso**: edificios de desarrollo y de prueba fijados; prueba contra nombres de edificios en el código | Fijado; la prueba pasa | **Hecho** |
+| — | **Medidas como rangos** | Salut: 34 cerradas, 5 abiertas, 1 mina | **Hecho** (falta el margen propio de cada lectura) |
+| — | **Leer entera la vista de satélite** (primera parte) | Anillos, rectas, ejes en el expediente y en la pantalla | **Hecho** (faltan sombras, coches, simetrías, quitar ruido) |
+| A | **Cerrar el lazo en pequeño**: emparejar un elemento entre dos fuentes y que su medida pase **sola** a dos referencias | En escena sintética y en un caso real, sin intervención | **Siguiente** |
+| B | **Situar fotos reales** (elegir el método de cada foto; descartar pronto las que no valen) | Tres fotos reales situadas con error conocido | A medias (falló el primer intento; sintético sí) |
+| C | **Leer entera una foto desde el suelo** (personas y coches incluidos) | Inventario de los dos edificios, con su tasa de falsos | Sin empezar |
+| D | **Completar la lectura desde arriba** (sombras, coches, simetrías, ruido) | La carretera deja de salir como anillo; una altura por sombra | Sin empezar |
+| E | **Propagar y ciclo con diario** | Añado una foto y el diario cuenta solo qué cambió | Sin empezar |
+| F | **Buscador dirigido por el tablero** | Trae una foto pedida y esa foto cierra una medida | Sin empezar |
+| G | **La interfaz del proceso** («¿es lo mismo?», decidir una mina, diario, corregir el inventario, petición dibujada) | Pablo cierra una mina y confirma una pareja sin leer un código | Especificada; parte construida |
+| H | **Del rango al modelo sin manos** (hoy la representación la escribo yo) | El modelo se regenera solo al cerrarse una medida | Sin empezar |
+| I | **Prueba a ciegas** (= el paso 7 de antes): código congelado, los cuatro edificios una sola vez | Informe con aciertos, errores frente a medidas publicadas y preguntas hechas | Al final |
+
+Orden: A → B → C → D → E → F; la G en paralelo desde la A (cada capacidad entra en la pantalla en cuanto existe); la H tras la E; la I la última.
+
+## 7. Por dónde vamos, sin maquillar
+
+**Funciona:** el expediente y su comprobador; las medidas como rangos; el volumen del Salut desde su expediente (0,775); la lectura de una vista de satélite; el catálogo de formas matemáticas (8 formas reconocidas con ruido); la pantalla con el modelo pintado, la lectura sobre la foto y la subida de fotos; 62 pruebas automáticas.
+
+**No funciona todavía:**
+- **El lazo está sin cerrar:** emparejar, propagar y el ciclo no existen.
+- **Situar una foto real falló** (gran angular sin verticales): la altura de las salas salía entre 9 y 18 m.
+- **El crematorio no se parece:** las salas son conchas de cono y el modelo son troncos macizos; faltan aletas, marco y portón.
+- **El modelo entrenado** (fachadas) está parado y solo mide una medida del Salut; no sirve en el crematorio (no hay ventanas ni plantas).
+- **El buscador** no recibe órdenes del tablero.
+- **Nada se ha probado con un edificio que no se haya mirado.**
+
+## 8. Lo siguiente
+
+1. **Etapa A**: guardar los elementos reales del edificio (`fisicos.json`) y la regla «mismo elemento en dos fuentes»; **margen propio de cada lectura** (píxeles, escala, objeto de escala).
+2. **Caso real**: situar las fotos del crematorio de lente normal (la frontal con personas y la lateral de 2013, con las verticales del portón) y emparejar el anillo de la vista de satélite con ellas.
+3. **Pantalla**: la primera pregunta «¿es lo mismo?».
+4. Solo después, rehacer las salas con sus arcos y aletas reales.
+
+## 9. Qué modelo usar (sin cambios, del `ROADMAP.md` §9)
+
+Comprobar con código; empezar por el barato y subir solo si la prueba falla dos veces; Fable solo para decidir y desatascar; Haiku para lo que se repite por foto. Código y pruebas: Sonnet. Diseño del formato y del proceso: Opus. El gasto real de cada paso sigue **sin medirse**.
+
+## 10. Riesgos y decisiones de Pablo pendientes
+
+- **Situar fotos reales** es lo más frágil: si la etapa B no sale, el proceso dependerá de que Pablo marque verticales o parejas a mano, y habría que decirlo así.
+- **Afinar para dos edificios**: lo controla la etapa I; Pablo puede cambiar los edificios de prueba **antes** de congelar el código.
+- **Formas complejas**: la etapa H decide si el modelo sale solo o con ayuda de una persona.
+- **Dos sesiones en la misma rama** (esta y la de la maqueta del Salut): traer los cambios antes de subir.
+- **Pendiente de aprobar por Pablo**: `SPEC_LECTURA_COMPLETA.md`, `PROCESO_BUSCAMINAS.md`, `INTERFAZ_BUSCAMINAS.md` y la lista de edificios de prueba (`casos/PRUEBA.md`).

@@ -498,6 +498,21 @@ Primera aplicación al tercer edificio de desarrollo, con tres resultados que af
 Con esto el tercer edificio pasa de no poder dibujar planta ni sección a dibujarlas para dos de sus tres piezas (en discontinua). Falta
 la torre: su cubierta se ve en el satélite y sus lados no están medidos.
 
+### 14.6 Cinco piezas de método añadidas (noche del 04/12/2026)
+
+Detalle y resultados en `COLA_DE_TRABAJO.md`. Todas probadas con edificio inventado y pasadas por los tres de desarrollo.
+
+| Pieza | Regla general |
+|---|---|
+| Épocas | El proyecto declara su época y cada medida la suya. Una medida de otra época se adopta si no había nada (y no cierra), apoya si coincide, o se anota como cambio si no coincide. Nunca es una mina |
+| Relaciones comprobadas | Una relación declarada pasa a comprobada, desmentida o compatible cuando todas sus variables tienen medida propia. Solo una comprobada puede cerrar datos; una desmentida deja de propagar |
+| Mismo plano | Solo se mide por abatimiento lo que está en el plano de la cara abatida. Si no se sabe, lo medido es un supuesto. Un cuerpo redondo nunca |
+| Foto recortada | Las tres direcciones de una caja dan el eje de la cámara: se detecta el recorte y se corrige la medida. Sin verticales señaladas, se dice que no se ha comprobado |
+| Trazos | Continua solo para lo confirmado por dos fuentes de la época del proyecto. El origen de medidas y lo de otra época tienen trazo propio |
+
+Requisitos que cambian de estado: F31 (medida con fuente, método **y época**) y F35 (relaciones probadas) pasan a parcial avanzado; F32
+(cierre por mecanismos independientes) queda hecho en el tablero.
+
 ---
 
 ## 16. Mapa de documentos

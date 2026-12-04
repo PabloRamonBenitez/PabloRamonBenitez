@@ -16,7 +16,7 @@
        0.0
       ]
      ],
-     "trazo": "continua",
+     "trazo": "convenio",
      "depende_de": [
       "y"
      ],
@@ -35,7 +35,7 @@
        11.5
       ]
      ],
-     "trazo": "discontinua",
+     "trazo": "otra_epoca",
      "depende_de": [
       "y",
       "D"
@@ -278,7 +278,7 @@
        9.5
       ]
      ],
-     "trazo": "discontinua",
+     "trazo": "otra_epoca",
      "depende_de": [
       "x",
       "W",
@@ -716,7 +716,7 @@
        11.5
       ]
      ],
-     "trazo": "continua",
+     "trazo": "convenio",
      "depende_de": [
       "y"
      ],
@@ -735,7 +735,7 @@
        11.5
       ]
      ],
-     "trazo": "discontinua",
+     "trazo": "otra_epoca",
      "depende_de": [
       "y",
       "D"
@@ -939,7 +939,7 @@
        15.691
       ]
      ],
-     "trazo": "discontinua",
+     "trazo": "otra_epoca",
      "depende_de": [
       "y",
       "W",

@@ -9,10 +9,18 @@ los tres edificios de desarrollo sin tocar el código entre uno y otro → todas
 | 2 | Relaciones comprobadas, no declaradas: el tablero confirma o desmiente una relación cuando hay datos a los dos lados | **Hecho** | Cada relación declarada queda en uno de cuatro estados: comprobada (ya puede cerrar datos), desmentida (deja de propagar; no es una mina), compatible (cabe, pero con margen ancho) o sin comprobar. 3 pruebas nuevas. En los tres edificios aún no hay ninguna relación con medidas independientes a los dos lados: ninguna cambia de estado, y es correcto |
 | 3 | Qué piezas comparten plano, para proponer solo abatimientos válidos | **Hecho** | El tablero dice si la cara de una pieza está en el mismo plano que la de referencia: sí, no o no se sabe. Si no, no se propone ni se mide; si no se sabe, lo medido entra como supuesto («vale si está en el mismo plano»). Un cuerpo redondo nunca se mide así. 2 pruebas nuevas. En el tercer edificio ya no propone medir la torre sobre la fachada del bloque como si fuera seguro |
 | 4 | Detectar si una foto está recortada antes de usarla para proporciones | **Hecho** | Con las tres direcciones de una caja señaladas en la foto (ancho, fondo y vertical) se calcula por dónde pasaba el eje de la cámara: si no cae en el centro, la foto está recortada, y la medida se corrige con ese punto. Con la cámara inventada: el caso que daba 17,4 m en vez de 14 ahora da 14,0 (entre 13,6 y 14,6 con 1 píxel de error; entre 13,0 y 16,1 con 3). Sin aristas verticales señaladas no se puede comprobar, y el resultado lo dice. 2 pruebas nuevas. **Sin probar con fotos reales** |
-| 5 | Planos: distinguir en el dibujo lo que es convenio de lo que está confirmado | En curso | |
+| 5 | Planos: distinguir en el dibujo lo que es convenio de lo que está confirmado | **Hecho** | Dos trazos nuevos: gris de puntos y rayas para el origen de medidas (convenio) y naranja para lo que solo se conoce por fuentes de otra época. La línea continua queda solo para lo confirmado por dos fuentes independientes de la época del proyecto. 1 prueba nueva. En el tercer edificio ya no hay ninguna línea continua (antes salía una, que era el origen) |
 
 ## Decisiones que quedan para Pablo
 
 1. **¿De qué época es el alzado «propuesta» del tercer edificio?** No tiene fecha y lo he tomado como de la época del proyecto (1971). Si es una propuesta de reforma reciente, sus medidas no describen lo construido en 1971 y habría que marcarlo así. De eso depende si la diferencia de diámetro del disco (37,44 m en el alzado, 33–36 m hoy) es un cambio, un error del alzado o un error de la lectura de satélite.
 
-(se sigue rellenando)
+2. **El abatimiento y la detección de recortes necesitan puntos señalados en la foto** (esquinas de una cara, aristas verticales). Hoy los señalo yo. ¿Quieres que el siguiente paso sea que los señale el usuario en la pantalla, o intentar que el sistema los encuentre solo? Lo primero es más corto y seguro; lo segundo es lo que quita trabajo de verdad.
+3. **La mina del diámetro del disco del tercer edificio** (37,44 m en el alzado; 33–36 m en el satélite de hoy) sigue abierta. Hace falta una tercera fuente o tu criterio.
+4. **El buscador sigue sin ejecutar las peticiones del tablero.** Ya se generan con lado, altura de cámara, época y palabras; falta conectarlas. Es el siguiente punto natural del paso 4.
+
+## Lo que no se ha hecho esta noche
+
+- Nada de esto se ha probado con fotos reales, salvo el abatimiento de una fachada (resultado en `DOCUMENTACION_PRODUCTO.md`, 14.4).
+- La torre del tercer edificio sigue sin fondo: su cubierta se ve en el satélite y no está medida.
+- La pantalla no enseña todavía el tablero, los planos ni las peticiones (paso 5).

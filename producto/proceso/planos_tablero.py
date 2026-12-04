@@ -5,6 +5,8 @@ Reglas:
   - Cada línea de un plano la sitúa una coordenada (la coronación, su cota; un lado, su posición). Su trazo es el del peor estado entre
     las variables que la sitúan (R8):
         cerrada → continua · acotada → discontinua · supuesta → punteada.
+    Aparte: lo que es solo el origen de medidas (un convenio) se dibuja en gris de puntos y rayas, y lo que solo se conoce por fuentes de
+    otra época, en naranja: ninguna de las dos cosas es un dato confirmado de la época del proyecto.
   - Una pieza solo se dibuja en una vista si se conocen las variables de los dos ejes de esa vista. Si falta alguna, no se inventa: se
     apunta en «no se puede dibujar» con lo que falta.
   - Las formas están en un registro (FORMAS). Cada una dice, a partir de las variables de la pieza, qué contorno tiene en cada vista y
@@ -96,8 +98,10 @@ def dibujables(tablero, estado):
         for vista in EJES:
             if vista in segs:
                 for poli, deps in segs[vista]:
-                    peor = max(PEOR.get(vs[k]["estado"], 2) for k in deps)
-                    vistas[vista]["tramos"].append(dict(pieza=p["id"], nombre=p.get("nombre", p["id"]), puntos=[[round(a, 3), round(b, 3)] for a, b in poli], trazo=TRAZO[peor], depende_de=deps,
+                    peor = max(PEOR.get(vs[k]["estado"], 2) for k in deps); trazo = TRAZO[peor]
+                    if all(vs[k].get("mecanismos") == ["convenio"] for k in deps): trazo = "convenio"           # el origen: una definición, no un dato confirmado
+                    elif trazo == "discontinua" and any(vs[k].get("de_otra_epoca") for k in deps): trazo = "otra_epoca"
+                    vistas[vista]["tramos"].append(dict(pieza=p["id"], nombre=p.get("nombre", p["id"]), puntos=[[round(a, 3), round(b, 3)] for a, b in poli], trazo=trazo, depende_de=deps,
                                                         margen=round(max((vs[k]["max"] - vs[k]["min"]) / 2 for k in deps), 2)))
             else:
                 faltan = [NOMBRE.get(k, k) for k in necesita[vista] if k not in val]
@@ -133,12 +137,13 @@ def volumen(tablero, estado):
 
 def dibujar(planos, salida, titulo=""):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    ls = {"continua": "-", "discontinua": "--", "punteada": ":"}; nombres = {"planta": "Planta", "alzado": "Alzado", "seccion": "Sección transversal"}
+    ls = {"continua": "-", "discontinua": "--", "punteada": ":", "convenio": "-.", "otra_epoca": "--"}
+    color = {"convenio": "#8a8a8a", "otra_epoca": "#b06a00"}; nombres = {"planta": "Planta", "alzado": "Alzado", "seccion": "Sección transversal"}
     fig, axs = plt.subplots(1, 3, figsize=(19, 7.2))
     for ax, vista in zip(axs, ("planta", "alzado", "seccion")):
         D = planos["vistas"][vista]; hechas = set()
         for t in D["tramos"]:
-            P = np.array(t["puntos"]); ax.plot(P[:, 0], P[:, 1], ls[t["trazo"]], color="#16211f", lw=2.0 if t["trazo"] == "continua" else 1.4)
+            P = np.array(t["puntos"]); ax.plot(P[:, 0], P[:, 1], ls[t["trazo"]], color=color.get(t["trazo"], "#16211f"), lw=2.0 if t["trazo"] == "continua" else (1.0 if t["trazo"] == "convenio" else 1.4))
             if t["pieza"] not in hechas:
                 hechas.add(t["pieza"]); todos = np.vstack([np.array(q["puntos"]) for q in D["tramos"] if q["pieza"] == t["pieza"]]); c = (todos.min(0) + todos.max(0)) / 2
                 ax.text(c[0], c[1], t["nombre"], ha="center", va="center", fontsize=8.5, color="#1d5fa8", bbox=dict(boxstyle="round,pad=.15", fc="white", ec="none", alpha=.8))
@@ -151,7 +156,8 @@ def dibujar(planos, salida, titulo=""):
             ax.text(0.02, 0.02 if D["tramos"] else 0.5, txt, transform=ax.transAxes, fontsize=8, va="bottom" if D["tramos"] else "top", color="#b3372f",
                     bbox=dict(boxstyle="round,pad=.3", fc="white", ec="#b3372f", lw=.6, alpha=.9))
     fig.suptitle(titulo, fontsize=12)
-    fig.text(0.5, 0.015, "Línea continua: confirmado por dos fuentes independientes.   Discontinua: una sola fuente o margen ancho.   Punteada: supuesto.   "
+    fig.text(0.5, 0.015, "Continua: confirmado por dos fuentes independientes.   Discontinua: una sola fuente o margen ancho.   Punteada: supuesto.   "
+             "Gris de puntos y rayas: origen de medidas (convenio).   Naranja: solo se conoce por fuentes de otra época.   "
              + ("Aviso: " + "; ".join(planos["avisos"][:2]) if planos["avisos"] else ""), ha="center", fontsize=9)
     plt.tight_layout(rect=(0, .04, 1, .95)); plt.savefig(salida, dpi=100); plt.close(fig)
 
@@ -163,7 +169,7 @@ if __name__ == "__main__":
     P = dibujables(T, E); json.dump(P, open(os.path.join(carpeta, "planos_tablero.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if len(sys.argv) > 2: dibujar(P, sys.argv[2], "Planos sacados del tablero")
     for vista, D in P["vistas"].items():
-        c = {k: sum(t["trazo"] == k for t in D["tramos"]) for k in ("continua", "discontinua", "punteada")}
+        c = {k: sum(t["trazo"] == k for t in D["tramos"]) for k in ("continua", "discontinua", "punteada", "convenio", "otra_epoca") if any(t["trazo"] == k for t in D["tramos"])}
         print(f"{vista}: {len({t['pieza'] for t in D['tramos']})} piezas dibujadas {c}; no se puede: {[x['nombre'] for x in D['no_se_puede']]}")
     m, fuera = volumen(T, E)
     if m is not None and len(sys.argv) > 3: m.export(sys.argv[3])

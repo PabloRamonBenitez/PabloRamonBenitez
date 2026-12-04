@@ -66,7 +66,7 @@
     "inst5"
    ],
    "como": "ninguna cara conocida está en su plano",
-   "texto": "Torre (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Torre no está en ese plano. Por ahora solo daría proporciones."
+   "texto": "Torre (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Torre no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -85,8 +85,8 @@
     "inst4",
     "inst5"
    ],
-   "como": "abatiendo la cara de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
-   "texto": "Torre (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se podría sacar abatiendo la cara de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
+   "como": "abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
+   "texto": "Torre (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
   },
   {
    "tipo": "buscar",
@@ -139,8 +139,8 @@
     "inst",
     "inst2"
    ],
-   "como": "abatiendo la cara de Torre, si Bloque bajo está en su mismo plano (no se sabe)",
-   "texto": "Bloque bajo (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo la cara de Torre, si Bloque bajo está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
+   "como": "abatiendo la fachada de frente de Torre, si Bloque bajo está en su mismo plano (no se sabe)",
+   "texto": "Bloque bajo (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo la fachada de frente de Torre, si Bloque bajo está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
   },
   {
    "tipo": "leer",
@@ -159,8 +159,8 @@
     "inst3",
     "inst4"
    ],
-   "como": "abatiendo la cara de Torre, si Bloque bajo está en su mismo plano (no se sabe)",
-   "texto": "Bloque bajo (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se podría sacar abatiendo la cara de Torre, si Bloque bajo está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
+   "como": "abatiendo la fachada de frente de Torre, si Bloque bajo está en su mismo plano (no se sabe)",
+   "texto": "Bloque bajo (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se podría sacar abatiendo la fachada de frente de Torre, si Bloque bajo está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
   },
   {
    "tipo": "leer",
@@ -180,7 +180,7 @@
     "inst2"
    ],
    "como": "ninguna cara conocida está en su plano",
-   "texto": "Sala en forma de disco (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en ese plano. Por ahora solo daría proporciones."
+   "texto": "Sala en forma de disco (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -199,7 +199,7 @@
     "inst2"
    ],
    "como": "ninguna cara conocida está en su plano",
-   "texto": "Sala en forma de disco (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en ese plano. Por ahora solo daría proporciones."
+   "texto": "Sala en forma de disco (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -219,7 +219,7 @@
     "inst4"
    ],
    "como": "ninguna cara conocida está en su plano",
-   "texto": "Sala en forma de disco (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en ese plano. Por ahora solo daría proporciones."
+   "texto": "Sala en forma de disco (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -238,8 +238,8 @@
     "inst1",
     "inst5"
    ],
-   "como": "abatiendo la cara de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
-   "texto": "Torre (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo la cara de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
+   "como": "abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
+   "texto": "Torre (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
   },
   {
    "tipo": "leer",
@@ -257,8 +257,8 @@
     "inst4",
     "inst5"
    ],
-   "como": "abatiendo la cara de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
-   "texto": "Torre (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se podría sacar abatiendo la cara de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
+   "como": "abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
+   "texto": "Torre (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
   }
  ]
 }

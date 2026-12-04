@@ -61,3 +61,13 @@ def test_cada_lado_lleva_el_trazo_de_la_coordenada_que_lo_situa():
     T = dict(formato=1, piezas=[dict(id="p", nombre="P", forma="prisma")], medidas=M, reglas=[]); V = dibujables(T, resolver(T).informe())["vistas"]["alzado"]["tramos"]
     por = {tuple(t["depende_de"]): t["trazo"] for t in V}
     assert por[("zt",)] == "continua" and por[("z",)] == "continua" and por[("x",)] == "punteada" and por[("x", "W")] == "punteada"
+
+
+def test_el_origen_y_lo_de_otra_epoca_no_se_dibujan_como_confirmados():
+    M = [dict(_m("p", "x", 0, None, "origen_de_coordenadas", margen=0.0), convenio=True), dict(_m("p", "y", 0, None, "origen_de_coordenadas", margen=0.0), convenio=True),
+         _m("p", "W", 30, "plano", "cota_escrita"), _m("p", "W", 30.02, "foto", "abatimiento"),
+         dict(_m("p", "D", 12, "satelite", "escala_de_teselas"), epoca="hoy"), dict(_m("p", "D", 12.05, "foto_hoy", "objeto_de_escala"), epoca="hoy")]
+    T = dict(formato=1, epoca="1970", piezas=[dict(id="p", nombre="P", forma="prisma")], medidas=M, reglas=[]); V = dibujables(T, resolver(T).informe())["vistas"]["planta"]["tramos"]
+    por = {tuple(t["depende_de"]): t["trazo"] for t in V}
+    assert por[("x",)] == "convenio" and por[("y",)] == "convenio"                     # los dos lados que pasan por el origen
+    assert por[("x", "W")] == "continua" and por[("y", "D")] == "otra_epoca"           # el ancho, confirmado; el fondo, solo por fuentes de hoy

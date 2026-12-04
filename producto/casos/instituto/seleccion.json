@@ -5,21 +5,87 @@
    "vista": "aerea_oblicua",
    "autor": "fotógrafo de BACU (fotos actuales)",
    "motivo": "ve que platillo: el platillo descansa sobre el bloque bajo, volado a ambos lados; ve que bloque bajo y torre son paralelas; ve que torre: la torre está detrás del bloque bajo, separada de la calle; vista de bloque bajo para el alzado, primera vista; vista de bloque bajo para la planta, primera vista; vista de platillo para el alzado, primera vista; vista de platillo para la planta, primera vista; vista de torre para el alzado, primera vista; vista de torre para la planta, primera vista",
-   "hechos": 3
+   "hechos": 3,
+   "nuevos_hechos": [
+    "platillo: el platillo descansa sobre el bloque bajo, volado a ambos lados",
+    "bloque bajo y torre son paralelas",
+    "torre: la torre está detrás del bloque bajo, separada de la calle"
+   ],
+   "nuevas_casillas": [
+    [
+     "bloque_bajo",
+     "alzado"
+    ],
+    [
+     "bloque_bajo",
+     "planta"
+    ],
+    [
+     "platillo",
+     "alzado"
+    ],
+    [
+     "platillo",
+     "planta"
+    ],
+    [
+     "torre",
+     "alzado"
+    ],
+    [
+     "torre",
+     "planta"
+    ]
+   ]
   },
   {
    "id": "inst7",
    "vista": "maqueta",
    "autor": "archivo (fotos y maqueta de época)",
    "motivo": "ve que platillo: el platillo descansa sobre el bloque bajo, volado a ambos lados; ve que bloque bajo y torre son paralelas; ve que torre: la torre está detrás del bloque bajo, separada de la calle; vista de bloque bajo para el alzado; vista de bloque bajo para la planta; vista de platillo para el alzado; vista de platillo para la planta; vista de torre para el alzado; vista de torre para la planta",
-   "hechos": 3
+   "hechos": 3,
+   "nuevos_hechos": [
+    "platillo: el platillo descansa sobre el bloque bajo, volado a ambos lados",
+    "bloque bajo y torre son paralelas",
+    "torre: la torre está detrás del bloque bajo, separada de la calle"
+   ],
+   "nuevas_casillas": [
+    [
+     "bloque_bajo",
+     "alzado"
+    ],
+    [
+     "bloque_bajo",
+     "planta"
+    ],
+    [
+     "platillo",
+     "alzado"
+    ],
+    [
+     "platillo",
+     "planta"
+    ],
+    [
+     "torre",
+     "alzado"
+    ],
+    [
+     "torre",
+     "planta"
+    ]
+   ]
   },
   {
    "id": "inst2",
    "vista": "suelo",
    "autor": "fotógrafo de BACU (fotos actuales)",
    "motivo": "ve que platillo: el platillo es redondo en planta (cuerpo de revolución)",
-   "hechos": 2
+   "hechos": 2,
+   "nuevos_hechos": [
+    "platillo: el platillo es redondo en planta (cuerpo de revolución)"
+   ],
+   "nuevas_casillas": []
   }
  ],
  "tabla": [

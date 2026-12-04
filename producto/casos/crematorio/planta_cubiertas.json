@@ -691,7 +691,13 @@
      13.83
     ]
    ],
-   "area_m2": 84.2
+   "area_m2": 84.2,
+   "parte": "centro",
+   "fuentes": [
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1"
+   ]
   },
   {
    "id": "anillo1",
@@ -1287,7 +1293,15 @@
      8.7
     ]
    ],
-   "area_m2": 247.1
+   "area_m2": 247.1,
+   "parte": "plataforma",
+   "fuentes": [
+    "1909899375c199",
+    "a37b6c82662557",
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1"
+   ]
   },
   {
    "id": "anillo2",
@@ -1883,7 +1897,15 @@
      8.7
     ]
    ],
-   "area_m2": 321.7
+   "area_m2": 321.7,
+   "parte": "plataforma",
+   "fuentes": [
+    "1909899375c199",
+    "a37b6c82662557",
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1"
+   ]
   },
   {
    "id": "anillo3",
@@ -2479,7 +2501,15 @@
      8.7
     ]
    ],
-   "area_m2": 1501.5
+   "area_m2": 1501.5,
+   "parte": "plataforma",
+   "fuentes": [
+    "1909899375c199",
+    "a37b6c82662557",
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1"
+   ]
   },
   {
    "id": "anillo4",
@@ -3075,7 +3105,15 @@
      8.7
     ]
    ],
-   "area_m2": 1606.1
+   "area_m2": 1606.1,
+   "parte": "plataforma",
+   "fuentes": [
+    "1909899375c199",
+    "a37b6c82662557",
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1"
+   ]
   },
   {
    "id": "sala_sur",
@@ -3167,7 +3205,15 @@
      2.61
     ]
    ],
-   "area_m2": 374.0
+   "area_m2": 374.0,
+   "parte": "sala_sur",
+   "fuentes": [
+    "1909899375c199",
+    "a37b6c82662557",
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1"
+   ]
   },
   {
    "id": "sala_sur_arista",
@@ -3210,6 +3256,14 @@
      8.62,
      -7.55
     ]
+   ],
+   "parte": "sala_sur",
+   "fuentes": [
+    "1909899375c199",
+    "a37b6c82662557",
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1"
    ]
   },
   {
@@ -3510,7 +3564,15 @@
      27.44
     ]
    ],
-   "area_m2": 135.5
+   "area_m2": 135.5,
+   "parte": "sala_norte",
+   "fuentes": [
+    "1909899375c199",
+    "a37b6c82662557",
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1"
+   ]
   },
   {
    "id": "sala_norte_contorno",
@@ -3810,7 +3872,16 @@
      27.76
     ]
    ],
-   "area_m2": 291.0
+   "area_m2": 291.0,
+   "sustituido_por": "sala_norte_por_simetria",
+   "parte": "sala_norte",
+   "fuentes": [
+    "1909899375c199",
+    "a37b6c82662557",
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1"
+   ]
   },
   {
    "id": "muro_sur",
@@ -3837,6 +3908,14 @@
      11.93,
      -11.99
     ]
+   ],
+   "parte": "plataforma",
+   "fuentes": [
+    "1909899375c199",
+    "a37b6c82662557",
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1"
    ]
   },
   {
@@ -3864,6 +3943,14 @@
      -10.09,
      16.42
     ]
+   ],
+   "parte": "plaza",
+   "fuentes": [
+    "1909899375c199",
+    "a37b6c82662557",
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1"
    ]
   },
   {
@@ -3900,14 +3987,315 @@
      -5.96
     ]
    ],
-   "area_m2": 7.4
+   "area_m2": 7.4,
+   "parte": "sala_sur",
+   "fuentes": [
+    "1909899375c199",
+    "a37b6c82662557",
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1"
+   ]
+  },
+  {
+   "id": "sala_norte_por_simetria",
+   "nombre": "Sala norte (reflejo de sala sur)",
+   "tipo": "cubierta",
+   "cerrado": true,
+   "origen": "simetria",
+   "m": [
+    [
+     -4.72,
+     24.86
+    ],
+    [
+     12.27,
+     19.68
+    ],
+    [
+     13.36,
+     20.02
+    ],
+    [
+     18.6,
+     38.31
+    ],
+    [
+     15.26,
+     39.27
+    ],
+    [
+     6.57,
+     41.22
+    ],
+    [
+     1.26,
+     39.98
+    ],
+    [
+     -3.02,
+     36.59
+    ],
+    [
+     -5.33,
+     31.96
+    ],
+    [
+     -6.59,
+     26.39
+    ]
+   ],
+   "area_m2": 381.4,
+   "fuentes": [
+    "0402fd4518daae",
+    "1909899375c199",
+    "33f8f281859b4e",
+    "4ee596c1b5ba97",
+    "7fd6101bd77b2e",
+    "a37b6c82662557",
+    "c5085fb07d1034",
+    "cb08ef61211d84",
+    "fe89db13e8f15e",
+    "ortofoto",
+    "ortofoto_bing",
+    "sm_mpk1",
+    "sm_mpk10",
+    "sm_mpk4"
+   ],
+   "ajuste": {
+    "eje_punto": [
+     11.4,
+     14.65
+    ],
+    "eje_grados": 172,
+    "testigos_dentro": 0.97,
+    "choque": 0.17,
+    "distancia_al_centro_de_los_anillos": 6.0
+   },
+   "parte": "sala_norte"
+  },
+  {
+   "id": "sala_norte_choque1",
+   "nombre": "La copia choca con lo que se ve",
+   "tipo": "dudoso",
+   "cerrado": true,
+   "origen": "simetria",
+   "m": [
+    [
+     15.26,
+     39.27
+    ],
+    [
+     18.6,
+     38.31
+    ],
+    [
+     16.44,
+     30.77
+    ],
+    [
+     16.05,
+     32.03
+    ],
+    [
+     12.81,
+     34.51
+    ],
+    [
+     10.66,
+     39.14
+    ],
+    [
+     9.0,
+     40.68
+    ]
+   ],
+   "area_m2": 39.7
+  },
+  {
+   "id": "sala_norte_choque2",
+   "nombre": "La copia choca con lo que se ve",
+   "tipo": "dudoso",
+   "cerrado": true,
+   "origen": "simetria",
+   "m": [
+    [
+     13.36,
+     20.02
+    ],
+    [
+     12.27,
+     19.68
+    ],
+    [
+     5.24,
+     21.82
+    ],
+    [
+     6.03,
+     21.71
+    ],
+    [
+     7.55,
+     21.64
+    ],
+    [
+     9.08,
+     21.71
+    ],
+    [
+     10.54,
+     21.92
+    ],
+    [
+     11.93,
+     22.3
+    ],
+    [
+     13.17,
+     22.78
+    ],
+    [
+     14.25,
+     23.41
+    ],
+    [
+     14.35,
+     23.49
+    ],
+    [
+     14.34,
+     23.45
+    ],
+    [
+     11.54,
+     21.5
+    ],
+    [
+     13.83,
+     22.07
+    ],
+    [
+     13.93,
+     22.02
+    ]
+   ],
+   "area_m2": 10.6
+  },
+  {
+   "id": "sala_norte_choque3",
+   "nombre": "La copia choca con lo que se ve",
+   "tipo": "dudoso",
+   "cerrado": true,
+   "origen": "simetria",
+   "m": [
+    [
+     20.52,
+     33.47
+    ],
+    [
+     19.86,
+     27.72
+    ],
+    [
+     19.0,
+     27.85
+    ],
+    [
+     19.54,
+     28.8
+    ],
+    [
+     17.9,
+     29.08
+    ]
+   ],
+   "area_m2": 5.7
   }
  ],
  "comparacion_modelo": {
-  "iou": 0.538,
-  "area_planta_m2": 627.5,
+  "iou": 0.595,
+  "area_planta_m2": 873.7,
   "area_modelo_m2": 826.1,
-  "solo_planta_m2": 119.0,
-  "solo_modelo_m2": 317.6
- }
+  "solo_planta_m2": 239.8,
+  "solo_modelo_m2": 192.2
+ },
+ "deducciones": [
+  {
+   "texto": "sala norte se dibuja reflejando sala sur (9 fuentes dicen que son simétricas); lo que se ve de sala norte queda 97 % dentro; el 17 % de la copia cae sobre suelo despejado",
+   "estado": "aplicado",
+   "fuentes": [
+    "fe89db13e8f15e",
+    "7fd6101bd77b2e",
+    "cb08ef61211d84",
+    "33f8f281859b4e",
+    "0402fd4518daae",
+    "4ee596c1b5ba97",
+    "c5085fb07d1034",
+    "sm_mpk1",
+    "sm_mpk10",
+    "sm_mpk4"
+   ]
+  },
+  {
+   "texto": "centro queda sobre el eje de simetría (a 1.2 m): encaja con que esté entre las dos",
+   "estado": "coherente",
+   "fuentes": [
+    "ortofoto"
+   ]
+  },
+  {
+   "texto": "el eje de simetría pasa a 6 m del centro de los anillos: las dos partes no están centradas en ellos. Sale de un cálculo sobre una sola vista: hay que comprobarlo con otra",
+   "estado": "abierto",
+   "fuentes": [
+    "ortofoto"
+   ]
+  },
+  {
+   "texto": "cada sala: aleta alta y puntiaguda en el lado que mira a la otra sala — lo ven 12 fuentes y no está en la planta",
+   "estado": "falta",
+   "fuentes": [
+    "fe89db13e8f15e",
+    "73b279f9032817",
+    "8a52a1753297a6",
+    "7fd6101bd77b2e",
+    "cb08ef61211d84",
+    "33f8f281859b4e",
+    "8709420c3e4f1c",
+    "f11fbc7766438e",
+    "63886a596b7e77",
+    "0402fd4518daae",
+    "0693284ef5d34c",
+    "1909899375c199",
+    "304452dd0443b0",
+    "c5085fb07d1034",
+    "7cb8ceeb041ba8",
+    "b76f867df788a1",
+    "1c7ad9e7d6c515",
+    "f8291ed7eff833",
+    "e95843b2571e65",
+    "6291c75540a4bd",
+    "sm_mpk4",
+    "sm_mpk5",
+    "sm_mpk7",
+    "sm_mpk9"
+   ]
+  },
+  {
+   "texto": "cada sala: el portón está en el lado contrario a la otra sala (mira hacia fuera) — lo ven 8 fuentes y no está en la planta",
+   "estado": "falta",
+   "fuentes": [
+    "8a52a1753297a6",
+    "7fd6101bd77b2e",
+    "a37b6c82662557",
+    "f11fbc7766438e",
+    "63886a596b7e77",
+    "0402fd4518daae",
+    "1909899375c199",
+    "03c27c565501e6",
+    "sm_mpk10",
+    "sm_mpk9"
+   ]
+  }
+ ]
 }

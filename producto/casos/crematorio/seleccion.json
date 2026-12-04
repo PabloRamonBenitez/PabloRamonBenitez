@@ -5,70 +5,213 @@
    "vista": "maqueta",
    "autor": "proyecto original (archivo)",
    "motivo": "ve que sala norte y sala sur son simétricas; vista de centro para el alzado, primera vista; vista de centro para la planta, primera vista; vista de plataforma para el alzado, primera vista; vista de plataforma para la planta, primera vista; vista de plaza para el alzado, primera vista; vista de plaza para la planta, primera vista; vista de sala norte para el alzado, primera vista; vista de sala norte para la planta, primera vista",
-   "hechos": 1
+   "hechos": 1,
+   "nuevos_hechos": [
+    "sala norte y sala sur son simétricas"
+   ],
+   "nuevas_casillas": [
+    [
+     "centro",
+     "alzado"
+    ],
+    [
+     "centro",
+     "planta"
+    ],
+    [
+     "plataforma",
+     "alzado"
+    ],
+    [
+     "plataforma",
+     "planta"
+    ],
+    [
+     "plaza",
+     "alzado"
+    ],
+    [
+     "plaza",
+     "planta"
+    ],
+    [
+     "sala_norte",
+     "alzado"
+    ],
+    [
+     "sala_norte",
+     "planta"
+    ]
+   ]
   },
   {
    "id": "1909899375c199",
    "vista": "aerea_oblicua",
    "autor": "Artemco",
    "motivo": "ve que plataforma: gradas concéntricas alrededor de las salas; ve que cada sala: aleta alta y puntiaguda en el lado que mira a la otra sala; ve que cada sala: el portón está en el lado contrario a la otra sala (mira hacia fuera); vista de plataforma para el alzado; vista de plataforma para la planta; vista de plaza para el alzado; vista de plaza para la planta; vista de sala norte para el alzado; vista de sala norte para la planta",
-   "hechos": 3
+   "hechos": 3,
+   "nuevos_hechos": [
+    "plataforma: gradas concéntricas alrededor de las salas",
+    "cada sala: aleta alta y puntiaguda en el lado que mira a la otra sala",
+    "cada sala: el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+   ],
+   "nuevas_casillas": [
+    [
+     "plataforma",
+     "alzado"
+    ],
+    [
+     "plataforma",
+     "planta"
+    ],
+    [
+     "plaza",
+     "alzado"
+    ],
+    [
+     "plaza",
+     "planta"
+    ],
+    [
+     "sala_norte",
+     "alzado"
+    ],
+    [
+     "sala_norte",
+     "planta"
+    ]
+   ]
   },
   {
    "id": "f8291ed7eff833",
    "vista": "suelo",
    "autor": "nobody@flickr.com (\"hunbille\")",
    "motivo": "ve que centro: entre las dos salas hay un elemento bajo: una concha pequeña y aletas; ve que plataforma: gradas concéntricas alrededor de las salas; ve que cada sala: aleta alta y puntiaguda en el lado que mira a la otra sala; vista de centro para el alzado; vista de plataforma para el alzado; vista de sala norte para el alzado",
-   "hechos": 3
+   "hechos": 3,
+   "nuevos_hechos": [
+    "centro: entre las dos salas hay un elemento bajo: una concha pequeña y aletas",
+    "plataforma: gradas concéntricas alrededor de las salas",
+    "cada sala: aleta alta y puntiaguda en el lado que mira a la otra sala"
+   ],
+   "nuevas_casillas": [
+    [
+     "centro",
+     "alzado"
+    ],
+    [
+     "plataforma",
+     "alzado"
+    ],
+    [
+     "sala_norte",
+     "alzado"
+    ]
+   ]
   },
   {
    "id": "ortofoto_bing",
    "vista": "cenital",
    "autor": "Bing",
    "motivo": "vista de centro para la planta; vista de plataforma para la planta; vista de plaza para la planta; vista de sala norte para la planta",
-   "hechos": 1
+   "hechos": 1,
+   "nuevos_hechos": [],
+   "nuevas_casillas": [
+    [
+     "centro",
+     "planta"
+    ],
+    [
+     "plataforma",
+     "planta"
+    ],
+    [
+     "plaza",
+     "planta"
+    ],
+    [
+     "sala_norte",
+     "planta"
+    ]
+   ]
   },
   {
    "id": "cb08ef61211d84",
    "vista": "suelo",
    "autor": "Волтарс",
    "motivo": "ve que sala norte y sala sur son simétricas; ve que centro: entre las dos salas hay un elemento bajo: una concha pequeña y aletas; vista de centro para el alzado",
-   "hechos": 3
+   "hechos": 3,
+   "nuevos_hechos": [
+    "sala norte y sala sur son simétricas",
+    "centro: entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+   ],
+   "nuevas_casillas": [
+    [
+     "centro",
+     "alzado"
+    ]
+   ]
   },
   {
    "id": "03c27c565501e6",
    "vista": "suelo",
    "autor": "nobody@flickr.com (\"hunbille\")",
    "motivo": "ve que cada sala: 3 conchas escalonadas de delante a atrás; ve que cada sala: el portón está en el lado contrario a la otra sala (mira hacia fuera)",
-   "hechos": 2
+   "hechos": 2,
+   "nuevos_hechos": [
+    "cada sala: 3 conchas escalonadas de delante a atrás",
+    "cada sala: el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+   ],
+   "nuevas_casillas": []
   },
   {
    "id": "2da1a0dbf2e4f6",
    "vista": "suelo",
    "autor": "nobody@flickr.com (\"hunbille\")",
    "motivo": "ve que centro: hueco circular en el suelo entre las salas",
-   "hechos": 2
+   "hechos": 2,
+   "nuevos_hechos": [
+    "centro: hueco circular en el suelo entre las salas"
+   ],
+   "nuevas_casillas": []
   },
   {
    "id": "0c6c71222ef914",
    "vista": "suelo",
    "autor": "Kiyanka",
    "motivo": "ve que cada sala: 3 conchas escalonadas de delante a atrás",
-   "hechos": 1
+   "hechos": 1,
+   "nuevos_hechos": [
+    "cada sala: 3 conchas escalonadas de delante a atrás"
+   ],
+   "nuevas_casillas": []
   },
   {
    "id": "a37b6c82662557",
    "vista": "aerea_oblicua",
    "autor": "Kiyanka",
    "motivo": "vista de plaza para el alzado",
-   "hechos": 1
+   "hechos": 1,
+   "nuevos_hechos": [],
+   "nuevas_casillas": [
+    [
+     "plaza",
+     "alzado"
+    ]
+   ]
   },
   {
    "id": "ortofoto",
    "vista": "cenital",
    "autor": "Esri",
    "motivo": "vista de centro para la planta",
-   "hechos": 0
+   "hechos": 0,
+   "nuevos_hechos": [],
+   "nuevas_casillas": [
+    [
+     "centro",
+     "planta"
+    ]
+   ]
   }
  ],
  "tabla": [

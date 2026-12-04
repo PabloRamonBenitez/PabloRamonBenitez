@@ -107,7 +107,26 @@ def inventarios(carpeta_caso, fotos):
     return out
 
 
-def empaquetar(carpeta_caso, dir_fotos, salida, stl):
+def fuentes_elegidas(carpeta_caso, dir_fuentes, salida):
+    """La selección de fuentes (proceso/fuentes.py): copia las elegidas, dibuja la cobertura y devuelve el resumen para la pantalla."""
+    rs = os.path.join(carpeta_caso, "seleccion.json")
+    if not (dir_fuentes and os.path.exists(rs)): return None
+    from proceso.fuentes import cargar as cargar_fuentes, seleccionar, dibujar as dibujar_cobertura, frase
+    sel = seleccionar(cargar_fuentes(carpeta_caso)); os.makedirs(os.path.join(salida, "fuentes"), exist_ok=True); el = []
+    for e in sel["elegidas"]:
+        for ext in (".jpg", ".png", ".jpeg"):
+            src = os.path.join(dir_fuentes, e["id"] + ext)
+            if os.path.exists(src):
+                from PIL import Image
+                im = Image.open(src).convert("RGB"); im.thumbnail((640, 640)); im.save(os.path.join(salida, "fuentes", e["id"] + ".jpg"), quality=85)
+                el.append(dict(e, img=f"fuentes/{e['id']}.jpg")); break
+    dibujar_cobertura(carpeta_caso, sel, dir_fuentes, os.path.join(salida, "cobertura.png"))
+    return dict(total=sel["total"], del_edificio=sel["del_edificio"], elegidas=el, errores_curador=len(sel["contraste"]),
+                hechos=[dict(texto=frase(h), estado=h["estado"], fuentes=h["fuentes"], fotos=len(h["fotos"])) for h in sel["hechos"]],
+                huecos=[h["busca"] for h in sel["huecos"]])
+
+
+def empaquetar(carpeta_caso, dir_fotos, salida, stl, dir_fuentes=None):
     if os.path.abspath(salida).startswith(RAIZ + os.sep):
         raise SystemExit("La salida lleva fotos de terceros: tiene que estar FUERA del repositorio.")
     ex = cargar(carpeta_caso); err = validar(ex)
@@ -130,7 +149,9 @@ def empaquetar(carpeta_caso, dir_fotos, salida, stl):
         if P["evidencia"] in fotos:
             dibujar_planta(P, os.path.join(salida, fotos[P["evidencia"]]), os.path.join(salida, "planta.png"), C)
             d["planta"] = dict(coincide=(C or {}).get("iou"), automaticos=sum(e["origen"] == "automatico" for e in P["elementos"]),
-                               trazados=sum(e["origen"] == "trazado" for e in P["elementos"]), sin_ver=[e["nombre"] for e in P["elementos"] if e["tipo"] == "sin_ver"])
+                               trazados=sum(e["origen"] == "trazado" for e in P["elementos"]), deducidos=sum(e["origen"] == "simetria" and e["tipo"] != "dudoso" for e in P["elementos"]),
+                               sin_ver=[e["nombre"] for e in P["elementos"] if e["tipo"] == "sin_ver" and not e.get("sustituido_por")], deducciones=P.get("deducciones", []))
+    d["fuentes"] = fuentes_elegidas(carpeta_caso, dir_fuentes, salida)
     lee = lambda n, k: (json.load(open(os.path.join(carpeta_caso, n), encoding="utf-8")).get(k, []) if os.path.exists(os.path.join(carpeta_caso, n)) else [])
     d["diario"] = lee("diario.json", "vueltas")[-5:]; d["preguntas"] = [q for q in lee("preguntas.json", "preguntas") if q["estado"] == "pendiente"]
     json.dump(d, open(os.path.join(salida, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -141,4 +162,4 @@ def empaquetar(carpeta_caso, dir_fotos, salida, stl):
 
 
 if __name__ == "__main__":
-    r = empaquetar(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]); print(r)
+    r = empaquetar(*sys.argv[1:6]); print(r)

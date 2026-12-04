@@ -448,5 +448,20 @@
   -16,
   40,
   50
- ]
+ ],
+ "partes": {
+  "sala_sur": "sala_sur",
+  "sala_sur_arista": "sala_sur",
+  "sala_norte_casquete": "sala_norte",
+  "sala_norte_contorno": "sala_norte",
+  "clara1": "centro",
+  "aleta_pequena": "sala_sur",
+  "anillo1": "plataforma",
+  "anillo2": "plataforma",
+  "anillo3": "plataforma",
+  "anillo4": "plataforma",
+  "muro_sur": "plataforma",
+  "muro_oeste": "plaza"
+ },
+ "nota_partes": "A qué parte del edificio pertenece cada elemento (lectura de Claude, 04/12/2026): la Aleta blanca es el elemento central entre las salas que se ve en 7 fuentes."
 }

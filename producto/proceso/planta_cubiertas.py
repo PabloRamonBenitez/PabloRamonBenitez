@@ -109,12 +109,18 @@ def dibujar(planta, ruta_img, salida, comparacion=None):
     a1.imshow(im, extent=[-o[0] * mpx, (W - o[0]) * mpx, -(H - o[1]) * mpx, o[1] * mpx])
     for ax, sobre_foto in ((a1, True), (a2, False)):
         for e in planta["elementos"]:
-            P = np.array(e["m"] + ([e["m"][0]] if e["cerrado"] else [])); col = TIPOS.get(e["tipo"], "#000"); ls = "-" if e["origen"] == "automatico" else "--"
+            if e.get("sustituido_por"): continue
+            P = np.array(e["m"] + ([e["m"][0]] if e["cerrado"] else [])); col = TIPOS.get(e["tipo"], "#000")
+            ls = {"automatico": "-", "simetria": "-."}.get(e["origen"], "--")
+            if e["origen"] == "simetria" and e["tipo"] != "dudoso": col = "#2e8b57"
+            if e["tipo"] == "dudoso":
+                ax.fill(P[:, 0], P[:, 1], fill=False, hatch="////", edgecolor="#d1361c", lw=0.8)
+                continue
             if e["tipo"] == "sombra":
                 if not sobre_foto: ax.fill(P[:, 0], P[:, 1], color="#bbbbbb", alpha=.35, lw=0)
                 continue
             if not sobre_foto and e["tipo"] == "cubierta": ax.fill(P[:, 0], P[:, 1], color=col, alpha=.07, lw=0)
-            ax.plot(P[:, 0], P[:, 1], ls, color="#ffe600" if sobre_foto and e["tipo"] != "sin_ver" else col, lw=2.2 if e["tipo"] in ("cubierta", "muro", "sin_ver") else 1.1)
+            ax.plot(P[:, 0], P[:, 1], ls, color="#ffe600" if sobre_foto and e["tipo"] != "sin_ver" and e["origen"] != "simetria" else col, lw=2.2 if e["tipo"] in ("cubierta", "muro", "sin_ver") else 1.1)
             if not sobre_foto and e["tipo"] in ("cubierta", "sin_ver") and e["cerrado"]:
                 c = P[:-1].mean(0); arriba = e["tipo"] == "sin_ver"
                 ax.text(c[0], P[:, 1].max() + 1.2 if arriba else c[1], e["nombre"] + ("" if arriba else f"\n{e['area_m2']:.0f} m²"), ha="center", va="center", fontsize=8.5, color=col,
@@ -126,7 +132,7 @@ def dibujar(planta, ruta_img, salida, comparacion=None):
     a1.set_title("Planta de cubiertas sobre la vista de satélite"); t2 = "Planta de cubiertas (metros, norte arriba)"
     if comparacion: t2 += f"\nRojo punteado: huella del modelo 3D actual. Coincide un {comparacion['iou'] * 100:.0f} % con las cubiertas"
     a2.set_title(t2, fontsize=10.5); plt.subplots_adjust(top=.9); a2.grid(color="#dddddd", lw=.5)
-    fig.text(0.5, 0.015, "Línea continua: lo ha sacado el programa solo.   Línea discontinua: trazado leyendo la imagen (a corregir).   Rojo discontinuo: no se ve.   Gris: sombra.",
+    fig.text(0.5, 0.015, "Continua: lo ha sacado el programa solo.   Discontinua: trazado leyendo la imagen.   Verde de puntos y rayas: deducido de varias fotos (simetría).   Rayado rojo: la deducción choca con lo que se ve.   Gris: sombra.",
              ha="center", fontsize=9.5)
     plt.tight_layout(rect=(0, .035, 1, .97)); plt.savefig(salida, dpi=105); plt.close(fig)
 

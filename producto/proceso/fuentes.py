@@ -141,15 +141,16 @@ def seleccionar(d, min_fuentes=2):
     while cand:
         im = max(cand, key=ganancia); g = ganancia(im)
         if g <= 0: break
-        a = autor(im); nuevas = []
+        a = autor(im); nuevas = []; nh, nc = [], []
         for h in im["hechos"]:
-            if a not in vistos[_clave(h)] and len(vistos[_clave(h)]) < min_fuentes: nuevas.append("ve que " + frase(dict(clave=list(_clave(h)), hecho=h, valor=h.get("valor"))))
+            if a not in vistos[_clave(h)] and len(vistos[_clave(h)]) < min_fuentes: (nuevas.append("ve que " + frase(dict(clave=list(_clave(h)), hecho=h, valor=h.get("valor")))), nh.append(frase(dict(clave=list(_clave(h)), hecho=h, valor=h.get("valor")))))
             vistos[_clave(h)].add(a)
         cand.remove(im)
         for c in sorted(_celdas(im, eq)):
-            if a not in cob[c] and len(cob[c]) <= min_fuentes: nuevas.append(f"vista de {c[0].replace('_', ' ')} para {'la' if c[1] == 'planta' else 'el'} {c[1]}" + ("" if cob[c] else ", primera vista"))
+            if a not in cob[c] and len(cob[c]) <= min_fuentes: nc.append(list(c)); nuevas.append(f"vista de {c[0].replace('_', ' ')} para {'la' if c[1] == 'planta' else 'el'} {c[1]}" + ("" if cob[c] else ", primera vista"))
             cob[c][a].append(im["id"])
-        elegidas.append(dict(id=im["id"], vista=im["vista"], autor=im.get("autor"), motivo="; ".join(nuevas), hechos=len(im["hechos"])))
+        elegidas.append(dict(id=im["id"], vista=im["vista"], autor=im.get("autor"), motivo="; ".join(nuevas), hechos=len(im["hechos"]),
+                             nuevos_hechos=nh, nuevas_casillas=nc))
     tabla, huecos = [], []
     for p in d["partes"]:
         for u in USOS:

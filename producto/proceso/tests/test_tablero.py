@@ -153,7 +153,7 @@ def _dos(ha, hb, regla, extra=()):
 def test_una_relacion_con_datos_a_los_dos_lados_queda_comprobada_y_ya_puede_cerrar():
     R = [dict(tipo="igual", a=["a", "H"], b=["b", "H"]), dict(tipo="igual", a=["b", "H"], b=["c", "H"])]
     T = _dos(10.0, 10.02, R); r = {x["texto"]: x["estado"] for x in T.informe()["relaciones"]}
-    assert r["A y B tienen igual H"] == "comprobada" and r["B y C tienen igual H"] == "sin_comprobar"
+    assert r["A y B tienen igual alto"] == "comprobada" and r["B y C tienen igual alto"] == "sin_comprobar"
     assert _v(T, "c", "H")["estado"] == "acotada"                                      # C sale de una relación que aún no se ha podido comprobar
 
 
@@ -167,3 +167,58 @@ def test_compatible_pero_con_margen_ancho_no_basta_para_darla_por_buena():
     P = [dict(id="a", nombre="A"), dict(id="b", nombre="B")]
     M = [_m("1", "a", "H", 10.0, 2.0, "foto", "objeto_de_escala"), _m("2", "b", "H", 11.0, 2.0, "foto2", "objeto_de_escala")]
     T = resolver(dict(piezas=P, medidas=M, reglas=[dict(tipo="igual", a=["a", "H"], b=["b", "H"])])); assert T.informe()["relaciones"][0]["estado"] == "compatible"
+
+
+# ---------- relaciones vistas en las fuentes: desigualdades y hechos de varias ecuaciones ----------
+def _alas(medidas, reglas):
+    return resolver(dict(piezas=[dict(id="a", nombre="Ala a", forma="prisma"), dict(id="b", nombre="Ala b", forma="prisma")], medidas=medidas, reglas=reglas)).informe()
+
+
+def _md(pieza, var, valor, fuente, margen=0.05):
+    return dict(id=f"{fuente}:{pieza}.{var}", pieza=pieza, variable=var, valor=valor, margen=margen, fuente=fuente, metodo="medida")
+
+
+def _var(I, pieza, var): return next(v for v in I["variables"] if v["pieza"] == pieza and v["variable"] == var)
+
+
+def test_una_desigualdad_acota_por_un_lado_y_no_inventa_el_otro():
+    I = _alas([_md("b", "zt", 9.0, "f1")], [dict(tipo="lineal", terminos=[[["a", "zt"], 1], [["b", "zt"], -1]], min=0, texto="a llega más alto que b")])
+    v = _var(I, "a", "zt"); assert v["al_menos"] == 8.95 and v["min"] is None and v["max"] is None and v["estado"] == "niebla"
+    assert any("no baja de 8.95" in c["texto"] for c in I["cascada"])
+
+
+def test_una_desigualdad_se_comprueba_o_se_desmiente_con_medidas():
+    r = [dict(tipo="lineal", terminos=[[["a", "zt"], 1], [["b", "zt"], -1]], min=0, texto="a llega más alto que b")]
+    assert _alas([_md("a", "zt", 12.0, "f1"), _md("b", "zt", 9.0, "f2")], r)["relaciones"][0]["estado"] == "comprobada"
+    I = _alas([_md("a", "zt", 7.0, "f1"), _md("b", "zt", 9.0, "f2")], r)
+    assert I["relaciones"][0]["estado"] == "desmentida" and not I["minas"]                 # no es una mina entre fuentes: la relación no era cierta
+    assert _alas([_md("a", "zt", 9.0, "f1", 0.5), _md("b", "zt", 9.0, "f2", 0.5)], r)["relaciones"][0]["estado"] == "compatible"
+
+
+def test_un_hecho_de_varias_ecuaciones_se_cuenta_como_uno():
+    g = dict(grupo="Ala a y ala b son simétricas", respaldo=dict(fuentes=3))
+    R = [dict(g, tipo="igual", a=["a", v], b=["b", v], que=q) for v, q in (("W", "ancho"), ("D", "fondo"), ("H", "alto"))]
+    M = [_md("a", "W", 20.0, "f1"), _md("b", "W", 20.02, "f2"), _md("a", "H", 9.0, "f1"), _md("b", "H", 12.0, "f2"), _md("a", "D", 8.0, "f1")]
+    I = _alas(M, R); (h,) = I["relaciones_vistas"]
+    assert h["estado"] == "desmentida" and h["comprobada_en"] == ["ancho"] and h["desmentida_en"] == ["alto"] and h["sin_comprobar_en"] == ["fondo"]
+    d = _var(I, "b", "D"); assert d["min"] == 7.95 and d["por_relacion_sin_comprobar"] and d["estado"] == "acotada"   # el fondo pasa a la otra ala, sin cerrar
+    assert _var(I, "b", "H")["max"] == 12.05                                                    # lo desmentido no propaga: cada ala conserva su alto
+
+
+def test_un_supuesto_no_estrecha_un_dato_medido_y_lo_medido_sustituye_al_supuesto():
+    R = [dict(tipo="igual", a=["a", "H"], b=["b", "H"])]
+    M = [_md("a", "H", 18.0, "f1", 1.5), dict(id="s", pieza="b", variable="H", valor=17.8, margen=0.5, fuente=None, metodo="supuesto", supuesto=True)]
+    I = _alas(M, R); a, b = _var(I, "a", "H"), _var(I, "b", "H")
+    assert (a["min"], a["max"]) == (16.5, 19.5)                                               # el supuesto (17.3–18.3) no recorta lo medido
+    assert (b["min"], b["max"]) == (16.5, 19.5) and b["estado"] == "acotada" and b["por_relacion_sin_comprobar"]
+    assert any("en lugar del supuesto" in c["texto"] for c in I["cascada"])
+
+
+def test_una_relacion_sin_comprobar_no_toca_un_dato_ya_cerrado():
+    # a está cerrada por dos fuentes; de b no hay medida; c tiene una, más estrecha. «a = b» y «b = c» no están comprobadas: lo de c llega a b, pero no recorta a
+    P = [dict(id=k, nombre=k.upper(), forma="prisma") for k in "abc"]
+    R = [dict(tipo="igual", a=["a", "W"], b=["b", "W"]), dict(tipo="igual", a=["b", "W"], b=["c", "W"])]
+    M = [_md("a", "W", 20.0, "f1", 0.12), _md("a", "W", 20.02, "f2", 0.12), _md("c", "W", 20.1, "f3", 0.01)]
+    I = resolver(dict(piezas=P, medidas=M, reglas=R)).informe(); a = _var(I, "a", "W")
+    assert a["estado"] == "cerrada" and not a["por_relacion_sin_comprobar"] and (a["min"], a["max"]) == (19.9, 20.12)
+    assert (_var(I, "b", "W")["min"], _var(I, "b", "W")["max"]) == (20.09, 20.11) and _var(I, "b", "W")["estado"] == "acotada"

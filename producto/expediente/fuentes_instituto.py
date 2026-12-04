@@ -7,23 +7,25 @@ import json, os
 SALIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "casos", "instituto", "fuentes.json")
 PARTES = ["torre", "platillo", "bloque_bajo"]
 URL = "https://socialistmodernism.com/the-institute-of-information-kiev/"
-SOBRE = dict(tipo="existe", parte="platillo", que="el platillo descansa sobre el bloque bajo, volado a ambos lados")
+# lo que se ve entre piezas se escribe como relación, con el vocabulario de proceso/fuentes.py, para que pueda entrar en el tablero
+SOBRE = dict(tipo="relacion", rel="apoya_sobre", entre=["platillo", "bloque_bajo"])
+VUELA = dict(tipo="relacion", rel="sobresale", entre=["platillo", "bloque_bajo"], eje="Y")       # volado hacia la calle y hacia atrás
 CIRC = dict(tipo="existe", parte="platillo", que="el platillo es redondo en planta (cuerpo de revolución)")
 PAR = dict(tipo="relacion", rel="paralelo", entre=["torre", "bloque_bajo"])
-DETRAS = dict(tipo="existe", parte="torre", que="la torre está detrás del bloque bajo, separada de la calle")
+DETRAS = dict(tipo="relacion", rel="detras_de", entre=["torre", "bloque_bajo"])
 FOTO, ARCH = "fotógrafo de BACU (fotos actuales)", "archivo (fotos y maqueta de época)"
 L = [  # (id, autor, es_el_edificio, vista, partes, hechos, nota)
-    ("inst", FOTO, "si", "suelo", PARTES, [SOBRE, DETRAS], "desde la calle, en escorzo"),
+    ("inst", FOTO, "si", "suelo", PARTES, [SOBRE, VUELA, DETRAS], "desde la calle, en escorzo"),
     ("inst1", FOTO, "si", "suelo", ["torre"], [], "torre detrás de una valla; el platillo asoma"),
-    ("inst2", FOTO, "si", "suelo", ["platillo", "bloque_bajo"], [SOBRE, CIRC], "de frente desde la calle"),
+    ("inst2", FOTO, "si", "suelo", ["platillo", "bloque_bajo"], [SOBRE, VUELA, CIRC], "de frente desde la calle"),
     ("inst3", FOTO, "si", "aerea_oblicua", ["platillo", "bloque_bajo"], [CIRC], "dron casi desde arriba: la cubierta del platillo con nervios radiales"),
-    ("inst4", FOTO, "si", "aerea_oblicua", PARTES, [SOBRE, PAR, DETRAS], "desde lejos y alto"),
+    ("inst4", FOTO, "si", "aerea_oblicua", PARTES, [SOBRE, VUELA, PAR, DETRAS], "desde lejos y alto"),
     ("inst5", FOTO, "si", "suelo", ["torre", "bloque_bajo"], [PAR, DETRAS], "torre sobre el bloque bajo"),
     ("inst6", ARCH, "no", "interior", [], [], "concierto de música de color de Yuryev (1966): no es el edificio"),
-    ("inst7", ARCH, "si", "maqueta", PARTES, [SOBRE, PAR, DETRAS], "maqueta de proyecto"),
+    ("inst7", ARCH, "si", "maqueta", PARTES, [SOBRE, VUELA, PAR, DETRAS], "maqueta de proyecto"),
     ("inst8", ARCH, "no", "maqueta", [], [], "maqueta de otro proyecto de Yuryev (Palacio de Cultura)"),
     ("inst9", ARCH, "no", "maqueta", [], [], "maqueta de otro conjunto"),
-    ("inst10", ARCH, "si", "suelo", PARTES, [SOBRE], "foto de época desde la calle"),
+    ("inst10", ARCH, "si", "suelo", PARTES, [SOBRE, VUELA], "foto de época desde la calle"),
 ]
 
 if __name__ == "__main__":

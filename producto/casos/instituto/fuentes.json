@@ -22,14 +22,29 @@
    ],
    "hechos": [
     {
-     "tipo": "existe",
-     "parte": "platillo",
-     "que": "el platillo descansa sobre el bloque bajo, volado a ambos lados"
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
     },
     {
-     "tipo": "existe",
-     "parte": "torre",
-     "que": "la torre está detrás del bloque bajo, separada de la calle"
+     "tipo": "relacion",
+     "rel": "sobresale",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ],
+     "eje": "Y"
+    },
+    {
+     "tipo": "relacion",
+     "rel": "detras_de",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
     }
    ],
    "nota": "desde la calle, en escorzo"
@@ -62,9 +77,21 @@
    ],
    "hechos": [
     {
-     "tipo": "existe",
-     "parte": "platillo",
-     "que": "el platillo descansa sobre el bloque bajo, volado a ambos lados"
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "sobresale",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ],
+     "eje": "Y"
     },
     {
      "tipo": "existe",
@@ -110,9 +137,21 @@
    ],
    "hechos": [
     {
-     "tipo": "existe",
-     "parte": "platillo",
-     "que": "el platillo descansa sobre el bloque bajo, volado a ambos lados"
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "sobresale",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ],
+     "eje": "Y"
     },
     {
      "tipo": "relacion",
@@ -123,9 +162,12 @@
      ]
     },
     {
-     "tipo": "existe",
-     "parte": "torre",
-     "que": "la torre está detrás del bloque bajo, separada de la calle"
+     "tipo": "relacion",
+     "rel": "detras_de",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
     }
    ],
    "nota": "desde lejos y alto"
@@ -152,9 +194,12 @@
      ]
     },
     {
-     "tipo": "existe",
-     "parte": "torre",
-     "que": "la torre está detrás del bloque bajo, separada de la calle"
+     "tipo": "relacion",
+     "rel": "detras_de",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
     }
    ],
    "nota": "torre sobre el bloque bajo"
@@ -186,9 +231,21 @@
    ],
    "hechos": [
     {
-     "tipo": "existe",
-     "parte": "platillo",
-     "que": "el platillo descansa sobre el bloque bajo, volado a ambos lados"
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "sobresale",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ],
+     "eje": "Y"
     },
     {
      "tipo": "relacion",
@@ -199,9 +256,12 @@
      ]
     },
     {
-     "tipo": "existe",
-     "parte": "torre",
-     "que": "la torre está detrás del bloque bajo, separada de la calle"
+     "tipo": "relacion",
+     "rel": "detras_de",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
     }
    ],
    "nota": "maqueta de proyecto"
@@ -245,9 +305,21 @@
    ],
    "hechos": [
     {
-     "tipo": "existe",
-     "parte": "platillo",
-     "que": "el platillo descansa sobre el bloque bajo, volado a ambos lados"
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "sobresale",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ],
+     "eje": "Y"
     }
    ],
    "nota": "foto de época desde la calle"

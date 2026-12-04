@@ -24,6 +24,8 @@ REGLAS (ecuaciones lineales entre variables; propagan en cascada, como destapar 
     mismo_centro   x e y comunes                      {"tipo": "mismo_centro", "piezas": ["a","b"]}
     proporcion     a = razón × b                      {"tipo": "proporcion", "a": ["a","H"], "b": ["b","H"], "razon": 0.8, "margen": 0.05}
     lineal         forma general                      {"tipo": "lineal", "terminos": [[["a","x"], 1], [["b","x"], -1]], "igual_a": 0, "margen": 0}
+                   o desigualdad («detrás de», «más alto que»): en vez de "igual_a", "min" y/o "max" de la suma
+  Una regla puede llevar "grupo" (el hecho visto en las fuentes del que sale, en palabras), "respaldo" y "que" (qué parte del hecho es).
 
 Una regla lleva "comprobada": true si es segura (se ha leído tal cual en una fuente o se ha probado). Si no, es una relación declarada: lo
 que se deduce a través de ella queda, como mucho, acotado. La identidad y la cadena de cotas son siempre seguras.
@@ -72,23 +74,27 @@ class Tablero:
         for r in datos.get("reglas", []): self._regla(r)
 
     # ---------- reglas → ecuaciones lineales: Σ coef·var = c ± margen ----------
-    def _ec(self, tipo, texto, terminos, c=0.0, margen=0.0, firme=None):
+    def _ec(self, tipo, texto, terminos, c=0.0, margen=0.0, firme=None, rango=None):
         """firme: la relación es segura (una definición, o algo leído tal cual en una fuente). Si no, es una relación declarada sin comprobar
-        y lo que se deduzca a través de ella no puede darse por cerrado."""
+        y lo que se deduzca a través de ella no puede darse por cerrado. rango=(mín, máx): la suma no vale un número sino que cae en un
+        intervalo, que puede estar abierto por un lado («está detrás de», «es más alto que»)."""
         firme = tipo in ("identidad", "cadena") if firme is None else firme
-        self.ecuaciones.append(dict(tipo=tipo, texto=texto, terminos=[(tuple(v), float(k)) for v, k in terminos], c=float(c), margen=float(margen), firme=bool(firme)))
+        ec = dict(tipo=tipo, texto=texto, terminos=[(tuple(v), float(k)) for v, k in terminos], c=float(c), margen=float(margen), firme=bool(firme))
+        if rango is not None: ec["rango"] = (-INF if rango[0] is None else float(rango[0]), INF if rango[1] is None else float(rango[1]))
+        self.ecuaciones.append(ec)
 
     def _regla(self, r):
         t = r["tipo"]; n = self.nombre; antes = len(self.ecuaciones)
         self._regla_(r)
-        if "comprobada" in r:
-            for ec in self.ecuaciones[antes:]: ec["firme"] = bool(r["comprobada"])
+        for ec in self.ecuaciones[antes:]:
+            if "comprobada" in r: ec["firme"] = bool(r["comprobada"])
+            if r.get("grupo"): ec.update(grupo=r["grupo"], respaldo=r.get("respaldo"), que=r.get("que"))     # varias ecuaciones de un mismo hecho visto en las fuentes
 
     def _regla_(self, r):
         t = r["tipo"]; n = self.nombre
         if t == "apoya_sobre": self._ec(t, f"{n[r['pieza']]} apoya sobre {n[r['sobre']]}", [((r["pieza"], "z"), 1), ((r["sobre"], "zt"), -1)])
         elif t == "cadena": self._ec(t, f"{len(r['partes'])} tramos suman el total", [(tuple(v), 1) for v in r["partes"]] + [(tuple(r["total"]), -1)], margen=r.get("margen", 0))
-        elif t == "igual": self._ec(t, f"{n[r['a'][0]]} y {n[r['b'][0]]} tienen igual {r['a'][1]}", [(tuple(r["a"]), 1), (tuple(r["b"]), -1)], margen=r.get("margen", 0))
+        elif t == "igual": self._ec(t, f"{n[r['a'][0]]} y {n[r['b'][0]]} tienen igual {NOMBRE.get(r['a'][1], r['a'][1])}", [(tuple(r["a"]), 1), (tuple(r["b"]), -1)], margen=r.get("margen", 0))
         elif t == "mismo_centro":
             a = r["piezas"][0]
             for b in r["piezas"][1:]:
@@ -97,7 +103,9 @@ class Tablero:
             g = r.get("margen", 0.0)                                          # el margen de la razón se reparte al propagar (ver _despejar)
             self.ecuaciones.append(dict(tipo=t, texto=f"{n[r['a'][0]]} es {r['razon']:g} veces {n[r['b'][0]]} en {r['a'][1]}",
                                         terminos=[(tuple(r["a"]), 1.0), (tuple(r["b"]), -float(r["razon"]))], c=0.0, margen=0.0, firme=False, razon=(float(r["razon"]), float(g))))
-        elif t == "lineal": self._ec(t, r.get("texto", "relación lineal"), [(tuple(v), k) for v, k in r["terminos"]], r.get("igual_a", 0), r.get("margen", 0))
+        elif t == "lineal":
+            rango = (r.get("min"), r.get("max")) if ("min" in r or "max" in r) else None
+            self._ec(t, r.get("texto", "relación lineal"), [(tuple(v), k) for v, k in r["terminos"]], r.get("igual_a", 0), r.get("margen", 0), rango=rango)
         else: raise ValueError(f"regla desconocida: {t}")
 
     def _propia(self, m):
@@ -141,7 +149,7 @@ class Tablero:
     # ---------- propagación en cascada ----------
     def _despejar(self, ec, objetivo):
         """Rango del término `objetivo` de la ecuación a partir de los demás (aritmética de intervalos). None si falta alguno."""
-        lo, hi = ec["c"] - ec["margen"], ec["c"] + ec["margen"]; mec, fu, sup, rai = set(), set(), False, set(); self._flojo = not ec.get("firme", False); self._ajeno = False
+        lo, hi = ec.get("rango") or (ec["c"] - ec["margen"], ec["c"] + ec["margen"]); mec, fu, sup, rai = set(), set(), False, set(); self._flojo = not ec.get("firme", False); self._ajeno = False
         for v, k in ec["terminos"]:
             if v == objetivo[0]: continue
             x = self.vars[v]
@@ -166,6 +174,17 @@ class Tablero:
                     lo, hi, mec, fu, sup, rai = r; flojo = self._flojo; ajeno = self._ajeno; v = self.vars[obj[0]]
                     if lo > v["hi"] + 1e-6 or hi < v["lo"] - 1e-6:
                         self._mina_de_regla(v["raices"] | rai, ec); continue
+                    finito = math.isfinite(lo) and math.isfinite(hi); vfin = math.isfinite(v["lo"]) and math.isfinite(v["hi"])
+                    # lo más débil nunca corrige a lo más fuerte: un supuesto no estrecha un dato medido, y una relación sin comprobar no toca un dato ya cerrado
+                    if vfin and not v["supuesto"] and (sup or (flojo and self._estado(v) == "cerrada")): continue
+                    if vfin and v["supuesto"] and finito and not sup:          # y al revés: lo que sale de medidas SUSTITUYE al supuesto, no se cruza con él
+                        if (v["lo"], v["hi"]) != (lo, hi):
+                            antes = (v["lo"], v["hi"]); v.update(lo=lo, hi=hi, mecanismos=set(mec), fuentes=set(fu), raices=set(rai), supuesto=False, sin_comprobar=flojo, deducida_de=[ec["texto"]])
+                            if ajeno and not v["medidas"]: v["otra_epoca"] = True
+                            self.cascada.append(dict(pieza=obj[0][0], variable=obj[0][1], regla=ec["texto"], antes=antes, despues=(lo, hi),
+                                                     texto=f"{self.nombre[obj[0][0]]}, {NOMBRE.get(obj[0][1], obj[0][1])}: {lo:.2f}–{hi:.2f} m por «{ec['texto']}», en lugar del supuesto de {antes[0]:.2f}–{antes[1]:.2f} m"))
+                            cambio = True
+                        continue
                     nlo, nhi = max(v["lo"], lo), min(v["hi"], hi)
                     estrecha = nlo > v["lo"] + 1e-6 or nhi < v["hi"] - 1e-6
                     nuevos = not (mec <= v["mecanismos"]) and lo >= v["lo"] - 1e-6 and hi <= v["hi"] + 1e-6 and (hi - lo) <= (v["hi"] - v["lo"]) + 1e-6
@@ -174,11 +193,13 @@ class Tablero:
                         v.update(lo=nlo, hi=nhi); v["mecanismos"] |= mec; v["fuentes"] |= fu; v["raices"] |= rai
                         if estrecha: v["sin_comprobar"] = v["sin_comprobar"] or flojo
                         if estrecha and ajeno and not v["medidas"]: v["otra_epoca"] = True
-                        v["supuesto"] = (v["supuesto"] and sup) if not era_niebla else sup
+                        if era_niebla: v["supuesto"] = sup
+                        elif finito: v["supuesto"] = v["supuesto"] and sup            # una cota por un solo lado no convierte un supuesto en dato
                         if ec["texto"] not in v["deducida_de"]: v["deducida_de"].append(ec["texto"])
                         if estrecha:
                             self.cascada.append(dict(pieza=obj[0][0], variable=obj[0][1], regla=ec["texto"], antes=antes, despues=(nlo, nhi),
-                                                     texto=f"{self.nombre[obj[0][0]]}, {obj[0][1]}: {'sale' if era_niebla else 'se estrecha a'} {nlo:.2f}–{nhi:.2f} m por «{ec['texto']}»"))
+                                                     texto=f"{self.nombre[obj[0][0]]}, {NOMBRE.get(obj[0][1], obj[0][1])}: " + (f"{'sale' if era_niebla else 'se estrecha a'} {nlo:.2f}–{nhi:.2f} m" if math.isfinite(nlo) and math.isfinite(nhi)
+                                                           else f"no baja de {nlo:.2f} m" if math.isfinite(nlo) else f"no pasa de {nhi:.2f} m") + f" por «{ec['texto']}»"))
                         cambio = True
             if not cambio: break
 
@@ -224,6 +245,13 @@ class Tablero:
             if any("directo" not in x or x["supuesto"] for x, _ in T): continue
             lo = sum(min(k * x["directo"][0], k * x["directo"][1]) for x, k in T); hi = sum(max(k * x["directo"][0], k * x["directo"][1]) for x, k in T)
             mag = max(abs(sum(x["directo"]) / 2) for x, _ in T); tol = max(0.15, 0.02 * mag)
+            if "rango" in ec:                                                   # desigualdad: se cumple si todo lo medido cae dentro; se desmiente si todo cae fuera
+                a, b = ec["rango"]
+                if lo > b + 1e-9 or hi < a - 1e-9:
+                    ec["estado"] = "desmentida"; ec["activa"] = False; ec["detalle"] = f"las medidas dan {lo:.2f} a {hi:.2f} m, fuera de lo que la relación permite"
+                elif lo >= a - 1e-9 and hi <= b + 1e-9: ec["estado"] = "comprobada"; ec["firme"] = True
+                else: ec["estado"] = "compatible"
+                continue
             if lo > ec["c"] + ec["margen"] + 1e-9 or hi < ec["c"] - ec["margen"] - 1e-9:
                 ec["estado"] = "desmentida"; ec["activa"] = False; ec["detalle"] = f"las medidas dan una diferencia de {lo - ec['c']:.2f} a {hi - ec['c']:.2f} m"
             elif hi - lo <= 2 * tol + 1e-9: ec["estado"] = "comprobada"; ec["firme"] = True
@@ -284,17 +312,40 @@ class Tablero:
         for (p, eje, est), ks in sorted(G.items(), key=lambda g: (orden[g[0][2]], -sabe[g[0][0]], g[0][0], g[0][1])):
             cosas = " ni ".join(NOMBRE.get(k, k) for k in ks) if est == "niebla" else " y ".join(NOMBRE.get(k, k) for k in ks)
             frase = f"no se sabe {cosas}" if est == "niebla" else f"{cosas}: {fin[est]}"
+            if est == "niebla":                                                 # lo que se sabe por un solo lado se dice: orienta la búsqueda
+                lados = [f"{NOMBRE.get(k, k)} no baja de {self.vars[(p, k)]['lo']:.1f} m" for k in ks if math.isfinite(self.vars[(p, k)]["lo"])] + \
+                        [f"{NOMBRE.get(k, k)} no pasa de {self.vars[(p, k)]['hi']:.1f} m" for k in ks if math.isfinite(self.vars[(p, k)]["hi"])]
+                if lados: frase += " (solo que " + " y ".join(lados) + ")"
             J.append(dict(prioridad=orden[est], tipo=est, pieza=p, eje=eje, variables=ks, texto=f"{self.nombre[p]}: {frase}. Hace falta {VE[eje]}."))
         return J
 
+    def vistas(self):
+        """Las relaciones que vienen de un hecho visto en las fuentes, una por hecho: en qué se ha comprobado, en qué se ha desmentido y en qué falta."""
+        G = {}
+        for e in self.ecuaciones:
+            if e.get("grupo"): G.setdefault(e["grupo"], []).append(e)
+        out = []
+        for g, es in G.items():
+            por = defaultdict(list)
+            for e in es: por[e.get("estado", "sin_comprobar")].append(e.get("que") or e["texto"])
+            if por["desmentida"]: estado = "desmentida"
+            elif por["sin_comprobar"] or por["compatible"]: estado = "comprobada_en_parte" if por["comprobada"] or por["segura"] else "sin_comprobar"
+            else: estado = "comprobada"
+            f = lambda k: sorted(set(por[k]))
+            out.append(dict(texto=g, respaldo=es[0].get("respaldo"), estado=estado, comprobada_en=f("comprobada") + f("segura"), desmentida_en=f("desmentida"), sin_comprobar_en=f("sin_comprobar") + f("compatible"),
+                            detalle="; ".join(f"{e.get('que') or e['texto']}: {e['detalle']}" for e in es if e.get("estado") == "desmentida" and e.get("detalle")) or None))
+        return out
+
     def informe(self):
         M = [{k: v for k, v in m.items() if k != "clave"} for m in self.minas]
-        V = [dict(pieza=p, variable=k, eje=v["eje"], estado=v["estado"], min=None if not math.isfinite(v["lo"]) else round(v["lo"], 3),
-                  max=None if not math.isfinite(v["hi"]) else round(v["hi"], 3), mecanismos=sorted(v["mecanismos"]), fuentes=sorted(x for x in v["fuentes"] if x),
+        fin = lambda v: math.isfinite(v["lo"]) and math.isfinite(v["hi"])     # min y max van siempre juntos: lo acotado por un solo lado sigue siendo niebla y se dice aparte
+        V = [dict(pieza=p, variable=k, eje=v["eje"], estado=v["estado"], min=round(v["lo"], 3) if fin(v) else None, max=round(v["hi"], 3) if fin(v) else None,
+                  al_menos=round(v["lo"], 3) if not fin(v) and math.isfinite(v["lo"]) else None, como_mucho=round(v["hi"], 3) if not fin(v) and math.isfinite(v["hi"]) else None, mecanismos=sorted(v["mecanismos"]), fuentes=sorted(x for x in v["fuentes"] if x),
                   medidas=v["medidas"], discordantes=v["discordantes"], deducida_de=v["deducida_de"], por_relacion_sin_comprobar=v["sin_comprobar"], de_otra_epoca=bool(v.get("otra_epoca"))) for (p, k), v in self.vars.items()]
         cuenta = defaultdict(int)
         for v in V: cuenta[v["estado"]] += 1
-        return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, relaciones=[dict(texto=e["texto"], tipo=e["tipo"], estado=e.get("estado", "sin_comprobar"), detalle=e.get("detalle")) for e in self.ecuaciones if e["tipo"] != "identidad"],
+        return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, relaciones=[dict(texto=e["texto"], tipo=e["tipo"], estado=e.get("estado", "sin_comprobar"), detalle=e.get("detalle"), grupo=e.get("grupo")) for e in self.ecuaciones if e["tipo"] != "identidad"],
+                    relaciones_vistas=self.vistas(),
                     epoca_del_proyecto=self.objetivo, cambios_entre_epocas=self.cambios, lecturas_discordantes=self.discordancias, supuestos_descartados=self.descartes, cascada=self.cascada, jugadas=self.jugadas())
 
 

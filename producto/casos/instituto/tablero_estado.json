@@ -1,8 +1,8 @@
 {
  "formato": 1,
  "resumen": {
-  "acotada": 23,
-  "cerrada": 1,
+  "acotada": 22,
+  "cerrada": 2,
   "niebla": 2,
   "supuesta": 2
  },
@@ -10,7 +10,9 @@
   "niebla": {
    "Y": 2
   },
-  "atadas_por_regla": {}
+  "atadas_por_regla": {
+   "Y": 1
+  }
  },
  "variables": [
   {
@@ -20,6 +22,8 @@
    "estado": "acotada",
    "min": -0.177,
    "max": 0.177,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -41,6 +45,8 @@
    "estado": "cerrada",
    "min": 0.0,
    "max": 0.0,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "convenio"
    ],
@@ -60,6 +66,8 @@
    "estado": "acotada",
    "min": 0.618,
    "max": 0.913,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -81,6 +89,8 @@
    "estado": "acotada",
    "min": 165.88,
    "max": 165.92,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -102,6 +112,8 @@
    "estado": "acotada",
    "min": 10.0,
    "max": 13.0,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "satelite@bing"
    ],
@@ -123,6 +135,8 @@
    "estado": "acotada",
    "min": 10.537,
    "max": 10.932,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -144,6 +158,8 @@
    "estado": "acotada",
    "min": 11.45,
    "max": 11.55,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -165,6 +181,8 @@
    "estado": "acotada",
    "min": 13.155,
    "max": 13.563,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -186,13 +204,22 @@
    "estado": "niebla",
    "min": null,
    "max": null,
-   "mecanismos": [],
-   "fuentes": [],
+   "al_menos": 10.0,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio",
+    "satelite@bing"
+   ],
+   "fuentes": [
+    "huella_osm"
+   ],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": [],
-   "por_relacion_sin_comprobar": false,
-   "de_otra_epoca": false
+   "deducida_de": [
+    "Torre está detrás de bloque bajo (posición en fondo)"
+   ],
+   "por_relacion_sin_comprobar": true,
+   "de_otra_epoca": true
   },
   {
    "pieza": "torre",
@@ -201,6 +228,8 @@
    "estado": "supuesta",
    "min": -1.188,
    "max": 25.066,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -223,6 +252,8 @@
    "estado": "acotada",
    "min": 39.908,
    "max": 40.423,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -244,6 +275,8 @@
    "estado": "niebla",
    "min": null,
    "max": null,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [],
    "fuentes": [],
    "medidas": [],
@@ -259,6 +292,8 @@
    "estado": "supuesta",
    "min": 41.6,
    "max": 67.2,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [],
    "fuentes": [
     "hypeandhyper_2021"
@@ -278,6 +313,8 @@
    "estado": "acotada",
    "min": 66.012,
    "max": 66.666,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -299,6 +336,8 @@
    "estado": "acotada",
    "min": 86.703,
    "max": 87.406,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -320,6 +359,8 @@
    "estado": "acotada",
    "min": 8.0,
    "max": 11.0,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "satelite@bing"
    ],
@@ -341,6 +382,8 @@
    "estado": "acotada",
    "min": 8.227,
    "max": 8.438,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -359,20 +402,27 @@
    "pieza": "platillo",
    "variable": "W",
    "eje": "X",
-   "estado": "acotada",
+   "estado": "cerrada",
    "min": 37.42,
    "max": 37.46,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
-    "proyecto:plano@alzado_principal"
+    "convenio",
+    "proyecto:plano@alzado_principal",
+    "satelite@bing"
    ],
    "fuentes": [
-    "alzado_principal"
+    "alzado_principal",
+    "huella_osm"
    ],
    "medidas": [
     "alzado_principal:platillo.W"
    ],
    "discordantes": [],
-   "deducida_de": [],
+   "deducida_de": [
+    "Sala en forma de disco y Sala en forma de disco tienen igual ancho"
+   ],
    "por_relacion_sin_comprobar": false,
    "de_otra_epoca": false
   },
@@ -383,19 +433,25 @@
    "estado": "acotada",
    "min": 37.42,
    "max": 37.46,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
-    "proyecto:plano@alzado_principal"
+    "convenio",
+    "proyecto:plano@alzado_principal",
+    "satelite@bing"
    ],
    "fuentes": [
-    "alzado_principal"
+    "alzado_principal",
+    "huella_osm"
    ],
    "medidas": [],
    "discordantes": [],
    "deducida_de": [
-    "Sala en forma de disco y Sala en forma de disco tienen igual W"
+    "Platillo sobresale de bloque bajo por los dos lados en fondo (por detrás)",
+    "Sala en forma de disco y Sala en forma de disco tienen igual ancho"
    ],
-   "por_relacion_sin_comprobar": false,
-   "de_otra_epoca": false
+   "por_relacion_sin_comprobar": true,
+   "de_otra_epoca": true
   },
   {
    "pieza": "platillo",
@@ -404,6 +460,8 @@
    "estado": "acotada",
    "min": 14.562,
    "max": 14.873,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -425,6 +483,8 @@
    "estado": "acotada",
    "min": 23.0,
    "max": 23.1,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -446,6 +506,8 @@
    "estado": "acotada",
    "min": 22.351,
    "max": 22.391,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -467,6 +529,8 @@
    "estado": "acotada",
    "min": 26.956,
    "max": 26.996,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -488,6 +552,8 @@
    "estado": "acotada",
    "min": 27.403,
    "max": 27.443,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -509,6 +575,8 @@
    "estado": "acotada",
    "min": 10.373,
    "max": 10.413,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -530,6 +598,8 @@
    "estado": "acotada",
    "min": 37.42,
    "max": 37.46,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -551,6 +621,8 @@
    "estado": "acotada",
    "min": 13.528,
    "max": 13.568,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -572,6 +644,8 @@
    "estado": "acotada",
    "min": 27.756,
    "max": 27.796,
+   "al_menos": null,
+   "como_mucho": null,
    "mecanismos": [
     "proyecto:plano@alzado_principal"
    ],
@@ -593,12 +667,88 @@
    "texto": "7 tramos suman el total",
    "tipo": "cadena",
    "estado": "segura",
-   "detalle": null
+   "detalle": null,
+   "grupo": null
   },
   {
-   "texto": "Sala en forma de disco y Sala en forma de disco tienen igual W",
+   "texto": "Sala en forma de disco apoya sobre Bloque bajo",
+   "tipo": "apoya_sobre",
+   "estado": "desmentida",
+   "detalle": "las medidas dan una diferencia de -3.32 a -3.01 m",
+   "grupo": "Platillo apoya sobre bloque bajo"
+  },
+  {
+   "texto": "Platillo sobresale de bloque bajo por los dos lados en fondo (por delante)",
+   "tipo": "lineal",
+   "estado": "desmentida",
+   "detalle": "las medidas dan -11.00 a -8.00 m, fuera de lo que la relación permite",
+   "grupo": "Platillo sobresale de bloque bajo por los dos lados en fondo"
+  },
+  {
+   "texto": "Platillo sobresale de bloque bajo por los dos lados en fondo (por detrás)",
+   "tipo": "lineal",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": "Platillo sobresale de bloque bajo por los dos lados en fondo"
+  },
+  {
+   "texto": "Torre está detrás de bloque bajo (posición en fondo)",
+   "tipo": "lineal",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": "Torre está detrás de bloque bajo"
+  },
+  {
+   "texto": "Sala en forma de disco y Sala en forma de disco tienen igual ancho",
    "tipo": "igual",
    "estado": "segura",
+   "detalle": null,
+   "grupo": null
+  }
+ ],
+ "relaciones_vistas": [
+  {
+   "texto": "Platillo apoya sobre bloque bajo",
+   "respaldo": {
+    "fuentes": 2,
+    "fotos": 5
+   },
+   "estado": "desmentida",
+   "comprobada_en": [],
+   "desmentida_en": [
+    "la base de una es la cota superior de la otra"
+   ],
+   "sin_comprobar_en": [],
+   "detalle": "la base de una es la cota superior de la otra: las medidas dan una diferencia de -3.32 a -3.01 m"
+  },
+  {
+   "texto": "Platillo sobresale de bloque bajo por los dos lados en fondo",
+   "respaldo": {
+    "fuentes": 2,
+    "fotos": 5
+   },
+   "estado": "desmentida",
+   "comprobada_en": [],
+   "desmentida_en": [
+    "por delante"
+   ],
+   "sin_comprobar_en": [
+    "por detrás"
+   ],
+   "detalle": "por delante: las medidas dan -11.00 a -8.00 m, fuera de lo que la relación permite"
+  },
+  {
+   "texto": "Torre está detrás de bloque bajo",
+   "respaldo": {
+    "fuentes": 2,
+    "fotos": 4
+   },
+   "estado": "sin_comprobar",
+   "comprobada_en": [],
+   "desmentida_en": [],
+   "sin_comprobar_en": [
+    "posición en fondo"
+   ],
    "detalle": null
   }
  ],
@@ -671,7 +821,7 @@
     10.536529999999999,
     10.931809999999999
    ],
-   "texto": "Bloque bajo, H: sale 10.54–10.93 m por «cota superior = base + alto (Bloque bajo)»"
+   "texto": "Bloque bajo, alto: sale 10.54–10.93 m por «cota superior = base + alto (Bloque bajo)»"
   },
   {
    "pieza": "torre",
@@ -685,7 +835,7 @@
     -1.1884699999999953,
     25.065710000000003
    ],
-   "texto": "Torre, z: sale -1.19–25.07 m por «cota superior = base + alto (Torre)»"
+   "texto": "Torre, cota de la base: sale -1.19–25.07 m por «cota superior = base + alto (Torre)»"
   },
   {
    "pieza": "platillo",
@@ -699,21 +849,49 @@
     14.561530000000001,
     14.87339
    ],
-   "texto": "Sala en forma de disco, H: sale 14.56–14.87 m por «cota superior = base + alto (Sala en forma de disco)»"
+   "texto": "Sala en forma de disco, alto: sale 14.56–14.87 m por «cota superior = base + alto (Sala en forma de disco)»"
   },
   {
    "pieza": "platillo",
    "variable": "D",
-   "regla": "Sala en forma de disco y Sala en forma de disco tienen igual W",
+   "regla": "Platillo sobresale de bloque bajo por los dos lados en fondo (por detrás)",
    "antes": [
     -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -1.0,
+    Infinity
+   ],
+   "texto": "Sala en forma de disco, fondo: no baja de -1.00 m por «Platillo sobresale de bloque bajo por los dos lados en fondo (por detrás)»"
+  },
+  {
+   "pieza": "torre",
+   "variable": "y",
+   "regla": "Torre está detrás de bloque bajo (posición en fondo)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    10.0,
+    Infinity
+   ],
+   "texto": "Torre, posición en fondo: no baja de 10.00 m por «Torre está detrás de bloque bajo (posición en fondo)»"
+  },
+  {
+   "pieza": "platillo",
+   "variable": "D",
+   "regla": "Sala en forma de disco y Sala en forma de disco tienen igual ancho",
+   "antes": [
+    -1.0,
     Infinity
    ],
    "despues": [
     37.419999999999995,
     37.46
    ],
-   "texto": "Sala en forma de disco, D: sale 37.42–37.46 m por «Sala en forma de disco y Sala en forma de disco tienen igual W»"
+   "texto": "Sala en forma de disco, fondo: sale 37.42–37.46 m por «Sala en forma de disco y Sala en forma de disco tienen igual ancho»"
   }
  ],
  "jugadas": [
@@ -726,7 +904,7 @@
     "y",
     "D"
    ],
-   "texto": "Torre: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+   "texto": "Torre: no se sabe posición en fondo ni fondo (solo que posición en fondo no baja de 10.0 m). Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 2,
@@ -755,9 +933,10 @@
    "pieza": "platillo",
    "eje": "Y",
    "variables": [
-    "y"
+    "y",
+    "D"
    ],
-   "texto": "Sala en forma de disco: posición en fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado."
+   "texto": "Sala en forma de disco: posición en fondo y fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 3,
@@ -787,20 +966,9 @@
    "pieza": "platillo",
    "eje": "X",
    "variables": [
-    "x",
-    "W"
+    "x"
    ],
-   "texto": "Sala en forma de disco: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
-  },
-  {
-   "prioridad": 3,
-   "tipo": "acotada",
-   "pieza": "platillo",
-   "eje": "Y",
-   "variables": [
-    "D"
-   ],
-   "texto": "Sala en forma de disco: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+   "texto": "Sala en forma de disco: posición a lo ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
    "prioridad": 3,

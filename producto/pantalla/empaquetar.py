@@ -126,6 +126,16 @@ def fuentes_elegidas(carpeta_caso, dir_fuentes, salida):
                 huecos=[h["busca"] for h in sel["huecos"]])
 
 
+def _vista_en_palabras(r):
+    """Una relación vista en las fotos, con lo que las medidas dicen de ella."""
+    n = (r.get("respaldo") or {}).get("fuentes"); t = r["texto"] + (f" (lo dicen {n} fuentes independientes)" if n else ""); lista = lambda xs: ", ".join(xs)
+    if r["estado"] == "desmentida": cola = f"las medidas no lo cumplen en: {lista(r['desmentida_en'])}" + (f". Se cumple en: {lista(r['comprobada_en'])}" if r["comprobada_en"] else "")
+    elif r["estado"] == "comprobada": cola = "las medidas lo confirman"
+    elif r["estado"] == "comprobada_en_parte": cola = f"las medidas lo confirman en: {lista(r['comprobada_en'])}. Falta medir a los dos lados: {lista(r['sin_comprobar_en'])}"
+    else: cola = "todavía no hay medidas a los dos lados para comprobarlo; mientras, lo medido en una pieza vale para la otra, sin darlo por cerrado"
+    return dict(estado=r["estado"], texto=f"{t}: {cola}.")
+
+
 def tablero_para_pantalla(carpeta_caso, salida):
     """Lo que el tablero del proyecto sabe y no sabe, para enseñarlo: los planos sacados de él (imagen), lo que se contradice, lo que ha
     cambiado entre épocas, lo que no se puede dibujar y las peticiones, todo en palabras corrientes. Vale para cualquier proyecto con tablero.json."""
@@ -141,7 +151,8 @@ def tablero_para_pantalla(carpeta_caso, salida):
     return dict(epoca=E["epoca_del_proyecto"], piezas=sum(1 for p in T["piezas"] if not p.get("solo")), resumen=E["resumen"],
                 lineas=dict(confirmadas=cuenta("continua"), una_fuente=cuenta("discontinua"), supuestas=cuenta("punteada"), otra_epoca=cuenta("otra_epoca")),
                 minas=[m["texto"] for m in E["minas"]], cambios=[c["texto"] for c in E["cambios_entre_epocas"]], discordantes=[x["texto"] for x in E["lecturas_discordantes"]],
-                descartados=[x["texto"] for x in E["supuestos_descartados"]], avisos=P["avisos"],
+                descartados=[x["texto"] for x in E["supuestos_descartados"]], avisos=P["avisos"], vistas=[_vista_en_palabras(r) for r in E.get("relaciones_vistas", [])],
+                no_entran=T.get("hechos_que_no_entran", []),
                 no_se_puede=[dict(vista=v, nombre=x["nombre"], falta=x["falta"]) for v, D in P["vistas"].items() for x in D["no_se_puede"]],
                 peticiones=agrupar(J, {p["id"]: p.get("nombre", p["id"]) for p in T["piezas"]}), peticiones_total=len(J))
 

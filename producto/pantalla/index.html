@@ -376,11 +376,14 @@ function pintarTablero() {
   const falta = T.no_se_puede.map(x => `${x.nombre}, en ${x.vista === "seccion" ? "la sección" : x.vista === "planta" ? "la planta" : "el alzado"}: falta ${x.falta.join(" y ") || "la forma"}`);
   $("ltablero").replaceChildren(
     ...bloque("Fuentes que se contradicen", T.minas, "e-mina"),
+    ...bloque("Lo que las fotos dicen y las medidas no cumplen", (T.vistas || []).filter(v => v.estado === "desmentida").map(v => v.texto), "e-mina"),
+    ...bloque("Lo que las fotos dicen de unas piezas respecto a otras", (T.vistas || []).filter(v => v.estado !== "desmentida").map(v => v.texto), ""),
     ...bloque("Ha cambiado desde la época del proyecto, o una fuente falla", T.cambios, "e-abierto"),
     ...bloque("Lecturas que se apartan de las demás", T.discordantes, "e-abierto"),
     ...bloque("Supuestos descartados porque chocaban con medidas", T.descartados, "e-abierto"),
     ...bloque("No se puede dibujar todavía", falta, "e-falta"),
     ...bloque("Lo siguiente que hace falta", T.peticiones.map(p => ({ leer: "Leer", buscar: "Buscar", resolver: "Decidir" }[p.tipo] || p.tipo) + ": " + p.texto), ""),
+    ...bloque("Visto en las fotos, pero no ha entrado en las cuentas", T.no_entran || [], "e-abierto"),
     ...bloque("Avisos", T.avisos, "e-abierto"));
   const h = document.querySelector("#modelo h2"); if (h) { h.textContent = "Modelo anterior (todavía no sale de los planos de arriba)"; h.style.color = "var(--no)"; }
 }

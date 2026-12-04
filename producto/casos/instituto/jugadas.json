@@ -1,7 +1,7 @@
 {
  "formato": 1,
  "resumen": {
-  "leer": 9,
+  "leer": 8,
   "buscar": 2,
   "resolver": 0
  },
@@ -111,10 +111,11 @@
    "eje": "Y",
    "estado": "otra_epoca",
    "falta": [
-    "y"
+    "y",
+    "D"
    ],
    "lado": "de costado",
-   "texto": "Sala en forma de disco: posición en fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado.",
+   "texto": "Sala en forma de disco: posición en fondo y fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado.",
    "para_el_buscador": {
     "epoca": "1971",
     "debe_verse": "Sala en forma de disco",
@@ -168,8 +169,7 @@
    "eje": "X",
    "estado": "acotada",
    "falta": [
-    "x",
-    "W"
+    "x"
    ],
    "lado": "de frente",
    "fuente": "inst3",
@@ -180,26 +180,7 @@
     "inst2"
    ],
    "como": "ninguna cara conocida está en su plano",
-   "texto": "Sala en forma de disco (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "platillo",
-   "eje": "Y",
-   "estado": "acotada",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "fuente": "inst3",
-   "vista": "aerea_oblicua",
-   "otras": [
-    "inst4",
-    "inst",
-    "inst2"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Sala en forma de disco (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "texto": "Sala en forma de disco (posición a lo ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",

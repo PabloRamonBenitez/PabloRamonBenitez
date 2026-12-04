@@ -443,6 +443,132 @@
    ]
   },
   {
+   "grupo": "Sala norte y sala sur son simétricas",
+   "respaldo": {
+    "fuentes": 9,
+    "fotos": 10
+   },
+   "origen": "hecho_visto",
+   "tipo": "igual",
+   "a": [
+    "sala_norte",
+    "W"
+   ],
+   "b": [
+    "sala_sur",
+    "W"
+   ],
+   "que": "ancho"
+  },
+  {
+   "grupo": "Sala norte y sala sur son simétricas",
+   "respaldo": {
+    "fuentes": 9,
+    "fotos": 10
+   },
+   "origen": "hecho_visto",
+   "tipo": "igual",
+   "a": [
+    "sala_norte",
+    "D"
+   ],
+   "b": [
+    "sala_sur",
+    "D"
+   ],
+   "que": "fondo"
+  },
+  {
+   "grupo": "Sala norte y sala sur son simétricas",
+   "respaldo": {
+    "fuentes": 9,
+    "fotos": 10
+   },
+   "origen": "hecho_visto",
+   "tipo": "igual",
+   "a": [
+    "sala_norte",
+    "H"
+   ],
+   "b": [
+    "sala_sur",
+    "H"
+   ],
+   "que": "alto"
+  },
+  {
+   "grupo": "Sala norte y sala sur son simétricas",
+   "respaldo": {
+    "fuentes": 9,
+    "fotos": 10
+   },
+   "origen": "hecho_visto",
+   "tipo": "igual",
+   "a": [
+    "sala_norte",
+    "semiancho"
+   ],
+   "b": [
+    "sala_sur",
+    "semiancho"
+   ],
+   "que": "mitad del ancho"
+  },
+  {
+   "grupo": "Sala norte y sala sur son simétricas",
+   "respaldo": {
+    "fuentes": 9,
+    "fotos": 10
+   },
+   "origen": "hecho_visto",
+   "tipo": "igual",
+   "a": [
+    "sala_norte",
+    "largo"
+   ],
+   "b": [
+    "sala_sur",
+    "largo"
+   ],
+   "que": "largo"
+  },
+  {
+   "grupo": "Sala norte y sala sur son simétricas",
+   "respaldo": {
+    "fuentes": 9,
+    "fotos": 10
+   },
+   "origen": "hecho_visto",
+   "tipo": "igual",
+   "a": [
+    "sala_norte",
+    "razon_trasera"
+   ],
+   "b": [
+    "sala_sur",
+    "razon_trasera"
+   ],
+   "que": "cuánto baja hacia atrás"
+  },
+  {
+   "grupo": "Sala norte y sala sur son simétricas",
+   "respaldo": {
+    "fuentes": 9,
+    "fotos": 10
+   },
+   "origen": "hecho_visto",
+   "tipo": "igual",
+   "a": [
+    "sala_norte",
+    "z"
+   ],
+   "b": [
+    "sala_sur",
+    "z"
+   ],
+   "que": "cota de la base"
+  },
+  {
    "tipo": "igual",
    "a": [
     "plaza",

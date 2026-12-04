@@ -8,6 +8,9 @@ Qué sabe leer hoy de la carpeta:
     niveles) y medidas tomadas a escala sobre el dibujo. Todas las de un mismo plano comparten mecanismo: es un solo dibujo.
   - `textos.json` (lo que dicen los documentos: número de plantas…) → rangos de partida, marcados como supuesto.
   - `vistas_arriba.json` y `vistas_arriba_lecturas.json` (círculos medidos en vistas de satélite y lecturas sobre la huella del mapa).
+  - `fuentes.json` (o, si no está, `seleccion.json`: los hechos cruzados entre fotos: «son simétricas», «apoya sobre», «está detrás de») → relaciones entre piezas. Solo
+    entran los hechos cerrados (vistos por dos fuentes independientes). Son relaciones vistas, no medidas: propagan, pero no cierran un
+    dato hasta que las medidas de los dos lados las comprueban; y si las medidas las desmienten, se dice.
   - `tablero_base.json` (piezas y reglas declaradas, cuando no hay representación).
   - `abatimientos.json` (caras abatidas en fotos, con los bordes de otras piezas señalados) → medidas por geometría descriptiva, tomando
     las esquinas conocidas del propio tablero (proceso/abatir.py).
@@ -157,7 +160,77 @@ def desde_vistas_arriba(decl, lect):
     return M
 
 
+# ---------- de los hechos cruzados entre fotos ----------
+TAMANOS = ("W", "D", "H")
+SIN_ECUACION = {"paralelo": "en esta capa todas las piezas van alineadas con los ejes: no añade nada", "perpendicular": "en esta capa todas las piezas van alineadas con los ejes: no añade nada"}
+
+
+def _a_lo_largo(p, eje):
+    """Dónde empieza, dónde acaba y dónde está el centro de una pieza a lo largo de un eje de la planta, como suma de sus variables.
+    Una pieza con radio se sitúa por su centro; una sin variables propias, por su esquina. De otras formas no se sabe todavía."""
+    pos, tam = {"X": ("x", "W"), "Y": ("y", "D")}[eje]; i = p["id"]; propias = p.get("variables") or {}
+    if p.get("solo"): return None
+    if "radio" in propias: return dict(ini=[[[i, pos], 1], [[i, "radio"], -1]], fin=[[[i, pos], 1], [[i, "radio"], 1]], centro=[[[i, pos], 1]])
+    if propias: return None
+    return dict(ini=[[[i, pos], 1]], fin=[[[i, pos], 1], [[i, tam], 1]], centro=[[[i, pos], 1], [[i, tam], 0.5]])
+
+
+def _menos(A, B): return A + [[v, -k] for v, k in B]
+
+
+def desde_hechos(sel, piezas):
+    """sel: el contenido de seleccion.json (proceso/fuentes.py); piezas: {id: pieza} del tablero. Devuelve las reglas y lo que no ha entrado.
+    El fondo (Y) crece hacia atrás y el ancho (X) hacia la derecha mirando el edificio de frente."""
+    from proceso.fuentes import frase
+    from proceso.tablero import NOMBRE
+    R, fuera = [], []
+    for h in (sel or {}).get("hechos", []):
+        k = h["clave"]
+        if k[0] != "relacion": continue
+        rel, entre = k[1], list(k[2]); eje = k[3] if len(k) > 3 else h.get("eje") or h.get("hecho", {}).get("eje"); txt = frase(h)
+        if h["estado"] != "cerrado":
+            fuera.append(f"{txt}: " + ("lo ha visto una sola fuente" if h["estado"] == "abierto" else "las fuentes se contradicen")); continue
+        if any(x not in piezas for x in entre) or len(entre) != 2:
+            fuera.append(f"{txt}: no son piezas del tablero"); continue
+        if rel in SIN_ECUACION:
+            fuera.append(f"{txt}: {SIN_ECUACION[rel]}"); continue
+        a, b = entre; pa, pb = piezas[a], piezas[b]; n = len(R)
+        marca = dict(grupo=txt[0].upper() + txt[1:], respaldo=dict(fuentes=h["fuentes"], fotos=len(set(h.get("fotos", [])))), origen="hecho_visto")
+        igual = lambda va, vb=None, que=None: R.append(dict(marca, tipo="igual", a=[a, va], b=[b, vb or va], que=que or NOMBRE.get(va, va)))
+        lineal = lambda terminos, que, **kw: R.append(dict(marca, tipo="lineal", terminos=terminos, texto=f"{marca['grupo']} ({que})", que=que, **kw))
+        comunes = [v for v in (pa.get("variables") or {}) if v in (pb.get("variables") or {})]
+        if rel in ("simetria", "igual"):
+            for v in TAMANOS: igual(v)
+            for v in comunes: igual(v)
+            if rel == "simetria":
+                igual("z")
+                if eje in ("X", "Y"):                              # una es el reflejo de la otra a lo largo de ese eje: en el otro están a la misma altura
+                    otro = "Y" if eje == "X" else "X"; ga, gb = _a_lo_largo(pa, otro), _a_lo_largo(pb, otro)
+                    if ga and gb: lineal(_menos(ga["centro"], gb["centro"]), "alineadas " + ("en fondo" if otro == "Y" else "a lo ancho"))
+        elif rel == "concentrico":
+            for e in ("X", "Y"):
+                ga, gb = _a_lo_largo(pa, e), _a_lo_largo(pb, e)
+                if ga and gb: lineal(_menos(ga["centro"], gb["centro"]), "centro " + ("a lo ancho" if e == "X" else "en fondo"))
+        elif rel == "apoya_sobre": R.append(dict(marca, tipo="apoya_sobre", pieza=a, sobre=b, que="la base de una es la cota superior de la otra"))
+        elif rel == "encima_de": lineal([[[a, "z"], 1], [[b, "zt"], -1]], "la base de una no baja de la cota superior de la otra", min=0)
+        elif rel in ("mas_alto_que", "mas_bajo_que"):
+            u, v = (a, b) if rel == "mas_alto_que" else (b, a); lineal([[[u, "zt"], 1], [[v, "zt"], -1]], "cota superior", min=0)
+        elif rel in ("detras_de", "delante_de"):
+            u, v = (a, b) if rel == "detras_de" else (b, a); gu, gv = _a_lo_largo(piezas[u], "Y"), _a_lo_largo(piezas[v], "Y")
+            if gu and gv: lineal(_menos(gu["ini"], gv["fin"]), "posición en fondo", min=0)
+        elif rel == "sobresale" and eje in ("X", "Y"):
+            ga, gb = _a_lo_largo(pa, eje), _a_lo_largo(pb, eje)
+            if ga and gb:
+                lineal(_menos(gb["ini"], ga["ini"]), "por delante" if eje == "Y" else "por la izquierda", min=0); lineal(_menos(ga["fin"], gb["fin"]), "por detrás" if eje == "Y" else "por la derecha", min=0)
+        if len(R) == n:
+            conocida = rel in ("simetria", "igual", "concentrico", "apoya_sobre", "encima_de", "mas_alto_que", "mas_bajo_que", "detras_de", "delante_de", "sobresale")
+            fuera.append(f"{txt}: " + ("el tablero no conoce esta relación" if not conocida else "falta saber en qué dirección" if rel == "sobresale" and eje not in ("X", "Y")
+                                       else "todavía no se sabe pasar a números para piezas de esta forma"))
+    return dict(reglas=R, fuera=fuera)
+
+
 def construir(carpeta):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     piezas, medidas, reglas, notas = {}, [], [], []
     base = _lee(carpeta, "tablero_base.json") or {}
     for p in base.get("piezas", []): piezas[p["id"]] = p
@@ -171,9 +244,15 @@ def construir(carpeta):
     medidas += desde_textos((_lee(carpeta, "textos.json") or {}).get("textos", []))
     medidas += desde_vistas_arriba(_lee(carpeta, "vistas_arriba.json"), _lee(carpeta, "vistas_arriba_lecturas.json"))
     medidas = [m for m in medidas if m["pieza"] in piezas]
+    if os.path.exists(os.path.join(carpeta, "fuentes.json")):      # los hechos se cruzan de nuevo desde la lista de fuentes: así no dependen de una selección antigua
+        from proceso.fuentes import cargar as cargar_fuentes, hechos as cruzar_hechos
+        vistos = desde_hechos(dict(hechos=cruzar_hechos(cargar_fuentes(carpeta))), piezas)
+    else: vistos = desde_hechos(_lee(carpeta, "seleccion.json"), piezas)
+    reglas += vistos["reglas"]
     for p in piezas.values():                                      # un cuerpo redondo mide lo mismo de ancho que de fondo: es su definición
         if p.get("forma") in REDONDAS and not p.get("solo"): reglas.append(dict(tipo="igual", a=[p["id"], "W"], b=[p["id"], "D"], comprobada=True))
     T = dict(formato=1, piezas=list(piezas.values()), medidas=medidas, reglas=reglas, sin_trasladar=notas)
+    if vistos["fuera"]: T["hechos_que_no_entran"] = vistos["fuera"]
     if base.get("epoca"): T["epoca"] = base["epoca"]                # la época del proyecto: las medidas de otra época no se cruzan a ciegas
     # abatimientos con marcas de otras piezas: necesitan el tablero ya resuelto (las esquinas conocidas salen de él), así que van en una segunda pasada
     ab = [a for a in (_lee(carpeta, "abatimientos.json") or {}).get("abatimientos", []) if a.get("marcas") and a.get("cara_del_tablero")]
@@ -195,6 +274,8 @@ if __name__ == "__main__":
     I = resolver(T).informe(); json.dump(I, open(os.path.join(carpeta, "tablero_estado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(T['piezas'])} piezas, {len(T['medidas'])} medidas, {len(T['reglas'])} reglas →", I["resumen"], "| niebla por eje:", I["libres"]["niebla"])
     if T["sin_trasladar"]: print(f"  {len(T['sin_trasladar'])} variables del modelo no vienen de una medida directa (derivadas o supuestas) y no se han trasladado")
+    for r in I["relaciones_vistas"]: print(f"  visto en {r['respaldo']['fuentes']} fuentes: {r['texto']} → {r['estado']}" + (f" ({r['detalle']})" if r.get("detalle") else ""))
+    for f in T.get("hechos_que_no_entran", []): print("  no entra:", f)
     for c in I["cascada"][:6]: print("  cascada:", c["texto"])
     for m in I["minas"]: print("  MINA:", m["texto"])
     for j in [j for j in I["jugadas"] if j["tipo"] != "mina"][:6]: print("  jugada:", j["texto"])

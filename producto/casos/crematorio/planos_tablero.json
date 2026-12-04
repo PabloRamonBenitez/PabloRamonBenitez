@@ -496,11 +496,11 @@
      "nombre": "Sala norte",
      "puntos": [
       [
-       -4.17,
+       -4.147,
        15.985
       ],
       [
-       18.63,
+       18.607,
        15.985
       ]
      ],
@@ -515,11 +515,11 @@
      "nombre": "Sala norte",
      "puntos": [
       [
-       -4.17,
+       -4.147,
        35.775
       ],
       [
-       18.63,
+       18.607,
        35.775
       ]
      ],
@@ -535,11 +535,11 @@
      "nombre": "Sala norte",
      "puntos": [
       [
-       -4.17,
+       -4.147,
        15.985
       ],
       [
-       -4.17,
+       -4.147,
        35.775
       ]
      ],
@@ -554,11 +554,11 @@
      "nombre": "Sala norte",
      "puntos": [
       [
-       18.63,
+       18.607,
        15.985
       ],
       [
-       18.63,
+       18.607,
        35.775
       ]
      ],
@@ -567,7 +567,7 @@
       "x",
       "semiancho"
      ],
-     "margen": 0.5
+     "margen": 1.0
     }
    ],
    "no_se_puede": []
@@ -812,11 +812,11 @@
      "nombre": "Sala norte",
      "puntos": [
       [
-       -4.17,
+       -4.147,
        1.0
       ],
       [
-       18.63,
+       18.607,
        1.0
       ]
      ],
@@ -831,11 +831,11 @@
      "nombre": "Sala norte",
      "puntos": [
       [
-       -4.17,
+       -4.147,
        18.8
       ],
       [
-       18.63,
+       18.607,
        18.8
       ]
      ],
@@ -850,11 +850,11 @@
      "nombre": "Sala norte",
      "puntos": [
       [
-       -4.17,
+       -4.147,
        1.0
       ],
       [
-       -4.17,
+       -4.147,
        18.8
       ]
      ],
@@ -869,11 +869,11 @@
      "nombre": "Sala norte",
      "puntos": [
       [
-       18.63,
+       18.607,
        1.0
       ],
       [
-       18.63,
+       18.607,
        18.8
       ]
      ],
@@ -882,7 +882,7 @@
       "x",
       "semiancho"
      ],
-     "margen": 0.5
+     "margen": 1.0
     }
    ],
    "no_se_puede": []
@@ -1204,7 +1204,7 @@
   }
  },
  "avisos": [
-  "Sala sur: su forma («tronco_arcos») no está en el registro; se dibuja como su caja",
-  "Sala norte: su forma («tronco_arcos») no está en el registro; se dibuja como su caja"
+  "Sala sur: su forma no está entre las que el programa sabe dibujar todavía; se dibuja como la caja que la envuelve",
+  "Sala norte: su forma no está entre las que el programa sabe dibujar todavía; se dibuja como la caja que la envuelve"
  ]
 }

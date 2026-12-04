@@ -29,6 +29,8 @@ from collections import defaultdict
 USOS = ("planta", "alzado")
 PROYECTO = ("maqueta", "dibujo")          # dicen lo proyectado, no lo construido: no cierran un hecho sin una foto del edificio
 EQUIVALENCIAS = ("simetria", "igual")
+# relaciones en las que importa el orden: «a apoya sobre b» no es «b apoya sobre a»
+DIRIGIDAS = ("apoya_sobre", "encima_de", "detras_de", "delante_de", "mas_alto_que", "mas_bajo_que", "sobresale")
 VISTA_USO = {"cenital": {"planta"}, "aerea_oblicua": {"planta", "alzado"}, "maqueta": {"planta", "alzado"}, "dibujo": {"planta", "alzado"},
              "suelo": {"alzado"}, "interior": {"seccion"}, "obra": {"seccion"}, "detalle": set()}
 
@@ -67,7 +69,9 @@ def contraste_curador(d):
 
 # ---------- D. Cruzar hechos ----------
 def _clave(h):
-    if h["tipo"] == "relacion": return ("relacion", h["rel"], tuple(sorted(h["entre"])))
+    if h["tipo"] == "relacion":
+        entre = tuple(h["entre"]) if h["rel"] in DIRIGIDAS else tuple(sorted(h["entre"]))
+        return ("relacion", h["rel"], entre) + ((h["eje"],) if h["rel"] == "sobresale" and h.get("eje") else ())      # sobresalir a lo ancho y en fondo son dos hechos
     if h["tipo"] == "conteo": return ("conteo", h["parte"], h["que"])
     return (h["tipo"], h.get("parte"), h.get("que"))
 
@@ -83,6 +87,7 @@ def hechos(d):
             e["autores"].add(autor(im)); e["valores"][h.get("valor")].add(autor(im))
             if im.get("vista") not in PROYECTO: e["construido"].add(autor(im))
             e.setdefault("ejemplo", h)
+            if h.get("eje"): e.setdefault("ejes", defaultdict(int))[h["eje"]] += 1
     out = []
     for k, e in g.items():
         vals = {v: a for v, a in e["valores"].items() if v is not None}
@@ -92,6 +97,7 @@ def hechos(d):
         valor = max(vals, key=lambda v: len(vals[v])) if vals else None
         out.append(dict(clave=list(k), hecho=e.get("ejemplo") or dict(tipo=k[0]), valor=valor, estado=estado,
                         fuentes=len(e["autores"]), fotos=e["fotos"], autores=sorted(e["autores"])))
+        if e.get("ejes"): out[-1]["eje"] = max(e["ejes"], key=e["ejes"].get)
     return sorted(out, key=lambda h: ({"mina": 0, "cerrado": 1, "abierto": 2}[h["estado"]], -h["fuentes"]))
 
 
@@ -210,6 +216,10 @@ def frase(h):
     k = h["clave"]; e = h["hecho"]
     if k[0] == "relacion":
         a = " y ".join(x.replace("_", " ") for x in k[2])
+        if k[1] in DIRIGIDAS and len(k[2]) == 2:
+            u, v = (x.replace("_", " ") for x in k[2]); donde = {"X": " a lo ancho", "Y": " en fondo"}.get(k[3] if len(k) > 3 else None, "")
+            return {"apoya_sobre": f"{u} apoya sobre {v}", "encima_de": f"{u} está por encima de {v}", "detras_de": f"{u} está detrás de {v}", "delante_de": f"{u} está delante de {v}",
+                    "mas_alto_que": f"{u} llega más alto que {v}", "mas_bajo_que": f"{u} llega menos alto que {v}", "sobresale": f"{u} sobresale de {v} por los dos lados{donde}"}[k[1]]
         return {"simetria": f"{a} son simétricas", "igual": f"{a} son iguales", "paralelo": f"{a} son paralelas",
                 "concentrico": f"{a} tienen el mismo centro", "perpendicular": f"{a} son perpendiculares"}.get(k[1], f"{a}: {k[1]}")
     if k[0] == "conteo": return f"{k[1].replace('_', ' ')}: {h['valor']} {k[2]}"

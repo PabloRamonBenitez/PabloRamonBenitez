@@ -404,6 +404,123 @@
    "margen": 0.05
   },
   {
+   "grupo": "Platillo apoya sobre bloque bajo",
+   "respaldo": {
+    "fuentes": 2,
+    "fotos": 5
+   },
+   "origen": "hecho_visto",
+   "tipo": "apoya_sobre",
+   "pieza": "platillo",
+   "sobre": "bloque_bajo",
+   "que": "la base de una es la cota superior de la otra"
+  },
+  {
+   "grupo": "Platillo sobresale de bloque bajo por los dos lados en fondo",
+   "respaldo": {
+    "fuentes": 2,
+    "fotos": 5
+   },
+   "origen": "hecho_visto",
+   "tipo": "lineal",
+   "terminos": [
+    [
+     [
+      "bloque_bajo",
+      "y"
+     ],
+     1
+    ],
+    [
+     [
+      "platillo",
+      "y"
+     ],
+     -1
+    ]
+   ],
+   "texto": "Platillo sobresale de bloque bajo por los dos lados en fondo (por delante)",
+   "que": "por delante",
+   "min": 0
+  },
+  {
+   "grupo": "Platillo sobresale de bloque bajo por los dos lados en fondo",
+   "respaldo": {
+    "fuentes": 2,
+    "fotos": 5
+   },
+   "origen": "hecho_visto",
+   "tipo": "lineal",
+   "terminos": [
+    [
+     [
+      "platillo",
+      "y"
+     ],
+     1
+    ],
+    [
+     [
+      "platillo",
+      "D"
+     ],
+     1
+    ],
+    [
+     [
+      "bloque_bajo",
+      "y"
+     ],
+     -1
+    ],
+    [
+     [
+      "bloque_bajo",
+      "D"
+     ],
+     -1
+    ]
+   ],
+   "texto": "Platillo sobresale de bloque bajo por los dos lados en fondo (por detrás)",
+   "que": "por detrás",
+   "min": 0
+  },
+  {
+   "grupo": "Torre está detrás de bloque bajo",
+   "respaldo": {
+    "fuentes": 2,
+    "fotos": 4
+   },
+   "origen": "hecho_visto",
+   "tipo": "lineal",
+   "terminos": [
+    [
+     [
+      "torre",
+      "y"
+     ],
+     1
+    ],
+    [
+     [
+      "bloque_bajo",
+      "y"
+     ],
+     -1
+    ],
+    [
+     [
+      "bloque_bajo",
+      "D"
+     ],
+     -1
+    ]
+   ],
+   "texto": "Torre está detrás de bloque bajo (posición en fondo)",
+   "que": "posición en fondo",
+   "min": 0
+  },
+  {
    "tipo": "igual",
    "a": [
     "platillo",
@@ -417,5 +534,8 @@
   }
  ],
  "sin_trasladar": [],
+ "hechos_que_no_entran": [
+  "bloque bajo y torre son paralelas: en esta capa todas las piezas van alineadas con los ejes: no añade nada"
+ ],
  "epoca": "1971"
 }

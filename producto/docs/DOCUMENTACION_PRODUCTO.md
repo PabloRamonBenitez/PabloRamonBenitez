@@ -159,7 +159,7 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 | Expediente y comprobador | Guarda medidas con su fuente; comprueba el modelo contra cada una | `expediente/` | Funciona |
 | Rangos | Cruza las lecturas de cada medida; cerrada, abierta, mina | `expediente/rangos.py` | Funciona, medida a medida; sin ejes ni propagación |
 | Ciclo | Memoria de lo leído, emparejar entre fuentes, diario, preguntas | `proceso/ciclo.py` | Versión mínima: solo empareja círculos entre vistas desde arriba |
-| **Tablero 3D** | Piezas × ejes, reglas que propagan, jugadas con dirección | — | **No existe** |
+| **Tablero 3D** | Piezas × ejes, reglas que propagan, jugadas con dirección | `proceso/tablero.py` | Capa 1 hecha y probada con un edificio inventado; sin conectar a los lectores ni a ningún caso real |
 | Formas | Reconoce y construye formas matemáticas | `representador/formas.py` | Funciona |
 | Constructor del volumen | Levanta el modelo desde el expediente | `representador/construir.py` | Funciona; la descripción de piezas se escribe a mano |
 | Simulador | Calcula cómo se vería el modelo en cada foto | — | **No existe**; hay un borrador externo revisado (pasa 4 de 6 de sus pruebas) |
@@ -387,10 +387,17 @@ Resumen: **5 hechos, 17 parciales, 14 sin empezar**, de 36.
 | Sombra confundida con cubierta | Plantas falsas | Las sombras pasan a ser dato (posición en el suelo), pendiente |
 | Dos sesiones escriben en la misma rama | Conflictos | Traer cambios antes de subir |
 
-**Decisiones de Pablo pendientes**
-1. Confirmar este documento como referencia.
-2. Confirmar el tercer edificio de desarrollo y los tres reservados.
-3. Decidir si los proyectos (paso 5) deben adelantarse aunque su formato cambie después.
+**Decisiones de Pablo (04/12/2026)**
+1. Este documento es la referencia única. **Confirmado.**
+2. El tercer edificio de desarrollo es el Instituto de Información de Kyiv (torre, bloque y sala en forma de disco). **Confirmado.** Los
+   tres reservados no cambian.
+3. Los proyectos en la pantalla van en el paso 5. **Confirmado.**
+
+**Avance del paso 1 (04/12/2026).** Existe el contrato de datos y el tablero de piezas × ejes (`proceso/tablero.py`): medidas con
+fuente, método y mecanismo; reglas en cascada (identidad, apoyo, cadena, igualdad, centro común, proporción); minas de medida y de
+regla, que nombran las medidas originales que no pueden ser ciertas a la vez; lo que queda en niebla por eje; y jugadas en palabras
+corrientes, por pieza y eje. Probado con un edificio inventado (6 pruebas). **Todavía no lo usa ningún edificio real**: eso es el
+paso 2. Las relaciones se declaran; probarlas en vez de declararlas (F35) sigue pendiente.
 
 ---
 

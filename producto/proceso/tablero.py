@@ -1,0 +1,223 @@
+"""El tablero del buscaminas, capa 1: piezas × ejes (docs/DOCUMENTACION_PRODUCTO.md, apartados 9.2 y 10). Sirve para cualquier edificio.
+
+CONTRATO DE DATOS (`<proyecto>/tablero.json`), el que comparten todos los lectores:
+
+    {"formato": 1,
+     "piezas":  [{"id": "a", "nombre": "…", "forma": "prisma", "variables": {"radio": {"eje": "XY"}}},      # variables propias, opcional
+                 {"id": "t1", "nombre": "Tramo 1", "solo": ["W"]}],                                          # auxiliar: un tramo de una cadena de cotas
+     "medidas": [{"id": "m1", "pieza": "a", "variable": "W", "valor": 20.0, "margen": 0.3,                   # o "min"/"max"
+                  "fuente": "plano_1", "metodo": "cota_escrita", "lector": "leer_plano", "mecanismo": null, "supuesto": false}],
+     "reglas":  [{"tipo": "apoya_sobre", "pieza": "b", "sobre": "a"}, …]}
+
+  - Toda pieza tiene las variables x, y, z (posición de su origen), W, D, H (tamaño en X, Y, Z) y zt (cota superior), más las propias
+    de su forma. Cada variable pertenece a un eje: X, Y, Z, o XY si vale para los dos de la planta (un radio).
+  - Una MEDIDA es un rango de una variable, con su fuente, su método y quién la leyó.
+  - MECANISMO: lo que hace que dos medidas compartan error. Por defecto, método + fuente. Dos medidas del mismo mecanismo cuentan
+    como una sola para cerrar (regla R5: en metros, independencia de método, no de autor).
+
+REGLAS (ecuaciones lineales entre variables; propagan en cascada, como destapar un cero en el buscaminas):
+    identidad      zt = z + H                         (automática, una por pieza)
+    apoya_sobre    z de la pieza = zt de la de abajo
+    cadena         suma de variables = total          {"tipo": "cadena", "partes": [["a","W"],["b","W"]], "total": ["c","W"]}
+    igual          dos variables valen lo mismo       {"tipo": "igual", "a": ["a","H"], "b": ["b","H"]}
+    mismo_centro   x e y comunes                      {"tipo": "mismo_centro", "piezas": ["a","b"]}
+    proporcion     a = razón × b                      {"tipo": "proporcion", "a": ["a","H"], "b": ["b","H"], "razon": 0.8, "margen": 0.05}
+    lineal         forma general                      {"tipo": "lineal", "terminos": [[["a","x"], 1], [["b","x"], -1]], "igual_a": 0, "margen": 0}
+
+ESTADOS de una variable: niebla (sin rango), supuesta (solo supuestos), acotada (rango ancho o un solo mecanismo), cerrada (rango
+dentro de tolerancia y al menos dos mecanismos independientes). MINA: dos rangos fiables que no se tocan; se anota, no se corrige.
+"""
+import json, math, os
+from collections import defaultdict
+from itertools import combinations
+
+BASE = {"x": "X", "y": "Y", "z": "Z", "W": "X", "D": "Y", "H": "Z", "zt": "Z"}
+INF = math.inf
+VE = {"X": "una vista desde arriba o un alzado de frente", "Y": "una vista desde arriba o una vista de lado", "Z": "un alzado, una sección o una foto desde el suelo",
+      "XY": "una vista desde arriba"}
+
+
+def _mec(m): return m.get("mecanismo") or f"{m.get('metodo', '?')}@{m.get('fuente', '?')}"
+
+
+def _rango(m):
+    if "min" in m and "max" in m: return float(m["min"]), float(m["max"])
+    g = float(m.get("margen", max(0.05, 0.01 * abs(m["valor"])))); return m["valor"] - g, m["valor"] + g
+
+
+class Tablero:
+    def __init__(self, datos):
+        self.datos = datos; self.vars = {}; self.minas = []; self.cascada = []; self.ecuaciones = []
+        for p in datos["piezas"]:
+            ejes = dict(BASE, **{k: v.get("eje", "XY") for k, v in (p.get("variables") or {}).items()})
+            if p.get("solo"): ejes = {k: e for k, e in ejes.items() if k in p["solo"]}            # tramo o medida auxiliar: no es un cuerpo del edificio
+            for k, eje in ejes.items():
+                self.vars[(p["id"], k)] = dict(pieza=p["id"], variable=k, eje=eje, lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(),
+                                               medidas=[], discordantes=[], deducida_de=[], tolerancia=(p.get("tolerancias") or {}).get(k))
+            if all((p["id"], k) in self.vars for k in ("zt", "z", "H")):
+                self._ec("identidad", f"cota superior = base + alto ({p.get('nombre', p['id'])})", [((p["id"], "zt"), 1), ((p["id"], "z"), -1), ((p["id"], "H"), -1)])
+        self.auxiliar = {p["id"] for p in datos["piezas"] if p.get("solo")}
+        self.nombre = {p["id"]: p.get("nombre", p["id"]) for p in datos["piezas"]}
+        for r in datos.get("reglas", []): self._regla(r)
+
+    # ---------- reglas → ecuaciones lineales: Σ coef·var = c ± margen ----------
+    def _ec(self, tipo, texto, terminos, c=0.0, margen=0.0):
+        self.ecuaciones.append(dict(tipo=tipo, texto=texto, terminos=[(tuple(v), float(k)) for v, k in terminos], c=float(c), margen=float(margen)))
+
+    def _regla(self, r):
+        t = r["tipo"]; n = self.nombre
+        if t == "apoya_sobre": self._ec(t, f"{n[r['pieza']]} apoya sobre {n[r['sobre']]}", [((r["pieza"], "z"), 1), ((r["sobre"], "zt"), -1)])
+        elif t == "cadena": self._ec(t, f"{len(r['partes'])} tramos suman el total", [(tuple(v), 1) for v in r["partes"]] + [(tuple(r["total"]), -1)], margen=r.get("margen", 0))
+        elif t == "igual": self._ec(t, f"{n[r['a'][0]]} y {n[r['b'][0]]} tienen igual {r['a'][1]}", [(tuple(r["a"]), 1), (tuple(r["b"]), -1)], margen=r.get("margen", 0))
+        elif t == "mismo_centro":
+            a = r["piezas"][0]
+            for b in r["piezas"][1:]:
+                for k in ("x", "y"): self._ec(t, f"{n[a]} y {n[b]} comparten centro", [((a, k), 1), ((b, k), -1)], margen=r.get("margen", 0))
+        elif t == "proporcion":
+            g = r.get("margen", 0.0)                                          # el margen de la razón se reparte al propagar (ver _despejar)
+            self.ecuaciones.append(dict(tipo=t, texto=f"{n[r['a'][0]]} es {r['razon']:g} veces {n[r['b'][0]]} en {r['a'][1]}",
+                                        terminos=[(tuple(r["a"]), 1.0), (tuple(r["b"]), -float(r["razon"]))], c=0.0, margen=0.0, razon=(float(r["razon"]), float(g))))
+        elif t == "lineal": self._ec(t, r.get("texto", "relación lineal"), [(tuple(v), k) for v, k in r["terminos"]], r.get("igual_a", 0), r.get("margen", 0))
+        else: raise ValueError(f"regla desconocida: {t}")
+
+    # ---------- medidas → rango de cada variable ----------
+    def _cruzar(self):
+        por = defaultdict(list)
+        for m in self.datos.get("medidas", []):
+            k = (m["pieza"], m["variable"])
+            if k not in self.vars: raise ValueError(f"medida {m.get('id')}: no existe la variable {k}")
+            por[k].append(m)
+        for k, ms in por.items():
+            v = self.vars[k]; mejor = None
+            for n in range(len(ms), 0, -1):                                   # el mayor grupo compatible; entre iguales, el de más mecanismos
+                for g in combinations(ms, n):
+                    lo = max(_rango(m)[0] for m in g); hi = min(_rango(m)[1] for m in g)
+                    if lo <= hi + 1e-9:
+                        firmes = {_mec(m) for m in g if not m.get("supuesto")}
+                        if mejor is None or len(firmes) > mejor[0]: mejor = (len(firmes), g, lo, hi)
+                if mejor: break
+            _, g, lo, hi = mejor
+            v.update(lo=lo, hi=hi, medidas=[m.get("id") for m in g], discordantes=[m.get("id") for m in ms if m not in g])
+            v["mecanismos"] = {_mec(m) for m in g if not m.get("supuesto")}; v["fuentes"] = {m.get("fuente") for m in g}; v["supuesto"] = not v["mecanismos"]
+            v["raices"] = {k}; v["directo"] = (lo, hi)
+            fuera = [m for m in ms if m not in g and not m.get("supuesto")]
+            if fuera:
+                self.minas.append(dict(pieza=k[0], variable=k[1], tipo="medidas", dentro=[m.get("id") for m in g], fuera=[m.get("id") for m in fuera],
+                                       texto=f"{self.nombre[k[0]]}, {k[1]}: {len(g)} medida(s) dicen {lo:.2f}–{hi:.2f} m y {len(fuera)} dice(n) otra cosa ({', '.join(f'{m['valor']:g}' if 'valor' in m else '?' for m in fuera)})"))
+
+    # ---------- propagación en cascada ----------
+    def _despejar(self, ec, objetivo):
+        """Rango del término `objetivo` de la ecuación a partir de los demás (aritmética de intervalos). None si falta alguno."""
+        lo, hi = ec["c"] - ec["margen"], ec["c"] + ec["margen"]; mec, fu, sup, rai = set(), set(), False, set()
+        for v, k in ec["terminos"]:
+            if v == objetivo[0]: continue
+            x = self.vars[v]
+            if not math.isfinite(x["lo"]) or not math.isfinite(x["hi"]): return None
+            a, b = sorted((k * x["lo"], k * x["hi"]))
+            if "razon" in ec and k != 1.0:                                    # la razón también tiene margen
+                r, g = ec["razon"]; ext = [-(r + s) * q for s in (-g, g) for q in (x["lo"], x["hi"])]; a, b = min(ext), max(ext)
+            lo, hi = lo - b, hi - a; mec |= x["mecanismos"]; fu |= x["fuentes"]; sup = sup or x["supuesto"]; rai |= x["raices"]
+        k = objetivo[1]
+        if "razon" in ec and k != 1.0:
+            r, g = ec["razon"]; ext = [q / (r + s) for s in (-g, g) for q in (-hi, -lo) if abs(r + s) > 1e-9]; return min(ext), max(ext), mec, fu, sup, rai
+        a, b = sorted((lo / k, hi / k)); return a, b, mec, fu, sup, rai
+
+    def _propagar(self, pasadas=60):
+        for _ in range(pasadas):
+            cambio = False
+            for ec in self.ecuaciones:
+                for obj in ec["terminos"]:
+                    r = self._despejar(ec, obj)
+                    if r is None: continue
+                    lo, hi, mec, fu, sup, rai = r; v = self.vars[obj[0]]
+                    if lo > v["hi"] + 1e-6 or hi < v["lo"] - 1e-6:
+                        self._mina_de_regla(v["raices"] | rai, ec); continue
+                    nlo, nhi = max(v["lo"], lo), min(v["hi"], hi)
+                    estrecha = nlo > v["lo"] + 1e-6 or nhi < v["hi"] - 1e-6
+                    nuevos = not (mec <= v["mecanismos"]) and lo >= v["lo"] - 1e-6 and hi <= v["hi"] + 1e-6 and (hi - lo) <= (v["hi"] - v["lo"]) + 1e-6
+                    if estrecha or nuevos:
+                        antes = (v["lo"], v["hi"]); era_niebla = not math.isfinite(v["lo"]) or not math.isfinite(v["hi"])
+                        v.update(lo=nlo, hi=nhi); v["mecanismos"] |= mec; v["fuentes"] |= fu; v["raices"] |= rai
+                        v["supuesto"] = (v["supuesto"] and sup) if not era_niebla else sup
+                        if ec["texto"] not in v["deducida_de"]: v["deducida_de"].append(ec["texto"])
+                        if estrecha:
+                            self.cascada.append(dict(pieza=obj[0][0], variable=obj[0][1], regla=ec["texto"], antes=antes, despues=(nlo, nhi),
+                                                     texto=f"{self.nombre[obj[0][0]]}, {obj[0][1]}: {'sale' if era_niebla else 'se estrecha a'} {nlo:.2f}–{nhi:.2f} m por «{ec['texto']}»"))
+                        cambio = True
+            if not cambio: break
+
+    def _mina_de_regla(self, raices, ec):
+        """Una contradicción entre medidas a través de reglas: se dice qué medidas originales no pueden ser ciertas a la vez, una sola vez."""
+        clave = frozenset(raices)
+        if any(m.get("clave") == clave for m in self.minas): return
+        partes = []
+        for k in sorted(clave):
+            x = self.vars[k]; lo, hi = x.get("directo", (x["lo"], x["hi"]))
+            partes.append(f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: {lo:.2f}–{hi:.2f} m ({', '.join(sorted(f for f in x['fuentes'] if f)) or 'supuesto'})")
+        self.minas.append(dict(tipo="regla", clave=clave, variables=[list(k) for k in sorted(clave)], regla=ec["texto"],
+                               texto="no pueden ser ciertas a la vez: " + "; ".join(partes)))
+
+    # ---------- estados, lo que queda libre y la siguiente jugada ----------
+    def _estado(self, v):
+        if not math.isfinite(v["lo"]) or not math.isfinite(v["hi"]): return "niebla"
+        if v["supuesto"] or not v["mecanismos"]: return "supuesta"
+        mid = (v["lo"] + v["hi"]) / 2; tol = v["tolerancia"] or max(0.10, 0.02 * abs(mid))
+        return "cerrada" if len(v["mecanismos"]) >= 2 and v["hi"] - v["lo"] <= 2 * tol + 1e-9 else "acotada"
+
+    def resolver(self):
+        self.minas, self.cascada = [], []
+        for v in self.vars.values(): v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), medidas=[], discordantes=[], deducida_de=[])
+        self._cruzar(); self._propagar()
+        for v in self.vars.values(): v["estado"] = self._estado(v)
+        return self
+
+    def libres(self):
+        """Cuántas variables quedan en niebla por eje, y cuántas de ellas quedarían atadas por alguna regla si se supiera otra."""
+        n = defaultdict(int); atables = defaultdict(int)
+        en_regla = {v for ec in self.ecuaciones if ec["tipo"] != "identidad" for v, _ in ec["terminos"]}
+        for k, v in self.vars.items():
+            if v["estado"] == "niebla":
+                n[v["eje"]] += 1
+                if k in en_regla: atables[v["eje"]] += 1
+        return dict(niebla=dict(n), atadas_por_regla=dict(atables))
+
+    def jugadas(self):
+        """Qué conviene conseguir, de más a menos urgente, en palabras corrientes: primero las contradicciones; después, por pieza y eje,
+        lo que no se sabe, lo que solo es un supuesto y lo que depende de una sola fuente. Las piezas de las que ya se sabe algo van antes."""
+        J = [dict(prioridad=0, tipo="mina", texto="Se contradicen: " + m["texto"]) for m in self.minas]
+        orden = {"niebla": 1, "supuesta": 2, "acotada": 3}; G = defaultdict(list); sabe = defaultdict(int)
+        for (p, k), v in self.vars.items():
+            if p in self.auxiliar: continue
+            if v["estado"] in ("acotada", "cerrada"): sabe[p] += 1
+            if v["estado"] in orden and not (k == "zt" and self.vars.get((p, "H"), {}).get("estado") == v["estado"]): G[(p, v["eje"], v["estado"])].append(k)
+        fin = {"supuesta": "solo se apoya en un supuesto", "acotada": "depende de una sola fuente o tiene un margen ancho"}
+        for (p, eje, est), ks in sorted(G.items(), key=lambda g: (orden[g[0][2]], -sabe[g[0][0]], g[0][0], g[0][1])):
+            cosas = " ni ".join(NOMBRE.get(k, k) for k in ks) if est == "niebla" else " y ".join(NOMBRE.get(k, k) for k in ks)
+            frase = f"no se sabe {cosas}" if est == "niebla" else f"{cosas}: {fin[est]}"
+            J.append(dict(prioridad=orden[est], tipo=est, pieza=p, eje=eje, variables=ks, texto=f"{self.nombre[p]}: {frase}. Hace falta {VE[eje]}."))
+        return J
+
+    def informe(self):
+        M = [{k: v for k, v in m.items() if k != "clave"} for m in self.minas]
+        V = [dict(pieza=p, variable=k, eje=v["eje"], estado=v["estado"], min=None if not math.isfinite(v["lo"]) else round(v["lo"], 3),
+                  max=None if not math.isfinite(v["hi"]) else round(v["hi"], 3), mecanismos=sorted(v["mecanismos"]), fuentes=sorted(x for x in v["fuentes"] if x),
+                  medidas=v["medidas"], discordantes=v["discordantes"], deducida_de=v["deducida_de"]) for (p, k), v in self.vars.items()]
+        cuenta = defaultdict(int)
+        for v in V: cuenta[v["estado"]] += 1
+        return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, cascada=self.cascada, jugadas=self.jugadas())
+
+
+NOMBRE = {"x": "posición a lo ancho", "y": "posición en fondo", "z": "cota de la base", "W": "ancho", "D": "fondo", "H": "alto", "zt": "cota superior"}
+
+
+def resolver(datos): return Tablero(datos).resolver()
+
+
+if __name__ == "__main__":
+    import sys
+    carpeta = sys.argv[1]; T = resolver(json.load(open(os.path.join(carpeta, "tablero.json"), encoding="utf-8"))); I = T.informe()
+    json.dump(I, open(os.path.join(carpeta, "tablero_estado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(I["resumen"], I["libres"])
+    for c in I["cascada"]: print("  cascada:", c["texto"])
+    for m in I["minas"]: print("  MINA:", m["texto"])
+    for j in I["jugadas"][:8]: print("  jugada:", j["texto"])

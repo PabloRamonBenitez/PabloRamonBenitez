@@ -1,6 +1,6 @@
 # Salut desmontable · 1:300 · dos partes encajables
 
-> **04/12: los dos archivos que cuentan están en `FINAL_1-300/` (ver su `LEEME.md` y `MEDIDAS_1-300.md`):** detalle y molde de microcemento, cada uno con las dos partes dentro. La versión de menos detalle del 30/11 (modelos 2 y 4 de la tabla de abajo, muy simplificada) queda sustituida por la de microcemento (`SALUT_MOLDE=2`); sus archivos desmontables están en `HISTORICO/molde_grueso_1-300/`.
+> **04/12: los dos archivos que cuentan están en `FINAL_1-300/` (ver su `LEEME.txt` y `MEDIDAS_1-300.md`; se montan con `montar_final.py`):** detalle y molde de microcemento, cada uno con las dos partes dentro. La versión de menos detalle del 30/11 (modelos 2 y 4 de la tabla de abajo, muy simplificada) queda sustituida por la de microcemento (`SALUT_MOLDE=2`); sus archivos desmontables están en `HISTORICO/molde_grueso_1-300/`.
 
 Generado con `salut_desmontable.py` desde el modelo de máximo detalle (`edificio.py`), el 30/11/2026. Escala 1:300: 1 m real = 3,333 mm.
 

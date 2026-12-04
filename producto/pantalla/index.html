@@ -130,6 +130,12 @@ h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spa
     <details><summary>Qué parte está vista por cuántas fuentes</summary>
       <img id="icobertura" alt="Tabla: cada parte del edificio, para la planta y para el alzado, con las fotos que la sostienen" style="width:100%;max-width:1150px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:4px"></details>
   </section>
+  <section class="panel" id="ptablero" aria-label="Planos del edificio según lo que se sabe" hidden>
+    <h2>1 · Planos del edificio, según lo que se sabe</h2>
+    <p class="msg" id="ttablero" style="margin:0 0 8px"></p>
+    <img id="itablero" alt="Planta, alzado y sección sacados de las medidas del proyecto; el trazo de cada línea indica lo segura que es" style="width:100%;max-width:1400px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:4px">
+    <div id="ltablero"></div>
+  </section>
   <section class="panel" id="pplanta" aria-label="Planta de cubiertas" hidden>
     <h2>1 · Planta de cubiertas</h2>
     <p class="msg" id="tplanta" style="margin:0 0 8px"></p>
@@ -209,7 +215,7 @@ async function cargar() {
   $("sub").textContent = D.sin_matriz ? `Modelo en construcción · ${(D.piezas || []).length} piezas · ${Object.keys(D.fotos).length} fotos y vistas de satélite usadas para medir.`
     : `${D.zonas.length} zonas · ${D.columnas.length} fotos · ${tot} celdas contrastadas el ${D.fecha_base}; ${cad} caducadas porque cambió alguna medida desde entonces.`;
   const r = $("resumen"); if (!D.sin_matriz) r.replaceChildren(...ESTADOS.filter(s => D.resumen[s] != null).map(s => el("span", { class: "ch s-" + s, text: `${s} ${D.resumen[s]}` })));
-  pintarFaltan(); pintarProceso(); pintarFuentes(); pintarPlanta();
+  pintarFaltan(); pintarProceso(); pintarFuentes(); pintarTablero(); pintarPlanta();
   pintarZonas(); const z0 = D.zonas.find(z => D.celdasPorZona[z.id]) || D.zonas[0]; elegirZona(z0.id);
   iniciar3D(); conectarDb();
 }
@@ -358,6 +364,25 @@ function pintarFuentes() {
   $("gfuentes").replaceChildren(...F.elegidas.map(e => el("figure", {}, el("img", { src: e.img, alt: e.motivo, loading: "lazy", title: e.motivo }), el("figcaption", { text: corto(e) }))));
   const nombre = { cerrado: "seguro", abierto: "solo una fuente", mina: "se contradicen" };
   $("hfuentes").replaceChildren(...F.hechos.map(h => el("li", { class: "e-" + h.estado, text: `${h.texto} — ${nombre[h.estado]} (${h.fuentes} fuente${h.fuentes === 1 ? "" : "s"}, ${h.fotos} fotos)` })));
+}
+function pintarTablero() {
+  const T = S.D.tablero; if (!T) return; $("ptablero").hidden = false; $("itablero").src = "planos_tablero.png";
+  const L = T.lineas, r = T.resumen || {};
+  $("ttablero").textContent = `Estos planos salen de las medidas del proyecto, no de un dibujo hecho a ojo. ${T.piezas} piezas. ` +
+    `De sus líneas, ${L.confirmadas} están confirmadas por dos fuentes independientes, ${L.una_fuente} dependen de una sola, ${L.supuestas} son supuestos` +
+    (L.otra_epoca ? ` y ${L.otra_epoca} solo se conocen por fuentes de otra época` : "") + `. ` + (r.niebla ? `Quedan ${r.niebla} datos de los que no se sabe nada. ` : "") +
+    (T.epoca ? `Época del proyecto: ${T.epoca}. ` : "") + `El modelo 3D de más abajo es el anterior: todavía no sale de estos planos.`;
+  const bloque = (titulo, items, clase) => items.length ? [el("h3", { class: "h3", text: titulo }), el("ul", { class: "hl" }, items.map(t => el("li", { class: clase, text: t })))] : [];
+  const falta = T.no_se_puede.map(x => `${x.nombre}, en ${x.vista === "seccion" ? "la sección" : x.vista === "planta" ? "la planta" : "el alzado"}: falta ${x.falta.join(" y ") || "la forma"}`);
+  $("ltablero").replaceChildren(
+    ...bloque("Fuentes que se contradicen", T.minas, "e-mina"),
+    ...bloque("Ha cambiado desde la época del proyecto, o una fuente falla", T.cambios, "e-abierto"),
+    ...bloque("Lecturas que se apartan de las demás", T.discordantes, "e-abierto"),
+    ...bloque("Supuestos descartados porque chocaban con medidas", T.descartados, "e-abierto"),
+    ...bloque("No se puede dibujar todavía", falta, "e-falta"),
+    ...bloque("Lo siguiente que hace falta", T.peticiones.map(p => ({ leer: "Leer", buscar: "Buscar", resolver: "Decidir" }[p.tipo] || p.tipo) + ": " + p.texto), ""),
+    ...bloque("Avisos", T.avisos, "e-abierto"));
+  const h = document.querySelector("#modelo h2"); if (h) { h.textContent = "Modelo anterior (todavía no sale de los planos de arriba)"; h.style.color = "var(--no)"; }
 }
 function pintarPlanta() {
   const P = S.D.planta; if (!P) return; $("pplanta").hidden = false; $("iplanta").src = "planta.png";

@@ -82,6 +82,26 @@ def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
     return out
 
 
+def agrupar(P, nombres_de_pieza):
+    """Las peticiones que piden lo mismo de la misma manera se juntan en una sola frase, para leerlas de un vistazo."""
+    G = {}
+    for p in P:
+        if p["tipo"] == "resolver": G[("resolver", p["texto"])] = dict(tipo="resolver", texto=p["texto"]); continue
+        k = (p["tipo"], p.get("vista"), p.get("como")) if p["tipo"] == "leer" else (p["tipo"], p.get("lado"), p.get("estado"))
+        G.setdefault(k, dict(tipo=p["tipo"], piezas={}, p=p))["piezas"].setdefault(p["pieza"], []).extend(p.get("falta", []))
+    out = []
+    for k, g in G.items():
+        if "piezas" not in g: out.append(g); continue
+        lista = "; ".join(f"{nombres_de_pieza.get(pz, pz)} ({', '.join(dict.fromkeys(NOMBRE.get(v, v) for v in vs))})" for pz, vs in g["piezas"].items()); p = g["p"]
+        if p["tipo"] == "leer":
+            cola = {"midiendo sobre ella con su escala": "Se puede medir sobre ella con su escala.", "solo proporciones": "Todavía no hay ninguna cara conocida con la que abatir: por ahora solo daría proporciones."}.get(p["como"], "Se puede sacar " + p["como"] + ".")
+            out.append(dict(tipo="leer", texto=f"Ya hay imágenes sin leer ({p['vista'].replace('_', ' ')}) que enseñan: {lista}. {cola}"))
+        else:
+            motivo = {"niebla": "no se sabe nada", "supuesta": "solo hay un supuesto", "acotada": "solo lo dice una fuente", "otra_epoca": "solo se conoce por fuentes de otra época"}.get(p.get("estado"), "falta")
+            out.append(dict(tipo="buscar", texto=f"Hace falta una vista {p['lado']} de: {lista}. Motivo: {motivo}."))
+    return out
+
+
 def resumen(P):
     return dict(leer=sum(p["tipo"] == "leer" for p in P), buscar=sum(p["tipo"] == "buscar" for p in P), resolver=sum(p["tipo"] == "resolver" for p in P))
 

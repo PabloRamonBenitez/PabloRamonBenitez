@@ -298,7 +298,8 @@ class Tablero:
                     epoca_del_proyecto=self.objetivo, cambios_entre_epocas=self.cambios, lecturas_discordantes=self.discordancias, supuestos_descartados=self.descartes, cascada=self.cascada, jugadas=self.jugadas())
 
 
-NOMBRE = {"x": "posición a lo ancho", "y": "posición en fondo", "z": "cota de la base", "W": "ancho", "D": "fondo", "H": "alto", "zt": "cota superior"}
+NOMBRE = {"x": "posición a lo ancho", "y": "posición en fondo", "z": "cota de la base", "W": "ancho", "D": "fondo", "H": "alto", "zt": "cota superior",
+          "radio": "radio", "semiancho": "mitad del ancho", "largo": "largo", "razon_trasera": "cuánto baja hacia atrás"}
 
 
 def resolver(datos): return Tablero(datos).resolver()

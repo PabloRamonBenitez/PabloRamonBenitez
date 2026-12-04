@@ -59,3 +59,11 @@ def test_solo_propone_abatir_si_la_pieza_esta_en_el_plano_de_la_cara():
     T = _tablero(); T["medidas"] += [_m("torre", "y", 6.0, "planta", "cota_escrita")]; assert "el costado de Bloque, si Torre" in z(T)["como"]   # de frente no; de costado, no se sabe
     T["medidas"] += [_m("torre", "x", 10.0, "planta", "cota_escrita")]; assert "no está en el plano de ninguna" in z(T)["texto"]        # ni de frente ni de costado
     T = _tablero(); T["piezas"][1]["forma"] = "revolucion"; assert "no está en el plano de ninguna" in z(T)["texto"]                    # un cuerpo redondo no tiene cara en el plano
+
+
+def test_las_peticiones_iguales_se_juntan_en_una_frase():
+    from proceso.jugadas import agrupar
+    T = _tablero(); T["piezas"].append(dict(id="anexo", nombre="Anexo", forma="prisma"))
+    F = dict(imagenes=[_im("f2", "cenital", ["torre", "anexo"])]); P = _pet(T, F); G = agrupar(P, {p["id"]: p["nombre"] for p in T["piezas"]})
+    assert len(G) < len(P)
+    una = next(g for g in G if g["tipo"] == "leer" and "Torre" in g["texto"] and "Anexo" in g["texto"]); assert "escala" in una["texto"] and not any(c in una["texto"] for c in "_{}[]")

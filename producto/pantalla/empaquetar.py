@@ -126,6 +126,26 @@ def fuentes_elegidas(carpeta_caso, dir_fuentes, salida):
                 huecos=[h["busca"] for h in sel["huecos"]])
 
 
+def tablero_para_pantalla(carpeta_caso, salida):
+    """Lo que el tablero del proyecto sabe y no sabe, para enseñarlo: los planos sacados de él (imagen), lo que se contradice, lo que ha
+    cambiado entre épocas, lo que no se puede dibujar y las peticiones, todo en palabras corrientes. Vale para cualquier proyecto con tablero.json."""
+    rt = os.path.join(carpeta_caso, "tablero.json")
+    if not os.path.exists(rt): return None
+    from proceso.tablero import resolver
+    from proceso.planos_tablero import dibujables, dibujar
+    from proceso.jugadas import peticiones, agrupar
+    T = json.load(open(rt, encoding="utf-8")); E = resolver(T).informe(); P = dibujables(T, E); dibujar(P, os.path.join(salida, "planos_tablero.png"))
+    lee = lambda n: json.load(open(os.path.join(carpeta_caso, n), encoding="utf-8")) if os.path.exists(os.path.join(carpeta_caso, n)) else None
+    J = peticiones(T, E, lee("fuentes.json"), nombres=[(lee("edificio.json") or {}).get("nombre")] if (lee("edificio.json") or {}).get("nombre") else [])
+    tramos = [t for v in P["vistas"].values() for t in v["tramos"]]; cuenta = lambda k: sum(t["trazo"] == k for t in tramos)
+    return dict(epoca=E["epoca_del_proyecto"], piezas=sum(1 for p in T["piezas"] if not p.get("solo")), resumen=E["resumen"],
+                lineas=dict(confirmadas=cuenta("continua"), una_fuente=cuenta("discontinua"), supuestas=cuenta("punteada"), otra_epoca=cuenta("otra_epoca")),
+                minas=[m["texto"] for m in E["minas"]], cambios=[c["texto"] for c in E["cambios_entre_epocas"]], discordantes=[x["texto"] for x in E["lecturas_discordantes"]],
+                descartados=[x["texto"] for x in E["supuestos_descartados"]], avisos=P["avisos"],
+                no_se_puede=[dict(vista=v, nombre=x["nombre"], falta=x["falta"]) for v, D in P["vistas"].items() for x in D["no_se_puede"]],
+                peticiones=agrupar(J, {p["id"]: p.get("nombre", p["id"]) for p in T["piezas"]}), peticiones_total=len(J))
+
+
 def empaquetar(carpeta_caso, dir_fotos, salida, stl, dir_fuentes=None):
     if os.path.abspath(salida).startswith(RAIZ + os.sep):
         raise SystemExit("La salida lleva fotos de terceros: tiene que estar FUERA del repositorio.")
@@ -152,6 +172,8 @@ def empaquetar(carpeta_caso, dir_fotos, salida, stl, dir_fuentes=None):
                                trazados=sum(e["origen"] == "trazado" for e in P["elementos"]), deducidos=sum(e["origen"] == "simetria" and e["tipo"] != "dudoso" for e in P["elementos"]),
                                sin_ver=[e["nombre"] for e in P["elementos"] if e["tipo"] == "sin_ver" and not e.get("sustituido_por")], deducciones=P.get("deducciones", []))
     d["fuentes"] = fuentes_elegidas(carpeta_caso, dir_fuentes, salida)
+    d["tablero"] = tablero_para_pantalla(carpeta_caso, salida)
+    if d["tablero"]: d.pop("planta", None)                          # con tablero, los planos salen de él: la planta trazada a mano sobre una sola vista deja de enseñarse
     lee = lambda n, k: (json.load(open(os.path.join(carpeta_caso, n), encoding="utf-8")).get(k, []) if os.path.exists(os.path.join(carpeta_caso, n)) else [])
     d["diario"] = lee("diario.json", "vueltas")[-5:]; d["preguntas"] = [q for q in lee("preguntas.json", "preguntas") if q["estado"] == "pendiente"]
     json.dump(d, open(os.path.join(salida, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

@@ -30,7 +30,7 @@ def test_cada_linea_lleva_el_trazo_del_peor_dato_del_que_depende():
     assert tr("planta", "bloque") == {"continua"} and tr("alzado", "bloque") == {"continua"} and tr("seccion", "bloque") == {"continua"}
     assert tr("alzado", "torre") == {"discontinua"}                                    # una sola fuente
     assert tr("planta", "deposito") == {"punteada"} and tr("alzado", "deposito") == {"punteada"}
-    assert tr("planta", "rara") == {"discontinua"} and any("no está en el registro" in a for a in P["avisos"])
+    assert tr("planta", "rara") == {"discontinua"} and any("no está entre las que" in a for a in P["avisos"])
 
 
 def test_lo_que_no_se_sabe_no_se_inventa_y_se_dice_que_falta():

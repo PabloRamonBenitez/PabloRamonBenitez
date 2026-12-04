@@ -93,7 +93,7 @@ def dibujables(tablero, estado):
         if p.get("solo"): continue
         vs = V.get(p["id"], {}); val = {k: (x["min"] + x["max"]) / 2 for k, x in vs.items() if x["min"] is not None and x["max"] is not None}
         f = FORMAS.get(p.get("forma"))
-        if f is None: avisos.append(f"{p.get('nombre', p['id'])}: su forma («{p.get('forma')}») no está en el registro; se dibuja como su caja"); f = _a_caja
+        if f is None: avisos.append(f"{p.get('nombre', p['id'])}: su forma no está entre las que el programa sabe dibujar todavía; se dibuja como la caja que la envuelve"); f = _a_caja
         segs, necesita = f(val)
         for vista in EJES:
             if vista in segs:
@@ -156,10 +156,9 @@ def dibujar(planos, salida, titulo=""):
             ax.text(0.02, 0.02 if D["tramos"] else 0.5, txt, transform=ax.transAxes, fontsize=8, va="bottom" if D["tramos"] else "top", color="#b3372f",
                     bbox=dict(boxstyle="round,pad=.3", fc="white", ec="#b3372f", lw=.6, alpha=.9))
     fig.suptitle(titulo, fontsize=12)
-    fig.text(0.5, 0.015, "Continua: confirmado por dos fuentes independientes.   Discontinua: una sola fuente o margen ancho.   Punteada: supuesto.   "
-             "Gris de puntos y rayas: origen de medidas (convenio).   Naranja: solo se conoce por fuentes de otra época.   "
-             + ("Aviso: " + "; ".join(planos["avisos"][:2]) if planos["avisos"] else ""), ha="center", fontsize=9)
-    plt.tight_layout(rect=(0, .04, 1, .95)); plt.savefig(salida, dpi=100); plt.close(fig)
+    fig.text(0.5, 0.038, "Continua: confirmado por dos fuentes independientes.   Discontinua: una sola fuente o margen ancho.   Punteada: supuesto.", ha="center", fontsize=9.5)
+    fig.text(0.5, 0.012, "Gris de puntos y rayas: origen de medidas (convenio).   Naranja: solo se conoce por fuentes de otra época." + ("   Hay avisos sobre formas simplificadas." if planos["avisos"] else ""), ha="center", fontsize=9.5)
+    plt.tight_layout(rect=(0, .06, 1, .95)); plt.savefig(salida, dpi=100); plt.close(fig)
 
 
 if __name__ == "__main__":

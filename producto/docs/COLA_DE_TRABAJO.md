@@ -25,3 +25,17 @@ los tres edificios de desarrollo sin tocar el código entre uno y otro → todas
 - Nada de esto se ha probado con fotos reales, salvo el abatimiento de una fachada (resultado en `DOCUMENTACION_PRODUCTO.md`, 14.4).
 - La torre del tercer edificio sigue sin fondo: su cubierta se ve en el satélite y no está medida.
 - La pantalla no enseña todavía el tablero, los planos ni las peticiones (paso 5).
+
+---
+
+# Segunda tanda (madrugada del 05/12/2026)
+
+Encargo de Pablo: «revisa la documentación antes y después».
+
+| N.º | Punto | Estado | Resultado |
+|---|---|---|---|
+| 0 | Revisar la documentación antes de seguir | **Hecho** | `DOCUMENTACION_PRODUCTO.md` rehecha como versión 1.1: tenía secciones descolocadas, tablas con números viejos y un resumen que decía que el tablero no existía. Requisitos: 11 hechos, 21 parciales, 7 sin empezar, de 39 |
+| 7 | La pantalla deja de enseñar la planta sin comprobar y enseña los planos del tablero, sus dudas y sus peticiones | **Hecho** | Sección nueva «Planos del edificio, según lo que se sabe», para cualquier proyecto con tablero: los tres planos, cuántas líneas están confirmadas, lo que se contradice, lo que ha cambiado, lo que no se puede dibujar y lo siguiente que hace falta, con las peticiones iguales juntas en una frase (24 → 5 en el caso publicado). La planta trazada sobre una sola vista ya no se enseña. Publicada la pantalla del segundo edificio (versión 7). 1 prueba nueva. Falta: los otros dos edificios no tienen pantalla con el formato nuevo |
+| 8 | Los hechos cruzados entre fotos («son simétricas», «apoya sobre») entran en el tablero como relaciones declaradas | En curso | |
+| 9 | La sombra como dato: altura de una pieza a partir de la sombra de otra de altura conocida, en la misma vista | Pendiente | |
+| 10 | Revisar la documentación después | Pendiente | |

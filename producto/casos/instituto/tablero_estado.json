@@ -588,6 +588,20 @@
   }
  ],
  "minas": [],
+ "relaciones": [
+  {
+   "texto": "7 tramos suman el total",
+   "tipo": "cadena",
+   "estado": "segura",
+   "detalle": null
+  },
+  {
+   "texto": "Sala en forma de disco y Sala en forma de disco tienen igual W",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null
+  }
+ ],
  "epoca_del_proyecto": "1971",
  "cambios_entre_epocas": [
   {

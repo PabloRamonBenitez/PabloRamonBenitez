@@ -140,3 +140,30 @@ def test_lo_deducido_de_un_dato_de_otra_epoca_tampoco_cierra():
     P = [dict(id="a", nombre="A"), dict(id="b", nombre="B")]
     M = [_m("1", "a", "H", 20.0, 0.05, "s1", "x", epoca="hoy"), _m("2", "a", "H", 20.0, 0.05, "s2", "y", epoca="hoy")]
     T = _ep(dict(piezas=P, medidas=M, reglas=[dict(tipo="igual", a=["a", "H"], b=["b", "H"], comprobada=True)])); assert _v(T, "b", "H")["estado"] == "acotada" and _v(T, "b", "H")["otra_epoca"]
+
+
+# ---------- relaciones comprobadas, no declaradas ----------
+def _dos(ha, hb, regla, extra=()):
+    P = [dict(id="a", nombre="A"), dict(id="b", nombre="B"), dict(id="c", nombre="C")]
+    M = [_m("1", "a", "H", ha, 0.05, "plano", "cota_escrita"), _m("2", "a", "H", ha, 0.05, "foto", "abatimiento"),
+         _m("3", "b", "H", hb, 0.05, "plano2", "cota_escrita"), _m("4", "b", "H", hb, 0.05, "foto2", "abatimiento")] + list(extra)
+    return resolver(dict(piezas=P, medidas=M, reglas=regla))
+
+
+def test_una_relacion_con_datos_a_los_dos_lados_queda_comprobada_y_ya_puede_cerrar():
+    R = [dict(tipo="igual", a=["a", "H"], b=["b", "H"]), dict(tipo="igual", a=["b", "H"], b=["c", "H"])]
+    T = _dos(10.0, 10.02, R); r = {x["texto"]: x["estado"] for x in T.informe()["relaciones"]}
+    assert r["A y B tienen igual H"] == "comprobada" and r["B y C tienen igual H"] == "sin_comprobar"
+    assert _v(T, "c", "H")["estado"] == "acotada"                                      # C sale de una relación que aún no se ha podido comprobar
+
+
+def test_una_relacion_que_las_medidas_incumplen_queda_desmentida_y_no_es_mina():
+    T = _dos(10.0, 14.0, [dict(tipo="igual", a=["a", "H"], b=["b", "H"])]); r = T.informe()["relaciones"][0]
+    assert r["estado"] == "desmentida" and "diferencia" in r["detalle"] and not T.minas
+    assert _v(T, "a", "H")["estado"] == "cerrada" and abs(_v(T, "b", "H")["lo"] - 13.95) < 1e-6     # cada una se queda con lo suyo
+
+
+def test_compatible_pero_con_margen_ancho_no_basta_para_darla_por_buena():
+    P = [dict(id="a", nombre="A"), dict(id="b", nombre="B")]
+    M = [_m("1", "a", "H", 10.0, 2.0, "foto", "objeto_de_escala"), _m("2", "b", "H", 11.0, 2.0, "foto2", "objeto_de_escala")]
+    T = resolver(dict(piezas=P, medidas=M, reglas=[dict(tipo="igual", a=["a", "H"], b=["b", "H"])])); assert T.informe()["relaciones"][0]["estado"] == "compatible"

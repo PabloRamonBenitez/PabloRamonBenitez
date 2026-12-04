@@ -1195,6 +1195,134 @@
   }
  ],
  "minas": [],
+ "relaciones": [
+  {
+   "texto": "Cuello apoya sobre Columna",
+   "tipo": "apoya_sobre",
+   "estado": "compatible",
+   "detalle": null
+  },
+  {
+   "texto": "Barril apoya sobre Cuello",
+   "tipo": "apoya_sobre",
+   "estado": "compatible",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Cuello comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Cuello comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Barril comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Barril comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Tambor comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Tambor comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Banda acristalada comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Banda acristalada comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Visera comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Visera comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Remate comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Remate comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Columna y Columna tienen igual W",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null
+  },
+  {
+   "texto": "Cuello y Cuello tienen igual W",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null
+  },
+  {
+   "texto": "Barril y Barril tienen igual W",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null
+  },
+  {
+   "texto": "Tambor y Tambor tienen igual W",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null
+  },
+  {
+   "texto": "Banda acristalada y Banda acristalada tienen igual W",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null
+  },
+  {
+   "texto": "Visera y Visera tienen igual W",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null
+  },
+  {
+   "texto": "Remate y Remate tienen igual W",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null
+  }
+ ],
  "epoca_del_proyecto": null,
  "cambios_entre_epocas": [],
  "lecturas_discordantes": [

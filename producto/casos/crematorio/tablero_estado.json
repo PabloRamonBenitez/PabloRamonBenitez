@@ -655,6 +655,62 @@
   }
  ],
  "minas": [],
+ "relaciones": [
+  {
+   "texto": "Plataforma de las salas apoya sobre Plaza (podio)",
+   "tipo": "apoya_sobre",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Sala sur apoya sobre Plaza (podio)",
+   "tipo": "apoya_sobre",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Sala norte apoya sobre Plaza (podio)",
+   "tipo": "apoya_sobre",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Plataforma de las salas y Sala sur tienen igual z",
+   "tipo": "igual",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Plataforma de las salas y Sala norte tienen igual z",
+   "tipo": "igual",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Sala sur y Sala norte tienen igual z",
+   "tipo": "igual",
+   "estado": "sin_comprobar",
+   "detalle": null
+  },
+  {
+   "texto": "Sala sur y Sala norte tienen igual razon_trasera",
+   "tipo": "igual",
+   "estado": "compatible",
+   "detalle": null
+  },
+  {
+   "texto": "Plaza (podio) y Plaza (podio) tienen igual W",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null
+  },
+  {
+   "texto": "Plataforma de las salas y Plataforma de las salas tienen igual W",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null
+  }
+ ],
  "epoca_del_proyecto": null,
  "cambios_entre_epocas": [],
  "lecturas_discordantes": [],

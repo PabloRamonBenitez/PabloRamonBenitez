@@ -27,6 +27,8 @@ REGLAS (ecuaciones lineales entre variables; propagan en cascada, como destapar 
 
 Una regla lleva "comprobada": true si es segura (se ha leído tal cual en una fuente o se ha probado). Si no, es una relación declarada: lo
 que se deduce a través de ella queda, como mucho, acotado. La identidad y la cadena de cotas son siempre seguras.
+Cuando todas las variables de una relación declarada tienen medida propia, el tablero la comprueba solo: COMPROBADA (ya puede cerrar),
+DESMENTIDA (deja de propagar y se dice) o COMPATIBLE (cabe, pero con márgenes demasiado anchos para darla por buena).
 Una medida con "convenio": true fija el origen de coordenadas (una pieza de referencia): es una definición y cuenta como cerrada.
 
 ÉPOCAS: el tablero puede llevar "epoca" (la del proyecto) y cada medida la suya. Una medida de otra época no se cruza a ciegas: se
@@ -157,6 +159,7 @@ class Tablero:
         for _ in range(pasadas):
             cambio = False
             for ec in self.ecuaciones:
+                if not ec.get("activa", True): continue                        # relación desmentida por las medidas: no propaga
                 for obj in ec["terminos"]:
                     r = self._despejar(ec, obj)
                     if r is None: continue
@@ -208,13 +211,31 @@ class Tablero:
         construido = any(not m.startswith("proyecto:") for m in v["mecanismos"])          # R7: un plano o maqueta de proyecto no cierra sin algo de lo construido
         return "cerrada" if len(v["mecanismos"] - {"convenio"}) >= 2 and construido and v["hi"] - v["lo"] <= 2 * tol + 1e-9 else "acotada"
 
+    def _comprobar_relaciones(self):
+        """Una relación declarada («apoya sobre», «son iguales», «mismo centro») se comprueba cuando todas sus variables tienen medida propia:
+        si las medidas la cumplen dentro de tolerancia queda COMPROBADA y ya puede cerrar datos; si la incumplen queda DESMENTIDA y deja
+        de propagar (no es una mina entre fuentes: es una relación que no era cierta); si aún no hay datos a todos los lados, SIN COMPROBAR."""
+        for ec in self.ecuaciones:
+            ec.setdefault("firme0", ec.get("firme", False)); ec["firme"] = ec["firme0"]; ec["activa"] = True
+            if ec["firme0"]: ec["estado"] = "segura"; continue
+            ec["estado"] = "sin_comprobar"
+            if "razon" in ec: continue
+            T = [(self.vars[v], k) for v, k in ec["terminos"]]
+            if any("directo" not in x or x["supuesto"] for x, _ in T): continue
+            lo = sum(min(k * x["directo"][0], k * x["directo"][1]) for x, k in T); hi = sum(max(k * x["directo"][0], k * x["directo"][1]) for x, k in T)
+            mag = max(abs(sum(x["directo"]) / 2) for x, _ in T); tol = max(0.15, 0.02 * mag)
+            if lo > ec["c"] + ec["margen"] + 1e-9 or hi < ec["c"] - ec["margen"] - 1e-9:
+                ec["estado"] = "desmentida"; ec["activa"] = False; ec["detalle"] = f"las medidas dan una diferencia de {lo - ec['c']:.2f} a {hi - ec['c']:.2f} m"
+            elif hi - lo <= 2 * tol + 1e-9: ec["estado"] = "comprobada"; ec["firme"] = True
+            else: ec["estado"] = "compatible"
+
     def _una_pasada(self):
         self.descartes, self._sin_supuesto = [], set()
         for _ in range(8):                                                     # se repite si hubo que descartar algún supuesto
             self.minas, self.cascada, self.discordancias, self._repetir = [], [], [], False
             for v in self.vars.values():
                 v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), sin_comprobar=False, otra_epoca=False, medidas=[], discordantes=[], deducida_de=[]); v.pop("directo", None)
-            self._cruzar(); self._propagar()
+            self._cruzar(); self._comprobar_relaciones(); self._propagar()
             if not self._repetir: break
 
     def resolver(self):
@@ -273,7 +294,8 @@ class Tablero:
                   medidas=v["medidas"], discordantes=v["discordantes"], deducida_de=v["deducida_de"], por_relacion_sin_comprobar=v["sin_comprobar"], de_otra_epoca=bool(v.get("otra_epoca"))) for (p, k), v in self.vars.items()]
         cuenta = defaultdict(int)
         for v in V: cuenta[v["estado"]] += 1
-        return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, epoca_del_proyecto=self.objetivo, cambios_entre_epocas=self.cambios, lecturas_discordantes=self.discordancias, supuestos_descartados=self.descartes, cascada=self.cascada, jugadas=self.jugadas())
+        return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, relaciones=[dict(texto=e["texto"], tipo=e["tipo"], estado=e.get("estado", "sin_comprobar"), detalle=e.get("detalle")) for e in self.ecuaciones if e["tipo"] != "identidad"],
+                    epoca_del_proyecto=self.objetivo, cambios_entre_epocas=self.cambios, lecturas_discordantes=self.discordancias, supuestos_descartados=self.descartes, cascada=self.cascada, jugadas=self.jugadas())
 
 
 NOMBRE = {"x": "posición a lo ancho", "y": "posición en fondo", "z": "cota de la base", "W": "ancho", "D": "fondo", "H": "alto", "zt": "cota superior"}

@@ -6,8 +6,8 @@ los tres edificios de desarrollo sin tocar el código entre uno y otro → todas
 | N.º | Punto | Estado | Resultado |
 |---|---|---|---|
 | 1 | Épocas: cada medida lleva su época; el proyecto declara la suya; una diferencia entre épocas es un «cambio», no una mina | **Hecho** | El tablero resuelve primero con las medidas de la época del proyecto; una medida de otra época se adopta (y no cierra), apoya o se anota como cambio. 4 pruebas nuevas. En el tercer edificio: 3 cambios anotados, 0 minas; el fondo del bloque queda como «solo se conoce por una fuente de hoy» |
-| 2 | Relaciones comprobadas, no declaradas: el tablero confirma o desmiente una relación cuando hay datos a los dos lados | En curso | |
-| 3 | Qué piezas comparten plano, para proponer solo abatimientos válidos | Pendiente | |
+| 2 | Relaciones comprobadas, no declaradas: el tablero confirma o desmiente una relación cuando hay datos a los dos lados | **Hecho** | Cada relación declarada queda en uno de cuatro estados: comprobada (ya puede cerrar datos), desmentida (deja de propagar; no es una mina), compatible (cabe, pero con margen ancho) o sin comprobar. 3 pruebas nuevas. En los tres edificios aún no hay ninguna relación con medidas independientes a los dos lados: ninguna cambia de estado, y es correcto |
+| 3 | Qué piezas comparten plano, para proponer solo abatimientos válidos | En curso | |
 | 4 | Detectar si una foto está recortada antes de usarla para proporciones | Pendiente | |
 | 5 | Planos: distinguir en el dibujo lo que es convenio de lo que está confirmado | Pendiente | |
 

@@ -78,7 +78,7 @@ h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spa
 .h3{font:600 14px/1.3 var(--t);margin:0 0 6px} .dl{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:4px}
 .preg{border:1px solid var(--linea);border-left:4px solid var(--medida);border-radius:4px;padding:8px 10px;margin-bottom:8px;font-size:14px}
 .preg .bts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap} .preg .hecho{font:400 12px var(--m);color:var(--ok)}
-#pestado{margin-bottom:12px} #iestado{width:100%;max-width:1100px;height:auto;display:block;margin:0 auto 10px;border-radius:4px;background:#fff}
+#pplanta{margin-bottom:12px} #pestado{margin-bottom:12px} #iestado{width:100%;max-width:1100px;height:auto;display:block;margin:0 auto 10px;border-radius:4px;background:#fff}
 .piezas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .pieza{border:1px solid var(--linea);border-left:6px solid var(--c);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .pieza .t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap} .pieza .t b{font:600 16px var(--d)} .pieza .t span{font-size:13px;color:var(--c);font-weight:600}
@@ -116,8 +116,13 @@ h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spa
       <div><h3 class="h3">Lo siguiente que hará</h3><p id="dsig" class="msg" style="margin:0"></p></div>
     </div>
   </section>
+  <section class="panel" id="pplanta" aria-label="Planta de cubiertas" hidden>
+    <h2>1 · Planta de cubiertas</h2>
+    <p class="msg" id="tplanta" style="margin:0 0 8px"></p>
+    <img id="iplanta" alt="Planta de cubiertas dibujada sobre la vista de satélite y como plano" style="width:100%;max-width:1200px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:4px">
+  </section>
   <section class="panel" id="pestado" aria-label="Qué está medido y qué no">
-    <h2>Qué está medido y qué no</h2>
+    <h2>Volumen: qué está medido y qué no</h2>
     <img id="iestado" alt="Planta y perspectiva del modelo, cada pieza pintada según lo medida que está" hidden>
     <div class="piezas" id="piezas"></div>
     <div class="fila"><button id="bSubirOtra">Subir una foto del edificio</button><span class="msg" id="msubir" style="margin:0"></span></div>
@@ -189,7 +194,7 @@ async function cargar() {
   $("sub").textContent = D.sin_matriz ? `Modelo en construcción · ${(D.piezas || []).length} piezas · ${Object.keys(D.fotos).length} fotos y vistas de satélite usadas para medir.`
     : `${D.zonas.length} zonas · ${D.columnas.length} fotos · ${tot} celdas contrastadas el ${D.fecha_base}; ${cad} caducadas porque cambió alguna medida desde entonces.`;
   const r = $("resumen"); if (!D.sin_matriz) r.replaceChildren(...ESTADOS.filter(s => D.resumen[s] != null).map(s => el("span", { class: "ch s-" + s, text: `${s} ${D.resumen[s]}` })));
-  pintarFaltan(); pintarProceso();
+  pintarFaltan(); pintarProceso(); pintarPlanta();
   pintarZonas(); const z0 = D.zonas.find(z => D.celdasPorZona[z.id]) || D.zonas[0]; elegirZona(z0.id);
   iniciar3D(); conectarDb();
 }
@@ -324,6 +329,12 @@ function zoom(v) { $("cont").style.width = (v * 100) + "%"; }
 
 /* ------------------------------------------------------------------ el proceso: diario, siguiente jugada y preguntas */
 S.resp = {};
+function pintarPlanta() {
+  const P = S.D.planta; if (!P) return; $("pplanta").hidden = false; $("iplanta").src = "planta.png";
+  $("tplanta").textContent = `El primer plano del edificio, antes que el volumen. ${P.automaticos} elementos los ha sacado el programa solo y ${P.trazados} están trazados leyendo la imagen, a corregir.` +
+    (P.sin_ver.length ? ` No se ve: ${P.sin_ver.join("; ")}.` : "") + (P.coincide != null ? ` El modelo 3D de abajo solo coincide un ${Math.round(P.coincide * 100)} % con esta planta: todavía no sale de los planos y no es válido.` : "");
+  if (P.coincide != null && P.coincide < 0.8) { const h = document.querySelector("#modelo h2"); h.textContent = "Modelo (no válido: no sale aún de los planos)"; h.style.color = "var(--no)"; }
+}
 function pintarProceso() {
   const D = S.D.diario || [], Q = S.D.preguntas || []; if (!D.length && !Q.length) return; $("pproceso").hidden = false;
   const u = D[D.length - 1]; $("dfrases").replaceChildren(...(u ? u.frases : []).map(f => el("li", { text: f })));

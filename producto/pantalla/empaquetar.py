@@ -123,6 +123,14 @@ def empaquetar(carpeta_caso, dir_fotos, salida, stl):
     json.dump(datos(ex, fotos), open(os.path.join(salida, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     n = modelo_stl(os.path.join(salida, "modelo.stl"), stl)
     d = json.load(open(os.path.join(salida, "datos.json"), encoding="utf-8")); d["piezas"] = estado_piezas(carpeta_caso, ex, fotos, dir_fotos, salida); d["inventarios"] = inventarios(carpeta_caso, fotos)
+    rp = os.path.join(carpeta_caso, "planta_cubiertas.json")                      # la planta de cubiertas: el primer plano, antes que el volumen
+    if os.path.exists(rp):
+        from proceso.planta_cubiertas import dibujar as dibujar_planta, comparar_con_modelo
+        P = json.load(open(rp, encoding="utf-8")); C = comparar_con_modelo(P, carpeta_caso) if os.path.exists(os.path.join(carpeta_caso, "representacion.json")) else None
+        if P["evidencia"] in fotos:
+            dibujar_planta(P, os.path.join(salida, fotos[P["evidencia"]]), os.path.join(salida, "planta.png"), C)
+            d["planta"] = dict(coincide=(C or {}).get("iou"), automaticos=sum(e["origen"] == "automatico" for e in P["elementos"]),
+                               trazados=sum(e["origen"] == "trazado" for e in P["elementos"]), sin_ver=[e["nombre"] for e in P["elementos"] if e["tipo"] == "sin_ver"])
     lee = lambda n, k: (json.load(open(os.path.join(carpeta_caso, n), encoding="utf-8")).get(k, []) if os.path.exists(os.path.join(carpeta_caso, n)) else [])
     d["diario"] = lee("diario.json", "vueltas")[-5:]; d["preguntas"] = [q for q in lee("preguntas.json", "preguntas") if q["estado"] == "pendiente"]
     json.dump(d, open(os.path.join(salida, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

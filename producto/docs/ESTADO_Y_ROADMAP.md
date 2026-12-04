@@ -24,6 +24,7 @@ Este documento reúne, en un solo sitio, **lo que ya habíamos hablado** y dónd
 | 03/12 | «Tienes que coger **TODA la información de cada foto**»; «esto tiene que ser un **proceso**, no una acción» | Lectura completa de cada fuente; el ciclo del buscaminas |
 | 03/12 | «No le pidas a la persona que entienda tu nomenclatura»; lo que falta, **dibujado** | La interfaz del proceso: el modelo es el tablero, preguntas visuales |
 | 03/12 | «Me da miedo que se centre en dos ejemplos»: un método **para cualquier edificio** | Edificios de prueba fijados antes de construir (`casos/PRUEBA.md`) |
+| 04/12 | **Funciones básicas por proyecto**: guardar fotos y trabajos (volúmenes, etc.) para cada proyecto de distintos edificios | Cada edificio es un **proyecto** (ver §2b y etapa P) |
 
 **Reglas que siguen vigentes:** anotar, no corregir el modelo sin permiso; no regenerar todo; lo que no se sabe es incógnita y no frena; las zonas tienen que coincidir entre ellas; «como si trabajases para mí, no al revés».
 
@@ -70,6 +71,21 @@ Es el «Mapa del producto» del 01/12. Se lee de izquierda a derecha y está hec
 | *(nuevo)* Leer entera una foto | — | **a medias**: vista desde arriba sí (anillos, rectas, ejes); desde el suelo no |
 | *(nuevo)* Situar una foto | — | **a medias**: funciona en escenas sintéticas; **el único intento real falló** |
 | *(nuevo)* Emparejar entre fuentes, propagar, ciclo | — | **no existe** |
+
+### 2b. Diagrama de hoy
+
+`docs/MAPA_PRODUCTO_04DIC.html`: el mismo diagrama con el estado de hoy. Añade arriba la barra de **PROYECTOS** (un edificio = un proyecto, con todo lo suyo dentro) y la caja del **ciclo del buscaminas**.
+
+**Proyectos: qué hay hoy**
+
+| Función básica | Hoy |
+|---|---|
+| Un proyecto por edificio, con su carpeta de datos | **Sí**: `casos/<edificio>/` (Salut, crematorio) |
+| Guardar las fotos de cada proyecto | **Parcial**: las fotos de terceros **no entran en el repositorio** (reglas de licencia); viven en un almacén privado fuera de él. Las que sube la persona van al artefacto de esa página, y a mano las traigo al expediente |
+| Guardar los volúmenes y planos | **Parcial**: el STL se regenera y se sobrescribe; solo hay versiones por el historial de git |
+| Lista de proyectos, abrir, crear uno nuevo, duplicar, archivar | **No existe** en la pantalla (una página publicada por edificio) |
+| Versiones de cada volumen con su fecha y qué medida las cambió | **No existe** |
+| Guardar el trabajo de la persona (marcas, parejas confirmadas, decisiones) | **Sí** para marcas y fotos subidas (base de datos de la página); decisiones y diario, en el expediente |
 
 ## 3. La línea temporal del usuario (9 pasos) y dónde está cada uno
 
@@ -151,6 +167,7 @@ Cada etapa termina con una prueba, no con una opinión.
 
 | | Etapa | Terminada cuando | Estado |
 |---|---|---|---|
+| P | **Proyectos** (función básica): lista de proyectos, crear uno desde un nombre, guardar fotos y trabajos de cada uno, versiones de los volúmenes | Se abre un edificio nuevo desde la pantalla, se suben fotos, y el volumen queda guardado con su fecha y versión anterior | **Sin empezar; va pronto, porque sin ella no hay producto con varios edificios** |
 | — | **Paso 0 del proceso**: edificios de desarrollo y de prueba fijados; prueba contra nombres de edificios en el código | Fijado; la prueba pasa | **Hecho** |
 | — | **Medidas como rangos** | Salut: 34 cerradas, 5 abiertas, 1 mina | **Hecho** (falta el margen propio de cada lectura) |
 | — | **Leer entera la vista de satélite** (primera parte) | Anillos, rectas, ejes en el expediente y en la pantalla | **Hecho** (faltan sombras, coches, simetrías, quitar ruido) |
@@ -180,6 +197,7 @@ Orden: A → B → C → D → E → F; la G en paralelo desde la A (cada capaci
 
 ## 8. Lo siguiente
 
+0. **Etapa P (proyectos)**, al menos su mínimo: una carpeta de proyecto con fotos propias y volúmenes versionados, y la lista en la pantalla.
 1. **Etapa A**: guardar los elementos reales del edificio (`fisicos.json`) y la regla «mismo elemento en dos fuentes»; **margen propio de cada lectura** (píxeles, escala, objeto de escala).
 2. **Caso real**: situar las fotos del crematorio de lente normal (la frontal con personas y la lateral de 2013, con las verticales del portón) y emparejar el anillo de la vista de satélite con ellas.
 3. **Pantalla**: la primera pregunta «¿es lo mismo?».

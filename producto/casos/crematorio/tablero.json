@@ -107,6 +107,39 @@
    "mecanismo": "evidencia@ortofoto"
   },
   {
+   "id": "origen>plaza.x",
+   "pieza": "plaza",
+   "variable": "x",
+   "valor": 10.66,
+   "margen": 0.0,
+   "fuente": null,
+   "metodo": "origen_de_coordenadas",
+   "lector": "expediente",
+   "convenio": true
+  },
+  {
+   "id": "origen>plaza.y",
+   "pieza": "plaza",
+   "variable": "y",
+   "valor": 5.71,
+   "margen": 0.0,
+   "fuente": null,
+   "metodo": "origen_de_coordenadas",
+   "lector": "expediente",
+   "convenio": true
+  },
+  {
+   "id": "modelo>plaza.z",
+   "pieza": "plaza",
+   "variable": "z",
+   "valor": 0.0,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
    "id": "C06>plataforma.z",
    "pieza": "plataforma",
    "variable": "z",
@@ -138,6 +171,39 @@
    "metodo": "literal",
    "lector": "proceso",
    "mecanismo": "evidencia@ortofoto_bing"
+  },
+  {
+   "id": "modelo>plataforma.x",
+   "pieza": "plataforma",
+   "variable": "x",
+   "valor": 10.35,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>plataforma.y",
+   "pieza": "plataforma",
+   "variable": "y",
+   "valor": 8.7,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>plataforma.zt",
+   "pieza": "plataforma",
+   "variable": "zt",
+   "valor": 1.45,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
   },
   {
    "id": "C06>sala_sur.z",
@@ -184,6 +250,50 @@
    "mecanismo": "evidencia@F0c6c71"
   },
   {
+   "id": "modelo>sala_sur.x",
+   "pieza": "sala_sur",
+   "variable": "x",
+   "valor": 0.0,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>sala_sur.y",
+   "pieza": "sala_sur",
+   "variable": "y",
+   "valor": 0.0,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>sala_sur.zt",
+   "pieza": "sala_sur",
+   "variable": "zt",
+   "valor": 18.8,
+   "margen": 0.564,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>sala_sur.largo",
+   "pieza": "sala_sur",
+   "variable": "largo",
+   "valor": 19.79,
+   "margen": 0.5937,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
    "id": "C06>sala_norte.z",
    "pieza": "sala_norte",
    "variable": "z",
@@ -204,6 +314,72 @@
    "metodo": "literal",
    "lector": "expediente",
    "mecanismo": "evidencia@F0c6c71"
+  },
+  {
+   "id": "modelo>sala_norte.x",
+   "pieza": "sala_norte",
+   "variable": "x",
+   "valor": 7.23,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>sala_norte.y",
+   "pieza": "sala_norte",
+   "variable": "y",
+   "valor": 25.88,
+   "margen": 0.7764,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>sala_norte.zt",
+   "pieza": "sala_norte",
+   "variable": "zt",
+   "valor": 18.8,
+   "margen": 0.564,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>sala_norte.semiancho",
+   "pieza": "sala_norte",
+   "variable": "semiancho",
+   "valor": 11.4,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>sala_norte.H",
+   "pieza": "sala_norte",
+   "variable": "H",
+   "valor": 17.8,
+   "margen": 0.534,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>sala_norte.largo",
+   "pieza": "sala_norte",
+   "variable": "largo",
+   "valor": 19.79,
+   "margen": 0.5937,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
   }
  ],
  "reglas": [

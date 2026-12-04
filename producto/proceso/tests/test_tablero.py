@@ -98,3 +98,13 @@ def test_un_plano_de_proyecto_no_cierra_sin_lo_construido():
 def test_lectura_discordante_no_es_mina_si_la_mayoria_tiene_dos_apoyos():
     d = _datos(); d["medidas"] += [_m("a", "bloque", "D", 14.1, 0.2, "planta", "cota_escrita"), _m("b", "bloque", "D", 19.0, 0.3, "foto_7", "objeto_de_escala")]; T = resolver(d)
     assert not T.minas and len(T.discordancias) == 1 and "foto_7" in T.discordancias[0]["texto"] and _v(T, "bloque", "D")["estado"] == "cerrada"
+
+
+def test_una_relacion_sin_comprobar_no_cierra_y_el_origen_es_un_convenio():
+    P = [dict(id="a", nombre="A"), dict(id="b", nombre="B")]
+    M = [_m("1", "a", "H", 10.0, 0.05, "plano", "cota_escrita"), _m("2", "a", "H", 10.02, 0.05, "satelite", "sombra"),
+         _m("o", "a", "x", 0.0, 0.0, None, "origen_de_coordenadas", convenio=True)]
+    T = resolver(dict(piezas=P, medidas=M, reglas=[dict(tipo="igual", a=["a", "H"], b=["b", "H"])]))
+    assert _v(T, "a", "H")["estado"] == "cerrada" and _v(T, "b", "H")["estado"] == "acotada" and _v(T, "a", "x")["estado"] == "cerrada"
+    T = resolver(dict(piezas=P, medidas=M, reglas=[dict(tipo="igual", a=["a", "H"], b=["b", "H"], comprobada=True)]))
+    assert _v(T, "b", "H")["estado"] == "cerrada"

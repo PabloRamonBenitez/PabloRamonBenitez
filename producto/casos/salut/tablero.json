@@ -140,6 +140,61 @@
    "mecanismo": "evidencia@F15"
   },
   {
+   "id": "origen>base.x",
+   "pieza": "base",
+   "variable": "x",
+   "valor": -19.860000610351562,
+   "margen": 0.0,
+   "fuente": null,
+   "metodo": "origen_de_coordenadas",
+   "lector": "expediente",
+   "convenio": true
+  },
+  {
+   "id": "origen>base.y",
+   "pieza": "base",
+   "variable": "y",
+   "valor": -0.26499998569488525,
+   "margen": 0.0,
+   "fuente": null,
+   "metodo": "origen_de_coordenadas",
+   "lector": "expediente",
+   "convenio": true
+  },
+  {
+   "id": "modelo>base.W",
+   "pieza": "base",
+   "variable": "W",
+   "valor": 35.5600004196167,
+   "margen": 1.0668000125885009,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>base.D",
+   "pieza": "base",
+   "variable": "D",
+   "valor": 98.96499693393707,
+   "margen": 2.968949908018112,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>base.z",
+   "pieza": "base",
+   "variable": "z",
+   "valor": 0.0,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
    "id": "C16-L1>columna.zt",
    "pieza": "columna",
    "variable": "zt",
@@ -193,6 +248,39 @@
    "metodo": "escala_modelo",
    "lector": "expediente",
    "mecanismo": "evidencia@F15"
+  },
+  {
+   "id": "modelo>columna.x",
+   "pieza": "columna",
+   "variable": "x",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>columna.y",
+   "pieza": "columna",
+   "variable": "y",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>columna.z",
+   "pieza": "columna",
+   "variable": "z",
+   "valor": 0.0,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
   },
   {
    "id": "C16-L1>cuello.z",
@@ -283,6 +371,28 @@
    "mecanismo": "evidencia@F02"
   },
   {
+   "id": "modelo>cuello.x",
+   "pieza": "cuello",
+   "variable": "x",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>cuello.y",
+   "pieza": "cuello",
+   "variable": "y",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
    "id": "C31-L1>barril.z",
    "pieza": "barril",
    "variable": "z",
@@ -303,6 +413,50 @@
    "metodo": "literal",
    "lector": "expediente",
    "mecanismo": "evidencia@F14+F18"
+  },
+  {
+   "id": "modelo>barril.x",
+   "pieza": "barril",
+   "variable": "x",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>barril.y",
+   "pieza": "barril",
+   "variable": "y",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>barril.zt",
+   "pieza": "barril",
+   "variable": "zt",
+   "valor": 33.11,
+   "margen": 0.9933,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>barril.radio",
+   "pieza": "barril",
+   "variable": "radio",
+   "valor": 15.488260454551545,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
   },
   {
    "id": "C01-L1>tambor.radio",
@@ -338,6 +492,50 @@
    "mecanismo": "evidencia@F02"
   },
   {
+   "id": "modelo>tambor.x",
+   "pieza": "tambor",
+   "variable": "x",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>tambor.y",
+   "pieza": "tambor",
+   "variable": "y",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>tambor.z",
+   "pieza": "tambor",
+   "variable": "z",
+   "valor": 33.11,
+   "margen": 0.9933,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>tambor.zt",
+   "pieza": "tambor",
+   "variable": "zt",
+   "valor": 38.75,
+   "margen": 1.1624999999999999,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
    "id": "C04-L1>banda.radio",
    "pieza": "banda",
    "variable": "radio",
@@ -369,6 +567,50 @@
    "metodo": "escala_modelo",
    "lector": "expediente",
    "mecanismo": "evidencia@Alamy"
+  },
+  {
+   "id": "modelo>banda.x",
+   "pieza": "banda",
+   "variable": "x",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>banda.y",
+   "pieza": "banda",
+   "variable": "y",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>banda.z",
+   "pieza": "banda",
+   "variable": "z",
+   "valor": 38.75,
+   "margen": 1.1624999999999999,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>banda.zt",
+   "pieza": "banda",
+   "variable": "zt",
+   "valor": 41.31,
+   "margen": 1.2393,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
   },
   {
    "id": "C03-L1>visera.radio",
@@ -404,6 +646,50 @@
    "mecanismo": "evidencia@F01"
   },
   {
+   "id": "modelo>visera.x",
+   "pieza": "visera",
+   "variable": "x",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>visera.y",
+   "pieza": "visera",
+   "variable": "y",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>visera.z",
+   "pieza": "visera",
+   "variable": "z",
+   "valor": 41.31,
+   "margen": 1.2393,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>visera.zt",
+   "pieza": "visera",
+   "variable": "zt",
+   "valor": 43.2,
+   "margen": 1.296,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
    "id": "C02-L1>remate.radio",
    "pieza": "remate",
    "variable": "radio",
@@ -424,6 +710,50 @@
    "metodo": "escala_modelo",
    "lector": "expediente",
    "mecanismo": "evidencia@F01"
+  },
+  {
+   "id": "modelo>remate.x",
+   "pieza": "remate",
+   "variable": "x",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>remate.y",
+   "pieza": "remate",
+   "variable": "y",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>remate.z",
+   "pieza": "remate",
+   "variable": "z",
+   "valor": 43.2,
+   "margen": 1.296,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>remate.zt",
+   "pieza": "remate",
+   "variable": "zt",
+   "valor": 50.830000000000005,
+   "margen": 1.5249000000000001,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
   }
  ],
  "reglas": [
@@ -436,6 +766,18 @@
    "tipo": "apoya_sobre",
    "pieza": "barril",
    "sobre": "cuello"
+  },
+  {
+   "tipo": "mismo_centro",
+   "piezas": [
+    "columna",
+    "cuello",
+    "barril",
+    "tambor",
+    "banda",
+    "visera",
+    "remate"
+   ]
   }
  ],
  "sin_trasladar": [

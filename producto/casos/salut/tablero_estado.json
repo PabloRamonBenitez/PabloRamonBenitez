@@ -1,16 +1,15 @@
 {
  "formato": 1,
  "resumen": {
-  "niebla": 51,
-  "cerrada": 11,
+  "cerrada": 13,
+  "supuesta": 35,
+  "niebla": 14,
   "acotada": 1
  },
  "libres": {
   "niebla": {
-   "X": 16,
-   "Y": 16,
-   "Z": 18,
-   "XY": 1
+   "X": 7,
+   "Y": 7
   },
   "atadas_por_regla": {}
  },
@@ -19,79 +18,109 @@
    "pieza": "base",
    "variable": "x",
    "eje": "X",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
-   "mecanismos": [],
+   "estado": "cerrada",
+   "min": -19.86,
+   "max": -19.86,
+   "mecanismos": [
+    "convenio"
+   ],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "origen>base.x"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "base",
    "variable": "y",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
-   "mecanismos": [],
+   "estado": "cerrada",
+   "min": -0.265,
+   "max": -0.265,
+   "mecanismos": [
+    "convenio"
+   ],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "origen>base.y"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "base",
    "variable": "z",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": -0.5,
+   "max": 0.5,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>base.z"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "base",
    "variable": "W",
    "eje": "X",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 34.493,
+   "max": 36.627,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>base.W"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "base",
    "variable": "D",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 95.996,
+   "max": 101.934,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>base.D"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "base",
    "variable": "H",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
-   "mecanismos": [],
-   "fuentes": [],
+   "estado": "supuesta",
+   "min": 6.5,
+   "max": 8.0,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F15"
+   ],
+   "fuentes": [
+    "F09",
+    "F14",
+    "F15"
+   ],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [
+    "cota superior = base + alto (Base (planta baja y alas))"
+   ],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "base",
@@ -116,46 +145,56 @@
     "C15-L3>base.zt"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "columna",
    "variable": "x",
    "eje": "X",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>columna.x"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "columna",
    "variable": "y",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>columna.y"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "columna",
    "variable": "z",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": -0.5,
+   "max": 0.5,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>columna.z"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "columna",
@@ -168,7 +207,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "columna",
@@ -181,20 +221,32 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "columna",
    "variable": "H",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
-   "mecanismos": [],
-   "fuentes": [],
+   "estado": "supuesta",
+   "min": 8.4,
+   "max": 9.82,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F70"
+   ],
+   "fuentes": [
+    "F09",
+    "F14",
+    "F70"
+   ],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [
+    "cota superior = base + alto (Columna)"
+   ],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "columna",
@@ -219,7 +271,8 @@
     "C16-L3>columna.zt"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "columna",
@@ -241,33 +294,40 @@
     "C12-L2>columna.radio"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "cuello",
    "variable": "x",
    "eje": "X",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>cuello.x"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "cuello",
    "variable": "y",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>cuello.y"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "cuello",
@@ -292,7 +352,8 @@
     "C16-L3>cuello.z"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "cuello",
@@ -305,7 +366,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "cuello",
@@ -318,7 +380,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "cuello",
@@ -343,7 +406,8 @@
    "discordantes": [],
    "deducida_de": [
     "cota superior = base + alto (Cuello)"
-   ]
+   ],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "cuello",
@@ -365,7 +429,8 @@
     "C31-L2>cuello.zt"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "cuello",
@@ -389,33 +454,40 @@
    "discordantes": [
     "C17-L3>cuello.radio"
    ],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "barril",
    "variable": "x",
    "eje": "X",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>barril.x"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "barril",
    "variable": "y",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>barril.y"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "barril",
@@ -437,7 +509,8 @@
     "C31-L2>barril.z"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "barril",
@@ -450,7 +523,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "barril",
@@ -463,85 +537,110 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "barril",
    "variable": "H",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
-   "mecanismos": [],
-   "fuentes": [],
+   "estado": "supuesta",
+   "min": 17.317,
+   "max": 19.993,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14+F18"
+   ],
+   "fuentes": [
+    "F09",
+    "F14+F18"
+   ],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [
+    "cota superior = base + alto (Barril)"
+   ],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "barril",
    "variable": "zt",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 32.117,
+   "max": 34.103,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>barril.zt"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "barril",
    "variable": "radio",
    "eje": "XY",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 14.988,
+   "max": 15.988,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>barril.radio"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "tambor",
    "variable": "x",
    "eje": "X",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>tambor.x"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "tambor",
    "variable": "y",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>tambor.y"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "tambor",
    "variable": "z",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 32.117,
+   "max": 34.103,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>tambor.z"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "tambor",
@@ -554,7 +653,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "tambor",
@@ -567,33 +667,40 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "tambor",
    "variable": "H",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 3.484,
+   "max": 7.796,
    "mecanismos": [],
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [
+    "cota superior = base + alto (Tambor)"
+   ],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "tambor",
    "variable": "zt",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 37.587,
+   "max": 39.913,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>tambor.zt"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "tambor",
@@ -618,46 +725,56 @@
     "C01-L3>tambor.radio"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "banda",
    "variable": "x",
    "eje": "X",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>banda.x"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "banda",
    "variable": "y",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>banda.y"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "banda",
    "variable": "z",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 37.587,
+   "max": 39.913,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>banda.z"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "banda",
@@ -670,7 +787,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "banda",
@@ -683,33 +801,40 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "banda",
    "variable": "H",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 0.158,
+   "max": 4.962,
    "mecanismos": [],
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [
+    "cota superior = base + alto (Banda acristalada)"
+   ],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "banda",
    "variable": "zt",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 40.071,
+   "max": 42.549,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>banda.zt"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "banda",
@@ -734,46 +859,56 @@
     "C04-L3>banda.radio"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "visera",
    "variable": "x",
    "eje": "X",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>visera.x"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "visera",
    "variable": "y",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>visera.y"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "visera",
    "variable": "z",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 40.071,
+   "max": 42.549,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>visera.z"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "visera",
@@ -786,7 +921,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "visera",
@@ -799,33 +935,40 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "visera",
    "variable": "H",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": -0.645,
+   "max": 4.425,
    "mecanismos": [],
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [
+    "cota superior = base + alto (Visera)"
+   ],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "visera",
    "variable": "zt",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 41.904,
+   "max": 44.496,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>visera.zt"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "visera",
@@ -850,46 +993,56 @@
     "C03-L3>visera.radio"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "remate",
    "variable": "x",
    "eje": "X",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>remate.x"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "remate",
    "variable": "y",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>remate.y"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "remate",
    "variable": "z",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 41.904,
+   "max": 44.496,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>remate.z"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "remate",
@@ -902,7 +1055,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "remate",
@@ -915,33 +1069,40 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "remate",
    "variable": "H",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 4.809,
+   "max": 10.451,
    "mecanismos": [],
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [
+    "cota superior = base + alto (Remate)"
+   ],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "remate",
    "variable": "zt",
    "eje": "Z",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "supuesta",
+   "min": 49.305,
+   "max": 52.355,
    "mecanismos": [],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "modelo>remate.zt"
+   ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "remate",
@@ -963,7 +1124,8 @@
     "C02-L2>remate.radio"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   }
  ],
  "minas": [],
@@ -980,6 +1142,34 @@
  "supuestos_descartados": [],
  "cascada": [
   {
+   "pieza": "base",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Base (planta baja y alas))",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    6.5,
+    8.0
+   ],
+   "texto": "Base (planta baja y alas), H: sale 6.50–8.00 m por «cota superior = base + alto (Base (planta baja y alas))»"
+  },
+  {
+   "pieza": "columna",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Columna)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    8.399999999999999,
+    9.82
+   ],
+   "texto": "Columna, H: sale 8.40–9.82 m por «cota superior = base + alto (Columna)»"
+  },
+  {
    "pieza": "cuello",
    "variable": "H",
    "regla": "cota superior = base + alto (Cuello)",
@@ -992,6 +1182,76 @@
     5.900000000000002
    ],
    "texto": "Cuello, H: sale 4.79–5.90 m por «cota superior = base + alto (Cuello)»"
+  },
+  {
+   "pieza": "barril",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Barril)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    17.3167,
+    19.993299999999998
+   ],
+   "texto": "Barril, H: sale 17.32–19.99 m por «cota superior = base + alto (Barril)»"
+  },
+  {
+   "pieza": "tambor",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Tambor)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    3.4842000000000013,
+    7.7958
+   ],
+   "texto": "Tambor, H: sale 3.48–7.80 m por «cota superior = base + alto (Tambor)»"
+  },
+  {
+   "pieza": "banda",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Banda acristalada)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    0.15820000000000078,
+    4.961800000000004
+   ],
+   "texto": "Banda acristalada, H: sale 0.16–4.96 m por «cota superior = base + alto (Banda acristalada)»"
+  },
+  {
+   "pieza": "visera",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Visera)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -0.6452999999999989,
+    4.4253
+   ],
+   "texto": "Visera, H: sale -0.65–4.43 m por «cota superior = base + alto (Visera)»"
+  },
+  {
+   "pieza": "remate",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Remate)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    4.809100000000001,
+    10.450900000000004
+   ],
+   "texto": "Remate, H: sale 4.81–10.45 m por «cota superior = base + alto (Remate)»"
   }
  ],
  "jugadas": [
@@ -1001,10 +1261,9 @@
    "pieza": "cuello",
    "eje": "X",
    "variables": [
-    "x",
     "W"
    ],
-   "texto": "Cuello: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+   "texto": "Cuello: no se sabe ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
    "prioridad": 1,
@@ -1012,10 +1271,9 @@
    "pieza": "cuello",
    "eje": "Y",
    "variables": [
-    "y",
     "D"
    ],
-   "texto": "Cuello: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+   "texto": "Cuello: no se sabe fondo. Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 1,
@@ -1023,10 +1281,9 @@
    "pieza": "columna",
    "eje": "X",
    "variables": [
-    "x",
     "W"
    ],
-   "texto": "Columna: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+   "texto": "Columna: no se sabe ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
    "prioridad": 1,
@@ -1034,21 +1291,9 @@
    "pieza": "columna",
    "eje": "Y",
    "variables": [
-    "y",
     "D"
    ],
-   "texto": "Columna: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
-  },
-  {
-   "prioridad": 1,
-   "tipo": "niebla",
-   "pieza": "columna",
-   "eje": "Z",
-   "variables": [
-    "z",
-    "H"
-   ],
-   "texto": "Columna: no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
+   "texto": "Columna: no se sabe fondo. Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 1,
@@ -1056,10 +1301,9 @@
    "pieza": "banda",
    "eje": "X",
    "variables": [
-    "x",
     "W"
    ],
-   "texto": "Banda acristalada: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+   "texto": "Banda acristalada: no se sabe ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
    "prioridad": 1,
@@ -1067,21 +1311,9 @@
    "pieza": "banda",
    "eje": "Y",
    "variables": [
-    "y",
     "D"
    ],
-   "texto": "Banda acristalada: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
-  },
-  {
-   "prioridad": 1,
-   "tipo": "niebla",
-   "pieza": "banda",
-   "eje": "Z",
-   "variables": [
-    "z",
-    "H"
-   ],
-   "texto": "Banda acristalada: no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
+   "texto": "Banda acristalada: no se sabe fondo. Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 1,
@@ -1089,173 +1321,325 @@
    "pieza": "barril",
    "eje": "X",
    "variables": [
-    "x",
     "W"
    ],
-   "texto": "Barril: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+   "texto": "Barril: no se sabe ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
    "prioridad": 1,
    "tipo": "niebla",
+   "pieza": "barril",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "texto": "Barril: no se sabe fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "remate",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "texto": "Remate: no se sabe ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "remate",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "texto": "Remate: no se sabe fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "tambor",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "texto": "Tambor: no se sabe ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "tambor",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "texto": "Tambor: no se sabe fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "visera",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "texto": "Visera: no se sabe ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "visera",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "texto": "Visera: no se sabe fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "cuello",
+   "eje": "X",
+   "variables": [
+    "x"
+   ],
+   "texto": "Cuello: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "cuello",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "texto": "Cuello: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "base",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "texto": "Base (planta baja y alas): ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "base",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "texto": "Base (planta baja y alas): fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "base",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Base (planta baja y alas): cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "columna",
+   "eje": "X",
+   "variables": [
+    "x"
+   ],
+   "texto": "Columna: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "columna",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "texto": "Columna: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "columna",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Columna: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "banda",
+   "eje": "X",
+   "variables": [
+    "x"
+   ],
+   "texto": "Banda acristalada: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "banda",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "texto": "Banda acristalada: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "banda",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Banda acristalada: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "barril",
+   "eje": "X",
+   "variables": [
+    "x"
+   ],
+   "texto": "Barril: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
    "pieza": "barril",
    "eje": "XY",
    "variables": [
     "radio"
    ],
-   "texto": "Barril: no se sabe radio. Hace falta una vista desde arriba."
+   "texto": "Barril: radio: solo se apoya en un supuesto. Hace falta una vista desde arriba."
   },
   {
-   "prioridad": 1,
-   "tipo": "niebla",
+   "prioridad": 2,
+   "tipo": "supuesta",
    "pieza": "barril",
    "eje": "Y",
    "variables": [
-    "y",
-    "D"
+    "y"
    ],
-   "texto": "Barril: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+   "texto": "Barril: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
-   "prioridad": 1,
-   "tipo": "niebla",
+   "prioridad": 2,
+   "tipo": "supuesta",
    "pieza": "barril",
    "eje": "Z",
    "variables": [
     "H"
    ],
-   "texto": "Barril: no se sabe alto. Hace falta un alzado, una sección o una foto desde el suelo."
+   "texto": "Barril: alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
-   "prioridad": 1,
-   "tipo": "niebla",
-   "pieza": "base",
-   "eje": "X",
-   "variables": [
-    "x",
-    "W"
-   ],
-   "texto": "Base (planta baja y alas): no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
-  },
-  {
-   "prioridad": 1,
-   "tipo": "niebla",
-   "pieza": "base",
-   "eje": "Y",
-   "variables": [
-    "y",
-    "D"
-   ],
-   "texto": "Base (planta baja y alas): no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
-  },
-  {
-   "prioridad": 1,
-   "tipo": "niebla",
-   "pieza": "base",
-   "eje": "Z",
-   "variables": [
-    "z",
-    "H"
-   ],
-   "texto": "Base (planta baja y alas): no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
-  },
-  {
-   "prioridad": 1,
-   "tipo": "niebla",
+   "prioridad": 2,
+   "tipo": "supuesta",
    "pieza": "remate",
    "eje": "X",
    "variables": [
-    "x",
-    "W"
+    "x"
    ],
-   "texto": "Remate: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+   "texto": "Remate: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
-   "prioridad": 1,
-   "tipo": "niebla",
+   "prioridad": 2,
+   "tipo": "supuesta",
    "pieza": "remate",
    "eje": "Y",
    "variables": [
-    "y",
-    "D"
+    "y"
    ],
-   "texto": "Remate: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+   "texto": "Remate: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
-   "prioridad": 1,
-   "tipo": "niebla",
+   "prioridad": 2,
+   "tipo": "supuesta",
    "pieza": "remate",
    "eje": "Z",
    "variables": [
     "z",
     "H"
    ],
-   "texto": "Remate: no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
+   "texto": "Remate: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
-   "prioridad": 1,
-   "tipo": "niebla",
+   "prioridad": 2,
+   "tipo": "supuesta",
    "pieza": "tambor",
    "eje": "X",
    "variables": [
-    "x",
-    "W"
+    "x"
    ],
-   "texto": "Tambor: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+   "texto": "Tambor: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
-   "prioridad": 1,
-   "tipo": "niebla",
+   "prioridad": 2,
+   "tipo": "supuesta",
    "pieza": "tambor",
    "eje": "Y",
    "variables": [
-    "y",
-    "D"
+    "y"
    ],
-   "texto": "Tambor: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+   "texto": "Tambor: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
-   "prioridad": 1,
-   "tipo": "niebla",
+   "prioridad": 2,
+   "tipo": "supuesta",
    "pieza": "tambor",
    "eje": "Z",
    "variables": [
     "z",
     "H"
    ],
-   "texto": "Tambor: no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
+   "texto": "Tambor: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
-   "prioridad": 1,
-   "tipo": "niebla",
+   "prioridad": 2,
+   "tipo": "supuesta",
    "pieza": "visera",
    "eje": "X",
    "variables": [
-    "x",
-    "W"
+    "x"
    ],
-   "texto": "Visera: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+   "texto": "Visera: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
-   "prioridad": 1,
-   "tipo": "niebla",
+   "prioridad": 2,
+   "tipo": "supuesta",
    "pieza": "visera",
    "eje": "Y",
    "variables": [
-    "y",
-    "D"
+    "y"
    ],
-   "texto": "Visera: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+   "texto": "Visera: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
-   "prioridad": 1,
-   "tipo": "niebla",
+   "prioridad": 2,
+   "tipo": "supuesta",
    "pieza": "visera",
    "eje": "Z",
    "variables": [
     "z",
     "H"
    ],
-   "texto": "Visera: no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
+   "texto": "Visera: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
    "prioridad": 3,

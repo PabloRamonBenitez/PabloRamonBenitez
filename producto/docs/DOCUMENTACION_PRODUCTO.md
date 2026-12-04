@@ -413,6 +413,25 @@ código:
 Límites: las posiciones de las piezas casi no llegan al tablero (en el expediente antiguo son valores derivados); dónde cae cada pieza
 en un plano se declara a mano; las vistas desde arriba y las fotos solo entran por las lecturas que ya estaban en el expediente.
 
+**Avance del paso 3 (04/12/2026).** `proceso/planos_tablero.py` saca de cualquier tablero la planta, el alzado, la sección y el volumen,
+todos con los mismos números. Reglas generales que aplica:
+- cada línea la sitúa una coordenada, y lleva el trazo del estado de esa coordenada (continua, discontinua o punteada);
+- una pieza solo se dibuja en una vista si se conocen sus dos ejes; si no, se dice qué falta;
+- las formas están en un registro ampliable (caja, cuerpo redondo, cuerpo de revolución); una forma sin registrar se dibuja como su
+  caja y se avisa.
+
+Tres reglas del tablero que salieron al hacerlo: el origen de coordenadas es un convenio y no una incógnita; una relación declarada y
+no comprobada no puede cerrar un dato; lo que el modelo antiguo usaba sin fuente trazable entra como supuesto y se dibuja punteado.
+
+| Edificio | Planta | Alzado | Sección | Volumen | Líneas continuas |
+|---|---|---|---|---|---|
+| Hotel | 8 piezas | 8 piezas | 8 piezas | Sí | 2 en planta, 6 en alzado, 6 en sección: las cotas confirmadas y el origen. El resto, punteado: posiciones y tamaños sin fuente trazable |
+| Láminas | 4 piezas | 4 piezas | 4 piezas | Sí | Ninguna. Las salas salen como su caja (su forma no está en el registro) |
+| Torre, bloque y sala | No se puede: falta el fondo | 3 piezas, en discontinua | No se puede: falta el fondo | No: ninguna pieza tiene los tres ejes | Ninguna: una sola fuente, y de proyecto |
+
+Límites: el registro tiene tres formas; las piezas giradas respecto a los ejes no se dibujan giradas; la sección es la proyección de
+lado, no un corte por un plano elegido; la pantalla aún no enseña estos planos.
+
 ---
 
 ## 16. Mapa de documentos

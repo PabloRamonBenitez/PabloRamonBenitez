@@ -25,6 +25,10 @@ REGLAS (ecuaciones lineales entre variables; propagan en cascada, como destapar 
     proporcion     a = razón × b                      {"tipo": "proporcion", "a": ["a","H"], "b": ["b","H"], "razon": 0.8, "margen": 0.05}
     lineal         forma general                      {"tipo": "lineal", "terminos": [[["a","x"], 1], [["b","x"], -1]], "igual_a": 0, "margen": 0}
 
+Una regla lleva "comprobada": true si es segura (se ha leído tal cual en una fuente o se ha probado). Si no, es una relación declarada: lo
+que se deduce a través de ella queda, como mucho, acotado. La identidad y la cadena de cotas son siempre seguras.
+Una medida con "convenio": true fija el origen de coordenadas (una pieza de referencia): es una definición y cuenta como cerrada.
+
 ESTADOS de una variable: niebla (sin rango), supuesta (solo supuestos), acotada (rango ancho o un solo mecanismo), cerrada (rango
 dentro de tolerancia y al menos dos mecanismos independientes). MINA: dos rangos fiables que no se tocan; se anota, no se corrige.
 """
@@ -53,7 +57,7 @@ class Tablero:
             ejes = dict(BASE, **{k: v.get("eje", "XY") for k, v in (p.get("variables") or {}).items()})
             if p.get("solo"): ejes = {k: e for k, e in ejes.items() if k in p["solo"]}            # tramo o medida auxiliar: no es un cuerpo del edificio
             for k, eje in ejes.items():
-                self.vars[(p["id"], k)] = dict(pieza=p["id"], variable=k, eje=eje, lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(),
+                self.vars[(p["id"], k)] = dict(pieza=p["id"], variable=k, eje=eje, lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), sin_comprobar=False,
                                                medidas=[], discordantes=[], deducida_de=[], tolerancia=(p.get("tolerancias") or {}).get(k))
             if all((p["id"], k) in self.vars for k in ("zt", "z", "H")):
                 self._ec("identidad", f"cota superior = base + alto ({p.get('nombre', p['id'])})", [((p["id"], "zt"), 1), ((p["id"], "z"), -1), ((p["id"], "H"), -1)])
@@ -62,10 +66,19 @@ class Tablero:
         for r in datos.get("reglas", []): self._regla(r)
 
     # ---------- reglas → ecuaciones lineales: Σ coef·var = c ± margen ----------
-    def _ec(self, tipo, texto, terminos, c=0.0, margen=0.0):
-        self.ecuaciones.append(dict(tipo=tipo, texto=texto, terminos=[(tuple(v), float(k)) for v, k in terminos], c=float(c), margen=float(margen)))
+    def _ec(self, tipo, texto, terminos, c=0.0, margen=0.0, firme=None):
+        """firme: la relación es segura (una definición, o algo leído tal cual en una fuente). Si no, es una relación declarada sin comprobar
+        y lo que se deduzca a través de ella no puede darse por cerrado."""
+        firme = tipo in ("identidad", "cadena") if firme is None else firme
+        self.ecuaciones.append(dict(tipo=tipo, texto=texto, terminos=[(tuple(v), float(k)) for v, k in terminos], c=float(c), margen=float(margen), firme=bool(firme)))
 
     def _regla(self, r):
+        t = r["tipo"]; n = self.nombre; antes = len(self.ecuaciones)
+        self._regla_(r)
+        if "comprobada" in r:
+            for ec in self.ecuaciones[antes:]: ec["firme"] = bool(r["comprobada"])
+
+    def _regla_(self, r):
         t = r["tipo"]; n = self.nombre
         if t == "apoya_sobre": self._ec(t, f"{n[r['pieza']]} apoya sobre {n[r['sobre']]}", [((r["pieza"], "z"), 1), ((r["sobre"], "zt"), -1)])
         elif t == "cadena": self._ec(t, f"{len(r['partes'])} tramos suman el total", [(tuple(v), 1) for v in r["partes"]] + [(tuple(r["total"]), -1)], margen=r.get("margen", 0))
@@ -77,7 +90,7 @@ class Tablero:
         elif t == "proporcion":
             g = r.get("margen", 0.0)                                          # el margen de la razón se reparte al propagar (ver _despejar)
             self.ecuaciones.append(dict(tipo=t, texto=f"{n[r['a'][0]]} es {r['razon']:g} veces {n[r['b'][0]]} en {r['a'][1]}",
-                                        terminos=[(tuple(r["a"]), 1.0), (tuple(r["b"]), -float(r["razon"]))], c=0.0, margen=0.0, razon=(float(r["razon"]), float(g))))
+                                        terminos=[(tuple(r["a"]), 1.0), (tuple(r["b"]), -float(r["razon"]))], c=0.0, margen=0.0, firme=False, razon=(float(r["razon"]), float(g))))
         elif t == "lineal": self._ec(t, r.get("texto", "relación lineal"), [(tuple(v), k) for v, k in r["terminos"]], r.get("igual_a", 0), r.get("margen", 0))
         else: raise ValueError(f"regla desconocida: {t}")
 
@@ -101,6 +114,7 @@ class Tablero:
             _, g, lo, hi = mejor
             v.update(lo=lo, hi=hi, medidas=[m.get("id") for m in g], discordantes=[m.get("id") for m in ms if m not in g])
             v["mecanismos"] = {_mec(m) for m in g if not m.get("supuesto")}; v["fuentes"] = {m.get("fuente") for m in g}; v["supuesto"] = not v["mecanismos"]
+            if any(m.get("convenio") for m in g): v["mecanismos"] = {"convenio"}; v["supuesto"] = False        # el origen de coordenadas: una definición, no una incógnita
             v["raices"] = {k}; v["directo"] = (lo, hi)
             fuera = [m for m in ms if m not in g and not m.get("supuesto")]
             if fuera and len(v["mecanismos"]) >= 2:                            # la mayoría tiene dos apoyos independientes: la que discrepa es una lectura discordante, no una mina
@@ -113,7 +127,7 @@ class Tablero:
     # ---------- propagación en cascada ----------
     def _despejar(self, ec, objetivo):
         """Rango del término `objetivo` de la ecuación a partir de los demás (aritmética de intervalos). None si falta alguno."""
-        lo, hi = ec["c"] - ec["margen"], ec["c"] + ec["margen"]; mec, fu, sup, rai = set(), set(), False, set()
+        lo, hi = ec["c"] - ec["margen"], ec["c"] + ec["margen"]; mec, fu, sup, rai = set(), set(), False, set(); self._flojo = not ec.get("firme", False)
         for v, k in ec["terminos"]:
             if v == objetivo[0]: continue
             x = self.vars[v]
@@ -121,7 +135,7 @@ class Tablero:
             a, b = sorted((k * x["lo"], k * x["hi"]))
             if "razon" in ec and k != 1.0:                                    # la razón también tiene margen
                 r, g = ec["razon"]; ext = [-(r + s) * q for s in (-g, g) for q in (x["lo"], x["hi"])]; a, b = min(ext), max(ext)
-            lo, hi = lo - b, hi - a; mec |= x["mecanismos"]; fu |= x["fuentes"]; sup = sup or x["supuesto"]; rai |= x["raices"]
+            lo, hi = lo - b, hi - a; mec |= x["mecanismos"]; fu |= x["fuentes"]; sup = sup or x["supuesto"]; rai |= x["raices"]; self._flojo = self._flojo or x["sin_comprobar"]
         k = objetivo[1]
         if "razon" in ec and k != 1.0:
             r, g = ec["razon"]; ext = [q / (r + s) for s in (-g, g) for q in (-hi, -lo) if abs(r + s) > 1e-9]; return min(ext), max(ext), mec, fu, sup, rai
@@ -134,7 +148,7 @@ class Tablero:
                 for obj in ec["terminos"]:
                     r = self._despejar(ec, obj)
                     if r is None: continue
-                    lo, hi, mec, fu, sup, rai = r; v = self.vars[obj[0]]
+                    lo, hi, mec, fu, sup, rai = r; flojo = self._flojo; v = self.vars[obj[0]]
                     if lo > v["hi"] + 1e-6 or hi < v["lo"] - 1e-6:
                         self._mina_de_regla(v["raices"] | rai, ec); continue
                     nlo, nhi = max(v["lo"], lo), min(v["hi"], hi)
@@ -143,6 +157,7 @@ class Tablero:
                     if estrecha or nuevos:
                         antes = (v["lo"], v["hi"]); era_niebla = not math.isfinite(v["lo"]) or not math.isfinite(v["hi"])
                         v.update(lo=nlo, hi=nhi); v["mecanismos"] |= mec; v["fuentes"] |= fu; v["raices"] |= rai
+                        if estrecha: v["sin_comprobar"] = v["sin_comprobar"] or flojo
                         v["supuesto"] = (v["supuesto"] and sup) if not era_niebla else sup
                         if ec["texto"] not in v["deducida_de"]: v["deducida_de"].append(ec["texto"])
                         if estrecha:
@@ -174,15 +189,17 @@ class Tablero:
         if not math.isfinite(v["lo"]) or not math.isfinite(v["hi"]): return "niebla"
         if v["supuesto"] or not v["mecanismos"]: return "supuesta"
         mid = (v["lo"] + v["hi"]) / 2; tol = v["tolerancia"] or max(0.10, 0.02 * abs(mid))
+        if v["mecanismos"] == {"convenio"}: return "cerrada"
+        if v["sin_comprobar"]: return "acotada"                                              # deducida a través de una relación declarada y no comprobada
         construido = any(not m.startswith("proyecto:") for m in v["mecanismos"])          # R7: un plano o maqueta de proyecto no cierra sin algo de lo construido
-        return "cerrada" if len(v["mecanismos"]) >= 2 and construido and v["hi"] - v["lo"] <= 2 * tol + 1e-9 else "acotada"
+        return "cerrada" if len(v["mecanismos"] - {"convenio"}) >= 2 and construido and v["hi"] - v["lo"] <= 2 * tol + 1e-9 else "acotada"
 
     def resolver(self):
         self.descartes, self._sin_supuesto = [], set()
         for _ in range(8):                                                     # se repite si hubo que descartar algún supuesto
             self.minas, self.cascada, self.discordancias, self._repetir = [], [], [], False
             for v in self.vars.values():
-                v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), medidas=[], discordantes=[], deducida_de=[]); v.pop("directo", None)
+                v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), sin_comprobar=False, medidas=[], discordantes=[], deducida_de=[]); v.pop("directo", None)
             self._cruzar(); self._propagar()
             if not self._repetir: break
         for v in self.vars.values(): v["estado"] = self._estado(v)
@@ -218,7 +235,7 @@ class Tablero:
         M = [{k: v for k, v in m.items() if k != "clave"} for m in self.minas]
         V = [dict(pieza=p, variable=k, eje=v["eje"], estado=v["estado"], min=None if not math.isfinite(v["lo"]) else round(v["lo"], 3),
                   max=None if not math.isfinite(v["hi"]) else round(v["hi"], 3), mecanismos=sorted(v["mecanismos"]), fuentes=sorted(x for x in v["fuentes"] if x),
-                  medidas=v["medidas"], discordantes=v["discordantes"], deducida_de=v["deducida_de"]) for (p, k), v in self.vars.items()]
+                  medidas=v["medidas"], discordantes=v["discordantes"], deducida_de=v["deducida_de"], por_relacion_sin_comprobar=v["sin_comprobar"]) for (p, k), v in self.vars.items()]
         cuenta = defaultdict(int)
         for v in V: cuenta[v["estado"]] += 1
         return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, lecturas_discordantes=self.discordancias, supuestos_descartados=self.descartes, cascada=self.cascada, jugadas=self.jugadas())

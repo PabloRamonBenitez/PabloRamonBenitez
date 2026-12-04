@@ -1,0 +1,427 @@
+{
+ "formato": 1,
+ "vistas": {
+  "planta": {
+   "tramos": [],
+   "no_se_puede": [
+    {
+     "pieza": "bloque",
+     "nombre": "Bloque bajo",
+     "falta": [
+      "posición en fondo",
+      "fondo"
+     ]
+    },
+    {
+     "pieza": "torre",
+     "nombre": "Torre",
+     "falta": [
+      "posición en fondo",
+      "fondo"
+     ]
+    },
+    {
+     "pieza": "sala",
+     "nombre": "Sala en forma de disco",
+     "falta": [
+      "posición en fondo"
+     ]
+    }
+   ]
+  },
+  "alzado": {
+   "tramos": [
+    {
+     "pieza": "bloque",
+     "nombre": "Bloque bajo",
+     "puntos": [
+      [
+       0.0,
+       0.766
+      ],
+      [
+       165.9,
+       0.766
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "z"
+     ],
+     "margen": 0.15
+    },
+    {
+     "pieza": "bloque",
+     "nombre": "Bloque bajo",
+     "puntos": [
+      [
+       0.0,
+       11.5
+      ],
+      [
+       165.9,
+       11.5
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "zt"
+     ],
+     "margen": 0.05
+    },
+    {
+     "pieza": "bloque",
+     "nombre": "Bloque bajo",
+     "puntos": [
+      [
+       0.0,
+       0.766
+      ],
+      [
+       0.0,
+       11.5
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "x"
+     ],
+     "margen": 0.18
+    },
+    {
+     "pieza": "bloque",
+     "nombre": "Bloque bajo",
+     "puntos": [
+      [
+       165.9,
+       0.766
+      ],
+      [
+       165.9,
+       11.5
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "x",
+      "W"
+     ],
+     "margen": 0.18
+    },
+    {
+     "pieza": "torre",
+     "nombre": "Torre",
+     "puntos": [
+      [
+       13.359,
+       11.939
+      ],
+      [
+       53.525,
+       11.939
+      ]
+     ],
+     "trazo": "punteada",
+     "depende_de": [
+      "z"
+     ],
+     "margen": 13.13
+    },
+    {
+     "pieza": "torre",
+     "nombre": "Torre",
+     "puntos": [
+      [
+       13.359,
+       66.339
+      ],
+      [
+       53.525,
+       66.339
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "zt"
+     ],
+     "margen": 0.33
+    },
+    {
+     "pieza": "torre",
+     "nombre": "Torre",
+     "puntos": [
+      [
+       13.359,
+       11.939
+      ],
+      [
+       13.359,
+       66.339
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "x"
+     ],
+     "margen": 0.2
+    },
+    {
+     "pieza": "torre",
+     "nombre": "Torre",
+     "puntos": [
+      [
+       53.525,
+       11.939
+      ],
+      [
+       53.525,
+       66.339
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "x",
+      "W"
+     ],
+     "margen": 0.26
+    },
+    {
+     "pieza": "sala",
+     "nombre": "Sala en forma de disco",
+     "puntos": [
+      [
+       124.495,
+       15.691
+      ],
+      [
+       124.327,
+       16.672
+      ],
+      [
+       123.829,
+       17.635
+      ],
+      [
+       123.009,
+       18.564
+      ],
+      [
+       121.881,
+       19.441
+      ],
+      [
+       120.466,
+       20.252
+      ],
+      [
+       118.789,
+       20.981
+      ],
+      [
+       116.879,
+       21.616
+      ],
+      [
+       114.771,
+       22.145
+      ],
+      [
+       112.503,
+       22.558
+      ],
+      [
+       110.114,
+       22.85
+      ],
+      [
+       107.648,
+       23.013
+      ],
+      [
+       105.149,
+       23.046
+      ],
+      [
+       102.661,
+       22.947
+      ],
+      [
+       100.228,
+       22.72
+      ],
+      [
+       97.895,
+       22.366
+      ],
+      [
+       95.702,
+       21.894
+      ],
+      [
+       93.688,
+       21.311
+      ],
+      [
+       91.891,
+       20.627
+      ],
+      [
+       90.341,
+       19.856
+      ],
+      [
+       89.067,
+       19.01
+      ],
+      [
+       88.09,
+       18.105
+      ],
+      [
+       87.43,
+       17.157
+      ],
+      [
+       87.096,
+       16.183
+      ],
+      [
+       87.096,
+       15.2
+      ],
+      [
+       87.43,
+       14.225
+      ],
+      [
+       88.09,
+       13.277
+      ],
+      [
+       89.067,
+       12.372
+      ],
+      [
+       90.341,
+       11.527
+      ],
+      [
+       91.891,
+       10.755
+      ],
+      [
+       93.688,
+       10.072
+      ],
+      [
+       95.702,
+       9.489
+      ],
+      [
+       97.895,
+       9.016
+      ],
+      [
+       100.228,
+       8.663
+      ],
+      [
+       102.661,
+       8.435
+      ],
+      [
+       105.149,
+       8.337
+      ],
+      [
+       107.648,
+       8.369
+      ],
+      [
+       110.114,
+       8.533
+      ],
+      [
+       112.503,
+       8.824
+      ],
+      [
+       114.771,
+       9.238
+      ],
+      [
+       116.879,
+       9.767
+      ],
+      [
+       118.789,
+       10.402
+      ],
+      [
+       120.466,
+       11.131
+      ],
+      [
+       121.881,
+       11.941
+      ],
+      [
+       123.009,
+       12.818
+      ],
+      [
+       123.829,
+       13.747
+      ],
+      [
+       124.327,
+       14.71
+      ],
+      [
+       124.495,
+       15.691
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "x",
+      "W",
+      "z",
+      "zt"
+     ],
+     "margen": 0.35
+    }
+   ],
+   "no_se_puede": []
+  },
+  "seccion": {
+   "tramos": [],
+   "no_se_puede": [
+    {
+     "pieza": "bloque",
+     "nombre": "Bloque bajo",
+     "falta": [
+      "posición en fondo",
+      "fondo"
+     ]
+    },
+    {
+     "pieza": "torre",
+     "nombre": "Torre",
+     "falta": [
+      "posición en fondo",
+      "fondo"
+     ]
+    },
+    {
+     "pieza": "sala",
+     "nombre": "Sala en forma de disco",
+     "falta": [
+      "posición en fondo"
+     ]
+    }
+   ]
+  }
+ },
+ "avisos": []
+}

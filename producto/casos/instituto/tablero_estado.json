@@ -29,7 +29,8 @@
     "alzado_principal:bloque.x"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "bloque",
@@ -42,7 +43,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "bloque",
@@ -61,7 +63,8 @@
     "alzado_principal:bloque.z"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "bloque",
@@ -80,7 +83,8 @@
     "alzado_principal:bloque.W"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "bloque",
@@ -93,7 +97,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "bloque",
@@ -112,7 +117,8 @@
    "discordantes": [],
    "deducida_de": [
     "cota superior = base + alto (Bloque bajo)"
-   ]
+   ],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "bloque",
@@ -131,7 +137,8 @@
     "alzado_principal:bloque.zt"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "torre",
@@ -150,7 +157,8 @@
     "alzado_principal:torre.x"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "torre",
@@ -163,7 +171,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "torre",
@@ -183,7 +192,8 @@
    "discordantes": [],
    "deducida_de": [
     "cota superior = base + alto (Torre)"
-   ]
+   ],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "torre",
@@ -202,7 +212,8 @@
     "alzado_principal:torre.W"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "torre",
@@ -215,7 +226,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "torre",
@@ -232,7 +244,8 @@
     "hypeandhyper_2021:torre.H"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "torre",
@@ -251,7 +264,8 @@
     "alzado_principal:torre.zt"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "sala",
@@ -270,7 +284,8 @@
     "alzado_principal:sala.x"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "sala",
@@ -283,7 +298,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "sala",
@@ -302,7 +318,8 @@
     "alzado_principal:sala.z"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "sala",
@@ -321,7 +338,8 @@
     "alzado_principal:sala.W"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "sala",
@@ -334,7 +352,8 @@
    "fuentes": [],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "sala",
@@ -353,7 +372,8 @@
    "discordantes": [],
    "deducida_de": [
     "cota superior = base + alto (Sala en forma de disco)"
-   ]
+   ],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "sala",
@@ -372,7 +392,8 @@
     "alzado_principal:sala.zt"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "alzado_principal_bloque_tramo1",
@@ -391,7 +412,8 @@
     "alzado_principal_bloque_tramo1.W"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "alzado_principal_bloque_tramo2",
@@ -410,7 +432,8 @@
     "alzado_principal_bloque_tramo2.W"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "alzado_principal_bloque_tramo3",
@@ -429,7 +452,8 @@
     "alzado_principal_bloque_tramo3.W"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "alzado_principal_bloque_tramo4",
@@ -448,7 +472,8 @@
     "alzado_principal_bloque_tramo4.W"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "alzado_principal_bloque_tramo5",
@@ -467,7 +492,8 @@
     "alzado_principal_bloque_tramo5.W"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "alzado_principal_bloque_tramo6",
@@ -486,7 +512,8 @@
     "alzado_principal_bloque_tramo6.W"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   },
   {
    "pieza": "alzado_principal_bloque_tramo7",
@@ -505,7 +532,8 @@
     "alzado_principal_bloque_tramo7.W"
    ],
    "discordantes": [],
-   "deducida_de": []
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false
   }
  ],
  "minas": [],

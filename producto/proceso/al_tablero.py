@@ -30,7 +30,7 @@ def desde_expediente(carpeta):
     from representador.construir import construir
     ex = cargar(carpeta); _, piezas, cx = construir(carpeta); cotas = {c["id"]: c for c in ex.cotas}; por = {}
     for l in ex.lecturas: por.setdefault(l["cota"], []).append(l)
-    P, M, usa, sin = [], [], {}, []
+    P, M, usa, sin, centros = [], [], {}, [], {}
     for p in piezas:
         propias, tols = {}, {}
         for par, (var, eje) in PARAMETROS.items():
@@ -50,6 +50,22 @@ def desde_expediente(carpeta):
             if not ls:
                 M.append(dict(id=f"{cid}>{p['id']}.{var}", pieza=p["id"], variable=var, valor=c["valor"] / div, margen=3 * c["tolerancia"] / div, fuente=None,
                               metodo="supuesto", lector="expediente", supuesto=True))
+        # lo que el modelo usa sin una medida trazable (posiciones, cotas calculadas) entra como SUPUESTO: se ve, pero no puede cerrar nada
+        con = {m["variable"] for m in M if m["pieza"] == p["id"]}; sueltos = {}
+        if p.get("centro") is not None: sueltos.update(x=p["centro"][0], y=p["centro"][1])
+        elif p.get("malla") is not None:                           # sin centro declarado: la caja que ocupa la pieza en planta
+            from representador.construir import a_trimesh
+            (x0, y0, _), (x1, y1, _) = a_trimesh(p["malla"]).bounds; sueltos.update(x=x0, y=y0, W=x1 - x0, D=y1 - y0)
+        for par, (var, _) in PARAMETROS.items():                   # cualquier número de la pieza que no venga de una medida directa
+            if isinstance(p.get(par), (int, float)) and var != "razon_trasera": sueltos[var] = p[par]
+        if not P and "x" in sueltos and "y" in sueltos:            # la primera pieza fija el origen de coordenadas: es un convenio, no una incógnita
+            for var in ("x", "y"):
+                M.append(dict(id=f"origen>{p['id']}.{var}", pieza=p["id"], variable=var, valor=float(sueltos.pop(var)), margen=0.0, fuente=None, metodo="origen_de_coordenadas", lector="expediente", convenio=True))
+        centros.setdefault(str(cx.origen.get(f"{p['id']}.centro")), []).append(p["id"])
+        for var, val in sueltos.items():
+            if var not in con:
+                M.append(dict(id=f"modelo>{p['id']}.{var}", pieza=p["id"], variable=var, valor=float(val), margen=max(0.5, 0.03 * abs(float(val))), fuente=None,
+                              metodo="valor_del_modelo_sin_fuente", lector="expediente", supuesto=True))
         P.append(dict(id=p["id"], nombre=p.get("nombre") or p["id"].replace("_", " ").capitalize(), forma=p["tipo"], variables=propias, tolerancias=tols))
     R = []
     for (cid, div), usos in usa.items():                           # la misma cota en dos piezas: apoyo (base de una = coronación de otra) o igualdad
@@ -57,6 +73,8 @@ def desde_expediente(carpeta):
             if {va, vb} == {"z", "zt"}:
                 arriba, abajo = (pa, pb) if va == "z" else (pb, pa); R.append(dict(tipo="apoya_sobre", pieza=arriba, sobre=abajo))
             elif va == vb: R.append(dict(tipo="igual", a=[pa, va], b=[pb, vb]))
+    for o, ps in centros.items():                                  # piezas cuyo centro el modelo saca del mismo sitio: mismo centro (relación declarada)
+        if o != "None" and len(ps) > 1: R.append(dict(tipo="mismo_centro", piezas=ps))
     return dict(piezas=P, medidas=M, reglas=R, sin_trasladar=sin)
 
 

@@ -478,6 +478,26 @@ Una superficie de doble curvatura no se abate entera: se describe por sus curvas
 Las caras conocidas salen del tablero y lo medido vuelve a él con su margen y su mecanismo («abatimiento sobre esta foto con estas
 referencias»): el tablero sabe que esa medida hereda el error de las esquinas de referencia.
 
+### 14.5 Vistas desde arriba como lector general (04/12/2026)
+
+`proceso/vista_arriba.py` baja, para cualquier latitud y longitud, el mosaico de satélite de dos proveedores con su escala, y la huella
+del edificio en el mapa abierto; gira las medidas a los ejes del edificio y busca círculos partiendo de una pista de otra fuente,
+diciendo cuánto contorno ve y si la lectura es fiable. Lo leído entra en el tablero por `al_tablero.py`.
+
+Primera aplicación al tercer edificio de desarrollo, con tres resultados que afectan al método:
+
+1. **Cada fuente tiene su época.** La vista de hoy no es el edificio de 1971: se ha construido alrededor y del bloque bajo quedan dos
+   tramos (104 m de huella frente a 166 m del alzado). El tablero aún no separa épocas: hoy solo se han metido medidas de lo que sigue
+   en pie. Es un requisito nuevo: **cada medida lleva su época y el proyecto declara cuál es la suya** (F31 ampliado).
+2. **Una mina real, encontrada sola.** Diámetro de la sala en forma de disco: el alzado de proyecto dice 37,44 m; la vista de satélite
+   de lo construido, entre 33,3 y 35,2 m. No se corrige: queda para resolver con una tercera fuente.
+3. **Una lectura automática mala, descartada por su propio ajuste.** En una de las dos vistas el programa se enganchó al borde de la
+   sombra (radio 19,6 m, 66 % de contorno, ajuste 0,47 m) y la marcó como no fiable. La huella del mapa coincide al decímetro con la
+   otra vista: se da por trazada sobre ella y no cuenta como fuente independiente.
+
+Con esto el tercer edificio pasa de no poder dibujar planta ni sección a dibujarlas para dos de sus tres piezas (en discontinua). Falta
+la torre: su cubierta se ve en el satélite y sus lados no están medidos.
+
 ---
 
 ## 16. Mapa de documentos

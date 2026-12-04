@@ -7,6 +7,7 @@ Qué sabe leer hoy de la carpeta:
   - `planos.json` (qué planos hay, su lectura con `proceso/leer_plano.py` y dónde cae cada pieza en el dibujo) → medidas escritas (cotas,
     niveles) y medidas tomadas a escala sobre el dibujo. Todas las de un mismo plano comparten mecanismo: es un solo dibujo.
   - `textos.json` (lo que dicen los documentos: número de plantas…) → rangos de partida, marcados como supuesto.
+  - `vistas_arriba.json` y `vistas_arriba_lecturas.json` (círculos medidos en vistas de satélite y lecturas sobre la huella del mapa).
   - `tablero_base.json` (piezas y reglas declaradas, cuando no hay representación).
   - `abatimientos.json` (caras abatidas en fotos, con los bordes de otras piezas señalados) → medidas por geometría descriptiva, tomando
     las esquinas conocidas del propio tablero (proceso/abatir.py).
@@ -18,6 +19,7 @@ from itertools import combinations
 
 # variables propias de cada tipo de pieza del constructor de volúmenes: parámetro → (variable del tablero, eje)
 PARAMETROS = {"z0": ("z", "Z"), "z1": ("zt", "Z"), "r": ("radio", "XY"), "a": ("semiancho", "XY"), "b": ("H", "Z"), "L": ("largo", "XY"), "k": ("razon_trasera", "Z")}
+REDONDAS = ("cilindro", "revolucion")
 ALTURA_DE_PLANTA = (2.6, 4.2)        # oficio: de vivienda a oficina o equipamiento, entre ejes de forjado. Rango de partida, declarado
 
 
@@ -139,6 +141,22 @@ def desde_textos(textos):
     return M
 
 
+def desde_vistas_arriba(decl, lect):
+    """Vistas desde arriba: círculos medidos por `proceso/vista_arriba.py` (solo los fiables) y lecturas declaradas sobre la huella del mapa.
+    Cada proveedor de imagen es un mecanismo. La huella del mapa suele estar trazada sobre una de esas imágenes: si se declara de cuál
+    depende, comparte su mecanismo y no cuenta como fuente aparte."""
+    M = []; ep = (decl or {}).get("epoca")
+    for l in (lect or {}).get("lecturas", []):
+        if not l.get("fiable"): continue
+        f = l["factor"]; M.append(dict(id=f"satelite_{l['proveedor']}:{l['pieza']}.{l['variable']}", pieza=l["pieza"], variable=l["variable"], valor=f * l["radio_m"],
+                                       margen=f * (l["ajuste_m"] + 2 * l["m_px"]), fuente=f"satelite_{l['proveedor']}", metodo="circulo_en_vista_de_satelite", lector="vista_arriba",
+                                       mecanismo=f"satelite@{l['proveedor']}", epoca=ep))
+    for l in (decl or {}).get("lecturas_declaradas", []):
+        M.append(dict(id=f"{l['fuente']}:{l['pieza']}.{l['variable']}", pieza=l["pieza"], variable=l["variable"], valor=l["valor"], margen=l["margen"], fuente=l["fuente"],
+                      metodo=l.get("metodo", "huella_del_mapa"), lector=l.get("lector", "lectura"), mecanismo=(f"satelite@{l['depende_de']}" if l.get("depende_de") else f"huella@{l['fuente']}"), epoca=ep))
+    return M
+
+
 def construir(carpeta):
     piezas, medidas, reglas, notas = {}, [], [], []
     base = _lee(carpeta, "tablero_base.json") or {}
@@ -151,7 +169,10 @@ def construir(carpeta):
         d = desde_plano(pl, _lee(carpeta, pl["lectura"])); medidas += d["medidas"]; reglas += d["reglas"]
         for p in d["piezas"]: piezas[p["id"]] = p
     medidas += desde_textos((_lee(carpeta, "textos.json") or {}).get("textos", []))
+    medidas += desde_vistas_arriba(_lee(carpeta, "vistas_arriba.json"), _lee(carpeta, "vistas_arriba_lecturas.json"))
     medidas = [m for m in medidas if m["pieza"] in piezas]
+    for p in piezas.values():                                      # un cuerpo redondo mide lo mismo de ancho que de fondo: es su definición
+        if p.get("forma") in REDONDAS and not p.get("solo"): reglas.append(dict(tipo="igual", a=[p["id"], "W"], b=[p["id"], "D"], comprobada=True))
     T = dict(formato=1, piezas=list(piezas.values()), medidas=medidas, reglas=reglas, sin_trasladar=notas)
     # abatimientos con marcas de otras piezas: necesitan el tablero ya resuelto (las esquinas conocidas salen de él), así que van en una segunda pasada
     ab = [a for a in (_lee(carpeta, "abatimientos.json") or {}).get("abatimientos", []) if a.get("marcas") and a.get("cara_del_tablero")]

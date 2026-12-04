@@ -1,13 +1,14 @@
 {
  "formato": 1,
  "resumen": {
-  "acotada": 20,
-  "niebla": 6,
+  "acotada": 23,
+  "cerrada": 1,
+  "niebla": 2,
   "supuesta": 2
  },
  "libres": {
   "niebla": {
-   "Y": 6
+   "Y": 2
   },
   "atadas_por_regla": {}
  },
@@ -36,12 +37,16 @@
    "pieza": "bloque_bajo",
    "variable": "y",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
-   "mecanismos": [],
+   "estado": "cerrada",
+   "min": 0.0,
+   "max": 0.0,
+   "mecanismos": [
+    "convenio"
+   ],
    "fuentes": [],
-   "medidas": [],
+   "medidas": [
+    "origen:bloque_bajo.y"
+   ],
    "discordantes": [],
    "deducida_de": [],
    "por_relacion_sin_comprobar": false
@@ -90,12 +95,18 @@
    "pieza": "bloque_bajo",
    "variable": "D",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
-   "mecanismos": [],
-   "fuentes": [],
-   "medidas": [],
+   "estado": "acotada",
+   "min": 10.0,
+   "max": 13.0,
+   "mecanismos": [
+    "satelite@bing"
+   ],
+   "fuentes": [
+    "huella_osm"
+   ],
+   "medidas": [
+    "huella_osm:bloque_bajo.D"
+   ],
    "discordantes": [],
    "deducida_de": [],
    "por_relacion_sin_comprobar": false
@@ -291,12 +302,18 @@
    "pieza": "platillo",
    "variable": "y",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
-   "mecanismos": [],
-   "fuentes": [],
-   "medidas": [],
+   "estado": "acotada",
+   "min": 8.0,
+   "max": 11.0,
+   "mecanismos": [
+    "satelite@bing"
+   ],
+   "fuentes": [
+    "huella_osm"
+   ],
+   "medidas": [
+    "huella_osm:platillo.y"
+   ],
    "discordantes": [],
    "deducida_de": [],
    "por_relacion_sin_comprobar": false
@@ -326,18 +343,22 @@
    "variable": "W",
    "eje": "X",
    "estado": "acotada",
-   "min": 37.42,
-   "max": 37.46,
+   "min": 33.259,
+   "max": 35.22,
    "mecanismos": [
-    "proyecto:plano@alzado_principal"
+    "satelite@bing"
    ],
    "fuentes": [
-    "alzado_principal"
+    "huella_osm",
+    "satelite_bing"
    ],
    "medidas": [
+    "satelite_bing:platillo.W",
+    "huella_osm:platillo.W"
+   ],
+   "discordantes": [
     "alzado_principal:platillo.W"
    ],
-   "discordantes": [],
    "deducida_de": [],
    "por_relacion_sin_comprobar": false
   },
@@ -345,14 +366,21 @@
    "pieza": "platillo",
    "variable": "D",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
-   "mecanismos": [],
-   "fuentes": [],
+   "estado": "acotada",
+   "min": 33.259,
+   "max": 35.22,
+   "mecanismos": [
+    "satelite@bing"
+   ],
+   "fuentes": [
+    "huella_osm",
+    "satelite_bing"
+   ],
    "medidas": [],
    "discordantes": [],
-   "deducida_de": [],
+   "deducida_de": [
+    "Sala en forma de disco y Sala en forma de disco tienen igual W"
+   ],
    "por_relacion_sin_comprobar": false
   },
   {
@@ -536,7 +564,21 @@
    "por_relacion_sin_comprobar": false
   }
  ],
- "minas": [],
+ "minas": [
+  {
+   "pieza": "platillo",
+   "variable": "W",
+   "tipo": "medidas",
+   "dentro": [
+    "satelite_bing:platillo.W",
+    "huella_osm:platillo.W"
+   ],
+   "fuera": [
+    "alzado_principal:platillo.W"
+   ],
+   "texto": "Sala en forma de disco, ancho: huella_osm, satelite_bing dicen 33.26–35.22 m; alzado_principal dice 37.42–37.46 m"
+  }
+ ],
  "lecturas_discordantes": [],
  "supuestos_descartados": [
   {
@@ -587,30 +629,27 @@
     14.87339
    ],
    "texto": "Sala en forma de disco, H: sale 14.56–14.87 m por «cota superior = base + alto (Sala en forma de disco)»"
+  },
+  {
+   "pieza": "platillo",
+   "variable": "D",
+   "regla": "Sala en forma de disco y Sala en forma de disco tienen igual W",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    33.25888,
+    35.22
+   ],
+   "texto": "Sala en forma de disco, D: sale 33.26–35.22 m por «Sala en forma de disco y Sala en forma de disco tienen igual W»"
   }
  ],
  "jugadas": [
   {
-   "prioridad": 1,
-   "tipo": "niebla",
-   "pieza": "bloque_bajo",
-   "eje": "Y",
-   "variables": [
-    "y",
-    "D"
-   ],
-   "texto": "Bloque bajo: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
-  },
-  {
-   "prioridad": 1,
-   "tipo": "niebla",
-   "pieza": "platillo",
-   "eje": "Y",
-   "variables": [
-    "y",
-    "D"
-   ],
-   "texto": "Sala en forma de disco: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+   "prioridad": 0,
+   "tipo": "mina",
+   "texto": "Se contradicen: Sala en forma de disco, ancho: huella_osm, satelite_bing dicen 33.26–35.22 m; alzado_principal dice 37.42–37.46 m"
   },
   {
    "prioridad": 1,
@@ -649,6 +688,16 @@
    "prioridad": 3,
    "tipo": "acotada",
    "pieza": "bloque_bajo",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "texto": "Bloque bajo: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "bloque_bajo",
    "eje": "Z",
    "variables": [
     "z",
@@ -666,6 +715,17 @@
     "W"
    ],
    "texto": "Sala en forma de disco: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "platillo",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Sala en forma de disco: posición en fondo y fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 3,

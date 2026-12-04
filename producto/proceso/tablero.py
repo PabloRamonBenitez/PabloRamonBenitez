@@ -122,7 +122,8 @@ class Tablero:
                                                texto=f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: {len(v['mecanismos'])} fuentes coinciden en {lo:.2f}–{hi:.2f} m; se aparta la lectura de {', '.join(str(m.get('fuente')) for m in fuera)}"))
             elif fuera:
                 self.minas.append(dict(pieza=k[0], variable=k[1], tipo="medidas", dentro=[m.get("id") for m in g], fuera=[m.get("id") for m in fuera],
-                                       texto=f"{self.nombre[k[0]]}, {k[1]}: {len(g)} medida(s) dicen {lo:.2f}–{hi:.2f} m y {len(fuera)} dice(n) otra cosa ({', '.join(f'{m['valor']:g}' if 'valor' in m else '?' for m in fuera)})"))
+                                       texto=f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: {', '.join(sorted({str(m.get('fuente')) for m in g}))} dice{'n' if len({m.get('fuente') for m in g}) > 1 else ''} {lo:.2f}–{hi:.2f} m; "
+                                            + "; ".join(f"{m.get('fuente')} dice {_rango(m)[0]:.2f}–{_rango(m)[1]:.2f} m" for m in fuera)))
 
     # ---------- propagación en cascada ----------
     def _despejar(self, ec, objetivo):

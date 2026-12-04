@@ -68,6 +68,17 @@
  ],
  "medidas": [
   {
+   "id": "origen:bloque_bajo.y",
+   "pieza": "bloque_bajo",
+   "variable": "y",
+   "valor": 0.0,
+   "margen": 0.0,
+   "fuente": null,
+   "metodo": "origen_de_coordenadas",
+   "lector": "convenio",
+   "convenio": true
+  },
+  {
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
@@ -291,6 +302,54 @@
    "metodo": "plantas_por_altura_de_planta",
    "lector": "lectura",
    "supuesto": true
+  },
+  {
+   "id": "satelite_bing:platillo.W",
+   "pieza": "platillo",
+   "variable": "W",
+   "valor": 34.64,
+   "margen": 1.3811200000000001,
+   "fuente": "satelite_bing",
+   "metodo": "circulo_en_vista_de_satelite",
+   "lector": "vista_arriba",
+   "mecanismo": "satelite@bing",
+   "epoca": "actual (vistas de satélite de los años 2020)"
+  },
+  {
+   "id": "huella_osm:bloque_bajo.D",
+   "pieza": "bloque_bajo",
+   "variable": "D",
+   "valor": 11.5,
+   "margen": 1.5,
+   "fuente": "huella_osm",
+   "metodo": "huella_del_mapa",
+   "lector": "lectura",
+   "mecanismo": "satelite@bing",
+   "epoca": "actual (vistas de satélite de los años 2020)"
+  },
+  {
+   "id": "huella_osm:platillo.y",
+   "pieza": "platillo",
+   "variable": "y",
+   "valor": 9.5,
+   "margen": 1.5,
+   "fuente": "huella_osm",
+   "metodo": "huella_del_mapa",
+   "lector": "lectura",
+   "mecanismo": "satelite@bing",
+   "epoca": "actual (vistas de satélite de los años 2020)"
+  },
+  {
+   "id": "huella_osm:platillo.W",
+   "pieza": "platillo",
+   "variable": "W",
+   "valor": 34.22,
+   "margen": 1.0,
+   "fuente": "huella_osm",
+   "metodo": "huella_del_mapa",
+   "lector": "lectura",
+   "mecanismo": "satelite@bing",
+   "epoca": "actual (vistas de satélite de los años 2020)"
   }
  ],
  "reglas": [
@@ -331,6 +390,18 @@
     "W"
    ],
    "margen": 0.05
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "platillo",
+    "W"
+   ],
+   "b": [
+    "platillo",
+    "D"
+   ],
+   "comprobada": true
   }
  ],
  "sin_trasladar": []

@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "nota": "Piezas declaradas leyendo las fuentes (04/12/2026). Sin reglas entre ellas: ninguna está comprobada todavía. Los nombres de las piezas son los mismos que en fuentes.json: un solo vocabulario por proyecto.",
+ "nota": "Piezas declaradas leyendo las fuentes (04/12/2026). Sin reglas entre ellas: ninguna está comprobada todavía. Los nombres de las piezas son los mismos que en fuentes.json: un solo vocabulario por proyecto. El fondo se mide desde el plano de la fachada de la calle (convenio).",
  "piezas": [
   {
    "id": "bloque_bajo",
@@ -18,5 +18,18 @@
    "forma": "revolucion"
   }
  ],
- "reglas": []
+ "reglas": [],
+ "medidas_declaradas": [
+  {
+   "id": "origen:bloque_bajo.y",
+   "pieza": "bloque_bajo",
+   "variable": "y",
+   "valor": 0.0,
+   "margen": 0.0,
+   "fuente": null,
+   "metodo": "origen_de_coordenadas",
+   "lector": "convenio",
+   "convenio": true
+  }
+ ]
 }

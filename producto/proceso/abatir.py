@@ -85,3 +85,64 @@ def medidas_para_el_tablero(estado, foto, pieza_ref, cara, ref_px, marcas, ruido
             if "abajo" in b: med(pieza, pos, *b["abajo"])
             if "abajo" in b and "arriba" in b: med(pieza, tam, b["arriba"][0] - b["abajo"][1], b["arriba"][1] - b["abajo"][0])
     return M, f"cara abatida con un error de ajuste de {R['error_de_ajuste_m']:.2f} m"
+
+
+# ---------- curvas planas: se abaten punto a punto y se reconocen en verdadera magnitud ----------
+def _recta(P):
+    c = P.mean(0); _, _, vt = np.linalg.svd(P - c); n = vt[1]; return dict(tipo="recta", parametros=dict(punto=c.tolist(), direccion=vt[0].tolist())), np.abs((P - c) @ n)
+
+
+def _circunferencia(P):
+    A = np.c_[2 * P, np.ones(len(P))]; s, *_ = np.linalg.lstsq(A, (P ** 2).sum(1), rcond=None); c = s[:2]; r = float(np.sqrt(max(s[2] + c @ c, 0)))
+    return dict(tipo="circunferencia", parametros=dict(centro=c.tolist(), radio=r)), np.abs(np.linalg.norm(P - c, axis=1) - r)
+
+
+def _parabola(P):
+    """Parábola de eje cualquiera: se prueba cada dirección del eje y se queda la que mejor ajusta."""
+    mejor = None
+    for g in np.arange(0, 180, 1.0):
+        t = np.radians(g); R = np.array([[np.cos(t), np.sin(t)], [-np.sin(t), np.cos(t)]]); Q = P @ R.T
+        if np.ptp(Q[:, 0]) < 1e-6: continue
+        k = np.polyfit(Q[:, 0], Q[:, 1], 2); res = np.abs(np.polyval(k, Q[:, 0]) - Q[:, 1]) / np.sqrt(1 + np.polyval(np.polyder(k), Q[:, 0]) ** 2)
+        if mejor is None or res.mean() < mejor[1].mean(): mejor = (dict(tipo="parabola", parametros=dict(giro_del_eje_grados=float(g), coeficientes=k.tolist())), res)
+    return mejor
+
+
+def _elipse(P):
+    if len(P) < 6: return None
+    try: (cx, cy), (d1, d2), ang = cv2.fitEllipse(P.astype(np.float32).reshape(-1, 1, 2))
+    except cv2.error: return None
+    a, b = d1 / 2, d2 / 2
+    if not (np.isfinite([a, b, cx, cy]).all() and a > 1e-6 and b > 1e-6): return None
+    t = np.radians(ang); R = np.array([[np.cos(t), np.sin(t)], [-np.sin(t), np.cos(t)]]); Q = (P - [cx, cy]) @ R.T
+    r = np.sqrt((Q[:, 0] / a) ** 2 + (Q[:, 1] / b) ** 2); res = np.abs(1 - 1 / np.maximum(r, 1e-9)) * np.linalg.norm(Q, axis=1)
+    return dict(tipo="elipse", parametros=dict(centro=[float(cx), float(cy)], semiejes=[float(max(a, b)), float(min(a, b))], giro_grados=float(ang))), res
+
+
+SIMPLEZA = ["recta", "circunferencia", "parabola", "elipse"]          # de menos a más números libres: 2, 3, 4, 5
+
+
+def reconocer_curva(puntos_m, suelo_m=0.02, holgura=1.25):
+    """Qué curva es, ya en verdadera magnitud. Gana la más simple cuyo ajuste no sea claramente peor que el mejor (misma regla que en las
+    formas). Devuelve también la luz (cuerda entre extremos) y la flecha (lo que se separa de esa cuerda), que valen para cualquier curva."""
+    P = np.asarray(puntos_m, float); C = [c for c in (_recta(P), _circunferencia(P), _parabola(P), _elipse(P)) if c]
+    rms = {c[0]["tipo"]: float(np.sqrt((c[1] ** 2).mean())) for c in C}; mejor = min(rms.values()); tope = max(holgura * mejor, suelo_m)
+    elegido = next(c for t in SIMPLEZA for c in C if c[0]["tipo"] == t and rms[t] <= tope)
+    a, b = P[0], P[-1]; cuerda = b - a; L = float(np.linalg.norm(cuerda)); n = np.array([-cuerda[1], cuerda[0]]) / max(L, 1e-9)
+    return dict(elegido[0], ajuste_m=round(rms[elegido[0]["tipo"]], 4), candidatos={k: round(v, 4) for k, v in rms.items()}, luz_m=round(L, 3), flecha_m=round(float(np.abs((P - a) @ n).max()), 3))
+
+
+def abatir_curva(ref_px, ref_m, curva_px, ref_margen_m=None, ruido_px=1.0, n=120, semilla=0):
+    """Una curva contenida en el plano de referencia: se abaten sus puntos uno a uno, se unen y se reconoce qué curva es.
+    El margen de sus medidas (radio, luz, flecha) sale de repetirlo moviendo las referencias y los puntos dentro de su incertidumbre."""
+    H, err = abatir(ref_px, ref_m); P = a_plano(H, curva_px); R = reconocer_curva(P)
+    rng = np.random.default_rng(semilla); rp, rm, cp = np.asarray(ref_px, float), np.asarray(ref_m, float), np.asarray(curva_px, float)
+    gm = np.zeros_like(rm) if ref_margen_m is None else np.asarray(ref_margen_m, float); S = {"luz_m": [], "flecha_m": [], "radio": []}
+    for _ in range(n):
+        try: Hk, _ = abatir(rp + rng.normal(0, ruido_px, rp.shape), rm + rng.uniform(-1, 1, rm.shape) * gm)
+        except ValueError: continue
+        Pk = a_plano(Hk, cp + rng.normal(0, ruido_px, cp.shape)); rk = reconocer_curva(Pk); S["luz_m"].append(rk["luz_m"]); S["flecha_m"].append(rk["flecha_m"])
+        S["radio"].append(_circunferencia(Pk)[0]["parametros"]["radio"])
+    R["margenes"] = {k: [round(float(np.percentile(v, 2.5)), 3), round(float(np.percentile(v, 97.5)), 3)] for k, v in S.items() if v and (k != "radio" or R["tipo"] == "circunferencia")}
+    R["puntos_m"] = np.round(P, 3).tolist(); R["error_de_ajuste_de_la_referencia_m"] = err
+    return R

@@ -55,3 +55,37 @@ def test_lo_abatido_entra_en_el_tablero_y_cierra_con_otra_fuente():
     assert all(m["mecanismo"] == "abatimiento@foto_7:bloque.frente" for m in nuevas)
     T["medidas"] += nuevas; t = resolver(T); assert t.vars[("torre", "W")]["estado"] == "acotada" and t.vars[("torre", "H")]["estado"] == "acotada"   # H sale en cascada
     T["medidas"].append(_m("torre", "W", 20.0, "planta_antigua", "cota_escrita")); assert resolver(T).vars[("torre", "W")]["estado"] == "cerrada"
+
+
+# ---------- curvas planas ----------
+from proceso.abatir import abatir_curva, reconocer_curva
+
+
+def _arco_circular(cx, r, n=25): t = np.linspace(0, np.pi, n); return np.c_[cx + r * np.cos(t), r * np.sin(t)]
+def _arco_parabolico(cx, luz, flecha, n=25): x = np.linspace(-luz / 2, luz / 2, n); return np.c_[cx + x, flecha * (1 - (2 * x / luz) ** 2)]
+
+
+def test_un_arco_de_fachada_visto_en_escorzo_se_abate_y_se_reconoce():
+    """En la foto, el arco de medio punto es un trozo de elipse deformada; abatido, vuelve a ser una circunferencia de 5 m de radio."""
+    R = abatir_curva(_px(REF_M), REF_M, _px(_arco_circular(25, 5.0)), ruido_px=0.0, n=5)
+    assert R["tipo"] == "circunferencia" and abs(R["parametros"]["radio"] - 5.0) < 0.01 and abs(R["luz_m"] - 10.0) < 0.01 and abs(R["flecha_m"] - 5.0) < 0.01
+    P = abatir_curva(_px(REF_M), REF_M, _px(_arco_parabolico(45, 12.0, 6.0)), ruido_px=0.0, n=5)
+    assert P["tipo"] == "parabola" and abs(P["luz_m"] - 12.0) < 0.01 and abs(P["flecha_m"] - 6.0) < 0.01 and P["candidatos"]["circunferencia"] > 5 * P["candidatos"]["parabola"]
+
+
+def test_con_error_al_senalar_sigue_siendo_circunferencia_y_el_margen_cubre_el_radio():
+    R = abatir_curva(_px(REF_M, 1.0), REF_M, _px(_arco_circular(25, 5.0), 1.0, semilla=3), ruido_px=1.0)
+    assert R["tipo"] == "circunferencia" and R["margenes"]["radio"][0] <= 5.0 <= R["margenes"]["radio"][1] and R["margenes"]["radio"][1] - R["margenes"]["radio"][0] < 1.5
+
+
+def test_un_circulo_del_suelo_se_ve_elipse_y_abatido_es_circulo():
+    suelo = lambda pts: CAM(np.array([[p[0], p[1], 0.0] for p in pts]))                                  # ahora el plano es el suelo (a lo ancho, en fondo)
+    ref = [[0, -30], [60, -30], [60, -5], [0, -5]]; t = np.linspace(0.3, 2.6, 30); anillo = np.c_[30 + 9 * np.cos(t), -18 + 9 * np.sin(t)]
+    R = abatir_curva(suelo(ref), ref, suelo(anillo), ruido_px=0.0, n=5)
+    assert R["tipo"] == "circunferencia" and abs(R["parametros"]["radio"] - 9.0) < 0.01 and np.abs(np.array(R["parametros"]["centro"]) - [30, -18]).max() < 0.01
+
+
+def test_gana_la_curva_mas_simple_que_explica_los_puntos():
+    x = np.linspace(0, 10, 20); assert reconocer_curva(np.c_[x, 0.5 * x + 1])["tipo"] == "recta"
+    t = np.linspace(0, 2 * np.pi, 40, endpoint=False); assert reconocer_curva(np.c_[8 * np.cos(t), 3 * np.sin(t)])["tipo"] == "elipse"
+    assert reconocer_curva(np.c_[4 * np.cos(t), 4 * np.sin(t)])["tipo"] == "circunferencia"            # un círculo también es una elipse: gana lo simple

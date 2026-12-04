@@ -448,12 +448,15 @@ Las operaciones clásicas para obtener verdaderas magnitudes tienen su sitio en 
 | Operación | Qué es en el sistema | Estado |
 |---|---|---|
 | **Abatir un plano** para verlo en verdadera magnitud | Una cara de una pieza de la que se conocen puntos se lleva a vista de frente y se mide sobre ella. En una foto (proyección cónica) bastan cuatro puntos conocidos del plano, sin saber nada de la cámara | Hecho: `proceso/abatir.py`. Con una cámara inventada recupera las medidas; con 1 píxel de error al señalar, ±0,3 m junto a la referencia y ±1 m a 40 m de ella |
+| **Abatir una curva plana** punto a punto y unirla | Un arco de fachada, un anillo del suelo o el borde de una lámina se abaten como cualquier figura de su plano; en verdadera magnitud se reconoce qué curva es (recta, circunferencia, parábola, elipse: gana la más simple) y se miden su radio, su luz y su flecha. Es la vía de entrada de los edificios curvos: por sus curvas planas | Hecho: `proceso/abatir.py`. Un arco de 5 m de radio visto en escorzo vuelve a ser circunferencia; un círculo del suelo, visto como elipse, también |
 | **La charnela no se mueve** | La arista que comparten dos caras pertenece a las dos: lo medido en una cara da puntos conocidos de la siguiente. Es la cascada del buscaminas, de cara en cara | Pendiente |
 | **Afinidad** entre la proyección y la figura abatida | En planos y vistas desde arriba (proyección cilíndrica), para un plano inclinado basta la charnela y la cota de un punto: menos puntos conocidos que en una foto | Pendiente |
 | **Comprobar que el punto pertenece al plano** antes de abatirlo | Lo que sobresale o se retira del plano da una medida falsa. Antes de aceptar un punto hay que comprobar que está en la cara | Pendiente: hoy se confía en quien señala |
 | **Cambio de plano** | Un alzado auxiliar paralelo a una pieza girada respecto a los ejes del edificio | Pendiente: hoy las piezas giradas no se dibujan giradas |
 | **Giro** | Lo mismo, girando la pieza en vez del plano | Pendiente |
 | **Desabatir**: de la verdadera magnitud a las proyecciones | Proponer una forma en su plano (un círculo, un polígono regular) y calcular cómo se vería en cada foto y en cada plano, para compararla con lo que se ve. Es el paso «simular» | Pendiente (paso 6) |
+
+Una superficie de doble curvatura no se abate entera: se describe por sus curvas planas (bordes, arcos, secciones), y cada una sí.
 
 Las caras conocidas salen del tablero y lo medido vuelve a él con su margen y su mecanismo («abatimiento sobre esta foto con estas
 referencias»): el tablero sabe que esa medida hereda el error de las esquinas de referencia.

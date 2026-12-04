@@ -396,8 +396,22 @@ Resumen: **5 hechos, 17 parciales, 14 sin empezar**, de 36.
 **Avance del paso 1 (04/12/2026).** Existe el contrato de datos y el tablero de piezas × ejes (`proceso/tablero.py`): medidas con
 fuente, método y mecanismo; reglas en cascada (identidad, apoyo, cadena, igualdad, centro común, proporción); minas de medida y de
 regla, que nombran las medidas originales que no pueden ser ciertas a la vez; lo que queda en niebla por eje; y jugadas en palabras
-corrientes, por pieza y eje. Probado con un edificio inventado (6 pruebas). **Todavía no lo usa ningún edificio real**: eso es el
-paso 2. Las relaciones se declaran; probarlas en vez de declararlas (F35) sigue pendiente.
+corrientes, por pieza y eje. Probado con un edificio inventado. Las relaciones se declaran; probarlas en vez de declararlas (F35)
+sigue pendiente.
+
+**Avance del paso 2 (04/12/2026).** `proceso/al_tablero.py` lleva al tablero lo que hay en la carpeta de cada proyecto: el expediente
+que ya existía (por la relación que el constructor del volumen tiene entre piezas y medidas), los planos leídos (con dónde cae cada
+pieza en el dibujo, declarado) y los textos (número de plantas, como supuesto). Los tres edificios de desarrollo cargan con el mismo
+código:
+
+| Edificio | Piezas | Medidas | Cerradas | Acotadas | Supuestas | En niebla | Notas |
+|---|---|---|---|---|---|---|---|
+| Hotel | 8 | 29 | 11 | 1 | 0 | 51 | 1 lectura discordante (la misma que ya señalaba el sistema anterior). De sus 40 medidas, solo las que alimentan una pieza del modelo de 8 piezas llegan al tablero |
+| Láminas | 4 | 12 | 1 | 5 | 5 | 25 | La cerrada es el radio de la plataforma (dos vistas de satélite) |
+| Torre, bloque y sala | 3 (+7 tramos) | 20 | 0 | 20 | 2 | 6 | Todo viene de un solo alzado de proyecto: nada puede cerrarse. La niebla es toda del eje de fondo: falta una planta o una vista desde arriba. Se descartó solo el supuesto «2 plantas de altura normal» para el bloque, que chocaba con el nivel escrito |
+
+Límites: las posiciones de las piezas casi no llegan al tablero (en el expediente antiguo son valores derivados); dónde cae cada pieza
+en un plano se declara a mano; las vistas desde arriba y las fotos solo entran por las lecturas que ya estaban en el expediente.
 
 ---
 

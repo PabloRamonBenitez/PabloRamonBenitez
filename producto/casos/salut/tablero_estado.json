@@ -1,0 +1,1271 @@
+{
+ "formato": 1,
+ "resumen": {
+  "niebla": 51,
+  "cerrada": 11,
+  "acotada": 1
+ },
+ "libres": {
+  "niebla": {
+   "X": 16,
+   "Y": 16,
+   "Z": 18,
+   "XY": 1
+  },
+  "atadas_por_regla": {}
+ },
+ "variables": [
+  {
+   "pieza": "base",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "base",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "base",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "base",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "base",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "base",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "base",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "cerrada",
+   "min": 7.0,
+   "max": 7.5,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F15"
+   ],
+   "fuentes": [
+    "F09",
+    "F14",
+    "F15"
+   ],
+   "medidas": [
+    "C15-L1>base.zt",
+    "C15-L2>base.zt",
+    "C15-L3>base.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "columna",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "columna",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "columna",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "columna",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "columna",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "columna",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "columna",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "cerrada",
+   "min": 8.9,
+   "max": 9.32,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F70"
+   ],
+   "fuentes": [
+    "F09",
+    "F14",
+    "F70"
+   ],
+   "medidas": [
+    "C16-L1>columna.zt",
+    "C16-L2>columna.zt",
+    "C16-L3>columna.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "columna",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "cerrada",
+   "min": 3.163,
+   "max": 3.384,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F15"
+   ],
+   "fuentes": [
+    "F09",
+    "F15"
+   ],
+   "medidas": [
+    "C12-L1>columna.radio",
+    "C12-L2>columna.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "cuello",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "cuello",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "cuello",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "cerrada",
+   "min": 8.9,
+   "max": 9.32,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F70"
+   ],
+   "fuentes": [
+    "F09",
+    "F14",
+    "F70"
+   ],
+   "medidas": [
+    "C16-L1>cuello.z",
+    "C16-L2>cuello.z",
+    "C16-L3>cuello.z"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "cuello",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "cuello",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "cuello",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 4.79,
+   "max": 5.9,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F14+F18",
+    "evidencia@F70"
+   ],
+   "fuentes": [
+    "F09",
+    "F14",
+    "F14+F18",
+    "F70"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Cuello)"
+   ]
+  },
+  {
+   "pieza": "cuello",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "cerrada",
+   "min": 14.11,
+   "max": 14.8,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14+F18"
+   ],
+   "fuentes": [
+    "F09",
+    "F14+F18"
+   ],
+   "medidas": [
+    "C31-L1>cuello.zt",
+    "C31-L2>cuello.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "cuello",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "cerrada",
+   "min": 8.243,
+   "max": 8.85,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F09"
+   ],
+   "medidas": [
+    "C17-L1>cuello.radio",
+    "C17-L2>cuello.radio"
+   ],
+   "discordantes": [
+    "C17-L3>cuello.radio"
+   ],
+   "deducida_de": []
+  },
+  {
+   "pieza": "barril",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "barril",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "barril",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "cerrada",
+   "min": 14.11,
+   "max": 14.8,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14+F18"
+   ],
+   "fuentes": [
+    "F09",
+    "F14+F18"
+   ],
+   "medidas": [
+    "C31-L1>barril.z",
+    "C31-L2>barril.z"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "barril",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "barril",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "barril",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "barril",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "barril",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "tambor",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "tambor",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "tambor",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "tambor",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "tambor",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "tambor",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "tambor",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "tambor",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "cerrada",
+   "min": 13.166,
+   "max": 13.511,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F02",
+    "F09"
+   ],
+   "medidas": [
+    "C01-L1>tambor.radio",
+    "C01-L2>tambor.radio",
+    "C01-L3>tambor.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "banda",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "banda",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "banda",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "banda",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "banda",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "banda",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "banda",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "banda",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "cerrada",
+   "min": 9.591,
+   "max": 9.868,
+   "mecanismos": [
+    "evidencia@Alamy",
+    "evidencia@F02",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "Alamy",
+    "F02",
+    "F09"
+   ],
+   "medidas": [
+    "C04-L1>banda.radio",
+    "C04-L2>banda.radio",
+    "C04-L3>banda.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "visera",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "visera",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "visera",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "visera",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "visera",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "visera",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "visera",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "visera",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "cerrada",
+   "min": 12.22,
+   "max": 12.575,
+   "mecanismos": [
+    "evidencia@Alamy",
+    "evidencia@F01",
+    "evidencia@satélite"
+   ],
+   "fuentes": [
+    "Alamy",
+    "F01",
+    "satélite"
+   ],
+   "medidas": [
+    "C03-L1>visera.radio",
+    "C03-L2>visera.radio",
+    "C03-L3>visera.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "remate",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "remate",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "remate",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "remate",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "remate",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "remate",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "remate",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "remate",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "cerrada",
+   "min": 4.754,
+   "max": 5.366,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F09"
+   ],
+   "medidas": [
+    "C02-L1>remate.radio",
+    "C02-L2>remate.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  }
+ ],
+ "minas": [],
+ "lecturas_discordantes": [
+  {
+   "pieza": "cuello",
+   "variable": "radio",
+   "medidas": [
+    "C17-L3>cuello.radio"
+   ],
+   "texto": "Cuello, radio: 2 fuentes coinciden en 8.24–8.85 m; se aparta la lectura de F02"
+  }
+ ],
+ "supuestos_descartados": [],
+ "cascada": [
+  {
+   "pieza": "cuello",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Cuello)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    4.789999999999999,
+    5.900000000000002
+   ],
+   "texto": "Cuello, H: sale 4.79–5.90 m por «cota superior = base + alto (Cuello)»"
+  }
+ ],
+ "jugadas": [
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "cuello",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Cuello: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "cuello",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Cuello: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "columna",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Columna: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "columna",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Columna: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "columna",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Columna: no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "banda",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Banda acristalada: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "banda",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Banda acristalada: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "banda",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Banda acristalada: no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "barril",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Barril: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "barril",
+   "eje": "XY",
+   "variables": [
+    "radio"
+   ],
+   "texto": "Barril: no se sabe radio. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "barril",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Barril: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "barril",
+   "eje": "Z",
+   "variables": [
+    "H"
+   ],
+   "texto": "Barril: no se sabe alto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "base",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Base (planta baja y alas): no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "base",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Base (planta baja y alas): no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "base",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Base (planta baja y alas): no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "remate",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Remate: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "remate",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Remate: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "remate",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Remate: no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "tambor",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Tambor: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "tambor",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Tambor: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "tambor",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Tambor: no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "visera",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Visera: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "visera",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Visera: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "visera",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Visera: no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "cuello",
+   "eje": "Z",
+   "variables": [
+    "H"
+   ],
+   "texto": "Cuello: alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  }
+ ]
+}

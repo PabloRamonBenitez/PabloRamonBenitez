@@ -77,3 +77,24 @@ def test_el_orden_de_las_medidas_no_cambia_el_resultado():
     a = resolver(_datos()).informe(); d = _datos(); d["medidas"].reverse(); d["reglas"].reverse(); b = resolver(d).informe()
     q = lambda I: sorted((v["pieza"], v["variable"], v["estado"], v["min"], v["max"]) for v in I["variables"])
     assert q(a) == q(b)
+
+
+def test_un_supuesto_que_choca_se_descarta_y_no_es_mina():
+    d = _datos(); d["medidas"].append(_m("s9", "bloque", "H", 5.0, 1.0, "texto", "plantas_por_altura_de_planta", supuesto=True)); T = resolver(d)
+    assert not T.minas and len(T.descartes) == 1 and "se descarta" in T.descartes[0]["texto"]
+    h = _v(T, "bloque", "H"); assert abs(h["lo"] - 7.9) < 1e-6 and h["estado"] == "acotada"
+
+
+def test_un_plano_de_proyecto_no_cierra_sin_lo_construido():
+    d = _datos()
+    for m in d["medidas"]:
+        if m["fuente"] == "alzado": m["mecanismo"] = "proyecto:plano@alzado"
+    d["medidas"].append(_m("p2", "bloque", "W", 60.0, 0.02, "seccion", "cota_escrita", mecanismo="proyecto:plano@seccion"))
+    d["medidas"] = [m for m in d["medidas"] if m["id"] != "m6"]; T = resolver(d)
+    assert _v(T, "bloque", "W")["estado"] == "acotada"            # dos planos de proyecto: no basta
+    d["medidas"].append(_m("m6", "bloque", "W", 60.4, 0.6, "satelite", "escala_de_teselas")); assert _v(resolver(d), "bloque", "W")["estado"] == "cerrada"
+
+
+def test_lectura_discordante_no_es_mina_si_la_mayoria_tiene_dos_apoyos():
+    d = _datos(); d["medidas"] += [_m("a", "bloque", "D", 14.1, 0.2, "planta", "cota_escrita"), _m("b", "bloque", "D", 19.0, 0.3, "foto_7", "objeto_de_escala")]; T = resolver(d)
+    assert not T.minas and len(T.discordancias) == 1 and "foto_7" in T.discordancias[0]["texto"] and _v(T, "bloque", "D")["estado"] == "cerrada"

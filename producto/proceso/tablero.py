@@ -13,7 +13,8 @@ CONTRATO DE DATOS (`<proyecto>/tablero.json`), el que comparten todos los lector
     de su forma. Cada variable pertenece a un eje: X, Y, Z, o XY si vale para los dos de la planta (un radio).
   - Una MEDIDA es un rango de una variable, con su fuente, su método y quién la leyó.
   - MECANISMO: lo que hace que dos medidas compartan error. Por defecto, método + fuente. Dos medidas del mismo mecanismo cuentan
-    como una sola para cerrar (regla R5: en metros, independencia de método, no de autor).
+    como una sola para cerrar (regla R5: en metros, independencia de método, no de autor). Si empieza por «proyecto:», viene de un
+    plano o maqueta de proyecto: cuenta, pero no cierra sin al menos un mecanismo de lo construido (regla R7).
 
 REGLAS (ecuaciones lineales entre variables; propagan en cascada, como destapar un cero en el buscaminas):
     identidad      zt = z + H                         (automática, una por pieza)
@@ -47,7 +48,7 @@ def _rango(m):
 
 class Tablero:
     def __init__(self, datos):
-        self.datos = datos; self.vars = {}; self.minas = []; self.cascada = []; self.ecuaciones = []
+        self.datos = datos; self.vars = {}; self.minas = []; self.cascada = []; self.ecuaciones = []; self.descartes = []; self.discordancias = []; self._sin_supuesto = set()
         for p in datos["piezas"]:
             ejes = dict(BASE, **{k: v.get("eje", "XY") for k, v in (p.get("variables") or {}).items()})
             if p.get("solo"): ejes = {k: e for k, e in ejes.items() if k in p["solo"]}            # tramo o medida auxiliar: no es un cuerpo del edificio
@@ -86,6 +87,7 @@ class Tablero:
         for m in self.datos.get("medidas", []):
             k = (m["pieza"], m["variable"])
             if k not in self.vars: raise ValueError(f"medida {m.get('id')}: no existe la variable {k}")
+            if m.get("supuesto") and k in self._sin_supuesto: continue        # supuesto ya descartado porque chocaba con medidas
             por[k].append(m)
         for k, ms in por.items():
             v = self.vars[k]; mejor = None
@@ -101,7 +103,10 @@ class Tablero:
             v["mecanismos"] = {_mec(m) for m in g if not m.get("supuesto")}; v["fuentes"] = {m.get("fuente") for m in g}; v["supuesto"] = not v["mecanismos"]
             v["raices"] = {k}; v["directo"] = (lo, hi)
             fuera = [m for m in ms if m not in g and not m.get("supuesto")]
-            if fuera:
+            if fuera and len(v["mecanismos"]) >= 2:                            # la mayoría tiene dos apoyos independientes: la que discrepa es una lectura discordante, no una mina
+                self.discordancias.append(dict(pieza=k[0], variable=k[1], medidas=[m.get("id") for m in fuera],
+                                               texto=f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: {len(v['mecanismos'])} fuentes coinciden en {lo:.2f}–{hi:.2f} m; se aparta la lectura de {', '.join(str(m.get('fuente')) for m in fuera)}"))
+            elif fuera:
                 self.minas.append(dict(pieza=k[0], variable=k[1], tipo="medidas", dentro=[m.get("id") for m in g], fuera=[m.get("id") for m in fuera],
                                        texto=f"{self.nombre[k[0]]}, {k[1]}: {len(g)} medida(s) dicen {lo:.2f}–{hi:.2f} m y {len(fuera)} dice(n) otra cosa ({', '.join(f'{m['valor']:g}' if 'valor' in m else '?' for m in fuera)})"))
 
@@ -149,6 +154,13 @@ class Tablero:
     def _mina_de_regla(self, raices, ec):
         """Una contradicción entre medidas a través de reglas: se dice qué medidas originales no pueden ser ciertas a la vez, una sola vez."""
         clave = frozenset(raices)
+        flojos = [k for k in clave if self.vars[k]["supuesto"]]
+        if flojos:                                                             # un supuesto que choca con medidas no es una mina: se descarta y se dice
+            for k in flojos:
+                if k not in self._sin_supuesto:
+                    x = self.vars[k]; lo, hi = x.get("directo", (x["lo"], x["hi"])); self._sin_supuesto.add(k)
+                    self.descartes.append(dict(pieza=k[0], variable=k[1], texto=f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: el supuesto de {lo:.2f}–{hi:.2f} m no cuadra con las medidas y se descarta"))
+            self._repetir = True; return
         if any(m.get("clave") == clave for m in self.minas): return
         partes = []
         for k in sorted(clave):
@@ -162,12 +174,17 @@ class Tablero:
         if not math.isfinite(v["lo"]) or not math.isfinite(v["hi"]): return "niebla"
         if v["supuesto"] or not v["mecanismos"]: return "supuesta"
         mid = (v["lo"] + v["hi"]) / 2; tol = v["tolerancia"] or max(0.10, 0.02 * abs(mid))
-        return "cerrada" if len(v["mecanismos"]) >= 2 and v["hi"] - v["lo"] <= 2 * tol + 1e-9 else "acotada"
+        construido = any(not m.startswith("proyecto:") for m in v["mecanismos"])          # R7: un plano o maqueta de proyecto no cierra sin algo de lo construido
+        return "cerrada" if len(v["mecanismos"]) >= 2 and construido and v["hi"] - v["lo"] <= 2 * tol + 1e-9 else "acotada"
 
     def resolver(self):
-        self.minas, self.cascada = [], []
-        for v in self.vars.values(): v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), medidas=[], discordantes=[], deducida_de=[])
-        self._cruzar(); self._propagar()
+        self.descartes, self._sin_supuesto = [], set()
+        for _ in range(8):                                                     # se repite si hubo que descartar algún supuesto
+            self.minas, self.cascada, self.discordancias, self._repetir = [], [], [], False
+            for v in self.vars.values():
+                v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), medidas=[], discordantes=[], deducida_de=[]); v.pop("directo", None)
+            self._cruzar(); self._propagar()
+            if not self._repetir: break
         for v in self.vars.values(): v["estado"] = self._estado(v)
         return self
 
@@ -204,7 +221,7 @@ class Tablero:
                   medidas=v["medidas"], discordantes=v["discordantes"], deducida_de=v["deducida_de"]) for (p, k), v in self.vars.items()]
         cuenta = defaultdict(int)
         for v in V: cuenta[v["estado"]] += 1
-        return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, cascada=self.cascada, jugadas=self.jugadas())
+        return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, lecturas_discordantes=self.discordancias, supuestos_descartados=self.descartes, cascada=self.cascada, jugadas=self.jugadas())
 
 
 NOMBRE = {"x": "posición a lo ancho", "y": "posición en fondo", "z": "cota de la base", "W": "ancho", "D": "fondo", "H": "alto", "zt": "cota superior"}

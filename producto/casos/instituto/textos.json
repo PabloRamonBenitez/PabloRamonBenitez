@@ -1,0 +1,31 @@
+{
+ "formato": 1,
+ "textos": [
+  {
+   "id": "hypeandhyper_2021",
+   "fuente": "https://hypeandhyper.com/soc-mod-part-2-the-institute-of-information-kyiv/",
+   "autor": "Dániel Kovács",
+   "fecha": "2021-03-22",
+   "origen": "capturas aportadas por Pablo el 04/12/2026",
+   "citas": [
+    "Handed over in 1971",
+    "a height of 16 stories",
+    "17,000 square meters",
+    "conference room with 500 seats sits on a two-story platform",
+    "the conference hall placed on top of it overhangs at the two sides"
+   ],
+   "hechos": [
+    {
+     "pieza": "torre",
+     "tipo": "plantas",
+     "valor": 16
+    },
+    {
+     "pieza": "bloque",
+     "tipo": "plantas",
+     "valor": 2
+    }
+   ]
+  }
+ ]
+}

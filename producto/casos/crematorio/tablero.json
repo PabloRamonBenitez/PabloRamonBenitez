@@ -1,0 +1,279 @@
+{
+ "formato": 1,
+ "piezas": [
+  {
+   "id": "plaza",
+   "nombre": "Plaza (podio)",
+   "forma": "cilindro",
+   "variables": {
+    "radio": {
+     "eje": "XY"
+    }
+   },
+   "tolerancias": {
+    "zt": 0.5,
+    "radio": 1.0
+   }
+  },
+  {
+   "id": "plataforma",
+   "nombre": "Plataforma de las salas",
+   "forma": "cilindro",
+   "variables": {
+    "radio": {
+     "eje": "XY"
+    }
+   },
+   "tolerancias": {
+    "z": 0.5,
+    "radio": 0.6
+   }
+  },
+  {
+   "id": "sala_sur",
+   "nombre": "Sala sur",
+   "forma": "tronco_arcos",
+   "variables": {
+    "semiancho": {
+     "eje": "XY"
+    },
+    "largo": {
+     "eje": "XY"
+    },
+    "razon_trasera": {
+     "eje": "Z"
+    }
+   },
+   "tolerancias": {
+    "z": 0.5,
+    "semiancho": 1.0,
+    "H": 1.5,
+    "razon_trasera": 0.1
+   }
+  },
+  {
+   "id": "sala_norte",
+   "nombre": "Sala norte",
+   "forma": "tronco_arcos",
+   "variables": {
+    "semiancho": {
+     "eje": "XY"
+    },
+    "largo": {
+     "eje": "XY"
+    },
+    "razon_trasera": {
+     "eje": "Z"
+    }
+   },
+   "tolerancias": {
+    "z": 0.5,
+    "razon_trasera": 0.1
+   }
+  }
+ ],
+ "medidas": [
+  {
+   "id": "C06>plaza.zt",
+   "pieza": "plaza",
+   "variable": "zt",
+   "valor": 1.0,
+   "margen": 1.5,
+   "fuente": null,
+   "metodo": "supuesto",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "C03-L1>plaza.radio",
+   "pieza": "plaza",
+   "variable": "radio",
+   "valor": 39.0115,
+   "margen": 1.0,
+   "fuente": "ortofoto",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@ortofoto"
+  },
+  {
+   "id": "C03-L2>plaza.radio",
+   "pieza": "plaza",
+   "variable": "radio",
+   "valor": 37.1085,
+   "margen": 1.0,
+   "fuente": "ortofoto",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@ortofoto"
+  },
+  {
+   "id": "C06>plataforma.z",
+   "pieza": "plataforma",
+   "variable": "z",
+   "valor": 1.0,
+   "margen": 1.5,
+   "fuente": null,
+   "metodo": "supuesto",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "C12-L1>plataforma.radio",
+   "pieza": "plataforma",
+   "variable": "radio",
+   "valor": 22.625,
+   "margen": 0.6,
+   "fuente": "ortofoto",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@ortofoto"
+  },
+  {
+   "id": "C12-P-ortofoto_bing>plataforma.radio",
+   "pieza": "plataforma",
+   "variable": "radio",
+   "valor": 22.375,
+   "margen": 1.98,
+   "fuente": "ortofoto_bing",
+   "metodo": "literal",
+   "lector": "proceso",
+   "mecanismo": "evidencia@ortofoto_bing"
+  },
+  {
+   "id": "C06>sala_sur.z",
+   "pieza": "sala_sur",
+   "variable": "z",
+   "valor": 1.0,
+   "margen": 1.5,
+   "fuente": null,
+   "metodo": "supuesto",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "C07-L1>sala_sur.semiancho",
+   "pieza": "sala_sur",
+   "variable": "semiancho",
+   "valor": 11.3765,
+   "margen": 1.0,
+   "fuente": "Fa37b6c",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@Fa37b6c"
+  },
+  {
+   "id": "C04-L1>sala_sur.H",
+   "pieza": "sala_sur",
+   "variable": "H",
+   "valor": 17.84,
+   "margen": 1.5,
+   "fuente": "Fa37b6c",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@Fa37b6c"
+  },
+  {
+   "id": "C11-L1>sala_sur.razon_trasera",
+   "pieza": "sala_sur",
+   "variable": "razon_trasera",
+   "valor": 0.791,
+   "margen": 0.1,
+   "fuente": "F0c6c71",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F0c6c71"
+  },
+  {
+   "id": "C06>sala_norte.z",
+   "pieza": "sala_norte",
+   "variable": "z",
+   "valor": 1.0,
+   "margen": 1.5,
+   "fuente": null,
+   "metodo": "supuesto",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "C11-L1>sala_norte.razon_trasera",
+   "pieza": "sala_norte",
+   "variable": "razon_trasera",
+   "valor": 0.791,
+   "margen": 0.1,
+   "fuente": "F0c6c71",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F0c6c71"
+  }
+ ],
+ "reglas": [
+  {
+   "tipo": "apoya_sobre",
+   "pieza": "plataforma",
+   "sobre": "plaza"
+  },
+  {
+   "tipo": "apoya_sobre",
+   "pieza": "sala_sur",
+   "sobre": "plaza"
+  },
+  {
+   "tipo": "apoya_sobre",
+   "pieza": "sala_norte",
+   "sobre": "plaza"
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "plataforma",
+    "z"
+   ],
+   "b": [
+    "sala_sur",
+    "z"
+   ]
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "plataforma",
+    "z"
+   ],
+   "b": [
+    "sala_norte",
+    "z"
+   ]
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "sala_sur",
+    "z"
+   ],
+   "b": [
+    "sala_norte",
+    "z"
+   ]
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "sala_sur",
+    "razon_trasera"
+   ],
+   "b": [
+    "sala_norte",
+    "razon_trasera"
+   ]
+  }
+ ],
+ "sin_trasladar": [
+  "plataforma.z1: cota (C06 + C13)",
+  "sala_sur.z1: cota (C06 + C04)",
+  "sala_sur.L: supuesto (L_S)",
+  "sala_norte.z1: supuesto (C06 + IGUAL_N * C04)",
+  "sala_norte.a: supuesto (IGUAL_N * C07 / 2)",
+  "sala_norte.b: supuesto (IGUAL_N * C04)",
+  "sala_norte.L: supuesto (L_S)"
+ ]
+}

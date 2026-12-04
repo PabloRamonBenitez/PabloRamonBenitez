@@ -1,0 +1,675 @@
+{
+ "formato": 1,
+ "resumen": {
+  "acotada": 20,
+  "niebla": 6,
+  "supuesta": 2
+ },
+ "libres": {
+  "niebla": {
+   "Y": 6
+  },
+  "atadas_por_regla": {}
+ },
+ "variables": [
+  {
+   "pieza": "bloque",
+   "variable": "x",
+   "eje": "X",
+   "estado": "acotada",
+   "min": -0.177,
+   "max": 0.177,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:bloque.x"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "bloque",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "bloque",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 0.618,
+   "max": 0.913,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:bloque.z"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "bloque",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 165.88,
+   "max": 165.92,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:bloque.W"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "bloque",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "bloque",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 10.537,
+   "max": 10.932,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Bloque bajo)"
+   ]
+  },
+  {
+   "pieza": "bloque",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 11.45,
+   "max": 11.55,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:bloque.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "torre",
+   "variable": "x",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 13.155,
+   "max": 13.563,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:torre.x"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "torre",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "torre",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": -1.188,
+   "max": 25.066,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal",
+    "hypeandhyper_2021"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Torre)"
+   ]
+  },
+  {
+   "pieza": "torre",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 39.908,
+   "max": 40.423,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:torre.W"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "torre",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "torre",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 41.6,
+   "max": 67.2,
+   "mecanismos": [],
+   "fuentes": [
+    "hypeandhyper_2021"
+   ],
+   "medidas": [
+    "hypeandhyper_2021:torre.H"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "torre",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 66.012,
+   "max": 66.666,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:torre.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala",
+   "variable": "x",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 86.703,
+   "max": 87.406,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:sala.x"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 8.227,
+   "max": 8.438,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:sala.z"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 37.42,
+   "max": 37.46,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:sala.W"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 14.562,
+   "max": 14.873,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Sala en forma de disco)"
+   ]
+  },
+  {
+   "pieza": "sala",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 23.0,
+   "max": 23.1,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:sala.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "alzado_principal_bloque_tramo1",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 22.351,
+   "max": 22.391,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_tramo1.W"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "alzado_principal_bloque_tramo2",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 26.956,
+   "max": 26.996,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_tramo2.W"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "alzado_principal_bloque_tramo3",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 27.403,
+   "max": 27.443,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_tramo3.W"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "alzado_principal_bloque_tramo4",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 10.373,
+   "max": 10.413,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_tramo4.W"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "alzado_principal_bloque_tramo5",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 37.42,
+   "max": 37.46,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_tramo5.W"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "alzado_principal_bloque_tramo6",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 13.528,
+   "max": 13.568,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_tramo6.W"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "alzado_principal_bloque_tramo7",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 27.756,
+   "max": 27.796,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_tramo7.W"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  }
+ ],
+ "minas": [],
+ "lecturas_discordantes": [],
+ "supuestos_descartados": [
+  {
+   "pieza": "bloque",
+   "variable": "H",
+   "texto": "Bloque bajo, alto: el supuesto de 5.20–8.40 m no cuadra con las medidas y se descarta"
+  }
+ ],
+ "cascada": [
+  {
+   "pieza": "bloque",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Bloque bajo)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    10.536529999999999,
+    10.931809999999999
+   ],
+   "texto": "Bloque bajo, H: sale 10.54–10.93 m por «cota superior = base + alto (Bloque bajo)»"
+  },
+  {
+   "pieza": "torre",
+   "variable": "z",
+   "regla": "cota superior = base + alto (Torre)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -1.1884699999999953,
+    25.065710000000003
+   ],
+   "texto": "Torre, z: sale -1.19–25.07 m por «cota superior = base + alto (Torre)»"
+  },
+  {
+   "pieza": "sala",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Sala en forma de disco)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    14.561530000000001,
+    14.87339
+   ],
+   "texto": "Sala en forma de disco, H: sale 14.56–14.87 m por «cota superior = base + alto (Sala en forma de disco)»"
+  }
+ ],
+ "jugadas": [
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "bloque",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Bloque bajo: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "sala",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Sala en forma de disco: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "torre",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Torre: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "torre",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Torre: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "bloque",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Bloque bajo: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "bloque",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Bloque bajo: cota de la base y alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "sala",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Sala en forma de disco: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "sala",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Sala en forma de disco: cota de la base y alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "torre",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Torre: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "torre",
+   "eje": "Z",
+   "variables": [
+    "zt"
+   ],
+   "texto": "Torre: cota superior: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  }
+ ]
+}

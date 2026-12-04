@@ -133,12 +133,13 @@ def niveles(g, m_px, tol_m=None):
     for i, t in enumerate(d["text"]):
         if not re.fullmatch(r"[+-]?\d+[.,]\d{3}", t.strip()): continue
         x, y, w, h = (d[k][i] // fx for k in ("left", "top", "width", "height"))
-        yy = next((q for q in range(y + h, min(H, y + h + 14)) if tinta[q, max(0, x - 2):x + w + 2].mean() > 0.7), None)      # el trazo bajo el texto
-        if yy is None: continue
+        trazos = [q for q in range(y + h, min(H, y + h + 18)) if tinta[q, max(0, x - 2):x + w + 2].mean() > 0.7]
+        if not trazos: continue
+        yy = trazos[-1]                                           # bajo el texto puede haber un subrayado y, más abajo, la línea del nivel: vale la última
         N.append(dict(texto=t.strip(), valor_m=float(t.strip().replace(",", ".")), y=int(yy), x=int(x)))
     N.sort(key=lambda n: n["y"])
     if m_px and len(N) >= 2:
-        tol_m = tol_m or max(0.6, 0.08 * abs(N[0]["y"] - N[-1]["y"]) * m_px)
+        tol_m = tol_m or max(0.5, 0.035 * abs(N[0]["y"] - N[-1]["y"]) * m_px)
         for n in N:                                              # cada marca, predicha desde cada una de las otras: la que falla con todas, no cuadra
             pred = [o["valor_m"] + (o["y"] - n["y"]) * m_px for o in N if o is not n]
             fallos = sum(abs(p - n["valor_m"]) > tol_m for p in pred)

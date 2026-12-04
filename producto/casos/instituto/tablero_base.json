@@ -1,0 +1,22 @@
+{
+ "formato": 1,
+ "nota": "Piezas declaradas leyendo las fuentes (04/12/2026). Sin reglas entre ellas: ninguna está comprobada todavía.",
+ "piezas": [
+  {
+   "id": "bloque",
+   "nombre": "Bloque bajo",
+   "forma": "prisma"
+  },
+  {
+   "id": "torre",
+   "nombre": "Torre",
+   "forma": "prisma"
+  },
+  {
+   "id": "sala",
+   "nombre": "Sala en forma de disco",
+   "forma": "revolucion"
+  }
+ ],
+ "reglas": []
+}

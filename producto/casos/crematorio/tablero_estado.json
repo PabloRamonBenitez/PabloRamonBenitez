@@ -1,0 +1,785 @@
+{
+ "formato": 1,
+ "resumen": {
+  "niebla": 25,
+  "supuesta": 5,
+  "acotada": 5,
+  "cerrada": 1
+ },
+ "libres": {
+  "niebla": {
+   "X": 8,
+   "Y": 8,
+   "Z": 6,
+   "XY": 3
+  },
+  "atadas_por_regla": {}
+ },
+ "variables": [
+  {
+   "pieza": "plaza",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plaza",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plaza",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plaza",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plaza",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plaza",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plaza",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": -0.5,
+   "max": 2.5,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "C06>plaza.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plaza",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "acotada",
+   "min": 38.011,
+   "max": 38.108,
+   "mecanismos": [
+    "evidencia@ortofoto"
+   ],
+   "fuentes": [
+    "ortofoto"
+   ],
+   "medidas": [
+    "C03-L1>plaza.radio",
+    "C03-L2>plaza.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": -0.5,
+   "max": 2.5,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "C06>plataforma.z"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "cerrada",
+   "min": 22.025,
+   "max": 23.225,
+   "mecanismos": [
+    "evidencia@ortofoto",
+    "evidencia@ortofoto_bing"
+   ],
+   "fuentes": [
+    "ortofoto",
+    "ortofoto_bing"
+   ],
+   "medidas": [
+    "C12-L1>plataforma.radio",
+    "C12-P-ortofoto_bing>plataforma.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": -0.5,
+   "max": 2.5,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "C06>sala_sur.z"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 16.34,
+   "max": 19.34,
+   "mecanismos": [
+    "evidencia@Fa37b6c"
+   ],
+   "fuentes": [
+    "Fa37b6c"
+   ],
+   "medidas": [
+    "C04-L1>sala_sur.H"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 15.84,
+   "max": 21.84,
+   "mecanismos": [
+    "evidencia@Fa37b6c"
+   ],
+   "fuentes": [
+    "Fa37b6c"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Sala sur)"
+   ]
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "semiancho",
+   "eje": "XY",
+   "estado": "acotada",
+   "min": 10.377,
+   "max": 12.377,
+   "mecanismos": [
+    "evidencia@Fa37b6c"
+   ],
+   "fuentes": [
+    "Fa37b6c"
+   ],
+   "medidas": [
+    "C07-L1>sala_sur.semiancho"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "largo",
+   "eje": "XY",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "razon_trasera",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 0.691,
+   "max": 0.891,
+   "mecanismos": [
+    "evidencia@F0c6c71"
+   ],
+   "fuentes": [
+    "F0c6c71"
+   ],
+   "medidas": [
+    "C11-L1>sala_sur.razon_trasera"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": -0.5,
+   "max": 2.5,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "C06>sala_norte.z"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "semiancho",
+   "eje": "XY",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "largo",
+   "eje": "XY",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": []
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "razon_trasera",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 0.691,
+   "max": 0.891,
+   "mecanismos": [
+    "evidencia@F0c6c71"
+   ],
+   "fuentes": [
+    "F0c6c71"
+   ],
+   "medidas": [
+    "C11-L1>sala_norte.razon_trasera"
+   ],
+   "discordantes": [],
+   "deducida_de": []
+  }
+ ],
+ "minas": [],
+ "lecturas_discordantes": [],
+ "supuestos_descartados": [],
+ "cascada": [
+  {
+   "pieza": "sala_sur",
+   "variable": "zt",
+   "regla": "cota superior = base + alto (Sala sur)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    15.84,
+    21.84
+   ],
+   "texto": "Sala sur, zt: sale 15.84–21.84 m por «cota superior = base + alto (Sala sur)»"
+  }
+ ],
+ "jugadas": [
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "sala_sur",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Sala sur: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "sala_sur",
+   "eje": "XY",
+   "variables": [
+    "largo"
+   ],
+   "texto": "Sala sur: no se sabe largo. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "sala_sur",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Sala sur: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "plataforma",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Plataforma de las salas: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "plataforma",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Plataforma de las salas: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "plataforma",
+   "eje": "Z",
+   "variables": [
+    "H"
+   ],
+   "texto": "Plataforma de las salas: no se sabe alto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "plaza",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Plaza (podio): no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "plaza",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Plaza (podio): no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "plaza",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "texto": "Plaza (podio): no se sabe cota de la base ni alto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "sala_norte",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "texto": "Sala norte: no se sabe posición a lo ancho ni ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "sala_norte",
+   "eje": "XY",
+   "variables": [
+    "semiancho",
+    "largo"
+   ],
+   "texto": "Sala norte: no se sabe semiancho ni largo. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "sala_norte",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "texto": "Sala norte: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "sala_norte",
+   "eje": "Z",
+   "variables": [
+    "H"
+   ],
+   "texto": "Sala norte: no se sabe alto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "sala_sur",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "zt"
+   ],
+   "texto": "Sala sur: cota de la base y cota superior: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "plataforma",
+   "eje": "Z",
+   "variables": [
+    "z"
+   ],
+   "texto": "Plataforma de las salas: cota de la base: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "plaza",
+   "eje": "Z",
+   "variables": [
+    "zt"
+   ],
+   "texto": "Plaza (podio): cota superior: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "sala_norte",
+   "eje": "Z",
+   "variables": [
+    "z"
+   ],
+   "texto": "Sala norte: cota de la base: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "sala_sur",
+   "eje": "XY",
+   "variables": [
+    "semiancho"
+   ],
+   "texto": "Sala sur: semiancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "sala_sur",
+   "eje": "Z",
+   "variables": [
+    "H",
+    "razon_trasera"
+   ],
+   "texto": "Sala sur: alto y razon_trasera: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "plaza",
+   "eje": "XY",
+   "variables": [
+    "radio"
+   ],
+   "texto": "Plaza (podio): radio: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "sala_norte",
+   "eje": "Z",
+   "variables": [
+    "razon_trasera"
+   ],
+   "texto": "Sala norte: razon_trasera: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  }
+ ]
+}

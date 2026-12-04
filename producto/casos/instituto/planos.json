@@ -1,0 +1,38 @@
+{
+ "formato": 1,
+ "planos": [
+  {
+   "id": "alzado_principal",
+   "tipo": "alzado",
+   "titulo": "Alzado principal A–Б, propuesta, 1:450",
+   "proyecto": true,
+   "origen": "imagen aportada por Pablo el 04/12/2026; no se guarda en el repositorio",
+   "lectura": "plano_alzado_principal.json",
+   "ejes": {
+    "h": "X",
+    "v": "Z"
+   },
+   "nota_piezas": "Dónde cae cada pieza en el dibujo, en píxeles [x0, y_arriba, x1, y_abajo]; null = ese borde no se ve. Leído por Claude.",
+   "piezas": {
+    "bloque": [
+     62,
+     632,
+     1937,
+     754
+    ],
+    "torre": [
+     213,
+     8,
+     667,
+     null
+    ],
+    "sala": [
+     1046,
+     500,
+     1469,
+     668
+    ]
+   }
+  }
+ ]
+}

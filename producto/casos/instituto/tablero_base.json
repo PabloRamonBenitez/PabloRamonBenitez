@@ -1,9 +1,9 @@
 {
  "formato": 1,
- "nota": "Piezas declaradas leyendo las fuentes (04/12/2026). Sin reglas entre ellas: ninguna está comprobada todavía.",
+ "nota": "Piezas declaradas leyendo las fuentes (04/12/2026). Sin reglas entre ellas: ninguna está comprobada todavía. Los nombres de las piezas son los mismos que en fuentes.json: un solo vocabulario por proyecto.",
  "piezas": [
   {
-   "id": "bloque",
+   "id": "bloque_bajo",
    "nombre": "Bloque bajo",
    "forma": "prisma"
   },
@@ -13,7 +13,7 @@
    "forma": "prisma"
   },
   {
-   "id": "sala",
+   "id": "platillo",
    "nombre": "Sala en forma de disco",
    "forma": "revolucion"
   }

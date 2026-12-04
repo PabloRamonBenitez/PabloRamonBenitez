@@ -1,0 +1,473 @@
+{
+ "formato": 1,
+ "resumen": {
+  "leer": 24,
+  "buscar": 0,
+  "resolver": 0
+ },
+ "caras_para_abatir": [],
+ "peticiones": [
+  {
+   "tipo": "leer",
+   "pieza": "plaza",
+   "eje": "X",
+   "estado": "niebla",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "fuente": "a37b6c82662557",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "15ddceeb9607b6",
+    "1909899375c199",
+    "sm_mpk1"
+   ],
+   "como": "solo proporciones",
+   "texto": "Plaza (podio) (ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "plaza",
+   "eje": "Y",
+   "estado": "niebla",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "fuente": "a37b6c82662557",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "15ddceeb9607b6",
+    "1909899375c199",
+    "sm_mpk1"
+   ],
+   "como": "solo proporciones",
+   "texto": "Plaza (podio) (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_sur",
+   "eje": "X",
+   "estado": "niebla",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "fuente": "7fd6101bd77b2e",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "a37b6c82662557",
+    "15ddceeb9607b6",
+    "1909899375c199"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala sur (ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_sur",
+   "eje": "Y",
+   "estado": "niebla",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "fuente": "7fd6101bd77b2e",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "a37b6c82662557",
+    "15ddceeb9607b6",
+    "1909899375c199"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala sur (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "plataforma",
+   "eje": "X",
+   "estado": "niebla",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "fuente": "a37b6c82662557",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "15ddceeb9607b6",
+    "1909899375c199",
+    "sm_mpk9"
+   ],
+   "como": "solo proporciones",
+   "texto": "Plataforma de las salas (ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "plataforma",
+   "eje": "Y",
+   "estado": "niebla",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "fuente": "a37b6c82662557",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "15ddceeb9607b6",
+    "1909899375c199",
+    "sm_mpk9"
+   ],
+   "como": "solo proporciones",
+   "texto": "Plataforma de las salas (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_norte",
+   "eje": "X",
+   "estado": "niebla",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "fuente": "7fd6101bd77b2e",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "a37b6c82662557",
+    "15ddceeb9607b6",
+    "1909899375c199"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala norte (ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_norte",
+   "eje": "Y",
+   "estado": "niebla",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "fuente": "7fd6101bd77b2e",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "a37b6c82662557",
+    "15ddceeb9607b6",
+    "1909899375c199"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala norte (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "plaza",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "fuente": "a37b6c82662557",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "15ddceeb9607b6",
+    "1909899375c199",
+    "sm_mpk1"
+   ],
+   "como": "solo proporciones",
+   "texto": "Plaza (podio) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_sur",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x"
+   ],
+   "lado": "de frente",
+   "fuente": "7fd6101bd77b2e",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "a37b6c82662557",
+    "15ddceeb9607b6",
+    "1909899375c199"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala sur (posición a lo ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_sur",
+   "eje": "XY",
+   "estado": "supuesta",
+   "falta": [
+    "largo"
+   ],
+   "lado": "desde arriba",
+   "fuente": "7fd6101bd77b2e",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "a37b6c82662557",
+    "15ddceeb9607b6",
+    "1909899375c199"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala sur (largo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_sur",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "fuente": "7fd6101bd77b2e",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "a37b6c82662557",
+    "15ddceeb9607b6",
+    "1909899375c199"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala sur (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_sur",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "zt"
+   ],
+   "lado": "de frente o de costado",
+   "fuente": "fe89db13e8f15e",
+   "vista": "suelo",
+   "otras": [
+    "73b279f9032817",
+    "8a52a1753297a6",
+    "0c6c71222ef914"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala sur (cota de la base y cota superior): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "plataforma",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x"
+   ],
+   "lado": "de frente",
+   "fuente": "a37b6c82662557",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "15ddceeb9607b6",
+    "1909899375c199",
+    "sm_mpk9"
+   ],
+   "como": "solo proporciones",
+   "texto": "Plataforma de las salas (posición a lo ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "plataforma",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "fuente": "a37b6c82662557",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "15ddceeb9607b6",
+    "1909899375c199",
+    "sm_mpk9"
+   ],
+   "como": "solo proporciones",
+   "texto": "Plataforma de las salas (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "plataforma",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "fuente": "a37b6c82662557",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "15ddceeb9607b6",
+    "c1ad498b9c667f",
+    "0693284ef5d34c"
+   ],
+   "como": "solo proporciones",
+   "texto": "Plataforma de las salas (cota de la base y alto): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_norte",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x"
+   ],
+   "lado": "de frente",
+   "fuente": "7fd6101bd77b2e",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "a37b6c82662557",
+    "15ddceeb9607b6",
+    "1909899375c199"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala norte (posición a lo ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_norte",
+   "eje": "XY",
+   "estado": "supuesta",
+   "falta": [
+    "semiancho",
+    "largo"
+   ],
+   "lado": "desde arriba",
+   "fuente": "7fd6101bd77b2e",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "a37b6c82662557",
+    "15ddceeb9607b6",
+    "1909899375c199"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala norte (semiancho y largo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_norte",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "fuente": "7fd6101bd77b2e",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "a37b6c82662557",
+    "15ddceeb9607b6",
+    "1909899375c199"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala norte (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_norte",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "fuente": "fe89db13e8f15e",
+   "vista": "suelo",
+   "otras": [
+    "73b279f9032817",
+    "8a52a1753297a6",
+    "0c6c71222ef914"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala norte (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "plaza",
+   "eje": "XY",
+   "estado": "acotada",
+   "falta": [
+    "radio"
+   ],
+   "lado": "desde arriba",
+   "fuente": "a37b6c82662557",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "15ddceeb9607b6",
+    "1909899375c199",
+    "sm_mpk1"
+   ],
+   "como": "solo proporciones",
+   "texto": "Plaza (podio) (radio): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_sur",
+   "eje": "XY",
+   "estado": "acotada",
+   "falta": [
+    "semiancho"
+   ],
+   "lado": "desde arriba",
+   "fuente": "7fd6101bd77b2e",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "a37b6c82662557",
+    "15ddceeb9607b6",
+    "1909899375c199"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala sur (semiancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_sur",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "H",
+    "razon_trasera"
+   ],
+   "lado": "de frente o de costado",
+   "fuente": "fe89db13e8f15e",
+   "vista": "suelo",
+   "otras": [
+    "73b279f9032817",
+    "8a52a1753297a6",
+    "0c6c71222ef914"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala sur (alto y razon_trasera): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "sala_norte",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "razon_trasera"
+   ],
+   "lado": "de frente o de costado",
+   "fuente": "fe89db13e8f15e",
+   "vista": "suelo",
+   "otras": [
+    "73b279f9032817",
+    "8a52a1753297a6",
+    "0c6c71222ef914"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala norte (razon_trasera): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  }
+ ]
+}

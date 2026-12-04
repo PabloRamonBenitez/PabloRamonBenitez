@@ -162,6 +162,8 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 | **Tablero 3D** | Piezas × ejes, reglas que propagan, jugadas con dirección | `proceso/tablero.py` | Capa 1 hecha y probada con un edificio inventado; sin conectar a los lectores ni a ningún caso real |
 | Formas | Reconoce y construye formas matemáticas | `representador/formas.py` | Funciona |
 | Constructor del volumen | Levanta el modelo desde el expediente | `representador/construir.py` | Funciona; la descripción de piezas se escribe a mano |
+| Abatimiento | Lleva una cara conocida a verdadera magnitud y mide sobre ella en una foto | `proceso/abatir.py` | Funciona con una cámara inventada; sin probar con fotos reales; los puntos se señalan a mano |
+| Siguiente jugada | De lo que falta a una petición: leer una imagen que ya hay, o buscar una nueva | `proceso/jugadas.py` | Genera las peticiones; el buscador aún no las ejecuta |
 | Simulador | Calcula cómo se vería el modelo en cada foto | — | **No existe**; hay un borrador externo revisado (pasa 4 de 6 de sus pruebas) |
 | Planos | Planta, sección y alzado como salidas | `proceso/planta_*.py` | Solo planta de cubiertas, no válida |
 | Pantalla | Ver, comparar, medir, subir fotos, preguntas | `pantalla/` | Funciona; no enseña el tablero |
@@ -431,6 +433,30 @@ no comprobada no puede cerrar un dato; lo que el modelo antiguo usaba sin fuente
 
 Límites: el registro tiene tres formas; las piezas giradas respecto a los ejes no se dibujan giradas; la sección es la proyección de
 lado, no un corte por un plano elegido; la pantalla aún no enseña estos planos.
+
+**Avance del paso 4 (04/12/2026).** `proceso/jugadas.py` convierte cada hueco del tablero en una petición: qué vista lo enseñaría; si
+entre las imágenes del proyecto ya hay una sin leer que sirva (y cómo sacarle el dato: midiendo en planta con su escala, o abatiendo
+una cara conocida); y, si no la hay, qué pedir al agente buscador (altura de cámara, lado y palabras de búsqueda). Probado con un
+edificio inventado y pasado por los tres de desarrollo. **Lo que falta para cerrar el lazo:** que el buscador ejecute esas peticiones
+y que la imagen, una vez leída, vuelva sola al tablero; hoy la petición se genera y la lectura sigue siendo manual.
+
+### 14.4 Geometría descriptiva dentro del sistema
+
+El tablero es un sistema diédrico: la planta es el plano horizontal de proyección, el alzado el vertical y la sección el de perfil.
+Las operaciones clásicas para obtener verdaderas magnitudes tienen su sitio en el método:
+
+| Operación | Qué es en el sistema | Estado |
+|---|---|---|
+| **Abatir un plano** para verlo en verdadera magnitud | Una cara de una pieza de la que se conocen puntos se lleva a vista de frente y se mide sobre ella. En una foto (proyección cónica) bastan cuatro puntos conocidos del plano, sin saber nada de la cámara | Hecho: `proceso/abatir.py`. Con una cámara inventada recupera las medidas; con 1 píxel de error al señalar, ±0,3 m junto a la referencia y ±1 m a 40 m de ella |
+| **La charnela no se mueve** | La arista que comparten dos caras pertenece a las dos: lo medido en una cara da puntos conocidos de la siguiente. Es la cascada del buscaminas, de cara en cara | Pendiente |
+| **Afinidad** entre la proyección y la figura abatida | En planos y vistas desde arriba (proyección cilíndrica), para un plano inclinado basta la charnela y la cota de un punto: menos puntos conocidos que en una foto | Pendiente |
+| **Comprobar que el punto pertenece al plano** antes de abatirlo | Lo que sobresale o se retira del plano da una medida falsa. Antes de aceptar un punto hay que comprobar que está en la cara | Pendiente: hoy se confía en quien señala |
+| **Cambio de plano** | Un alzado auxiliar paralelo a una pieza girada respecto a los ejes del edificio | Pendiente: hoy las piezas giradas no se dibujan giradas |
+| **Giro** | Lo mismo, girando la pieza en vez del plano | Pendiente |
+| **Desabatir**: de la verdadera magnitud a las proyecciones | Proponer una forma en su plano (un círculo, un polígono regular) y calcular cómo se vería en cada foto y en cada plano, para compararla con lo que se ve. Es el paso «simular» | Pendiente (paso 6) |
+
+Las caras conocidas salen del tablero y lo medido vuelve a él con su margen y su mecanismo («abatimiento sobre esta foto con estas
+referencias»): el tablero sabe que esa medida hereda el error de las esquinas de referencia.
 
 ---
 

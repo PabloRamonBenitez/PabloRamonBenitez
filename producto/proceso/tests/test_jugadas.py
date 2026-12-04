@@ -1,0 +1,51 @@
+"""De lo que falta en el tablero a una petición concreta, con un edificio inventado: bloque conocido, torre de la que no se sabe casi nada."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+from proceso.tablero import resolver
+from proceso.jugadas import peticiones, caras_listas
+
+
+def _m(pieza, var, val, fuente, metodo): return dict(id=f"{pieza}.{var}.{fuente}", pieza=pieza, variable=var, valor=val, margen=0.03, fuente=fuente, metodo=metodo)
+
+
+def _tablero():
+    M = []
+    for var, val in dict(x=0, W=60, y=0, D=14, z=0, zt=8).items(): M += [_m("bloque", var, val, "plano", "cota_escrita"), _m("bloque", var, val, "satelite", "escala_de_teselas")]
+    return dict(formato=1, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="torre", nombre="Torre", forma="prisma")], medidas=M, reglas=[])
+
+
+def _im(i, vista, partes, es="si"): return dict(id=i, vista=vista, partes=partes, es_el_edificio=es)
+
+
+def _pet(T, F, **k):
+    return peticiones(T, resolver(T).informe(), F, **k)
+
+
+def test_sin_fuentes_pide_al_buscador_con_lado_altura_y_palabras():
+    P = _pet(_tablero(), None, nombres=["Edificio inventado"])
+    y = next(p for p in P if p["pieza"] == "torre" and p["eje"] == "Y"); z = next(p for p in P if p["pieza"] == "torre" and p["eje"] == "Z")
+    assert y["tipo"] == "buscar" and y["para_el_buscador"]["altura_de_camara"] == "top_down" and y["para_el_buscador"]["lado"] == "de costado"
+    assert any("Edificio inventado" in q and "aerial" in q for q in y["para_el_buscador"]["consultas"])
+    assert z["para_el_buscador"]["altura_de_camara"] == "street" and "Torre" in z["texto"] and not any(c in z["texto"] for c in "_{}[]")
+
+
+def test_si_ya_hay_una_imagen_que_sirve_la_jugada_es_leerla_y_dice_como():
+    F = dict(imagenes=[_im("f1", "suelo", ["torre", "bloque"]), _im("f2", "cenital", ["torre"]), _im("f3", "suelo", ["torre"], es="no"), _im("f4", "interior", ["torre"])])
+    P = _pet(_tablero(), F)
+    y = next(p for p in P if p["pieza"] == "torre" and p["eje"] == "Y"); assert y["tipo"] == "leer" and y["fuente"] == "f2" and "escala" in y["como"]     # para la planta, antes lo de arriba
+    z = next(p for p in P if p["pieza"] == "torre" and p["eje"] == "Z"); assert z["tipo"] == "leer" and z["fuente"] == "f1" and "abatiendo la cara de Bloque" in z["como"]
+    assert not any(p.get("fuente") in ("f3", "f4") for p in P)                                         # ni lo que no es el edificio ni un interior
+
+
+def test_una_fuente_ya_leida_no_se_vuelve_a_ofrecer_y_el_hueco_cambia():
+    T = _tablero(); F = dict(imagenes=[_im("f2", "cenital", ["torre"])])
+    T["medidas"] += [_m("torre", "y", 2.0, "f2", "escala_de_teselas"), _m("torre", "D", 10.0, "f2", "escala_de_teselas")]
+    P = _pet(T, F); y = [p for p in P if p["pieza"] == "torre" and p["eje"] == "Y"]
+    assert len(y) == 1 and y[0]["estado"] == "acotada" and y[0]["tipo"] == "buscar"                    # ya no es niebla: falta una segunda fuente
+
+
+def test_caras_que_sirven_de_referencia_y_minas():
+    T = _tablero(); E = resolver(T).informe(); C = caras_listas(E, T["piezas"])
+    assert {(c["pieza"], c["cara"]) for c in C} == {("bloque", "frente"), ("bloque", "lado"), ("bloque", "cubierta")} and all(c["firme"] for c in C)
+    T["medidas"].append(_m("bloque", "W", 75.0, "foto", "objeto_de_escala")); T["medidas"] = [m for m in T["medidas"] if not (m["variable"] == "W" and m["fuente"] == "satelite")]
+    assert _pet(T, None)[0]["tipo"] == "resolver"

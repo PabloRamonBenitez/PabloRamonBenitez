@@ -5,7 +5,7 @@
    "tramos": [],
    "no_se_puede": [
     {
-     "pieza": "bloque",
+     "pieza": "bloque_bajo",
      "nombre": "Bloque bajo",
      "falta": [
       "posición en fondo",
@@ -21,7 +21,7 @@
      ]
     },
     {
-     "pieza": "sala",
+     "pieza": "platillo",
      "nombre": "Sala en forma de disco",
      "falta": [
       "posición en fondo"
@@ -32,7 +32,7 @@
   "alzado": {
    "tramos": [
     {
-     "pieza": "bloque",
+     "pieza": "bloque_bajo",
      "nombre": "Bloque bajo",
      "puntos": [
       [
@@ -51,7 +51,7 @@
      "margen": 0.15
     },
     {
-     "pieza": "bloque",
+     "pieza": "bloque_bajo",
      "nombre": "Bloque bajo",
      "puntos": [
       [
@@ -70,7 +70,7 @@
      "margen": 0.05
     },
     {
-     "pieza": "bloque",
+     "pieza": "bloque_bajo",
      "nombre": "Bloque bajo",
      "puntos": [
       [
@@ -89,7 +89,7 @@
      "margen": 0.18
     },
     {
-     "pieza": "bloque",
+     "pieza": "bloque_bajo",
      "nombre": "Bloque bajo",
      "puntos": [
       [
@@ -186,7 +186,7 @@
      "margen": 0.26
     },
     {
-     "pieza": "sala",
+     "pieza": "platillo",
      "nombre": "Sala en forma de disco",
      "puntos": [
       [
@@ -398,7 +398,7 @@
    "tramos": [],
    "no_se_puede": [
     {
-     "pieza": "bloque",
+     "pieza": "bloque_bajo",
      "nombre": "Bloque bajo",
      "falta": [
       "posición en fondo",
@@ -414,7 +414,7 @@
      ]
     },
     {
-     "pieza": "sala",
+     "pieza": "platillo",
      "nombre": "Sala en forma de disco",
      "falta": [
       "posición en fondo"

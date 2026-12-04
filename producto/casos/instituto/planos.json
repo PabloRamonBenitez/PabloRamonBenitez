@@ -14,7 +14,7 @@
    },
    "nota_piezas": "Dónde cae cada pieza en el dibujo, en píxeles [x0, y_arriba, x1, y_abajo]; null = ese borde no se ve. Leído por Claude.",
    "piezas": {
-    "bloque": [
+    "bloque_bajo": [
      62,
      632,
      1937,
@@ -26,7 +26,7 @@
      667,
      null
     ],
-    "sala": [
+    "platillo": [
      1046,
      500,
      1469,

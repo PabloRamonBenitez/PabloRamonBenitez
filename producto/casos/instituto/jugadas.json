@@ -1,0 +1,231 @@
+{
+ "formato": 1,
+ "resumen": {
+  "leer": 10,
+  "buscar": 0,
+  "resolver": 0
+ },
+ "caras_para_abatir": [
+  {
+   "pieza": "bloque_bajo",
+   "nombre": "Bloque bajo",
+   "cara": "frente",
+   "ejes": [
+    "X",
+    "Z"
+   ],
+   "firme": false
+  },
+  {
+   "pieza": "torre",
+   "nombre": "Torre",
+   "cara": "frente",
+   "ejes": [
+    "X",
+    "Z"
+   ],
+   "firme": false
+  }
+ ],
+ "peticiones": [
+  {
+   "tipo": "leer",
+   "pieza": "bloque_bajo",
+   "eje": "Y",
+   "estado": "niebla",
+   "falta": [
+    "y",
+    "D"
+   ],
+   "lado": "de costado",
+   "fuente": "inst3",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst4",
+    "inst",
+    "inst2"
+   ],
+   "como": "solo proporciones",
+   "texto": "Bloque bajo (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "platillo",
+   "eje": "Y",
+   "estado": "niebla",
+   "falta": [
+    "y",
+    "D"
+   ],
+   "lado": "de costado",
+   "fuente": "inst3",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst4",
+    "inst",
+    "inst2"
+   ],
+   "como": "solo proporciones",
+   "texto": "Sala en forma de disco (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "torre",
+   "eje": "Y",
+   "estado": "niebla",
+   "falta": [
+    "y",
+    "D"
+   ],
+   "lado": "de costado",
+   "fuente": "inst4",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst",
+    "inst1",
+    "inst5"
+   ],
+   "como": "solo proporciones",
+   "texto": "Torre (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "torre",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "fuente": "inst",
+   "vista": "suelo",
+   "otras": [
+    "inst1",
+    "inst4",
+    "inst5"
+   ],
+   "como": "abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Torre",
+   "texto": "Torre (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Torre."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "bloque_bajo",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "x",
+    "W"
+   ],
+   "lado": "de frente",
+   "fuente": "inst3",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst4",
+    "inst",
+    "inst2"
+   ],
+   "como": "abatiendo la cara de Torre, que ya se conoce, y señalando en la foto los bordes de Bloque bajo",
+   "texto": "Bloque bajo (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar abatiendo la cara de Torre, que ya se conoce, y señalando en la foto los bordes de Bloque bajo."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "bloque_bajo",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "fuente": "inst",
+   "vista": "suelo",
+   "otras": [
+    "inst2",
+    "inst3",
+    "inst4"
+   ],
+   "como": "abatiendo la cara de Torre, que ya se conoce, y señalando en la foto los bordes de Bloque bajo",
+   "texto": "Bloque bajo (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar abatiendo la cara de Torre, que ya se conoce, y señalando en la foto los bordes de Bloque bajo."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "platillo",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "x",
+    "W"
+   ],
+   "lado": "de frente",
+   "fuente": "inst3",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst4",
+    "inst",
+    "inst2"
+   ],
+   "como": "abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Sala en forma de disco",
+   "texto": "Sala en forma de disco (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Sala en forma de disco."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "platillo",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "fuente": "inst",
+   "vista": "suelo",
+   "otras": [
+    "inst2",
+    "inst3",
+    "inst4"
+   ],
+   "como": "abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Sala en forma de disco",
+   "texto": "Sala en forma de disco (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Sala en forma de disco."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "torre",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "x",
+    "W"
+   ],
+   "lado": "de frente",
+   "fuente": "inst4",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst",
+    "inst1",
+    "inst5"
+   ],
+   "como": "abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Torre",
+   "texto": "Torre (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Torre."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "torre",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "zt"
+   ],
+   "lado": "de frente o de costado",
+   "fuente": "inst",
+   "vista": "suelo",
+   "otras": [
+    "inst1",
+    "inst4",
+    "inst5"
+   ],
+   "como": "abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Torre",
+   "texto": "Torre (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Torre."
+  }
+ ]
+}

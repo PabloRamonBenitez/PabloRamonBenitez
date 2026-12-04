@@ -2,7 +2,7 @@
  "formato": 1,
  "piezas": [
   {
-   "id": "bloque",
+   "id": "bloque_bajo",
    "nombre": "Bloque bajo",
    "forma": "prisma"
   },
@@ -12,55 +12,55 @@
    "forma": "prisma"
   },
   {
-   "id": "sala",
+   "id": "platillo",
    "nombre": "Sala en forma de disco",
    "forma": "revolucion"
   },
   {
-   "id": "alzado_principal_bloque_tramo1",
-   "nombre": "Tramo 1 de bloque",
+   "id": "alzado_principal_bloque_bajo_tramo1",
+   "nombre": "Tramo 1 de bloque bajo",
    "solo": [
     "W"
    ]
   },
   {
-   "id": "alzado_principal_bloque_tramo2",
-   "nombre": "Tramo 2 de bloque",
+   "id": "alzado_principal_bloque_bajo_tramo2",
+   "nombre": "Tramo 2 de bloque bajo",
    "solo": [
     "W"
    ]
   },
   {
-   "id": "alzado_principal_bloque_tramo3",
-   "nombre": "Tramo 3 de bloque",
+   "id": "alzado_principal_bloque_bajo_tramo3",
+   "nombre": "Tramo 3 de bloque bajo",
    "solo": [
     "W"
    ]
   },
   {
-   "id": "alzado_principal_bloque_tramo4",
-   "nombre": "Tramo 4 de bloque",
+   "id": "alzado_principal_bloque_bajo_tramo4",
+   "nombre": "Tramo 4 de bloque bajo",
    "solo": [
     "W"
    ]
   },
   {
-   "id": "alzado_principal_bloque_tramo5",
-   "nombre": "Tramo 5 de bloque",
+   "id": "alzado_principal_bloque_bajo_tramo5",
+   "nombre": "Tramo 5 de bloque bajo",
    "solo": [
     "W"
    ]
   },
   {
-   "id": "alzado_principal_bloque_tramo6",
-   "nombre": "Tramo 6 de bloque",
+   "id": "alzado_principal_bloque_bajo_tramo6",
+   "nombre": "Tramo 6 de bloque bajo",
    "solo": [
     "W"
    ]
   },
   {
-   "id": "alzado_principal_bloque_tramo7",
-   "nombre": "Tramo 7 de bloque",
+   "id": "alzado_principal_bloque_bajo_tramo7",
+   "nombre": "Tramo 7 de bloque bajo",
    "solo": [
     "W"
    ]
@@ -71,8 +71,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal:bloque.W",
-   "pieza": "bloque",
+   "id": "alzado_principal:bloque_bajo.W",
+   "pieza": "bloque_bajo",
    "variable": "W",
    "valor": 165.9,
    "margen": 0.02,
@@ -82,8 +82,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal:bloque.x",
-   "pieza": "bloque",
+   "id": "alzado_principal:bloque_bajo.x",
+   "pieza": "bloque_bajo",
    "variable": "x",
    "valor": 0.0,
    "margen": 0.17694,
@@ -93,8 +93,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal:bloque.zt",
-   "pieza": "bloque",
+   "id": "alzado_principal:bloque_bajo.zt",
+   "pieza": "bloque_bajo",
    "variable": "zt",
    "valor": 11.5,
    "margen": 0.05,
@@ -104,8 +104,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal:bloque.z",
-   "pieza": "bloque",
+   "id": "alzado_principal:bloque_bajo.z",
+   "pieza": "bloque_bajo",
    "variable": "z",
    "min": 0.6181900000000011,
    "max": 0.9134699999999993,
@@ -150,8 +150,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal:sala.W",
-   "pieza": "sala",
+   "id": "alzado_principal:platillo.W",
+   "pieza": "platillo",
    "variable": "W",
    "valor": 37.44,
    "margen": 0.02,
@@ -161,8 +161,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal:sala.x",
-   "pieza": "sala",
+   "id": "alzado_principal:platillo.x",
+   "pieza": "platillo",
    "variable": "x",
    "valor": 87.05448,
    "margen": 0.35104895999999997,
@@ -172,8 +172,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal:sala.zt",
-   "pieza": "sala",
+   "id": "alzado_principal:platillo.zt",
+   "pieza": "platillo",
    "variable": "zt",
    "valor": 23.05,
    "margen": 0.05,
@@ -183,8 +183,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal:sala.z",
-   "pieza": "sala",
+   "id": "alzado_principal:platillo.z",
+   "pieza": "platillo",
    "variable": "z",
    "min": 8.22661,
    "max": 8.438469999999999,
@@ -195,8 +195,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal_bloque_tramo1.W",
-   "pieza": "alzado_principal_bloque_tramo1",
+   "id": "alzado_principal_bloque_bajo_tramo1.W",
+   "pieza": "alzado_principal_bloque_bajo_tramo1",
    "variable": "W",
    "valor": 22.371,
    "margen": 0.02,
@@ -206,8 +206,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal_bloque_tramo2.W",
-   "pieza": "alzado_principal_bloque_tramo2",
+   "id": "alzado_principal_bloque_bajo_tramo2.W",
+   "pieza": "alzado_principal_bloque_bajo_tramo2",
    "variable": "W",
    "valor": 26.976,
    "margen": 0.02,
@@ -217,8 +217,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal_bloque_tramo3.W",
-   "pieza": "alzado_principal_bloque_tramo3",
+   "id": "alzado_principal_bloque_bajo_tramo3.W",
+   "pieza": "alzado_principal_bloque_bajo_tramo3",
    "variable": "W",
    "valor": 27.423,
    "margen": 0.02,
@@ -228,8 +228,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal_bloque_tramo4.W",
-   "pieza": "alzado_principal_bloque_tramo4",
+   "id": "alzado_principal_bloque_bajo_tramo4.W",
+   "pieza": "alzado_principal_bloque_bajo_tramo4",
    "variable": "W",
    "valor": 10.393,
    "margen": 0.02,
@@ -239,8 +239,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal_bloque_tramo5.W",
-   "pieza": "alzado_principal_bloque_tramo5",
+   "id": "alzado_principal_bloque_bajo_tramo5.W",
+   "pieza": "alzado_principal_bloque_bajo_tramo5",
    "variable": "W",
    "valor": 37.44,
    "margen": 0.02,
@@ -250,8 +250,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal_bloque_tramo6.W",
-   "pieza": "alzado_principal_bloque_tramo6",
+   "id": "alzado_principal_bloque_bajo_tramo6.W",
+   "pieza": "alzado_principal_bloque_bajo_tramo6",
    "variable": "W",
    "valor": 13.548,
    "margen": 0.02,
@@ -261,8 +261,8 @@
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal_bloque_tramo7.W",
-   "pieza": "alzado_principal_bloque_tramo7",
+   "id": "alzado_principal_bloque_bajo_tramo7.W",
+   "pieza": "alzado_principal_bloque_bajo_tramo7",
    "variable": "W",
    "valor": 27.776,
    "margen": 0.02,
@@ -281,8 +281,8 @@
    "supuesto": true
   },
   {
-   "id": "hypeandhyper_2021:bloque.H",
-   "pieza": "bloque",
+   "id": "hypeandhyper_2021:bloque_bajo.H",
+   "pieza": "bloque_bajo",
    "variable": "H",
    "min": 5.2,
    "max": 8.4,
@@ -298,36 +298,36 @@
    "tipo": "cadena",
    "partes": [
     [
-     "alzado_principal_bloque_tramo1",
+     "alzado_principal_bloque_bajo_tramo1",
      "W"
     ],
     [
-     "alzado_principal_bloque_tramo2",
+     "alzado_principal_bloque_bajo_tramo2",
      "W"
     ],
     [
-     "alzado_principal_bloque_tramo3",
+     "alzado_principal_bloque_bajo_tramo3",
      "W"
     ],
     [
-     "alzado_principal_bloque_tramo4",
+     "alzado_principal_bloque_bajo_tramo4",
      "W"
     ],
     [
-     "alzado_principal_bloque_tramo5",
+     "alzado_principal_bloque_bajo_tramo5",
      "W"
     ],
     [
-     "alzado_principal_bloque_tramo6",
+     "alzado_principal_bloque_bajo_tramo6",
      "W"
     ],
     [
-     "alzado_principal_bloque_tramo7",
+     "alzado_principal_bloque_bajo_tramo7",
      "W"
     ]
    ],
    "total": [
-    "bloque",
+    "bloque_bajo",
     "W"
    ],
    "margen": 0.05

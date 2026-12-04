@@ -1,0 +1,84 @@
+"""La siguiente jugada (docs/DOCUMENTACION_PRODUCTO.md, paso 4): de lo que el tablero dice que falta a una petición concreta.
+
+Para cada hueco del tablero (una pieza y un eje del que no se sabe, o se sabe por una sola fuente):
+  1. Qué tipo de vista lo enseñaría (desde arriba, de frente, de lado, un plano) y a qué altura de cámara.
+  2. ¿Hay ya entre las fuentes del proyecto alguna que sirva y no se haya leído? Si la hay, la jugada es LEERLA, y se dice cómo:
+     midiendo en planta con la escala, o abatiendo una cara de la que ya se conocen las cuatro esquinas (proceso/abatir.py).
+  3. Si no la hay, la jugada es BUSCARLA: se entrega al agente buscador el lado, la altura de cámara y las palabras de búsqueda.
+Nada de esto depende del edificio: sale del tablero y de la lista de fuentes del proyecto.
+Uso (desde producto/): python -m proceso.jugadas casos/<proyecto>"""
+import json, os, sys
+from .tablero import NOMBRE
+
+# eje que falta → vistas que lo enseñan (de las clases de proceso/fuentes.py) y cómo se pide
+VISTAS = {"X": dict(vistas=["cenital", "aerea_oblicua", "suelo", "maqueta", "dibujo"], lado="de frente", bandas=["top_down", "elevated_oblique", "street"]),
+          "Y": dict(vistas=["cenital", "aerea_oblicua", "suelo", "maqueta", "dibujo"], lado="de costado", bandas=["top_down", "elevated_oblique", "street"]),
+          "XY": dict(vistas=["cenital", "aerea_oblicua", "maqueta"], lado="desde arriba", bandas=["top_down", "elevated_oblique"]),
+          "Z": dict(vistas=["suelo", "aerea_oblicua", "maqueta", "dibujo"], lado="de frente o de costado", bandas=["street", "elevated_oblique"])}
+PLANAS = ("prisma", "caja")            # formas con caras planas, que sirven de referencia para abatir
+CARA_PARA = {"X": ["frente", "cubierta"], "Y": ["lado", "cubierta"], "Z": ["frente", "lado"], "XY": ["cubierta"]}
+PALABRAS = {"top_down": {"es": ["vista aérea", "satélite", "cubierta"], "en": ["aerial view", "satellite", "rooftop"], "uk": ["аерофото", "з висоти", "дах"], "ru": ["аэрофото", "с высоты", "крыша"]},
+            "elevated_oblique": {"es": ["dron", "vista aérea"], "en": ["drone", "aerial"], "uk": ["з дрона", "з висоти"], "ru": ["с дрона", "с высоты"]},
+            "street": {"es": ["fachada", "lateral", "trasera"], "en": ["facade", "side view", "rear view"], "uk": ["фасад", "вид збоку", "вид ззаду"], "ru": ["фасад", "вид сбоку", "вид сзади"]}}
+
+
+def caras_listas(estado, piezas):
+    """Caras de las que el tablero ya conoce las cuatro esquinas: sirven de referencia para abatir."""
+    from .abatir import esquinas_de_cara, CARAS
+    out = []
+    for p in piezas:
+        if p.get("solo") or p.get("forma") not in PLANAS: continue      # solo se abate una cara plana: un cuerpo curvo no tiene caras
+        for cara in CARAS:
+            E = esquinas_de_cara(estado["variables"], p["id"], cara)
+            if E: out.append(dict(pieza=p["id"], nombre=p.get("nombre", p["id"]), cara=cara, ejes=list(E["ejes"]), firme=all(e == "cerrada" for e in E["estados"])))
+    return out
+
+
+def _ve(im, pieza):
+    return any(pieza in parte.split("|") for parte in im.get("partes", []))
+
+
+def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
+    """Una petición por hueco (pieza y eje), de más a menos urgente. `fuentes`: el contenido de fuentes.json del proyecto, si existe."""
+    nombre = {p["id"]: p.get("nombre", p["id"]) for p in tablero["piezas"]}; usadas = {m.get("fuente") for m in tablero.get("medidas", [])}
+    refs = caras_listas(estado, tablero["piezas"]); ims = [im for im in (fuentes or {}).get("imagenes", []) if im.get("es_el_edificio") == "si"]; out = []
+    for j in estado["jugadas"]:
+        if j["tipo"] == "mina":
+            out.append(dict(tipo="resolver", texto=j["texto"], accion="decidir cuál de las fuentes vale, o conseguir una tercera que desempate")); continue
+        eje, pieza = j["eje"], j["pieza"]; V = VISTAS[eje]
+        ya = [im for im in ims if im.get("vista") in V["vistas"] and _ve(im, pieza) and im["id"] not in usadas]
+        if eje in ("X", "Y", "XY"): ya.sort(key=lambda im: V["vistas"].index(im["vista"]))                     # para la planta, antes lo visto desde arriba
+        apoyo = [r for r in refs if r["pieza"] != pieza and r["cara"] in CARA_PARA[eje]]
+        p = dict(tipo="leer" if ya else "buscar", pieza=pieza, eje=eje, estado=j["tipo"], falta=j["variables"], lado=V["lado"])
+        if ya:
+            im = ya[0]; por_planta = im["vista"] == "cenital"
+            if por_planta: como, frase = "midiendo sobre ella con su escala", "Se puede medir sobre ella con su escala."
+            elif apoyo:
+                como = f"abatiendo la cara de {apoyo[0]['nombre']}, que ya se conoce, y señalando en la foto los bordes de {nombre[pieza]}"; frase = "Se puede sacar " + como + "."
+            else: como, frase = "solo proporciones", "Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+            p.update(fuente=im["id"], vista=im["vista"], otras=[x["id"] for x in ya[1:4]], como=como,
+                     texto=f"{nombre[pieza]} ({' y '.join(NOMBRE.get(k, k) for k in j['variables'])}): ya hay una imagen sin leer que lo enseña ({im['vista'].replace('_', ' ')}). {frase}")
+        else:
+            banda = V["bandas"][0]; pal = [w for i in idiomas for w in PALABRAS[banda].get(i, [])[:2]]
+            p.update(para_el_buscador=dict(altura_de_camara=banda, lado=V["lado"], debe_verse=nombre[pieza],
+                                           consultas=[f'"{n}" {w}' for n in list(nombres)[:2] for w in pal] or pal),
+                     texto=f"{nombre[pieza]} ({' y '.join(NOMBRE.get(k, k) for k in j['variables'])}): "
+                           + ("no hay ninguna imagen sin leer que lo enseñe" if ims else "el proyecto no tiene lista de imágenes") + ". Hay que buscar una vista "
+                           + ("desde arriba" if banda == "top_down" else V["lado"]) + f" donde se vea {nombre[pieza]}.")
+        out.append(p)
+    return out
+
+
+def resumen(P):
+    return dict(leer=sum(p["tipo"] == "leer" for p in P), buscar=sum(p["tipo"] == "buscar" for p in P), resolver=sum(p["tipo"] == "resolver" for p in P))
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    from proceso.tablero import resolver
+    carpeta = sys.argv[1]; lee = lambda n: json.load(open(os.path.join(carpeta, n), encoding="utf-8")) if os.path.exists(os.path.join(carpeta, n)) else None
+    T = lee("tablero.json"); E = resolver(T).informe(); ed = lee("edificio.json") or {}
+    P = peticiones(T, E, lee("fuentes.json"), nombres=[ed["nombre"]] if ed.get("nombre") else [])
+    json.dump(dict(formato=1, resumen=resumen(P), caras_para_abatir=caras_listas(E, T["piezas"]), peticiones=P), open(os.path.join(carpeta, "jugadas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(resumen(P), "| caras que ya sirven de referencia:", [f"{c['nombre']} ({c['cara']})" for c in caras_listas(E, T["piezas"])])
+    for p in P[:8]: print(" ", p["tipo"].upper() + ":", p["texto"])

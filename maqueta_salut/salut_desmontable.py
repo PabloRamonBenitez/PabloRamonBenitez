@@ -8,7 +8,8 @@
   Corte: plano horizontal z = 13,60 m real, dentro del cuello (9,20 → 14,51), debajo del fondo del barril y de las vigas radiales (que quedan enteras en B).
   Llave: cilindro Ø 9,0 × 3,0 m. Antigiro opcional (ANTIGIRO): costilla 1,2 × 0,9 m en el lado opuesto a la escalera, DESACTIVADO por defecto. Holgura: 0,1 mm por lado EN EL MODELO (resina), es decir 0,03 m reales a 1:300.
   Escala 1:300 → 1 m real = 3,333 mm de STL; altura total 169,4 mm.
-  Versión de menos detalle (la del molde de silicona): SALUT_MOLDE=1 python3 salut_desmontable.py → Salut_desmontable_MOLDE_1-300_*.stl."""
+  Versión para el molde de silicona y microcemento (la vigente): SALUT_MOLDE=2 python3 salut_desmontable.py → Salut_desmontable_MICRO_1-300_*.stl.
+  (SALUT_MOLDE=1 es la versión antigua, muy simplificada: sus archivos están en HISTORICO/molde_grueso_1-300/.)"""
 import os, sys, math
 import numpy as np, trimesh
 from manifold3d import Manifold, OpType
@@ -73,7 +74,8 @@ def exporta(man, archivo, nombre, ligero=False):
     return c
 
 
-NOM = "Salut_desmontable_MOLDE_1-300" if E.MOLDE else "Salut_desmontable_1-300"   # SALUT_MOLDE=1 → versión de menos detalle (la del molde)
+# SALUT_MOLDE=2 → versión para molde de microcemento (el detalle con solo lo que no se desmolda cambiado); =1 → versión antigua, muy simplificada
+NOM = "Salut_desmontable_MICRO_1-300" if E.MICRO else ("Salut_desmontable_MOLDE_1-300" if E.MOLDE else "Salut_desmontable_1-300")
 res = {}
 for par, man, tag in (("A", A, "A_base"), ("B", B, "B_tambor")):
     res[par] = exporta(man, f"{NOM}_{tag}.stl", f"parte {par}")

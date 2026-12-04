@@ -50,6 +50,16 @@ import cotas as _K
 # (1 mm = 0,34 m): grosores ≥ 0,6 m, rendijas ≥ 0,35 m, relieves ≥ 0,25 m; sin barandillas abiertas ni lamas sueltas
 MOLDE = os.environ.get("SALUT_MOLDE") == "1"
 GM = 0.6 if MOLDE else None                 # grosor mínimo en la versión molde
+# VERSIÓN MICROCEMENTO (SALUT_MOLDE=2) [usuario 04/12: «a lo mejor las barandillas es lo único que tiene que ir fuera»]: el edificio de
+# DETALLE con solo lo que no se puede desmoldar cambiado, pensado a 1:300 (1 mm = 0,3 m) para molde de silicona y microcemento:
+#   1. barandillas (abiertas y de chapa, 0,07–0,10 m = 0,2–0,3 mm): fuera
+#   2. petos y muros exentos de menos de 0,45 m (1,5 mm): engordados a 0,45 hacia dentro (la cara exterior no se mueve)
+#   3. poyetes con hueco detrás (balcones, banda de la 1.ª planta, tambor, logia): macizos; la ranura bajo el poyete queda como surco
+#   4. lamas sueltas de 0,08 m (0,27 mm): macizas
+# Todo lo demás (marcos, montantes, vigas y aletas de 0,4, surcos de la pantalla, letras pegadas al remate) queda como en el detalle.
+MICRO = os.environ.get("SALUT_MOLDE") == "2"
+GP = GM or (0.45 if MICRO else None)        # grosor mínimo de petos y muros exentos
+SIN_BAR = MOLDE or MICRO                    # sin barandillas
 _v = _K.V
 Z_PB, Z_P1, Z_BAR, Z_BAR_C, Z_ALTO = _v["Z_PB"], _v["Z_P1"], _v["Z_BAR"], _v["Z_BARC"], _v["Z_ALTO"]
 Z_CU0, Z_CU1, Z_ALETA0, Z_B0, F, N_PL = _v["Z_CU0"], _v["Z_CU1"], _v["Z_ALE"], _v["Z_B0"], _v["F"], int(_v["N_PL"])
@@ -151,7 +161,7 @@ def cil(c, r, z0, z1, seg=SEG):
 
 def baranda(c, r, z0, h, paso=2.0):
     """barandilla ABIERTA (transparente en las fotos): pasamanos + travesaño + postes cada ~2 m [Alamy: se ve a través]"""
-    if MOLDE: return Manifold()                                 # molde: una barandilla abierta no se puede colar en hormigón
+    if SIN_BAR: return Manifold()                               # molde: una barandilla abierta no se puede colar en hormigón
     n = max(int(2 * math.pi * r / paso), 8)
     ps = [Manifold.cube((0.09, 0.09, h)).translate((r - 0.1, -0.045, z0)).rotate((0, 0, 360 * k / n)) for k in range(n)]
     anillo = lambda za, ha: cil(c, r, za, za + ha) - cil(c, r - 0.07, za - 0.1, za + ha + 0.1)
@@ -291,9 +301,9 @@ def base():
     yr1 = yb0 + _v["R2_L"]                                              # fin de la rampa-cubierta
     s += [caja(0, W_BAR, yr1 - 0.01, yb1, Z_P1 - 0.01, Z_BAR),
           caja(0, W_BAR + _v["V_BAR"], yr1 - 0.01, yb1 + _v["V_BAR"], Z_BAR, Z_BAR_C),     # cubierta plana volada en frente y extremo
-          *([] if MOLDE else [caja(0, 0.1, yb1, L_L, Z_P1 - 0.01, Z_P1 + 1.1)]),   # barandilla borde patio de la terraza abierta [F47]
-          caja(W_P - (GM or 0.3), W_P, pl["Q"][1] + _v["D_HOTF"], L_L, Z_P1 - 0.01, Z_P1 + _v["H_PET"]),  # peto exterior [F73 +8,5] (la meseta de la esquina abre a la terraza)
-          *([] if MOLDE else [caja(0, W_P - 0.3, L_L - 0.25, L_L - 0.15, _v["Z_FIN"] - 0.01, _v["Z_FIN"] + 1.1)])]   # testero a cota terraza + barandilla [F73]
+          *([] if SIN_BAR else [caja(0, 0.1, yb1, L_L, Z_P1 - 0.01, Z_P1 + 1.1)]),   # barandilla borde patio de la terraza abierta [F47]
+          caja(W_P - (GP or 0.3), W_P, pl["Q"][1] + _v["D_HOTF"], L_L, Z_P1 - 0.01, Z_P1 + _v["H_PET"]),  # peto exterior [F73 +8,5] (la meseta de la esquina abre a la terraza)
+          *([] if SIN_BAR else [caja(0, W_P - 0.3, L_L - 0.25, L_L - 0.15, _v["Z_FIN"] - 0.01, _v["Z_FIN"] + 1.1)])]   # testero a cota terraza + barandilla [F73]
     # concha: franja exterior que se estrecha de W_EXT a W_P hasta Y_CUNA; alta junto al hotel (+7,3) y baja en
     # curva al suelo; debajo, planta baja hundida [F47, F09, Bing]
     y0 = pl["Q"][1] + _v["D_HOTF"]          # la concha empieza tras la banda del hotel sobre la fachada del ala [C04]
@@ -327,7 +337,7 @@ def base():
     def fp(v):
         x, y, z = v
         yy = yp + min(max(y, 0.0), 1.0) * (YB - yp)
-        pe_ = GM or 0.25
+        pe_ = GP or 0.25
         lo_ = zs(yy) if yy < Y_ARC else 0.0                          # muro exterior entero, del arco (o del suelo) a la curva del alzado + peto
         return (W_P + WR - pe_ + x * pe_, yy, lo_ + z * (zr(yy) + _v["H_PET"] - lo_))   # la curva del alzado NO cambia [usuario 28/11]
     peto = Manifold.cube((1, 1, 1)).refine(40).warp(fp)
@@ -366,7 +376,7 @@ def base():
             zt = Z_P1 + u * (Z_BAR_C - Z_P1)
             return (x0_ + x * 0.1, yb0 + u * (yr1 - yb0), zt - 0.01 + z * 1.0)
         return Manifold.cube((1, 1, 1)).refine(20).warp(g)
-    s += [cuna] + ([] if MOLDE else [barand(WB - 0.1), barand(0.0),
+    s += [cuna] + ([] if SIN_BAR else [barand(WB - 0.1), barand(0.0),
           caja(0, WB, yb1 + _v["V_BAR"] - 0.1, yb1 + _v["V_BAR"], Z_BAR_C - 0.01, Z_BAR_C + 1.0),    # barandilla azotea (extremo)
           caja(WB - 0.1, WB, yr1 - 0.01, yb1 + _v["V_BAR"], Z_BAR_C - 0.01, Z_BAR_C + 1.0),           # lado largo (F73 barandilla roja)
           caja(0, 0.1, yr1 - 0.01, yb1 + _v["V_BAR"], Z_BAR_C - 0.01, Z_BAR_C + 1.0)])                # lado patio
@@ -378,7 +388,7 @@ def base():
     lx0, lx1 = x0l + _v["LOG_X0"], x0l + _v["LOG_X1"]
     m = m - ROT(caja(lx0, lx1, -1, ld, Z_PB + 0.01, Z_P1 - 0.01))
     m = m + ROT(caja(x0l + lx - 0.35, x0l + lx + 0.35, 0, ld, Z_PB, Z_P1))                       # pilar intermedio
-    m = m + ROT(caja(lx0, lx1, 0, GM or 0.25, Z_PB, Z_PB + 1.0))                                 # antepecho / poyete
+    m = m + ROT(caja(lx0, lx1, 0, ld if MICRO else (GM or 0.25), Z_PB, Z_PB + 1.0))             # antepecho / poyete (microcemento: macizo hasta el fondo de la logia)
     # puertas del hotel en planta baja junto a la columna [usuario, F18]
     for hh in __import__("ventanas").catalogo():
         if hh["grupo"] in ("hotel puertas PB", "bloque alto posterior", "chaflán PB cristalera", "ala corta garaje"):   # (la cristalera bajo la rampa la da el propio local: PB hasta W_EXT − peto)
@@ -408,11 +418,11 @@ def base():
     # testero: puerta de servicio con marquesina saliente y ventana encima [F73: a 0,49-0,63 del ancho desde la esquina exterior]
     hue.append(caja(W_P - 0.63 * W_P, W_P - 0.49 * W_P, L_L - 0.3, L_L + 1, 0.0, 2.6))
     hue.append(caja(W_P - 0.55 * W_P, W_P - 0.43 * W_P, L_L - 0.3, L_L + 1, 4.6, 5.3))
-    px0, px1, pd, pe = _v["POR_X0"], _v["POR_X1"], _v["POR_D"], max(_v["POR_E"], GM or 0)
+    px0, px1, pd, pe = _v["POR_X0"], _v["POR_X1"], _v["POR_D"], max(_v["POR_E"], GP or 0)
     marcos += [caja(px0, px0 + pe, L_L - 0.01, L_L + pd, 0.0, 4.4),                  # porche: muros a los lados de la puerta [usuario, F73]
                caja(px1 - pe, px1, L_L - 0.01, L_L + pd, 0.0, 4.4),
                caja(px0, px1, L_L - 0.01, L_L + pd, 4.0, 4.4),                         # marquesina sobre los muros
-               *([caja(W_P - (GM or 0.3), W_P, L_L - 0.3, L_L + _v["ESQ_D"], 0.0, Z_P1 + _v["H_PET"])] if _v["ESQ_D"] > 0.01 else [])]   # saliente recto del muro de ventanas pasado el testero, sentido contrario a la rampa [usuario 28/11, F73]
+               *([caja(W_P - (GP or 0.3), W_P, L_L - 0.3, L_L + _v["ESQ_D"], 0.0, Z_P1 + _v["H_PET"])] if _v["ESQ_D"] > 0.01 else [])]   # saliente recto del muro de ventanas pasado el testero, sentido contrario a la rampa [usuario 28/11, F73]
     m = m + Manifold.batch_boolean(marcos, OpType.Add)
     m = m - Manifold.batch_boolean(hue, OpType.Add)
     # chaflan (coordenadas de torre): franjas de ventanas restaurante / hotel
@@ -548,11 +558,16 @@ def torre():
     rf = RF                                                  # fachada de ventanas tras el balcón de BAL_P [usuario 26/11]
     FC, FR, FP = _v["FOR_C"], _v["FOR_R"], _v["FOR_P"]          # sección de planta del barril [MGF Alamy]
     s.append(cil(T, rf, _v["Z_BI"], Z_B1 + 0.4))
-    s.append(cil(T, R_B, _v["Z_BI"], _v["Z_BI"] + _v["BAN_1"]) - cil(T, R_B - (GM or 0.25), _v["Z_BI"] - 0.1, _v["Z_BI"] + _v["BAN_1"] + 0.1))  # 1.ª planta: banda continua sin ranura delante del pavés [F09, F18]
+    s.append(cil(T, R_B, _v["Z_BI"], _v["Z_BI"] + _v["BAN_1"]) - cil(T, (rf - 0.1) if MICRO else R_B - (GM or 0.25), _v["Z_BI"] - 0.1, _v["Z_BI"] + _v["BAN_1"] + 0.1))  # 1.ª planta: banda continua sin ranura delante del pavés [F09, F18]
+    _bm = []                                                # microcemento: bandas macizas de los balcones (se reponen tras abrir las ventanas)
     for i in range(1, N_PL):
         z = Z_B0 + i * F
         if MOLDE:                                               # molde: canto + ranura (0,27 = 0,8 mm) + poyete en una sola banda maciza
             s.append(cil(T, R_B, z, z + FC + FR + FP) - cil(T, rf - 0.1, z - 0.1, z + FC + FR + FP + 0.05)); continue
+        if MICRO:                                               # microcemento: poyete macizo por detrás; la ranura queda como surco del grosor del poyete (0,25)
+            _bm.append(cil(T, R_B, z, z + FC + FR + FP) - cil(T, rf - 0.3, z - 0.1, z + FC + FR + FP + 0.05)      # hasta detrás del fondo de la ventana (rf − 0,25)
+                       - (cil(T, R_B + 0.1, z + FC, z + FC + FR) - cil(T, R_B - 0.25, z + FC - 0.01, z + FC + FR + 0.01)))
+            s.append(_bm[-1]); continue
         s.append(cil(T, R_B, z, z + FC) - cil(T, rf - 0.1, z - 0.1, z + FC + 0.05))          # canto del forjado [MGF Alamy]
         s.append(cil(T, R_B, z + FC + FR, z + FC + FR + FP) - cil(T, R_B - 0.25, z + FC, z + FC + FR + FP + 0.05))  # poyete tras la ranura [MGF Alamy]
     s.append(cil(T, R_B, Z_B1, Z_B1 + FC))
@@ -565,7 +580,7 @@ def torre():
         s.append(al.rotate((0, 0, math.degrees(a))).translate((T[0], T[1], 0)))
     # tambor de ojos, banda, visera, remate
     zp = Z_T1 - _v["H_PT"]                                  # pasillo de servicio entre tambor y banda [F08]
-    s.append(cil(T, R_T, Z_B1, Z_T1) if MOLDE else cil(T, R_T, Z_B1, zp) + (cil(T, R_T, zp - 0.01, Z_T1) - cil(T, R_T - 0.25, zp, Z_T1 + 0.1)))   # tambor + peto (molde: macizo)
+    s.append(cil(T, R_T, Z_B1, Z_T1) if (MOLDE or MICRO) else cil(T, R_T, Z_B1, zp) + (cil(T, R_T, zp - 0.01, Z_T1) - cil(T, R_T - 0.25, zp, Z_T1 + 0.1)))   # tambor + peto (molde: macizo)
     import ventanas as VT0
     for oj in [h for h in VT0.catalogo() if h["tipo"] == "ojo"]:
         a = math.degrees(math.atan2(oj["n"][1], oj["n"][0]))
@@ -607,19 +622,20 @@ def torre():
     RS, ZI, ZO = _v["ESC_RS"], _v["ESC_ZI"], _v["ESC_Z1"]
     m = m - sector(ESC_R0 + 0.3, R_AL + 1.0, Z_CU1, Z_T1 + 0.01, -ESC_HA + 0.01, ESC_HA - 0.01)
     m = m - sector(RS, R_AL + 1.0, Z_T1, ZO + 0.5, -ESC_HA + 0.01, ESC_HA - 0.01)
-    if MOLDE:                                                   # molde: las dos aletas que flanquean el hueco de la escalera, enteras (el corte las dejaba en 0,35)
+    if MOLDE or MICRO:                                          # molde: las dos aletas que flanquean el hueco de la escalera, enteras (el corte las dejaba en 0,35; en microcemento, en 0,2)
+        _aw = 0.7 if MOLDE else 0.4
         for kk in range(N_AL):
             a = 2 * math.pi * kk / N_AL + FASE_AL
             if abs(abs(math.remainder(a - ESC_ANG, 2 * math.pi)) - ESC_HA) < math.radians(1.5):
-                al = Manifold.cube((R_AL - (R_B - 1.3) + 0.05, 0.7, Z_B1 + _v["FOR_C"] - Z_ALETA0)).translate((R_B - 1.3, -0.35, Z_ALETA0))
-                al = al + Manifold.cube((R_B - RF + 0.1, 0.7, Z_B1 + _v["FOR_C"] - _v["Z_BI"])).translate((RF - 0.1, -0.35, _v["Z_BI"]))
+                al = Manifold.cube((R_AL - (R_B - 1.3) + 0.05, _aw, Z_B1 + _v["FOR_C"] - Z_ALETA0)).translate((R_B - 1.3, -_aw / 2, Z_ALETA0))
+                al = al + Manifold.cube((R_B - RF + 0.1, _aw, Z_B1 + _v["FOR_C"] - _v["Z_BI"])).translate((RF - 0.1, -_aw / 2, _v["Z_BI"]))
                 m = m + al.rotate((0, 0, math.degrees(a))).translate((T[0], T[1], 0))
     # 2) cuerpo en cuña; por debajo pasa la rampa. Por encima del tambor la caja solo llega hasta RS (cielo hasta la banda)
     #    y su cubierta baja de ZO (fuera) a ZI (dentro) [Alamy, collage]
     esc = [sector(ESC_R0, ESC_RC, _v["ESC_Z0"], zp, -ESC_HB, ESC_HB),                  # dentro del anillo del tambor, a la cota del pasillo: se anda alrededor [usuario 28/11]
            sector(R_T - 0.25, ESC_RC, zp - 0.01, Z_T1, -ESC_HB, ESC_HB),               # desde la línea del peto del tambor hacia fuera, hasta su coronación
            # (el muro de coronación va aparte, sobre la cubierta del tambor: ver MURO_ESC más abajo)
-           sector(ESC_RC - (GM or 0.2), ESC_RC, Z_T1 - 0.01, Z_T1 + 1.1, -ESC_HB, ESC_HB)]      # peto bajo sobre el cuerpo
+           sector(ESC_RC - (GP or 0.2), ESC_RC, Z_T1 - 0.01, Z_T1 + 1.1, -ESC_HB, ESC_HB)]      # peto bajo sobre el cuerpo
     # cubierta inclinada de la caja de escalera: plano de ESC_ZI (en ESC_RS) a ESC_Z1 (en ESC_R1 + 0,3); corta cuerpo y lamas [Alamy]
     _ri, _ro = _v["ESC_RS"] - 1.0, ESC_R1 + 1.5
     _sl = (_v["ESC_Z1"] - _v["ESC_ZI"]) / (ESC_R1 + 0.3 - _v["ESC_RS"])
@@ -634,10 +650,10 @@ def torre():
             zs_ = z + FC                                                     # cara superior = suelo (niveles_suelo)
             if i == N_PL:                                                   # nivel de CUBIERTA: transitable alrededor, sin huecos;
                 esc.append(sector(RR, R_B, z, max(zs_, z + (GM or 0)), d0, d1))    # el forjado llega al borde de los balcones [usuario 28/11]
-                esc.append(sector(R_B - (GM or 0.08), R_B, zs_, zs_ + 1.0, d0, d1))   # barandilla en el borde, como la del barril
+                if not MICRO: esc.append(sector(R_B - (GM or 0.08), R_B, zs_, zs_ + 1.0, d0, d1))   # barandilla en el borde, como la del barril (microcemento: fuera)
                 continue
             esc.append(sector(RR, rf, z, max(zs_, z + (GM or 0)), d0, d1))
-            esc.append(sector(rf - (GM or 0.08), rf, zs_, zs_ + 1.0, d0, d1))
+            if not MICRO: esc.append(sector(rf - (GM or 0.08), rf, zs_, zs_ + 1.0, d0, d1))    # barandilla de chapa (microcemento: fuera)
     m = m + (Manifold.batch_boolean(esc, OpType.Add) - CORTE_ESC)
     # MURO de coronación: radial en el eje de la cuña, apoyado en la cubierta del tambor, de RS hasta el borde del tambor
     # (las lamas siguen por fuera, más bajas); coronación inclinada que vierte hacia dentro: ZI en RS → ZO en el borde
@@ -646,16 +662,18 @@ def torre():
     _ro_m = R_T + _v["ESC_MO"]
     _pm = [(RS, zp - 0.01), (_ro_m, zp - 0.01), (_ro_m, ZO), (RS, ZI)]                  # apoyado en el suelo de la cubierta del tambor
     _cm = CrossSection([_pm]); _cm = _cm if _cm.area() > 0 else CrossSection([_pm[::-1]])
-    MURO_ESC = Manifold.extrude(_cm, GM or 0.3).translate((0, 0, -(GM or 0.3) / 2)).rotate((90, 0, 0)).rotate((0, 0, math.degrees(ESC_ANG))).translate((T[0], T[1], 0))
+    MURO_ESC = Manifold.extrude(_cm, GP or 0.3).translate((0, 0, -(GP or 0.3) / 2)).rotate((90, 0, 0)).rotate((0, 0, math.degrees(ESC_ANG))).translate((T[0], T[1], 0))
     m = m + MURO_ESC
     # CUBIERTA DEL TAMBOR TRANSITABLE alrededor, también sobre las dos franjas junto a la caja de escalera (antes, dos huecos
     # abiertos hasta la cubierta del barril): macizo del tambor detrás de la cristalera (RR), forjado a la cota del pasillo (zp)
     # sobre el hueco RR–R_T y peto del tambor continuo [usuario 28/11: «tienes dos huecos… cierra ya la cubierta»]
     for d0, d1 in ((-ESC_HA, -ESC_HB + 0.005), (ESC_HB - 0.005, ESC_HA)):
-        zt_ = Z_T1 if MOLDE else zp                                   # molde: el tambor es macizo hasta Z_T1
+        zt_ = Z_T1 if (MOLDE or MICRO) else zp                        # molde: el tambor es macizo hasta Z_T1
         m = m + sector(ESC_R0, RR - 0.06, Z_B1 + FC - 0.01, zt_, d0, d1)          # solapa con el núcleo (sin cara coincidente con el corte)
         m = m + sector(RR - 0.31, R_T, zp - 0.3, zt_, d0, d1)
-        if not MOLDE: m = m + sector(R_T - 0.25, R_T, zp - 0.01, Z_T1, d0, d1)
+        if not (MOLDE or MICRO): m = m + sector(R_T - 0.25, R_T, zp - 0.01, Z_T1, d0, d1)
+    if MICRO:                                                   # microcemento: también dentro de la cuña la cubierta queda a ras (sin zanja de 1 m entre la banda y la escalera)
+        m = m + sector(ESC_R0, R_T, zp - 0.3, Z_T1, -ESC_HB - 0.005, ESC_HB + 0.005)
     m = m + sector(R_T - 0.25, ESC_RC, _v["ESC_ZL"] - 0.3, _v["ESC_ZL"], -ESC_HB, ESC_HB)     # forjado superior de la escalera (sin hueco visto) [usuario 26/11]; dentro del anillo manda la cubierta transitable
     # pie de la escalera: núcleo de hormigón bajo la losa blanca y celosía baja de lamas sobre la terraza [F78, foto de frente]
     _hn = ESC_HB * _v["ESC_NU"]
@@ -688,6 +706,8 @@ def torre():
         h = Manifold.cube((0.8, hh["w"], hh["z1"] - hh["z0"])).translate((_v["ESC_RR"] - 0.5, -hh["w"] / 2, hh["z0"]))
         hue.append(h.rotate((0, 0, a)).translate((T[0], T[1], 0)))
     m = m - Manifold.batch_boolean(hue, OpType.Add)
+    if MICRO:                                                   # las puertas-ventana bajan hasta el forjado: sin reponer la banda dejarían una ranura de 0,5 m detrás del poyete macizo
+        m = m + (Manifold.batch_boolean(_bm, OpType.Add) - sector(ESC_R0 + 0.3, R_AL + 1.0, Z_CU1, Z_T1 + 0.01, -ESC_HA + 0.01, ESC_HA - 0.01))
     # pantalla de lamas que forra el cuerpo en cuña por su cara exterior y sus dos caras laterales, separada 0,3 [F08, F11, F13]
     lam = []
     def lama(r, da, rot_r=True, z0=None, z1=None):
@@ -723,14 +743,17 @@ def torre():
                 cortes.append(corte.rotate((0, 0, a)).translate((T[0], T[1], 0)))
         lam.append(Manifold.batch_boolean(bloque, OpType.Add) - Manifold.batch_boolean(cortes + surcos, OpType.Add))
     # los dos bordes del corte del barril, cerrados con lamas de la coronación del tambor hacia abajo [fotos 25/11, usuario]
-    for sg in (1,):                                            # solo el borde derecho: el izquierdo está libre (puerta y cristalera) [foto de frente]
+    for sg in (() if MICRO else (1,)):                         # solo el borde derecho: el izquierdo está libre (puerta y cristalera) [foto de frente]
         r = _v["ESC_RR"] + 0.2
         while r < R_B:
             lam.append(lama(r, sg * (ESC_HA - math.atan2(0.2, r)), rot_r=False, z0=Z_B0, z1=Z_T1 - _v["H_PT"]))   # hasta el suelo de la cubierta: el pasillo queda libre [usuario 28/11]
             r += _v["LAMA_P"]
     nlc = int(2 * ESC_HB * ESC_RC / _v["LAMA_P"])
-    for k in range(nlc + 1):                                    # celosía baja al pie de la escalera
+    for k in (range(0) if MICRO else range(nlc + 1)):           # celosía baja al pie de la escalera
         lam.append(lama(ESC_RC + 0.1, -ESC_HB + 2 * ESC_HB * k / nlc, z0=Z_P1, z1=Z_P1 + _v["ESC_CB"]))
+    if MICRO:                                                   # microcemento: las lamas sueltas (0,08 m = 0,27 mm) pasan a macizo; la pantalla sigue siendo el bloque con surcos
+        lam += [sector(_v["ESC_RR"] + 0.1, R_B, Z_B0, zp, ESC_HA - math.atan2(0.6, R_B), ESC_HA),                                 # borde dcho. del corte, hasta el suelo de la cubierta
+                sector(ESC_RC - 0.6, ESC_RC + 0.25, Z_P1, Z_P1 + _v["ESC_CB"], -ESC_HB, ESC_HB)]                                # celosía baja
     if MOLDE:                                                   # molde: la pantalla de lamas (0,08 cada 0,35) se cuela como un volumen macizo
         z0l, z1l = _v["ESC_Z0"] + 0.3, _v["ESC_ZL"]; dl = math.atan2(0.6, ESC_RC)
         lam = [sector(ESC_RC - 0.01, ESC_R1, z0l, z1l, -ESC_HB, ESC_HB),                          # frente

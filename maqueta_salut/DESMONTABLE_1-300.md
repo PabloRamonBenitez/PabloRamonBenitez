@@ -1,12 +1,14 @@
 # Salut desmontable · 1:300 · dos partes encajables
 
+> **04/12: los dos archivos que cuentan están en `FINAL_1-300/` (ver su `LEEME.md` y `MEDIDAS_1-300.md`):** detalle y molde de microcemento, cada uno con las dos partes dentro. La versión de menos detalle del 30/11 (modelos 2 y 4 de la tabla de abajo, muy simplificada) queda sustituida por la de microcemento (`SALUT_MOLDE=2`); sus archivos desmontables están en `HISTORICO/molde_grueso_1-300/`.
+
 Generado con `salut_desmontable.py` desde el modelo de máximo detalle (`edificio.py`), el 30/11/2026. Escala 1:300: 1 m real = 3,333 mm.
 
 | Archivo | Qué es | Caja (mm) | Volumen |
 |---|---|---|---|
 | `Salut_desmontable_1-300_A_base.stl` | **Parte A, base:** planta baja, alas, rampa, columna y cuello hasta el corte. Lleva la llave. | 126,4 × 342,2 × 55,3 | 583,5 cm³ |
 | `Salut_desmontable_1-300_B_tambor.stl` | **Parte B, tambor:** barril, escalera, tambor, banda, visera y remate. Lleva el alojamiento. | 101,8 × 108,5 × 124,0 | 603,2 cm³ |
-| `…_ENVIO.stl` (de cada una) | Versión ligera de la malla, solo para ver y compartir; **no es la de imprimir.** | | |
+| `…_ENVIO.stl` (de cada una) | Versión ligera de la malla: misma forma, simplificada con 0,013 mm de tolerancia (mismo volumen). Es la que se comparte (D2) y también vale para imprimir. | | |
 
 Montado: 143,5 × 343,8 × **169,4 mm** de alto. Archivo único para presupuesto (las dos partes en la plataforma): `Salut_desmontable_1-300_A+B_para_presupuesto.stl`.
 
@@ -23,7 +25,7 @@ Montado: 143,5 × 343,8 × **169,4 mm** de alto. Archivo único para presupuesto
 ## Límites (sin redondear)
 - La holgura de 0,1 mm es una estimación para resina; **no está contrastada con una impresora ni con un proveedor** (se preguntó a Silicone AB; sin respuesta). La geometría del STL es exacta; el ajuste real depende de la impresora (desviaciones de unas décimas de mm). Por eso la probeta. Con FDM habría que abrirla (0,2–0,3 mm).
 - **El detalle fino (lamas, barandillas, ventanas hundidas, 0,1–0,3 mm a esta escala) pide resina (SLA/DLP).** En FDM se pierde.
-- No se ha medido todavía el espesor mínimo de paredes de este modelo a 1:300.
+- Espesores a 1:300 (04/12, `revisar_grosores.py`): en el detalle, barandillas 0,2–0,3 mm, lamas 0,27 mm, poyetes de balcón 0,83 mm con rendija de 0,9 mm detrás, peto del tambor 0,83 mm. Por eso existe la versión de molde.
 - La parte A mide 342 mm de largo: hace falta una impresora de formato grande (o girarla en diagonal).
 - Comprobado con cortes: en A, el área de la sección es la misma (2.959,6 mm²) desde 0,05 m por debajo del plano hasta 1 m por debajo; en B es 3.675,4 mm² pegada al plano y solo sube cuando empiezan las vigas (+0,11 m).
 

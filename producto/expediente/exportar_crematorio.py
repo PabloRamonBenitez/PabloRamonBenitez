@@ -24,6 +24,8 @@ EVIDENCIAS = [
                        plaza_x=[349, 759], plaza_y=[527, 917], m_px=MPX, origen_modelo_px=[498, 752])),
     dict(id="F6aa35d", tipo="foto", fuente=C + "Київський_крематорій_1.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)", fecha="2022",
          en_bruto=dict(concha_x=[140, 822], suelo_y=605, coronacion_y=215)),
+    dict(id="ortofoto_bing", tipo="satelite", fuente="Bing Maps aérea, zoom 19, 0,1903 m/px (otra toma, distinta de la de Esri; misma rejilla de teselas)", fecha=None,
+         en_bruto=dict(m_px=MPX, origen_modelo_px=[498, 752])),
     dict(id="Fa37b6c", tipo="foto", fuente=C + "Зали_прощання,_Київ,_вул._Байкова,_16_03.jpg (Kiyanka, CC BY-SA 4.0, 2013)", fecha="2013",
          en_bruto=dict(personas_y=[455.6, 481.9], arco_exterior_y=[184, 460], arco_exterior_x=[335, 687], porton_x=[445, 545], porton_y=[350, 460], marco_x=[365, 642], escala="persona_adulta")),
     dict(id="F0c6c71", tipo="foto", fuente=C + "Зали_прощання,_Київ,_вул._Байкова,_16_01.jpg (Kiyanka, CC BY-SA 4.0, 2013)", fecha="2013",
@@ -68,10 +70,14 @@ COTAS = [  # (id, parte, nombre, valor, unidad, tolerancia, nota, [(etiqueta, va
 ]
 
 
+MAGNITUD = {"C03": "diametro", "C12": "radio"}          # medidas que son el radio o el diámetro de algo circular
+
+
 def construir():
     cotas, lecturas = [], []
     for n, (cid, parte, nombre, valor, unidad, tol, nota, ls) in enumerate(COTAS, 1):
-        cotas.append(dict(id=cid, n=n, parte=parte, nombre=nombre, valor=float(valor), unidad=unidad, tolerancia=tol, nota=nota))
+        cotas.append(dict(id=cid, n=n, parte=parte, nombre=nombre, valor=float(valor), unidad=unidad, tolerancia=tol, nota=nota,
+                          **({"magnitud": MAGNITUD[cid]} if cid in MAGNITUD else {})))
         for i, (et, v, evs, base) in enumerate(ls, 1):
             lecturas.append(dict(id=f"{cid}-L{i}", cota=cid, valor=round(float(v), 3), evidencias=evs, etiqueta=et, metodo=None, base=base))
     ordenes = [

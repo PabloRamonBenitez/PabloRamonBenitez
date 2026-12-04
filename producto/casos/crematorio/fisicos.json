@@ -1,0 +1,65 @@
+{
+ "formato": 1,
+ "fisicos": [
+  {
+   "id": "FIS1",
+   "clase": "anillo",
+   "nombre": "Diámetro de la plaza",
+   "cota": "C03",
+   "como": "diametro",
+   "centro": [
+    4.401948363443493,
+    48.960427009978794
+   ],
+   "radio": 38.875000000000036,
+   "observaciones": [
+    {
+     "obs": "ortofoto-fam9-a3",
+     "evidencia": "ortofoto",
+     "centro": [
+      4.401948363443493,
+      48.960427009978794
+     ],
+     "radio": 38.875000000000036,
+     "margen": 1.21,
+     "ya_apuntada": "C03-L1"
+    }
+   ]
+  },
+  {
+   "id": "FIS2",
+   "clase": "anillo",
+   "nombre": "Radio de la plataforma circular de las salas",
+   "cota": "C12",
+   "como": "radio",
+   "centro": [
+    10.349627296597138,
+    8.703853682247512
+   ],
+   "radio": 22.250000000000025,
+   "observaciones": [
+    {
+     "obs": "ortofoto-fam0-a2",
+     "evidencia": "ortofoto",
+     "centro": [
+      10.349627296597138,
+      8.703853682247512
+     ],
+     "radio": 22.250000000000025,
+     "margen": 2.28,
+     "ya_apuntada": "C12-L1"
+    },
+    {
+     "obs": "ortofoto_bing-fam0-a2",
+     "evidencia": "ortofoto_bing",
+     "centro": [
+      10.369744197885053,
+      8.076452533822318
+     ],
+     "radio": 22.375000000000025,
+     "margen": 1.98
+    }
+   ]
+  }
+ ]
+}

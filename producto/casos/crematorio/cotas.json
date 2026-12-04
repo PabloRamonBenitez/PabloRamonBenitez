@@ -29,7 +29,8 @@
    "valor": 76.1,
    "unidad": "m",
    "tolerancia": 2.0,
-   "nota": "E–O 78,0 y N–S 74,2: no es un círculo perfecto, se toma la media"
+   "nota": "E–O 78,0 y N–S 74,2: no es un círculo perfecto, se toma la media",
+   "magnitud": "diametro"
   },
   {
    "id": "C04",
@@ -119,7 +120,8 @@
    "valor": 22.6,
    "unidad": "m",
    "tolerancia": 0.6,
-   "nota": "leído por el inventario automático de la vista de satélite (proceso/inventario_planta.py): anillo exterior de la familia principal"
+   "nota": "leído por el inventario automático de la vista de satélite (proceso/inventario_planta.py): anillo exterior de la familia principal",
+   "magnitud": "radio"
   },
   {
    "id": "C13",

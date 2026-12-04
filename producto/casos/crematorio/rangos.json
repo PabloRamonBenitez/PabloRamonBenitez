@@ -152,10 +152,10 @@
    "tolerancia": 0.6,
    "min": 22.025,
    "max": 23.225,
-   "fuentes": 1,
+   "fuentes": 2,
    "discordantes": [],
-   "estado": "abierta",
-   "motivo": "una sola fuente"
+   "estado": "cerrada",
+   "motivo": ""
   },
   {
    "cota": "C13",

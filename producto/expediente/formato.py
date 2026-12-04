@@ -39,6 +39,8 @@ def cargar(carpeta):
         if d.get("formato") != FORMATO:
             raise ValueError(f"{ruta}: formato {d.get('formato')!r}, se esperaba {FORMATO}")
         setattr(ex, nombre, {k: x for k, x in d.items() if k != "formato"} if nombre in ARCHIVOS_DICT else d.get(nombre, []))
+    ruta = os.path.join(carpeta, "lecturas_proceso.json")          # lecturas que saca el ciclo (proceso/ciclo.py), marcadas origen="proceso"
+    if os.path.exists(ruta): ex.lecturas = ex.lecturas + json.load(open(ruta, encoding="utf-8")).get("lecturas", [])
     return ex
 
 
@@ -46,6 +48,7 @@ def guardar(ex, carpeta=None):
     carpeta = carpeta or ex.carpeta; os.makedirs(carpeta, exist_ok=True)
     for nombre in ARCHIVOS:
         v = getattr(ex, nombre)
+        if nombre == "lecturas": v = [l for l in v if l.get("origen") != "proceso"]      # las del ciclo viven en su propio archivo
         if nombre in ARCHIVOS_DICT:
             if not v: continue                                  # zonas y matriz son opcionales
             d = {"formato": FORMATO, **{k: x for k, x in v.items() if k != "formato"}}

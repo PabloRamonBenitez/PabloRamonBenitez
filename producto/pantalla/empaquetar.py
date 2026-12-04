@@ -123,6 +123,8 @@ def empaquetar(carpeta_caso, dir_fotos, salida, stl):
     json.dump(datos(ex, fotos), open(os.path.join(salida, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     n = modelo_stl(os.path.join(salida, "modelo.stl"), stl)
     d = json.load(open(os.path.join(salida, "datos.json"), encoding="utf-8")); d["piezas"] = estado_piezas(carpeta_caso, ex, fotos, dir_fotos, salida); d["inventarios"] = inventarios(carpeta_caso, fotos)
+    lee = lambda n, k: (json.load(open(os.path.join(carpeta_caso, n), encoding="utf-8")).get(k, []) if os.path.exists(os.path.join(carpeta_caso, n)) else [])
+    d["diario"] = lee("diario.json", "vueltas")[-5:]; d["preguntas"] = [q for q in lee("preguntas.json", "preguntas") if q["estado"] == "pendiente"]
     json.dump(d, open(os.path.join(salida, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     import base64     # donde no se sirven STL (artefactos de Claude) el modelo viaja como texto
     open(os.path.join(salida, "modelo_stl_base64.txt"), "w").write(base64.b64encode(open(os.path.join(salida, "modelo.stl"), "rb").read()).decode())

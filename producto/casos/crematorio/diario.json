@@ -1,0 +1,35 @@
+{
+ "formato": 1,
+ "vueltas": [
+  {
+   "fecha": "2026-12-04T12:40:38",
+   "disparador": "manual",
+   "frases": [
+    "Ya leídas (sin cambios, no las repito): ortofoto, ortofoto_bing.",
+    "He reconocido en ortofoto el anillo de la medida «Diámetro de la plaza» (38.9 m).",
+    "He reconocido en ortofoto el anillo de la medida «Radio de la plataforma circular de las salas» (22.3 m).",
+    "El anillo «Radio de la plataforma circular de las salas» aparece también en ortofoto_bing: radio 22.4 m, centro a 0.6 m del de la otra fuente. Emparejado solo.",
+    "«Radio de la plataforma circular de las salas» pasa de abierta a cerrada (2 fuentes independientes, entre 22.02 y 23.23)."
+   ],
+   "cambios": [
+    {
+     "cota": "C12",
+     "nombre": "Radio de la plataforma circular de las salas",
+     "de": "abierta",
+     "a": "cerrada"
+    }
+   ],
+   "resumen": {
+    "abierta": 9,
+    "cerrada": 2,
+    "supuesta": 2
+   },
+   "minas": [],
+   "siguiente": {
+    "coste": 2,
+    "que": "Leer fuentes que ya se tienen",
+    "detalle": "4 fotos tienen imagen pero aún no hay lector para fotos desde el suelo"
+   }
+  }
+ ]
+}

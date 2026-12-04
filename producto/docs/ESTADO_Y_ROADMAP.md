@@ -171,7 +171,7 @@ Cada etapa termina con una prueba, no con una opinión.
 | — | **Paso 0 del proceso**: edificios de desarrollo y de prueba fijados; prueba contra nombres de edificios en el código | Fijado; la prueba pasa | **Hecho** |
 | — | **Medidas como rangos** | Salut: 34 cerradas, 5 abiertas, 1 mina | **Hecho** (falta el margen propio de cada lectura) |
 | — | **Leer entera la vista de satélite** (primera parte) | Anillos, rectas, ejes en el expediente y en la pantalla | **Hecho** (faltan sombras, coches, simetrías, quitar ruido) |
-| A | **Cerrar el lazo en pequeño**: emparejar un elemento entre dos fuentes y que su medida pase **sola** a dos referencias | En escena sintética y en un caso real, sin intervención | **Siguiente** |
+| A | **Cerrar el lazo en pequeño**: emparejar un elemento entre dos fuentes y que su medida pase **sola** a dos referencias | En escena sintética y en un caso real, sin intervención | **Hecho en versión mínima (04/12)**: `proceso/ciclo.py`. Solo empareja anillos de vistas desde arriba. En el crematorio, el radio de la plataforma pasó solo de una a dos fuentes (Esri y Bing) |
 | B | **Situar fotos reales** (elegir el método de cada foto; descartar pronto las que no valen) | Tres fotos reales situadas con error conocido | A medias (falló el primer intento; sintético sí) |
 | C | **Leer entera una foto desde el suelo** (personas y coches incluidos) | Inventario de los dos edificios, con su tasa de falsos | Sin empezar |
 | D | **Completar la lectura desde arriba** (sombras, coches, simetrías, ruido) | La carretera deja de salir como anillo; una altura por sombra | Sin empezar |

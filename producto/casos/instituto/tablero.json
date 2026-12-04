@@ -313,7 +313,7 @@
    "metodo": "circulo_en_vista_de_satelite",
    "lector": "vista_arriba",
    "mecanismo": "satelite@bing",
-   "epoca": "actual (vistas de satélite de los años 2020)"
+   "epoca": "hoy"
   },
   {
    "id": "huella_osm:bloque_bajo.D",
@@ -325,7 +325,7 @@
    "metodo": "huella_del_mapa",
    "lector": "lectura",
    "mecanismo": "satelite@bing",
-   "epoca": "actual (vistas de satélite de los años 2020)"
+   "epoca": "hoy"
   },
   {
    "id": "huella_osm:platillo.y",
@@ -337,7 +337,7 @@
    "metodo": "huella_del_mapa",
    "lector": "lectura",
    "mecanismo": "satelite@bing",
-   "epoca": "actual (vistas de satélite de los años 2020)"
+   "epoca": "hoy"
   },
   {
    "id": "huella_osm:platillo.W",
@@ -349,7 +349,19 @@
    "metodo": "huella_del_mapa",
    "lector": "lectura",
    "mecanismo": "satelite@bing",
-   "epoca": "actual (vistas de satélite de los años 2020)"
+   "epoca": "hoy"
+  },
+  {
+   "id": "huella_osm:bloque_bajo.W",
+   "pieza": "bloque_bajo",
+   "variable": "W",
+   "valor": 104.1,
+   "margen": 2.0,
+   "fuente": "huella_osm",
+   "metodo": "huella_del_mapa",
+   "lector": "lectura",
+   "mecanismo": "satelite@bing",
+   "epoca": "hoy"
   }
  ],
  "reglas": [
@@ -404,5 +416,6 @@
    "comprobada": true
   }
  ],
- "sin_trasladar": []
+ "sin_trasladar": [],
+ "epoca": "1971"
 }

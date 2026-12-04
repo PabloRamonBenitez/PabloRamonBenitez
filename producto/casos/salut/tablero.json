@@ -778,6 +778,90 @@
     "visera",
     "remate"
    ]
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "columna",
+    "W"
+   ],
+   "b": [
+    "columna",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "cuello",
+    "W"
+   ],
+   "b": [
+    "cuello",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "barril",
+    "W"
+   ],
+   "b": [
+    "barril",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "tambor",
+    "W"
+   ],
+   "b": [
+    "tambor",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "banda",
+    "W"
+   ],
+   "b": [
+    "banda",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "visera",
+    "W"
+   ],
+   "b": [
+    "visera",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "remate",
+    "W"
+   ],
+   "b": [
+    "remate",
+    "D"
+   ],
+   "comprobada": true
   }
  ],
  "sin_trasladar": [

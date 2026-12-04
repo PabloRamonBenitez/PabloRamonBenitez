@@ -1,0 +1,18 @@
+# Cola de trabajo del método
+
+Encargo de Pablo (04/12/2026, noche): «sigue con el método, no solo con el ejemplo». Cada punto: prueba con edificio inventado →
+los tres edificios de desarrollo sin tocar el código entre uno y otro → todas las pruebas pasan → subido. Si algo no sale, se dice.
+
+| N.º | Punto | Estado | Resultado |
+|---|---|---|---|
+| 1 | Épocas: cada medida lleva su época; el proyecto declara la suya; una diferencia entre épocas es un «cambio», no una mina | **Hecho** | El tablero resuelve primero con las medidas de la época del proyecto; una medida de otra época se adopta (y no cierra), apoya o se anota como cambio. 4 pruebas nuevas. En el tercer edificio: 3 cambios anotados, 0 minas; el fondo del bloque queda como «solo se conoce por una fuente de hoy» |
+| 2 | Relaciones comprobadas, no declaradas: el tablero confirma o desmiente una relación cuando hay datos a los dos lados | En curso | |
+| 3 | Qué piezas comparten plano, para proponer solo abatimientos válidos | Pendiente | |
+| 4 | Detectar si una foto está recortada antes de usarla para proporciones | Pendiente | |
+| 5 | Planos: distinguir en el dibujo lo que es convenio de lo que está confirmado | Pendiente | |
+
+## Decisiones que quedan para Pablo
+
+1. **¿De qué época es el alzado «propuesta» del tercer edificio?** No tiene fecha y lo he tomado como de la época del proyecto (1971). Si es una propuesta de reforma reciente, sus medidas no describen lo construido en 1971 y habría que marcarlo así. De eso depende si la diferencia de diámetro del disco (37,44 m en el alzado, 33–36 m hoy) es un cambio, un error del alzado o un error de la lectura de satélite.
+
+(se sigue rellenando)

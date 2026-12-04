@@ -29,6 +29,9 @@ Una regla lleva "comprobada": true si es segura (se ha leído tal cual en una fu
 que se deduce a través de ella queda, como mucho, acotado. La identidad y la cadena de cotas son siempre seguras.
 Una medida con "convenio": true fija el origen de coordenadas (una pieza de referencia): es una definición y cuenta como cerrada.
 
+ÉPOCAS: el tablero puede llevar "epoca" (la del proyecto) y cada medida la suya. Una medida de otra época no se cruza a ciegas: se
+adopta si no había nada (y entonces no cierra), apoya si coincide, o se anota como CAMBIO si no coincide. Sin época, todo vale igual.
+
 ESTADOS de una variable: niebla (sin rango), supuesta (solo supuestos), acotada (rango ancho o un solo mecanismo), cerrada (rango
 dentro de tolerancia y al menos dos mecanismos independientes). MINA: dos rangos fiables que no se tocan; se anota, no se corrige.
 """
@@ -52,6 +55,7 @@ def _rango(m):
 
 class Tablero:
     def __init__(self, datos):
+        self.objetivo = datos.get("epoca"); self._ajenas_dentro, self._ajenas_adoptadas, self.cambios = set(), set(), []
         self.datos = datos; self.vars = {}; self.minas = []; self.cascada = []; self.ecuaciones = []; self.descartes = []; self.discordancias = []; self._sin_supuesto = set()
         for p in datos["piezas"]:
             ejes = dict(BASE, **{k: v.get("eje", "XY") for k, v in (p.get("variables") or {}).items()})
@@ -94,6 +98,10 @@ class Tablero:
         elif t == "lineal": self._ec(t, r.get("texto", "relación lineal"), [(tuple(v), k) for v, k in r["terminos"]], r.get("igual_a", 0), r.get("margen", 0))
         else: raise ValueError(f"regla desconocida: {t}")
 
+    def _propia(self, m):
+        """¿La medida es de la época del proyecto? Sin época declarada en el proyecto, todas valen. Una medida sin fecha se toma por propia."""
+        return self.objetivo is None or m.get("epoca") in (None, self.objetivo)
+
     # ---------- medidas → rango de cada variable ----------
     def _cruzar(self):
         por = defaultdict(list)
@@ -101,6 +109,7 @@ class Tablero:
             k = (m["pieza"], m["variable"])
             if k not in self.vars: raise ValueError(f"medida {m.get('id')}: no existe la variable {k}")
             if m.get("supuesto") and k in self._sin_supuesto: continue        # supuesto ya descartado porque chocaba con medidas
+            if not self._propia(m) and id(m) not in self._ajenas_dentro: continue   # de otra época: solo entra si se ha decidido que vale (ver resolver)
             por[k].append(m)
         for k, ms in por.items():
             v = self.vars[k]; mejor = None
@@ -116,6 +125,8 @@ class Tablero:
             v["mecanismos"] = {_mec(m) for m in g if not m.get("supuesto")}; v["fuentes"] = {m.get("fuente") for m in g}; v["supuesto"] = not v["mecanismos"]
             if any(m.get("convenio") for m in g): v["mecanismos"] = {"convenio"}; v["supuesto"] = False        # el origen de coordenadas: una definición, no una incógnita
             v["raices"] = {k}; v["directo"] = (lo, hi)
+            firmes_g = [m for m in g if not m.get("supuesto")]
+            v["otra_epoca"] = bool(firmes_g) and all(id(m) in self._ajenas_adoptadas for m in firmes_g)       # solo se conoce por fuentes de otra época
             fuera = [m for m in ms if m not in g and not m.get("supuesto")]
             if fuera and len(v["mecanismos"]) >= 2:                            # la mayoría tiene dos apoyos independientes: la que discrepa es una lectura discordante, no una mina
                 self.discordancias.append(dict(pieza=k[0], variable=k[1], medidas=[m.get("id") for m in fuera],
@@ -128,7 +139,7 @@ class Tablero:
     # ---------- propagación en cascada ----------
     def _despejar(self, ec, objetivo):
         """Rango del término `objetivo` de la ecuación a partir de los demás (aritmética de intervalos). None si falta alguno."""
-        lo, hi = ec["c"] - ec["margen"], ec["c"] + ec["margen"]; mec, fu, sup, rai = set(), set(), False, set(); self._flojo = not ec.get("firme", False)
+        lo, hi = ec["c"] - ec["margen"], ec["c"] + ec["margen"]; mec, fu, sup, rai = set(), set(), False, set(); self._flojo = not ec.get("firme", False); self._ajeno = False
         for v, k in ec["terminos"]:
             if v == objetivo[0]: continue
             x = self.vars[v]
@@ -136,7 +147,7 @@ class Tablero:
             a, b = sorted((k * x["lo"], k * x["hi"]))
             if "razon" in ec and k != 1.0:                                    # la razón también tiene margen
                 r, g = ec["razon"]; ext = [-(r + s) * q for s in (-g, g) for q in (x["lo"], x["hi"])]; a, b = min(ext), max(ext)
-            lo, hi = lo - b, hi - a; mec |= x["mecanismos"]; fu |= x["fuentes"]; sup = sup or x["supuesto"]; rai |= x["raices"]; self._flojo = self._flojo or x["sin_comprobar"]
+            lo, hi = lo - b, hi - a; mec |= x["mecanismos"]; fu |= x["fuentes"]; sup = sup or x["supuesto"]; rai |= x["raices"]; self._flojo = self._flojo or x["sin_comprobar"]; self._ajeno = self._ajeno or x.get("otra_epoca", False)
         k = objetivo[1]
         if "razon" in ec and k != 1.0:
             r, g = ec["razon"]; ext = [q / (r + s) for s in (-g, g) for q in (-hi, -lo) if abs(r + s) > 1e-9]; return min(ext), max(ext), mec, fu, sup, rai
@@ -149,7 +160,7 @@ class Tablero:
                 for obj in ec["terminos"]:
                     r = self._despejar(ec, obj)
                     if r is None: continue
-                    lo, hi, mec, fu, sup, rai = r; flojo = self._flojo; v = self.vars[obj[0]]
+                    lo, hi, mec, fu, sup, rai = r; flojo = self._flojo; ajeno = self._ajeno; v = self.vars[obj[0]]
                     if lo > v["hi"] + 1e-6 or hi < v["lo"] - 1e-6:
                         self._mina_de_regla(v["raices"] | rai, ec); continue
                     nlo, nhi = max(v["lo"], lo), min(v["hi"], hi)
@@ -159,6 +170,7 @@ class Tablero:
                         antes = (v["lo"], v["hi"]); era_niebla = not math.isfinite(v["lo"]) or not math.isfinite(v["hi"])
                         v.update(lo=nlo, hi=nhi); v["mecanismos"] |= mec; v["fuentes"] |= fu; v["raices"] |= rai
                         if estrecha: v["sin_comprobar"] = v["sin_comprobar"] or flojo
+                        if estrecha and ajeno and not v["medidas"]: v["otra_epoca"] = True
                         v["supuesto"] = (v["supuesto"] and sup) if not era_niebla else sup
                         if ec["texto"] not in v["deducida_de"]: v["deducida_de"].append(ec["texto"])
                         if estrecha:
@@ -191,18 +203,38 @@ class Tablero:
         if v["supuesto"] or not v["mecanismos"]: return "supuesta"
         mid = (v["lo"] + v["hi"]) / 2; tol = v["tolerancia"] or max(0.10, 0.02 * abs(mid))
         if v["mecanismos"] == {"convenio"}: return "cerrada"
+        if v.get("otra_epoca"): return "acotada"                                             # solo se conoce por fuentes de otra época: no cierra
         if v["sin_comprobar"]: return "acotada"                                              # deducida a través de una relación declarada y no comprobada
         construido = any(not m.startswith("proyecto:") for m in v["mecanismos"])          # R7: un plano o maqueta de proyecto no cierra sin algo de lo construido
         return "cerrada" if len(v["mecanismos"] - {"convenio"}) >= 2 and construido and v["hi"] - v["lo"] <= 2 * tol + 1e-9 else "acotada"
 
-    def resolver(self):
+    def _una_pasada(self):
         self.descartes, self._sin_supuesto = [], set()
         for _ in range(8):                                                     # se repite si hubo que descartar algún supuesto
             self.minas, self.cascada, self.discordancias, self._repetir = [], [], [], False
             for v in self.vars.values():
-                v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), sin_comprobar=False, medidas=[], discordantes=[], deducida_de=[]); v.pop("directo", None)
+                v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), sin_comprobar=False, otra_epoca=False, medidas=[], discordantes=[], deducida_de=[]); v.pop("directo", None)
             self._cruzar(); self._propagar()
             if not self._repetir: break
+
+    def resolver(self):
+        """Primero, solo con las medidas de la época del proyecto. Después se mira cada medida de otra época contra lo que ha salido:
+          - si de esa variable no se sabía nada (o solo un supuesto), se ADOPTA: vale como dato, pero no puede cerrar;
+          - si cabe en el rango, APOYA: lo que se ve hoy coincide con lo de entonces, y cuenta como una fuente más;
+          - si no cabe, no es una mina: es un CAMBIO entre épocas (o una de las dos fuentes falla), y se anota."""
+        self._ajenas_dentro, self._ajenas_adoptadas, self.cambios = set(), set(), []
+        self._una_pasada()
+        ajenas = [m for m in self.datos.get("medidas", []) if not self._propia(m)]
+        if ajenas:
+            for m in ajenas:
+                k = (m["pieza"], m["variable"]); v = self.vars[k]; lo, hi = _rango(m)
+                if not math.isfinite(v["lo"]) or not math.isfinite(v["hi"]) or v["supuesto"]: self._ajenas_dentro.add(id(m)); self._ajenas_adoptadas.add(id(m))
+                elif lo <= v["hi"] + 1e-9 and hi >= v["lo"] - 1e-9: self._ajenas_dentro.add(id(m))
+                else:
+                    self.cambios.append(dict(pieza=k[0], variable=k[1], epoca=m.get("epoca"), fuente=m.get("fuente"), antes=[round(v["lo"], 2), round(v["hi"], 2)], despues=[round(lo, 2), round(hi, 2)],
+                                             texto=f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: en la época del proyecto, {v['lo']:.2f}–{v['hi']:.2f} m; "
+                                                   f"en «{m.get('epoca')}» ({m.get('fuente')}), {lo:.2f}–{hi:.2f} m. Ha cambiado, o una de las dos fuentes falla"))
+            if self._ajenas_dentro: self._una_pasada()
         for v in self.vars.values(): v["estado"] = self._estado(v)
         return self
 
@@ -220,12 +252,14 @@ class Tablero:
         """Qué conviene conseguir, de más a menos urgente, en palabras corrientes: primero las contradicciones; después, por pieza y eje,
         lo que no se sabe, lo que solo es un supuesto y lo que depende de una sola fuente. Las piezas de las que ya se sabe algo van antes."""
         J = [dict(prioridad=0, tipo="mina", texto="Se contradicen: " + m["texto"]) for m in self.minas]
-        orden = {"niebla": 1, "supuesta": 2, "acotada": 3}; G = defaultdict(list); sabe = defaultdict(int)
+        orden = {"niebla": 1, "supuesta": 2, "otra_epoca": 2.5, "acotada": 3}; G = defaultdict(list); sabe = defaultdict(int)
         for (p, k), v in self.vars.items():
             if p in self.auxiliar: continue
             if v["estado"] in ("acotada", "cerrada"): sabe[p] += 1
-            if v["estado"] in orden and not (k == "zt" and self.vars.get((p, "H"), {}).get("estado") == v["estado"]): G[(p, v["eje"], v["estado"])].append(k)
-        fin = {"supuesta": "solo se apoya en un supuesto", "acotada": "depende de una sola fuente o tiene un margen ancho"}
+            est = "otra_epoca" if v["estado"] == "acotada" and v.get("otra_epoca") else v["estado"]
+            if est in orden and not (k == "zt" and self.vars.get((p, "H"), {}).get("estado") == v["estado"]): G[(p, v["eje"], est)].append(k)
+        fin = {"supuesta": "solo se apoya en un supuesto", "acotada": "depende de una sola fuente o tiene un margen ancho",
+               "otra_epoca": "solo se conoce por fuentes de otra época; hace falta una de la época del proyecto"}
         for (p, eje, est), ks in sorted(G.items(), key=lambda g: (orden[g[0][2]], -sabe[g[0][0]], g[0][0], g[0][1])):
             cosas = " ni ".join(NOMBRE.get(k, k) for k in ks) if est == "niebla" else " y ".join(NOMBRE.get(k, k) for k in ks)
             frase = f"no se sabe {cosas}" if est == "niebla" else f"{cosas}: {fin[est]}"
@@ -236,10 +270,10 @@ class Tablero:
         M = [{k: v for k, v in m.items() if k != "clave"} for m in self.minas]
         V = [dict(pieza=p, variable=k, eje=v["eje"], estado=v["estado"], min=None if not math.isfinite(v["lo"]) else round(v["lo"], 3),
                   max=None if not math.isfinite(v["hi"]) else round(v["hi"], 3), mecanismos=sorted(v["mecanismos"]), fuentes=sorted(x for x in v["fuentes"] if x),
-                  medidas=v["medidas"], discordantes=v["discordantes"], deducida_de=v["deducida_de"], por_relacion_sin_comprobar=v["sin_comprobar"]) for (p, k), v in self.vars.items()]
+                  medidas=v["medidas"], discordantes=v["discordantes"], deducida_de=v["deducida_de"], por_relacion_sin_comprobar=v["sin_comprobar"], de_otra_epoca=bool(v.get("otra_epoca"))) for (p, k), v in self.vars.items()]
         cuenta = defaultdict(int)
         for v in V: cuenta[v["estado"]] += 1
-        return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, lecturas_discordantes=self.discordancias, supuestos_descartados=self.descartes, cascada=self.cascada, jugadas=self.jugadas())
+        return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, epoca_del_proyecto=self.objetivo, cambios_entre_epocas=self.cambios, lecturas_discordantes=self.discordancias, supuestos_descartados=self.descartes, cascada=self.cascada, jugadas=self.jugadas())
 
 
 NOMBRE = {"x": "posición a lo ancho", "y": "posición en fondo", "z": "cota de la base", "W": "ancho", "D": "fondo", "H": "alto", "zt": "cota superior"}

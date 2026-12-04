@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "nota": "Piezas declaradas leyendo las fuentes (04/12/2026). Sin reglas entre ellas: ninguna está comprobada todavía. Los nombres de las piezas son los mismos que en fuentes.json: un solo vocabulario por proyecto. El fondo se mide desde el plano de la fachada de la calle (convenio).",
+ "nota": "Piezas declaradas leyendo las fuentes (04/12/2026). Sin reglas entre ellas: ninguna está comprobada todavía. Los nombres de las piezas son los mismos que en fuentes.json: un solo vocabulario por proyecto. El fondo se mide desde el plano de la fachada de la calle (convenio). Época del proyecto: el edificio tal como se entregó en 1971.",
  "piezas": [
   {
    "id": "bloque_bajo",
@@ -31,5 +31,6 @@
    "lector": "convenio",
    "convenio": true
   }
- ]
+ ],
+ "epoca": "1971"
 }

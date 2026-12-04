@@ -108,3 +108,35 @@ def test_una_relacion_sin_comprobar_no_cierra_y_el_origen_es_un_convenio():
     assert _v(T, "a", "H")["estado"] == "cerrada" and _v(T, "b", "H")["estado"] == "acotada" and _v(T, "a", "x")["estado"] == "cerrada"
     T = resolver(dict(piezas=P, medidas=M, reglas=[dict(tipo="igual", a=["a", "H"], b=["b", "H"], comprobada=True)]))
     assert _v(T, "b", "H")["estado"] == "cerrada"
+
+
+# ---------- épocas ----------
+def _ep(datos, epoca="1970"): return resolver(dict(datos, epoca=epoca))
+
+
+def test_una_diferencia_entre_epocas_es_un_cambio_no_una_mina():
+    P = [dict(id="a", nombre="A")]
+    M = [_m("1", "a", "W", 60.0, 0.1, "plano_1970", "cota_escrita", epoca="1970"), _m("2", "a", "W", 40.0, 0.5, "satelite_hoy", "escala_de_teselas", epoca="hoy")]
+    T = _ep(dict(piezas=P, medidas=M, reglas=[])); w = _v(T, "a", "W")
+    assert not T.minas and len(T.cambios) == 1 and "Ha cambiado" in T.cambios[0]["texto"] and abs(w["lo"] - 59.9) < 1e-6 and w["estado"] == "acotada"
+    assert len(resolver(dict(piezas=P, medidas=M, reglas=[])).minas) == 1                              # sin época declarada, lo mismo es una mina
+
+
+def test_lo_que_solo_se_conoce_por_otra_epoca_se_adopta_pero_no_cierra():
+    P = [dict(id="a", nombre="A")]
+    M = [_m("1", "a", "D", 14.0, 0.1, "satelite_hoy", "escala_de_teselas", epoca="hoy"), _m("2", "a", "D", 14.05, 0.1, "foto_hoy", "objeto_de_escala", epoca="hoy")]
+    T = _ep(dict(piezas=P, medidas=M, reglas=[])); d = _v(T, "a", "D")
+    assert d["estado"] == "acotada" and d["otra_epoca"] and abs(d["lo"] - 13.95) < 1e-6                 # dos fuentes de hoy coinciden, pero no son de la época
+    j = next(j for j in T.informe()["jugadas"] if j.get("pieza") == "a" and j.get("tipo") == "otra_epoca"); assert "otra época" in j["texto"]
+
+
+def test_si_lo_de_hoy_coincide_con_lo_de_entonces_cuenta_como_otra_fuente():
+    P = [dict(id="a", nombre="A")]
+    M = [_m("1", "a", "H", 20.0, 0.1, "plano_1970", "cota_escrita", epoca="1970"), _m("2", "a", "H", 20.05, 0.2, "foto_hoy", "objeto_de_escala", epoca="hoy")]
+    T = _ep(dict(piezas=P, medidas=M, reglas=[])); assert _v(T, "a", "H")["estado"] == "cerrada" and not T.cambios
+
+
+def test_lo_deducido_de_un_dato_de_otra_epoca_tampoco_cierra():
+    P = [dict(id="a", nombre="A"), dict(id="b", nombre="B")]
+    M = [_m("1", "a", "H", 20.0, 0.05, "s1", "x", epoca="hoy"), _m("2", "a", "H", 20.0, 0.05, "s2", "y", epoca="hoy")]
+    T = _ep(dict(piezas=P, medidas=M, reglas=[dict(tipo="igual", a=["a", "H"], b=["b", "H"], comprobada=True)])); assert _v(T, "b", "H")["estado"] == "acotada" and _v(T, "b", "H")["otra_epoca"]

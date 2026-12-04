@@ -31,7 +31,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "bloque_bajo",
@@ -49,7 +50,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "bloque_bajo",
@@ -69,7 +71,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "bloque_bajo",
@@ -89,7 +92,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "bloque_bajo",
@@ -109,7 +113,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": true
   },
   {
    "pieza": "bloque_bajo",
@@ -129,7 +134,8 @@
    "deducida_de": [
     "cota superior = base + alto (Bloque bajo)"
    ],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "bloque_bajo",
@@ -149,7 +155,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "torre",
@@ -169,7 +176,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "torre",
@@ -183,7 +191,8 @@
    "medidas": [],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "torre",
@@ -204,7 +213,8 @@
    "deducida_de": [
     "cota superior = base + alto (Torre)"
    ],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "torre",
@@ -224,7 +234,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "torre",
@@ -238,7 +249,8 @@
    "medidas": [],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "torre",
@@ -256,7 +268,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "torre",
@@ -276,7 +289,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "platillo",
@@ -296,7 +310,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "platillo",
@@ -316,7 +331,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": true
   },
   {
    "pieza": "platillo",
@@ -336,52 +352,50 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "platillo",
    "variable": "W",
    "eje": "X",
    "estado": "acotada",
-   "min": 33.259,
-   "max": 35.22,
+   "min": 37.42,
+   "max": 37.46,
    "mecanismos": [
-    "satelite@bing"
+    "proyecto:plano@alzado_principal"
    ],
    "fuentes": [
-    "huella_osm",
-    "satelite_bing"
+    "alzado_principal"
    ],
    "medidas": [
-    "satelite_bing:platillo.W",
-    "huella_osm:platillo.W"
-   ],
-   "discordantes": [
     "alzado_principal:platillo.W"
    ],
+   "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "platillo",
    "variable": "D",
    "eje": "Y",
    "estado": "acotada",
-   "min": 33.259,
-   "max": 35.22,
+   "min": 37.42,
+   "max": 37.46,
    "mecanismos": [
-    "satelite@bing"
+    "proyecto:plano@alzado_principal"
    ],
    "fuentes": [
-    "huella_osm",
-    "satelite_bing"
+    "alzado_principal"
    ],
    "medidas": [],
    "discordantes": [],
    "deducida_de": [
     "Sala en forma de disco y Sala en forma de disco tienen igual W"
    ],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "platillo",
@@ -401,7 +415,8 @@
    "deducida_de": [
     "cota superior = base + alto (Sala en forma de disco)"
    ],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "platillo",
@@ -421,7 +436,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "alzado_principal_bloque_bajo_tramo1",
@@ -441,7 +457,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "alzado_principal_bloque_bajo_tramo2",
@@ -461,7 +478,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "alzado_principal_bloque_bajo_tramo3",
@@ -481,7 +499,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "alzado_principal_bloque_bajo_tramo4",
@@ -501,7 +520,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "alzado_principal_bloque_bajo_tramo5",
@@ -521,7 +541,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "alzado_principal_bloque_bajo_tramo6",
@@ -541,7 +562,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "alzado_principal_bloque_bajo_tramo7",
@@ -561,22 +583,57 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   }
  ],
- "minas": [
+ "minas": [],
+ "epoca_del_proyecto": "1971",
+ "cambios_entre_epocas": [
   {
    "pieza": "platillo",
    "variable": "W",
-   "tipo": "medidas",
-   "dentro": [
-    "satelite_bing:platillo.W",
-    "huella_osm:platillo.W"
+   "epoca": "hoy",
+   "fuente": "satelite_bing",
+   "antes": [
+    37.42,
+    37.46
    ],
-   "fuera": [
-    "alzado_principal:platillo.W"
+   "despues": [
+    33.26,
+    36.02
    ],
-   "texto": "Sala en forma de disco, ancho: huella_osm, satelite_bing dicen 33.26–35.22 m; alzado_principal dice 37.42–37.46 m"
+   "texto": "Sala en forma de disco, ancho: en la época del proyecto, 37.42–37.46 m; en «hoy» (satelite_bing), 33.26–36.02 m. Ha cambiado, o una de las dos fuentes falla"
+  },
+  {
+   "pieza": "platillo",
+   "variable": "W",
+   "epoca": "hoy",
+   "fuente": "huella_osm",
+   "antes": [
+    37.42,
+    37.46
+   ],
+   "despues": [
+    33.22,
+    35.22
+   ],
+   "texto": "Sala en forma de disco, ancho: en la época del proyecto, 37.42–37.46 m; en «hoy» (huella_osm), 33.22–35.22 m. Ha cambiado, o una de las dos fuentes falla"
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "W",
+   "epoca": "hoy",
+   "fuente": "huella_osm",
+   "antes": [
+    165.88,
+    165.92
+   ],
+   "despues": [
+    102.1,
+    106.1
+   ],
+   "texto": "Bloque bajo, ancho: en la época del proyecto, 165.88–165.92 m; en «hoy» (huella_osm), 102.10–106.10 m. Ha cambiado, o una de las dos fuentes falla"
   }
  ],
  "lecturas_discordantes": [],
@@ -639,18 +696,13 @@
     Infinity
    ],
    "despues": [
-    33.25888,
-    35.22
+    37.419999999999995,
+    37.46
    ],
-   "texto": "Sala en forma de disco, D: sale 33.26–35.22 m por «Sala en forma de disco y Sala en forma de disco tienen igual W»"
+   "texto": "Sala en forma de disco, D: sale 37.42–37.46 m por «Sala en forma de disco y Sala en forma de disco tienen igual W»"
   }
  ],
  "jugadas": [
-  {
-   "prioridad": 0,
-   "tipo": "mina",
-   "texto": "Se contradicen: Sala en forma de disco, ancho: huella_osm, satelite_bing dicen 33.26–35.22 m; alzado_principal dice 37.42–37.46 m"
-  },
   {
    "prioridad": 1,
    "tipo": "niebla",
@@ -674,6 +726,26 @@
    "texto": "Torre: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
+   "prioridad": 2.5,
+   "tipo": "otra_epoca",
+   "pieza": "bloque_bajo",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "texto": "Bloque bajo: fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2.5,
+   "tipo": "otra_epoca",
+   "pieza": "platillo",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "texto": "Sala en forma de disco: posición en fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
    "prioridad": 3,
    "tipo": "acotada",
    "pieza": "bloque_bajo",
@@ -683,16 +755,6 @@
     "W"
    ],
    "texto": "Bloque bajo: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
-  },
-  {
-   "prioridad": 3,
-   "tipo": "acotada",
-   "pieza": "bloque_bajo",
-   "eje": "Y",
-   "variables": [
-    "D"
-   ],
-   "texto": "Bloque bajo: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 3,
@@ -722,10 +784,9 @@
    "pieza": "platillo",
    "eje": "Y",
    "variables": [
-    "y",
     "D"
    ],
-   "texto": "Sala en forma de disco: posición en fondo y fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+   "texto": "Sala en forma de disco: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 3,

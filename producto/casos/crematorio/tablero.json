@@ -441,6 +441,30 @@
     "sala_norte",
     "razon_trasera"
    ]
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "plaza",
+    "W"
+   ],
+   "b": [
+    "plaza",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "plataforma",
+    "W"
+   ],
+   "b": [
+    "plataforma",
+    "D"
+   ],
+   "comprobada": true
   }
  ],
  "sin_trasladar": [

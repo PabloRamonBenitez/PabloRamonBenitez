@@ -11,7 +11,10 @@
    "X": 4,
    "Y": 4
   },
-  "atadas_por_regla": {}
+  "atadas_por_regla": {
+   "X": 2,
+   "Y": 2
+  }
  },
  "variables": [
   {
@@ -30,7 +33,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plaza",
@@ -48,7 +52,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plaza",
@@ -64,7 +69,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plaza",
@@ -78,7 +84,8 @@
    "medidas": [],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plaza",
@@ -92,7 +99,8 @@
    "medidas": [],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plaza",
@@ -108,7 +116,8 @@
    "deducida_de": [
     "cota superior = base + alto (Plaza (podio))"
    ],
-   "por_relacion_sin_comprobar": true
+   "por_relacion_sin_comprobar": true,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plaza",
@@ -126,7 +135,8 @@
    "deducida_de": [
     "Sala norte apoya sobre Plaza (podio)"
    ],
-   "por_relacion_sin_comprobar": true
+   "por_relacion_sin_comprobar": true,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plaza",
@@ -147,7 +157,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plataforma",
@@ -163,7 +174,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plataforma",
@@ -179,7 +191,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plataforma",
@@ -197,7 +210,8 @@
    "deducida_de": [
     "Plataforma de las salas y Sala norte tienen igual z"
    ],
-   "por_relacion_sin_comprobar": true
+   "por_relacion_sin_comprobar": true,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plataforma",
@@ -211,7 +225,8 @@
    "medidas": [],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plataforma",
@@ -225,7 +240,8 @@
    "medidas": [],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plataforma",
@@ -241,7 +257,8 @@
    "deducida_de": [
     "cota superior = base + alto (Plataforma de las salas)"
    ],
-   "por_relacion_sin_comprobar": true
+   "por_relacion_sin_comprobar": true,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plataforma",
@@ -257,7 +274,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "plataforma",
@@ -280,7 +298,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_sur",
@@ -296,7 +315,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_sur",
@@ -312,7 +332,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_sur",
@@ -330,7 +351,8 @@
    "deducida_de": [
     "Sala sur y Sala norte tienen igual z"
    ],
-   "por_relacion_sin_comprobar": true
+   "por_relacion_sin_comprobar": true,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_sur",
@@ -344,7 +366,8 @@
    "medidas": [],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_sur",
@@ -358,7 +381,8 @@
    "medidas": [],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_sur",
@@ -378,7 +402,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_sur",
@@ -394,7 +419,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_sur",
@@ -414,7 +440,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_sur",
@@ -430,7 +457,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_sur",
@@ -450,7 +478,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_norte",
@@ -466,7 +495,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_norte",
@@ -482,7 +512,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_norte",
@@ -500,7 +531,8 @@
    "deducida_de": [
     "cota superior = base + alto (Sala norte)"
    ],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_norte",
@@ -514,7 +546,8 @@
    "medidas": [],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_norte",
@@ -528,7 +561,8 @@
    "medidas": [],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_norte",
@@ -544,7 +578,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_norte",
@@ -560,7 +595,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_norte",
@@ -576,7 +612,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_norte",
@@ -592,7 +629,8 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   },
   {
    "pieza": "sala_norte",
@@ -612,10 +650,13 @@
    ],
    "discordantes": [],
    "deducida_de": [],
-   "por_relacion_sin_comprobar": false
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
   }
  ],
  "minas": [],
+ "epoca_del_proyecto": null,
+ "cambios_entre_epocas": [],
  "lecturas_discordantes": [],
  "supuestos_descartados": [],
  "cascada": [

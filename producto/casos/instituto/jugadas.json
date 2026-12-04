@@ -1,9 +1,9 @@
 {
  "formato": 1,
  "resumen": {
-  "leer": 10,
-  "buscar": 0,
-  "resolver": 1
+  "leer": 9,
+  "buscar": 2,
+  "resolver": 0
  },
  "caras_para_abatir": [
   {
@@ -49,11 +49,6 @@
  ],
  "peticiones": [
   {
-   "tipo": "resolver",
-   "texto": "Se contradicen: Sala en forma de disco, ancho: huella_osm, satelite_bing dicen 33.26–35.22 m; alzado_principal dice 37.42–37.46 m",
-   "accion": "decidir cuál de las fuentes vale, o conseguir una tercera que desempate"
-  },
-  {
    "tipo": "leer",
    "pieza": "torre",
    "eje": "Y",
@@ -94,6 +89,40 @@
    "texto": "Torre (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Torre."
   },
   {
+   "tipo": "buscar",
+   "pieza": "bloque_bajo",
+   "eje": "Y",
+   "estado": "otra_epoca",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "texto": "Bloque bajo: fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado.",
+   "para_el_buscador": {
+    "epoca": "1971",
+    "debe_verse": "Bloque bajo",
+    "lado": "de costado",
+    "consultas": []
+   }
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "platillo",
+   "eje": "Y",
+   "estado": "otra_epoca",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "texto": "Sala en forma de disco: posición en fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado.",
+   "para_el_buscador": {
+    "epoca": "1971",
+    "debe_verse": "Sala en forma de disco",
+    "lado": "de costado",
+    "consultas": []
+   }
+  },
+  {
    "tipo": "leer",
    "pieza": "bloque_bajo",
    "eje": "X",
@@ -112,25 +141,6 @@
    ],
    "como": "abatiendo la cara de Torre, que ya se conoce, y señalando en la foto los bordes de Bloque bajo",
    "texto": "Bloque bajo (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar abatiendo la cara de Torre, que ya se conoce, y señalando en la foto los bordes de Bloque bajo."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "bloque_bajo",
-   "eje": "Y",
-   "estado": "acotada",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "fuente": "inst3",
-   "vista": "aerea_oblicua",
-   "otras": [
-    "inst4",
-    "inst",
-    "inst2"
-   ],
-   "como": "solo proporciones",
-   "texto": "Bloque bajo (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -178,7 +188,6 @@
    "eje": "Y",
    "estado": "acotada",
    "falta": [
-    "y",
     "D"
    ],
    "lado": "de costado",
@@ -190,7 +199,7 @@
     "inst2"
    ],
    "como": "abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Sala en forma de disco",
-   "texto": "Sala en forma de disco (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Sala en forma de disco."
+   "texto": "Sala en forma de disco (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar abatiendo la cara de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Sala en forma de disco."
   },
   {
    "tipo": "leer",

@@ -46,6 +46,10 @@ def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
         if j["tipo"] == "mina":
             out.append(dict(tipo="resolver", texto=j["texto"], accion="decidir cuál de las fuentes vale, o conseguir una tercera que desempate")); continue
         eje, pieza = j["eje"], j["pieza"]; V = VISTAS[eje]
+        if j["tipo"] == "otra_epoca":                               # lo que hay es de otra época: hace falta una fuente de la del proyecto (fotos antiguas, planos, archivo)
+            out.append(dict(tipo="buscar", pieza=pieza, eje=eje, estado="otra_epoca", falta=j["variables"], lado=V["lado"], texto=j["texto"],
+                            para_el_buscador=dict(epoca=estado.get("epoca_del_proyecto"), debe_verse=nombre[pieza], lado=V["lado"], consultas=[f'"{n}" {estado.get("epoca_del_proyecto") or ""}'.strip() for n in list(nombres)[:2]])))
+            continue
         ya = [im for im in ims if im.get("vista") in V["vistas"] and _ve(im, pieza) and im["id"] not in usadas]
         if eje in ("X", "Y", "XY"): ya.sort(key=lambda im: V["vistas"].index(im["vista"]))                     # para la planta, antes lo visto desde arriba
         apoyo = [r for r in refs if r["pieza"] != pieza and r["cara"] in CARA_PARA[eje]]

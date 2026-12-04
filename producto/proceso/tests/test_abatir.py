@@ -142,3 +142,28 @@ def test_no_mide_por_abatimiento_lo_que_no_esta_en_el_plano():
     N, nota = medir([]); assert [m["pieza"] for m in N] == ["torre"] and N[0].get("supuesto") and "disco" in nota           # no se sabe el fondo de la torre: supuesto; el disco, fuera
     N, _ = medir([_m("torre", "y", 0.0, "planta", "cota_escrita")]); assert not N[0].get("supuesto")                          # en el mismo plano: medida normal
     N, nota = medir([_m("torre", "y", 6.0, "planta", "cota_escrita")]); assert not N and "ninguna" in nota                  # 6 m por detrás: no se mide
+
+
+# ---------- ¿está recortada la foto? ----------
+from proceso.abatir import punto_de_fuga, centro_optico, foto_recortada
+
+
+def _caja_vista(desplaza=(0, 0)):
+    """Cubierta del bloque (60 × 14 m, a 8 m) y dos de sus aristas verticales, vistas por la cámara alta. `desplaza` simula un recorte."""
+    esq = CAM_ALTA(np.array([[0, 0, 8.0], [60, 0, 8.0], [60, 14, 8.0], [0, 14, 8.0]])) - desplaza
+    vert = [[CAM_ALTA(np.array([[x, y, 0.0]]))[0] - desplaza, CAM_ALTA(np.array([[x, y, 8.0]]))[0] - desplaza] for x, y in ((0, 0), (60, 0), (60, 14))]
+    return esq, np.array(vert)
+
+
+def test_tres_direcciones_de_una_caja_dan_el_eje_de_la_camara():
+    esq, vert = _caja_vista(); v1 = punto_de_fuga([[esq[0], esq[1]], [esq[3], esq[2]]]); v2 = punto_de_fuga([[esq[1], esq[2]], [esq[0], esq[3]]])
+    c, f = centro_optico(v1, v2, punto_de_fuga(vert)); assert np.abs(c - [2000, 1500]).max() < 0.5 and abs(f - 2600) < 1.0
+    assert foto_recortada(c, TAM)[0] is False
+
+
+def test_detecta_el_recorte_y_corrige_la_medida():
+    esq, vert = _caja_vista(desplaza=(300, 100)); tam = (2200, 2000)                                    # la misma foto, recortada y descentrada
+    mal = lado_por_charnela(esq, tam, 60.0, ruido_px=0.3); assert abs(mal["valor_m"] - 14.0) > 2.0 and "sin comprobar" in mal["recorte"]   # sin verticales: falla y avisa de que no se ha comprobado
+    bien = lado_por_charnela(esq, tam, 60.0, ruido_px=0.3, verticales=vert)
+    assert "recortada" in bien["recorte"] and "corregido" in bien["recorte"] and abs(bien["valor_m"] - 14.0) < 0.05 and bien["min"] <= 14.0 <= bien["max"]
+    esq, vert = _caja_vista(); ok = lado_por_charnela(esq, TAM, 60.0, ruido_px=0.3, verticales=vert); assert ok["recorte"] == "la foto no está recortada" and abs(ok["valor_m"] - 14.0) < 0.05

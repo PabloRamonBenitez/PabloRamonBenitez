@@ -201,12 +201,41 @@ if __name__ == "__main__":
 
 
 # ---------- de una cara a la contigua por la arista común (la charnela) ----------
-def proporcion_de_rectangulo(esquinas_px, tamano_imagen):
+def punto_de_fuga(segmentos):
+    """Punto donde se cortan varias rectas de la foto que en el edificio son paralelas. `segmentos`: [[[x0, y0], [x1, y1]], …], al menos dos.
+    Devuelve el punto (puede estar muy lejos si las rectas son casi paralelas también en la foto)."""
+    L = []
+    for a, b in segmentos:
+        l = np.cross([a[0], a[1], 1.0], [b[0], b[1], 1.0]); L.append(l / np.hypot(l[0], l[1]))
+    _, _, vt = np.linalg.svd(np.array(L)); v = vt[-1]
+    if abs(v[2]) < 1e-12: return np.array([v[0] * 1e12, v[1] * 1e12])
+    return v[:2] / v[2]
+
+
+def centro_optico(v1, v2, v3):
+    """El punto de la foto por donde pasaba el eje de la cámara: el ortocentro del triángulo de tres puntos de fuga de direcciones
+    perpendiculares entre sí (ancho, fondo y vertical de una caja). Devuelve (punto, focal en px)."""
+    v1, v2, v3 = (np.asarray(v, float) for v in (v1, v2, v3))
+    A = np.array([v2 - v3, v1 - v3]); b = np.array([(v2 - v3) @ v1, (v1 - v3) @ v2]); p = np.linalg.solve(A, b)        # alturas del triángulo
+    f2 = -((v1 - p) @ (v2 - p))
+    if f2 <= 0: raise ValueError("esas tres direcciones no pueden ser perpendiculares entre sí en una foto normal")
+    return p, float(np.sqrt(f2))
+
+
+def foto_recortada(centro, tamano_imagen, tolerancia=0.08):
+    """¿El eje de la cámara cae lejos del centro de la imagen? Si se aparta más de `tolerancia` × diagonal, la foto es un recorte
+    descentrado (o una toma con desplazamiento de óptica). Devuelve (sí/no, cuánto se aparta como fracción de la diagonal)."""
+    W, H = tamano_imagen; d = float(np.hypot(centro[0] - W / 2, centro[1] - H / 2) / np.hypot(W, H)); return d > tolerancia, round(d, 3)
+
+
+def proporcion_de_rectangulo(esquinas_px, tamano_imagen, centro=None):
     """Proporción lado1 / lado2 de un rectángulo visto en perspectiva, a partir de sus cuatro esquinas en la foto.
     Orden de las esquinas: A, B, C, D recorriendo el contorno; lado1 = AB (la arista conocida), lado2 = BC.
     Se apoya en que el rectángulo tiene ángulos rectos y en que la foto no está recortada ni deformada (el eje de la cámara pasa por el
-    centro de la imagen). Si la foto es un recorte, el resultado no vale: hay que decirlo al usarla. Devuelve (proporción, focal en px)."""
-    W, H = tamano_imagen; A, B, C, D = [np.array([p[0] - W / 2, p[1] - H / 2, 1.0]) for p in esquinas_px]
+    centro de la imagen). Si la foto es un recorte, el resultado no vale salvo que se dé el `centro` verdadero (ver centro_optico).
+    Devuelve (proporción, focal en px)."""
+    W, H = tamano_imagen; cx, cy = (W / 2, H / 2) if centro is None else centro      # `centro`: el eje de la cámara, si se ha podido calcular
+    A, B, C, D = [np.array([p[0] - cx, p[1] - cy, 1.0]) for p in esquinas_px]
     m1, m2, m3, m4 = A, B, D, C                                   # m1 —lado1→ m2 ; m1 —lado2→ m3 ; m4 opuesta a m1
     k2 = np.dot(np.cross(m1, m4), m3) / np.dot(np.cross(m2, m4), m3); k3 = np.dot(np.cross(m1, m4), m2) / np.dot(np.cross(m3, m4), m2)
     n2, n3 = k2 * m2 - m1, k3 * m3 - m1
@@ -218,12 +247,26 @@ def proporcion_de_rectangulo(esquinas_px, tamano_imagen):
     return float(np.sqrt(r2)), float(np.sqrt(f2))
 
 
-def lado_por_charnela(esquinas_px, tamano_imagen, largo_conocido_m, margen_largo_m=0.0, ruido_px=1.0, n=300, semilla=0):
-    """El otro lado de una cara rectangular, conocido el largo de la arista que comparte con una cara ya medida. Con su margen."""
-    r, f = proporcion_de_rectangulo(esquinas_px, tamano_imagen); P = np.asarray(esquinas_px, float); rng = np.random.default_rng(semilla); S = []
+def lado_por_charnela(esquinas_px, tamano_imagen, largo_conocido_m, margen_largo_m=0.0, ruido_px=1.0, n=300, semilla=0, verticales=None):
+    """El otro lado de una cara rectangular, conocido el largo de la arista que comparte con una cara ya medida. Con su margen.
+    `verticales`: dos o más aristas verticales de la caja señaladas en la foto ([[pie, cabeza], …]). Con ellas se calcula por dónde pasaba
+    el eje de la cámara: se sabe si la foto está recortada y, si lo está, se corrige. Sin ellas se supone que no lo está, y se dice."""
+    P = np.asarray(esquinas_px, float); rng = np.random.default_rng(semilla); info = dict(recorte="sin comprobar: faltan aristas verticales señaladas"); c0 = None
+    def centro_de(Q, Vs):
+        v1 = punto_de_fuga([[Q[0], Q[1]], [Q[3], Q[2]]]); v2 = punto_de_fuga([[Q[1], Q[2]], [Q[0], Q[3]]]); return centro_optico(v1, v2, punto_de_fuga(Vs))[0]
+    if verticales is not None and len(verticales) >= 2:
+        V = np.asarray(verticales, float)
+        try:
+            c0 = centro_de(P, V); rec, d = foto_recortada(c0, tamano_imagen)
+            info = dict(recorte="la foto está recortada o descentrada; se ha corregido" if rec else "la foto no está recortada", eje_de_camara_px=[round(float(c0[0]), 1), round(float(c0[1]), 1)], apartado_del_centro=d)
+        except (ValueError, np.linalg.LinAlgError): info = dict(recorte="no se ha podido comprobar: las aristas señaladas no dan tres direcciones perpendiculares"); c0 = None
+    r, f = proporcion_de_rectangulo(P, tamano_imagen, c0); S = []
     for _ in range(n):
-        try: rk, _ = proporcion_de_rectangulo(P + rng.normal(0, ruido_px, P.shape), tamano_imagen)
-        except ValueError: continue
+        Q = P + rng.normal(0, ruido_px, P.shape)
+        try:
+            ck = centro_de(Q, V + rng.normal(0, ruido_px, V.shape)) if c0 is not None else None
+            rk, _ = proporcion_de_rectangulo(Q, tamano_imagen, ck)
+        except (ValueError, np.linalg.LinAlgError): continue
         S.append((largo_conocido_m + rng.uniform(-1, 1) * margen_largo_m) / rk)
     if len(S) < n / 2: raise ValueError("con ese error al señalar, la mitad de las veces las esquinas no dan un rectángulo: la foto no sirve para esto")
-    return dict(valor_m=float(largo_conocido_m / r), min=float(np.percentile(S, 2.5)), max=float(np.percentile(S, 97.5)), focal_px=f)
+    return dict(valor_m=float(largo_conocido_m / r), min=float(np.percentile(S, 2.5)), max=float(np.percentile(S, 97.5)), focal_px=f, **info)

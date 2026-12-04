@@ -143,6 +143,32 @@
    "fuentes": 0,
    "discordantes": [],
    "motivo": "ninguna fuente la mide"
+  },
+  {
+   "cota": "C12",
+   "nombre": "Radio de la plataforma circular de las salas",
+   "valor_modelo": 22.6,
+   "unidad": "m",
+   "tolerancia": 0.6,
+   "min": 22.025,
+   "max": 23.225,
+   "fuentes": 1,
+   "discordantes": [],
+   "estado": "abierta",
+   "motivo": "una sola fuente"
+  },
+  {
+   "cota": "C13",
+   "nombre": "Altura de la plataforma sobre la plaza",
+   "valor_modelo": 0.45,
+   "unidad": "m",
+   "tolerancia": 0.3,
+   "min": -0.4499999999999999,
+   "max": 1.3499999999999999,
+   "estado": "supuesta",
+   "fuentes": 0,
+   "discordantes": [],
+   "motivo": "ninguna fuente la mide"
   }
  ]
 }

@@ -6,7 +6,6 @@ import os, re, sys, json, hashlib, glob, time
 from . import http, geo
 from .modelos import Candidata
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "buscador"))
 API_C = "https://commons.wikimedia.org/w/api.php"
 KEYS = dict(serpapi=os.environ.get("SERPAPI_KEY"), brave=os.environ.get("BRAVE_API_KEY"), europeana=os.environ.get("EUROPEANA_KEY"))
 # Presupuesto de búsquedas de pago por edificio (plan gratuito de SerpAPI: 250/mes). La caché HTTP hace que repetir no gaste.
@@ -75,9 +74,9 @@ def commons_geosearch(lat, lon, radius=250, n=300):
     return _commons_info([x["title"] for x in ((d or {}).get("query") or {}).get("geosearch", [])], f"geosearch {radius} m")
 
 
-# ------------------------------------------------------------------ PastVu, Flickr público, artículos (reutiliza producto/buscador/fuentes.py)
+# ------------------------------------------------------------------ PastVu, Flickr público, artículos (reutiliza producto/curador/fuentes.py)
 def pastvu(lat, lon, n=100):
-    import fuentes as F
+    from . import fuentes as F
     out = []
     for c in F.pastvu(lat, lon, n):
         out.append(Candidata(id=_id(c["url_imagen"]), source="pastvu", source_url=c["pagina"], image_url=c["url_imagen"], thumb_url=c["url_miniatura"],
@@ -87,7 +86,7 @@ def pastvu(lat, lon, n=100):
 
 
 def flickr_public(names, city):
-    import fuentes as F
+    from . import fuentes as F
     out, tags = [], set()
     for nm in names:
         w = [t.lower() for t in re.findall(r"\w{4,}", nm) if t.lower() not in F.GENERICAS][:2]
@@ -101,7 +100,7 @@ def flickr_public(names, city):
 
 
 def articles(qid, names):
-    import fuentes as F
+    from . import fuentes as F
     try: seeds = F.enlaces_wikipedia(qid)
     except Exception: return []
     claves = [F.normaliza(n).strip() for n in names if len(n) >= 5]

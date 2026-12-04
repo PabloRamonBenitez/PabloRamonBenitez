@@ -1,0 +1,138 @@
+{
+ "formato": 1,
+ "evidencias": [
+  {
+   "id": "ortofoto",
+   "tipo": "satelite",
+   "fuente": "Esri World Imagery, zoom 19, 0,1903 m/px",
+   "fecha": null,
+   "en_bruto": {
+    "sala_sur_x": [
+     447,
+     550
+    ],
+    "sala_sur_y": [
+     700,
+     805
+    ],
+    "centro_sala_norte": [
+     536,
+     616
+    ],
+    "centro_sala_sur": [
+     498,
+     752
+    ],
+    "plaza_x": [
+     349,
+     759
+    ],
+    "plaza_y": [
+     527,
+     917
+    ],
+    "m_px": 0.1903,
+    "origen_modelo_px": [
+     498,
+     752
+    ]
+   }
+  },
+  {
+   "id": "F6aa35d",
+   "tipo": "foto",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Київський_крематорій_1.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)",
+   "fecha": "2022",
+   "en_bruto": {
+    "concha_x": [
+     140,
+     822
+    ],
+    "suelo_y": 605,
+    "coronacion_y": 215
+   }
+  },
+  {
+   "id": "Fa37b6c",
+   "tipo": "foto",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_03.jpg (Kiyanka, CC BY-SA 4.0, 2013)",
+   "fecha": "2013",
+   "en_bruto": {
+    "personas_y": [
+     455.6,
+     481.9
+    ],
+    "arco_exterior_y": [
+     184,
+     460
+    ],
+    "arco_exterior_x": [
+     335,
+     687
+    ],
+    "porton_x": [
+     445,
+     545
+    ],
+    "porton_y": [
+     350,
+     460
+    ],
+    "marco_x": [
+     365,
+     642
+    ],
+    "escala": "persona_adulta"
+   }
+  },
+  {
+   "id": "F0c6c71",
+   "tipo": "foto",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_01.jpg (Kiyanka, CC BY-SA 4.0, 2013)",
+   "fecha": "2013",
+   "en_bruto": {
+    "base_y": 663,
+    "coronacion_delante_y": 185,
+    "coronacion_detras_y": 285
+   }
+  },
+  {
+   "id": "F33f8f2",
+   "tipo": "foto",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Київський_крематорій_5.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)",
+   "fecha": "2022",
+   "en_bruto": {
+    "puerta_y": [
+     528,
+     592
+    ],
+    "coronacion_sobre_pie_puerta_px": 282
+   }
+  },
+  {
+   "id": "wikipedia_uk",
+   "tipo": "documento",
+   "fuente": "https://uk.wikipedia.org/wiki/Київський_крематорій",
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "istpravda",
+   "tipo": "documento",
+   "fuente": "istpravda.com.ua (Muro de la Memoria)",
+   "fecha": null,
+   "en_bruto": null
+  },
+  {
+   "id": "prozorro_2026",
+   "tipo": "documento",
+   "fuente": "https://prozorro.gov.ua/tender/UA-2026-11-12-007018-a (pliego de diseño)",
+   "fecha": "2026-11",
+   "en_bruto": {
+    "superficie_salas_m2": 444.2,
+    "plantas": 1,
+    "parcela_ha": 0.419
+   }
+  }
+ ]
+}

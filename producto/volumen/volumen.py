@@ -25,7 +25,7 @@ if __name__ == "__main__":
     tags = json.load(open(os.path.join(AQUI, "osm_salut_nominatim.json")))[0]["extratags"]
     niveles = int(tags.get("building:levels", 1)); h = niveles * 3.1
     vol = extruye(P["osm_encajado_xy"], 0, h); A = a_trimesh(vol); A.export(os.path.join(AQUI, "salut_LOD1_osm.stl"))
-    D = np.load(os.path.join(AQUI, "..", "sintetico", "modelo_salut.npz")); B = trimesh.Trimesh(D["v"], D["f"], process=False)
+    D = np.load(os.path.join(AQUI, "modelo_salut.npz")); B = trimesh.Trimesh(D["v"], D["f"], process=False)
     i, va, vb = iou3d(A, B)
     r = dict(fuente_planta="OSM (Nominatim), encajada al modelo", altura_m=h, altura_fuente=f"OSM building:levels={niveles} × 3,1 m (SUPUESTO)",
              iou_3d=round(i, 3), volumen_auto_m3=round(va), volumen_verificado_m3=round(vb))

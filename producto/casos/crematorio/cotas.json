@@ -1,0 +1,135 @@
+{
+ "formato": 1,
+ "cotas": [
+  {
+   "id": "C01",
+   "n": 1,
+   "parte": "Salas",
+   "nombre": "Ancho de la cubierta de la sala sur, vista desde arriba",
+   "valor": 19.79,
+   "unidad": "m",
+   "tolerancia": 0.6,
+   "nota": "las dos lecturas son de la misma ortofoto: una sola referencia"
+  },
+  {
+   "id": "C02",
+   "n": 2,
+   "parte": "Salas",
+   "nombre": "Distancia entre las dos salas",
+   "valor": 26.87,
+   "unidad": "m",
+   "tolerancia": 1.0,
+   "nota": ""
+  },
+  {
+   "id": "C03",
+   "n": 3,
+   "parte": "Plaza",
+   "nombre": "Diámetro de la plaza",
+   "valor": 76.1,
+   "unidad": "m",
+   "tolerancia": 2.0,
+   "nota": "E–O 78,0 y N–S 74,2: no es un círculo perfecto, se toma la media"
+  },
+  {
+   "id": "C04",
+   "n": 4,
+   "parte": "Salas",
+   "nombre": "Alto de la fachada de la sala",
+   "valor": 17.8,
+   "unidad": "m",
+   "tolerancia": 1.5,
+   "nota": "01/12, segunda corrección: base en el pie de la fachada (y 460 px), no en el suelo de delante. Escala: dos personas junto al portón (26,3 px = 1,70 m); están unos metros por delante de la fachada, así que las medidas pueden quedar algo cortas"
+  },
+  {
+   "id": "C07",
+   "n": 5,
+   "parte": "Salas",
+   "nombre": "Ancho de la fachada de la sala",
+   "valor": 22.8,
+   "unidad": "m",
+   "tolerancia": 2.0,
+   "nota": "antes 32,4: incluía las aletas laterales. Misma foto y escala que la cota 4"
+  },
+  {
+   "id": "C08",
+   "n": 6,
+   "parte": "Salas",
+   "nombre": "Alto del portón",
+   "valor": 7.1,
+   "unidad": "m",
+   "tolerancia": 0.7,
+   "nota": ""
+  },
+  {
+   "id": "C09",
+   "n": 7,
+   "parte": "Salas",
+   "nombre": "Ancho del portón",
+   "valor": 6.5,
+   "unidad": "m",
+   "tolerancia": 0.7,
+   "nota": ""
+  },
+  {
+   "id": "C10",
+   "n": 8,
+   "parte": "Salas",
+   "nombre": "Ancho del marco del portón",
+   "valor": 17.9,
+   "unidad": "m",
+   "tolerancia": 1.5,
+   "nota": ""
+  },
+  {
+   "id": "C11",
+   "n": 9,
+   "parte": "Salas",
+   "nombre": "Cuánto baja la sala hacia atrás",
+   "valor": 0.8,
+   "unidad": "cociente",
+   "tolerancia": 0.1,
+   "nota": "de perfil; sin corregir el escorzo"
+  },
+  {
+   "id": "C05",
+   "n": 10,
+   "parte": "Entorno",
+   "nombre": "Largo del Muro de la Memoria",
+   "valor": 213.0,
+   "unidad": "m",
+   "tolerancia": 1.0,
+   "nota": "no está en el volumen"
+  },
+  {
+   "id": "C06",
+   "n": 11,
+   "parte": "Plaza",
+   "nombre": "Altura del podio",
+   "valor": 1.0,
+   "unidad": "m",
+   "tolerancia": 0.5,
+   "nota": "SUPUESTO: ninguna fuente la da"
+  },
+  {
+   "id": "C12",
+   "n": 12,
+   "parte": "Plataforma",
+   "nombre": "Radio de la plataforma circular de las salas",
+   "valor": 22.6,
+   "unidad": "m",
+   "tolerancia": 0.6,
+   "nota": "leído por el inventario automático de la vista de satélite (proceso/inventario_planta.py): anillo exterior de la familia principal"
+  },
+  {
+   "id": "C13",
+   "n": 13,
+   "parte": "Plataforma",
+   "nombre": "Altura de la plataforma sobre la plaza",
+   "valor": 0.45,
+   "unidad": "m",
+   "tolerancia": 0.3,
+   "nota": "SUPUESTO: tres escalones de 15 cm"
+  }
+ ]
+}

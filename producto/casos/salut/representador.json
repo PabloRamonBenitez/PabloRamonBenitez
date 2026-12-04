@@ -1,0 +1,289 @@
+{
+ "solo base": {
+  "iou": 0.352,
+  "vol": 11375,
+  "vol_ver": 31554,
+  "piezas": [
+   {
+    "id": "base",
+    "tipo": "prisma",
+    "z0": 0.0,
+    "z1": 7.2,
+    "vertices": 109
+   }
+  ]
+ },
+ "base + torre (expediente)": {
+  "iou": 0.775,
+  "vol": 32066,
+  "vol_ver": 31370,
+  "piezas": [
+   {
+    "id": "base",
+    "tipo": "prisma",
+    "z0": 0.0,
+    "z1": 7.2,
+    "vertices": 109
+   },
+   {
+    "id": "columna",
+    "tipo": "cilindro",
+    "z0": 0.0,
+    "z1": 9.2,
+    "r": 3.25,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "cuello",
+    "tipo": "cilindro",
+    "z0": 9.2,
+    "z1": 14.51,
+    "r": 8.6,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "barril",
+    "tipo": "cilindro",
+    "z0": 14.51,
+    "z1": 33.11,
+    "r": 15.488260454551545,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "tambor",
+    "tipo": "cilindro",
+    "z0": 33.11,
+    "z1": 38.75,
+    "r": 13.55,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "banda",
+    "tipo": "cilindro",
+    "z0": 38.75,
+    "z1": 41.31,
+    "r": 9.7,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "visera",
+    "tipo": "cilindro",
+    "z0": 41.31,
+    "z1": 43.2,
+    "r": 12.23,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "remate",
+    "tipo": "cilindro",
+    "z0": 43.2,
+    "z1": 50.830000000000005,
+    "r": 5.1,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   }
+  ]
+ },
+ "base + torre con 5 plantas en el barril": {
+  "iou": 0.747,
+  "vol": 29798,
+  "vol_ver": 31365,
+  "piezas": [
+   {
+    "id": "base",
+    "tipo": "prisma",
+    "z0": 0.0,
+    "z1": 7.2,
+    "vertices": 109
+   },
+   {
+    "id": "columna",
+    "tipo": "cilindro",
+    "z0": 0.0,
+    "z1": 9.2,
+    "r": 3.25,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "cuello",
+    "tipo": "cilindro",
+    "z0": 9.2,
+    "z1": 14.51,
+    "r": 8.6,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "barril",
+    "tipo": "cilindro",
+    "z0": 14.51,
+    "z1": 30.009999999999998,
+    "r": 15.488260454551545,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "tambor",
+    "tipo": "cilindro",
+    "z0": 30.009999999999998,
+    "z1": 35.64999999999999,
+    "r": 13.55,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "banda",
+    "tipo": "cilindro",
+    "z0": 35.64999999999999,
+    "z1": 38.209999999999994,
+    "r": 9.7,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "visera",
+    "tipo": "cilindro",
+    "z0": 38.209999999999994,
+    "z1": 40.099999999999994,
+    "r": 12.23,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "remate",
+    "tipo": "cilindro",
+    "z0": 40.099999999999994,
+    "z1": 47.73,
+    "r": 5.1,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   }
+  ]
+ },
+ "base + torre con 7 plantas en el barril": {
+  "iou": 0.74,
+  "vol": 34334,
+  "vol_ver": 31496,
+  "piezas": [
+   {
+    "id": "base",
+    "tipo": "prisma",
+    "z0": 0.0,
+    "z1": 7.2,
+    "vertices": 109
+   },
+   {
+    "id": "columna",
+    "tipo": "cilindro",
+    "z0": 0.0,
+    "z1": 9.2,
+    "r": 3.25,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "cuello",
+    "tipo": "cilindro",
+    "z0": 9.2,
+    "z1": 14.51,
+    "r": 8.6,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "barril",
+    "tipo": "cilindro",
+    "z0": 14.51,
+    "z1": 36.21,
+    "r": 15.488260454551545,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "tambor",
+    "tipo": "cilindro",
+    "z0": 36.21,
+    "z1": 41.849999999999994,
+    "r": 13.55,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "banda",
+    "tipo": "cilindro",
+    "z0": 41.849999999999994,
+    "z1": 44.41,
+    "r": 9.7,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "visera",
+    "tipo": "cilindro",
+    "z0": 44.41,
+    "z1": 46.3,
+    "r": 12.23,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   },
+   {
+    "id": "remate",
+    "tipo": "cilindro",
+    "z0": 46.3,
+    "z1": 53.93,
+    "r": 5.1,
+    "centro": [
+     7.95,
+     12.16
+    ]
+   }
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 # Dosier automático: Hotel Salut Kyiv
 
-Generado por `producto/buscador/documentos.py` solo con el nombre. Wikidata Q4406243, país ua, dirección «вулиця Івана Мазепи 11-Б».
+Generado por `producto/curador/documentos.py` solo con el nombre. Wikidata Q4406243, país ua, dirección «вулиця Івана Мазепи 11-Б».
 
 ## Medidas en textos (Wikipedia, todos los idiomas)
 | Valor | Contexto | Fuente |

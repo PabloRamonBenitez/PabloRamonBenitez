@@ -1,0 +1,383 @@
+{
+ "edificio": "Nakagin Capsule Tower",
+ "wikidata": "Q1633586",
+ "idiomas": [
+  "ja",
+  "en"
+ ],
+ "nombres": {
+  "ja": [
+   "中銀カプセルタワービル",
+   "中銀カプセルタワー"
+  ],
+  "en": [
+   "Nakagin Capsule Tower",
+   "Nakagin Capsule Tower Building",
+   "Nakagin Kapuseru Tawā"
+  ]
+ },
+ "candidatas": 872,
+ "con_miniatura": 600,
+ "utiles_ordenadas": 305,
+ "por_fuente": {
+  "pastvu": 3,
+  "commons": 259,
+  "articulo": 2,
+  "flickr": 41
+ },
+ "por_triaje": {
+  "fachada": 98,
+  "maqueta_render": 22,
+  "detalle": 102,
+  "aerea": 83
+ },
+ "tipo_info_top40": {
+  "archivo_bn": 3,
+  "lateral_trasera": 8,
+  "maqueta": 5,
+  "aerea": 1,
+  "cenital": 2,
+  "frontal_calle": 8,
+  "obra": 9,
+  "plano_dibujo": 2,
+  "detalle": 1,
+  "interior": 1
+ },
+ "tipo_info_pertinentes": {
+  "archivo_bn": 8,
+  "lateral_trasera": 49,
+  "maqueta": 8,
+  "aerea": 2,
+  "cenital": 2,
+  "frontal_calle": 82,
+  "obra": 37,
+  "plano_dibujo": 5,
+  "detalle": 79,
+  "interior": 33
+ },
+ "vistas": {
+  "grupos_total": 57,
+  "pertinentes": 305,
+  "grupos_en_top": 33,
+  "pertinentes_en_top": 40,
+  "max_por_grupo_en_top": 2
+ },
+ "por_pertinencia": {
+  "1.0": 305
+ },
+ "por_idioma_rendimiento": {
+  "ja": [
+   0,
+   3
+  ],
+  "en": [
+   0,
+   6
+  ]
+ },
+ "top20": [
+  {
+   "puntos": 0.3814,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Nakagin Capsule Tower",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1980,
+   "sector": 4,
+   "pagina": "https://pastvu.com/p/2639294",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.36,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Tokyo Nakagin capsule tower 2019-04 fasade.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2019,
+   "sector": 6,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tokyo_Nakagin_capsule_tower_2019-04_fasade.jpg",
+   "licencia": "CC0"
+  },
+  {
+   "puntos": 0.324,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "File:Nakagin Capsule Tower (51473125282).jpg",
+   "fuente": "commons",
+   "triaje": "maqueta_render",
+   "anio": 2021,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin_Capsule_Tower_(51473125282).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.324,
+   "pertinencia": 1.0,
+   "tipo_info": "aerea",
+   "titulo": "File:Nakagin Capsule Tower (51473994218).jpg",
+   "fuente": "commons",
+   "triaje": "detalle",
+   "anio": 2021,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin_Capsule_Tower_(51473994218).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.324,
+   "pertinencia": 1.0,
+   "tipo_info": "cenital",
+   "titulo": "File:Nakagin-Capsule-Tower-Building 2021-12-26 23.jpg",
+   "fuente": "commons",
+   "triaje": "detalle",
+   "anio": 2021,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin-Capsule-Tower-Building_2021-12-26_23.jpg",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "puntos": 0.2937,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Nakagin Capsule Tower 01.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2004,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin_Capsule_Tower_01.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.2916,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:Augmented Reality of Nakagin Capsule Tower.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2022,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Augmented_Reality_of_Nakagin_Capsule_Tower.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2916,
+   "pertinencia": 1.0,
+   "tipo_info": "plano_dibujo",
+   "titulo": "File:Nakagin capsule arrangement (03F) rA.svg",
+   "fuente": "commons",
+   "triaje": "maqueta_render",
+   "anio": 2023,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin_capsule_arrangement_(03F)_rA.svg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2484,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Nakagin Capsule Tower (51473114337).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2021,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin_Capsule_Tower_(51473114337).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.2208,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:銀座郵便局.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2022,
+   "sector": 3,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%E9%8A%80%E5%BA%A7%E9%83%B5%E4%BE%BF%E5%B1%80.jpg",
+   "licencia": "CC0"
+  },
+  {
+   "puntos": 0.1895,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Nakajin Capsule Tower 2012 side view (8203637793).jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2012,
+   "sector": 7,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakajin_Capsule_Tower_2012_side_view_(8203637793).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.1879,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "File:Nakagin-Capsule-Tower-Building 2021-12-26 21.jpg",
+   "fuente": "commons",
+   "triaje": "maqueta_render",
+   "anio": 2021,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin-Capsule-Tower-Building_2021-12-26_21.jpg",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "puntos": 0.1691,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:Nakagin Capsule Tower (51473215617).jpg",
+   "fuente": "commons",
+   "triaje": "maqueta_render",
+   "anio": 2021,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin_Capsule_Tower_(51473215617).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.1685,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:P4290364 (26109851504).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2016,
+   "sector": 0,
+   "pagina": "https://commons.wikimedia.org/wiki/File:P4290364_(26109851504).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.162,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Nakagin Capsule Tower (51474233288).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2021,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin_Capsule_Tower_(51474233288).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.162,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "File:Nakagin Capsule Tower (51472951142).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2021,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin_Capsule_Tower_(51472951142).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.1539,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "File:Nakagin-capsule-tower21 (3767720856).jpg",
+   "fuente": "commons",
+   "triaje": "detalle",
+   "anio": 2009,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin-capsule-tower21_(3767720856).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.1407,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Headquarters of Shochiku Kinema Company",
+   "fuente": "pastvu",
+   "triaje": "detalle",
+   "anio": 1973,
+   "sector": 1,
+   "pagina": "https://pastvu.com/p/1339744",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.1385,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:Nakagin Capsule Tower (51474467604).jpg",
+   "fuente": "commons",
+   "triaje": "detalle",
+   "anio": 2021,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin_Capsule_Tower_(51474467604).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.1306,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "File:Nakagin-capsule-tower11 (3766914913).jpg",
+   "fuente": "commons",
+   "triaje": "maqueta_render",
+   "anio": 2009,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nakagin-capsule-tower11_(3766914913).jpg",
+   "licencia": "CC BY 2.0"
+  }
+ ],
+ "dudosas_aparte": 66,
+ "umbral_dino": 0.587,
+ "por_verificar": [],
+ "revision_manual": [],
+ "resultados_por_fuente_brutos": {
+  "pastvu": 30,
+  "commons_categoria «Nakagin Capsule Tower»": 358,
+  "commons_cerca 400 m": 200,
+  "flickr 中銀カプセルタワービル,東京都": 16,
+  "flickr 中銀カプセルタワービル,tokyo": 20,
+  "flickr 中銀カプセルタワー,東京都": 2,
+  "flickr 中銀カプセルタワー,tokyo": 20,
+  "flickr nakagincapsule,東京都": 0,
+  "flickr nakagincapsule,tokyo": 20,
+  "flickr nakaginkapuserutawā,東京都": 0,
+  "flickr nakaginkapuserutawā,tokyo": 9,
+  "articulos": 308,
+  "commons_busca": 352,
+  "openverse": 0
+ },
+ "web": {
+  "brutos": 0,
+  "relevantes": 0
+ },
+ "hosts_bloqueados": {
+  "api.openverse.org": "429, retry-after 155 s ({\"detail\":\"Request was throttled. Expected available in 155 seconds.\"})",
+  "upload.wikimedia.org": "429, retry-after 600 s (<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Wikimedia Error</title>\n<style>\n* { m)"
+ },
+ "fallos": {
+  "archrecord.construction.com": 1,
+  "britannica.com": 1,
+  "heroeswiki.com": 1,
+  "hg.hu": 1,
+  "id.loc.gov": 2,
+  "lccn.loc.gov": 1,
+  "pingmag.jp": 1,
+  "www.asahi.com": 1,
+  "www.idref.fr": 1,
+  "www.inhabitat.com": 1,
+  "www.kisho.co.jp": 3,
+  "www.metalocus.es": 1,
+  "www.movie-locations.com": 1,
+  "www.nikkeibp.co.jp": 1,
+  "www.nytimes.com": 2,
+  "www.tankonyvtar.hu": 1,
+  "www.treehugger.com": 1,
+  "api.openverse.org": 6,
+  "upload.wikimedia.org": 4
+ },
+ "sectores": {
+  "4": 7,
+  "6": 15,
+  "null": 243,
+  "3": 7,
+  "7": 16,
+  "0": 3,
+  "1": 7,
+  "5": 5,
+  "2": 2
+ },
+ "por_idioma_utiles": {
+  "-": 305
+ }
+}

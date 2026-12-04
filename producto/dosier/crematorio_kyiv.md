@@ -31,7 +31,7 @@ Búsqueda «Київський крематорій» en Prozorro: 250 licitacio
 - Un aficionado modeló el edificio en 3D solo con fotos «porque no había planos» — Vimania **(1 fuente)**.
 
 ## 3. Fotos
-Agente buscador (`producto/buscador/RESULTADOS.md`): 323 candidatas (Flickr 179, Commons 114, PastVu 30); unas 30 de las 40 primeras son del edificio. Faltan clasificar por vista.
+Agente buscador (`producto/experimentos/buscador_anterior/RESULTADOS.md`): 323 candidatas (Flickr 179, Commons 114, PastVu 30); unas 30 de las 40 primeras son del edificio. Faltan clasificar por vista.
 
 ## 4. Lo que falta
 - **Planos**: no están publicados en abierto. Están en el proyecto de restauración (Європроектбудсервіс, 2024; corrección 2026) y en el levantamiento de 2018: se pueden pedir al crematorio (КП «Київський крематорій») o al Departamento de Patrimonio Cultural de la KMDA (petición de información pública).

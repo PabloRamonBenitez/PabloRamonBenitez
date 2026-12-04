@@ -1,4 +1,4 @@
-"""Ajuste fino mixto: parte de modelos/segformer_b0_cmp (CMP) y añade el sintético del Salut (producto/sintetico/generar.py).
+"""Ajuste fino mixto: parte de modelos/segformer_b0_cmp (CMP) y añade el sintético del Salut (producto/experimentos/sintetico/generar.py).
 Cada época: todo CMP-train + SYN_POR_EPOCA vistas sintéticas aleatorias (con aumentos para acortar el salto sintético→real).
 Selección por validación (CMP-val + sintético-val); las fotos reales del Salut NO se usan para entrenar ni para elegir.
 Uso: python entrenar_sintetico.py DIR_SINTETICO [épocas]. Reanuda desde ckpt_syn/last.pt."""

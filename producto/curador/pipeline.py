@@ -21,9 +21,39 @@ def _cargar(salida):
     d = json.load(open(p)); return d["fase"], Edificio(**d["building"]), [Candidata(**c) for c in d["candidates"]]
 
 
+def verificar_identidad(cands, b, salida):
+    """Fase 3.4 sin GPU: solo entra lo que encaja geométricamente (SIFT + RANSAC) con la raíz (P18 / manual_inbox) o con algo ya verificado."""
+    from . import verificacion as V
+    raices = [c.id for c in cands if c.query == "wikidata:P18" or c.source.startswith("manual_inbox")]
+    if not raices:
+        _log(salida, "   AVISO: sin raíz (ni P18 ni manual_inbox): no se puede verificar la identidad; NO se selecciona nada"); 
+        for c in cands:
+            if not c.auxiliary: c.rejected = c.rejected or "sin raíz para verificar identidad"
+        return
+    vivos = [c for c in cands if c.local_path and not c.auxiliary and (not c.rejected or c.rejected.startswith(("no parece", "interior", "detalle")))]
+    for c in vivos:
+        if c.rejected and c.rejected.startswith(("no parece", "interior", "detalle")): c.rejected = None      # la geometría decide, no el parecido
+    res = V.verificar([c for c in vivos], raices)
+    n = 0
+    for c in vivos:
+        ok, ev = res.get(c.id, (False, None))
+        if ok: c.is_target = 1.0; n += 1
+        else: c.rejected = c.rejected or "dudosa: sin encaje geométrico con fotos verificadas"
+    _log(salida, f"   verificación geométrica: {n} de {len(vivos)} encajan con la raíz ({len(raices)} raíces)")
+
+
 def curar(nombre, ciudad, salida, epoca=None, max_iter=3, objetivo=(30, 50)):
     os.makedirs(salida, exist_ok=True); st = _cargar(salida)
-    if st: fase, b, cands = st; _log(salida, f"reanudo desde la fase «{fase}» con {len(cands)} candidatas")
+    if st:
+        fase, b, cands = st; _log(salida, f"reanudo desde la fase «{fase}» con {len(cands)} candidatas")
+        if fase.startswith("hueco") or fase in ("filtrado", "seleccionado"): fase = "recogido"     # se refiltra todo con las reglas actuales
+        for c in cands:
+            c.rejected = None if not (c.rejected or "").startswith(("descarga", "imagen ilegible")) else c.rejected; c.selected = False
+        if not b.p18 and b.wikidata_id:
+            e = G._wd(b.wikidata_id); b.p18 = [v for v in G._claims(e, "P18") if isinstance(v, str)]
+        if b.p18 and not any(c.query == "wikidata:P18" for c in cands):
+            raiz = C._commons_info(["File:" + f for f in b.p18], "wikidata:P18"); cands = raiz + cands
+            _log(salida, f"   raíz P18 añadida: {b.p18}" if raiz else f"   AVISO: la raíz P18 {b.p18} no se pudo descargar ({http.FALLOS[-1:]}); sin raíz no hay verificación")
     else:
         fase = "inicio"; b = G.resolve(nombre, ciudad, epoca)
         _log(salida, f"[1] {b.name} → {b.wikidata_id}, {b.country}, régimen {b.regime}, estado {b.building_status}, idiomas {b.languages}, radio {b.radius_m:.0f} m, calles en {len(b.streets_by_sector)} sectores")
@@ -32,6 +62,7 @@ def curar(nombre, ciudad, salida, epoca=None, max_iter=3, objetivo=(30, 50)):
     nombres = G.all_names(b)
     if fase == "inicio":
         lotes = []
+        if b.p18: lotes.append(("wikidata P18 (raíz)", lambda: C._commons_info(["File:" + f for f in b.p18], "wikidata:P18")))
         if b.commons_category: lotes.append(("commons categoría", lambda: C.commons_category(b.commons_category)))
         if b.regime != "C_archival_demolished": lotes.append(("commons alrededores", lambda: C.commons_geosearch(b.centroid_lat, b.centroid_lon, 250)))
         if b.country in G.EXURSS or b.country == "ru": lotes.append(("pastvu", lambda: C.pastvu(b.centroid_lat, b.centroid_lon)))
@@ -58,7 +89,9 @@ def curar(nombre, ciudad, salida, epoca=None, max_iter=3, objetivo=(30, 50)):
         cands += nuevas; _log(salida, f"[2.7] búsqueda inversa sobre {len(semillas)} fotos: {len(nuevas)} candidatas nuevas"); _guardar(salida, b, cands, fase)
     for it in range(max_iter):
         if fase in ("recogido", f"hueco{it}"):
-            Fi.descargar(cands, os.path.join(salida, "_trabajo")); Fi.prefiltro(cands); Fi.clasificar(cands, b); Fi.vpr_dedup(cands); S.acimutes(cands, b)
+            Fi.descargar(cands, os.path.join(salida, "_trabajo")); Fi.prefiltro(cands); Fi.clasificar(cands, b)
+            verificar_identidad(cands, b, salida)
+            Fi.vpr_dedup(cands); S.acimutes(cands, b)
             elegidos = S.seleccionar([c for c in cands], objetivo); cob = S.cobertura(elegidos, b, objetivo)
             _log(salida, f"[3/4] ronda {it}: {sum(1 for c in cands if not c.rejected)} válidas de {len(cands)}; seleccionadas {len(elegidos)}; sectores {cob['azimuth_bins_covered']}; bandas {cob['elevation_bands']}; estado {cob['completeness_status']}")
             fase = "filtrado"

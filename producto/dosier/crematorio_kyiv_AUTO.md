@@ -1,6 +1,6 @@
 # Dosier automático: Kyiv Crematorium
 
-Generado por `producto/buscador/documentos.py` solo con el nombre. Wikidata Q16663299, país ua, dirección «Байкова вулиця 16».
+Generado por `producto/curador/documentos.py` solo con el nombre. Wikidata Q16663299, país ua, dirección «Байкова вулиця 16».
 
 ## Medidas en textos (Wikipedia, todos los idiomas)
 | Valor | Contexto | Fuente |

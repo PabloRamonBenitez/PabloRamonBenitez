@@ -44,7 +44,8 @@ def _m(pieza, var, val, fuente, metodo): return dict(id=f"{pieza}.{var}.{fuente}
 
 def test_lo_abatido_entra_en_el_tablero_y_cierra_con_otra_fuente():
     M = []
-    for var, val in dict(x=0, W=60, z=0, zt=8).items(): M += [_m("bloque", var, val, "plano", "cota_escrita"), _m("bloque", var, val, "satelite", "escala_de_teselas")]
+    for var, val in dict(x=0, W=60, y=0, z=0, zt=8).items(): M += [_m("bloque", var, val, "plano", "cota_escrita"), _m("bloque", var, val, "satelite", "escala_de_teselas")]
+    M.append(_m("torre", "y", 0.0, "planta_antigua", "cota_escrita"))                                   # se sabe que la torre está en el plano de la fachada
     T = dict(formato=1, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="torre", nombre="Torre", forma="prisma")], medidas=M, reglas=[])
     E = resolver(T).informe(); assert esquinas_de_cara(E["variables"], "torre", "frente") is None                # la torre aún no sirve de referencia
     marcas = [dict(pieza="torre", que="izquierda", px=_px([[10, 20]])[0].tolist()), dict(pieza="torre", que="derecha", px=_px([[30, 20]])[0].tolist()),
@@ -128,3 +129,16 @@ def test_si_no_es_un_rectangulo_o_la_foto_esta_recortada_no_da_un_numero_falso_s
     import pytest
     with pytest.raises(ValueError): proporcion_de_rectangulo([[109, 107], [301, 124], [292, 216], [78, 245]], (400, 300))      # este no puede ser un rectángulo
     # OJO: muchos cuadriláteros que no son rectángulos pasan sin error. Esta operación no demuestra que la cara sea rectangular: lo supone.
+
+
+def test_no_mide_por_abatimiento_lo_que_no_esta_en_el_plano():
+    M = []
+    for var, val in dict(x=0, W=60, y=0, z=0, zt=8).items(): M += [_m("bloque", var, val, "plano", "cota_escrita"), _m("bloque", var, val, "satelite", "escala_de_teselas")]
+    P = [dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="torre", nombre="Torre", forma="prisma"), dict(id="disco", nombre="Disco", forma="revolucion")]
+    marcas = [dict(pieza="torre", que="arriba", px=_px([[20, 48]])[0].tolist()), dict(pieza="disco", que="arriba", px=_px([[45, 20]])[0].tolist())]
+    f = {p["id"]: p["forma"] for p in P}
+    def medir(extra):
+        T = dict(formato=1, piezas=P, medidas=M + extra, reglas=[]); return medidas_para_el_tablero(resolver(T).informe(), "foto", "bloque", "frente", _px(REF_M).tolist(), marcas, formas=f)
+    N, nota = medir([]); assert [m["pieza"] for m in N] == ["torre"] and N[0].get("supuesto") and "disco" in nota           # no se sabe el fondo de la torre: supuesto; el disco, fuera
+    N, _ = medir([_m("torre", "y", 0.0, "planta", "cota_escrita")]); assert not N[0].get("supuesto")                          # en el mismo plano: medida normal
+    N, nota = medir([_m("torre", "y", 6.0, "planta", "cota_escrita")]); assert not N and "ninguna" in nota                  # 6 m por detrás: no se mide

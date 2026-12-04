@@ -15,6 +15,7 @@ VISTAS = {"X": dict(vistas=["cenital", "aerea_oblicua", "suelo", "maqueta", "dib
           "Y": dict(vistas=["cenital", "aerea_oblicua", "suelo", "maqueta", "dibujo"], lado="de costado", bandas=["top_down", "elevated_oblique", "street"]),
           "XY": dict(vistas=["cenital", "aerea_oblicua", "maqueta"], lado="desde arriba", bandas=["top_down", "elevated_oblique"]),
           "Z": dict(vistas=["suelo", "aerea_oblicua", "maqueta", "dibujo"], lado="de frente o de costado", bandas=["street", "elevated_oblique"])}
+CARA_DICHA = {"frente": "la fachada de frente", "lado": "el costado", "cubierta": "la cubierta"}
 PLANAS = ("prisma", "caja")            # formas con caras planas, que sirven de referencia para abatir
 CARA_PARA = {"X": ["frente", "cubierta"], "Y": ["lado", "cubierta"], "Z": ["frente", "lado"], "XY": ["cubierta"]}
 PALABRAS = {"top_down": {"es": ["vista aérea", "satélite", "cubierta"], "en": ["aerial view", "satellite", "rooftop"], "uk": ["аерофото", "з висоти", "дах"], "ru": ["аэрофото", "с высоты", "крыша"]},
@@ -41,7 +42,7 @@ def _ve(im, pieza):
 def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
     """Una petición por hueco (pieza y eje), de más a menos urgente. `fuentes`: el contenido de fuentes.json del proyecto, si existe."""
     nombre = {p["id"]: p.get("nombre", p["id"]) for p in tablero["piezas"]}; usadas = {m.get("fuente") for m in tablero.get("medidas", [])}
-    refs = caras_listas(estado, tablero["piezas"]); ims = [im for im in (fuentes or {}).get("imagenes", []) if im.get("es_el_edificio") == "si"]; out = []
+    formas = {p["id"]: p.get("forma") for p in tablero["piezas"]}; refs = caras_listas(estado, tablero["piezas"]); ims = [im for im in (fuentes or {}).get("imagenes", []) if im.get("es_el_edificio") == "si"]; out = []
     for j in estado["jugadas"]:
         if j["tipo"] == "mina":
             out.append(dict(tipo="resolver", texto=j["texto"], accion="decidir cuál de las fuentes vale, o conseguir una tercera que desempate")); continue
@@ -52,13 +53,21 @@ def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
             continue
         ya = [im for im in ims if im.get("vista") in V["vistas"] and _ve(im, pieza) and im["id"] not in usadas]
         if eje in ("X", "Y", "XY"): ya.sort(key=lambda im: V["vistas"].index(im["vista"]))                     # para la planta, antes lo visto desde arriba
-        apoyo = [r for r in refs if r["pieza"] != pieza and r["cara"] in CARA_PARA[eje]]
+        # solo vale abatir una cara de otra pieza si esta pieza está en ese mismo plano (o, al menos, no se sabe que no lo esté)
+        from .abatir import mismo_plano
+        cand = [(r, mismo_plano(estado["variables"], r["pieza"], r["cara"], pieza, formas)[0]) for r in refs if r["pieza"] != pieza and r["cara"] in CARA_PARA[eje]]
+        apoyo = [r for r, q in cand if q == "si"]; dudoso = [r for r, q in cand if q == "no_se_sabe"]; descartado = [r for r, q in cand if q == "no"]
         p = dict(tipo="leer" if ya else "buscar", pieza=pieza, eje=eje, estado=j["tipo"], falta=j["variables"], lado=V["lado"])
         if ya:
             im = ya[0]; por_planta = im["vista"] == "cenital"
             if por_planta: como, frase = "midiendo sobre ella con su escala", "Se puede medir sobre ella con su escala."
             elif apoyo:
-                como = f"abatiendo la cara de {apoyo[0]['nombre']}, que ya se conoce, y señalando en la foto los bordes de {nombre[pieza]}"; frase = "Se puede sacar " + como + "."
+                como = f"abatiendo {CARA_DICHA[apoyo[0]['cara']]} de {apoyo[0]['nombre']}, que ya se conoce, y señalando en la foto los bordes de {nombre[pieza]}"; frase = "Se puede sacar " + como + "."
+            elif dudoso:
+                como = f"abatiendo {CARA_DICHA[dudoso[0]['cara']]} de {dudoso[0]['nombre']}, si {nombre[pieza]} está en su mismo plano (no se sabe)"
+                frase = f"Se podría sacar {como}; mientras no se compruebe, lo medido será un supuesto."
+            elif descartado:
+                como, frase = "ninguna cara conocida está en su plano", f"No se puede abatir sobre {descartado[0]['nombre']}: {nombre[pieza]} no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
             else: como, frase = "solo proporciones", "Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
             p.update(fuente=im["id"], vista=im["vista"], otras=[x["id"] for x in ya[1:4]], como=como,
                      texto=f"{nombre[pieza]} ({' y '.join(NOMBRE.get(k, k) for k in j['variables'])}): ya hay una imagen sin leer que lo enseña ({im['vista'].replace('_', ' ')}). {frase}")

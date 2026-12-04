@@ -182,7 +182,7 @@ def construir(carpeta):
         from proceso.abatir import medidas_para_el_tablero
         E = resolver(T).informe()
         for a in ab:
-            nuevas, nota = medidas_para_el_tablero(E, a["foto"], a["pieza"], a["cara_del_tablero"], a["referencia_px"], a["marcas"], a.get("error_al_senalar_px", 2.0))
+            nuevas, nota = medidas_para_el_tablero(E, a["foto"], a["pieza"], a["cara_del_tablero"], a["referencia_px"], a["marcas"], a.get("error_al_senalar_px", 2.0), formas={p["id"]: p.get("forma") for p in piezas.values()})
             T["medidas"] += [m for m in nuevas if m["pieza"] in piezas]; T.setdefault("notas_de_abatimiento", []).append(f"{a['foto']}: {nota}")
     return T
 

@@ -33,7 +33,7 @@ def test_si_ya_hay_una_imagen_que_sirve_la_jugada_es_leerla_y_dice_como():
     F = dict(imagenes=[_im("f1", "suelo", ["torre", "bloque"]), _im("f2", "cenital", ["torre"]), _im("f3", "suelo", ["torre"], es="no"), _im("f4", "interior", ["torre"])])
     P = _pet(_tablero(), F)
     y = next(p for p in P if p["pieza"] == "torre" and p["eje"] == "Y"); assert y["tipo"] == "leer" and y["fuente"] == "f2" and "escala" in y["como"]     # para la planta, antes lo de arriba
-    z = next(p for p in P if p["pieza"] == "torre" and p["eje"] == "Z"); assert z["tipo"] == "leer" and z["fuente"] == "f1" and "abatiendo la cara de Bloque" in z["como"]
+    z = next(p for p in P if p["pieza"] == "torre" and p["eje"] == "Z"); assert z["tipo"] == "leer" and z["fuente"] == "f1" and "de Bloque" in z["como"] and "abatiendo" in z["como"]
     assert not any(p.get("fuente") in ("f3", "f4") for p in P)                                         # ni lo que no es el edificio ni un interior
 
 
@@ -49,3 +49,13 @@ def test_caras_que_sirven_de_referencia_y_minas():
     assert {(c["pieza"], c["cara"]) for c in C} == {("bloque", "frente"), ("bloque", "lado"), ("bloque", "cubierta")} and all(c["firme"] for c in C)
     T["medidas"].append(_m("bloque", "W", 75.0, "foto", "objeto_de_escala")); T["medidas"] = [m for m in T["medidas"] if not (m["variable"] == "W" and m["fuente"] == "satelite")]
     assert _pet(T, None)[0]["tipo"] == "resolver"
+
+
+def test_solo_propone_abatir_si_la_pieza_esta_en_el_plano_de_la_cara():
+    F = dict(imagenes=[_im("f1", "suelo", ["torre", "bloque"])])
+    z = lambda T: next(p for p in _pet(T, F) if p["pieza"] == "torre" and p["eje"] == "Z")
+    T = _tablero(); assert "si Torre está en su mismo plano (no se sabe)" in z(T)["como"]                # no se sabe a qué fondo está la torre
+    T["medidas"] += [_m("torre", "y", 0.0, "planta", "cota_escrita")]; assert z(T)["como"].startswith("abatiendo la fachada de frente de Bloque, que ya se conoce")
+    T = _tablero(); T["medidas"] += [_m("torre", "y", 6.0, "planta", "cota_escrita")]; assert "el costado de Bloque, si Torre" in z(T)["como"]   # de frente no; de costado, no se sabe
+    T["medidas"] += [_m("torre", "x", 10.0, "planta", "cota_escrita")]; assert "no está en el plano de ninguna" in z(T)["texto"]        # ni de frente ni de costado
+    T = _tablero(); T["piezas"][1]["forma"] = "revolucion"; assert "no está en el plano de ninguna" in z(T)["texto"]                    # un cuerpo redondo no tiene cara en el plano

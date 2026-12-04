@@ -33,6 +33,20 @@ def esquinas_de_cara(variables, pieza, cara):
                 estados=[V[k]["estado"] for k in nec])
 
 
+PLANO_DE = {"frente": "y", "lado": "x", "cubierta": "zt"}        # la coordenada que sitúa el plano de cada cara
+
+
+def mismo_plano(variables, pieza_ref, cara, pieza, formas=None):
+    """¿La cara `cara` de `pieza` está en el mismo plano que la de `pieza_ref`? Devuelve ("si" | "no" | "no_se_sabe", distancia en metros o None).
+    Un cuerpo sin caras planas (redondo) nunca está «en el plano»: su contorno aparente no pertenece a él."""
+    if formas and formas.get(pieza) not in (None, "prisma", "caja"): return "no", None
+    k = PLANO_DE[cara]; V = {(v["pieza"], v["variable"]): v for v in variables}; a, b = V.get((pieza_ref, k)), V.get((pieza, k))
+    if not a or not b or a["min"] is None or b["min"] is None or b["estado"] == "supuesta": return "no_se_sabe", None
+    if b["min"] > a["max"] + 0.3 or b["max"] < a["min"] - 0.3: return "no", round(((b["min"] + b["max"]) - (a["min"] + a["max"])) / 2, 2)
+    if (a["max"] - a["min"]) <= 1.0 and (b["max"] - b["min"]) <= 1.0: return "si", 0.0
+    return "no_se_sabe", None
+
+
 def abatir(px, m):
     """Correspondencia foto → plano a partir de puntos conocidos (≥ 4, no alineados). Devuelve la matriz y el error de ajuste en metros."""
     px, m = np.asarray(px, np.float64), np.asarray(m, np.float64)
@@ -62,17 +76,26 @@ def medir_en_cara(ref_px, ref_m, puntos_px, ref_margen_m=None, ruido_px=1.0, n=3
     return dict(puntos=centro.tolist(), min=lo.tolist(), max=hi.tolist(), error_de_ajuste_m=err)
 
 
-def medidas_para_el_tablero(estado, foto, pieza_ref, cara, ref_px, marcas, ruido_px=1.0):
+def medidas_para_el_tablero(estado, foto, pieza_ref, cara, ref_px, marcas, ruido_px=1.0, formas=None):
     """Abate la cara `cara` de `pieza_ref` (esquinas conocidas por el tablero, señaladas en la foto en `ref_px`) y devuelve medidas nuevas
     para el tablero. `marcas`: [{pieza, que: "izquierda"|"derecha"|"abajo"|"arriba", px: [x, y]}] — bordes de otras piezas que están en ese
-    mismo plano. Con izquierda y derecha de una pieza salen su posición y su ancho; con abajo y arriba, su base y su coronación."""
+    mismo plano. Con izquierda y derecha de una pieza salen su posición y su ancho; con abajo y arriba, su base y su coronación.
+    Antes de medir se comprueba con el tablero si cada pieza marcada está en ese plano: si se sabe que NO, sus marcas se descartan; si no
+    se sabe, sus medidas salen como supuesto («vale si está en el mismo plano»), que no cierra y se descarta solo si choca con otra medida."""
     E = esquinas_de_cara(estado["variables"], pieza_ref, cara)
     if E is None: return [], f"la cara «{cara}» de «{pieza_ref}» aún no tiene sus cuatro esquinas en el tablero"
+    plano = {p: mismo_plano(estado["variables"], pieza_ref, cara, p, formas) for p in {m["pieza"] for m in marcas}}
+    fuera = sorted(p for p, (r, _) in plano.items() if r == "no"); marcas = [m for m in marcas if plano[m["pieza"]][0] != "no"]
+    aviso = (f"; no se miden {', '.join(fuera)}: no están en ese plano" if fuera else "")
+    if not marcas: return [], "ninguna de las piezas marcadas está en el plano de esa cara" + aviso
     R = medir_en_cara(ref_px, E["puntos"], [m["px"] for m in marcas], E["margenes"], ruido_px); eh, ev = E["ejes"]; por = {}
     for m, lo, hi in zip(marcas, R["min"], R["max"]):
         k = 0 if m["que"] in ("izquierda", "derecha") else 1; por.setdefault(m["pieza"], {})[m["que"]] = (lo[k], hi[k])
     mec = f"abatimiento@{foto}:{pieza_ref}.{cara}"; base = dict(fuente=foto, metodo="abatimiento_con_puntos_conocidos", lector="abatir", mecanismo=mec); M = []
-    def med(pieza, var, lo, hi): M.append(dict(base, id=f"{foto}:{pieza}.{var}", pieza=pieza, variable=var, min=float(lo), max=float(hi), valor=float((lo + hi) / 2)))
+    def med(pieza, var, lo, hi):
+        m = dict(base, id=f"{foto}:{pieza}.{var}", pieza=pieza, variable=var, min=float(lo), max=float(hi), valor=float((lo + hi) / 2))
+        if plano[pieza][0] == "no_se_sabe": m.update(supuesto=True, condicion="vale si la pieza está en el mismo plano que la cara abatida; no se sabe")
+        M.append(m)
     for pieza, b in por.items():
         (pos, tam) = VAR_POS[eh]
         if "izquierda" in b: med(pieza, pos, *b["izquierda"])
@@ -84,7 +107,7 @@ def medidas_para_el_tablero(estado, foto, pieza_ref, cara, ref_px, marcas, ruido
             (pos, tam) = VAR_POS[ev]
             if "abajo" in b: med(pieza, pos, *b["abajo"])
             if "abajo" in b and "arriba" in b: med(pieza, tam, b["arriba"][0] - b["abajo"][1], b["arriba"][1] - b["abajo"][0])
-    return M, f"cara abatida con un error de ajuste de {R['error_de_ajuste_m']:.2f} m"
+    return M, f"cara abatida con un error de ajuste de {R['error_de_ajuste_m']:.2f} m" + aviso
 
 
 # ---------- curvas planas: se abaten punto a punto y se reconocen en verdadera magnitud ----------

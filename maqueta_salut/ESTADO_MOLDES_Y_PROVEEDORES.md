@@ -93,3 +93,10 @@ Primero se buscan todos los proveedores y todos los precios. El archivo se manda
 - Claude no puede usar Etsy, Hubs ni Chrome desde esta sesión: no hay navegador, y las carpetas del Mac (Desktop, Workspace) no están disponibles desde la nube.
 - Claude sí puede: Drive (hecho), Gmail (cuando se aprueben los textos), búsqueda web.
 - Acciones de Pablo, una por una, en la sección 3 y en el chat del 30/11.
+
+## 04/12 · Los dos archivos que cuentan (orden D5)
+- Pablo: los archivos «tienen distintos tamaños»; quiere solo dos, a 1:300, cada uno con las dos partes dentro: detalle y molde de microcemento (en el molde, fuera solo lo que no se desmolda).
+- Hechos y medidos (`MEDIDAS_1-300.md`, todo dentro de 0,05 mm): `FINAL_1-300/Salut_1-300_DETALLE_2partes.stl` (1186,7 cm³) y `FINAL_1-300/Salut_1-300_MOLDE_2partes.stl` (1215,3 cm³); cada archivo 238,2 × 342,2 × 124,0 mm.
+- Drive, carpeta «Stl salyt» → «FINAL 1-300 (04-12) - los dos que cuentan» (1q21mvdG02S3U0DfEvIyMOd5825ZYkVt1): DETALLE 1qqPcD6IUqQZwfbKExlYJBf1P5GrGG5gk · MOLDE 1NpDB9XlF6pSrPFqpzKtaA8HEVwlu5E8z.
+- El resto de STL de «Stl salyt» son anteriores (algunos a 1:339 o con geometría vieja: `Hotel_Salut_MOLDE_A_torre/B_ala`, `…_AB_para_presupuesto`): no usar. Pendiente que Pablo los borre o los mueva (el conector solo puede tocar los que subió él mismo).
+- Sin probar: colada real de microcemento (umbral de 1,5 mm = regla práctica) y holgura del encaje (0,1 mm).

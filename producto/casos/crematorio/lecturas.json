@@ -143,6 +143,17 @@
    "etiqueta": "istpravda",
    "metodo": null,
    "base": "literal"
+  },
+  {
+   "id": "C12-L1",
+   "cota": "C12",
+   "valor": 22.625,
+   "evidencias": [
+    "ortofoto"
+   ],
+   "etiqueta": "ortofoto (inventario automático, borde de 110° de arco)",
+   "metodo": null,
+   "base": "literal"
   }
  ]
 }

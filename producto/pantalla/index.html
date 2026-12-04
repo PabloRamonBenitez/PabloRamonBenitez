@@ -127,6 +127,7 @@ h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spa
         <span class="sep"></span>
         <button data-h="escala" aria-pressed="false">Fijar escala</button><button data-h="medir" aria-pressed="false">Medir</button>
         <span class="sep"></span>
+        <label id="lcapa" hidden><input type="checkbox" id="capa" checked> Lo que ha leído el programa</label>
         <label>Zoom <input type="range" id="zoom" min="1" max="4" step="0.25" value="1" aria-label="Zoom de la foto"></label>
       </div>
       <div class="fila" id="fescala" hidden><label>Referencia conocida <select id="refcota"></select></label></div>
@@ -294,6 +295,16 @@ function pintar() {
   const s = $("sv"); s.replaceChildren(); const img = $("img"); if (!S.foto || !img.naturalWidth) return;
   s.setAttribute("viewBox", `0 0 ${img.naturalWidth} ${img.naturalHeight}`);
   S.obs.filter(o => o.zona === S.zona && o.foto === S.foto).forEach(o => s.append(forma(o, o.tipo === "medida" ? "var(--medida)" : "var(--lapiz)", o.id === S.sel ? 5 : 3)));
+  const inv = (S.D.inventarios || {})[S.foto]; $("lcapa").hidden = !inv;
+  if (inv && $("capa").checked) {
+    const W = img.naturalWidth, g = sv("g", { fill: "none", "stroke-width": 2.2 * W / 800, "vector-effect": "non-scaling-stroke", "pointer-events": "none" });
+    const col = ["#ff3b30", "#ffcc00", "#d05cff", "#34c759", "#0a84ff"];
+    inv.familias.forEach((f, k) => { f.r.forEach(r => g.append(sv("circle", { cx: f.c[0], cy: f.c[1], r, stroke: col[k % 5] })));
+      g.append(sv("path", { d: `M${f.c[0] - 8} ${f.c[1]}h16M${f.c[0]} ${f.c[1] - 8}v16`, stroke: col[k % 5] })); });
+    inv.rectas.forEach(r => g.append(sv("line", { x1: r.a[0], y1: r.a[1], x2: r.b[0], y2: r.b[1], stroke: r.eje ? "#00e5ff" : "#ffffff", "stroke-width": (r.eje ? 3.5 : 1.5) * W / 800 })));
+    s.append(g);
+    if (S.herr === "ver") msg(`Leído sin ayuda en esta vista: ${inv.familias.length} grupos de anillos con centro común (cada color, un centro; el mayor de cada uno mide ${inv.familias.map(f => fmt(Math.max(...f.m), 1)).join(", ")} m de radio), ${inv.rectas.length} rectas largas; en azul claro las que pasan por un centro (posibles ejes). Aún sin emparejar con otras fotos.`);
+  }
   if (S.draft) s.append(forma(S.draft, S.draft.tipo === "medida" ? "var(--medida)" : "var(--lapiz)", 3));
   [["esc", "var(--cad)"], ["med", "var(--medida)"]].forEach(([k, c]) => { if (S[k] && S[k].length) s.append(forma({ tipo: S[k].length === 2 ? "medida" : "punto", pts: S[k].length === 2 ? S[k] : [S[k][0], S[k][0]] }, c, 3)); });
 }
@@ -387,14 +398,21 @@ function iniciar3D() {
   T3.sc = new THREE.Scene(); T3.cam = new THREE.PerspectiveCamera(30, 4 / 3, 5, 3000); T3.cam.up.set(0, 0, 1);
   T3.sc.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, .85)); const dl = new THREE.DirectionalLight(0xffffff, .7); dl.position.set(-80, -120, 160); T3.sc.add(dl);
   T3.ctl = new THREE.OrbitControls(T3.cam, cv); T3.ctl.enableDamping = false; T3.ray = new THREE.Raycaster(); T3.pts = new THREE.Group(); T3.sc.add(T3.pts);
-  cargarModelo().then(g => {
-    g.computeVertexNormals(); g.computeBoundingBox(); T3.bb = g.boundingBox; T3.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0xd9d8d2, flatShading: true })); T3.sc.add(T3.mesh);
+  const PZ = (S.D.piezas || []).filter(p => p.v && p.v.length);
+  (PZ.length ? Promise.resolve(piezasGeom(PZ)) : cargarModelo()).then(g => {
+    g.computeVertexNormals(); g.computeBoundingBox(); T3.bb = g.boundingBox; T3.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial(g.getAttribute("color") ? { vertexColors: true, flatShading: true } : { color: 0xd9d8d2, flatShading: true })); T3.sc.add(T3.mesh);
     T3.lin = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), new THREE.LineBasicMaterial({ color: 0x1b2a35 })); T3.lin.visible = $("cont3").checked; T3.sc.add(T3.lin);
     libre(); bucle(); actualizar3D();
   }).catch(() => { $("msg3").textContent = "No se pudo cargar el modelo."; });
   new ResizeObserver(ajustar3D).observe($("vista"));
   let d0 = null; cv.addEventListener("pointerdown", e => { d0 = [e.clientX, e.clientY]; });
   cv.addEventListener("pointerup", e => { if (d0 && Math.hypot(e.clientX - d0[0], e.clientY - d0[1]) < 4 && S.med3) pick(e); d0 = null; });
+}
+/* Las piezas del modelo, cada una del color de su estado (verde, ámbar, rojo), en una sola geometría. */
+function piezasGeom(PZ) {
+  const COL = { verde: [0.18, 0.55, 0.34], ambar: [0.88, 0.63, 0.0], rojo: [0.82, 0.21, 0.11] }, pos = [], col = [];
+  PZ.forEach(p => { const c = COL[p.estado] || [0.85, 0.85, 0.82]; p.f.forEach(i => { pos.push(p.v[3 * i], p.v[3 * i + 1], p.v[3 * i + 2]); col.push(...c); }); });
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); return g;
 }
 /* El STL va como archivo (modelo.stl) o, donde no se sirven STL, como texto en base64 (modelo_stl_base64.txt). */
 async function cargarModelo() {
@@ -446,7 +464,7 @@ const msg3 = () => { if (S.dbMsg) $("msg3").textContent = S.dbMsg; };
 function vista(v) { $("mesa").dataset.v = v; document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v))); if (v === "modelo") ajustar3D(); }
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => vista(b.dataset.v)));
 document.querySelectorAll("#herr button[data-h]").forEach(b => b.addEventListener("click", () => herramienta(b.dataset.h)));
-$("zoom").addEventListener("input", e => zoom(+e.target.value)); $("guardar").addEventListener("click", guardar);
+$("zoom").addEventListener("input", e => zoom(+e.target.value)); $("capa").addEventListener("change", () => { msg(""); pintar(); }); $("guardar").addEventListener("click", guardar);
 $("descartar").addEventListener("click", () => { S.draft = null; $("form").hidden = true; msg(""); pintar(); });
 $("texto").addEventListener("keydown", e => { if (e.key === "Enter") guardar(); });
 $("bVista").addEventListener("click", () => { if (S.vista3 === "foto") libre(); else { const c = camaraDe(S.foto); if (c && c.usable) desdeFoto(c, $("img")); } });

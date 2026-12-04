@@ -61,6 +61,10 @@ COTAS = [  # (id, parte, nombre, valor, unidad, tolerancia, nota, [(etiqueta, va
     ("C05", "Entorno", "Largo del Muro de la Memoria", 213.0, "m", 1.0, "no está en el volumen",
      [("Wikipedia", 213.0, ["wikipedia_uk"], "literal"), ("istpravda", 213.0, ["istpravda"], "literal")]),
     ("C06", "Plaza", "Altura del podio", 1.0, "m", 0.5, "SUPUESTO: ninguna fuente la da", []),
+    ("C12", "Plataforma", "Radio de la plataforma circular de las salas", 22.6, "m", 0.6,
+     "leído por el inventario automático de la vista de satélite (proceso/inventario_planta.py): anillo exterior de la familia principal",
+     [("ortofoto (inventario automático, borde de 110° de arco)", 22.625, ["ortofoto"], "literal")]),
+    ("C13", "Plataforma", "Altura de la plataforma sobre la plaza", 0.45, "m", 0.3, "SUPUESTO: tres escalones de 15 cm", []),
 ]
 
 

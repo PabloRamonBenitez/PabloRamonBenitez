@@ -110,6 +110,26 @@
    "unidad": "m",
    "tolerancia": 0.5,
    "nota": "SUPUESTO: ninguna fuente la da"
+  },
+  {
+   "id": "C12",
+   "n": 12,
+   "parte": "Plataforma",
+   "nombre": "Radio de la plataforma circular de las salas",
+   "valor": 22.6,
+   "unidad": "m",
+   "tolerancia": 0.6,
+   "nota": "leído por el inventario automático de la vista de satélite (proceso/inventario_planta.py): anillo exterior de la familia principal"
+  },
+  {
+   "id": "C13",
+   "n": 13,
+   "parte": "Plataforma",
+   "nombre": "Altura de la plataforma sobre la plaza",
+   "valor": 0.45,
+   "unidad": "m",
+   "tolerancia": 0.3,
+   "nota": "SUPUESTO: tres escalones de 15 cm"
   }
  ]
 }

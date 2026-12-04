@@ -48,6 +48,14 @@
   "L_S": {
    "expr": "FONDO * C01",
    "fuente": "fondo de la concha = diámetro del casquete de cubierta en la ortofoto (cota 1)"
+  },
+  "T_G": {
+   "valor": [
+    10.35,
+    8.7
+   ],
+   "tipo": "derivado",
+   "fuente": "centro común de los anillos de las gradas, leído por el inventario automático de la vista de satélite"
   }
  },
  "piezas": [
@@ -65,6 +73,23 @@
     "cota": "C06"
    },
    "nombre": "Plaza (podio)"
+  },
+  {
+   "id": "plataforma",
+   "nombre": "Plataforma de las salas",
+   "tipo": "cilindro",
+   "centro": {
+    "expr": "T_G"
+   },
+   "r": {
+    "cota": "C12"
+   },
+   "z0": {
+    "cota": "C06"
+   },
+   "z1": {
+    "expr": "C06 + C13"
+   }
   },
   {
    "id": "sala_sur",

@@ -82,7 +82,29 @@ def estado_piezas(carpeta_caso, ex, fotos, dir_fotos, salida):
     if o and o["id"] in fotos:
         b = o["en_bruto"]; orto = (os.path.join(salida, fotos[o["id"]]), b["m_px"], *b["origen_modelo_px"])
     dibujar(pz, os.path.join(salida, "estado.png"), orto)
-    return [dict(id=p["id"], nombre=p["nombre"], estado=p["estado"], dice=p["dice"], frases=p["frases"], fotos=[f for f in p["fotos"] if f in fotos]) for p in pz]
+    from representador.construir import a_trimesh
+    out = []
+    for p in pz:
+        t = a_trimesh(p["malla"])
+        out.append(dict(id=p["id"], nombre=p["nombre"], estado=p["estado"], dice=p["dice"], frases=p["frases"], fotos=[f for f in p["fotos"] if f in fotos],
+                        v=[round(float(x), 2) for x in t.vertices.ravel()], f=[int(i) for i in t.faces.ravel()]))
+    return out
+
+
+def inventarios(carpeta_caso, fotos):
+    """Lo que el proceso ha leído en cada fuente (elementos.json), reducido a lo que se dibuja: anillos, rectas largas y ejes."""
+    ruta = os.path.join(carpeta_caso, "elementos.json")
+    if not os.path.exists(ruta): return {}
+    out = {}
+    for ev, inv in json.load(open(ruta, encoding="utf-8"))["inventarios"].items():
+        if ev not in fotos: continue
+        ejes = {i for r in inv["relaciones"] if r["tipo"] == "eje_por_centro" for i in r["elementos"] if "recta" in i}
+        fam = [dict(c=[round(x, 1) for x in e["geom_px"]["centro"]], r=[round(x, 1) for x in e["geom_px"]["anillos"]],
+                    m=[round(x, 1) for x in (e.get("geom_m") or {}).get("anillos", [])]) for e in inv["elementos"] if e["clase"] == "familia_concentrica"][:5]
+        rec = sorted((e for e in inv["elementos"] if e["clase"] == "recta"), key=lambda e: -e["largo_m"])[:30]
+        out[ev] = dict(familias=fam, rectas=[dict(a=[round(x, 1) for x in e["geom_px"]["a"]], b=[round(x, 1) for x in e["geom_px"]["b"]],
+                                                 m=round(e["largo_m"], 1), eje=e["id"] in ejes) for e in rec])
+    return out
 
 
 def empaquetar(carpeta_caso, dir_fotos, salida, stl):
@@ -100,7 +122,7 @@ def empaquetar(carpeta_caso, dir_fotos, salida, stl):
         shutil.copy(os.path.join(dir_fotos, f), os.path.join(salida, "fotos", f)); fotos[ev] = f"fotos/{f}"
     json.dump(datos(ex, fotos), open(os.path.join(salida, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     n = modelo_stl(os.path.join(salida, "modelo.stl"), stl)
-    d = json.load(open(os.path.join(salida, "datos.json"), encoding="utf-8")); d["piezas"] = estado_piezas(carpeta_caso, ex, fotos, dir_fotos, salida)
+    d = json.load(open(os.path.join(salida, "datos.json"), encoding="utf-8")); d["piezas"] = estado_piezas(carpeta_caso, ex, fotos, dir_fotos, salida); d["inventarios"] = inventarios(carpeta_caso, fotos)
     json.dump(d, open(os.path.join(salida, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     import base64     # donde no se sirven STL (artefactos de Claude) el modelo viaja como texto
     open(os.path.join(salida, "modelo_stl_base64.txt"), "w").write(base64.b64encode(open(os.path.join(salida, "modelo.stl"), "rb").read()).decode())

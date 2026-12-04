@@ -97,6 +97,8 @@ Primero se buscan todos los proveedores y todos los precios. El archivo se manda
 ## 04/12 · Los dos archivos que cuentan (orden D5)
 - Pablo: los archivos «tienen distintos tamaños»; quiere solo dos, a 1:300, cada uno con las dos partes dentro: detalle y molde de microcemento (en el molde, fuera solo lo que no se desmolda).
 - Hechos y medidos (`MEDIDAS_1-300.md`, todo dentro de 0,05 mm): `FINAL_1-300/Salut_1-300_DETALLE_2partes.stl` (1186,7 cm³) y `FINAL_1-300/Salut_1-300_MOLDE_2partes.stl` (1215,3 cm³); cada archivo 238,2 × 342,2 × 124,0 mm.
-- Drive, carpeta «Stl salyt» → «FINAL 1-300 (04-12) - los dos que cuentan» (1q21mvdG02S3U0DfEvIyMOd5825ZYkVt1): DETALLE 1qqPcD6IUqQZwfbKExlYJBf1P5GrGG5gk · MOLDE 1NpDB9XlF6pSrPFqpzKtaA8HEVwlu5E8z.
+- **Corrección 04/12 (mismo día):** al hacer el merge entró de otra sesión `R_V = 12,23` (visera; antes 12,18). Los dos archivos enviados a las 12:02 llevaban 12,18 (visera Ø 81,20 mm) y quedaron anulados; regenerados con 12,23 (Ø 81,53 mm) y con medidas otra vez dentro de 0,05 mm. El detalle regenerado es idéntico byte a byte al de esa sesión. Carpeta anterior de Drive a la papelera.
+- Carpeta completa (`FINAL_1-300/`, la monta `montar_final.py`, con `LEEME.txt` generado desde los propios archivos): los dos «2partes», `piezas_sueltas/` (4, malla completa), `prueba_encaje/` y `imagenes/`.
+- Drive, carpeta «Stl salyt» → «FINAL 1-300 (04-12) - todos los archivos» (11JBqngow3bFY0IZhK230llyojXOUcoS0): MOLDE 15JEQ3HJmefVPVfkJwGtN0mffrVTGvWHL · DETALLE 1lwBZ_dM-6Rr4FDgBvrsdd_Ps_fZQrDXi · LEEME.txt 1H_fEAS43dnXMAaBUZb0f5YIAWZDsl2u0.
 - El resto de STL de «Stl salyt» son anteriores (algunos a 1:339 o con geometría vieja: `Hotel_Salut_MOLDE_A_torre/B_ala`, `…_AB_para_presupuesto`): no usar. Pendiente que Pablo los borre o los mueva (el conector solo puede tocar los que subió él mismo).
 - Sin probar: colada real de microcemento (umbral de 1,5 mm = regla práctica) y holgura del encaje (0,1 mm).

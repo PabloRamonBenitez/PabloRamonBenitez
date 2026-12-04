@@ -42,7 +42,7 @@ def verificar_identidad(cands, b, salida):
     _log(salida, f"   verificación geométrica: {n} de {len(vivos)} encajan con la raíz ({len(raices)} raíces)")
 
 
-def curar(nombre, ciudad, salida, epoca=None, max_iter=3, objetivo=(30, 50)):
+def curar(nombre, ciudad, salida, epoca=None, max_iter=3, objetivo=(30, 50), peticiones=None):
     os.makedirs(salida, exist_ok=True); st = _cargar(salida)
     if st:
         fase, b, cands = st; _log(salida, f"reanudo desde la fase «{fase}» con {len(cands)} candidatas")
@@ -97,7 +97,7 @@ def curar(nombre, ciudad, salida, epoca=None, max_iter=3, objetivo=(30, 50)):
             fase = "filtrado"
             if cob["completeness_status"] == "complete" or it == max_iter - 1: break
             for c in cands: c.selected = False
-            nuevas = [c for c in P.rellenar(b, cob, nombres) if c.id not in {x.id for x in cands}]   # web limitada por el presupuesto
+            nuevas = [c for c in P.rellenar(b, cob, nombres, peticiones) if c.id not in {x.id for x in cands}]   # web limitada por el presupuesto
             _log(salida, f"[4] huecos {cob['empty_sectors']}: {len(nuevas)} candidatas nuevas")
             if not nuevas: break
             cands += nuevas; fase = f"hueco{it + 1}"; _guardar(salida, b, cands, fase)

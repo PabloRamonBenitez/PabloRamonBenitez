@@ -21,9 +21,25 @@ def consultas_huecos(b, cobertura, nombres):
     return list(dict.fromkeys(qs))
 
 
-def rellenar(b, cobertura, nombres):
+def consultas_del_tablero(peticiones, max_consultas=12):
+    """Consultas que pide el tablero del proyecto (proceso/jugadas.py): de cada petición de tipo «buscar» se toman sus consultas, primero
+    las de lo que no se sabe nada, sin repetir y con un tope, para no gastar el presupuesto de búsquedas en una sola pieza.
+    `peticiones`: la lista de jugadas.json. No busca nada: solo ordena lo que hay que buscar."""
+    orden = {"niebla": 0, "otra_epoca": 1, "supuesta": 2, "acotada": 3}
+    P = sorted([p for p in peticiones if p.get("tipo") == "buscar" and p.get("para_el_buscador")], key=lambda p: orden.get(p.get("estado"), 9))
+    qs, i = [], 0
+    while len(qs) < max_consultas and any(i < len(p["para_el_buscador"].get("consultas", [])) for p in P):        # una de cada petición, por turnos
+        for p in P:
+            c = p["para_el_buscador"].get("consultas", [])
+            if i < len(c) and c[i] not in qs and len(qs) < max_consultas: qs.append(c[i])
+        i += 1
+    return qs
+
+
+def rellenar(b, cobertura, nombres, peticiones=None):
+    """`peticiones`: las del tablero del proyecto, si las hay; sus consultas van antes que las de huecos por sectores."""
     nuevas = []
-    for q in consultas_huecos(b, cobertura, nombres):
+    for q in consultas_del_tablero(peticiones or []) + consultas_huecos(b, cobertura, nombres):
         d = http.get(C.API_C, params=dict(action="query", format="json", list="search", srsearch=q.replace('"', ""), srnamespace=6, srlimit=20))
         tit = [x["title"] for x in ((d or {}).get("query") or {}).get("search", [])]
         if tit: nuevas += C._commons_info(tit, f"hueco: {q}")

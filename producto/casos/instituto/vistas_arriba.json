@@ -34,7 +34,7 @@
   },
   {
    "pieza": "platillo",
-   "variable": "y",
+   "variable": "yc",
    "valor": 9.5,
    "margen": 1.5,
    "fuente": "huella_osm",

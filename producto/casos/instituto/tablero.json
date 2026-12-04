@@ -328,9 +328,9 @@
    "epoca": "hoy"
   },
   {
-   "id": "huella_osm:platillo.y",
+   "id": "huella_osm:platillo.yc",
    "pieza": "platillo",
-   "variable": "y",
+   "variable": "yc",
    "valor": 9.5,
    "margen": 1.5,
    "fuente": "huella_osm",

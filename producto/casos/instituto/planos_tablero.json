@@ -86,7 +86,7 @@
      "nombre": "Sala en forma de disco",
      "puntos": [
       [
-       124.495,
+       124.494,
        9.5
       ],
       [
@@ -274,15 +274,15 @@
        7.005
       ],
       [
-       124.495,
+       124.494,
        9.5
       ]
      ],
      "trazo": "otra_epoca",
      "depende_de": [
-      "x",
-      "W",
-      "y"
+      "xc",
+      "yc",
+      "W"
      ],
      "margen": 1.5
     }
@@ -459,7 +459,7 @@
      "nombre": "Sala en forma de disco",
      "puntos": [
       [
-       124.495,
+       124.494,
        15.691
       ],
       [
@@ -647,18 +647,18 @@
        14.71
       ],
       [
-       124.495,
+       124.494,
        15.691
       ]
      ],
      "trazo": "discontinua",
      "depende_de": [
-      "x",
+      "xc",
       "W",
       "z",
       "zt"
      ],
-     "margen": 0.35
+     "margen": 0.36
     }
    ],
    "no_se_puede": []
@@ -941,7 +941,7 @@
      ],
      "trazo": "otra_epoca",
      "depende_de": [
-      "y",
+      "yc",
       "W",
       "z",
       "zt"

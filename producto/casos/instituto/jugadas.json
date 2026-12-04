@@ -1,9 +1,9 @@
 {
  "formato": 1,
  "resumen": {
-  "leer": 8,
+  "leer": 9,
   "buscar": 2,
-  "resolver": 0
+  "resolver": 1
  },
  "caras_para_abatir": [
   {
@@ -48,6 +48,11 @@
   }
  ],
  "peticiones": [
+  {
+   "tipo": "resolver",
+   "texto": "No cuadra: «Platillo apoya sobre bloque bajo» (lo dicen 2 fuentes), pero la base de una es la cota superior de la otra: las medidas dan una diferencia de -3.32 a -3.01 m",
+   "accion": "comprobar las medidas de las dos piezas o la lectura de las fotos: una de las dos cosas no es cierta"
+  },
   {
    "tipo": "leer",
    "pieza": "torre",
@@ -111,11 +116,10 @@
    "eje": "Y",
    "estado": "otra_epoca",
    "falta": [
-    "y",
-    "D"
+    "y"
    ],
    "lado": "de costado",
-   "texto": "Sala en forma de disco: posición en fondo y fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado.",
+   "texto": "Sala en forma de disco: posición en fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado.",
    "para_el_buscador": {
     "epoca": "1971",
     "debe_verse": "Sala en forma de disco",
@@ -169,7 +173,8 @@
    "eje": "X",
    "estado": "acotada",
    "falta": [
-    "x"
+    "x",
+    "W"
    ],
    "lado": "de frente",
    "fuente": "inst3",
@@ -180,7 +185,26 @@
     "inst2"
    ],
    "como": "ninguna cara conocida está en su plano",
-   "texto": "Sala en forma de disco (posición a lo ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "texto": "Sala en forma de disco (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "platillo",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "fuente": "inst3",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst4",
+    "inst",
+    "inst2"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Sala en forma de disco (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",

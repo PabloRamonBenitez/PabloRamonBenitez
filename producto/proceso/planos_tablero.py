@@ -13,7 +13,7 @@ Reglas:
     de qué variables depende cada tramo. Una forma que no está en el registro se dibuja como su caja y se avisa.
 
 Vistas: planta (X, Y) · alzado (X, Z) · seccion (Y, Z).
-Convenio de posición: en una caja, x e y son su esquina de menor valor; en un cuerpo redondo, su centro. z es siempre la base.
+Posición: la misma para cualquier forma (proceso/tablero.py). x e y son donde la pieza empieza; xc e yc, su centro; z, su base.
 Uso (desde producto/): python -m proceso.planos_tablero casos/<proyecto> <lámina.png> [volumen.stl]"""
 import json, math, os, sys
 import numpy as np
@@ -21,8 +21,7 @@ import numpy as np
 EJES = {"planta": ("X", "Y"), "alzado": ("X", "Z"), "seccion": ("Y", "Z")}
 PEOR = {"cerrada": 0, "acotada": 1, "supuesta": 2}
 TRAZO = {0: "continua", 1: "discontinua", 2: "punteada"}
-NOMBRE = {"x": "posición a lo ancho", "y": "posición en fondo", "z": "cota de la base", "W": "ancho", "D": "fondo", "H": "alto", "zt": "cota superior",
-          "radio": "radio", "semiancho": "ancho", "largo": "largo"}
+from .tablero import NOMBRE
 
 
 def _arco(cx, cy, rx, ry, a0=0.0, a1=2 * math.pi, n=48):
@@ -43,45 +42,36 @@ def _caja(v):
     return out, {"planta": ["x", "W", "y", "D"], "alzado": ["x", "W", "z", "zt"], "seccion": ["y", "D", "z", "zt"]}
 
 
+def _radio(v):
+    """El radio de un cuerpo redondo y de qué variable sale: la suya propia, o la mitad del ancho."""
+    return (v["radio"], "radio") if "radio" in v else (v["W"] / 2, "W") if "W" in v else (None, "radio")
+
+
 def _redondo(v):
-    """Cuerpo redondo de eje vertical (cilindro): círculo en planta, rectángulo en alzado y sección. x, y = centro."""
-    out = {}; r = v.get("radio")
-    if r is not None and "x" in v and "y" in v: out["planta"] = [(_arco(v["x"], v["y"], r, r), ["x", "y", "radio"])]
-    for vista, c in (("alzado", "x"), ("seccion", "y")):
+    """Cuerpo redondo de eje vertical (cilindro): círculo en planta, rectángulo en alzado y sección. Se sitúa por su centro (xc, yc)."""
+    out = {}; r, de = _radio(v)
+    if r is not None and "xc" in v and "yc" in v: out["planta"] = [(_arco(v["xc"], v["yc"], r, r), ["xc", "yc", de])]
+    for vista, c in (("alzado", "xc"), ("seccion", "yc")):
         if r is not None and c in v and "z" in v and "zt" in v:
             a0, a1 = v[c] - r, v[c] + r
             out[vista] = [([[a0, v["z"]], [a1, v["z"]]], ["z"]), ([[a0, v["zt"]], [a1, v["zt"]]], ["zt"]),
-                          ([[a0, v["z"]], [a0, v["zt"]]], [c, "radio"]), ([[a1, v["z"]], [a1, v["zt"]]], [c, "radio"])]
-    return out, {"planta": ["x", "y", "radio"], "alzado": ["x", "radio", "z", "zt"], "seccion": ["y", "radio", "z", "zt"]}
+                          ([[a0, v["z"]], [a0, v["zt"]]], [c, de]), ([[a1, v["z"]], [a1, v["zt"]]], [c, de])]
+    return out, {"planta": ["xc", "yc", de], "alzado": ["xc", de, "z", "zt"], "seccion": ["yc", de, "z", "zt"]}
 
 
 def _revolucion(v):
-    """Cuerpo de revolución de eje vertical con perfil de lente: círculo en planta, elipse en alzado y sección.
-    Admite el diámetro como W (lo que da un alzado) o como radio; x = borde izquierdo si viene con W, centro si viene con radio."""
-    v = dict(v)
-    if "radio" not in v and "W" in v: v["radio"] = v["W"] / 2; cx_de = ["x", "W"]; cx = v["x"] + v["radio"] if "x" in v else None
-    else: cx_de = ["x", "radio"]; cx = v.get("x")
-    out = {}; r = v.get("radio")
-    if r is not None and cx is not None and "y" in v: out["planta"] = [(_arco(cx, v["y"], r, r), cx_de + ["y"])]
+    """Cuerpo de revolución de eje vertical con perfil de lente: círculo en planta, elipse en alzado y sección. Se sitúa por su centro (xc, yc)."""
+    out = {}; r, de = _radio(v)
+    if r is not None and "xc" in v and "yc" in v: out["planta"] = [(_arco(v["xc"], v["yc"], r, r), ["xc", "yc", de])]
     if r is not None and "z" in v and "zt" in v:
         zm, rz = (v["z"] + v["zt"]) / 2, (v["zt"] - v["z"]) / 2
-        if cx is not None: out["alzado"] = [(_arco(cx, zm, r, rz), cx_de + ["z", "zt"])]
-        if "y" in v: out["seccion"] = [(_arco(v["y"], zm, r, rz), ["y", cx_de[1], "z", "zt"])]
-    return out, {"planta": cx_de + ["y"], "alzado": cx_de + ["z", "zt"], "seccion": ["y", cx_de[1], "z", "zt"]}
+        if "xc" in v: out["alzado"] = [(_arco(v["xc"], zm, r, rz), ["xc", de, "z", "zt"])]
+        if "yc" in v: out["seccion"] = [(_arco(v["yc"], zm, r, rz), ["yc", de, "z", "zt"])]
+    return out, {"planta": ["xc", "yc", de], "alzado": ["xc", de, "z", "zt"], "seccion": ["yc", de, "z", "zt"]}
 
 
 FORMAS = {"prisma": _caja, "caja": _caja, "cilindro": _redondo, "revolucion": _revolucion}
-
-
-def _a_caja(v):
-    """Forma sin registrar: se reduce a su caja con lo que tenga (ancho = 2 × semiancho, fondo = largo, centrada en x, y)."""
-    v = dict(v); dep = {}
-    if "W" not in v and "semiancho" in v: v["W"] = 2 * v["semiancho"]; dep["W"] = "semiancho"
-    if "D" not in v and "largo" in v: v["D"] = v["largo"]; dep["D"] = "largo"
-    if "W" in dep and "x" in v: v["x"] -= v["W"] / 2
-    if "D" in dep and "y" in v: v["y"] -= v["D"] / 2
-    out, nec = _caja(v); cambia = lambda ks: [dep.get(k, k) for k in ks]
-    return {vista: [(p, cambia(ks)) for p, ks in segs] for vista, segs in out.items()}, {k: cambia(ks) for k, ks in nec.items()}
+_a_caja = _caja          # forma sin registrar: se dibuja como la caja que la envuelve (su ancho y su fondo ya salen de sus variables propias en el tablero)
 
 
 def dibujables(tablero, estado):
@@ -118,19 +108,14 @@ def volumen(tablero, estado):
     for p in tablero["piezas"]:
         if p.get("solo"): continue
         v = {k: (x["min"] + x["max"]) / 2 for k, x in V.get(p["id"], {}).items() if x["min"] is not None}; forma = p.get("forma"); m = None
-        if forma in ("cilindro", "revolucion") or (forma not in FORMAS and "radio" in v):
-            r = v.get("radio", v["W"] / 2 if "W" in v else None); cx = v.get("x") if "radio" in v else (v["x"] + r if "x" in v and r else None)
-            if None not in (r, cx) and all(k in v for k in ("y", "z", "zt")) and v["zt"] > v["z"]:
-                if forma == "revolucion":
-                    m = trimesh.creation.icosphere(subdivisions=3, radius=1.0); m.apply_scale([r, r, (v["zt"] - v["z"]) / 2]); m.apply_translation([cx, v["y"], (v["z"] + v["zt"]) / 2])
-                else:
-                    m = trimesh.creation.cylinder(radius=r, height=v["zt"] - v["z"], sections=64); m.apply_translation([cx, v["y"], (v["z"] + v["zt"]) / 2])
-        else:
-            if forma not in FORMAS:
-                if "W" not in v and "semiancho" in v: v["W"] = 2 * v["semiancho"]; v["x"] = v["x"] - v["W"] / 2 if "x" in v else None
-                if "D" not in v and "largo" in v: v["D"] = v["largo"]; v["y"] = v["y"] - v["D"] / 2 if "y" in v else None
-            if all(v.get(k) is not None for k in ("x", "W", "y", "D", "z", "zt")) and v["zt"] > v["z"] and v["W"] > 0 and v["D"] > 0:
-                m = trimesh.creation.box(extents=[v["W"], v["D"], v["zt"] - v["z"]]); m.apply_translation([v["x"] + v["W"] / 2, v["y"] + v["D"] / 2, (v["z"] + v["zt"]) / 2])
+        if forma in ("cilindro", "revolucion"):
+            r, _ = _radio(v)
+            if r is not None and all(k in v for k in ("xc", "yc", "z", "zt")) and v["zt"] > v["z"]:
+                if forma == "revolucion": m = trimesh.creation.icosphere(subdivisions=3, radius=1.0); m.apply_scale([r, r, (v["zt"] - v["z"]) / 2])
+                else: m = trimesh.creation.cylinder(radius=r, height=v["zt"] - v["z"], sections=64)
+                m.apply_translation([v["xc"], v["yc"], (v["z"] + v["zt"]) / 2])
+        elif all(v.get(k) is not None for k in ("x", "W", "y", "D", "z", "zt")) and v["zt"] > v["z"] and v["W"] > 0 and v["D"] > 0:
+            m = trimesh.creation.box(extents=[v["W"], v["D"], v["zt"] - v["z"]]); m.apply_translation([v["x"] + v["W"] / 2, v["y"] + v["D"] / 2, (v["z"] + v["zt"]) / 2])
         (mallas.append(m) if m is not None else fuera.append(p.get("nombre", p["id"])))
     return (trimesh.util.concatenate(mallas) if mallas else None), fuera
 

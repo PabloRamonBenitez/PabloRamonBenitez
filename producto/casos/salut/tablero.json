@@ -250,9 +250,9 @@
    "mecanismo": "evidencia@F15"
   },
   {
-   "id": "modelo>columna.x",
+   "id": "modelo>columna.xc",
    "pieza": "columna",
-   "variable": "x",
+   "variable": "xc",
    "valor": 7.95,
    "margen": 0.5,
    "fuente": null,
@@ -261,9 +261,9 @@
    "supuesto": true
   },
   {
-   "id": "modelo>columna.y",
+   "id": "modelo>columna.yc",
    "pieza": "columna",
-   "variable": "y",
+   "variable": "yc",
    "valor": 12.16,
    "margen": 0.5,
    "fuente": null,
@@ -371,9 +371,9 @@
    "mecanismo": "evidencia@F02"
   },
   {
-   "id": "modelo>cuello.x",
+   "id": "modelo>cuello.xc",
    "pieza": "cuello",
-   "variable": "x",
+   "variable": "xc",
    "valor": 7.95,
    "margen": 0.5,
    "fuente": null,
@@ -382,9 +382,9 @@
    "supuesto": true
   },
   {
-   "id": "modelo>cuello.y",
+   "id": "modelo>cuello.yc",
    "pieza": "cuello",
-   "variable": "y",
+   "variable": "yc",
    "valor": 12.16,
    "margen": 0.5,
    "fuente": null,
@@ -415,9 +415,9 @@
    "mecanismo": "evidencia@F14+F18"
   },
   {
-   "id": "modelo>barril.x",
+   "id": "modelo>barril.xc",
    "pieza": "barril",
-   "variable": "x",
+   "variable": "xc",
    "valor": 7.95,
    "margen": 0.5,
    "fuente": null,
@@ -426,9 +426,9 @@
    "supuesto": true
   },
   {
-   "id": "modelo>barril.y",
+   "id": "modelo>barril.yc",
    "pieza": "barril",
-   "variable": "y",
+   "variable": "yc",
    "valor": 12.16,
    "margen": 0.5,
    "fuente": null,
@@ -492,9 +492,9 @@
    "mecanismo": "evidencia@F02"
   },
   {
-   "id": "modelo>tambor.x",
+   "id": "modelo>tambor.xc",
    "pieza": "tambor",
-   "variable": "x",
+   "variable": "xc",
    "valor": 7.95,
    "margen": 0.5,
    "fuente": null,
@@ -503,9 +503,9 @@
    "supuesto": true
   },
   {
-   "id": "modelo>tambor.y",
+   "id": "modelo>tambor.yc",
    "pieza": "tambor",
-   "variable": "y",
+   "variable": "yc",
    "valor": 12.16,
    "margen": 0.5,
    "fuente": null,
@@ -569,9 +569,9 @@
    "mecanismo": "evidencia@Alamy"
   },
   {
-   "id": "modelo>banda.x",
+   "id": "modelo>banda.xc",
    "pieza": "banda",
-   "variable": "x",
+   "variable": "xc",
    "valor": 7.95,
    "margen": 0.5,
    "fuente": null,
@@ -580,9 +580,9 @@
    "supuesto": true
   },
   {
-   "id": "modelo>banda.y",
+   "id": "modelo>banda.yc",
    "pieza": "banda",
-   "variable": "y",
+   "variable": "yc",
    "valor": 12.16,
    "margen": 0.5,
    "fuente": null,
@@ -646,9 +646,9 @@
    "mecanismo": "evidencia@F01"
   },
   {
-   "id": "modelo>visera.x",
+   "id": "modelo>visera.xc",
    "pieza": "visera",
-   "variable": "x",
+   "variable": "xc",
    "valor": 7.95,
    "margen": 0.5,
    "fuente": null,
@@ -657,9 +657,9 @@
    "supuesto": true
   },
   {
-   "id": "modelo>visera.y",
+   "id": "modelo>visera.yc",
    "pieza": "visera",
-   "variable": "y",
+   "variable": "yc",
    "valor": 12.16,
    "margen": 0.5,
    "fuente": null,
@@ -712,9 +712,9 @@
    "mecanismo": "evidencia@F01"
   },
   {
-   "id": "modelo>remate.x",
+   "id": "modelo>remate.xc",
    "pieza": "remate",
-   "variable": "x",
+   "variable": "xc",
    "valor": 7.95,
    "margen": 0.5,
    "fuente": null,
@@ -723,9 +723,9 @@
    "supuesto": true
   },
   {
-   "id": "modelo>remate.y",
+   "id": "modelo>remate.yc",
    "pieza": "remate",
-   "variable": "y",
+   "variable": "yc",
    "valor": 12.16,
    "margen": 0.5,
    "fuente": null,

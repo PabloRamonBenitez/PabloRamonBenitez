@@ -58,23 +58,24 @@ def test_el_orden_importa_en_las_relaciones_con_direccion():
     y = _v(I, "ala_este", "y"); assert y["al_menos"] == 5.9 and y["min"] is None and y["estado"] == "niebla"                  # solo se sabe que empieza detrás del zócalo
 
 
-def test_una_pieza_redonda_se_situa_por_su_centro_y_una_caja_por_su_esquina():
+def test_cualquier_forma_se_situa_igual_por_borde_tamano_y_centro():
     C = _rel("concentrico", "tambor", "zocalo"); V = _rel("sobresale", "tambor", "zocalo", eje="Y")
     hs = hechos(_fuentes(("ana", "aerea_oblicua", [C, V]), ("luis", "cenital", [C, V])))
     M = [_m("zocalo", "x", 0, "f1"), _m("zocalo", "W", 30, "f1"), _m("zocalo", "y", 0, "f1"), _m("zocalo", "D", 10, "f1"), _m("tambor", "radio", 8, "f2")]
-    I, d = _tablero(dict(hechos=hs), M)
-    assert abs((_v(I, "tambor", "x")["min"] + _v(I, "tambor", "x")["max"]) / 2 - 15) < 1e-6 and abs((_v(I, "tambor", "y")["min"] + _v(I, "tambor", "y")["max"]) / 2 - 5) < 1e-6
+    I, d = _tablero(dict(hechos=hs), M); medio = lambda k: (_v(I, "tambor", k)["min"] + _v(I, "tambor", k)["max"]) / 2
+    assert abs(medio("xc") - 15) < 1e-6 and abs(medio("yc") - 5) < 1e-6          # el centro del tambor es el del zócalo
+    assert abs(medio("W") - 16) < 1e-6 and abs(medio("x") - 7) < 1e-6 and abs(medio("y") + 3) < 1e-6     # y de ahí, con su radio, dónde empieza
     sob = next(r for r in I["relaciones_vistas"] if "sobresale" in r["texto"]); assert sob["texto"] == "Tambor sobresale de zocalo por los dos lados en fondo"
-    # con un tambor de radio 3 el hecho «sobresale en fondo» no puede ser: centro en 5, llega de 2 a 8, dentro del zócalo (0 a 10)
-    M2 = M[:-1] + [_m("tambor", "radio", 3, "f2"), _m("tambor", "y", 5, "f2")]
+    # con un tambor de radio 3 el hecho «sobresale en fondo» no puede ser: centro en 5, va de 2 a 8, dentro del zócalo (0 a 10)
+    M2 = M[:-1] + [_m("tambor", "radio", 3, "f2"), _m("tambor", "yc", 5, "f2")]
     I2, _ = _tablero(dict(hechos=hs), M2); sob = next(r for r in I2["relaciones_vistas"] if "sobresale" in r["texto"]); assert sob["estado"] == "desmentida"
 
 
 def test_lo_que_no_se_sabe_pasar_a_numeros_se_dice_y_no_se_inventa():
     P = _rel("paralelo", "ala_este", "ala_oeste"); X = _rel("simetria", "ala_este", "torre_que_no_existe"); Q = _rel("detras_de", "arco", "zocalo"); V = _rel("sobresale", "tambor", "zocalo")
     hs = hechos(_fuentes(("ana", "suelo", [P, X, Q, V]), ("luis", "suelo", [P, X, Q, V])))
-    d = desde_hechos(dict(hechos=hs), PIEZAS); assert not d["reglas"] and len(d["fuera"]) == 4
-    f = " | ".join(d["fuera"]); assert "alineadas con los ejes" in f and "no son piezas del tablero" in f and "piezas de esta forma" in f and "en qué dirección" in f
+    d = desde_hechos(dict(hechos=hs), PIEZAS); assert {r["grupo"] for r in d["reglas"]} == {"Arco está detrás de zocalo"} and len(d["fuera"]) == 3     # una forma rara también se sitúa
+    f = " | ".join(d["fuera"]); assert "alineadas con los ejes" in f and "no son piezas del tablero" in f and "en qué dirección" in f
 
 
 def test_un_hecho_solo_de_maqueta_o_dibujo_no_entra():

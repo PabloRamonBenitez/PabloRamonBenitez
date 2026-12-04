@@ -107,9 +107,9 @@
    "mecanismo": "evidencia@ortofoto"
   },
   {
-   "id": "origen>plaza.x",
+   "id": "origen>plaza.xc",
    "pieza": "plaza",
-   "variable": "x",
+   "variable": "xc",
    "valor": 10.66,
    "margen": 0.0,
    "fuente": null,
@@ -118,9 +118,9 @@
    "convenio": true
   },
   {
-   "id": "origen>plaza.y",
+   "id": "origen>plaza.yc",
    "pieza": "plaza",
-   "variable": "y",
+   "variable": "yc",
    "valor": 5.71,
    "margen": 0.0,
    "fuente": null,
@@ -173,9 +173,9 @@
    "mecanismo": "evidencia@ortofoto_bing"
   },
   {
-   "id": "modelo>plataforma.x",
+   "id": "modelo>plataforma.xc",
    "pieza": "plataforma",
-   "variable": "x",
+   "variable": "xc",
    "valor": 10.35,
    "margen": 0.5,
    "fuente": null,
@@ -184,9 +184,9 @@
    "supuesto": true
   },
   {
-   "id": "modelo>plataforma.y",
+   "id": "modelo>plataforma.yc",
    "pieza": "plataforma",
-   "variable": "y",
+   "variable": "yc",
    "valor": 8.7,
    "margen": 0.5,
    "fuente": null,
@@ -250,9 +250,9 @@
    "mecanismo": "evidencia@F0c6c71"
   },
   {
-   "id": "modelo>sala_sur.x",
+   "id": "modelo>sala_sur.xc",
    "pieza": "sala_sur",
-   "variable": "x",
+   "variable": "xc",
    "valor": 0.0,
    "margen": 0.5,
    "fuente": null,
@@ -261,9 +261,9 @@
    "supuesto": true
   },
   {
-   "id": "modelo>sala_sur.y",
+   "id": "modelo>sala_sur.yc",
    "pieza": "sala_sur",
-   "variable": "y",
+   "variable": "yc",
    "valor": 0.0,
    "margen": 0.5,
    "fuente": null,
@@ -316,9 +316,9 @@
    "mecanismo": "evidencia@F0c6c71"
   },
   {
-   "id": "modelo>sala_norte.x",
+   "id": "modelo>sala_norte.xc",
    "pieza": "sala_norte",
-   "variable": "x",
+   "variable": "xc",
    "valor": 7.23,
    "margen": 0.5,
    "fuente": null,
@@ -327,9 +327,9 @@
    "supuesto": true
   },
   {
-   "id": "modelo>sala_norte.y",
+   "id": "modelo>sala_norte.yc",
    "pieza": "sala_norte",
-   "variable": "y",
+   "variable": "yc",
    "valor": 25.88,
    "margen": 0.7764,
    "fuente": null,

@@ -59,14 +59,15 @@ def desde_expediente(carpeta):
                               metodo="supuesto", lector="expediente", supuesto=True))
         # lo que el modelo usa sin una medida trazable (posiciones, cotas calculadas) entra como SUPUESTO: se ve, pero no puede cerrar nada
         con = {m["variable"] for m in M if m["pieza"] == p["id"]}; sueltos = {}
-        if p.get("centro") is not None: sueltos.update(x=p["centro"][0], y=p["centro"][1])
+        if p.get("centro") is not None: sueltos.update(xc=p["centro"][0], yc=p["centro"][1])
         elif p.get("malla") is not None:                           # sin centro declarado: la caja que ocupa la pieza en planta
             from representador.construir import a_trimesh
             (x0, y0, _), (x1, y1, _) = a_trimesh(p["malla"]).bounds; sueltos.update(x=x0, y=y0, W=x1 - x0, D=y1 - y0)
         for par, (var, _) in PARAMETROS.items():                   # cualquier número de la pieza que no venga de una medida directa
             if isinstance(p.get(par), (int, float)) and var != "razon_trasera": sueltos[var] = p[par]
-        if not P and "x" in sueltos and "y" in sueltos:            # la primera pieza fija el origen de coordenadas: es un convenio, no una incógnita
-            for var in ("x", "y"):
+        par = next((q for q in (("xc", "yc"), ("x", "y")) if all(k in sueltos for k in q)), None)
+        if not P and par:                                          # la primera pieza fija el origen de coordenadas: es un convenio, no una incógnita
+            for var in par:
                 M.append(dict(id=f"origen>{p['id']}.{var}", pieza=p["id"], variable=var, valor=float(sueltos.pop(var)), margen=0.0, fuente=None, metodo="origen_de_coordenadas", lector="expediente", convenio=True))
         centros.setdefault(str(cx.origen.get(f"{p['id']}.centro")), []).append(p["id"])
         for var, val in sueltos.items():
@@ -167,12 +168,10 @@ SIN_ECUACION = {"paralelo": "en esta capa todas las piezas van alineadas con los
 
 def _a_lo_largo(p, eje):
     """Dónde empieza, dónde acaba y dónde está el centro de una pieza a lo largo de un eje de la planta, como suma de sus variables.
-    Una pieza con radio se sitúa por su centro; una sin variables propias, por su esquina. De otras formas no se sabe todavía."""
-    pos, tam = {"X": ("x", "W"), "Y": ("y", "D")}[eje]; i = p["id"]; propias = p.get("variables") or {}
+    Vale para cualquier forma: el tablero sitúa todas igual (borde, tamaño y centro)."""
+    pos, tam, cen = {"X": ("x", "W", "xc"), "Y": ("y", "D", "yc")}[eje]; i = p["id"]
     if p.get("solo"): return None
-    if "radio" in propias: return dict(ini=[[[i, pos], 1], [[i, "radio"], -1]], fin=[[[i, pos], 1], [[i, "radio"], 1]], centro=[[[i, pos], 1]])
-    if propias: return None
-    return dict(ini=[[[i, pos], 1]], fin=[[[i, pos], 1], [[i, tam], 1]], centro=[[[i, pos], 1], [[i, tam], 0.5]])
+    return dict(ini=[[[i, pos], 1]], fin=[[[i, pos], 1], [[i, tam], 1]], centro=[[[i, cen], 1]])
 
 
 def _menos(A, B): return A + [[v, -k] for v, k in B]

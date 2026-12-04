@@ -43,7 +43,11 @@ import json, math, os
 from collections import defaultdict
 from itertools import combinations
 
-BASE = {"x": "X", "y": "Y", "z": "Z", "W": "X", "D": "Y", "H": "Z", "zt": "Z"}
+# Cada pieza, a lo largo de cada eje: dónde empieza, cuánto mide y dónde acaba o dónde está su centro. Siempre igual, sea cual sea su forma:
+#   a lo ancho: x (borde izquierdo), W (ancho), xc (centro) · en fondo: y (borde de delante), D (fondo), yc (centro) · en alto: z (base), H (alto), zt (cota superior)
+BASE = {"x": "X", "y": "Y", "z": "Z", "W": "X", "D": "Y", "H": "Z", "zt": "Z", "xc": "X", "yc": "Y"}
+# variables propias de una forma que, por definición, fijan una medida general: el ancho de un cuerpo redondo es dos veces su radio
+DEFINE = {"radio": {"W": 2.0, "D": 2.0}, "semiancho": {"W": 2.0}, "largo": {"D": 1.0}}
 INF = math.inf
 VE = {"X": "una vista desde arriba o un alzado de frente", "Y": "una vista desde arriba o una vista de lado", "Z": "un alzado, una sección o una foto desde el suelo",
       "XY": "una vista desde arriba"}
@@ -67,8 +71,14 @@ class Tablero:
             for k, eje in ejes.items():
                 self.vars[(p["id"], k)] = dict(pieza=p["id"], variable=k, eje=eje, lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), sin_comprobar=False,
                                                medidas=[], discordantes=[], deducida_de=[], tolerancia=(p.get("tolerancias") or {}).get(k))
-            if all((p["id"], k) in self.vars for k in ("zt", "z", "H")):
-                self._ec("identidad", f"cota superior = base + alto ({p.get('nombre', p['id'])})", [((p["id"], "zt"), 1), ((p["id"], "z"), -1), ((p["id"], "H"), -1)])
+            i, nom = p["id"], p.get("nombre", p["id"])
+            if all((i, k) in self.vars for k in ("zt", "z", "H")):
+                self._ec("identidad", f"cota superior = base + alto ({nom})", [((i, "zt"), 1), ((i, "z"), -1), ((i, "H"), -1)])
+            for c, a, t, donde in (("xc", "x", "W", "a lo ancho"), ("yc", "y", "D", "en fondo")):
+                if all((i, k) in self.vars for k in (c, a, t)): self._ec("identidad", f"centro {donde} = borde + mitad del tamaño ({nom})", [((i, c), 1), ((i, a), -1), ((i, t), -0.5)])
+            for k, spec in (p.get("variables") or {}).items():
+                for gen, veces in (spec.get("define") or DEFINE.get(k, {})).items():
+                    if (i, gen) in self.vars and (i, k) in self.vars: self._ec("identidad", f"{NOMBRE.get(gen, gen)} = {veces:g} × {NOMBRE.get(k, k)} ({nom})", [((i, gen), 1), ((i, k), -veces)])
         self.auxiliar = {p["id"] for p in datos["piezas"] if p.get("solo")}
         self.nombre = {p["id"]: p.get("nombre", p["id"]) for p in datos["piezas"]}
         for r in datos.get("reglas", []): self._regla(r)
@@ -98,7 +108,7 @@ class Tablero:
         elif t == "mismo_centro":
             a = r["piezas"][0]
             for b in r["piezas"][1:]:
-                for k in ("x", "y"): self._ec(t, f"{n[a]} y {n[b]} comparten centro", [((a, k), 1), ((b, k), -1)], margen=r.get("margen", 0))
+                for k in ("xc", "yc"): self._ec(t, f"{n[a]} y {n[b]} comparten centro", [((a, k), 1), ((b, k), -1)], margen=r.get("margen", 0))
         elif t == "proporcion":
             g = r.get("margen", 0.0)                                          # el margen de la razón se reparte al propagar (ver _despejar)
             self.ecuaciones.append(dict(tipo=t, texto=f"{n[r['a'][0]]} es {r['razon']:g} veces {n[r['b'][0]]} en {r['a'][1]}",
@@ -233,18 +243,19 @@ class Tablero:
         return "cerrada" if len(v["mecanismos"] - {"convenio"}) >= 2 and construido and v["hi"] - v["lo"] <= 2 * tol + 1e-9 else "acotada"
 
     def _comprobar_relaciones(self):
-        """Una relación declarada («apoya sobre», «son iguales», «mismo centro») se comprueba cuando todas sus variables tienen medida propia:
-        si las medidas la cumplen dentro de tolerancia queda COMPROBADA y ya puede cerrar datos; si la incumplen queda DESMENTIDA y deja
-        de propagar (no es una mina entre fuentes: es una relación que no era cierta); si aún no hay datos a todos los lados, SIN COMPROBAR."""
+        """Una relación declarada o vista («apoya sobre», «son iguales», «está detrás de») se comprueba cuando todas sus variables se conocen
+        por medidas, directamente o a través de definiciones (el centro sale del borde y el tamaño; el ancho, del radio): si la cumplen
+        dentro de tolerancia queda COMPROBADA y ya puede cerrar datos; si la incumplen queda DESMENTIDA y deja de propagar (no es una
+        mina entre fuentes: es una relación que no era cierta); si aún no hay datos a todos los lados, SIN COMPROBAR."""
         for ec in self.ecuaciones:
-            ec.setdefault("firme0", ec.get("firme", False)); ec["firme"] = ec["firme0"]; ec["activa"] = True
+            ec["firme"] = ec["firme0"]; ec["activa"] = True
             if ec["firme0"]: ec["estado"] = "segura"; continue
             ec["estado"] = "sin_comprobar"
             if "razon" in ec: continue
             T = [(self.vars[v], k) for v, k in ec["terminos"]]
-            if any("directo" not in x or x["supuesto"] for x, _ in T): continue
-            lo = sum(min(k * x["directo"][0], k * x["directo"][1]) for x, k in T); hi = sum(max(k * x["directo"][0], k * x["directo"][1]) for x, k in T)
-            mag = max(abs(sum(x["directo"]) / 2) for x, _ in T); tol = max(0.15, 0.02 * mag)
+            if any(not math.isfinite(x["lo"]) or not math.isfinite(x["hi"]) or x["supuesto"] for x, _ in T): continue
+            lo = sum(min(k * x["lo"], k * x["hi"]) for x, k in T); hi = sum(max(k * x["lo"], k * x["hi"]) for x, k in T)
+            mag = max(abs(x["lo"] + x["hi"]) / 2 for x, _ in T); tol = max(0.15, 0.02 * mag)
             if "rango" in ec:                                                   # desigualdad: se cumple si todo lo medido cae dentro; se desmiente si todo cae fuera
                 a, b = ec["rango"]
                 if lo > b + 1e-9 or hi < a - 1e-9:
@@ -263,7 +274,11 @@ class Tablero:
             self.minas, self.cascada, self.discordancias, self._repetir = [], [], [], False
             for v in self.vars.values():
                 v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), sin_comprobar=False, otra_epoca=False, medidas=[], discordantes=[], deducida_de=[]); v.pop("directo", None)
-            self._cruzar(); self._comprobar_relaciones(); self._propagar()
+            self._cruzar()
+            for ec in self.ecuaciones: ec.setdefault("firme0", ec.get("firme", False)); ec["firme"] = ec["firme0"]; ec["activa"] = ec["firme0"]
+            self._propagar()                                                   # primero, solo lo seguro: medidas y definiciones
+            self._comprobar_relaciones()                                       # con eso se mira qué relaciones se cumplen
+            self._propagar()                                                   # y después propagan también las que no están desmentidas
             if not self._repetir: break
 
     def resolver(self):
@@ -292,7 +307,7 @@ class Tablero:
         n = defaultdict(int); atables = defaultdict(int)
         en_regla = {v for ec in self.ecuaciones if ec["tipo"] != "identidad" for v, _ in ec["terminos"]}
         for k, v in self.vars.items():
-            if v["estado"] == "niebla":
+            if v["estado"] == "niebla" and k[1] not in ("xc", "yc"):               # el centro no es una incógnita más: sale del borde y el tamaño
                 n[v["eje"]] += 1
                 if k in en_regla: atables[v["eje"]] += 1
         return dict(niebla=dict(n), atadas_por_regla=dict(atables))
@@ -301,9 +316,11 @@ class Tablero:
         """Qué conviene conseguir, de más a menos urgente, en palabras corrientes: primero las contradicciones; después, por pieza y eje,
         lo que no se sabe, lo que solo es un supuesto y lo que depende de una sola fuente. Las piezas de las que ya se sabe algo van antes."""
         J = [dict(prioridad=0, tipo="mina", texto="Se contradicen: " + m["texto"]) for m in self.minas]
+        J += [dict(prioridad=0.5, tipo="relacion", texto=f"No cuadra: «{r['texto']}»" + (f" (lo dicen {r['respaldo']['fuentes']} fuentes)" if r.get("respaldo") else "") + f", pero {r['detalle'] or 'las medidas no lo cumplen'}")
+              for r in self.vistas() if r["estado"] == "desmentida"]
         orden = {"niebla": 1, "supuesta": 2, "otra_epoca": 2.5, "acotada": 3}; G = defaultdict(list); sabe = defaultdict(int)
         for (p, k), v in self.vars.items():
-            if p in self.auxiliar: continue
+            if p in self.auxiliar or k in ("xc", "yc"): continue
             if v["estado"] in ("acotada", "cerrada"): sabe[p] += 1
             est = "otra_epoca" if v["estado"] == "acotada" and v.get("otra_epoca") else v["estado"]
             if est in orden and not (k == "zt" and self.vars.get((p, "H"), {}).get("estado") == v["estado"]): G[(p, v["eje"], est)].append(k)
@@ -320,10 +337,12 @@ class Tablero:
         return J
 
     def vistas(self):
-        """Las relaciones que vienen de un hecho visto en las fuentes, una por hecho: en qué se ha comprobado, en qué se ha desmentido y en qué falta."""
+        """Las relaciones que vienen de un hecho visto en las fuentes, una por hecho: en qué se ha comprobado, en qué se ha desmentido y en qué
+        falta. Y las declaradas a mano, solo si las medidas las desmienten."""
         G = {}
         for e in self.ecuaciones:
             if e.get("grupo"): G.setdefault(e["grupo"], []).append(e)
+            elif e["tipo"] != "identidad" and e.get("estado") == "desmentida": G.setdefault(e["texto"][0].upper() + e["texto"][1:], []).append(e)   # una relación declarada que no cuadra también se enseña
         out = []
         for g, es in G.items():
             por = defaultdict(list)
@@ -349,7 +368,7 @@ class Tablero:
                     epoca_del_proyecto=self.objetivo, cambios_entre_epocas=self.cambios, lecturas_discordantes=self.discordancias, supuestos_descartados=self.descartes, cascada=self.cascada, jugadas=self.jugadas())
 
 
-NOMBRE = {"x": "posición a lo ancho", "y": "posición en fondo", "z": "cota de la base", "W": "ancho", "D": "fondo", "H": "alto", "zt": "cota superior",
+NOMBRE = {"xc": "centro a lo ancho", "yc": "centro en fondo", "x": "posición a lo ancho", "y": "posición en fondo", "z": "cota de la base", "W": "ancho", "D": "fondo", "H": "alto", "zt": "cota superior",
           "radio": "radio", "semiancho": "mitad del ancho", "largo": "largo", "razon_trasera": "cuánto baja hacia atrás"}
 
 

@@ -2,7 +2,7 @@
  "formato": 1,
  "resumen": {
   "leer": 0,
-  "buscar": 39,
+  "buscar": 31,
   "resolver": 0
  },
  "caras_para_abatir": [
@@ -38,314 +38,6 @@
   }
  ],
  "peticiones": [
-  {
-   "tipo": "buscar",
-   "pieza": "cuello",
-   "eje": "X",
-   "estado": "niebla",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de frente",
-    "debe_verse": "Cuello",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Cuello (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Cuello."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "cuello",
-   "eje": "Y",
-   "estado": "niebla",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de costado",
-    "debe_verse": "Cuello",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Cuello (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Cuello."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "columna",
-   "eje": "X",
-   "estado": "niebla",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de frente",
-    "debe_verse": "Columna",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Columna (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Columna."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "columna",
-   "eje": "Y",
-   "estado": "niebla",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de costado",
-    "debe_verse": "Columna",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Columna (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Columna."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "banda",
-   "eje": "X",
-   "estado": "niebla",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de frente",
-    "debe_verse": "Banda acristalada",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Banda acristalada (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Banda acristalada."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "banda",
-   "eje": "Y",
-   "estado": "niebla",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de costado",
-    "debe_verse": "Banda acristalada",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Banda acristalada (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Banda acristalada."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "barril",
-   "eje": "X",
-   "estado": "niebla",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de frente",
-    "debe_verse": "Barril",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Barril (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Barril."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "barril",
-   "eje": "Y",
-   "estado": "niebla",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de costado",
-    "debe_verse": "Barril",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Barril (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Barril."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "remate",
-   "eje": "X",
-   "estado": "niebla",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de frente",
-    "debe_verse": "Remate",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Remate (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Remate."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "remate",
-   "eje": "Y",
-   "estado": "niebla",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de costado",
-    "debe_verse": "Remate",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Remate (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Remate."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "tambor",
-   "eje": "X",
-   "estado": "niebla",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de frente",
-    "debe_verse": "Tambor",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Tambor (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Tambor."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "tambor",
-   "eje": "Y",
-   "estado": "niebla",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de costado",
-    "debe_verse": "Tambor",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Tambor (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Tambor."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "visera",
-   "eje": "X",
-   "estado": "niebla",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de frente",
-    "debe_verse": "Visera",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Visera (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Visera."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "visera",
-   "eje": "Y",
-   "estado": "niebla",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de costado",
-    "debe_verse": "Visera",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Visera (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Visera."
-  },
   {
    "tipo": "buscar",
    "pieza": "cuello",
@@ -389,73 +81,6 @@
     ]
    },
    "texto": "Cuello (posición en fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Cuello."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "base",
-   "eje": "X",
-   "estado": "supuesta",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de frente",
-    "debe_verse": "Base (planta baja y alas)",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Base (planta baja y alas) (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Base (planta baja y alas)."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "base",
-   "eje": "Y",
-   "estado": "supuesta",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de costado",
-    "debe_verse": "Base (planta baja y alas)",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Base (planta baja y alas) (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Base (planta baja y alas)."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "base",
-   "eje": "Z",
-   "estado": "supuesta",
-   "falta": [
-    "z",
-    "H"
-   ],
-   "lado": "de frente o de costado",
-   "para_el_buscador": {
-    "altura_de_camara": "street",
-    "lado": "de frente o de costado",
-    "debe_verse": "Base (planta baja y alas)",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" fachada",
-     "\"Hotel Salut (Салют)\" lateral",
-     "\"Hotel Salut (Салют)\" facade",
-     "\"Hotel Salut (Салют)\" side view"
-    ]
-   },
-   "texto": "Base (planta baja y alas) (cota de la base y alto): el proyecto no tiene lista de imágenes. Hay que buscar una vista de frente o de costado donde se vea Base (planta baja y alas)."
   },
   {
    "tipo": "buscar",
@@ -593,17 +218,17 @@
   },
   {
    "tipo": "buscar",
-   "pieza": "barril",
+   "pieza": "base",
    "eje": "X",
    "estado": "supuesta",
    "falta": [
-    "x"
+    "W"
    ],
    "lado": "de frente",
    "para_el_buscador": {
     "altura_de_camara": "top_down",
     "lado": "de frente",
-    "debe_verse": "Barril",
+    "debe_verse": "Base (planta baja y alas)",
     "consultas": [
      "\"Hotel Salut (Салют)\" vista aérea",
      "\"Hotel Salut (Салют)\" satélite",
@@ -611,43 +236,21 @@
      "\"Hotel Salut (Салют)\" satellite"
     ]
    },
-   "texto": "Barril (posición a lo ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Barril."
+   "texto": "Base (planta baja y alas) (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Base (planta baja y alas)."
   },
   {
    "tipo": "buscar",
-   "pieza": "barril",
-   "eje": "XY",
-   "estado": "supuesta",
-   "falta": [
-    "radio"
-   ],
-   "lado": "desde arriba",
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "desde arriba",
-    "debe_verse": "Barril",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Barril (radio): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Barril."
-  },
-  {
-   "tipo": "buscar",
-   "pieza": "barril",
+   "pieza": "base",
    "eje": "Y",
    "estado": "supuesta",
    "falta": [
-    "y"
+    "D"
    ],
    "lado": "de costado",
    "para_el_buscador": {
     "altura_de_camara": "top_down",
     "lado": "de costado",
-    "debe_verse": "Barril",
+    "debe_verse": "Base (planta baja y alas)",
     "consultas": [
      "\"Hotel Salut (Салют)\" vista aérea",
      "\"Hotel Salut (Салют)\" satélite",
@@ -655,21 +258,22 @@
      "\"Hotel Salut (Салют)\" satellite"
     ]
    },
-   "texto": "Barril (posición en fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Barril."
+   "texto": "Base (planta baja y alas) (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Base (planta baja y alas)."
   },
   {
    "tipo": "buscar",
-   "pieza": "barril",
+   "pieza": "base",
    "eje": "Z",
    "estado": "supuesta",
    "falta": [
+    "z",
     "H"
    ],
    "lado": "de frente o de costado",
    "para_el_buscador": {
     "altura_de_camara": "street",
     "lado": "de frente o de costado",
-    "debe_verse": "Barril",
+    "debe_verse": "Base (planta baja y alas)",
     "consultas": [
      "\"Hotel Salut (Салют)\" fachada",
      "\"Hotel Salut (Салют)\" lateral",
@@ -677,7 +281,7 @@
      "\"Hotel Salut (Салют)\" side view"
     ]
    },
-   "texto": "Barril (alto): el proyecto no tiene lista de imágenes. Hay que buscar una vista de frente o de costado donde se vea Barril."
+   "texto": "Base (planta baja y alas) (cota de la base y alto): el proyecto no tiene lista de imágenes. Hay que buscar una vista de frente o de costado donde se vea Base (planta baja y alas)."
   },
   {
    "tipo": "buscar",
@@ -882,6 +486,140 @@
   },
   {
    "tipo": "buscar",
+   "pieza": "barril",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x",
+    "W"
+   ],
+   "lado": "de frente",
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de frente",
+    "debe_verse": "Barril",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Barril (posición a lo ancho y ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Barril."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "barril",
+   "eje": "XY",
+   "estado": "supuesta",
+   "falta": [
+    "radio"
+   ],
+   "lado": "desde arriba",
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "desde arriba",
+    "debe_verse": "Barril",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Barril (radio): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Barril."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "barril",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y",
+    "D"
+   ],
+   "lado": "de costado",
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de costado",
+    "debe_verse": "Barril",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Barril (posición en fondo y fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Barril."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "barril",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "para_el_buscador": {
+    "altura_de_camara": "street",
+    "lado": "de frente o de costado",
+    "debe_verse": "Barril",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" fachada",
+     "\"Hotel Salut (Салют)\" lateral",
+     "\"Hotel Salut (Салют)\" facade",
+     "\"Hotel Salut (Салют)\" side view"
+    ]
+   },
+   "texto": "Barril (alto): el proyecto no tiene lista de imágenes. Hay que buscar una vista de frente o de costado donde se vea Barril."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "cuello",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de frente",
+    "debe_verse": "Cuello",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Cuello (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Cuello."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "cuello",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de costado",
+    "debe_verse": "Cuello",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Cuello (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Cuello."
+  },
+  {
+   "tipo": "buscar",
    "pieza": "cuello",
    "eje": "Z",
    "estado": "acotada",
@@ -901,6 +639,94 @@
     ]
    },
    "texto": "Cuello (alto): el proyecto no tiene lista de imágenes. Hay que buscar una vista de frente o de costado donde se vea Cuello."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "columna",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de frente",
+    "debe_verse": "Columna",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Columna (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Columna."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "columna",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de costado",
+    "debe_verse": "Columna",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Columna (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Columna."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "remate",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de frente",
+    "debe_verse": "Remate",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Remate (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Remate."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "remate",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de costado",
+    "debe_verse": "Remate",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Remate (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba donde se vea Remate."
   }
  ]
 }

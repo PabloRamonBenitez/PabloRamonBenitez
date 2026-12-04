@@ -15,7 +15,7 @@ def _caso():
     for var, val in dict(x=0, W=60, y=0, D=14, z=0, zt=8).items():                      # bloque: cada variable por dos mecanismos
         M += [_m("bloque", var, val, "plano", "cota_escrita"), _m("bloque", var, val + 0.02, "satelite", "escala_de_teselas")]
     for var, val in dict(x=10, W=20, zt=48).items(): M.append(_m("torre", var, val, "plano", "cota_escrita"))      # torre: un alzado y nada del fondo
-    for var, val in dict(x=80, y=7, radio=5, z=0, zt=12).items(): M.append(_m("deposito", var, val, None, "oficio", margen=1.0, supuesto=True))
+    for var, val in dict(xc=80, yc=7, radio=5, z=0, zt=12).items(): M.append(_m("deposito", var, val, None, "oficio", margen=1.0, supuesto=True))
     for var, val in dict(x=30, y=30, semiancho=4, largo=10, z=0, zt=5).items(): M.append(_m("rara", var, val, "foto", "objeto_de_escala"))
     T = dict(formato=1, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="torre", nombre="Torre", forma="prisma"),
                                 dict(id="deposito", nombre="Depósito", forma="cilindro", variables={"radio": {"eje": "XY"}}),

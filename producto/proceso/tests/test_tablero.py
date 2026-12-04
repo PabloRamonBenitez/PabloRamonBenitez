@@ -50,8 +50,9 @@ def test_cerrar_exige_dos_mecanismos_distintos():
 def test_minas_de_medida_y_de_regla():
     d = _datos(); d["medidas"].append(_m("x1", "bloque", "D", 19.0, 0.3, "foto_7", "objeto_de_escala")); T = resolver(d)
     m = [x for x in T.minas if x["tipo"] == "medidas"]; assert len(m) == 1 and m[0]["variable"] == "D"
-    d = _datos(); d["medidas"].append(_m("x2", "torre", "H", 55.0, 0.5, "foto_9", "objeto_de_escala")); T = resolver(d)
-    r = [x for x in T.minas if x["tipo"] == "regla"]; assert len(r) == 1                                             # 55 no cabe con 48 − 8: una sola mina
+    # con la relación «apoya sobre» dada por segura, 55 no cabe con 48 − 8: una sola mina, que nombra las medidas de origen
+    d = _datos(); d["reglas"][0]["comprobada"] = True; d["medidas"].append(_m("x2", "torre", "H", 55.0, 0.5, "foto_9", "objeto_de_escala")); T = resolver(d)
+    r = [x for x in T.minas if x["tipo"] == "regla"]; assert len(r) == 1
     assert ["torre", "H"] in r[0]["variables"] and ["torre", "zt"] in r[0]["variables"] and ["bloque", "zt"] in r[0]["variables"]
     assert "foto_9" in r[0]["texto"] and "alzado" in r[0]["texto"]
     assert abs(sum(_v(T, "torre", "H")[k] for k in ("lo", "hi")) / 2 - 55.0) < 1e-6                                  # se anota, no se corrige
@@ -222,3 +223,18 @@ def test_una_relacion_sin_comprobar_no_toca_un_dato_ya_cerrado():
     I = resolver(dict(piezas=P, medidas=M, reglas=R)).informe(); a = _var(I, "a", "W")
     assert a["estado"] == "cerrada" and not a["por_relacion_sin_comprobar"] and (a["min"], a["max"]) == (19.9, 20.12)
     assert (_var(I, "b", "W")["min"], _var(I, "b", "W")["max"]) == (20.09, 20.11) and _var(I, "b", "W")["estado"] == "acotada"
+
+
+def test_toda_pieza_se_situa_igual_y_el_radio_fija_el_ancho():
+    P = [dict(id="t", nombre="Tambor", forma="cilindro", variables={"radio": {"eje": "XY"}}), dict(id="c", nombre="Caja", forma="prisma")]
+    M = [_md("t", "xc", 15.0, "f1"), _md("t", "radio", 8.0, "f1"), _md("c", "x", 2.0, "f1"), _md("c", "W", 10.0, "f1")]
+    I = resolver(dict(piezas=P, medidas=M, reglas=[])).informe(); medio = lambda p, k: (_var(I, p, k)["min"] + _var(I, p, k)["max"]) / 2
+    assert abs(medio("t", "W") - 16) < 1e-9 and abs(medio("t", "x") - 7) < 1e-9 and abs(medio("c", "xc") - 7) < 1e-9
+    assert "centro" not in " ".join(j["texto"] for j in I["jugadas"])                         # el centro no se pide aparte: sale del borde y el tamaño
+
+
+def test_si_la_relacion_no_es_segura_y_las_medidas_no_la_cumplen_se_duda_de_la_relacion():
+    # la misma contradicción, pero la relación solo estaba declarada: no es una mina entre fuentes, es la relación la que no cuadra, y se pide decidir
+    d = _datos(); d["medidas"].append(_m("x2", "torre", "H", 55.0, 0.5, "foto_9", "objeto_de_escala")); I = resolver(d).informe()
+    assert not I["minas"]; r = next(x for x in I["relaciones"] if x["tipo"] == "apoya_sobre"); assert r["estado"] == "desmentida"
+    assert any(j["tipo"] == "relacion" and "apoya sobre" in j["texto"] for j in I["jugadas"])

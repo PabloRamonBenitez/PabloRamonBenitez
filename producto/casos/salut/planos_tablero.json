@@ -35,7 +35,7 @@
        98.7
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "convenio",
      "depende_de": [
       "y",
       "D"
@@ -74,7 +74,7 @@
        98.7
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "convenio",
      "depende_de": [
       "x",
       "W"
@@ -280,8 +280,8 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
-      "y",
+      "xc",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -485,8 +485,8 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
-      "y",
+      "xc",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -690,8 +690,8 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
-      "y",
+      "xc",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -895,8 +895,8 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
-      "y",
+      "xc",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -1100,8 +1100,8 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
-      "y",
+      "xc",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -1305,8 +1305,8 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
-      "y",
+      "xc",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -1510,8 +1510,8 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
-      "y",
+      "xc",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -1591,7 +1591,7 @@
        7.25
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "convenio",
      "depende_de": [
       "x",
       "W"
@@ -1651,7 +1651,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -1671,7 +1671,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -1729,7 +1729,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -1749,7 +1749,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -1807,7 +1807,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -1827,7 +1827,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -1885,7 +1885,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -1905,7 +1905,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -1963,7 +1963,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -1983,7 +1983,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -2041,7 +2041,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -2061,7 +2061,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -2119,7 +2119,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -2139,7 +2139,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "x",
+      "xc",
       "radio"
      ],
      "margen": 0.5
@@ -2219,7 +2219,7 @@
        7.25
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "convenio",
      "depende_de": [
       "y",
       "D"
@@ -2279,7 +2279,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2299,7 +2299,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2357,7 +2357,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2377,7 +2377,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2435,7 +2435,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2455,7 +2455,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2513,7 +2513,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2533,7 +2533,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2591,7 +2591,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2611,7 +2611,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2669,7 +2669,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2689,7 +2689,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2747,7 +2747,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5
@@ -2767,7 +2767,7 @@
      ],
      "trazo": "punteada",
      "depende_de": [
-      "y",
+      "yc",
       "radio"
      ],
      "margen": 0.5

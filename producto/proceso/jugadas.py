@@ -46,6 +46,8 @@ def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
     for j in estado["jugadas"]:
         if j["tipo"] == "mina":
             out.append(dict(tipo="resolver", texto=j["texto"], accion="decidir cuál de las fuentes vale, o conseguir una tercera que desempate")); continue
+        if j["tipo"] == "relacion":
+            out.append(dict(tipo="resolver", texto=j["texto"], accion="comprobar las medidas de las dos piezas o la lectura de las fotos: una de las dos cosas no es cierta")); continue
         eje, pieza = j["eje"], j["pieza"]; V = VISTAS[eje]
         if j["tipo"] == "otra_epoca":                               # lo que hay es de otra época: hace falta una fuente de la del proyecto (fotos antiguas, planos, archivo)
             out.append(dict(tipo="buscar", pieza=pieza, eje=eje, estado="otra_epoca", falta=j["variables"], lado=V["lado"], texto=j["texto"],

@@ -76,3 +76,15 @@ con un dibujo de lo que falta, nunca con códigos.
 2. C con formato `hechos.json` y lectores existentes adaptados + lector de visión.
 3. D sobre la planta de cubiertas (restricciones de igualdad, simetría, paralelismo, concentricidad).
 4. E conectado al buscador.
+
+## 5. Primera versión (04/12/2026): `proceso/fuentes.py`
+
+- Hecho: A (lectura doble: curador + lectura visual, con lista de discrepancias), B (selección por casillas parte × uso, hasta 2
+  fuentes + 1 de sobra, o porque aporta un hecho nuevo) y la primera mitad de D (cruce de hechos: cerrado / abierto / mina; las
+  simetrías e igualdades cerradas hacen intercambiables las partes).
+- Regla de arquitecto añadida: maquetas y dibujos son **proyecto**; cuentan, pero no cierran un hecho sin una foto de lo construido.
+- Caso de desarrollo 2: 102 imágenes (91 del curador + 9 de socialistmodernism + 2 satélites) → 69 son del edificio, 10 elegidas,
+  7 hechos (6 cerrados). El curador falló en 22 de 91: 16 descartadas siendo el edificio y 6 aceptadas sin serlo.
+- Caso de desarrollo 3 (Instituto): 11 imágenes → 8 del edificio (3 son otros proyectos del arquitecto), solo 2 fuentes
+  independientes: hay que pasar el buscador.
+- Pendiente: D aplicado a la planta (restricciones), C con lector automático, E conectado al buscador, pantalla.

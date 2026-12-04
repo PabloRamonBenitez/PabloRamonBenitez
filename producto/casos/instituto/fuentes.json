@@ -1,0 +1,256 @@
+{
+ "formato": 1,
+ "partes": [
+  "torre",
+  "platillo",
+  "bloque_bajo"
+ ],
+ "lector": "lectura visual de Claude, 04/12/2026",
+ "imagenes": [
+  {
+   "id": "inst",
+   "autor": "fotógrafo de BACU (fotos actuales)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "platillo",
+     "que": "el platillo descansa sobre el bloque bajo, volado a ambos lados"
+    },
+    {
+     "tipo": "existe",
+     "parte": "torre",
+     "que": "la torre está detrás del bloque bajo, separada de la calle"
+    }
+   ],
+   "nota": "desde la calle, en escorzo"
+  },
+  {
+   "id": "inst1",
+   "autor": "fotógrafo de BACU (fotos actuales)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "torre"
+   ],
+   "hechos": [],
+   "nota": "torre detrás de una valla; el platillo asoma"
+  },
+  {
+   "id": "inst2",
+   "autor": "fotógrafo de BACU (fotos actuales)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "platillo",
+     "que": "el platillo descansa sobre el bloque bajo, volado a ambos lados"
+    },
+    {
+     "tipo": "existe",
+     "parte": "platillo",
+     "que": "el platillo es redondo en planta (cuerpo de revolución)"
+    }
+   ],
+   "nota": "de frente desde la calle"
+  },
+  {
+   "id": "inst3",
+   "autor": "fotógrafo de BACU (fotos actuales)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "partes": [
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "platillo",
+     "que": "el platillo es redondo en planta (cuerpo de revolución)"
+    }
+   ],
+   "nota": "dron casi desde arriba: la cubierta del platillo con nervios radiales"
+  },
+  {
+   "id": "inst4",
+   "autor": "fotógrafo de BACU (fotos actuales)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "platillo",
+     "que": "el platillo descansa sobre el bloque bajo, volado a ambos lados"
+    },
+    {
+     "tipo": "relacion",
+     "rel": "paralelo",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "existe",
+     "parte": "torre",
+     "que": "la torre está detrás del bloque bajo, separada de la calle"
+    }
+   ],
+   "nota": "desde lejos y alto"
+  },
+  {
+   "id": "inst5",
+   "autor": "fotógrafo de BACU (fotos actuales)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "torre",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "paralelo",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "existe",
+     "parte": "torre",
+     "que": "la torre está detrás del bloque bajo, separada de la calle"
+    }
+   ],
+   "nota": "torre sobre el bloque bajo"
+  },
+  {
+   "id": "inst6",
+   "autor": "archivo (fotos y maqueta de época)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "no",
+   "vista": "interior",
+   "partes": [],
+   "hechos": [],
+   "nota": "concierto de música de color de Yuryev (1966): no es el edificio"
+  },
+  {
+   "id": "inst7",
+   "autor": "archivo (fotos y maqueta de época)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "maqueta",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "platillo",
+     "que": "el platillo descansa sobre el bloque bajo, volado a ambos lados"
+    },
+    {
+     "tipo": "relacion",
+     "rel": "paralelo",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "existe",
+     "parte": "torre",
+     "que": "la torre está detrás del bloque bajo, separada de la calle"
+    }
+   ],
+   "nota": "maqueta de proyecto"
+  },
+  {
+   "id": "inst8",
+   "autor": "archivo (fotos y maqueta de época)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "no",
+   "vista": "maqueta",
+   "partes": [],
+   "hechos": [],
+   "nota": "maqueta de otro proyecto de Yuryev (Palacio de Cultura)"
+  },
+  {
+   "id": "inst9",
+   "autor": "archivo (fotos y maqueta de época)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "no",
+   "vista": "maqueta",
+   "partes": [],
+   "hechos": [],
+   "nota": "maqueta de otro conjunto"
+  },
+  {
+   "id": "inst10",
+   "autor": "archivo (fotos y maqueta de época)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "platillo",
+     "que": "el platillo descansa sobre el bloque bajo, volado a ambos lados"
+    }
+   ],
+   "nota": "foto de época desde la calle"
+  }
+ ]
+}

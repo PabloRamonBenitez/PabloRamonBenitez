@@ -1,0 +1,32 @@
+"""Fuentes del Instituto de Información Científica y Técnica de Kyiv (F. Yuryev, L. Novikov, 1971). Tercer edificio de desarrollo desde
+el 04/12/2026, a propuesta de Pablo; deja de ser edificio de prueba (casos/PRUEBA.md). Primera tanda: las 11 imágenes de
+socialistmodernism.com/the-institute-of-information-kiev (© BACU; solo análisis, no se copian). Lectura visual de Claude.
+Uso (desde producto/): python -m expediente.fuentes_instituto"""
+import json, os
+
+SALIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "casos", "instituto", "fuentes.json")
+PARTES = ["torre", "platillo", "bloque_bajo"]
+URL = "https://socialistmodernism.com/the-institute-of-information-kiev/"
+SOBRE = dict(tipo="existe", parte="platillo", que="el platillo descansa sobre el bloque bajo, volado a ambos lados")
+CIRC = dict(tipo="existe", parte="platillo", que="el platillo es redondo en planta (cuerpo de revolución)")
+PAR = dict(tipo="relacion", rel="paralelo", entre=["torre", "bloque_bajo"])
+DETRAS = dict(tipo="existe", parte="torre", que="la torre está detrás del bloque bajo, separada de la calle")
+FOTO, ARCH = "fotógrafo de BACU (fotos actuales)", "archivo (fotos y maqueta de época)"
+L = [  # (id, autor, es_el_edificio, vista, partes, hechos, nota)
+    ("inst", FOTO, "si", "suelo", PARTES, [SOBRE, DETRAS], "desde la calle, en escorzo"),
+    ("inst1", FOTO, "si", "suelo", ["torre"], [], "torre detrás de una valla; el platillo asoma"),
+    ("inst2", FOTO, "si", "suelo", ["platillo", "bloque_bajo"], [SOBRE, CIRC], "de frente desde la calle"),
+    ("inst3", FOTO, "si", "aerea_oblicua", ["platillo", "bloque_bajo"], [CIRC], "dron casi desde arriba: la cubierta del platillo con nervios radiales"),
+    ("inst4", FOTO, "si", "aerea_oblicua", PARTES, [SOBRE, PAR, DETRAS], "desde lejos y alto"),
+    ("inst5", FOTO, "si", "suelo", ["torre", "bloque_bajo"], [PAR, DETRAS], "torre sobre el bloque bajo"),
+    ("inst6", ARCH, "no", "interior", [], [], "concierto de música de color de Yuryev (1966): no es el edificio"),
+    ("inst7", ARCH, "si", "maqueta", PARTES, [SOBRE, PAR, DETRAS], "maqueta de proyecto"),
+    ("inst8", ARCH, "no", "maqueta", [], [], "maqueta de otro proyecto de Yuryev (Palacio de Cultura)"),
+    ("inst9", ARCH, "no", "maqueta", [], [], "maqueta de otro conjunto"),
+    ("inst10", ARCH, "si", "suelo", PARTES, [SOBRE], "foto de época desde la calle"),
+]
+
+if __name__ == "__main__":
+    ims = [dict(id=i, autor=a, fuente=URL, url=URL, año=None, es_el_edificio=es, vista=v, partes=p, hechos=h, nota=n) for i, a, es, v, p, h, n in L]
+    json.dump(dict(formato=1, partes=PARTES, lector="lectura visual de Claude, 04/12/2026", imagenes=ims), open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(SALIDA, len(ims))

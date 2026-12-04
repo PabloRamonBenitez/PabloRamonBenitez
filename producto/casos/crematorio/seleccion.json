@@ -1,0 +1,610 @@
+{
+ "elegidas": [
+  {
+   "id": "sm_mpk1",
+   "vista": "maqueta",
+   "autor": "proyecto original (archivo)",
+   "motivo": "ve que sala norte y sala sur son simétricas; vista de centro para el alzado, primera vista; vista de centro para la planta, primera vista; vista de plataforma para el alzado, primera vista; vista de plataforma para la planta, primera vista; vista de plaza para el alzado, primera vista; vista de plaza para la planta, primera vista; vista de sala norte para el alzado, primera vista; vista de sala norte para la planta, primera vista",
+   "hechos": 1
+  },
+  {
+   "id": "1909899375c199",
+   "vista": "aerea_oblicua",
+   "autor": "Artemco",
+   "motivo": "ve que plataforma: gradas concéntricas alrededor de las salas; ve que cada sala: aleta alta y puntiaguda en el lado que mira a la otra sala; ve que cada sala: el portón está en el lado contrario a la otra sala (mira hacia fuera); vista de plataforma para el alzado; vista de plataforma para la planta; vista de plaza para el alzado; vista de plaza para la planta; vista de sala norte para el alzado; vista de sala norte para la planta",
+   "hechos": 3
+  },
+  {
+   "id": "f8291ed7eff833",
+   "vista": "suelo",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "motivo": "ve que centro: entre las dos salas hay un elemento bajo: una concha pequeña y aletas; ve que plataforma: gradas concéntricas alrededor de las salas; ve que cada sala: aleta alta y puntiaguda en el lado que mira a la otra sala; vista de centro para el alzado; vista de plataforma para el alzado; vista de sala norte para el alzado",
+   "hechos": 3
+  },
+  {
+   "id": "ortofoto_bing",
+   "vista": "cenital",
+   "autor": "Bing",
+   "motivo": "vista de centro para la planta; vista de plataforma para la planta; vista de plaza para la planta; vista de sala norte para la planta",
+   "hechos": 1
+  },
+  {
+   "id": "cb08ef61211d84",
+   "vista": "suelo",
+   "autor": "Волтарс",
+   "motivo": "ve que sala norte y sala sur son simétricas; ve que centro: entre las dos salas hay un elemento bajo: una concha pequeña y aletas; vista de centro para el alzado",
+   "hechos": 3
+  },
+  {
+   "id": "03c27c565501e6",
+   "vista": "suelo",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "motivo": "ve que cada sala: 3 conchas escalonadas de delante a atrás; ve que cada sala: el portón está en el lado contrario a la otra sala (mira hacia fuera)",
+   "hechos": 2
+  },
+  {
+   "id": "2da1a0dbf2e4f6",
+   "vista": "suelo",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "motivo": "ve que centro: hueco circular en el suelo entre las salas",
+   "hechos": 2
+  },
+  {
+   "id": "0c6c71222ef914",
+   "vista": "suelo",
+   "autor": "Kiyanka",
+   "motivo": "ve que cada sala: 3 conchas escalonadas de delante a atrás",
+   "hechos": 1
+  },
+  {
+   "id": "a37b6c82662557",
+   "vista": "aerea_oblicua",
+   "autor": "Kiyanka",
+   "motivo": "vista de plaza para el alzado",
+   "hechos": 1
+  },
+  {
+   "id": "ortofoto",
+   "vista": "cenital",
+   "autor": "Esri",
+   "motivo": "vista de centro para la planta",
+   "hechos": 0
+  }
+ ],
+ "tabla": [
+  {
+   "parte": "plaza",
+   "uso": "planta",
+   "fuentes": 5,
+   "fotos": [
+    "sm_mpk1",
+    "1909899375c199",
+    "ortofoto_bing",
+    "a37b6c82662557",
+    "ortofoto"
+   ],
+   "via": null
+  },
+  {
+   "parte": "plaza",
+   "uso": "alzado",
+   "fuentes": 3,
+   "fotos": [
+    "sm_mpk1",
+    "1909899375c199",
+    "a37b6c82662557"
+   ],
+   "via": null
+  },
+  {
+   "parte": "plataforma",
+   "uso": "planta",
+   "fuentes": 5,
+   "fotos": [
+    "sm_mpk1",
+    "1909899375c199",
+    "ortofoto_bing",
+    "a37b6c82662557",
+    "ortofoto"
+   ],
+   "via": null
+  },
+  {
+   "parte": "plataforma",
+   "uso": "alzado",
+   "fuentes": 4,
+   "fotos": [
+    "sm_mpk1",
+    "1909899375c199",
+    "f8291ed7eff833",
+    "a37b6c82662557"
+   ],
+   "via": null
+  },
+  {
+   "parte": "sala_sur",
+   "uso": "planta",
+   "fuentes": 5,
+   "fotos": [
+    "sm_mpk1",
+    "1909899375c199",
+    "ortofoto_bing",
+    "a37b6c82662557",
+    "ortofoto"
+   ],
+   "via": "sala_norte"
+  },
+  {
+   "parte": "sala_sur",
+   "uso": "alzado",
+   "fuentes": 5,
+   "fotos": [
+    "sm_mpk1",
+    "1909899375c199",
+    "f8291ed7eff833",
+    "03c27c565501e6",
+    "cb08ef61211d84",
+    "0c6c71222ef914",
+    "a37b6c82662557"
+   ],
+   "via": "sala_norte"
+  },
+  {
+   "parte": "sala_norte",
+   "uso": "planta",
+   "fuentes": 5,
+   "fotos": [
+    "sm_mpk1",
+    "1909899375c199",
+    "ortofoto_bing",
+    "a37b6c82662557",
+    "ortofoto"
+   ],
+   "via": null
+  },
+  {
+   "parte": "sala_norte",
+   "uso": "alzado",
+   "fuentes": 5,
+   "fotos": [
+    "sm_mpk1",
+    "1909899375c199",
+    "f8291ed7eff833",
+    "03c27c565501e6",
+    "cb08ef61211d84",
+    "0c6c71222ef914",
+    "a37b6c82662557"
+   ],
+   "via": null
+  },
+  {
+   "parte": "centro",
+   "uso": "planta",
+   "fuentes": 3,
+   "fotos": [
+    "sm_mpk1",
+    "ortofoto_bing",
+    "ortofoto"
+   ],
+   "via": null
+  },
+  {
+   "parte": "centro",
+   "uso": "alzado",
+   "fuentes": 3,
+   "fotos": [
+    "sm_mpk1",
+    "f8291ed7eff833",
+    "2da1a0dbf2e4f6",
+    "cb08ef61211d84"
+   ],
+   "via": null
+  }
+ ],
+ "huecos": [],
+ "hechos": [
+  {
+   "clave": [
+    "existe",
+    "cada sala",
+    "aleta alta y puntiaguda en el lado que mira a la otra sala"
+   ],
+   "hecho": {
+    "tipo": "existe",
+    "parte": "cada sala",
+    "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+   },
+   "valor": null,
+   "estado": "cerrado",
+   "fuentes": 12,
+   "fotos": [
+    "fe89db13e8f15e",
+    "73b279f9032817",
+    "8a52a1753297a6",
+    "7fd6101bd77b2e",
+    "cb08ef61211d84",
+    "33f8f281859b4e",
+    "8709420c3e4f1c",
+    "f11fbc7766438e",
+    "63886a596b7e77",
+    "0402fd4518daae",
+    "0693284ef5d34c",
+    "1909899375c199",
+    "304452dd0443b0",
+    "c5085fb07d1034",
+    "7cb8ceeb041ba8",
+    "b76f867df788a1",
+    "1c7ad9e7d6c515",
+    "f8291ed7eff833",
+    "e95843b2571e65",
+    "6291c75540a4bd",
+    "sm_mpk4",
+    "sm_mpk5",
+    "sm_mpk7",
+    "sm_mpk9"
+   ],
+   "autores": [
+    "antonina vyshnevska",
+    "archivo emil.architect (pastvu)",
+    "artemco",
+    "bacu (fotos)",
+    "eugeneloza",
+    "hunbille",
+    "kiyanka",
+    "oleksandr samoylyk",
+    "rkadds",
+    "волтарс",
+    "надія кукла",
+    "половко сергей николаевич"
+   ]
+  },
+  {
+   "clave": [
+    "relacion",
+    "simetria",
+    [
+     "sala_norte",
+     "sala_sur"
+    ]
+   ],
+   "hecho": {
+    "tipo": "relacion",
+    "rel": "simetria",
+    "entre": [
+     "sala_sur",
+     "sala_norte"
+    ]
+   },
+   "valor": null,
+   "estado": "cerrado",
+   "fuentes": 9,
+   "fotos": [
+    "fe89db13e8f15e",
+    "7fd6101bd77b2e",
+    "cb08ef61211d84",
+    "33f8f281859b4e",
+    "0402fd4518daae",
+    "4ee596c1b5ba97",
+    "c5085fb07d1034",
+    "sm_mpk1",
+    "sm_mpk10",
+    "sm_mpk4"
+   ],
+   "autores": [
+    "antonina vyshnevska",
+    "archivo emil.architect (pastvu)",
+    "bacu (fotos)",
+    "eugeneloza",
+    "kiyanka",
+    "oleksandr samoylyk",
+    "proyecto original (archivo)",
+    "волтарс",
+    "надія кукла"
+   ]
+  },
+  {
+   "clave": [
+    "existe",
+    "cada sala",
+    "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+   ],
+   "hecho": {
+    "tipo": "existe",
+    "parte": "cada sala",
+    "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+   },
+   "valor": null,
+   "estado": "cerrado",
+   "fuentes": 8,
+   "fotos": [
+    "8a52a1753297a6",
+    "7fd6101bd77b2e",
+    "a37b6c82662557",
+    "f11fbc7766438e",
+    "63886a596b7e77",
+    "0402fd4518daae",
+    "1909899375c199",
+    "03c27c565501e6",
+    "sm_mpk10",
+    "sm_mpk9"
+   ],
+   "autores": [
+    "antonina vyshnevska",
+    "artemco",
+    "bacu (fotos)",
+    "hunbille",
+    "kiyanka",
+    "proyecto original (archivo)",
+    "надія кукла",
+    "половко сергей николаевич"
+   ]
+  },
+  {
+   "clave": [
+    "existe",
+    "plataforma",
+    "gradas concéntricas alrededor de las salas"
+   ],
+   "hecho": {
+    "tipo": "existe",
+    "parte": "plataforma",
+    "que": "gradas concéntricas alrededor de las salas"
+   },
+   "valor": null,
+   "estado": "cerrado",
+   "fuentes": 8,
+   "fotos": [
+    "0693284ef5d34c",
+    "f8c0f60dde9576",
+    "1909899375c199",
+    "baa2d4c03a060c",
+    "1c7ad9e7d6c515",
+    "f8291ed7eff833",
+    "e10e92e5d142af",
+    "sm_mpk10",
+    "sm_mpk9",
+    "ortofoto_bing"
+   ],
+   "autores": [
+    "archivo emil.architect (pastvu)",
+    "artemco",
+    "bacu (fotos)",
+    "bing",
+    "hunbille",
+    "proyecto original (archivo)",
+    "taras zolotavin",
+    "надія кукла"
+   ]
+  },
+  {
+   "clave": [
+    "existe",
+    "centro",
+    "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+   ],
+   "hecho": {
+    "tipo": "existe",
+    "parte": "centro",
+    "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+   },
+   "valor": null,
+   "estado": "cerrado",
+   "fuentes": 7,
+   "fotos": [
+    "73b279f9032817",
+    "cb08ef61211d84",
+    "8709420c3e4f1c",
+    "0acf4ba01c429c",
+    "c5085fb07d1034",
+    "02b311a5a12210",
+    "baa2d4c03a060c",
+    "7cb8ceeb041ba8",
+    "2da1a0dbf2e4f6",
+    "1c7ad9e7d6c515",
+    "72b0742874a747",
+    "f8291ed7eff833",
+    "11d891059bdcd3",
+    "2e14a2c37f66fd",
+    "7f6eb4db060010"
+   ],
+   "autores": [
+    "antonina vyshnevska",
+    "archivo emil.architect (pastvu)",
+    "hartmannua (pastvu)",
+    "hunbille",
+    "rkadds",
+    "волтарс",
+    "половко сергей николаевич"
+   ]
+  },
+  {
+   "clave": [
+    "conteo",
+    "cada sala",
+    "conchas escalonadas de delante a atrás"
+   ],
+   "hecho": {
+    "tipo": "conteo",
+    "parte": "cada sala",
+    "que": "conchas escalonadas de delante a atrás",
+    "valor": 3
+   },
+   "valor": 3,
+   "estado": "cerrado",
+   "fuentes": 2,
+   "fotos": [
+    "0c6c71222ef914",
+    "b76f867df788a1",
+    "03c27c565501e6",
+    "e95843b2571e65",
+    "6291c75540a4bd"
+   ],
+   "autores": [
+    "hunbille",
+    "kiyanka"
+   ]
+  },
+  {
+   "clave": [
+    "existe",
+    "centro",
+    "hueco circular en el suelo entre las salas"
+   ],
+   "hecho": {
+    "tipo": "existe",
+    "parte": "centro",
+    "que": "hueco circular en el suelo entre las salas"
+   },
+   "valor": null,
+   "estado": "abierto",
+   "fuentes": 1,
+   "fotos": [
+    "2da1a0dbf2e4f6",
+    "72b0742874a747",
+    "11d891059bdcd3"
+   ],
+   "autores": [
+    "hunbille"
+   ]
+  }
+ ],
+ "equivalencias": {
+  "sala_sur": "sala_norte"
+ },
+ "contraste": [
+  {
+   "id": "fe89db13e8f15e",
+   "tipo": "descartada_por_error",
+   "curador": "detalle aislado",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "f1b069c22c29d4",
+   "tipo": "aceptada_por_error",
+   "curador": "aceptada",
+   "lectura": "entorno: edificio principal del crematorio, no las salas"
+  },
+  {
+   "id": "a65638b73afec9",
+   "tipo": "aceptada_por_error",
+   "curador": "aceptada",
+   "lectura": "entorno: edificio de servicio"
+  },
+  {
+   "id": "fd18bc6cfcef6a",
+   "tipo": "descartada_por_error",
+   "curador": "interior",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "0402fd4518daae",
+   "tipo": "descartada_por_error",
+   "curador": "interior",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "206e4b18c9f343",
+   "tipo": "descartada_por_error",
+   "curador": "detalle aislado",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "0693284ef5d34c",
+   "tipo": "descartada_por_error",
+   "curador": "interior",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "cb18dd79d7f75c",
+   "tipo": "aceptada_por_error",
+   "curador": "aceptada",
+   "lectura": "entorno: puerta del edificio principal"
+  },
+  {
+   "id": "3969a92ea55800",
+   "tipo": "aceptada_por_error",
+   "curador": "aceptada",
+   "lectura": "no: atardecer sin edificio"
+  },
+  {
+   "id": "6a14ea2611fdd6",
+   "tipo": "descartada_por_error",
+   "curador": "interior",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "492c54eefb0fae",
+   "tipo": "descartada_por_error",
+   "curador": "interior",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "459280d5c7385e",
+   "tipo": "descartada_por_error",
+   "curador": "interior",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "2eff6ba7f25767",
+   "tipo": "descartada_por_error",
+   "curador": "no parece el edificio (sim. 0.70)",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "9efb27532e6864",
+   "tipo": "descartada_por_error",
+   "curador": "detalle aislado",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "0acf4ba01c429c",
+   "tipo": "descartada_por_error",
+   "curador": "no parece el edificio (sim. 0.69)",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "58c9459a450bf5",
+   "tipo": "aceptada_por_error",
+   "curador": "aceptada",
+   "lectura": "entorno: Muro de la Memoria en obra; las salas al fondo"
+  },
+  {
+   "id": "a67675d54b1433",
+   "tipo": "aceptada_por_error",
+   "curador": "aceptada",
+   "lectura": "entorno: Muro de la Memoria"
+  },
+  {
+   "id": "6ac24ab1fda7f8",
+   "tipo": "descartada_por_error",
+   "curador": "no parece el edificio (sim. 0.63)",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "1e8dac36dd1695",
+   "tipo": "descartada_por_error",
+   "curador": "detalle aislado",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "386e7541224978",
+   "tipo": "descartada_por_error",
+   "curador": "detalle aislado",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "11d891059bdcd3",
+   "tipo": "descartada_por_error",
+   "curador": "detalle aislado",
+   "lectura": "es el edificio"
+  },
+  {
+   "id": "d617d9a2005472",
+   "tipo": "descartada_por_error",
+   "curador": "detalle aislado",
+   "lectura": "es el edificio"
+  }
+ ],
+ "total": 102,
+ "del_edificio": 69
+}

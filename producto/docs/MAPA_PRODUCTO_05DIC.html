@@ -66,11 +66,11 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 <main>
 <header style="display:flex;flex-direction:column;gap:10px">
   <h1>Arquitectura del producto · estado a 5 de diciembre</h1>
-  <p class="sub">El mismo diagrama de siempre con el estado real de cada caja a día de hoy. El centro es el <b>tablero</b>; a la derecha aparece el <b>motor de forma</b>, que saca la superficie real de un vídeo. Las flechas a trazos son lo que aún no está conectado.</p>
+  <p class="sub">El mismo diagrama de siempre con el estado real de cada caja a día de hoy. El centro es el <b>tablero</b>. El camino principal no necesita vídeo: el <b>buscaminas</b> decide qué toca en cada dato, encarga al agente lo que hay que señalar y lee la respuesta. El <b>motor de forma</b> se suma cuando hay vídeo. Las flechas a trazos son lo que aún no está conectado o se hace a mano.</p>
   <div class="leyenda"><span class="chip c-h">hecho</span><span class="chip c-p">a medias</span><span class="chip c-f">no existe</span><span class="chip c-a">agente</span></div>
 </header>
 <section><figure class="hoja"><div class="scroll">
-<svg viewBox="0 0 1000 812" role="img" aria-label="Arquitectura a 5 de diciembre. Arriba, los proyectos: un edificio es un proyecto que guarda sus fotos, lecturas, medidas, volúmenes y versiones. Dentro de un proyecto: el usuario da un nombre; el agente de búsqueda consulta fuentes y deja evidencias en el expediente, que es el centro; los lectores, planos y volumen, el comprobador y la pasada leen y escriben el tablero; el motor de forma saca la superficie real de un vídeo y aún no está unido al tablero; la pantalla enseña el modelo pintado por estado y devuelve lo que el usuario corrige.">
+<svg viewBox="0 0 1000 812" role="img" aria-label="Arquitectura a 5 de diciembre. Arriba, los proyectos: un edificio es un proyecto que guarda sus fotos, lecturas, medidas, volúmenes y versiones. Dentro de un proyecto: el usuario da un nombre; el agente de búsqueda consulta fuentes y deja evidencias en el expediente, que es el centro; los lectores, planos y volumen, el comprobador y el buscaminas leen y escriben el tablero; el buscaminas encarga al agente lo que hay que señalar y la respuesta vuelve a los lectores, a mano; el motor de forma saca la superficie real de un vídeo, cuando lo hay, y está unido al tablero en los dos sentidos; la pantalla enseña el modelo pintado por estado y devuelve lo que el usuario corrige.">
   <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="pt"/></marker></defs>
 
   <!-- barra de proyectos -->
@@ -114,7 +114,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 
   <rect class="bp" x="790" y="20" width="190" height="84" rx="4"/>
   <text class="tb" x="805" y="42">LECTORES</text><text class="ts" x="805" y="59">agente señala, algoritmo mide</text>
-  <text class="ts" x="805" y="76">real: plano, caja, contorno</text><text class="ts" x="805" y="92">inventado: situar, sombras</text>
+  <text class="ts" x="805" y="76">real: plano, caja, abatir,</text><text class="ts" x="805" y="92">redondo; inventado: situar</text>
 
   <rect class="bp" x="790" y="130" width="190" height="130" rx="4"/>
   <text class="tb" x="805" y="154">PLANOS Y VOLUMEN</text>
@@ -126,12 +126,12 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
   <text class="ts" x="805" y="333">minas, épocas, niveles</text><text class="ts" x="805" y="349">auditado · Salut: 10 cerrados</text>
 
   <rect class="bh" x="790" y="372" width="190" height="62" rx="4"/>
-  <text class="tb" x="805" y="392">LA PASADA</text>
-  <text class="ts" x="805" y="408">qué toca y con qué fuente;</text><text class="ts" x="805" y="423" style="font-size:10.5px">levantar la forma; dónde para</text>
+  <text class="tb" x="805" y="392">BUSCAMINAS</text>
+  <text class="ts" x="805" y="408">un solo cerebro: qué toca,</text><text class="ts" x="805" y="423" style="font-size:10.5px">encargos al agente, diario</text>
 
   <rect class="bp" x="790" y="445" width="190" height="100" rx="4"/>
   <text class="tb" x="805" y="467">MOTOR DE FORMA</text>
-  <text class="ts" x="805" y="484">vídeo → tomas → cámaras: sí</text><text class="ts" x="805" y="499">superficie por pasos: sí</text>
+  <text class="ts" x="805" y="484">solo si hay vídeo (opcional)</text><text class="ts" x="805" y="499">vídeo → superficie por pasos</text>
   <text class="ts" x="805" y="514">real: entran 2 de 20 tomas</text><text class="ts" x="805" y="529">real: sin contrastar (cotas)</text>
   <path class="fl" d="M788 495 H700 V342" marker-end="url(#fa)" marker-start="url(#fa)"/>
   <text class="ts" x="707" y="462">medidas ↔</text><text class="ts" x="707" y="476">contraste</text>
@@ -143,7 +143,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
   <text class="t" x="576" y="531">Subir fotos, medir con objetos</text><text class="tm" x="880" y="531">existe</text>
   <text class="t" x="576" y="551">Modelo 3D pintado por estado</text><text class="tm" x="880" y="551">antiguo</text>
   <text class="t" x="576" y="571">La malla del motor de forma</text><text class="tm" x="880" y="571">falta</text>
-  <text class="ts" x="576" y="587">Elegir proyecto y versiones: sin hacer</text>
+  <text class="ts" x="576" y="587">Sin hacer: la pasada, el diario, elegir proyecto y versiones</text>
 
   </g>
   <line class="fl" x1="150" y1="71" x2="198" y2="71" marker-end="url(#fa)"/><text class="ts" x="174" y="62" text-anchor="middle">nombre</text>
@@ -153,11 +153,13 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
   <line class="fl" x1="730" y1="215" x2="788" y2="215" marker-end="url(#fa)" marker-start="url(#fa)"/>
   <path class="fl" d="M730 310 H760 V317 H788" marker-end="url(#fa)" marker-start="url(#fa)"/>
   <path class="fl" d="M788 402 H745 V338 H732" marker-end="url(#fa)" marker-start="url(#fa)"/>
+  <path class="fld" d="M980 398 H987 V52 H983" marker-end="url(#fa)"/>
+  <text class="ts" transform="translate(997,226) rotate(-90)" text-anchor="middle" style="font-size:10px">encargo → agente → respuesta (a mano)</text>
   <line class="fl" x1="645" y1="340" x2="645" y2="553" marker-end="url(#fa)" marker-start="url(#fa)"/>
   <text class="ts" x="637" y="385" text-anchor="end">lo que ves</text><text class="ts" x="637" y="400" text-anchor="end">y lo que corriges</text>
   <path class="fl" d="M560 718 H85 V104" marker-end="url(#fa)" marker-start="url(#fa)"/><text class="ts" x="100" y="710">ves, mides y señalas</text>
   </g>
 </svg>
-</div><figcaption>Estado a la noche del 5 de diciembre. El <b>motor de forma</b> ya está dentro del sistema: el vídeo es una fuente, el comando del proyecto lo levanta por pasos, el tablero le da sus medidas por código y lo que mide vuelve al tablero contrastado y apoyado en la medida que le dio la escala (la flecha ya es continua). Con un edificio inventado, la forma cierra en el tablero un alto que solo daba un alzado. Con el vídeo real del segundo edificio entran 2 de 20 tomas y <b>no se puede contrastar</b>: el tablero solo tiene supuestos para sus cotas. Faltan los <b>planos desde la malla</b>, enseñar la malla en la <b>pantalla</b> y medir cada pieza dentro de la forma. Ningún edificio está resuelto de punta a punta.</figcaption></figure></section>
+</div><figcaption>Estado a la noche del 5 de diciembre. <b>El camino principal es sin vídeo</b>, porque no siempre lo habrá. El <b>buscaminas</b> es ya un solo cerebro: para cada dato que falta decide la siguiente jugada (leer una fuente que ya hay y con qué herramienta, buscar otra, o resolver una contradicción), y de ahí salen la pasada, las peticiones al buscador y los <b>encargos al agente</b>, cada uno con qué señalar y dónde contestar; cada vuelta escribe el diario. Las respuestas se dan <b>a mano</b> y el comando se relanza a mano (flecha a trazos de la derecha). El <b>abatimiento</b> está dentro, en la caja de lectores: la pasada lo propone, se encarga, y lo abatido entra al tablero; con la foto real del tercer edificio entra y destapa una contradicción con el alzado del proyecto. Con vídeo, el <b>motor de forma</b> levanta la superficie y la contrasta con el tablero; en el segundo edificio aún no puede contrastar (sus cotas son supuestos). Ningún edificio está resuelto de punta a punta.</figcaption></figure></section>
 </main>
 </body></html>

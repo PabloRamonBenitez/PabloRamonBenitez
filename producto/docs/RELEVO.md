@@ -42,9 +42,10 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 | **Estado caja por caja y lo siguiente (la única lista de «lo siguiente»)** | `docs/ESTADO_Y_ROADMAP.md`, sección 2c |
 | Referencia del producto (larga; fíate antes del código) | `docs/DOCUMENTACION_PRODUCTO.md` |
 | Diario de todo lo hecho, punto a punto, con lo que falló | `docs/COLA_DE_TRABAJO.md` |
-| Auditorías: tablero (1.ª), motor de forma por dentro (2.ª), encaje con la arquitectura y código (3.ª), con el estado de cada hallazgo | `docs/AUDITORIA_2026-12-05.md`, `docs/AUDITORIA_2_2026-12-05.md`, `docs/AUDITORIA_3_2026-12-05.md` |
+| Auditorías: tablero (1.ª), motor de forma por dentro (2.ª), encaje con la arquitectura y código (3.ª), buscaminas sin vídeo y abatimientos (4.ª), con el estado de cada hallazgo | `docs/AUDITORIA_2026-12-05.md`, `docs/AUDITORIA_2_2026-12-05.md`, `docs/AUDITORIA_3_2026-12-05.md`, `docs/AUDITORIA_4_2026-12-05.md` |
+| **El cerebro del buscaminas** (qué toca para cada dato; de ahí salen la pasada, las peticiones y los encargos) | `proceso/buscaminas.py` |
 | Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida] [--forma <carpeta de trabajo>] [--video <archivos>]`; `--que-toca`; `--comprobar` |
-| Pruebas (unas 250; tardan ~4 min, una de ellas coloca cámaras de verdad) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
+| Pruebas (263; tardan unos 3 min, una de ellas coloca cámaras de verdad) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
 
 ## 4. La arquitectura, en una idea
 
@@ -60,12 +61,21 @@ Hay **dos motores**, unidos por una flecha en los dos sentidos, y un reparto de 
   con su fuente (el vídeo) y apoyada en la medida que le dio la escala. Si no cuadra, no entra nada y se pide resolver.
 - **Agente y algoritmo**: el algoritmo decide qué hace falta y lo pide como encargo concreto; un modelo que mira la foto (o una persona)
   solo clasifica o señala; el algoritmo afina, mide, comprueba y acepta o rechaza.
+- **El buscaminas, sin vídeo** (el camino principal; el vídeo no siempre estará): fuentes → lectores → tablero → `buscaminas.py` decide la
+  siguiente jugada de cada dato → encargo al agente (`encargos.json`) o petición al buscador (`jugadas.json`) → la respuesta, en el archivo
+  de su herramienta → otra vuelta del comando del proyecto → `diario.json`. Hoy **se contesta a mano y se relanza a mano**. La tabla paso
+  a paso está en `ESTADO_Y_ROADMAP.md`, sección 2c.
 
 ## 5. Estado real, sin adornos
 
 **Funciona con material real:** tablero; planos y volumen simple desde el tablero; lector de planos acotados; medir un volumen en caja visto
-en esquina (una lectura buena); medir cuerpos redondos por su contorno (una lectura, cuadra con lo confirmado); clasificar fuentes con un
-modelo; selector de fuentes; la pasada (`--que-toca`); del vídeo a las tomas y a las cámaras; superficie y malla de las tomas del vídeo.
+en esquina (una lectura buena); medir cuerpos redondos por su contorno (una lectura, cuadra con lo confirmado); abatir una fachada (una
+lectura en el tercer edificio, que entra al tablero y destapa una contradicción); clasificar fuentes con un modelo; selector de fuentes;
+el buscaminas (pasada, peticiones y encargos, con diario) en los tres edificios; del vídeo a las tomas y a las cámaras; superficie y malla
+de las tomas del vídeo.
+
+**Funciona con edificio inventado, de punta a punta, sin vídeo:** la pasada propone abatir, el encargo dice qué señalar, la respuesta
+entra al tablero y el diario lo cuenta; una clasificación contestada entra en la lista de fuentes en la vuelta siguiente.
 
 **Funciona con edificio inventado, de punta a punta:** el motor de forma dentro del comando del proyecto: un vídeo inventado de dos tomas
 → cámaras → crecer por pasos comprobando contra el tablero → la forma cierra en el tablero un alto que solo daba un alzado.
@@ -79,7 +89,10 @@ planos como referencia; tallar con siluetas (camino secundario, sin uso).
 
 ## 6. Lo siguiente, por orden
 
-La lista buena, dicha con las cajas del diagrama, está en `ESTADO_Y_ROADMAP.md` sección 2c. Aquí, el detalle técnico de sus tres primeros puntos:
+La lista buena, dicha con las cajas del diagrama, está en `ESTADO_Y_ROADMAP.md` sección 2c. Su primer punto es cerrar el ciclo sin vídeo con
+material real: contestar los encargos que ya hay (`casos/<x>/encargos.json`: cada uno dice la imagen, qué señalar, el archivo y la forma de
+la respuesta), relanzar `python -m proceso.proyecto casos/<x>` y leer el diario; y que el comando se relance solo al llegar una respuesta.
+Aquí, el detalle técnico de los puntos que dependen del vídeo:
 
 1. **De la malla a los planos** (caja PLANOS Y VOLUMEN): `forma.corte` ya corta la malla; falta elegir los cortes (planta a varias
    alturas, secciones por los ejes del edificio), limpiar los trozos sueltos y dibujarlos con el mismo criterio de trazo que
@@ -107,5 +120,8 @@ La lista buena, dicha con las cajas del diagrama, está en `ESTADO_Y_ROADMAP.md`
 - En el tercer edificio: desde qué lado está tomada la foto aérea de época (la torre sale a la derecha del disco, y en el alzado a la
   izquierda); y si el disco apoya sobre el bloque o está encajado 3 m.
 - Si se lanza el buscador con las peticiones del tablero (consume cuota de pago).
+- En el primer edificio: las cuatro relaciones «apoya sobre» de la torre (remate sobre visera, visera sobre banda…) que asignó Claude al
+  leer las fotos, sin medir (`casos/salut/zonas.json`, «juntas»). Si Pablo las da por buenas, entran como relaciones declaradas y tres
+  supuestos pasan a medidos.
 - Límite honrado ya dicho: de un edificio demolido con solo fotos de archivo sueltas saldrá un volumen acotado con márgenes (tablero),
   no una superficie medida (motor de forma), salvo que aparezca vídeo o una serie de fotos seguidas.

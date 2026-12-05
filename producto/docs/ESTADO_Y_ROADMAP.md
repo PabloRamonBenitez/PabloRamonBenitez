@@ -104,13 +104,35 @@ dibujando otro) y se dice por qué. Si algo no cabe en el diagrama, es una seña
 | Agente, paso 5 (elegir) | a medias | **hecho**: elige la fuente que da cada dato antes y mejor | Sí |
 | Flecha tablero → buscador (etapa F) | sin conectar | el tablero ya escribe qué pedir; **nunca se ha lanzado** (es de pago; decide Pablo) | A medias |
 | Expediente → **Tablero** (el centro) | hecho | hecho y mucho más fuerte: relaciones, niveles de lo grande a lo pequeño, épocas, auditado | Sí; es donde más se ha avanzado |
-| Medidor entrenado → **Lectores** (etapas B, C, D) | parado | el agente señala y el algoritmo mide. Con material real: plano acotado, caja en esquina, contorno redondo. Solo con edificio inventado: situar, sombras, mismo punto, círculos planos | Sí, pero **demasiado ancho**: seis lectores empezados, tres sin probar en real |
+| Medidor entrenado → **Lectores** (etapas B, C, D) | parado | el agente señala y el algoritmo mide. Con material real: plano acotado, caja en esquina, contorno redondo y **abatir una fachada** (entra al tablero). Solo con edificio inventado: situar, sombras, mismo punto, círculos planos | Sí, pero **demasiado ancho**: siete lectores empezados, tres sin probar en real |
 | Planos y volumen (etapa H) | STL a mano | planta, sección y alzado y volumen de piezas simples salen solos del tablero | Sí |
 | Comprobador | hecho | hecho; la auditoría quitó cierres falsos (Salut: de 19 a 10 cerrados) | Sí |
-| Ciclo buscaminas → **La pasada** (etapas A, E) | no existía | **existe**: un comando dice qué toca, con qué fuente y encargo, o dónde se para; también «levantar la forma con el vídeo» y si la forma no cuadra | Sí |
+| Ciclo buscaminas → **Buscaminas** (etapas A, E; en el diagrama del 04/12, «CICLO BUSCAMINAS») | no existía | **un solo cerebro** (`proceso/buscaminas.py`): para cada dato que falta, la siguiente jugada. De ahí salen la pasada (`--que-toca`), las peticiones al buscador (`jugadas.json`) y los encargos al agente (`encargos.json`: qué señalar, dónde contestar y cómo); diario de cada pasada (`diario.json`). **La respuesta la da a mano** una persona o un modelo, y el comando se relanza a mano | Sí. Estuvo partido en tres sitios que se contradecían (auditoría 4); unido el 05/12 por la noche |
 | **Motor de forma** (caja nueva) | — | **en el sistema, con pruebas**: vídeo → tomas → fotos → cámaras → superficie por pasos, comprobando cada paso; lo lanza el comando del proyecto. Con el vídeo real: ver abajo | **Caja añadida** porque Pablo pidió el volumen fiel. Se construyó primero fuera del diagrama (ese fue el fallo) y ya está dentro |
 | Flecha tablero ↔ motor de forma | — | **existe en código, en los dos sentidos** (`proceso/levantar_forma.py`). Probada de punta a punta con edificio inventado: la forma cierra en el tablero un alto que solo daba un alzado. En el segundo edificio no puede contrastar todavía: sus cotas son solo supuestos | Sí |
-| Pantalla (etapa G) | a medias | planos del tablero, relaciones, encargos, niveles; **modelo 3D antiguo; un solo edificio; sin «¿es lo mismo?», minas ni diario** | **Casi parada** |
+| Pantalla (etapa G) | a medias | planos del tablero, relaciones, encargos, niveles, lo que dice la forma; **no enseña la pasada ni el diario; modelo 3D antiguo; un solo edificio; sin «¿es lo mismo?»** | **Casi parada** |
+
+**El buscaminas sin vídeo, paso a paso.** Es el camino principal: no siempre habrá vídeo. El motor de forma es un añadido para cuando
+lo hay. Estado del 05/12 por la noche, comprobado ejecutando los tres edificios:
+
+| Paso del ciclo | Dónde | ¿Funciona? | ¿Unido al siguiente por código? | Con material real |
+|---|---|---|---|---|
+| 1. Fuentes y su clasificación | `fuentes.json`; encargo «clasificar» → respuesta en `clasificacion.json` | Sí | Sí: la respuesta entra sola en la vuelta siguiente, con lo que no cabe en el vocabulario rechazado y dicho | 15 fuentes del primer edificio clasificadas por un modelo; quedan 32 + 7 por clasificar |
+| 2. Lectores: lo que se lee o se señala en cada fuente | leer un dibujo, medir desde arriba, caja en esquina, contorno redondo, situar, abatir | Sí | El lector, sí; **quien señala lo hace a mano** (persona o modelo) | Dibujo, vistas desde arriba, caja y abatimiento (tercer edificio); contorno (primero); situar, ninguna |
+| 3. Tablero: cruzar rangos, propagar, contradicciones, épocas | `proceso/tablero.py` | Sí | Sí | Los tres edificios |
+| 4. La siguiente jugada de cada dato | `proceso/buscaminas.py` | Sí: no pide lo que no hace falta y exige que la segunda fuente sea independiente | Sí | Los tres edificios |
+| 5. Encargo al agente | `encargos.json` | Sí, para las seis herramientas y para clasificar | Se escribe solo; **se entrega y se contesta a mano** | 5 encargos en el tercer edificio, 5 en el segundo, 8 en el primero |
+| 6. Respuesta → tablero | el archivo de cada herramienta (`abatimientos.json`, `cajas.json`, `anillos.json`…) | Sí | Sí: la vuelta siguiente la lee y la mide | Contorno (primero), cajas y abatimiento (tercero) |
+| 7. Otra vuelta | `python -m proceso.proyecto casos/<x>` | Sí | **A mano**: nada lo relanza cuando llega una respuesta | — |
+| 8. Diario | `diario.json` | Sí: qué dato se sabe o se cierra, qué contradicción aparece, qué ha entrado y de qué lector | Sí, en cada vuelta | Los tres edificios |
+
+**Los abatimientos, dónde están.** Caja LECTORES, herramienta «abatir». La pasada lo propone cuando la pieza que falta está en el plano
+de una cara ya medida (sus cuatro esquinas medidas, no supuestas) y hay una foto que enseña las dos; el encargo dice qué señalar (las
+cuatro esquinas de la cara, en orden, y los bordes de la pieza) y que se conteste en `abatimientos.json`; la vuelta siguiente lo mide y
+lo mete en el tablero apoyado en esa cara. Con material real: la fachada del bloque bajo del tercer edificio en la foto aérea que aportó
+Pablo; entran la entrada y la banda entre plantas, y destapa una contradicción (la base de la banda: 6,10–6,70 m según el alzado del
+proyecto; 3,50–6,07 m según la foto; puede que se construyera distinto de como se dibujó). Hoy, en ese edificio, no toca abatir: lo que
+falta de la entrada y de la banda lo da antes el alzado acotado, que es mejor fuente.
 
 **El motor de forma, hoy (05/12, noche).** Del vídeo a la forma, dentro del sistema y por pasos: `fotogrametria.tomas` corta el vídeo
 (los mismos cortes que el auditor sacó a mano en 5 de 6 clips reales), `preparar` guarda cada toma con su máscara, `colocar` coloca las
@@ -123,12 +145,12 @@ lo demás y mete en el tablero lo que corresponde a una variable, apoyado en la 
 
 **Los nueve pasos del usuario, hoy:** 1 nombre: sí, a mano · 2 el agente busca: a medias, igual que el 04/12 · 3 aceptas y añades: se sube, no
 hay aceptar/rechazar · 4 dividir en piezas: lo escribe quien prepara el caso, no sale solo · 5 medir y dibujar planos: **sí desde el tablero** ·
-6 volumen: de piezas simples sí; fiel, no · 7 comparar modelo y fotos: sin cambios · 8 corregir solo: la pasada recalcula todo; no avisa ·
+6 volumen: de piezas simples sí; fiel, no · 7 comparar modelo y fotos: sin cambios · 8 corregir solo: cada vuelta recalcula todo y lo cuenta en el diario; no avisa ni se relanza sola ·
 9 medir y descargar: planos en pantalla sí; descarga no.
 
 **Etapas del roadmap:** P sin empezar · A hecha · B a medias (una lectura real buena de caja y otra de contorno; situar, solo inventado) ·
-C a medias por otra vía (encargos al agente en vez de leer la foto entera) · D solo con edificio inventado · E hecha (la pasada), sin diario
-propio · F preparada, sin lanzar · G a medias · H hecha para piezas simples · I al final.
+C a medias por otra vía (encargos al agente en vez de leer la foto entera; ya hay encargo para cada herramienta) · D solo con edificio
+inventado · E hecha (un solo buscaminas, con diario) · F preparada, sin lanzar · G a medias · H hecha para piezas simples · I al final.
 
 **Cuánto nos hemos separado del camino, sin maquillar**
 
@@ -142,18 +164,25 @@ propio · F preparada, sin lanzar · G a medias · H hecha para piezas simples �
    el diagrama no se vio que faltaba su flecha con el tablero, y se trabajó dos días sin unirlo a nada.
 4. **Se dejó de mantener el diagrama.** Del 4 al 5 de diciembre la documentación creció por su cuenta (dos auditorías, cola de 35 puntos,
    una guía de relevo) sin referirse a él. Ahí es donde se pierde el rumbo.
+5. **El buscaminas se partió en tres** (la pasada, las peticiones y los encargos decidían cada uno a su manera y se contradecían) y los
+   abatimientos no estaban en el ciclo. Lo encontró la cuarta auditoría (`AUDITORIA_4_2026-12-05.md`); unido y corregido el 05/12 por la
+   noche.
 
 **Lo siguiente, dicho con el diagrama** (la única lista; sustituye a la sección 8 y a las listas de las auditorías y del relevo):
 
-1. Caja **Planos y volumen**: planos desde la malla, dibujados con el mismo criterio que los del tablero y en metros.
-2. Caja **Pantalla**: enseñar la malla y el volumen del tablero, y lo que dice la forma; lista de proyectos (etapa P en su mínimo).
-3. Caja **Lectores** dentro de la forma: el agente señala cada pieza en la planta de la forma → medidas por pieza, contrastables una a una
-   (lo que necesita el segundo edificio, cuyas cotas son hoy supuestos).
-4. Flecha **tablero → buscador** (etapa F): lanzarlo con lo que pide el tablero, cuando Pablo lo autorice.
-5. **Lectores** que solo tienen edificio inventado: probarlos con material real o retirarlos. Ninguno nuevo.
-6. Recorrer **el circuito entero** con un edificio, y después la prueba a ciegas (etapa I).
+1. Cajas **Lectores** y **Buscaminas**, sin vídeo y con material real: contestar los encargos que ya hay en los tres edificios (el agente
+   mira cada imagen y señala), ver cómo entra cada respuesta en el tablero, y que el comando se relance solo cuando llegue una respuesta
+   o una fuente nueva.
+2. Caja **Pantalla**: enseñar la pasada, los encargos con su respuesta y el diario; el volumen del tablero y la malla; lista de proyectos
+   (etapa P en su mínimo).
+3. Caja **Planos y volumen**, cuando haya vídeo: planos desde la malla, con el mismo criterio que los del tablero y en metros.
+4. Caja **Lectores** dentro de la forma, cuando haya vídeo: el agente señala cada pieza en la planta de la forma → medidas por pieza.
+5. Flecha **tablero → buscador** (etapa F): lanzarlo con lo que pide el tablero, cuando Pablo lo autorice.
+6. **Lectores** que solo tienen edificio inventado: probarlos con material real o retirarlos. Ninguno nuevo.
+7. Recorrer **el circuito entero** con un edificio, y después la prueba a ciegas (etapa I).
 
-Hecho de esta lista anterior (05/12): «traer el motor de forma al repositorio con pruebas» y «la flecha tablero ↔ motor de forma».
+Hecho de la lista anterior (05/12): el motor de forma en el repositorio con pruebas; la flecha tablero ↔ motor de forma; un solo
+buscaminas con encargos para cada herramienta y diario; el abatimiento dentro del ciclo.
 
 ## 3. La línea temporal del usuario (9 pasos) y dónde está cada uno
 

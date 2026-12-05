@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Versión** | 1.8 — 05/12/2026 (la 1.0 es del 04/12/2026; de la 1.1 a la 1.7, del 05/12). La 1.8 añade el motor de forma y su enlace con el tablero (8.1, 9.3 y 16) |
+| **Versión** | 1.9 — 05/12/2026 (la 1.0 es del 04/12/2026; de la 1.1 a la 1.8, del 05/12). La 1.9 une el buscaminas en un solo cerebro, con encargos para cada herramienta, la clasificación contestada que entra sola, el abatimiento dentro del ciclo y el diario de cada pasada (8.1 y 13; cuarta auditoría en `AUDITORIA_4_2026-12-05.md`). La 1.8 añadió el motor de forma y su enlace con el tablero (8.1, 9.3 y 16) |
 | **Qué es este documento** | La referencia única del producto: qué es, para quién, cómo funciona, qué exige, qué hay construido y en qué orden se sigue |
 | **Qué cambia en la 1.7** | Situar una pieza respecto a otra en una sola foto (recta y plano desde una referencia conocida) y el reparto de trabajo entre el agente que señala y el algoritmo que mide, comprueba y aprende de él. Apartados 8, 11, 14, 15 y 17 |
 | **Qué cambió en la 1.6** | La selección de la fuente para cada dato (fallo señalado por Pablo: no se eligió el alzado acotado que ya se tenía). Apartados 8.1, 14, 15 y 17 |
@@ -172,10 +172,10 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 | Volumen visto en esquina | En una foto real: afina contra los bordes lo señalado a grandes rasgos, saca las fugas de todas las líneas de cada cara, distingue perspectiva de dos y de tres puntos de fuga, da el alto y el fondo con margen, pone cada cara de frente y lee su ritmo; avisa si la lectura no es de fiar | `proceso/leer_cajas.py`, `proceso/abatir.py` | Funciona con caja inventada y **con dos fotos reales del tercer edificio** (una lectura buena, una marcada como no fiable); las dos caras se señalan a mano, a grandes rasgos |
 | Situar una pieza respecto a otra | De una pieza conocida vista en esquina sale la cámara; un punto de altura conocida de otra pieza (su pie en el suelo o en una cubierta) se sitúa cortando su recta con ese plano. Con una sola foto. Comprueba que las marcas encajen con las medidas de la referencia | `proceso/situar.py` | Funciona con edificio y cámaras inventados; **sin lectura real**; necesita una referencia con forma de caja |
 | Selector de fuentes | Calcula qué fuente da cada dato: de dónde mira cada fuente sale qué ejes enseña y con qué finura (un alzado no dice nada del fondo; un dibujo acotado da centímetros; una foto, un metro o más según lo de canto que vea ese eje). Ordena las que sirven y dice por qué no sirven las demás. Lo usan las peticiones y los encargos | `proceso/seleccion.py` | Funciona; desde dónde mira cada fuente lo declara quien la clasifica; la finura es de orden de magnitud |
-| Encargos y colaboración | El algoritmo pide al agente qué señalar y en qué foto; afina, mide, acepta o rechaza con motivo, y estima de sus respuestas cuánto se equivoca quien señala | `proceso/situar.py` (`encargos`, `colaboracion`) | Primera versión; solo para situar piezas; el error de quien señala se estima por proyecto |
-| Cuerpo redondo como referencia | De un cilindro de radio y cotas conocidos, la cámara (ajustando su contorno); de cualquier otro anillo del mismo eje, su radio y su cota con dos puntos | `proceso/revolucion.py` | Funciona con torre y cámaras inventadas; **sin lectura real**; no da direcciones, solo alturas, radios y distancias al eje |
-| La pasada | Qué toca en cada pieza, con qué fuente y herramienta, o dónde se para y por qué | `proceso/proyecto.py` (`--que-toca`, `--comprobar`) | Funciona en los tres edificios |
-| Geometría descriptiva | Abatir una cara conocida y medir sobre ella; curvas planas; de una cara a la contigua; detectar y corregir un recorte | `proceso/abatir.py` | Funciona con cámara inventada; una prueba real; los puntos se señalan a mano |
+| Encargos y colaboración | Un encargo por cada paso de la pasada que necesita que alguien mire una imagen (clasificar, leer un dibujo, medir desde arriba, caja en esquina, contorno redondo, situar, abatir): en qué imagen, qué señalar exactamente, en qué archivo se contesta y con qué forma. La vuelta siguiente lee la respuesta, la mide, la acepta o la rechaza con motivo; de las respuestas se estima cuánto se equivoca quien señala | `proceso/proyecto.py` (`encargos`, `aplicar_clasificacion`), `proceso/situar.py` (`colaboracion`) | Funciona en los tres edificios; **la respuesta se da a mano** (una persona o un modelo) y el comando se relanza a mano |
+| Cuerpo redondo como referencia | De un cilindro de radio y cotas conocidos, la cámara (ajustando su contorno); de cualquier otro anillo del mismo eje, su radio y su cota con dos puntos | `proceso/revolucion.py` | Funciona con torre y cámaras inventadas y con **una lectura real** (una foto del primer edificio), que cuadra con lo confirmado; no da direcciones, solo alturas, radios y distancias |
+| **Buscaminas** (la pasada) | Para cada dato que falta, la siguiente jugada: leer una fuente que ya hay y con qué herramienta, buscar una nueva, resolver una contradicción, o dónde se para y por qué. No pide lo que no hace falta (el fondo de una pieza que está en una fachada, el ancho de lo redondo aparte de su radio, la huella de una pieza girada) y exige que la segunda fuente sea independiente. De aquí salen la pasada, las peticiones y los encargos; cada vuelta escribe el diario | `proceso/buscaminas.py`; `proceso/proyecto.py` (`--que-toca`, `--comprobar`, `diario`) | Funciona en los tres edificios |
+| Geometría descriptiva | Abatir una cara conocida y medir sobre ella; curvas planas; de una cara a la contigua; detectar y corregir un recorte | `proceso/abatir.py` | Abatir una cara: dentro del ciclo (la pasada lo propone, se encarga, la respuesta entra al tablero) y **una lectura real** en el tercer edificio, que entra al tablero; solo sobre caras de esquinas medidas. Curvas, charnela y recorte: sin uso |
 | Lector de fotos | Medidas y hechos de cada foto | — | **No existe como programa** |
 | Escala por objetos | Personas, coches, puertas como referencia de tamaño | `expediente/escala.py` | Catálogo hecho; la medición es manual |
 | Situar cámaras | Coloca una foto en el espacio | `proceso/situar_foto.py` | Funciona en sintético; falló en una foto real. El abatimiento evita necesitarlo para medir en una cara |
@@ -186,8 +186,8 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 | **Motor de forma** | La superficie real de un vídeo o de fotos seguidas: cortar en tomas, preparar cada toma con la máscara de lo que no es imagen, colocar las cámaras (una por toma, cada foto casada con todas), profundidad entre fotos vecinas confirmada por otros pares, malla; ponerla de pie, separar el edificio y medirlo; crecer toma a toma comprobando cada paso | `proceso/fotogrametria.py`, `proceso/forma.py` | Funciona de punta a punta con un vídeo inventado y con el vídeo real del segundo edificio (resultado en `ESTADO_Y_ROADMAP.md` 2c). No mide piezas por separado; no saca todavía planos de la malla |
 | Enlace tablero ↔ forma | El tablero le da a la forma lo que sabe (alto del conjunto, largo y ancho en planta); la forma toma la escala de lo mejor conocido, contrasta lo demás y mete en el tablero lo que corresponde a una variable, apoyado en esa referencia; lo que no cuadra y las tomas apartadas llegan a las jugadas | `proceso/levantar_forma.py` | Funciona; probado con edificio inventado (cierra un alto que solo daba un alzado); en el segundo edificio no contrasta todavía porque sus cotas son supuestos |
 | Tallar con siluetas | Volumen por siluetas, celda a celda (capa 2) | `proceso/tallar.py` | Camino secundario, sin uso: con siluetas reales se comía el edificio |
-| Siguiente jugada | De lo que falta a una petición: leer una fuente que ya hay, buscar, o decidir. Para cada dato elige la fuente que lo da antes y mejor: primero un dibujo acotado (solo para los ejes que enseña), después lo de la época del proyecto, después la vista más directa; una fuente solo está «leída» para lo que ya dio; no se pide buscar fuera mientras quede dentro algo sin leer | `proceso/jugadas.py` | Genera las peticiones y las junta en frases. Exige que TODAS las fuentes del proyecto estén en una sola lista: en el tercer edificio no lo estaban |
-| Ciclo | Memoria de lo leído, diario, preguntas | `proceso/ciclo.py` | Versión mínima anterior al tablero; sin unir a él |
+| Siguiente jugada | Peticiones al buscador (`jugadas.json`) | `proceso/jugadas.py` | Ya no decide por su cuenta: es la lista del buscaminas |
+| Ciclo (anterior) | Memoria de lo leído, diario, preguntas | `proceso/ciclo.py` | Versión mínima anterior al tablero; sin uso (el diario lo escribe ya el comando del proyecto). Las preguntas «¿es lo mismo?» siguen solo aquí |
 | Formas | Reconoce y construye formas matemáticas | `representador/formas.py` | Funciona; sin unir al registro de formas de los planos |
 | Constructor del volumen (anterior) | Levanta el modelo desde el expediente | `representador/construir.py` | Funciona; descripción de piezas a mano |
 | Simulador | Calcula cómo se vería el modelo en cada foto | — | **No existe**; hay un borrador externo revisado |
@@ -386,23 +386,24 @@ Resumen: **13 hechos, 27 parciales, 6 sin empezar**, de 46. En la versión 1.1 e
 3. **Tres edificios reservados**, que no se miran hasta el final (`casos/PRUEBA.md`). Con el código congelado, el proceso los
    resuelve una sola vez y se informa de todo.
 
-**Los tres edificios de desarrollo en el tablero (05/12/2026)**
+**Los tres edificios de desarrollo en el tablero (05/12/2026, noche)**
 
 | | Hotel | Láminas | Torre, bloque y sala |
 |---|---|---|---|
-| Piezas | 8 | 4 | 3 |
-| Medidas | 59 | 28 | 29 |
-| Variables cerradas | 10 (eran 19 antes de la auditoría: nueve no estaban confirmadas de verdad) | 3 | 1 (el origen) |
-| Acotadas | 16 | 15 | 31 |
-| Supuestas | 53 | 26 | 0 |
-| En niebla | 0 | 0 | 2 |
-| Minas | 0 | 0 | 0 |
+| Piezas | 8 | 4 | 5 (se añaden la entrada y la banda entre plantas, de la fachada) |
+| Medidas | 63 | 32 | 36 |
+| Variables cerradas | 10 (eran 19 antes de la primera auditoría: nueve no estaban confirmadas de verdad) | 3 | 2 |
+| Acotadas | 23 | 21 | 36 |
+| Supuestas | 46 | 20 | 0 |
+| En niebla | 0 | 0 | 14 (entre ellas, el fondo de la entrada y de la banda: están en la fachada y no se piden) |
+| Minas | 0 | 0 | 1: la base de la banda entre plantas, según el alzado del proyecto y según la foto abatida |
 | Cambios entre épocas | — | — | 3 |
 | Lecturas discordantes | 1 | 0 | 0 |
 | Relaciones vistas en las fotos | — (sin lista de fuentes) | 1, sin comprobar | 3: una comprobada, una que no cuadra, una sin comprobar |
 | Planta / alzado / sección (piezas dibujadas) | 8 / 8 / 8 | 4 / 4 / 4 | 2 / 3 / 2 |
 | Líneas continuas | 10 | 0 | 0 |
-| Peticiones | 40 buscar | 23 leer | 11 leer, 1 decidir |
+| Peticiones (05/12, noche) | 36 leer | 17 leer | 14 leer, 1 buscar, 2 decidir |
+| Encargos al agente (05/12, noche) | 8: clasificar y 7 contornos | 5: clasificar, un contorno y 3 medidas desde arriba | 5: dos lecturas del alzado, dos medidas desde arriba y una caja en esquina |
 
 Las cuentas de variables han subido respecto a la versión 1.1 porque cada pieza tiene ahora también su centro en cada eje; y han
 desaparecido 22 «en niebla» del hotel y de las láminas que no lo eran (el ancho de un cilindro de radio conocido).

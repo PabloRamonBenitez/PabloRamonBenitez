@@ -28,7 +28,7 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 | Diario de todo lo hecho, punto a punto, con lo que falló | `docs/COLA_DE_TRABAJO.md` |
 | Primera auditoría (el tablero) y su estado | `docs/AUDITORIA_2026-12-05.md` |
 | Segunda auditoría (el motor de forma): **el camino a seguir** | `docs/AUDITORIA_2_2026-12-05.md` |
-| Diagrama de arquitectura con el estado de cada pieza | `docs/ARQUITECTURA.png` (lo genera `docs/arquitectura.py`) |
+| Diagrama de arquitectura con el estado de cada pieza | `docs/MAPA_PRODUCTO_05DIC.html` (el diagrama de siempre: se copia el anterior y se actualiza; imagen en `docs/ARQUITECTURA.png`) |
 | Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida]`; `--que-toca`; `--comprobar` |
 | Pruebas (208; tardan ~50 s) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
 

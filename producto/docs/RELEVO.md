@@ -38,7 +38,7 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 | Segunda auditoría (el motor de forma): **el camino a seguir** | `docs/AUDITORIA_2_2026-12-05.md` |
 | Diagrama de arquitectura con el estado de cada pieza | `docs/MAPA_PRODUCTO_05DIC.html` (el diagrama de siempre: se copia el anterior y se actualiza; imagen en `docs/ARQUITECTURA.png`) |
 | Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida]`; `--que-toca`; `--comprobar` |
-| Pruebas (223; tardan ~65 s) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
+| Pruebas (225; tardan ~70 s) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
 
 ## 4. La arquitectura, en una idea
 

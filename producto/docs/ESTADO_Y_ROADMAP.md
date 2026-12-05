@@ -127,6 +127,14 @@ salas del tablero pero **sin contrastar todavía con una segunda medida**; malla
 perfil de las conchas, **no un plano legible**: con un solo plano de 7 s solo se ve una cara. Falta: juntar todos los planos del vídeo,
 cortar vídeo y colocar cámaras dentro del repositorio, y limpiar los cortes para dibujarlos con el criterio de trazo del tablero.
 
+**Tercera actualización del 05/12 (misma caja):** 17 pruebas en `proceso/forma.py`. La pareja de cada foto se elige ahora por
+geometría (`parejas`): desplazada de lado, a distancia útil, mirando parecido; ya no por orden. Motivo, visto en el vídeo real: de cinco
+tomas reconstruidas juntas, dos son vuelos de frente hacia el edificio y una es un giro sin desplazarse, y ninguna de las tres puede
+medirse consigo misma. Con las cinco tomas: 29 fotos con pareja (error de control 0,3–0,5 %), 22 sin pareja, 7,1 millones de puntos;
+edificio aislado de 33 × 27 m (con una sola toma salían 34 × 32); en los cortes ya se leen los arcos de las conchas. **Sigue faltando:**
+las otras cuatro reconstrucciones del vídeo están sueltas (no comparten fotos con esta) y no se han unido; el corte del vídeo y la
+colocación de cámaras siguen fuera del repositorio; la escala solo viene del alto.
+
 **Los nueve pasos del usuario, hoy:** 1 nombre: sí, a mano · 2 el agente busca: a medias, igual que el 04/12 · 3 aceptas y añades: se sube, no
 hay aceptar/rechazar · 4 dividir en piezas: lo escribe quien prepara el caso, no sale solo · 5 medir y dibujar planos: **sí desde el tablero** ·
 6 volumen: de piezas simples sí; fiel, no · 7 comparar modelo y fotos: sin cambios · 8 corregir solo: la pasada recalcula todo; no avisa ·

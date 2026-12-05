@@ -96,13 +96,36 @@ def malla(puntos, colores, centros, celda=None, detalle=9, quitar=0.10, sin_dato
     return np.asarray(M.vertices).copy(), np.asarray(M.triangles).copy(), (np.asarray(M.vertex_colors)[:, ::-1] * 255).astype(np.uint8)
 
 
-def levantar(camaras, imagenes, puntos, mascaras=None, salto=1, cada=1):
-    """De una serie ordenada de fotos con sus cámaras: mapas de profundidad de cada `cada` fotos con la que está `salto` puestos
-    después, y su fusión. Devuelve (puntos, colores, centros, resumen)."""
-    mapas = []
-    for i in range(0, len(camaras) - salto, cada):
-        mapas.append(profundidad(camaras[i], camaras[i + salto], imagenes[i], imagenes[i + salto], puntos, None if mascaras is None else mascaras[i], None if mascaras is None else mascaras[i + salto]))
-    P, C, O, r = fusionar(mapas); r["controles"] = [None if m is None else m["control"] for m in mapas]; return P, C, O, r
+def parejas(camaras, puntos, base=(0.02, 0.15), avance_max=0.5, giro_max=20.0, zoom_max=1.3):
+    """Con qué otra foto se mide cada una, elegida por GEOMETRÍA y no por orden: la que está desplazada de lado (no hacia delante),
+    ni demasiado cerca ni demasiado lejos para la distancia a la que está el edificio, mirando casi igual y con un zoom parecido.
+    Así una toma en la que la cámara avanza de frente, que no se puede emparejar consigo misma, se empareja con fotos de otra toma.
+    Devuelve una lista con el índice de la pareja de cada foto, o None si no tiene ninguna que valga."""
+    P = np.asarray(puntos, float); C = np.array([-np.asarray(c["R"], float).T @ np.asarray(c["t"], float) for c in camaras]); out = []
+    for i, a in enumerate(camaras):
+        Ra = np.asarray(a["R"], float); z = (P @ Ra.T + np.asarray(a["t"], float))[:, 2]; z = z[z > 0]
+        if len(z) < 10: out.append(None); continue
+        prof = float(np.median(z)); mejor = None
+        for j, b in enumerate(camaras):
+            if j == i: continue
+            d = C[j] - C[i]; L = float(np.linalg.norm(d)); r = L / prof
+            if not base[0] <= r <= base[1] or abs(d @ Ra[2]) / L > avance_max: continue
+            giro = np.degrees(np.linalg.norm(cv2.Rodrigues(np.asarray(b["R"], float) @ Ra.T)[0])); zoom = max(a["K"][0][0] / b["K"][0][0], b["K"][0][0] / a["K"][0][0])
+            if giro > giro_max or zoom > zoom_max: continue
+            nota = abs(r - 0.06) / 0.06 + giro / giro_max + (zoom - 1) * 3 + (0 if a.get("grupo") == b.get("grupo") else 0.5)   # se prefiere la misma toma: misma luz
+            if mejor is None or nota < mejor[0]: mejor = (nota, j)
+        out.append(mejor[1] if mejor else None)
+    return out
+
+
+def levantar(camaras, imagenes, puntos, mascaras=None, cada=1):
+    """De un conjunto de fotos con sus cámaras: un mapa de profundidad por cada `cada` fotos, con la pareja que le toca por geometría
+    (parejas()), y la fusión de todos. Devuelve (puntos, colores, centros, resumen); el resumen dice cuántas fotos se quedaron sin pareja."""
+    par = parejas(camaras, puntos); mapas = []; M = mascaras or [None] * len(camaras)
+    for i in range(0, len(camaras), cada):
+        if par[i] is not None: mapas.append(profundidad(camaras[i], camaras[par[i]], imagenes[i], imagenes[par[i]], puntos, M[i], M[par[i]]))
+    P, C, O, r = fusionar(mapas); r["controles"] = [None if m is None else m["control"] for m in mapas]; r["sin_pareja"] = sum(1 for i in range(0, len(camaras), cada) if par[i] is None)
+    return P, C, O, r
 
 
 def desde_reconstruccion(carpeta_modelo, carpeta_imagenes, mascara=None, escala=1.0):
@@ -115,7 +138,7 @@ def desde_reconstruccion(carpeta_modelo, carpeta_imagenes, mascara=None, escala=
         f, cx, cy = (p[0], p[1], p[2]) if len(p) <= 4 else (p[0], p[2], p[3]); k1 = p[3] if len(p) == 4 else 0.0
         K = np.array([[f, 0, cx], [0, (p[1] if len(p) > 4 else f), cy], [0, 0, 1.0]]); K[:2] *= escala
         I = cv2.imread(os.path.join(carpeta_imagenes, im.name)); I = cv2.resize(I, (int(c.width * escala), int(c.height * escala)), interpolation=cv2.INTER_AREA)
-        cams.append(dict(K=K, dist=np.array([k1, 0, 0, 0, 0.0]), R=T.rotation.matrix(), t=np.array(T.translation), nombre=im.name)); imgs.append(I)
+        cams.append(dict(K=K, dist=np.array([k1, 0, 0, 0, 0.0]), R=T.rotation.matrix(), t=np.array(T.translation), nombre=im.name, grupo=os.path.dirname(im.name))); imgs.append(I)
     P3 = np.array([p.xyz for p in r.points3D.values()])
     M = None if mascara is None else [cv2.resize(mascara, (imgs[0].shape[1], imgs[0].shape[0]), interpolation=cv2.INTER_NEAREST)] * len(imgs)
     return cams, imgs, P3, M

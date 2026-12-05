@@ -56,7 +56,7 @@ def test_camaras_pegadas_no_miden(escena):
 
 def test_fusion_quita_lo_que_solo_ve_un_mapa(escena):
     cams, imgs = escena; P, C, O, r = forma.levantar(cams, imgs, conocidos())
-    assert r["mapas_buenos"] == 6 and 0 < r["puntos"] < r["brutos"] and len(P) > 100000
+    assert r["mapas_buenos"] == 7 and 0 < r["puntos"] < r["brutos"] and len(P) > 100000
     e = a_la_superficie(cerca(P)); assert np.median(e) < 0.015 and np.percentile(e, 95) < 0.06
 
 def test_un_mapa_malo_se_aparta(escena):
@@ -85,7 +85,7 @@ def test_de_pie(escena):
     assert abs(np.median(P[P[:, 2] < 0.1 * k, 2])) < 0.01 * k
 
 def test_medir_y_escala(escena):
-    Q, cams, k = _girada(escena); P, _ = forma.de_pie(Q, cams); m = forma.medir(P, minimo=0.15)
+    Q, cams, k = _girada(escena); P, i = forma.de_pie(Q, cams); foco = forma.donde_miran(cams) @ i["R"].T + [0, 0, i["z0"]]; m = forma.medir(P[forma.sujeto(P, foco, minimo=0.15)], minimo=0.0)
     assert abs(m["alto"] / k - 2.0) < 0.06                          # la esfera mide 2 de alto; de fondo solo se ve la cara de delante, así que se contrasta el largo
     r = forma.escala({"alto": (m["alto"], (9.8, 10.2)), "largo": (m["largo"], (9.0, 11.0))}); assert r["cuadran"] and abs(r["escala"] * k - 5.0) < 0.2
     r = forma.escala({"alto": (m["alto"], (9.8, 10.2)), "largo": (m["largo"], (14.0, 15.0))}); assert not r["cuadran"] and r["discrepan"] == ["largo"] and abs(r["escala"] * k - 5.0) < 0.2
@@ -119,3 +119,16 @@ def test_terreno_en_cuesta_no_tuerce_la_vertical():
     rng = np.random.default_rng(4); cams = [camara((6 * np.cos(a), 6 * np.sin(a), 3.0)) for a in np.radians(np.arange(0, 181, 20))]
     xy = rng.random((300000, 2)) * 10 - 5; cuesta = np.c_[xy, xy[:, 0] * np.tan(np.radians(15))]; P, info = forma.de_pie(cuesta, cams)
     assert info["fiable"] and np.degrees(np.arccos(info["R"][2, 2])) < 2.0 and info["por"] == "las cámaras"
+
+def test_dos_tomas_desde_lados_distintos_se_completan():
+    """Dos tomas del mismo objeto desde lados opuestos: entre las dos se ve más esfera."""
+    a, ia = arco(5); b = [camara((6 * np.cos(np.radians(g)), 6 * np.sin(np.radians(g)), 3.0)) for g in 180 + np.arange(5) * 4.0]; ib = [pintar(c) for c in b]
+    P1, *_ = forma.levantar(a, ia, conocidos()); P, C, O, r = forma.levantar(a + b, ia + ib, conocidos())
+    assert r["mapas_buenos"] == 10 and np.median(a_la_superficie(cerca(P))) < 0.015
+    esf = lambda Q: Q[(np.linalg.norm(Q - [0, 0, 1.0], axis=1) < 1.1) & (Q[:, 2] > 0.3)]; assert esf(P1)[:, 0].min() > -0.6 and esf(P)[:, 0].min() < -0.9
+
+def test_una_toma_que_avanza_se_empareja_con_otra_toma():
+    """Cámara que vuela de frente hacia el objeto: sus fotos no se pueden emparejar entre sí; se emparejan con las de un arco lateral."""
+    arc, _ = arco(5); frente = [dict(camara((6.0 - 0.15 * k, 0.4, 3.0 - 0.07 * k)), grupo="frente") for k in range(3)]; arc = [dict(c, grupo="arco") for c in arc]
+    par = forma.parejas(frente + arc, conocidos()); assert all(p is not None and p >= 3 for p in par[:3]) and all(p is not None for p in par[3:])
+    solos = forma.parejas(frente, conocidos()); assert solos == [None] * 3

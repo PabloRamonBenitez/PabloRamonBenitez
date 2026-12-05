@@ -10,6 +10,12 @@ bloque, copia el diagrama con la fecha nueva y actualiza el color de las cajas; 
 auditoría de cuánto nos desviamos están en `docs/ESTADO_Y_ROADMAP.md`, sección 2c. **Salirse del diagrama es como se pierde el rumbo:**
 ya pasó (lectores de más, un motor de forma construido sin unir a nada, la pantalla y el buscador parados).
 
+## 0b. Descubrir un poco, comprobar, y otra vez
+
+Regla de método de Pablo (05/12): nada de levantarlo todo y comprobar al final. Cada pieza nueva avanza un paso pequeño, lo contrasta
+con lo ya comprobado y con el tablero, y solo entonces da el siguiente; lo que no pasa se aparta con su motivo y se reintenta después.
+El tablero ya trabaja así (`proceso.proyecto --que-toca`); el motor de forma, desde `forma.crecer`. Cualquier pieza nueva, igual.
+
 ## 1. Qué es el producto, en dos frases
 
 Se dice el nombre de un edificio y se obtienen sus planos (planta, sección, alzado) y un volumen 3D fiel y medible, sacado de fotos,
@@ -38,7 +44,7 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 | Segunda auditoría (el motor de forma): **el camino a seguir** | `docs/AUDITORIA_2_2026-12-05.md` |
 | Diagrama de arquitectura con el estado de cada pieza | `docs/MAPA_PRODUCTO_05DIC.html` (el diagrama de siempre: se copia el anterior y se actualiza; imagen en `docs/ARQUITECTURA.png`) |
 | Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida]`; `--que-toca`; `--comprobar` |
-| Pruebas (229; tardan ~95 s) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
+| Pruebas (232; tardan ~2 min) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
 
 ## 4. La arquitectura, en una idea
 

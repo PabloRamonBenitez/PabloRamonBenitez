@@ -162,3 +162,26 @@ def test_de_pie_con_vista_a_plomo():
     cams = [camara((x, 0.01, 12.0), hacia=(x, 0, 0)) for x in np.linspace(-2, 2, 6)]; G, _ = cv2.Rodrigues(np.array([0.7, 0.2, -0.4]))
     P, info = forma.de_pie(np.vstack([suelo, caja]) @ G.T, [dict(c, R=c["R"] @ G.T) for c in cams]); arriba = info["R"] @ G @ [0, 0, 1.0]
     assert not info["fiable"] and arriba[2] > 0.999 and np.percentile(P[:, 2], 99.9) > 1.3
+
+# ---- crecer por pasos: descubrir un poco, comprobar, y otra vez
+def _toma(nombre, grados, n=5, k=1.0, giro=(0, 0, 0), mueve=(0, 0, 0)):
+    """Una toma en arco alrededor de la escena, entregada en SUS propias medidas (otro tamaño, giro y posición)."""
+    cams = [camara((6 * np.cos(np.radians(g)), 6 * np.sin(np.radians(g)), 3.0)) for g in grados + np.arange(n) * 4.0]; imgs = [pintar(c) for c in cams]
+    G, _ = cv2.Rodrigues(np.array(giro, float)); m = np.array(mueve, float)            # propio = k·G·mundo + m
+    propias = [dict(c, R=c["R"] @ G.T, t=k * c["t"] - c["R"] @ G.T @ m) for c in cams]
+    return dict(nombre=nombre, camaras=propias, imagenes=imgs, puntos=k * conocidos() @ G.T + m, al_mundo=dict(s=1 / k, R=G.T, t=-(G.T @ m) / k, fiable=True))
+
+def test_crecer_por_pasos():
+    A = _toma("A", 0, n=7); B = _toma("B", 20, k=2.5, giro=(0.3, -0.8, 0.5), mueve=(4, 1, -2)); C = _toma("C", 44, k=0.4, giro=(1.0, 0.2, 0.1))
+    mala = _toma("mal colocada", 30, k=1.7); mala["al_mundo"] = dict(mala["al_mundo"], s=mala["al_mundo"]["s"] * 1.05)      # su enlace está mal: un 5 % de tamaño
+    suelta = _toma("sin enlace", 60); suelta["al_mundo"] = dict(fiable=False)
+    levanta = lambda t: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]); enlaza = lambda t, nucleo: t["al_mundo"]          # el núcleo es A, que ya está en el mundo
+    def comprueba(P): e = np.median(a_la_superficie(cerca(P))); return e < 0.03, f"error mediano {e:.3f}"
+    r = forma.crecer([B, mala, A, suelta, C], levanta, enlaza, comprueba)
+    assert r["dentro"][0] == "A" and set(r["dentro"]) == {"A", "B", "C"} and "no coincide" in r["apartadas"]["mal colocada"] and "no se puede colocar" in r["apartadas"]["sin enlace"]
+    assert np.median(a_la_superficie(cerca(r["puntos"]))) < 0.015 and len(r["diario"]) >= 8
+    esf = r["puntos"][(np.linalg.norm(r["puntos"] - [0, 0, 1.0], axis=1) < 1.1) & (r["puntos"][:, 2] > 0.3)]; assert esf[:, 1].max() > 0.85      # con B y C se ve más esfera que con A sola
+
+def test_crecer_para_si_el_nucleo_no_cuadra():
+    A = _toma("A", 0, n=5); r = forma.crecer([A], lambda t: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]), lambda t, n: None, lambda P: (False, "el alto no cuadra con el tablero"))
+    assert r["dentro"] == [] and "no cuadra" in r["diario"][-1]

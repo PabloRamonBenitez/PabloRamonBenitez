@@ -147,6 +147,16 @@ una de cada tres fotos). **Lo siguiente aquí:** casar las fotos entre tomas con
 no una de cada tres) y repetir; y separar el edificio en vistas a plomo usando la altura, no solo la mancha en planta. `de_pie` acepta
 ya vistas a plomo de dron (avisando de que no es fiable).
 
+**Quinta actualización del 05/12: cambio de método en el motor de forma, a propuesta de Pablo.** Hasta aquí se levantaba todo de
+golpe y se comprobaba al final; los fallos salían tarde y lejos de su causa. Ahora es **descubrir un poco, comprobar, y otra vez**
+(`forma.crecer`): cada toma se levanta sola; la mejor es el núcleo y se contrasta con el tablero; las demás entran de una en una solo
+si se pueden colocar, si su superficie y su dibujo coinciden con lo ya levantado donde solapan (`forma.coincide`) y si el conjunto
+sigue cuadrando; lo apartado guarda su motivo y se reintenta cuando el núcleo crece; todo queda en un diario en palabras. Es la flecha
+tablero ↔ motor de forma usada en cada paso, igual que «la pasada» del tablero. Probado con tomas inventadas (entra lo bueno, se aparta
+una toma con un 5 % de error de tamaño y otra sin enlace). **Falta probarlo con el vídeo real**, que necesita cada toma reconstruida
+por separado y los enlaces entre tomas. También en el repositorio: `fotogrametria.tomas` corta un vídeo en tomas (en un clip real da
+los mismos cortes que el auditor sacó a mano).
+
 **Los nueve pasos del usuario, hoy:** 1 nombre: sí, a mano · 2 el agente busca: a medias, igual que el 04/12 · 3 aceptas y añades: se sube, no
 hay aceptar/rechazar · 4 dividir en piezas: lo escribe quien prepara el caso, no sale solo · 5 medir y dibujar planos: **sí desde el tablero** ·
 6 volumen: de piezas simples sí; fiel, no · 7 comparar modelo y fotos: sin cambios · 8 corregir solo: la pasada recalcula todo; no avisa ·

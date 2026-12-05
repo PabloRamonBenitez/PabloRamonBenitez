@@ -273,3 +273,67 @@ def casar(A, B, giros=36, holgura=0.03, encaje_min=0.75):
     otros = [x[0] for x in res if dif(x[1], g0) > np.radians(25)]; segundo = max(otros) if otros else 0.0; R = T[:3, :3]
     ambiguo = bool(segundo > 0.85 * f0)
     return dict(s=float(s1), R=R, t=T[:3, 3] - s1 * R @ cA, encaje=float(encaje), primero=float(f0), segundo=float(segundo), ambiguo=ambiguo, fiable=bool(not ambiguo and encaje >= encaje_min), inclinacion=float(np.degrees(np.arccos(np.clip(R[2, 2], -1, 1)))))
+
+
+# ---------------------------------------------------------------- crecer por pasos: descubrir un poco, comprobar, y otra vez
+
+def coincide(nuevos, nucleo, holgura=0.004, colores_nuevos=None, colores_nucleo=None, tono=20.0):
+    """¿La superficie nueva es la misma que la ya levantada, allí donde se solapan? Se miran los puntos nuevos que caen en la zona
+    del núcleo (a menos de 5 holguras de algún punto suyo) y se cuenta cuántos quedan pegados (a menos de una holgura; la holgura
+    es fracción del tamaño del núcleo). Si se dan los colores, se mira además si cada punto tiene el color de su vecino: una
+    toma mal colocada puede resbalar sobre un suelo plano sin despegarse de él, pero el dibujo del suelo ya no casa.
+    Devuelve {"solape": parte de los nuevos que cae en zona conocida, "acuerdo": parte de esos que coincide en posición,
+    "dibujo": parte que coincide en posición y color} (None si no hay solape o no hay colores)."""
+    import open3d as o3d
+    from scipy.spatial import cKDTree
+    N = np.asarray(nucleo, float); tam = float(np.linalg.norm(np.percentile(N, 98, axis=0) - np.percentile(N, 2, axis=0))); h = holgura * tam
+    def nube(P, C):
+        pc = o3d.geometry.PointCloud(); pc.points = o3d.utility.Vector3dVector(np.asarray(P, float))
+        if C is not None: pc.colors = o3d.utility.Vector3dVector(np.asarray(C, float) / 255.0)
+        pc = pc.voxel_down_sample(h / 2); return np.asarray(pc.points), (np.asarray(pc.colors) * 255 if C is not None else None)
+    con_color = colores_nuevos is not None and colores_nucleo is not None; A, CA = nube(nuevos, colores_nuevos if con_color else None); B, CB = nube(N, colores_nucleo if con_color else None)
+    d, k = cKDTree(B).query(A); zona = d < 5 * h; pegado = d < h; hay = zona.sum() >= 50
+    dibujo = float((pegado & (np.abs(CA - CB[k]).mean(1) < tono))[zona].mean()) if con_color and hay else None
+    return dict(solape=float(zona.mean()), acuerdo=float(pegado[zona].mean()) if hay else None, dibujo=dibujo)
+
+
+def crecer(tomas, levanta, enlaza, comprueba=None, solape_min=0.05, acuerdo_min=0.6, dibujo_min=0.5):
+    """El edificio se levanta POR PASOS, y cada paso se comprueba antes de dar el siguiente:
+      1. cada toma se levanta sola (levanta(toma) -> (puntos, colores, centros, resumen), en las medidas propias de esa toma);
+      2. la que más superficie da es el núcleo; se comprueba (comprueba(puntos) -> (vale, nota), p. ej. contra medidas del tablero);
+      3. las demás se intentan de una en una: enlaza(toma, núcleo) da el paso a las medidas del núcleo ({"s","R","t","fiable"});
+         la toma solo entra si el paso es fiable, si su superficie COINCIDE con la ya levantada donde se solapan, y si el
+         conjunto sigue pasando la comprobación. Si no, se aparta con su motivo;
+      4. lo apartado se reintenta cada vez que el núcleo crece (ahora hay más con qué casarlo), hasta que una vuelta no añade nada.
+    tomas: lista de dict con al menos "nombre". Devuelve dict(puntos, colores, centros, dentro=[nombres], apartadas={nombre: motivo},
+    diario=[lo que pasó en cada paso, en palabras])."""
+    diario = []; L = {}
+    for t in tomas:
+        P, C, O, r = levanta(t)
+        if len(P) < 1000: diario.append(f"{t['nombre']}: sola no da superficie ({r.get('sin_pareja', 0)} fotos sin pareja); se aparta"); continue
+        L[t["nombre"]] = (t, P, C, O); diario.append(f"{t['nombre']}: sola da {len(P)} puntos")
+    apartadas = {t["nombre"]: "sola no da superficie" for t in tomas if t["nombre"] not in L}
+    if not L: return dict(puntos=np.zeros((0, 3)), colores=np.zeros((0, 3), np.uint8), centros=np.zeros((0, 3)), dentro=[], apartadas=apartadas, diario=diario)
+    orden = sorted(L, key=lambda n: -len(L[n][1])); n0 = orden[0]; t0, P, C, O = L[n0]; dentro = [n0]; tomas_dentro = [t0]
+    if comprueba:
+        vale, nota = comprueba(P); diario.append(f"núcleo {n0}: {nota}")
+        if not vale: return dict(puntos=P, colores=C, centros=O, dentro=[], apartadas=dict(apartadas, **{n: "el núcleo no pasó la comprobación" for n in orden}), diario=diario)
+    else: diario.append(f"núcleo {n0} (sin comprobación contra medidas)")
+    pend = orden[1:]; avance = True
+    while pend and avance:
+        avance = False
+        for n in list(pend):
+            t, Pn, Cn, On = L[n]; e = enlaza(t, dict(tomas=tomas_dentro, puntos=P))
+            if not e or not e.get("fiable"): apartadas[n] = "no se puede colocar respecto a lo ya levantado"; continue
+            Q = e["s"] * Pn @ np.asarray(e["R"]).T + e["t"]; c = coincide(Q, P, colores_nuevos=Cn, colores_nucleo=C)
+            if c["solape"] < solape_min or c["acuerdo"] is None: apartadas[n] = f"colocada, pero casi no solapa con lo ya levantado ({100 * c['solape']:.0f} %): no se puede comprobar"; continue
+            if c["acuerdo"] < acuerdo_min: apartadas[n] = f"colocada, pero su superficie no coincide con la ya levantada (solo el {100 * c['acuerdo']:.0f} % donde solapan)"; continue
+            if c["dibujo"] is not None and c["dibujo"] < dibujo_min: apartadas[n] = f"colocada y pegada a la superficie, pero el dibujo no coincide (solo el {100 * c['dibujo']:.0f} %): está desplazada, o la luz cambió mucho entre tomas"; continue
+            P2 = np.vstack([P, Q])
+            if comprueba:
+                vale, nota = comprueba(P2)
+                if not vale: apartadas[n] = f"coincide, pero con ella el conjunto deja de cuadrar: {nota}"; continue
+            P, C, O = P2, np.vstack([C, Cn]), np.vstack([O, e["s"] * On @ np.asarray(e["R"]).T + e["t"]]); dentro.append(n); tomas_dentro.append(dict(t, paso=e)); pend.remove(n); apartadas.pop(n, None); avance = True
+            diario.append(f"{n}: entra (solapa el {100 * c['solape']:.0f} %, coincide el {100 * c['acuerdo']:.0f} %); el edificio tiene ya {len(P)} puntos")
+    for n in pend: diario.append(f"{n}: apartada: {apartadas[n]}")
+    return dict(puntos=P, colores=C, centros=O, dentro=dentro, apartadas=apartadas, diario=diario)

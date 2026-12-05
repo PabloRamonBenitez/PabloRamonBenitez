@@ -153,6 +153,8 @@ def tablero_para_pantalla(carpeta_caso, salida):
                 minas=[m["texto"] for m in E["minas"]], cambios=[c["texto"] for c in E["cambios_entre_epocas"]], discordantes=[x["texto"] for x in E["lecturas_discordantes"]],
                 descartados=[x["texto"] for x in E["supuestos_descartados"]], avisos=P["avisos"] + T.get("notas_de_alturas", []), vistas=[_vista_en_palabras(r) for r in E.get("relaciones_vistas", [])],
                 no_entran=T.get("hechos_que_no_entran", []),
+                encargos=[e["texto"] + (f" Aviso: {e['aviso']}." if e.get("aviso") else "") for e in (lee("encargos.json") or {}).get("encargos", [])],
+                colaboracion=(lee("situar_lecturas.json") or {}).get("colaboracion"),
                 niveles=[dict(nombre=n["nombre"], piezas=len(n["piezas"]), atadas=n["atadas"], abierto=n["abierto"]) for n in E.get("niveles", [])] if len(E.get("niveles", [])) > 1 else [], espera=en_espera(E),
                 no_se_puede=[dict(vista=v, nombre=x["nombre"], falta=x["falta"]) for v, D in P["vistas"].items() for x in D["no_se_puede"]],
                 peticiones=agrupar(J, {p["id"]: p.get("nombre", p["id"]) for p in T["piezas"]}), peticiones_total=len(J))

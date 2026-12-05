@@ -2,14 +2,15 @@
 
 | | |
 |---|---|
-| **Versión** | 1.6 — 05/12/2026 (la 1.0 es del 04/12/2026; de la 1.1 a la 1.5, del 05/12) |
+| **Versión** | 1.7 — 05/12/2026 (la 1.0 es del 04/12/2026; de la 1.1 a la 1.6, del 05/12) |
 | **Qué es este documento** | La referencia única del producto: qué es, para quién, cómo funciona, qué exige, qué hay construido y en qué orden se sigue |
-| **Qué cambia en la 1.6** | La selección de la fuente para cada dato (fallo señalado por Pablo: no se eligió el alzado acotado que ya se tenía). Apartados 8.1, 14, 15 y 17 |
+| **Qué cambia en la 1.7** | Situar una pieza respecto a otra en una sola foto (recta y plano desde una referencia conocida) y el reparto de trabajo entre el agente que señala y el algoritmo que mide, comprueba y aprende de él. Apartados 8, 11, 14, 15 y 17 |
+| **Qué cambió en la 1.6** | La selección de la fuente para cada dato (fallo señalado por Pablo: no se eligió el alzado acotado que ya se tenía). Apartados 8.1, 14, 15 y 17 |
 | **Qué cambió en la 1.5** | Primera medida real de un volumen en fotos reales: lector de un volumen visto en esquina (dos y tres puntos de fuga, bordes afinados, fugas por todas las líneas, ritmo de plantas, aviso de lectura no fiable). Apartados 8.1, 11, 13, 14, 15 y 17 |
 | **Qué cambió en la 1.4** | De lo grande a lo pequeño (criterio de Pablo del 05/12): niveles en el tablero, peticiones por nivel, orden de los puntos y ritmo de una cara. Apartados 9.2, 11, 14, 15 y 17 |
 | **Qué cambió en la 1.3** | Añade el estudio de «el mismo punto en varias fotos» (idea de Pablo del 05/12): componente, apartado 14, método, requisito F2A y riesgos |
 | **Qué cambió en la 1.2** | Lo construido en la segunda tanda de trabajo (05/12): la pantalla enseña el tablero; lo que las fotos dicen entre piezas entra como relación; el tablero admite límites por un solo lado y una regla de fuerza (lo débil no corrige a lo fuerte); una sola manera de situar cualquier pieza; alturas por sombra y por desplome. Cambian el resumen, el recorrido, los componentes, los apartados 9 a 17 |
-| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 177 pruebas automáticas, las 177 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
+| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 182 pruebas automáticas, las 182 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
 | **Decisiones de Pablo (04/12)** | Este documento es la referencia única · El tercer edificio de desarrollo es el de torre, bloque y sala en forma de disco; los tres reservados no cambian · Los proyectos en la pantalla van en el paso 5 |
 
 ---
@@ -169,6 +170,8 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 | Alturas por sombra y por desplome | En una vista de satélite, con una pieza de altura conocida, la altura de las demás | `proceso/sombras.py` | Funciona con imágenes inventadas; **ninguna lectura real todavía**; los puntos se señalan a mano |
 | El mismo punto en varias fotos | De pocos puntos señalados en tres fotos saca los demás: cada uno estrecha dónde buscar el siguiente y la tercera foto lo confirma; dice qué puntos no están en el plano; con una cara conocida en dos fotos da en metros lo que está fuera de ella | `proceso/entre_fotos.py` | Funciona con fotos inventadas; **sin probar con fotos reales**; sin unir todavía al tablero |
 | Volumen visto en esquina | En una foto real: afina contra los bordes lo señalado a grandes rasgos, saca las fugas de todas las líneas de cada cara, distingue perspectiva de dos y de tres puntos de fuga, da el alto y el fondo con margen, pone cada cara de frente y lee su ritmo; avisa si la lectura no es de fiar | `proceso/leer_cajas.py`, `proceso/abatir.py` | Funciona con caja inventada y **con dos fotos reales del tercer edificio** (una lectura buena, una marcada como no fiable); las dos caras se señalan a mano, a grandes rasgos |
+| Situar una pieza respecto a otra | De una pieza conocida vista en esquina sale la cámara; un punto de altura conocida de otra pieza (su pie en el suelo o en una cubierta) se sitúa cortando su recta con ese plano. Con una sola foto. Comprueba que las marcas encajen con las medidas de la referencia | `proceso/situar.py` | Funciona con edificio y cámaras inventados; **sin lectura real**; necesita una referencia con forma de caja |
+| Encargos y colaboración | El algoritmo pide al agente qué señalar y en qué foto; afina, mide, acepta o rechaza con motivo, y estima de sus respuestas cuánto se equivoca quien señala | `proceso/situar.py` (`encargos`, `colaboracion`) | Primera versión; solo para situar piezas; el error de quien señala se estima por proyecto |
 | Geometría descriptiva | Abatir una cara conocida y medir sobre ella; curvas planas; de una cara a la contigua; detectar y corregir un recorte | `proceso/abatir.py` | Funciona con cámara inventada; una prueba real; los puntos se señalan a mano |
 | Lector de fotos | Medidas y hechos de cada foto | — | **No existe como programa** |
 | Escala por objetos | Personas, coches, puertas como referencia de tamaño | `expediente/escala.py` | Catálogo hecho; la medición es manual |
@@ -325,6 +328,8 @@ Estado: **H** hecho · **P** parcial · **N** no existe.
 | F35 | Probar relaciones en vez de declararlas | P (se comprueban con medidas y definiciones; no se proponen solas) |
 | F46 | Llevar al tablero las relaciones entre piezas vistas en las fotos | H |
 | F47 | Que lo débil no corrija a lo fuerte, y que una medida apoyada en otra no cuente dos veces | H |
+| F49 | Situar una pieza respecto a otra con una sola foto, con margen y comprobación | P (edificio inventado; referencia en forma de caja) |
+| F4A | Encargos del algoritmo al agente, respuesta aceptada o rechazada con motivo, y error de quien señala estimado de sus respuestas | P (solo para situar piezas) |
 | F48 | Trabajar de lo grande a lo pequeño: niveles, marco de cada pieza, peticiones y precisión por nivel | P (los niveles se declaran con las piezas; solo el tercer edificio los tiene) |
 | F36 | Decir qué queda libre y en qué eje | H |
 | F37 | Proponer la siguiente jugada con lado y altura | P (sin ejecutar) |
@@ -343,7 +348,7 @@ Estado: **H** hecho · **P** parcial · **N** no existe.
 | F52 | Enseñar lo que falta y preguntar, dibujado y sin códigos | P |
 | F53 | Enseñar el tablero, los planos y las peticiones | P (planos, contradicciones, relaciones y peticiones, sí; el modelo 3D aún no sale del tablero; un edificio publicado) |
 
-Resumen: **13 hechos, 25 parciales, 6 sin empezar**, de 44. En la versión 1.1 eran 11, 21 y 7, de 39; en la 1.0, 5, 17 y 14, de 36.
+Resumen: **13 hechos, 27 parciales, 6 sin empezar**, de 46. En la versión 1.1 eran 11, 21 y 7, de 39; en la 1.0, 5, 17 y 14, de 36.
 
 ---
 
@@ -356,7 +361,7 @@ Resumen: **13 hechos, 25 parciales, 6 sin empezar**, de 44. En la versión 1.1 e
 | C3 | Honestidad: lo dudoso se ve como dudoso | Revisión de planos y pantalla | Corregido el 05/12: la planta sin comprobar que se publicó el 04/12 ya no se enseña; la pantalla enseña los planos del tablero con su trazo. Queda: el modelo 3D de la pantalla es el anterior, y lo dice |
 | C4 | Funciona sin tarjeta gráfica y sin entrenar modelos | Entorno actual | Hecho, con dos salvedades: el filtro del buscador usa un modelo ya entrenado, y hay un modelo de fachadas entrenado aparte, hoy parado |
 | C5 | Licencias y privacidad | Fotos fuera del repositorio; sin claves en archivos | Hecho |
-| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 177 pruebas |
+| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 182 pruebas |
 | C7 | Coste conocido | Medir el gasto por edificio | Sin medir |
 
 ---
@@ -473,6 +478,20 @@ Lo que enseñó: (1) hay que usar todas las líneas de la cara, no ocho esquinas
 escala por 1,5; (3) una lectura que cambia al calcularla de otra forma igual de válida no es una medida, y eso se puede comprobar solo; (4) antes de
 medir en una foto hay que preguntar qué fuente da ese dato antes y mejor: un dibujo acotado manda.
 
+**Situar una pieza respecto a otra (05/12/2026).** Intersección de recta y plano. De una pieza de medidas y posición conocidas, vista
+en esquina, sale dónde estaba la cámara; cualquier punto de la foto es entonces una recta en el espacio, y si de ese punto se sabe
+la altura (el pie de otra pieza en el suelo o sobre una cubierta de cota conocida), la recta corta ese plano en un solo sitio. Basta
+una foto, y el punto no tiene que estar en ningún plano de la referencia. Con el edificio inventado: exacto con marcas exactas; con
+error al señalar, desde una vista alta el fondo sale con pocos metros de margen y la verdad cae dentro 23 veces de 25 o más; **a ras
+de calle el margen es más de cuatro veces mayor** (la recta casi no corta el suelo), y por eso el algoritmo pide primero la vista
+alta. Si las dos caras señaladas no encajan con las medidas de la referencia, no mide nada y lo dice.
+
+**El reparto entre el agente y el algoritmo.** El algoritmo decide qué hace falta (del tablero) y en qué foto (de la lista de
+fuentes), y lo pide como encargo concreto: «en esta foto, señala a grandes rasgos las dos caras de A y el pie de una esquina de B».
+El agente —una persona en la pantalla o un modelo que mira la foto— solo señala. El algoritmo afina contra los bordes, mide,
+comprueba y contesta a cada encargo: aceptado, o rechazado y por qué. De cada respuesta estima cuánto se equivoca quien señala (lo
+que hubo que mover sus marcas) y con ese error calcula el margen de lo que no se puede afinar.
+
 **El mismo punto en varias fotos (idea de Pablo, 05/12/2026).** Un punto señalado en una foto no es de fiar; lo es cuando se
 reconoce en dos y lo confirma una tercera. Y se encuentran de uno en uno: con dos puntos comunes entre dos fotos se sabe giro, tamaño
 y desplazamiento; con tres, además, cuánto se aplasta; con cuatro del mismo plano, la relación exacta para todo ese plano, que es lo
@@ -533,6 +552,8 @@ referencias»): el tablero sabe que esa medida hereda el error de las esquinas d
 | El mismo punto en varias fotos | Cada punto común estrecha dónde buscar el siguiente; la tercera foto confirma; lo que se parece a más de un sitio se rechaza | Fachada y tres cámaras inventadas (tabla del apartado 14) | Sin fotos reales; solo puntos de un plano; lo hallado aún no vuelve al tablero como medida |
 | De lo grande a lo pequeño | Niveles y marco de cada pieza; no se busca un nivel sin su marco atado; el orden de los puntos sale de ahí; el ritmo de una cara | Edificio inventado con los cinco niveles; tercer edificio (un volumen fundamental y dos secundarios) | Los niveles se declaran a mano con las piezas; el ritmo, solo con fachada inventada |
 | Volumen visto en esquina | Bordes afinados, fugas por todas las líneas, dos o tres puntos de fuga, escala por el ancho conocido o por el módulo de planta, aviso de lectura no fiable | Caja y cámaras inventadas; dos fotos reales del tercer edificio | Las dos caras se señalan a mano; el ritmo de plantas puede ser ambiguo; no da todavía dónde está la pieza, solo cuánto mide |
+| Situar por recta y plano | Cámara desde una referencia conocida; punto de altura conocida; encaje comprobado; margen por repetición | Edificio y cámaras inventados (a nivel, mirando arriba y desde lo alto) | Sin lectura real; la referencia tiene que ser una caja; en edificios curvos hará falta partir de una figura conocida en el suelo |
+| Encargos y colaboración | El algoritmo pide, el agente señala, el algoritmo comprueba y aprende el error de quien señala | Inventado; en el tercer edificio genera un encargo; en los otros dos, ninguno (uno no tiene lista de fuentes y el otro no tiene ninguna pieza en forma de caja) | Solo cubre situar piezas; no hay todavía un agente automático que responda |
 | Geometría descriptiva | Apartado 14 | Cámara inventada; una fachada real | Puntos señalados a mano |
 | Mismo plano | Solo se mide por abatimiento lo que está en el plano de la cara; si no se sabe, es un supuesto | Inventado; tercer edificio | — |
 | Foto recortada | Tres direcciones de una caja dan el eje de la cámara; se detecta y se corrige | Cámara inventada | Sin probar con fotos reales |

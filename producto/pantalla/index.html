@@ -384,6 +384,7 @@ function pintarTablero() {
     ...bloque("No se puede dibujar todavía", falta, "e-falta"),
     ...bloque("De lo grande a lo pequeño: por dónde va", (T.niveles || []).map(n => `${n.nombre[0].toUpperCase() + n.nombre.slice(1)}: ${n.atadas} de ${n.piezas} con alguna cara atada` + (n.abierto ? "" : " (todavía no toca)")), ""),
     ...bloque("Lo siguiente que hace falta", T.peticiones.map(p => ({ leer: "Leer", buscar: "Buscar", resolver: "Decidir" }[p.tipo] || p.tipo) + ": " + p.texto), ""),
+    ...bloque("Lo que se pide a quien mira las fotos", T.encargos || [], ""),
     ...bloque("Todavía no toca buscarlo", T.espera || [], "e-abierto"),
     ...bloque("Visto en las fotos, pero no ha entrado en las cuentas", T.no_entran || [], "e-abierto"),
     ...bloque("Avisos", T.avisos, "e-abierto"));

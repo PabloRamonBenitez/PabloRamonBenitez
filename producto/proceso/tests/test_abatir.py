@@ -185,3 +185,33 @@ def test_una_pieza_declarada_en_la_cara_esta_en_su_plano_y_el_centro_se_mide():
     ancho = lambda ms: next(m["max"] - m["min"] for m in ms if m["variable"] == "zt")
     mas, _ = medidas_para_el_tablero(E, "foto_7", "bloque", "frente", _px(REF_M).tolist(), marcas, en_cara=en_cara, margen_extra_m=[[0, 1.5], [0, 1.5], [0, 0], [0, 0]])
     assert ancho(mas) > 1.5 * ancho(con)
+
+
+def test_solo_se_abate_sobre_una_cara_con_sus_cuatro_esquinas_medidas_no_supuestas():
+    """Auditoría 4, punto 3.3: si el ancho del bloque es solo un supuesto, su fachada no sirve de referencia. Abatir sobre ella daría
+    medidas firmes que no lo son (un ancho supuesto acabaría como dato acotado)."""
+    from proceso.jugadas import caras_listas
+    m = lambda p, k, v, f, **x: dict(id=f"{f}:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.05, fuente=f, metodo="medida", **x)
+    M = [m("bloque", k, v, f) for k, v in dict(x=0, y=0, D=14, z=0, zt=8).items() for f in ("plano", "satelite")] + [m("bloque", "W", 60, "nota", supuesto=True)]
+    T = dict(formato=1, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="ventana", nombre="Ventana", forma="prisma", dentro_de="bloque", cara="frente")], medidas=M, reglas=[])
+    E = resolver(T).informe(); V = {(v["pieza"], v["variable"]): v for v in E["variables"]}; assert V[("bloque", "W")]["estado"] == "supuesta"
+    assert esquinas_de_cara(E["variables"], "bloque", "frente") is None and esquinas_de_cara(E["variables"], "bloque", "lado") is not None
+    assert {c["cara"] for c in caras_listas(E, T["piezas"])} == {"lado"}                                     # ni la fachada ni la cubierta
+    M2, aviso = medidas_para_el_tablero(E, "foto", "bloque", "frente", [[0, 100], [600, 100], [600, 20], [0, 20]], [dict(pieza="ventana", que="izquierda", px=[300, 60])])
+    assert M2 == [] and "un supuesto no sirve de referencia" in aviso
+
+
+def test_estar_en_el_mismo_plano_se_contesta_igual_tome_la_referencia_que_tome():
+    """Auditoría 4, punto 3.4: la torre está al menos 10 m detrás de la fachada del bloque (solo se sabe ese límite). «¿La torre está en
+    el plano de la fachada del bloque?» y «¿el bloque está en el plano de la fachada de la torre?» tienen que contestar lo mismo: no."""
+    from proceso.abatir import mismo_plano
+    m = lambda p, k, v, f: dict(id=f"{f}:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.05, fuente=f, metodo="medida")
+    M = [m("bloque", k, v, f) for k, v in dict(x=0, W=60, y=0, D=14, z=0, zt=8).items() for f in ("plano", "satelite")] + [m("torre", k, v, f) for k, v in dict(x=20, W=10, z=0, zt=40).items() for f in ("plano", "satelite")]
+    detras = dict(tipo="lineal", terminos=[[["torre", "y"], 1], [["bloque", "y"], -1]], min=10, comprobada=True, texto="la torre está al menos 10 m detrás")
+    T = dict(formato=1, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="torre", nombre="Torre", forma="prisma")], medidas=M, reglas=[detras])
+    E = resolver(T).informe()
+    assert mismo_plano(E["variables"], "bloque", "frente", "torre")[0] == "no" and mismo_plano(E["variables"], "torre", "frente", "bloque")[0] == "no"
+    formas = {"bloque": "prisma", "torre": "prisma", "disco": "cilindro"}; en_cara = {"puerta": ("bloque", "frente"), "rotulo": ("bloque", "frente")}
+    assert mismo_plano(E["variables"], "disco", "frente", "bloque", formas)[0] == "no" and mismo_plano(E["variables"], "bloque", "frente", "disco", formas)[0] == "no"
+    assert mismo_plano(E["variables"], "puerta", "frente", "bloque", en_cara=en_cara)[0] == "si" and mismo_plano(E["variables"], "bloque", "frente", "puerta", en_cara=en_cara)[0] == "si"
+    assert mismo_plano(E["variables"], "puerta", "frente", "rotulo", en_cara=en_cara)[0] == "si"           # dos piezas de la misma fachada

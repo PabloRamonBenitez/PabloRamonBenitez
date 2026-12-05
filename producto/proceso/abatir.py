@@ -22,9 +22,11 @@ VAR_POS = {"X": ("x", "W"), "Y": ("y", "D"), "Z": ("z", "zt")}
 
 def esquinas_de_cara(variables, pieza, cara):
     """Las cuatro esquinas de una cara, en metros sobre su plano, con el margen de cada coordenada. `variables`: las del informe del tablero.
-    Devuelve None si falta alguna variable (esa cara aún no sirve de referencia). Orden: abajo-izq, abajo-der, arriba-der, arriba-izq."""
+    Devuelve None si falta alguna variable o si alguna es solo un supuesto: esa cara aún no sirve de referencia, porque lo que se abatiera
+    sobre ella saldría como medida firme sin serlo (lo mismo que pide Tablero.caras_atadas). Orden: abajo-izq, abajo-der, arriba-der,
+    arriba-izq."""
     V = {v["variable"]: v for v in variables if v["pieza"] == pieza}; eh, ev, nec = CARAS[cara]
-    if any(k not in V or V[k]["min"] is None for k in nec): return None
+    if any(k not in V or V[k]["min"] is None or V[k].get("estado") not in ("acotada", "cerrada") for k in nec): return None
     c = lambda k: (V[k]["min"] + V[k]["max"]) / 2; g = lambda k: (V[k]["max"] - V[k]["min"]) / 2
     (p, t), (q, s) = VAR_POS[eh], VAR_POS[ev]
     h0, h1 = c(p), c(p) + c(t); gh0, gh1 = g(p), g(p) + g(t)
@@ -39,15 +41,19 @@ PLANO_DE = {"frente": "y", "lado": "x", "cubierta": "zt"}        # la coordenada
 
 def mismo_plano(variables, pieza_ref, cara, pieza, formas=None, en_cara=None):
     """¿La cara `cara` de `pieza` está en el mismo plano que la de `pieza_ref`? Devuelve ("si" | "no" | "no_se_sabe", distancia en metros o None).
-    Un cuerpo sin caras planas (redondo) nunca está «en el plano»: su contorno aparente no pertenece a él. Una pieza declarada EN esa
-    cara (en_cara: {pieza: (dentro de qué pieza, en qué cara)}; un hueco, una ventana, una banda de una fachada) está en el plano por
-    definición."""
-    if formas and formas.get(pieza) not in (None, "prisma", "caja"): return "no", None
-    if en_cara and tuple(en_cara.get(pieza) or ()) == (pieza_ref, cara): return "si", 0.0
+    Contesta lo mismo se tome la referencia que se tome. Un cuerpo sin caras planas (redondo) nunca está «en el plano»: su contorno
+    aparente no pertenece a él. Una pieza declarada EN esa cara (en_cara: {pieza: (dentro de qué pieza, en qué cara)}; un hueco, una
+    ventana, una banda de una fachada) está en el plano por definición, y también dos piezas declaradas en la misma cara."""
+    planas = lambda q: not formas or formas.get(q) in (None, "prisma", "caja")
+    if not planas(pieza) or not planas(pieza_ref): return "no", None
+    if en_cara:
+        dp, dr = tuple(en_cara.get(pieza) or ()), tuple(en_cara.get(pieza_ref) or ())
+        if dp == (pieza_ref, cara) or dr == (pieza, cara) or (dp and dp == dr and dp[1] == cara): return "si", 0.0
     k = PLANO_DE[cara]; V = {(v["pieza"], v["variable"]): v for v in variables}; a, b = V.get((pieza_ref, k)), V.get((pieza, k))
-    if a and b and a["min"] is not None and b["min"] is None:        # de la otra pieza solo se sabe un límite: puede bastar para saber que NO está en el plano
-        if (b.get("al_menos") is not None and b["al_menos"] > a["max"] + 0.3) or (b.get("como_mucho") is not None and b["como_mucho"] < a["min"] - 0.3): return "no", None
-    if not a or not b or a["min"] is None or b["min"] is None or b["estado"] == "supuesta": return "no_se_sabe", None
+    def lejos(c, d):                                                 # de c se sabe el rango; de d solo un límite, que puede bastar para saber que NO están en el mismo plano
+        return bool(c and d and c["min"] is not None and d["min"] is None and ((d.get("al_menos") is not None and d["al_menos"] > c["max"] + 0.3) or (d.get("como_mucho") is not None and d["como_mucho"] < c["min"] - 0.3)))
+    if lejos(a, b) or lejos(b, a): return "no", None
+    if not a or not b or a["min"] is None or b["min"] is None or "supuesta" in (a["estado"], b["estado"]): return "no_se_sabe", None
     if b["min"] > a["max"] + 0.3 or b["max"] < a["min"] - 0.3: return "no", round(((b["min"] + b["max"]) - (a["min"] + a["max"])) / 2, 2)
     if (a["max"] - a["min"]) <= 1.0 and (b["max"] - b["min"]) <= 1.0: return "si", 0.0
     return "no_se_sabe", None
@@ -93,7 +99,7 @@ def medidas_para_el_tablero(estado, foto, pieza_ref, cara, ref_px, marcas, ruido
     se sabe, sus medidas salen como supuesto («vale si está en el mismo plano»), que no cierra y se descarta solo si choca con otra medida.
     Una pieza declarada en esa cara (en_cara) está en el plano."""
     E = esquinas_de_cara(estado["variables"], pieza_ref, cara)
-    if E is None: return [], f"la cara «{cara}» de «{pieza_ref}» aún no tiene sus cuatro esquinas en el tablero"
+    if E is None: return [], f"la cara «{cara}» de «{pieza_ref}» aún no tiene sus cuatro esquinas medidas en el tablero (un supuesto no sirve de referencia)"
     if margen_extra_m: E = dict(E, margenes=(np.asarray(E["margenes"], float) + np.asarray(margen_extra_m, float)).tolist())
     plano = {p: mismo_plano(estado["variables"], pieza_ref, cara, p, formas, en_cara) for p in {m["pieza"] for m in marcas}}
     fuera = sorted(p for p, (r, _) in plano.items() if r == "no"); marcas = [m for m in marcas if plano[m["pieza"]][0] != "no"]

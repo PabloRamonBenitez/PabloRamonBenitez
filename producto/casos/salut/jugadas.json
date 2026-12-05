@@ -5,38 +5,7 @@
   "buscar": 0,
   "resolver": 0
  },
- "caras_para_abatir": [
-  {
-   "pieza": "base",
-   "nombre": "Base (planta baja y alas)",
-   "cara": "frente",
-   "ejes": [
-    "X",
-    "Z"
-   ],
-   "firme": false
-  },
-  {
-   "pieza": "base",
-   "nombre": "Base (planta baja y alas)",
-   "cara": "lado",
-   "ejes": [
-    "Y",
-    "Z"
-   ],
-   "firme": false
-  },
-  {
-   "pieza": "base",
-   "nombre": "Base (planta baja y alas)",
-   "cara": "cubierta",
-   "ejes": [
-    "X",
-    "Y"
-   ],
-   "firme": false
-  }
- ],
+ "caras_para_abatir": [],
  "peticiones": [
   {
    "pieza": "barril",

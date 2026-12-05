@@ -175,13 +175,32 @@ def test_crecer_por_pasos():
     A = _toma("A", 0, n=7); B = _toma("B", 20, k=2.5, giro=(0.3, -0.8, 0.5), mueve=(4, 1, -2)); C = _toma("C", 44, k=0.4, giro=(1.0, 0.2, 0.1))
     mala = _toma("mal colocada", 30, k=1.7); mala["al_mundo"] = dict(mala["al_mundo"], s=mala["al_mundo"]["s"] * 1.05)      # su enlace está mal: un 5 % de tamaño
     suelta = _toma("sin enlace", 60); suelta["al_mundo"] = dict(fiable=False)
-    levanta = lambda t: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]); enlaza = lambda t, nucleo: t["al_mundo"]          # el núcleo es A, que ya está en el mundo
+    levanta = lambda t, apoyo: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]); enlaza = lambda t, nucleo: t["al_mundo"]          # el núcleo es A, que ya está en el mundo
     def comprueba(P, dentro): e = np.median(a_la_superficie(cerca(P))); return e < 0.03, f"error mediano {e:.3f}"
     r = forma.crecer([B, mala, A, suelta, C], levanta, enlaza, comprueba)
-    assert r["dentro"][0] == "A" and set(r["dentro"]) == {"A", "B", "C"} and "no coincide" in r["apartadas"]["mal colocada"] and "no se puede colocar" in r["apartadas"]["sin enlace"]
+    assert r["dentro"][0] == "A" and set(r["dentro"]) == {"A", "B", "C", "mal colocada"} and "no se puede colocar" in r["apartadas"]["sin enlace"]
+    assert any("mal colocada: entra tras recolocarla" in d for d in r["diario"])                 # estaba un 5 % grande: se recoloca contra lo ya levantado y entonces sí coincide
     assert np.median(a_la_superficie(cerca(r["puntos"]))) < 0.015 and len(r["diario"]) >= 8
     esf = r["puntos"][(np.linalg.norm(r["puntos"] - [0, 0, 1.0], axis=1) < 1.1) & (r["puntos"][:, 2] > 0.3)]; assert esf[:, 1].max() > 0.85      # con B y C se ve más esfera que con A sola
 
 def test_crecer_para_si_el_nucleo_no_cuadra():
-    A = _toma("A", 0, n=5); r = forma.crecer([A], lambda t: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]), lambda t, n: None, lambda P, dentro: (False, "el alto no cuadra con el tablero"))
+    A = _toma("A", 0, n=5); r = forma.crecer([A], lambda t, apoyo: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]), lambda t, n: None, lambda P, dentro: (False, "el alto no cuadra con el tablero"))
     assert r["dentro"] == [] and "no cuadra" in r["diario"][-1]
+
+def test_una_toma_en_otro_sitio_no_se_arregla_recolocando():
+    A = _toma("A", 0, n=7); lejos = _toma("lejos", 20, k=1.3); lejos["al_mundo"] = dict(lejos["al_mundo"], t=lejos["al_mundo"]["t"] + np.array([1.5, 0.8, 0.4]))
+    r = forma.crecer([A, lejos], lambda t, apoyo: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]), lambda t, n: t["al_mundo"]); assert r["dentro"] == ["A"] and "lejos" in r["apartadas"]
+
+def test_una_toma_de_frente_entra_apoyada_en_el_nucleo():
+    """La cámara avanza hacia el objeto: sola no da superficie; con las fotos del núcleo como pareja, sí."""
+    A = _toma("A", 0, n=7); cf = [camara((6.0 - 0.15 * k, 0.5, 3.0 - 0.07 * k)) for k in range(3)]; F = dict(nombre="frente", camaras=cf, imagenes=[pintar(c) for c in cf], puntos=conocidos(), al_mundo=dict(s=1.0, R=np.eye(3), t=np.zeros(3), fiable=True))
+    def levanta(t, apoyo):
+        cs = t["camaras"] + [c for a in apoyo for c in a["camaras"]]; ims = t["imagenes"] + [i for a in apoyo for i in a["imagenes"]]
+        return forma.levantar(cs, ims, t["puntos"], solo=set(range(len(t["camaras"]))))
+    r = forma.crecer([F, A], levanta, lambda t, n: t["al_mundo"]); assert r["dentro"] == ["A", "frente"] and any("apoyada en fotos ya aceptadas" in d for d in r["diario"])
+
+def test_cuerpos_y_distancia_entre_ellos():
+    rng = np.random.default_rng(8); suelo = np.c_[rng.random((50000, 2)) * 20 - 10, rng.random(50000) * 0.3]
+    def torre(c, r, h, n): a = rng.random(n) * 2 * np.pi; return np.c_[c[0] + r * np.cos(a), c[1] + r * np.sin(a), rng.random(n) * h]
+    P = np.vstack([suelo, torre((-4, 0), 1.5, 10, 30000), torre((5, 2), 1.0, 8, 15000), torre((0, -6), 0.5, 3, 5000)]); c = forma.cuerpos(P)
+    assert len(c) == 2 and abs(np.hypot(c[0]["centro"][0] - c[1]["centro"][0], c[0]["centro"][1] - c[1]["centro"][1]) - np.hypot(9, 2)) < 0.3 and abs(c[0]["alto"] - 10) < 0.3

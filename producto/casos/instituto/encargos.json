@@ -2,93 +2,90 @@
  "formato": 1,
  "encargos": [
   {
-   "id": "situar:torre:bloque_bajo",
-   "pieza": "torre",
-   "referencia": "bloque_bajo",
-   "foto": "aerea_epoca",
-   "otras": [
-    "aerea_bn_aportada_por_pablo",
-    "inst4"
-   ],
-   "falta": [
-    "y"
-   ],
-   "ya_situada": [
-    "a lo ancho: alzado principal",
-    "en alto: alzado principal, inst5"
-   ],
-   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
-   "no_sirven": [
-    "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
-   ],
-   "marcar": [
-    "las dos caras de Bloque bajo que se ven en esquina, a grandes rasgos (cuatro esquinas cada una)",
-    "el pie de su esquina de delante a la izquierda de Torre, o la esquina de su pie que se vea"
-   ],
-   "aviso": null,
-   "texto": "Torre: ya está situada a lo ancho: alzado principal; en alto: alzado principal, inst5. Falta situarla en fondo. La fuente que mejor lo da es la vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto. No sirve para esto: dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección. Hay que señalar en ella las dos caras de Bloque bajo y el pie de una esquina de Torre.",
-   "herramienta": "situar",
-   "responde_en": "situaciones.json"
-  },
-  {
-   "id": "situar:entrada:bloque_bajo",
-   "pieza": "entrada",
-   "referencia": "bloque_bajo",
-   "foto": "aerea_bn_aportada_por_pablo",
-   "otras": [],
-   "falta": [
-    "y"
-   ],
-   "ya_situada": [
-    "a lo ancho: alzado principal"
-   ],
-   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [
-    "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
-   ],
-   "marcar": [
-    "las dos caras de Bloque bajo que se ven en esquina, a grandes rasgos (cuatro esquinas cada una)",
-    "el pie de su esquina de delante a la izquierda de Entrada principal, o la esquina de su pie que se vea"
-   ],
-   "aviso": null,
-   "texto": "Entrada principal: ya está situada a lo ancho: alzado principal. Falta situarla en fondo. La fuente que mejor lo da es la vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza en fondo, con un margen esperable de un metro o más. No sirve para esto: dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección. Hay que señalar en ella las dos caras de Bloque bajo y el pie de una esquina de Entrada principal.",
-   "herramienta": "situar",
-   "responde_en": "situaciones.json"
-  },
-  {
-   "id": "situar:banda_entre_plantas:bloque_bajo",
-   "pieza": "banda_entre_plantas",
-   "referencia": "bloque_bajo",
-   "foto": "aerea_bn_aportada_por_pablo",
-   "otras": [],
-   "falta": [
-    "x",
-    "y"
-   ],
-   "ya_situada": [
-    "en alto: alzado principal"
-   ],
-   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza en planta, con un margen esperable de un metro o más",
-   "no_sirven": [
-    "dibujo acotado «alzado_principal» no enseña nada en planta: mira justo en esa dirección"
-   ],
-   "marcar": [
-    "las dos caras de Bloque bajo que se ven en esquina, a grandes rasgos (cuatro esquinas cada una)",
-    "el pie de su esquina de delante a la izquierda de Banda entre plantas, o la esquina de su pie que se vea"
-   ],
-   "aviso": null,
-   "texto": "Banda entre plantas: ya está situada en alto: alzado principal. Falta situarla a lo ancho y en fondo. La fuente que mejor lo da es la vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza en planta, con un margen esperable de un metro o más. No sirve para esto: dibujo acotado «alzado_principal» no enseña nada en planta: mira justo en esa dirección. Hay que señalar en ella las dos caras de Bloque bajo y el pie de una esquina de Banda entre plantas.",
-   "herramienta": "situar",
-   "responde_en": "situaciones.json"
-  },
-  {
    "id": "leer_cajas:bloque_bajo",
    "herramienta": "leer_cajas",
    "pieza": "bloque_bajo",
    "foto": "aerea_epoca",
    "referencia": null,
    "texto": "Bloque bajo: medir fondo en la foto «aerea_epoca», señalando sus dos caras. Lo que se sabe de eso es de otra época: hace falta verlo en la del proyecto (1971).",
-   "responde_en": "cajas.json"
+   "responde_en": "cajas.json",
+   "marcar": [
+    "las dos caras de Bloque bajo que se ven en esquina: las cuatro esquinas de cada una, en este orden: abajo a la izquierda, abajo a la derecha, arriba a la derecha, arriba a la izquierda"
+   ],
+   "respuesta": {
+    "foto": "aerea_epoca",
+    "pieza": "bloque_bajo",
+    "frente_px": "[[x, y] × 4]",
+    "lado_px": "[[x, y] × 4]",
+    "pie_oculto": "true si su pie no se ve",
+    "escala": "ancho"
+   }
+  },
+  {
+   "id": "vista_arriba:torre",
+   "herramienta": "vista_arriba",
+   "pieza": "torre",
+   "foto": "satelite_bing",
+   "referencia": null,
+   "texto": "Torre: medir posición en fondo en la vista desde arriba «satelite_bing».",
+   "responde_en": "vistas_arriba.json",
+   "marcar": [
+    "en la vista desde arriba, las cuatro esquinas de la planta de Torre"
+   ],
+   "respuesta": {
+    "lecturas_declaradas": "[{pieza: torre, variable: y, valor: metros, margen: metros, fuente: satelite_bing}]"
+   }
+  },
+  {
+   "id": "vista_arriba:platillo",
+   "herramienta": "vista_arriba",
+   "pieza": "platillo",
+   "foto": "satelite_bing",
+   "referencia": null,
+   "texto": "Sala en forma de disco: medir fondo en la vista desde arriba «satelite_bing». Es la segunda fuente, independiente, que hace falta para cerrarlo.",
+   "responde_en": "vistas_arriba.json",
+   "marcar": [
+    "en la vista desde arriba, tres puntos o más del borde de Sala en forma de disco"
+   ],
+   "respuesta": {
+    "circulos": "[{pieza: platillo, variable: D, factor: 2, pista: {centro_m: [x, y], radio_m: r}}]"
+   }
+  },
+  {
+   "id": "leer_plano:banda_entre_plantas",
+   "herramienta": "leer_plano",
+   "pieza": "banda_entre_plantas",
+   "foto": "alzado_principal",
+   "referencia": null,
+   "texto": "Banda entre plantas: leer posición a lo ancho y ancho en el dibujo «alzado_principal».",
+   "responde_en": "planos.json",
+   "marcar": [
+    "en el dibujo, el rectángulo que ocupa Banda entre plantas: sus bordes izquierdo, de arriba, derecho y de abajo, en píxeles del dibujo (el que no se vea, vacío)"
+   ],
+   "respuesta": {
+    "plano": "alzado_principal",
+    "piezas": {
+     "banda_entre_plantas": "[izquierda, arriba, derecha, abajo]"
+    }
+   }
+  },
+  {
+   "id": "leer_plano:entrada",
+   "herramienta": "leer_plano",
+   "pieza": "entrada",
+   "foto": "alzado_principal",
+   "referencia": null,
+   "texto": "Entrada principal: leer cota de la base y alto en el dibujo «alzado_principal».",
+   "responde_en": "planos.json",
+   "marcar": [
+    "en el dibujo, el rectángulo que ocupa Entrada principal: sus bordes izquierdo, de arriba, derecho y de abajo, en píxeles del dibujo (el que no se vea, vacío)"
+   ],
+   "respuesta": {
+    "plano": "alzado_principal",
+    "piezas": {
+     "entrada": "[izquierda, arriba, derecha, abajo]"
+    }
+   }
   }
  ]
 }

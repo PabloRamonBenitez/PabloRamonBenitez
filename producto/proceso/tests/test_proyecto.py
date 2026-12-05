@@ -70,3 +70,31 @@ def test_el_buscaminas_propone_abatir_lo_encarga_lo_recoge_y_lo_apunta_en_el_dia
     ejecutar(c); E = json.load(open(tmp_path / "tablero_estado.json")); V = {(v["pieza"], v["variable"]): v for v in E["variables"]}
     for k, verdad in dict(x=40, W=4, z=3, zt=6).items(): assert V[("ventana", k)]["estado"] == "acotada" and V[("ventana", k)]["min"] <= verdad <= V[("ventana", k)]["max"], (k, V[("ventana", k)])
     frases = " ".join(json.load(open(tmp_path / "diario.json"))["vueltas"][-1]["frases"]); assert "Ventana:" in frases and "de niebla a acotada" in frases and "de abatir" in frases
+
+
+def test_los_encargos_salen_de_la_pasada_y_una_clasificacion_contestada_entra_en_la_vuelta_siguiente(tmp_path):
+    """Los encargos son los pasos de la pasada que necesitan que alguien mire una imagen, y nada más: una ventana en la fachada se mide
+    abatiendo la fachada y no se pide situarla. Una fuente sin clasificar da un encargo de clasificar; la respuesta, en
+    clasificacion.json, entra en la lista de fuentes en la vuelta siguiente (lo que no cabe en el vocabulario, no), queda en el diario
+    y no se vuelve a aplicar."""
+    from proceso.proyecto import que_toca
+    m = lambda p, k, v, f: dict(id=f"{f}:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.03, fuente=f, metodo="medida")
+    P = [dict(id="bloque", nombre="Bloque", forma="prisma", nivel=1), dict(id="ventana", nombre="Ventana", forma="prisma", nivel=3, dentro_de="bloque", cara="frente"), dict(id="torre", nombre="Torre", forma="prisma", nivel=1)]
+    json.dump(dict(formato=1, piezas=P, medidas_declaradas=[m("bloque", k, v, f) for k, v in dict(x=0, W=60, y=0, D=14, z=0, zt=8).items() for f in ("plano", "satelite")], reglas=[]), open(tmp_path / "tablero_base.json", "w"))
+    json.dump(dict(formato=1, partes=["bloque", "ventana", "torre"], imagenes=[dict(id="plano", es_el_edificio="si", vista="dibujo", acotado=True, ejes=["X", "Z"], partes=["bloque"]), dict(id="satelite", es_el_edificio="si", vista="cenital", partes=["bloque"]),
+                   dict(id="foto_7", es_el_edificio="si", vista="suelo", lado="esquina", partes=["bloque", "ventana"]), dict(id="foto_8", es_el_edificio="si", vista="suelo", partes=[], clasificada="deducido; sin revisar")]), open(tmp_path / "fuentes.json", "w"))
+    c = str(tmp_path); ejecutar(c); Q = que_toca(c); enc = json.load(open(tmp_path / "encargos.json"))["encargos"]
+    toca = {(q.get("pieza"), q["herramienta"]) for q in Q if q.get("herramienta")}
+    assert {(e.get("pieza"), e["herramienta"]) for e in enc} <= toca                                        # nada que la pasada no pida
+    assert not any(e["pieza"] == "ventana" and e["herramienta"] == "situar" for e in enc if e.get("pieza"))  # la ventana está en la fachada: no se sitúa
+    ab = next(e for e in enc if e["herramienta"] == "abatir"); assert ab["pieza"] == "ventana" and ab["foto"] == "foto_7" and ab["respuesta"]["cara_del_tablero"] == "frente"
+    cl = next(e for e in enc if e["herramienta"] == "clasificar"); assert cl["fuentes"] == ["foto_8"] and cl["responde_en"] == "clasificacion.json" and {p["id"] for p in cl["piezas"]} == {"bloque", "ventana", "torre"}
+    assert all(e.get("responde_en") and e.get("marcar") and e.get("respuesta") for e in enc)                  # cada encargo dice qué señalar, dónde contestar y cómo
+    json.dump(dict(quien="una persona", respuestas=[dict(id="foto_8", es_el_edificio="si", vista="aerea_oblicua", lado="esquina", partes=["bloque", "torre"]),
+                                                    dict(id="foto_99", es_el_edificio="si", vista="suelo", lado=None, partes=["bloque"])]), open(tmp_path / "clasificacion.json", "w"))
+    ejecutar(c); F = {im["id"]: im for im in json.load(open(tmp_path / "fuentes.json"))["imagenes"]}
+    assert F["foto_8"]["vista"] == "aerea_oblicua" and set(F["foto_8"]["partes"]) == {"bloque", "torre"} and F["foto_8"]["clasificada"] == "por una persona"
+    C = json.load(open(tmp_path / "clasificacion.json")); assert C["aplicada"]["aceptadas"] == 1 and C["aplicada"]["rechazadas"][0]["id"] == "foto_99"
+    frases = " ".join(json.load(open(tmp_path / "diario.json"))["vueltas"][-1]["frases"]); assert "Clasificación de una persona: 1 fuente clasificada; 1 rechazada" in frases
+    assert not any(q.get("herramienta") == "clasificar" for q in que_toca(c))                                # ya no queda nada sin clasificar
+    ejecutar(c); assert json.load(open(tmp_path / "clasificacion.json"))["aplicada"]["fecha"] == C["aplicada"]["fecha"]          # no se vuelve a aplicar

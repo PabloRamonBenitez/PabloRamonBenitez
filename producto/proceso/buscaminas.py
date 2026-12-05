@@ -222,13 +222,13 @@ def por_pieza(decisiones, contexto):
                 mide = [k for k in ("x", "W", "y", "D", "z", "zt", "H") if EJE_DE.get(k) in CARAS[toca["cara"]][:2] and not c.ok(i, k)] or toca["falta"]
                 texto = (f"{nom}: medir {' y '.join(NOMBRE.get(k, k) for k in mide)} abatiendo {CARA_DICHA[toca['cara']]} de {ref}, que el tablero ya conoce, en la foto «{f}» (hay que señalar sus cuatro esquinas y los bordes de {nom})"
                          + (". Vale si está en el mismo plano que esa cara: no se sabe, así que lo medido saldrá como supuesto." if toca.get("en_el_plano") != "si" else ".")) + por_que.get(toca["estado"], "")
-                pasos.append(dict(info, herramienta=h, fuente=f, referencia=toca["referencia"], cara=toca["cara"], mide=mide, en_el_plano=toca.get("en_el_plano"), estado=toca["estado"], texto=texto)); continue
+                pasos.append(dict(info, herramienta=h, fuente=f, referencia=toca["referencia"], cara=toca["cara"], mide=mide, en_el_plano=toca.get("en_el_plano"), estado=toca["estado"], variables=toca["falta"], texto=texto)); continue
             texto = {"leer_plano": f"{nom}: leer {que} en el dibujo «{f}».", "vista_arriba": f"{nom}: medir {que} en la vista desde arriba «{f}».",
                      "leer_cajas": f"{nom}: medir {que} en la foto «{f}», señalando sus dos caras.",
                      "medir_anillos": f"{nom}: medir su radio y sus cotas por su contorno en «{f}», tomando {ref} como referencia (hay que señalar el contorno de las dos).",
                      "situar": f"{nom}: situarla respecto a {ref} en la foto «{f}»."}[h]
             texto += por_que.get(toca["estado"], "")
-            pasos.append(dict(info, herramienta=h, fuente=f, referencia=toca.get("referencia"), estado=toca["estado"], texto=texto)); continue
+            pasos.append(dict(info, herramienta=h, fuente=f, referencia=toca.get("referencia"), estado=toca["estado"], variables=toca["falta"], texto=texto)); continue
         d = vivas[0]; que = " y ".join(NOMBRE.get(k, k) for k in d["falta"])
         if d["tipo"] == "buscar": pasos.append(dict(info, falta="una fuente que enseñe esa pieza", estado=d["estado"], texto=f"{nom}: falta saber {que} y ninguna fuente lo enseña: hay que buscarla (va en las peticiones al buscador).")); continue
         causa = d.get("causa") or "no hay herramienta para medirla ahí"; falta = "una pieza de referencia" if "pieza en forma de caja" in causa else "una herramienta"

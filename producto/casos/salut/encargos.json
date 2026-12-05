@@ -2,120 +2,137 @@
  "formato": 1,
  "encargos": [
   {
-   "id": "situar:columna",
-   "pieza": "columna",
-   "referencia": null,
-   "foto": null,
-   "falta": [
-    "x",
-    "y"
+   "id": "clasificar",
+   "herramienta": "clasificar",
+   "fuentes": [
+    "satélite",
+    "dron",
+    "foto de frente",
+    "satélite A–D + A–E",
+    "satélite D–C",
+    "Google",
+    "satélite PDF",
+    "satélite F61",
+    "satélite F60",
+    "sección AA del usuario",
+    "usuario + fotos 25/11",
+    "foto lateral",
+    "usuario",
+    "Bing",
+    "usuario 28/11",
+    "satélite F37",
+    "satélite F36",
+    "F19",
+    "F08",
+    "F04",
+    "F06",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F22",
+    "F35",
+    "F38",
+    "F58",
+    "ESC-LAT",
+    "BOOKING",
+    "FRONTAL"
    ],
-   "ya_situada": [],
-   "no_sirven": [],
-   "marcar": [],
-   "texto": "Columna: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
-   "herramienta": "situar",
-   "responde_en": "situaciones.json"
-  },
-  {
-   "id": "situar:cuello",
-   "pieza": "cuello",
-   "referencia": null,
-   "foto": null,
-   "falta": [
-    "x",
-    "y"
+   "piezas": [
+    {
+     "id": "base",
+     "nombre": "Base (planta baja y alas)",
+     "forma": "prisma",
+     "desde_m": -0.5,
+     "hasta_m": 7.5
+    },
+    {
+     "id": "columna",
+     "nombre": "Columna",
+     "forma": "cilindro",
+     "desde_m": -0.5,
+     "hasta_m": 9.32
+    },
+    {
+     "id": "cuello",
+     "nombre": "Cuello",
+     "forma": "cilindro",
+     "desde_m": 8.9,
+     "hasta_m": 14.8
+    },
+    {
+     "id": "barril",
+     "nombre": "Barril",
+     "forma": "cilindro",
+     "desde_m": 14.11,
+     "hasta_m": 34.22
+    },
+    {
+     "id": "tambor",
+     "nombre": "Tambor",
+     "forma": "cilindro",
+     "desde_m": 32.117,
+     "hasta_m": 38.6
+    },
+    {
+     "id": "banda",
+     "nombre": "Banda acristalada",
+     "forma": "cilindro",
+     "desde_m": 37.587,
+     "hasta_m": 42.549
+    },
+    {
+     "id": "visera",
+     "nombre": "Visera",
+     "forma": "cilindro",
+     "desde_m": 40.071,
+     "hasta_m": 44.496
+    },
+    {
+     "id": "remate",
+     "nombre": "Remate",
+     "forma": "cilindro",
+     "desde_m": 41.904,
+     "hasta_m": 50.14
+    }
    ],
-   "ya_situada": [
-    "en alto: F09, F14, F70"
+   "preguntas": {
+    "es_el_edificio": [
+     "si",
+     "no",
+     "entorno",
+     "dudoso"
+    ],
+    "vista": [
+     "cenital",
+     "aerea_oblicua",
+     "suelo",
+     "interior",
+     "maqueta",
+     "dibujo",
+     "obra",
+     "detalle",
+     "recorrido",
+     "texto"
+    ],
+    "lado": [
+     "frente",
+     "esquina",
+     "costado",
+     "detras",
+     null
+    ],
+    "partes": "lista de ids de las piezas que se ven, aunque sea en parte"
+   },
+   "texto": "Clasificar 32 fuentes (qué vista son y qué piezas enseñan): sin eso no se pueden elegir.",
+   "responde_en": "clasificacion.json",
+   "marcar": [
+    "de cada imagen: si es el edificio, qué tipo de vista es, desde qué lado, y cuáles de estas piezas se ven (aunque sea en parte)"
    ],
-   "no_sirven": [],
-   "marcar": [],
-   "texto": "Cuello: ya está situada en alto: F09, F14, F70. Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
-   "herramienta": "situar",
-   "responde_en": "situaciones.json"
-  },
-  {
-   "id": "situar:barril",
-   "pieza": "barril",
-   "referencia": null,
-   "foto": null,
-   "falta": [
-    "x",
-    "y"
-   ],
-   "ya_situada": [
-    "en alto: F09, F14+F18"
-   ],
-   "no_sirven": [],
-   "marcar": [],
-   "texto": "Barril: ya está situada en alto: F09, F14+F18. Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
-   "herramienta": "situar",
-   "responde_en": "situaciones.json"
-  },
-  {
-   "id": "situar:tambor",
-   "pieza": "tambor",
-   "referencia": null,
-   "foto": null,
-   "falta": [
-    "x",
-    "y"
-   ],
-   "ya_situada": [],
-   "no_sirven": [],
-   "marcar": [],
-   "texto": "Tambor: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
-   "herramienta": "situar",
-   "responde_en": "situaciones.json"
-  },
-  {
-   "id": "situar:banda",
-   "pieza": "banda",
-   "referencia": null,
-   "foto": null,
-   "falta": [
-    "x",
-    "y"
-   ],
-   "ya_situada": [],
-   "no_sirven": [],
-   "marcar": [],
-   "texto": "Banda acristalada: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
-   "herramienta": "situar",
-   "responde_en": "situaciones.json"
-  },
-  {
-   "id": "situar:visera",
-   "pieza": "visera",
-   "referencia": null,
-   "foto": null,
-   "falta": [
-    "x",
-    "y"
-   ],
-   "ya_situada": [],
-   "no_sirven": [],
-   "marcar": [],
-   "texto": "Visera: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
-   "herramienta": "situar",
-   "responde_en": "situaciones.json"
-  },
-  {
-   "id": "situar:remate",
-   "pieza": "remate",
-   "referencia": null,
-   "foto": null,
-   "falta": [
-    "x",
-    "y"
-   ],
-   "ya_situada": [],
-   "no_sirven": [],
-   "marcar": [],
-   "texto": "Remate: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
-   "herramienta": "situar",
-   "responde_en": "situaciones.json"
+   "respuesta": {
+    "quien": "quién las ha mirado (una persona o un modelo)",
+    "respuestas": "[{id, es_el_edificio, vista, lado, partes: [ids de piezas]}]"
+   }
   },
   {
    "id": "medir_anillos:barril:columna",
@@ -124,7 +141,15 @@
    "foto": "F02",
    "referencia": "columna",
    "texto": "Barril: medir su radio y sus cotas por su contorno en «F02», tomando Columna como referencia (hay que señalar el contorno de las dos). Es la segunda fuente, independiente, que hace falta para cerrarlo.",
-   "responde_en": "anillos.json"
+   "responde_en": "anillos.json",
+   "marcar": [
+    "de Columna (la referencia) y de Barril: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"
+   ],
+   "respuesta": {
+    "foto": "F02",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "conjunto": "[{pieza: columna o barril, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   }
   },
   {
    "id": "medir_anillos:cuello:columna",
@@ -133,7 +158,15 @@
    "foto": "F14",
    "referencia": "columna",
    "texto": "Cuello: medir su radio y sus cotas por su contorno en «F14», tomando Columna como referencia (hay que señalar el contorno de las dos). Es la segunda fuente, independiente, que hace falta para cerrarlo.",
-   "responde_en": "anillos.json"
+   "responde_en": "anillos.json",
+   "marcar": [
+    "de Columna (la referencia) y de Cuello: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"
+   ],
+   "respuesta": {
+    "foto": "F14",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "conjunto": "[{pieza: columna o cuello, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   }
   },
   {
    "id": "medir_anillos:columna:cuello",
@@ -142,7 +175,15 @@
    "foto": "F09",
    "referencia": "cuello",
    "texto": "Columna: medir su radio y sus cotas por su contorno en «F09», tomando Cuello como referencia (hay que señalar el contorno de las dos).",
-   "responde_en": "anillos.json"
+   "responde_en": "anillos.json",
+   "marcar": [
+    "de Cuello (la referencia) y de Columna: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"
+   ],
+   "respuesta": {
+    "foto": "F09",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "conjunto": "[{pieza: cuello o columna, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   }
   },
   {
    "id": "medir_anillos:remate:columna",
@@ -151,7 +192,15 @@
    "foto": "F09",
    "referencia": "columna",
    "texto": "Remate: medir su radio y sus cotas por su contorno en «F09», tomando Columna como referencia (hay que señalar el contorno de las dos).",
-   "responde_en": "anillos.json"
+   "responde_en": "anillos.json",
+   "marcar": [
+    "de Columna (la referencia) y de Remate: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"
+   ],
+   "respuesta": {
+    "foto": "F09",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "conjunto": "[{pieza: columna o remate, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   }
   },
   {
    "id": "medir_anillos:tambor:columna",
@@ -160,7 +209,15 @@
    "foto": "F09",
    "referencia": "columna",
    "texto": "Tambor: medir su radio y sus cotas por su contorno en «F09», tomando Columna como referencia (hay que señalar el contorno de las dos).",
-   "responde_en": "anillos.json"
+   "responde_en": "anillos.json",
+   "marcar": [
+    "de Columna (la referencia) y de Tambor: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"
+   ],
+   "respuesta": {
+    "foto": "F09",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "conjunto": "[{pieza: columna o tambor, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   }
   },
   {
    "id": "medir_anillos:banda:columna",
@@ -169,7 +226,15 @@
    "foto": "F09",
    "referencia": "columna",
    "texto": "Banda acristalada: medir su radio y sus cotas por su contorno en «F09», tomando Columna como referencia (hay que señalar el contorno de las dos).",
-   "responde_en": "anillos.json"
+   "responde_en": "anillos.json",
+   "marcar": [
+    "de Columna (la referencia) y de Banda acristalada: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"
+   ],
+   "respuesta": {
+    "foto": "F09",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "conjunto": "[{pieza: columna o banda, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   }
   },
   {
    "id": "medir_anillos:visera:columna",
@@ -178,7 +243,15 @@
    "foto": "F09",
    "referencia": "columna",
    "texto": "Visera: medir su radio y sus cotas por su contorno en «F09», tomando Columna como referencia (hay que señalar el contorno de las dos).",
-   "responde_en": "anillos.json"
+   "responde_en": "anillos.json",
+   "marcar": [
+    "de Columna (la referencia) y de Visera: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"
+   ],
+   "respuesta": {
+    "foto": "F09",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "conjunto": "[{pieza: columna o visera, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   }
   }
  ]
 }

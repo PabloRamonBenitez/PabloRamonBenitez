@@ -44,7 +44,8 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 | Diario de todo lo hecho, punto a punto, con lo que falló | `docs/COLA_DE_TRABAJO.md` |
 | Auditorías: tablero (1.ª), motor de forma por dentro (2.ª), encaje con la arquitectura y código (3.ª), buscaminas sin vídeo y abatimientos (4.ª), con el estado de cada hallazgo | `docs/AUDITORIA_2026-12-05.md`, `docs/AUDITORIA_2_2026-12-05.md`, `docs/AUDITORIA_3_2026-12-05.md`, `docs/AUDITORIA_4_2026-12-05.md` |
 | **El cerebro del buscaminas** (qué toca para cada dato; de ahí salen la pasada, las peticiones y los encargos) | `proceso/buscaminas.py` |
-| Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida] [--forma <carpeta de trabajo>] [--video <archivos>]`; `--que-toca`; `--comprobar` |
+| Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida] [--forma <carpeta de trabajo>] [--video <archivos>]`; `--que-toca`; `--comprobar`; `--si-hay-cambios` (lanza la vuelta solo si ha llegado algo); `--vigilar [segundos]` (se queda mirando y la lanza cada vez que llega algo) |
+| Contestar un encargo | En el archivo que dice el propio encargo (`responde_en`), con la forma de `respuesta`; si ahí no se puede, en `no_se_puede.json` con el motivo. Las imágenes, fuera del repositorio |
 | Pruebas (263; tardan unos 3 min, una de ellas coloca cámaras de verdad) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
 
 ## 4. La arquitectura, en una idea
@@ -63,7 +64,7 @@ Hay **dos motores**, unidos por una flecha en los dos sentidos, y un reparto de 
   solo clasifica o señala; el algoritmo afina, mide, comprueba y acepta o rechaza.
 - **El buscaminas, sin vídeo** (el camino principal; el vídeo no siempre estará): fuentes → lectores → tablero → `buscaminas.py` decide la
   siguiente jugada de cada dato → encargo al agente (`encargos.json`) o petición al buscador (`jugadas.json`) → la respuesta, en el archivo
-  de su herramienta → otra vuelta del comando del proyecto → `diario.json`. Hoy **se contesta a mano y se relanza a mano**. La tabla paso
+  de su herramienta → otra vuelta del comando del proyecto → `diario.json`. Hoy **se contesta a mano**; la vuelta se lanza sola al llegar la respuesta (`--vigilar`). La tabla paso
   a paso está en `ESTADO_Y_ROADMAP.md`, sección 2c.
 
 ## 5. Estado real, sin adornos

@@ -127,5 +127,11 @@ Encargo de Pablo: estudiar si los puntos se pueden encontrar comparando varias f
 | 46 | Abatir solo sobre caras medidas; «mismo plano» igual en los dos sentidos | **Hecho** | Puntos 3.3 y 3.4 de la cuarta auditoría |
 | 47 | Puntos pequeños de la cuarta auditoría | **Hecho** | Salas giradas marcadas (no se pide su huella); el texto de una contradicción entre dibujo del proyecto y obra lo dice; fuera `orden_de_puntos`; fuera un aviso falso de `--comprobar` |
 
-Lo siguiente: la lista única está en `ESTADO_Y_ROADMAP.md`, sección 2c. Lo primero: cerrar el ciclo sin vídeo con material real (contestar los encargos que ya hay y relanzar solo al llegar una respuesta).
+| 48 | Encargos reales contestados en el tercer edificio | **Hecho** | Alzado aceptado (entran 15 medidas y desaparece la contradicción de la banda, que venía de una lectura a mano equivocada); foto aérea de 1971 rechazada por el algoritmo, con su motivo; cuatro «no se puede» con su motivo. Queda uno: la foto de Pablo en blanco y negro no está en esta sesión |
+| 49 | Huecos del ciclo encontrados al contestar de verdad | **Hecho** | Contestar «no se puede» (`no_se_puede.json`) y que el buscaminas pase a la siguiente fuente; una respuesta rechazada no se vuelve a pedir y va al diario; independencia de las herramientas que se apoyan en otra pieza; nada de medir en esquina lo que está en una fachada; en esquina solo fondo y alto; lo redondo que cambió entre épocas; una cadena de cotas una sola vez por dibujo |
+| 50 | La vuelta se lanza sola | **Hecho** | `--vigilar [segundos]` y `--si-hay-cambios`: el diario guarda la huella de las entradas y dice qué lanzó cada vuelta |
+| 51 | La pantalla: lo que toca, lo que espera respuesta y el diario | **Hecho** | Y dos arreglos: un proyecto sin zonas ya no rompe la página; la página declara su codificación |
+| 52 | Contornos del primer edificio | **Pendiente** | Las fotos antiguas no dejan señalar los bordes del barril y del cuello con la precisión que pide el algoritmo (2–3 píxeles): mejor no contestar a medias |
+
+Lo siguiente: la lista única está en `ESTADO_Y_ROADMAP.md`, sección 2c.
 

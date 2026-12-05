@@ -124,6 +124,13 @@ def agrupar(P, nombres_de_pieza):
     return out
 
 
+def de_la_forma(lecturas):
+    """Lo que la forma levantada con un vídeo dice que hay que resolver: dónde no cuadra con el tablero (forma_lecturas.json,
+    proceso/levantar_forma.py). Las tomas apartadas no piden nada nuevo: se dicen junto a las jugadas."""
+    return [dict(tipo="resolver", texto=a["texto"], accion="comprobar la medida del tablero o la forma levantada: una de las dos no es cierta")
+            for a in (lecturas or {}).get("avisos", []) if a["tipo"] == "no_cuadra"]
+
+
 def resumen(P):
     return dict(leer=sum(p["tipo"] == "leer" for p in P), buscar=sum(p["tipo"] == "buscar" for p in P), resolver=sum(p["tipo"] == "resolver" for p in P))
 
@@ -133,9 +140,10 @@ if __name__ == "__main__":
     from proceso.tablero import resolver
     carpeta = sys.argv[1]; lee = lambda n: json.load(open(os.path.join(carpeta, n), encoding="utf-8")) if os.path.exists(os.path.join(carpeta, n)) else None
     T = lee("tablero.json"); E = resolver(T).informe(); ed = lee("edificio.json") or {}
-    P = peticiones(T, E, lee("fuentes.json"), nombres=[ed["nombre"]] if ed.get("nombre") else [])
+    L = lee("forma_lecturas.json"); P = peticiones(T, E, lee("fuentes.json"), nombres=[ed["nombre"]] if ed.get("nombre") else []) + de_la_forma(L)
     from proceso.entre_fotos import orden_de_puntos
-    json.dump(dict(formato=1, resumen=resumen(P), caras_para_abatir=caras_listas(E, T["piezas"]), peticiones=P, en_espera=en_espera(E), orden_de_puntos=orden_de_puntos(E)), open(os.path.join(carpeta, "jugadas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(dict(formato=1, resumen=resumen(P), caras_para_abatir=caras_listas(E, T["piezas"]), peticiones=P, en_espera=en_espera(E), orden_de_puntos=orden_de_puntos(E),
+                   forma=dict(resumen=(L or {}).get("resumen"), avisos=(L or {}).get("avisos", [])) if L else None), open(os.path.join(carpeta, "jugadas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(resumen(P), "| caras que ya sirven de referencia:", [f"{c['nombre']} ({c['cara']})" for c in caras_listas(E, T["piezas"])])
     for p in P[:8]: print(" ", p["tipo"].upper() + ":", p["texto"])
     for e in en_espera(E): print("  ESPERA:", e)

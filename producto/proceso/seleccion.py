@@ -19,7 +19,7 @@ ENSENA = {"cenital": dict(X=1.0, Y=1.0, Z=0.0), "aerea_oblicua": dict(X=0.7, Y=0
           "dibujo": dict(X=0.5, Y=0.5, Z=0.5)}                        # un dibujo que no dice qué ejes enseña (una perspectiva, un croquis): como una foto, no como un plano
 FINURA = {"acotado": 0.05, "a_escala": 0.3, "foto": 1.0}            # metros, de orden de magnitud
 EJE_DICHO = {"X": "a lo ancho", "Y": "en fondo", "Z": "en alto", "XY": "en planta"}
-VISTA_DICHA = {"cenital": "vista desde arriba", "aerea_oblicua": "vista aérea en escorzo", "suelo": "foto desde el suelo", "maqueta": "maqueta", "dibujo": "dibujo", "obra": "foto de obra", "detalle": "foto de detalle", "interior": "foto de interior"}
+VISTA_DICHA = {"recorrido": "vídeo o serie de fotos alrededor del edificio", "cenital": "vista desde arriba", "aerea_oblicua": "vista aérea en escorzo", "suelo": "foto desde el suelo", "maqueta": "maqueta", "dibujo": "dibujo", "obra": "foto de obra", "detalle": "foto de detalle", "interior": "foto de interior"}
 
 
 def ensena(im):
@@ -44,6 +44,7 @@ def elegir(fuentes, pieza, eje, variables=(), leido=(), epoca=None):
     ve = lambda im: any(pieza in parte.split("|") for parte in im.get("partes", [])); cand, fuera = [], []
     for im in (fuentes or {}).get("imagenes", []):
         if im.get("es_el_edificio") != "si": continue
+        if im.get("vista") == "recorrido": fuera.append(dict(fuente=im["id"], motivo="es un vídeo o una serie de fotos seguidas: con él se levanta la forma (proceso/levantar_forma.py), no se mide como una foto")); continue
         f = finura(im, eje)
         if not ve(im): fuera.append(dict(fuente=im["id"], motivo="no enseña esa pieza")); continue
         if f is None: fuera.append(dict(fuente=im["id"], motivo=f"{nombre_de(im)} no enseña nada {EJE_DICHO[eje]}: mira justo en esa dirección")); continue
@@ -66,7 +67,7 @@ def ya_lo_da(estado, pieza):
 
 
 # ---------- clasificar fuentes: encargo para quien mira la imagen, y recogida de la respuesta ----------
-VISTAS = ("cenital", "aerea_oblicua", "suelo", "interior", "maqueta", "dibujo", "obra", "detalle"); LADOS = ("frente", "esquina", "costado", "detras")
+VISTAS = ("cenital", "aerea_oblicua", "suelo", "interior", "maqueta", "dibujo", "obra", "detalle", "recorrido"); LADOS = ("frente", "esquina", "costado", "detras")
 
 
 def encargo_de_clasificar(tablero, estado, fuentes):

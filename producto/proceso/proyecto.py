@@ -1,13 +1,16 @@
-"""Un solo comando por proyecto: lleva las fuentes al tablero, lee lo que dependa de él (volúmenes en esquina, piezas situadas), vuelve a
-resolver hasta que nada cambie, y escribe planos, peticiones y encargos. Sustituye a ejecutar los pasos a mano y en orden.
-Uso (desde producto/): python -m proceso.proyecto casos/<proyecto> [carpeta de imágenes] [carpeta de salida para lámina y volumen]"""
+"""Un solo comando por proyecto: lleva las fuentes al tablero, lee lo que dependa de él (volúmenes en esquina, piezas situadas, la
+forma levantada con un vídeo), vuelve a resolver hasta que nada cambie, y escribe planos, peticiones y encargos. Sustituye a ejecutar
+los pasos a mano y en orden.
+Uso (desde producto/): python -m proceso.proyecto casos/<proyecto> [carpeta de imágenes] [carpeta de salida para lámina y volumen]
+                       [--forma <carpeta de trabajo del vídeo>] [--video <archivo> ...]   (levantar y medir la forma: proceso/levantar_forma.py)
+                       [--que-toca] [--comprobar]"""
 import json, os, sys
 
 
 CON_LECTOR = {"tablero_base.json", "representacion.json", "cotas.json", "lecturas.json", "evidencias.json", "planos.json", "textos.json", "vistas_arriba.json", "vistas_arriba_lecturas.json",
               "abatimientos.json", "cajas.json", "cajas_lecturas.json", "situaciones.json", "situar_lecturas.json", "anillos.json", "anillos_lecturas.json", "fuentes.json", "seleccion.json", "edificio.json",
-              "tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json"}
-VISTA_DE_TIPO = {"satelite": "cenital", "ortofoto": "cenital", "plano": "dibujo", "dibujo": "dibujo", "maqueta": "maqueta", "foto": "suelo"}
+              "tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "forma.json", "forma_lecturas.json"}
+VISTA_DE_TIPO = {"satelite": "cenital", "ortofoto": "cenital", "plano": "dibujo", "dibujo": "dibujo", "maqueta": "maqueta", "foto": "suelo", "video": "recorrido"}
 
 
 def _lee(carpeta, n):
@@ -50,6 +53,9 @@ def comprobar(carpeta):
         sin_rev = sum(1 for im in F["imagenes"] if "sin revisar" in str(im.get("clasificada", "")))
         if sin_rev: P.append(f"{sin_rev} fuentes clasificadas por deducción, sin revisar")
         if T.get("epoca") and not any(im.get("epoca") for im in F["imagenes"]): P.append("el proyecto tiene época y ninguna fuente dice de cuándo es")
+        rec = [im["id"] for im in F["imagenes"] if im.get("vista") == "recorrido"]; fj = _lee(carpeta, "forma.json")
+        if rec and not fj: P.append(f"hay {'un vídeo' if len(rec) == 1 else 'vídeos'} ({', '.join(rec)}) y falta forma.json: cómo prepararlo para levantar la forma")
+        if fj and fj.get("fuente") not in ids: P.append(f"forma.json dice levantar la forma con «{fj.get('fuente')}», que no está en la lista de fuentes")
     if not T.get("epoca"): P.append("el proyecto no dice de qué época es el edificio que se quiere dibujar")
     if not any(p.get("nivel") or p.get("dentro_de") for p in T["piezas"]): P.append("las piezas no tienen niveles: no se puede trabajar de lo grande a lo pequeño")
     for m in T["medidas"]:
@@ -78,6 +84,12 @@ def que_toca(carpeta):
     pasos = []
     if not F or not F.get("imagenes"): return [dict(pieza=None, falta="una lista de fuentes", texto="No hay lista de fuentes: lo primero es reunirlas.")]
     if sin_clasificar: pasos.append(dict(pieza=None, herramienta="clasificar", texto=f"Clasificar {sin_clasificar} fuentes (qué vista son y qué piezas enseñan): sin eso no se pueden elegir."))
+    rec = [im for im in F["imagenes"] if im.get("vista") == "recorrido" and im.get("es_el_edificio") == "si"]; FJ = _lee(carpeta, "forma.json") or {}; FL = _lee(carpeta, "forma_lecturas.json") or {}
+    for im in rec:                                                  # un vídeo alrededor del edificio: con él se levanta la forma (proceso/levantar_forma.py)
+        if FJ.get("fuente") != im["id"]: pasos.append(dict(pieza=None, falta="cómo preparar el vídeo", fuente=im["id"], texto=f"Hay un vídeo «{im['id']}», pero forma.json no dice cómo prepararlo (qué parte del fotograma es imagen y qué rótulos tapar): sin eso no se puede levantar la forma."))
+        elif FL.get("fuente") != im["id"] or "en_unidades" not in (FL.get("medido") or {}): pasos.append(dict(pieza=None, herramienta="levantar_forma", fuente=im["id"], texto=f"Levantar la forma con el vídeo «{im['id']}» y contrastarla con el tablero (python -m proceso.proyecto <proyecto> --forma <carpeta de trabajo> --video <archivos>)."))
+        elif (FL.get("contraste") or {}).get("estado") == "no_cuadra": pasos.append(dict(pieza=None, falta="decidir", fuente=im["id"], texto="La forma levantada no cuadra con el tablero: " + " ".join(a["texto"] for a in FL.get("avisos", []) if a["tipo"] == "no_cuadra")))
+        else: pasos.append(dict(pieza=None, fuente=im["id"], texto=f"Forma levantada con «{im['id']}»: {FL.get('resumen', '')}."))
     for p in piezas:
         i = p["id"]; tam = [k for k in ("W", "D", "H") if not ok(i, k)]; pos = [k for k in ("x", "y", "z") if not ok(i, k)]
         if not tam and not pos: continue
@@ -97,7 +109,9 @@ def que_toca(carpeta):
             elif redonda and sabe_radio: paso.update(herramienta=None, texto=f"{nombre[i]}: su radio ya se sabe; lo que falta sale de él.")
             else:
                 causa = ("no se sabe ninguna medida suya de la que partir (ni ancho ni alto)" if p.get("forma") in ("prisma", "caja") else "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas")
-                paso.update(falta="una herramienta", fuente=im["id"], texto=f"{nombre[i]}: la mejor fuente es «{im['id']}», pero no hay herramienta para medirla ahí: {causa}. Haría falta un dibujo, una vista desde arriba, o partir de otra pieza de medida conocida.")
+                paso.update(falta="una herramienta", fuente=im["id"], texto=f"{nombre[i]}: la mejor fuente es «{im['id']}», pero no hay herramienta para medirla ahí: {causa}. Haría falta un dibujo, una vista desde arriba, o partir de otra pieza de medida conocida."
+                            + ("" if rec else " Un vídeo o una serie de fotos seguidas alrededor del edificio permitiría levantar su forma real (hoy eso da la forma y las medidas del conjunto, no las de cada pieza por separado)."))
+                if not rec: paso["pide"] = "un vídeo o una serie de fotos seguidas alrededor del edificio"
         elif pos:
             refs = [a for a in ref_lista if a != i]; c = mejor("XY" if set(pos) & {"x", "y"} else "Z", pos)
             if not c: paso.update(falta="una fuente que enseñe esa pieza", texto=f"{nombre[i]}: falta situarla y ninguna fuente la enseña.")
@@ -108,10 +122,15 @@ def que_toca(carpeta):
     return pasos
 
 
-def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4):
+def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=None, videos=()):
+    """forma_trabajo: carpeta de trabajo de la forma (fuera del repositorio). Con vídeos, o con fotos ya preparadas y sin nube, se
+    levanta la forma (lo caro); con la nube, se mide. Haya o no carpeta de trabajo, lo medido se contrasta en cada vuelta con el tablero."""
     unificar_fuentes(carpeta)
-    from proceso import al_tablero, leer_cajas, situar, jugadas, planos_tablero, revolucion
+    from proceso import al_tablero, leer_cajas, situar, jugadas, planos_tablero, revolucion, levantar_forma
     from proceso.tablero import resolver
+    if forma_trabajo:
+        if videos or (os.path.isdir(os.path.join(forma_trabajo, "img")) and not os.path.exists(os.path.join(forma_trabajo, "forma_nube.npz"))): levantar_forma.levantar(carpeta, forma_trabajo, videos)
+        levantar_forma.medir(carpeta, forma_trabajo)
     lee = lambda n: json.load(open(os.path.join(carpeta, n), encoding="utf-8")) if os.path.exists(os.path.join(carpeta, n)) else None
     escribe = lambda n, d: json.dump(d, open(os.path.join(carpeta, n), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     antes = None
@@ -123,21 +142,32 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4):
         if dir_imagenes and lee("cajas.json"): leer_cajas.leer_proyecto(carpeta, dir_imagenes)
         situar.leer_proyecto(carpeta, dir_imagenes)
         revolucion.leer_proyecto(carpeta)
+        levantar_forma.al_dia(carpeta)                              # lo medido en la forma, contrastado con el tablero de esta vuelta
     P = planos_tablero.dibujables(T, E); escribe("planos_tablero.json", P)
-    ed = lee("edificio.json") or {}; J = jugadas.peticiones(T, E, lee("fuentes.json"), nombres=[ed["nombre"]] if ed.get("nombre") else [])
+    ed = lee("edificio.json") or {}; FL = lee("forma_lecturas.json"); J = jugadas.peticiones(T, E, lee("fuentes.json"), nombres=[ed["nombre"]] if ed.get("nombre") else []) + jugadas.de_la_forma(FL)
     from proceso.entre_fotos import orden_de_puntos
-    escribe("jugadas.json", dict(formato=1, resumen=jugadas.resumen(J), caras_para_abatir=jugadas.caras_listas(E, T["piezas"]), peticiones=J, en_espera=jugadas.en_espera(E), orden_de_puntos=orden_de_puntos(E)))
+    escribe("jugadas.json", dict(formato=1, resumen=jugadas.resumen(J), caras_para_abatir=jugadas.caras_listas(E, T["piezas"]), peticiones=J, en_espera=jugadas.en_espera(E), orden_de_puntos=orden_de_puntos(E),
+                                 forma=dict(resumen=FL.get("resumen"), avisos=FL.get("avisos", [])) if FL else None))
     if salida:
         os.makedirs(salida, exist_ok=True); nombre = os.path.basename(os.path.normpath(carpeta)); planos_tablero.dibujar(P, os.path.join(salida, nombre + ".png"))
         m, _ = planos_tablero.volumen(T, E)
         if m is not None: m.export(os.path.join(salida, nombre + ".stl"))
-    return dict(vueltas=vuelta + 1, resumen=E["resumen"], peticiones=jugadas.resumen(J), minas=len(E["minas"]), encargos=len((lee("encargos.json") or {}).get("encargos", [])))
+    return dict(vueltas=vuelta + 1, resumen=E["resumen"], peticiones=jugadas.resumen(J), minas=len(E["minas"]), encargos=len((lee("encargos.json") or {}).get("encargos", [])),
+                forma=(FL or {}).get("resumen"))
 
 
 if __name__ == "__main__":
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if "--comprobar" not in sys.argv and "--que-toca" not in sys.argv: print(ejecutar(args[0], args[1] if len(args) > 1 else None, args[2] if len(args) > 2 else None))
+    def opcion(nombre, varias=False):
+        if nombre not in sys.argv: return [] if varias else None
+        v = []
+        for a in sys.argv[sys.argv.index(nombre) + 1:]:
+            if a.startswith("--") or (v and not varias): break
+            v.append(a)
+        return v if varias else (v[0] if v else None)
+    forma_trabajo, videos = opcion("--forma"), opcion("--video", varias=True)
+    args = [a for a in sys.argv[1:] if not a.startswith("--") and a != forma_trabajo and a not in videos]
+    if "--comprobar" not in sys.argv and "--que-toca" not in sys.argv: print(ejecutar(args[0], args[1] if len(args) > 1 else None, args[2] if len(args) > 2 else None, forma_trabajo=forma_trabajo, videos=videos))
     if "--que-toca" in sys.argv:
         for q in que_toca(args[0]): print("  TOCA:" if q.get("herramienta") else "  PARADO:" if q.get("falta") else "  ·", q["texto"])
     else:

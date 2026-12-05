@@ -438,11 +438,12 @@ def crecer(tomas, levanta, enlaza, comprueba=None, solape_min=0.05, acuerdo_min=
       4. lo apartado se reintenta cada vez que el núcleo crece (ahora hay más con qué casarlo), hasta que una vuelta no añade nada.
     Sin `comprueba` el resultado va marcado `contrastado` = False: está levantado, pero nadie lo ha contrastado con medidas.
     tomas: lista de dict con al menos "nombre". Devuelve dict(puntos, colores, centros, origen (de qué toma de `dentro` es cada
-    punto), dentro=[nombres], apartadas={nombre: motivo}, contrastado, diario=[lo que pasó en cada paso, en palabras])."""
-    diario = []; L = {}; sin = {}; apartadas = {}
+    punto), dentro=[nombres], pasos={toma: el paso (s, R, t) que la lleva a las medidas del núcleo, recolocación incluida},
+    apartadas={nombre: motivo}, contrastado, diario=[lo que pasó en cada paso, en palabras])."""
+    diario = []; L = {}; sin = {}; apartadas = {}; pasos = {}
     def fin(P, C, O, origen, dentro):
         for n in pend_final: diario.append(f"{n}: apartada: {apartadas[n]}")
-        return dict(puntos=P, colores=C, centros=O, origen=origen, dentro=dentro, apartadas=apartadas, contrastado=bool(comprueba) and bool(dentro), diario=diario)
+        return dict(puntos=P, colores=C, centros=O, origen=origen, dentro=dentro, pasos=pasos, apartadas=apartadas, contrastado=bool(comprueba) and bool(dentro), diario=diario)
     for t in tomas:
         P, C, O, r = levanta(t, [])
         if len(P) < 1000: sin[t["nombre"]] = t; diario.append(f"{t['nombre']}: sola no da superficie ({r.get('motivo') or str(r.get('sin_pareja', 0)) + ' fotos sin pareja'}); se reintentará apoyada en lo ya levantado")
@@ -456,7 +457,7 @@ def crecer(tomas, levanta, enlaza, comprueba=None, solape_min=0.05, acuerdo_min=
     if nucleo is None:
         for n in sin: apartadas[n] = "sola no da superficie"
         pend_final = []; diario.append("ninguna toma pasa sola la comprobación: no hay núcleo del que partir" if orden else "ninguna toma da superficie"); return fin(*vacio, [])
-    t0, P, C, O = L[nucleo]; origen = np.zeros(len(P), int); dentro = [nucleo]; tomas_dentro = [t0]; pend = [n for n in orden if n != nucleo] + list(sin); avance = True
+    t0, P, C, O = L[nucleo]; origen = np.zeros(len(P), int); dentro = [nucleo]; tomas_dentro = [t0]; pasos[nucleo] = dict(s=1.0, R=np.eye(3), t=np.zeros(3)); pend = [n for n in orden if n != nucleo] + list(sin); avance = True
     mal = lambda c: c["acuerdo"] is not None and (c["acuerdo"] < acuerdo_min or (c["dibujo"] is not None and c["dibujo"] < dibujo_min))
     while pend and avance:
         avance = False
@@ -482,6 +483,7 @@ def crecer(tomas, levanta, enlaza, comprueba=None, solape_min=0.05, acuerdo_min=
                 if not vale: apartadas[n] = f"coincide, pero con ella el conjunto deja de cuadrar: {nota}"; continue
             origen = np.r_[origen, np.full(len(Q), len(dentro))]; P, C, O = P2, np.vstack([C, Cn]), np.vstack([O, e["s"] * On @ np.asarray(e["R"]).T + e["t"]])
             dentro.append(n); tomas_dentro.append(dict(t, paso=e)); pend.remove(n); apartadas.pop(n, None); avance = True
+            pasos[n] = dict(s=float(e["s"]), R=np.asarray(e["R"], float), t=np.asarray(e["t"], float))
             diario.append(f"{n}: entra{' tras recolocarla contra lo ya levantado' if recolocada else ''}{' (apoyada en fotos ya aceptadas)' if n in sin else ''} (solapa el {100 * c['solape']:.0f} %, coincide el {100 * c['acuerdo']:.0f} %"
                           + (f", dibujo el {100 * c['dibujo']:.0f} %" if c["dibujo"] is not None else ", sin dibujo que comparar") + f"); el edificio tiene ya {len(P)} puntos" + (f"; {nota}" if nota else ""))
     pend_final = pend; return fin(P, C, O, origen, dentro)

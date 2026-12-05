@@ -14,6 +14,8 @@ Qué sabe leer hoy de la carpeta:
     dato hasta que las medidas de los dos lados las comprueban; y si las medidas las desmienten, se dice.
   - `situar_lecturas.json` (dónde está una pieza respecto a otra, por recta y plano en una foto: proceso/situar.py).
   - `cajas_lecturas.json` (lo que `proceso/leer_cajas.py` mide en fotos reales de un volumen visto en esquina: su fondo).
+  - `forma_lecturas.json` (lo que la forma levantada con un vídeo dice de una variable, ya contrastado con el propio tablero y
+    apoyado en la medida que le dio la escala: proceso/levantar_forma.py).
   - `tablero_base.json` (piezas y reglas declaradas, cuando no hay representación).
   - `abatimientos.json` (caras abatidas en fotos, con los bordes de otras piezas señalados) → medidas por geometría descriptiva, tomando
     las esquinas conocidas del propio tablero (proceso/abatir.py).
@@ -253,6 +255,7 @@ def construir(carpeta):
     medidas += (_lee(carpeta, "situar_lecturas.json") or {}).get("medidas", [])      # piezas situadas respecto a otra en una foto (proceso/situar.py)
     medidas += (_lee(carpeta, "anillos_lecturas.json") or {}).get("medidas", [])     # radios y cotas de cuerpos redondos, por su contorno (proceso/revolucion.py)
     medidas += (_lee(carpeta, "cajas_lecturas.json") or {}).get("medidas", [])      # volúmenes medidos en esquina en fotos reales (proceso/leer_cajas.py)
+    medidas += (_lee(carpeta, "forma_lecturas.json") or {}).get("medidas", [])      # lo que la forma levantada con un vídeo dice de una variable (proceso/levantar_forma.py)
     medidas = [m for m in medidas if m["pieza"] in piezas]
     if os.path.exists(os.path.join(carpeta, "fuentes.json")):      # los hechos se cruzan de nuevo desde la lista de fuentes: así no dependen de una selección antigua
         from proceso.fuentes import cargar as cargar_fuentes, hechos as cruzar_hechos

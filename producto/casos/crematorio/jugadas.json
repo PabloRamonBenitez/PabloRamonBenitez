@@ -1,12 +1,88 @@
 {
  "formato": 1,
  "resumen": {
-  "leer": 15,
+  "leer": 13,
   "buscar": 0,
   "resolver": 0
  },
  "caras_para_abatir": [],
  "peticiones": [
+  {
+   "pieza": "sala_norte",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "zt"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "baa2d4c03a060c",
+   "vista": "suelo",
+   "otras": [
+    "f8291ed7eff833",
+    "73b279f9032817",
+    "cb08ef61211d84"
+   ],
+   "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [
+    {
+     "fuente": "6a14ea2611fdd6",
+     "motivo": "foto de interior «6a14ea2611fdd6» no enseña nada en alto: mira justo en esa dirección"
+    },
+    {
+     "fuente": "492c54eefb0fae",
+     "motivo": "foto de interior «492c54eefb0fae» no enseña nada en alto: mira justo en esa dirección"
+    },
+    {
+     "fuente": "459280d5c7385e",
+     "motivo": "foto de interior «459280d5c7385e» no enseña nada en alto: mira justo en esa dirección"
+    }
+   ],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
+   "texto": "Sala norte (cota de la base y cota superior): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "pieza": "sala_sur",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "zt"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "baa2d4c03a060c",
+   "vista": "suelo",
+   "otras": [
+    "f8291ed7eff833",
+    "73b279f9032817",
+    "cb08ef61211d84"
+   ],
+   "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [
+    {
+     "fuente": "6a14ea2611fdd6",
+     "motivo": "foto de interior «6a14ea2611fdd6» no enseña nada en alto: mira justo en esa dirección"
+    },
+    {
+     "fuente": "492c54eefb0fae",
+     "motivo": "foto de interior «492c54eefb0fae» no enseña nada en alto: mira justo en esa dirección"
+    },
+    {
+     "fuente": "459280d5c7385e",
+     "motivo": "foto de interior «459280d5c7385e» no enseña nada en alto: mira justo en esa dirección"
+    }
+   ],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
+   "texto": "Sala sur (cota de la base y cota superior): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
   {
    "pieza": "plataforma",
    "eje": "Z",
@@ -78,8 +154,9 @@
   {
    "pieza": "sala_norte",
    "eje": "XY",
-   "estado": "supuesta",
+   "estado": "acotada",
    "falta": [
+    "semiancho",
     "largo"
    ],
    "lado": "desde arriba",
@@ -90,7 +167,7 @@
    "otras": [
     "ortofoto_bing",
     "15ddceeb9607b6",
-    "a37b6c82662557"
+    "1909899375c199"
    ],
    "porque": "vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros",
    "no_sirven": [
@@ -110,15 +187,15 @@
    "herramienta": null,
    "como": "ya se intentó",
    "causa": "ya se intentó en esa foto: no se puede según quien la miró, desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda",
-   "texto": "Sala norte (largo): ya hay una imagen sin leer que lo enseña (cenital). Ya se intentó en esta foto: según quien la miró, desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda."
+   "texto": "Sala norte (mitad del ancho y largo): ya hay una imagen sin leer que lo enseña (cenital). Ya se intentó en esta foto: según quien la miró, desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda."
   },
   {
    "pieza": "sala_norte",
    "eje": "Z",
-   "estado": "supuesta",
+   "estado": "acotada",
    "falta": [
-    "z",
-    "zt"
+    "H",
+    "razon_trasera"
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
@@ -148,12 +225,12 @@
    "herramienta": null,
    "como": "solo proporciones",
    "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
-   "texto": "Sala norte (cota de la base y cota superior): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+   "texto": "Sala norte (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
    "pieza": "sala_sur",
    "eje": "XY",
-   "estado": "supuesta",
+   "estado": "acotada",
    "falta": [
     "largo"
    ],
@@ -190,10 +267,10 @@
   {
    "pieza": "sala_sur",
    "eje": "Z",
-   "estado": "supuesta",
+   "estado": "acotada",
    "falta": [
-    "z",
-    "zt"
+    "H",
+    "razon_trasera"
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
@@ -223,15 +300,14 @@
    "herramienta": null,
    "como": "solo proporciones",
    "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
-   "texto": "Sala sur (cota de la base y cota superior): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+   "texto": "Sala sur (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
    "pieza": "plataforma",
    "eje": "X",
    "estado": "acotada",
    "falta": [
-    "x",
-    "W"
+    "x"
    ],
    "lado": "de frente",
    "nivel": 1,
@@ -246,17 +322,16 @@
    "porque": "vista aérea en escorzo «15ddceeb9607b6»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
    "no_sirven": [],
    "herramienta": null,
-   "como": "ya se intentó",
-   "causa": "ya se intentó en esa foto: no se puede según quien la miró, el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza",
-   "texto": "Plataforma de las salas (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Ya se intentó en esta foto: según quien la miró, el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza."
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Plataforma de las salas (posición a lo ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
   },
   {
    "pieza": "plataforma",
    "eje": "Y",
    "estado": "acotada",
    "falta": [
-    "y",
-    "D"
+    "y"
    ],
    "lado": "de costado",
    "nivel": 1,
@@ -271,9 +346,9 @@
    "porque": "vista aérea en escorzo «15ddceeb9607b6»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
    "herramienta": null,
-   "como": "ya se intentó",
-   "causa": "ya se intentó en esa foto: no se puede según quien la miró, el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza",
-   "texto": "Plataforma de las salas (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Ya se intentó en esta foto: según quien la miró, el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza."
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Plataforma de las salas (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
   },
   {
    "pieza": "plaza",
@@ -348,156 +423,6 @@
    "como": "ya se intentó",
    "causa": "ya se intentó en esa foto: no se puede según quien la miró, el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza",
    "texto": "Plaza (podio) (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Ya se intentó en esta foto: según quien la miró, el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza."
-  },
-  {
-   "pieza": "sala_norte",
-   "eje": "XY",
-   "estado": "acotada",
-   "falta": [
-    "semiancho"
-   ],
-   "lado": "desde arriba",
-   "nivel": 1,
-   "tipo": "leer",
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "1909899375c199"
-   ],
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros",
-   "no_sirven": [
-    {
-     "fuente": "6a14ea2611fdd6",
-     "motivo": "foto de interior «6a14ea2611fdd6» no enseña nada en planta: mira justo en esa dirección"
-    },
-    {
-     "fuente": "492c54eefb0fae",
-     "motivo": "foto de interior «492c54eefb0fae» no enseña nada en planta: mira justo en esa dirección"
-    },
-    {
-     "fuente": "459280d5c7385e",
-     "motivo": "foto de interior «459280d5c7385e» no enseña nada en planta: mira justo en esa dirección"
-    }
-   ],
-   "herramienta": null,
-   "como": "ya se intentó",
-   "causa": "ya se intentó en esa foto: no se puede según quien la miró, desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda",
-   "texto": "Sala norte (mitad del ancho): ya hay una imagen sin leer que lo enseña (cenital). Ya se intentó en esta foto: según quien la miró, desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda."
-  },
-  {
-   "pieza": "sala_norte",
-   "eje": "Z",
-   "estado": "acotada",
-   "falta": [
-    "H",
-    "razon_trasera"
-   ],
-   "lado": "de frente o de costado",
-   "nivel": 1,
-   "tipo": "leer",
-   "fuente": "baa2d4c03a060c",
-   "vista": "suelo",
-   "otras": [
-    "f8291ed7eff833",
-    "73b279f9032817",
-    "cb08ef61211d84"
-   ],
-   "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [
-    {
-     "fuente": "6a14ea2611fdd6",
-     "motivo": "foto de interior «6a14ea2611fdd6» no enseña nada en alto: mira justo en esa dirección"
-    },
-    {
-     "fuente": "492c54eefb0fae",
-     "motivo": "foto de interior «492c54eefb0fae» no enseña nada en alto: mira justo en esa dirección"
-    },
-    {
-     "fuente": "459280d5c7385e",
-     "motivo": "foto de interior «459280d5c7385e» no enseña nada en alto: mira justo en esa dirección"
-    }
-   ],
-   "herramienta": null,
-   "como": "solo proporciones",
-   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
-   "texto": "Sala norte (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
-  },
-  {
-   "pieza": "sala_sur",
-   "eje": "XY",
-   "estado": "acotada",
-   "falta": [
-    "semiancho"
-   ],
-   "lado": "desde arriba",
-   "nivel": 1,
-   "tipo": "leer",
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "1909899375c199"
-   ],
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros",
-   "no_sirven": [
-    {
-     "fuente": "6a14ea2611fdd6",
-     "motivo": "foto de interior «6a14ea2611fdd6» no enseña nada en planta: mira justo en esa dirección"
-    },
-    {
-     "fuente": "492c54eefb0fae",
-     "motivo": "foto de interior «492c54eefb0fae» no enseña nada en planta: mira justo en esa dirección"
-    },
-    {
-     "fuente": "459280d5c7385e",
-     "motivo": "foto de interior «459280d5c7385e» no enseña nada en planta: mira justo en esa dirección"
-    }
-   ],
-   "herramienta": null,
-   "como": "ya se intentó",
-   "causa": "ya se intentó en esa foto: no se puede según quien la miró, desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda",
-   "texto": "Sala sur (mitad del ancho): ya hay una imagen sin leer que lo enseña (cenital). Ya se intentó en esta foto: según quien la miró, desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda."
-  },
-  {
-   "pieza": "sala_sur",
-   "eje": "Z",
-   "estado": "acotada",
-   "falta": [
-    "H",
-    "razon_trasera"
-   ],
-   "lado": "de frente o de costado",
-   "nivel": 1,
-   "tipo": "leer",
-   "fuente": "baa2d4c03a060c",
-   "vista": "suelo",
-   "otras": [
-    "f8291ed7eff833",
-    "73b279f9032817",
-    "cb08ef61211d84"
-   ],
-   "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [
-    {
-     "fuente": "6a14ea2611fdd6",
-     "motivo": "foto de interior «6a14ea2611fdd6» no enseña nada en alto: mira justo en esa dirección"
-    },
-    {
-     "fuente": "492c54eefb0fae",
-     "motivo": "foto de interior «492c54eefb0fae» no enseña nada en alto: mira justo en esa dirección"
-    },
-    {
-     "fuente": "459280d5c7385e",
-     "motivo": "foto de interior «459280d5c7385e» no enseña nada en alto: mira justo en esa dirección"
-    }
-   ],
-   "herramienta": null,
-   "como": "solo proporciones",
-   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
-   "texto": "Sala sur (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   }
  ],
  "en_espera": [],

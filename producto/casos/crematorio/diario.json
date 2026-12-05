@@ -134,6 +134,23 @@
    "frases": [
     "No se puede, según Claude, mirando la ortofoto (05/12, noche): plataforma en «1909899375c199» (la furgoneta y las personas están delante de la sala, lejos de las gradas de la plataforma y del borde de la plaza, a otra distancia de la cámara: su escala no vale para ellos); plaza en «1909899375c199» (la furgoneta y las personas están delante de la sala, lejos de las gradas de la plataforma y del borde de la plaza, a otra distancia de la cámara: su escala no vale para ellos)."
    ]
+  },
+  {
+   "fecha": "2026-12-05T22:16:05",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T22:17:14",
+   "disparador": "llega: google_earth.json",
+   "frases": [
+    "Plataforma de las salas: ancho: de acotada a cerrada (45.30–46.45 m); fondo: de acotada a cerrada (45.30–46.45 m); radio se estrecha de 1.20 a 0.58 m.",
+    "Sala sur: mitad del ancho: de acotada a cerrada (10.38–11.05 m); largo: de supuesta a acotada (20.22–22.22 m).",
+    "Sala norte: mitad del ancho se estrecha de 2.00 a 0.67 m; largo: de supuesta a acotada (20.22–22.22 m).",
+    "Medidas nuevas: 3 de Pablo, con la regla de Google Maps (imagen del 28/09/2023)."
+   ]
   }
  ],
  "entradas": {
@@ -143,6 +160,7 @@
   "evidencias.json": "655d82176ce9",
   "forma.json": "0ab8722e23cd",
   "fuentes.json": "dde4913d7ced",
+  "google_earth.json": "069aaf519b9a",
   "lecturas.json": "b69ec54f7c0a",
   "lecturas_proceso.json": "6b4b210fc071",
   "no_se_puede.json": "89af87296540",

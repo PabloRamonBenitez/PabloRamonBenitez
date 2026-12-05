@@ -59,58 +59,6 @@
      "motivo": "por qué no se puede, en una frase"
     }
    }
-  },
-  {
-   "id": "medir_en_google_earth:banda_entre_plantas",
-   "herramienta": "medir_en_google_earth",
-   "pieza": "banda_entre_plantas",
-   "foto": null,
-   "texto": "Banda entre plantas: medir ancho en Google Earth.",
-   "responde_en": "google_earth.json",
-   "marcar": [
-    "en la vista desde arriba, con la regla: ancho de Banda entre plantas, de borde a borde y pasando por el centro"
-   ],
-   "respuesta": {
-    "quien": "quién ha medido",
-    "medidas": "[{pieza: banda_entre_plantas, variable: W, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
-   },
-   "si_no_se_puede": {
-    "responde_en": "no_se_puede.json",
-    "respuesta": {
-     "fuente": "google_earth",
-     "pieza": "banda_entre_plantas",
-     "variables": [
-      "W"
-     ],
-     "motivo": "por qué no se puede, en una frase"
-    }
-   }
-  },
-  {
-   "id": "medir_en_google_earth:entrada",
-   "herramienta": "medir_en_google_earth",
-   "pieza": "entrada",
-   "foto": null,
-   "texto": "Entrada principal: medir ancho en Google Earth.",
-   "responde_en": "google_earth.json",
-   "marcar": [
-    "en la vista desde arriba, con la regla: ancho de Entrada principal, de borde a borde y pasando por el centro"
-   ],
-   "respuesta": {
-    "quien": "quién ha medido",
-    "medidas": "[{pieza: entrada, variable: W, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
-   },
-   "si_no_se_puede": {
-    "responde_en": "no_se_puede.json",
-    "respuesta": {
-     "fuente": "google_earth",
-     "pieza": "entrada",
-     "variables": [
-      "W"
-     ],
-     "motivo": "por qué no se puede, en una frase"
-    }
-   }
   }
  ]
 }

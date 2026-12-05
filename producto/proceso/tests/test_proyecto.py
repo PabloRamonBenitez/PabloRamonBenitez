@@ -173,3 +173,19 @@ def test_lo_medido_con_objetos_conocidos_y_en_google_earth_entra_al_tablero():
     assert desde_objetos(dict(lecturas=[dict(foto="f.jpg", pieza="sala", que="x", pieza_px=[[0, 0], [0, 10]], objetos=[dict(objeto="persona_adulta", px=[[0, 0], [0, 40]])])])) == []      # una posición no
     G = desde_google_earth(dict(quien="Pablo", medidas=[dict(pieza="plaza", variable="W", valor=78.0, margen=1.0, como="regla de borde a borde")]))
     assert G[0]["fuente"] == "google_earth" and G[0]["epoca"] == "hoy" and G[0]["valor"] == 78.0
+
+
+def test_no_se_pide_medir_en_google_earth_lo_que_esta_en_una_fachada():
+    """Un elemento de fachada (una entrada, una banda entre plantas) no se ve desde arriba: si se para, no se pide medirlo en Google
+    Earth; el volumen, sí."""
+    import tempfile, os
+    from proceso.proyecto import que_toca
+    m = lambda p, k, v, f: dict(id=f"{f}:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.03, fuente=f, metodo="medida")
+    with tempfile.TemporaryDirectory() as c:
+        P = [dict(id="bloque", nombre="Bloque", forma="prisma", nivel=1), dict(id="banda", nombre="Banda", forma="prisma", nivel=3, dentro_de="bloque", cara="frente"), dict(id="sala", nombre="Sala", forma="tronco_arcos", nivel=1)]
+        json.dump(dict(formato=1, piezas=P, medidas_declaradas=[m("bloque", k, v, f) for k, v in dict(x=0, W=60, y=0, D=14, z=0, zt=8).items() for f in ("plano", "satelite")] + [m("banda", "z", 4, "plano"), m("banda", "zt", 5, "plano")], reglas=[]), open(os.path.join(c, "tablero_base.json"), "w"))
+        json.dump(dict(formato=1, partes=["bloque", "banda", "sala"], imagenes=[dict(id="foto", es_el_edificio="si", vista="suelo", lado="frente", partes=["bloque", "banda", "sala"])]), open(os.path.join(c, "fuentes.json"), "w"))
+        ejecutar(c); enc = json.load(open(os.path.join(c, "encargos.json")))["encargos"]
+        ge = {e["pieza"] for e in enc if e["herramienta"] == "medir_en_google_earth"}
+        assert "banda" not in ge and "sala" in ge
+        assert not any("Google Earth" in q["texto"] for q in que_toca(c) if q.get("pieza") == "banda")

@@ -479,6 +479,45 @@
    "mecanismo": "objeto@1909899375c199",
    "epoca": null,
    "nota": "furgoneta_techo_alto, persona_adulta"
+  },
+  {
+   "id": "google_earth:plataforma.W:0",
+   "pieza": "plataforma",
+   "variable": "W",
+   "valor": 46.0,
+   "margen": 0.7,
+   "fuente": "google_earth",
+   "metodo": "regla_de_google_earth",
+   "lector": "Pablo, con la regla de Google Maps (imagen del 28/09/2023)",
+   "mecanismo": "google_earth",
+   "epoca": "hoy",
+   "nota": "diámetro por el borde de fuera, pasando por el centro (regla de Google Maps)"
+  },
+  {
+   "id": "google_earth:sala_sur.largo:1",
+   "pieza": "sala_sur",
+   "variable": "largo",
+   "valor": 21.22,
+   "margen": 1.0,
+   "fuente": "google_earth",
+   "metodo": "regla_de_google_earth",
+   "lector": "Pablo, con la regla de Google Maps (imagen del 28/09/2023)",
+   "mecanismo": "google_earth",
+   "epoca": "hoy",
+   "nota": "del frente de la sala a la punta de atrás, en el centro del conjunto"
+  },
+  {
+   "id": "google_earth:sala_sur.semiancho:2",
+   "pieza": "sala_sur",
+   "variable": "semiancho",
+   "valor": 10.55,
+   "margen": 0.5,
+   "fuente": "google_earth",
+   "metodo": "regla_de_google_earth",
+   "lector": "Pablo, con la regla de Google Maps (imagen del 28/09/2023)",
+   "mecanismo": "google_earth",
+   "epoca": "hoy",
+   "nota": "la mitad del ancho de lado a lado, 21,1 m, medido perpendicular a su eje"
   }
  ],
  "reglas": [

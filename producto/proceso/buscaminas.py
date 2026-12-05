@@ -294,6 +294,8 @@ def por_pieza(decisiones, contexto):
                  + ("Haría falta una fuente que no dependa de esa: una foto con una persona o un coche a su lado, o medirlo en Google Earth." if independiente
                     else "Se puede pasar a otra foto (con una persona o un coche a su lado) o medirlo en Google Earth." if causa.startswith("ya se intentó")
                     else "Se puede medir con una persona o un coche que salga a su lado en alguna foto, o en Google Earth."))
-        paso = dict(info, falta=falta, fuente=d["fuente"], estado=d["estado"], variables=d["falta"], google_earth=True, texto=texto)
+        de_fachada = (c.en_cara.get(i) or (None, None))[1] in ("frente", "lado")          # un elemento de fachada no se mide desde arriba
+        if de_fachada: texto = texto.replace(", o medirlo en Google Earth.", ".").replace(" o medirlo en Google Earth.", ".")
+        paso = dict(info, falta=falta, fuente=d["fuente"], estado=d["estado"], variables=d["falta"], google_earth=not de_fachada, texto=texto)
         pasos.append(paso)
     return sorted(pasos, key=lambda p: (p["nivel"], bool(p.get("espera_a")), p["urgencia"]))

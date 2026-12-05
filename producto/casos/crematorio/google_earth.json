@@ -1,0 +1,28 @@
+{
+ "formato": 1,
+ "quien": "Pablo, con la regla de Google Maps (imagen del 28/09/2023)",
+ "nota": "Medidas de Pablo en la vista desde arriba de Google Maps, contestando los encargos de la pasada. Leídas así (confirmadas por su posición en las capturas): 46 m, el diámetro de la plataforma redonda por su borde de fuera; 43 m, el mismo por el borde de dentro del anillo claro (el anillo mide 1,5 m: no es una variable del tablero); 21,22 m, el largo de la sala sur, de su frente a la punta de atrás, en el centro; 21,1 m, el ancho de la sala sur, de lado a lado. Pendientes de saber qué son: 27,55 m y 11,55 m.",
+ "medidas": [
+  {
+   "pieza": "plataforma",
+   "variable": "W",
+   "valor": 46.0,
+   "margen": 0.7,
+   "como": "diámetro por el borde de fuera, pasando por el centro (regla de Google Maps)"
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "largo",
+   "valor": 21.22,
+   "margen": 1.0,
+   "como": "del frente de la sala a la punta de atrás, en el centro del conjunto"
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "semiancho",
+   "valor": 10.55,
+   "margen": 0.5,
+   "como": "la mitad del ancho de lado a lado, 21,1 m, medido perpendicular a su eje"
+  }
+ ]
+}

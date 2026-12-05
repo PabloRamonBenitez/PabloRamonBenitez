@@ -203,7 +203,8 @@ def encargos(carpeta, T, E, F):
             continue
         if not h and q.get("google_earth") and q.get("pieza"):           # se para: siempre queda medirlo en Google Earth (lo hace quien usa el sistema, con su regla)
             from proceso.tablero import NOMBRE as NV
-            vs = [v for v in q.get("variables", []) if v in ("H", "W", "D", "largo", "semiancho", "radio", "z", "zt")]
+            de_fachada = next((p.get("cara") for p in T["piezas"] if p["id"] == q["pieza"] and p.get("dentro_de")), None) in ("frente", "lado")
+            vs = [] if de_fachada else [v for v in q.get("variables", []) if v in ("H", "W", "D", "largo", "semiancho", "radio", "z", "zt")]      # lo de una fachada no se ve desde arriba
             if vs:
                 i = q["pieza"]; nom = nombre.get(i, i); alto = [v for v in vs if v in ("H", "z", "zt")]; planta = [v for v in vs if v not in alto]
                 que = " y ".join(NV.get(v, v) for v in vs)
@@ -261,8 +262,10 @@ def diario(carpeta, antes, E, T, notas=(), disparador="proyecto"):
     D = _lee(carpeta, "diario.json") or dict(formato=1, vueltas=[]); frases = []
     viejo = {(v["pieza"], v["variable"]): v for v in ((antes or {}).get("estado") or {}).get("variables", [])}; nombre = {p["id"]: p.get("nombre", p["id"]) for p in T["piezas"]}
     ancho = lambda v: (v["max"] - v["min"]) if v and v.get("min") is not None else None; por = {}
+    girada = {p["id"] for p in T["piezas"] if p.get("girada")}            # de una pieza girada, el ancho, el fondo y la posición en los ejes del tablero no son suyos: no se cuentan
     for v in E["variables"]:
         if v["variable"] in ("xc", "yc") and v["pieza"] in nombre and v["estado"] == "niebla": continue
+        if v["pieza"] in girada and v["variable"] in ("x", "y", "W", "D"): continue
         k = (v["pieza"], v["variable"]); a = viejo.get(k); que = NV.get(v["variable"], v["variable"])
         if a is None and viejo: por.setdefault(v["pieza"], []).append(f"aparece {que} ({v['estado']})")
         elif a and a["estado"] != v["estado"]: por.setdefault(v["pieza"], []).append(f"{que}: de {a['estado']} a {v['estado']}" + (f" ({v['min']:.2f}–{v['max']:.2f} m)" if v.get("min") is not None else ""))

@@ -1,9 +1,9 @@
 {
  "formato": 1,
  "resumen": {
-  "acotada": 25,
-  "supuesta": 16,
-  "cerrada": 3
+  "acotada": 28,
+  "supuesta": 10,
+  "cerrada": 6
  },
  "libres": {
   "niebla": {},
@@ -251,15 +251,17 @@
    "eje": "X",
    "estado": "acotada",
    "min": -14.845,
-   "max": -10.065,
+   "max": -10.69,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@ortofoto",
     "evidencia@ortofoto_bing",
+    "google_earth",
     "huella@ortofoto"
    ],
    "fuentes": [
+    "google_earth",
     "ortofoto",
     "ortofoto_bing"
    ],
@@ -277,15 +279,17 @@
    "eje": "Y",
    "estado": "acotada",
    "min": -15.375,
-   "max": -12.735,
+   "max": -13.36,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@ortofoto",
     "evidencia@ortofoto_bing",
+    "google_earth",
     "huella@ortofoto"
    ],
    "fuentes": [
+    "google_earth",
     "ortofoto",
     "ortofoto_bing"
    ],
@@ -320,20 +324,24 @@
    "pieza": "plataforma",
    "variable": "W",
    "eje": "X",
-   "estado": "acotada",
-   "min": 44.05,
+   "estado": "cerrada",
+   "min": 45.3,
    "max": 46.45,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@ortofoto",
-    "evidencia@ortofoto_bing"
+    "evidencia@ortofoto_bing",
+    "google_earth"
    ],
    "fuentes": [
+    "google_earth",
     "ortofoto",
     "ortofoto_bing"
    ],
-   "medidas": [],
+   "medidas": [
+    "google_earth:plataforma.W:0"
+   ],
    "discordantes": [],
    "deducida_de": [
     "ancho = 2 × radio (Plataforma de las salas)"
@@ -345,16 +353,18 @@
    "pieza": "plataforma",
    "variable": "D",
    "eje": "Y",
-   "estado": "acotada",
-   "min": 44.05,
+   "estado": "cerrada",
+   "min": 45.3,
    "max": 46.45,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@ortofoto",
-    "evidencia@ortofoto_bing"
+    "evidencia@ortofoto_bing",
+    "google_earth"
    ],
    "fuentes": [
+    "google_earth",
     "ortofoto",
     "ortofoto_bing"
    ],
@@ -455,15 +465,17 @@
    "variable": "radio",
    "eje": "XY",
    "estado": "cerrada",
-   "min": 22.025,
+   "min": 22.65,
    "max": 23.225,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@ortofoto",
-    "evidencia@ortofoto_bing"
+    "evidencia@ortofoto_bing",
+    "google_earth"
    ],
    "fuentes": [
+    "google_earth",
     "ortofoto",
     "ortofoto_bing"
    ],
@@ -472,7 +484,9 @@
     "C12-P-ortofoto_bing>plataforma.radio"
    ],
    "discordantes": [],
-   "deducida_de": [],
+   "deducida_de": [
+    "ancho = 2 × radio (Plataforma de las salas)"
+   ],
    "por_relacion_sin_comprobar": false,
    "de_otra_epoca": false
   },
@@ -481,16 +495,18 @@
    "variable": "x",
    "eje": "X",
    "estado": "acotada",
-   "min": -12.947,
+   "min": -11.62,
    "max": -9.806,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@Fa37b6c",
+    "google_earth",
     "huella@ortofoto"
    ],
    "fuentes": [
     "Fa37b6c",
+    "google_earth",
     "ortofoto"
    ],
    "medidas": [],
@@ -505,15 +521,17 @@
    "pieza": "sala_sur",
    "variable": "y",
    "eje": "Y",
-   "estado": "supuesta",
-   "min": -10.762,
-   "max": -9.028,
+   "estado": "acotada",
+   "min": -11.68,
+   "max": -9.54,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
+    "google_earth",
     "huella@ortofoto"
    ],
    "fuentes": [
+    "google_earth",
     "ortofoto"
    ],
    "medidas": [],
@@ -549,14 +567,16 @@
    "eje": "X",
    "estado": "acotada",
    "min": 20.753,
-   "max": 24.753,
+   "max": 22.1,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
-    "evidencia@Fa37b6c"
+    "evidencia@Fa37b6c",
+    "google_earth"
    ],
    "fuentes": [
-    "Fa37b6c"
+    "Fa37b6c",
+    "google_earth"
    ],
    "medidas": [],
    "discordantes": [],
@@ -570,13 +590,17 @@
    "pieza": "sala_sur",
    "variable": "D",
    "eje": "Y",
-   "estado": "supuesta",
-   "min": 19.196,
-   "max": 20.384,
+   "estado": "acotada",
+   "min": 20.22,
+   "max": 22.22,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [],
-   "fuentes": [],
+   "mecanismos": [
+    "google_earth"
+   ],
+   "fuentes": [
+    "google_earth"
+   ],
    "medidas": [],
    "discordantes": [],
    "deducida_de": [
@@ -686,19 +710,22 @@
    "pieza": "sala_sur",
    "variable": "semiancho",
    "eje": "XY",
-   "estado": "acotada",
+   "estado": "cerrada",
    "min": 10.377,
-   "max": 12.377,
+   "max": 11.05,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
-    "evidencia@Fa37b6c"
+    "evidencia@Fa37b6c",
+    "google_earth"
    ],
    "fuentes": [
-    "Fa37b6c"
+    "Fa37b6c",
+    "google_earth"
    ],
    "medidas": [
-    "C07-L1>sala_sur.semiancho"
+    "C07-L1>sala_sur.semiancho",
+    "google_earth:sala_sur.semiancho:2"
    ],
    "discordantes": [],
    "deducida_de": [],
@@ -709,15 +736,19 @@
    "pieza": "sala_sur",
    "variable": "largo",
    "eje": "XY",
-   "estado": "supuesta",
-   "min": 19.196,
-   "max": 20.384,
+   "estado": "acotada",
+   "min": 20.22,
+   "max": 22.22,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [],
-   "fuentes": [],
+   "mecanismos": [
+    "google_earth"
+   ],
+   "fuentes": [
+    "google_earth"
+   ],
    "medidas": [
-    "modelo>sala_sur.largo"
+    "google_earth:sala_sur.largo:1"
    ],
    "discordantes": [],
    "deducida_de": [],
@@ -752,16 +783,18 @@
    "variable": "x",
    "eje": "X",
    "estado": "acotada",
-   "min": -5.716,
+   "min": -4.39,
    "max": -2.576,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@Fa37b6c",
+    "google_earth",
     "huella@ortofoto"
    ],
    "fuentes": [
     "Fa37b6c",
+    "google_earth",
     "ortofoto"
    ],
    "medidas": [],
@@ -776,15 +809,17 @@
    "pieza": "sala_norte",
    "variable": "y",
    "eje": "Y",
-   "estado": "supuesta",
-   "min": 15.118,
-   "max": 16.852,
+   "estado": "acotada",
+   "min": 14.2,
+   "max": 16.34,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
+    "google_earth",
     "huella@ortofoto"
    ],
    "fuentes": [
+    "google_earth",
     "ortofoto"
    ],
    "medidas": [],
@@ -792,7 +827,7 @@
    "deducida_de": [
     "centro en fondo = borde + mitad del tamaño (Sala norte)"
    ],
-   "por_relacion_sin_comprobar": false,
+   "por_relacion_sin_comprobar": true,
    "de_otra_epoca": false
   },
   {
@@ -820,14 +855,16 @@
    "eje": "X",
    "estado": "acotada",
    "min": 20.753,
-   "max": 24.753,
+   "max": 22.1,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
-    "evidencia@Fa37b6c"
+    "evidencia@Fa37b6c",
+    "google_earth"
    ],
    "fuentes": [
-    "Fa37b6c"
+    "Fa37b6c",
+    "google_earth"
    ],
    "medidas": [],
    "discordantes": [],
@@ -841,19 +878,23 @@
    "pieza": "sala_norte",
    "variable": "D",
    "eje": "Y",
-   "estado": "supuesta",
-   "min": 19.196,
-   "max": 20.384,
+   "estado": "acotada",
+   "min": 20.22,
+   "max": 22.22,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [],
-   "fuentes": [],
+   "mecanismos": [
+    "google_earth"
+   ],
+   "fuentes": [
+    "google_earth"
+   ],
    "medidas": [],
    "discordantes": [],
    "deducida_de": [
-    "fondo = 1 × largo (Sala norte)"
+    "Sala norte y Sala sur tienen igual fondo"
    ],
-   "por_relacion_sin_comprobar": false,
+   "por_relacion_sin_comprobar": true,
    "de_otra_epoca": false
   },
   {
@@ -958,14 +999,16 @@
    "eje": "XY",
    "estado": "acotada",
    "min": 10.377,
-   "max": 12.377,
+   "max": 11.05,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
-    "evidencia@Fa37b6c"
+    "evidencia@Fa37b6c",
+    "google_earth"
    ],
    "fuentes": [
-    "Fa37b6c"
+    "Fa37b6c",
+    "google_earth"
    ],
    "medidas": [
     "modelo>sala_norte.semiancho"
@@ -981,19 +1024,25 @@
    "pieza": "sala_norte",
    "variable": "largo",
    "eje": "XY",
-   "estado": "supuesta",
-   "min": 19.196,
-   "max": 20.384,
+   "estado": "acotada",
+   "min": 20.22,
+   "max": 22.22,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [],
-   "fuentes": [],
+   "mecanismos": [
+    "google_earth"
+   ],
+   "fuentes": [
+    "google_earth"
+   ],
    "medidas": [
     "modelo>sala_norte.largo"
    ],
    "discordantes": [],
-   "deducida_de": [],
-   "por_relacion_sin_comprobar": false,
+   "deducida_de": [
+    "Sala norte y Sala sur tienen igual largo"
+   ],
+   "por_relacion_sin_comprobar": true,
    "de_otra_epoca": false
   },
   {
@@ -1185,7 +1234,9 @@
     {
      "id": "sala_sur",
      "nombre": "Sala sur",
-     "caras_atadas": [],
+     "caras_atadas": [
+      "cubierta"
+     ],
      "espera_a": null,
      "dentro_de": null,
      "cara": null
@@ -1193,13 +1244,15 @@
     {
      "id": "sala_norte",
      "nombre": "Sala norte",
-     "caras_atadas": [],
+     "caras_atadas": [
+      "cubierta"
+     ],
      "espera_a": null,
      "dentro_de": null,
      "cara": null
     }
    ],
-   "atadas": 2,
+   "atadas": 4,
    "abierto": true
   }
  ],
@@ -1214,8 +1267,18 @@
   },
   {
    "pieza": "sala_norte",
+   "variable": "zt",
+   "texto": "Sala norte, cota superior: el supuesto de 18.24–19.36 m no cuadra con las medidas y se descarta"
+  },
+  {
+   "pieza": "sala_norte",
    "variable": "z",
    "texto": "Sala norte, cota de la base: el supuesto de -0.50–2.50 m no cuadra con las medidas y se descarta"
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "z",
+   "texto": "Sala sur, cota de la base: el supuesto de -0.50–2.50 m no cuadra con las medidas y se descarta"
   },
   {
    "pieza": "sala_sur",
@@ -1226,16 +1289,6 @@
    "pieza": "plaza",
    "variable": "zt",
    "texto": "Plaza (podio), cota superior: el supuesto de -0.50–2.50 m no cuadra con las medidas y se descarta"
-  },
-  {
-   "pieza": "sala_norte",
-   "variable": "zt",
-   "texto": "Sala norte, cota superior: el supuesto de 18.24–19.36 m no cuadra con las medidas y se descarta"
-  },
-  {
-   "pieza": "sala_sur",
-   "variable": "z",
-   "texto": "Sala sur, cota de la base: el supuesto de -0.50–2.50 m no cuadra con las medidas y se descarta"
   }
  ],
  "cascada": [
@@ -1311,17 +1364,45 @@
   },
   {
    "pieza": "plataforma",
-   "variable": "W",
-   "regla": "ancho = 2 × radio (Plataforma de las salas)",
+   "variable": "x",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Plataforma de las salas)",
    "antes": [
     -Infinity,
     Infinity
    ],
    "despues": [
-    44.05,
+    -14.970000000000002,
+    -10.689999999999998
+   ],
+   "texto": "Plataforma de las salas, posición a lo ancho: sale -14.97–-10.69 m por «centro a lo ancho = borde + mitad del tamaño (Plataforma de las salas)»"
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "W",
+   "regla": "ancho = 2 × radio (Plataforma de las salas)",
+   "antes": [
+    45.3,
+    46.7
+   ],
+   "despues": [
+    45.3,
     46.45
    ],
-   "texto": "Plataforma de las salas, ancho: sale 44.05–46.45 m por «ancho = 2 × radio (Plataforma de las salas)»"
+   "texto": "Plataforma de las salas, ancho: se estrecha a 45.30–46.45 m por «ancho = 2 × radio (Plataforma de las salas)»"
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "radio",
+   "regla": "ancho = 2 × radio (Plataforma de las salas)",
+   "antes": [
+    22.025,
+    23.225
+   ],
+   "despues": [
+    22.65,
+    23.225
+   ],
+   "texto": "Plataforma de las salas, radio: se estrecha a 22.65–23.23 m por «ancho = 2 × radio (Plataforma de las salas)»"
   },
   {
    "pieza": "plataforma",
@@ -1332,10 +1413,10 @@
     Infinity
    ],
    "despues": [
-    44.05,
+    45.3,
     46.45
    ],
-   "texto": "Plataforma de las salas, fondo: sale 44.05–46.45 m por «fondo = 2 × radio (Plataforma de las salas)»"
+   "texto": "Plataforma de las salas, fondo: sale 45.30–46.45 m por «fondo = 2 × radio (Plataforma de las salas)»"
   },
   {
    "pieza": "sala_sur",
@@ -1347,9 +1428,9 @@
    ],
    "despues": [
     20.753,
-    24.753
+    22.1
    ],
-   "texto": "Sala sur, ancho: sale 20.75–24.75 m por «ancho = 2 × mitad del ancho (Sala sur)»"
+   "texto": "Sala sur, ancho: sale 20.75–22.10 m por «ancho = 2 × mitad del ancho (Sala sur)»"
   },
   {
    "pieza": "sala_sur",
@@ -1360,10 +1441,10 @@
     Infinity
    ],
    "despues": [
-    19.1963,
-    20.383699999999997
+    20.22,
+    22.22
    ],
-   "texto": "Sala sur, fondo: sale 19.20–20.38 m por «fondo = 1 × largo (Sala sur)»"
+   "texto": "Sala sur, fondo: sale 20.22–22.22 m por «fondo = 1 × largo (Sala sur)»"
   },
   {
    "pieza": "sala_norte",
@@ -1426,14 +1507,14 @@
    "variable": "x",
    "regla": "centro a lo ancho = borde + mitad del tamaño (Plataforma de las salas)",
    "antes": [
-    -Infinity,
-    Infinity
+    -14.970000000000002,
+    -10.689999999999998
    ],
    "despues": [
     -14.845000000000002,
-    -10.064999999999998
+    -10.689999999999998
    ],
-   "texto": "Plataforma de las salas, posición a lo ancho: sale -14.85–-10.06 m por «centro a lo ancho = borde + mitad del tamaño (Plataforma de las salas)»"
+   "texto": "Plataforma de las salas, posición a lo ancho: se estrecha a -14.85–-10.69 m por «centro a lo ancho = borde + mitad del tamaño (Plataforma de las salas)»"
   },
   {
    "pieza": "plataforma",
@@ -1445,9 +1526,9 @@
    ],
    "despues": [
     -15.375,
-    -12.734999999999998
+    -13.359999999999998
    ],
-   "texto": "Plataforma de las salas, posición en fondo: sale -15.38–-12.73 m por «centro en fondo = borde + mitad del tamaño (Plataforma de las salas)»"
+   "texto": "Plataforma de las salas, posición en fondo: sale -15.38–-13.36 m por «centro en fondo = borde + mitad del tamaño (Plataforma de las salas)»"
   },
   {
    "pieza": "sala_sur",
@@ -1458,10 +1539,10 @@
     Infinity
    ],
    "despues": [
-    -12.9465,
+    -11.620000000000001,
     -9.8065
    ],
-   "texto": "Sala sur, posición a lo ancho: sale -12.95–-9.81 m por «centro a lo ancho = borde + mitad del tamaño (Sala sur)»"
+   "texto": "Sala sur, posición a lo ancho: sale -11.62–-9.81 m por «centro a lo ancho = borde + mitad del tamaño (Sala sur)»"
   },
   {
    "pieza": "sala_sur",
@@ -1472,10 +1553,10 @@
     Infinity
    ],
    "despues": [
-    -10.761849999999999,
-    -9.02815
+    -11.68,
+    -9.54
    ],
-   "texto": "Sala sur, posición en fondo: sale -10.76–-9.03 m por «centro en fondo = borde + mitad del tamaño (Sala sur)»"
+   "texto": "Sala sur, posición en fondo: sale -11.68–-9.54 m por «centro en fondo = borde + mitad del tamaño (Sala sur)»"
   },
   {
    "pieza": "sala_norte",
@@ -1557,9 +1638,23 @@
    ],
    "despues": [
     20.753,
-    24.753
+    22.1
    ],
-   "texto": "Sala norte, ancho: 20.75–24.75 m por «Sala norte y Sala sur tienen igual ancho», en lugar del supuesto de 21.80–23.80 m"
+   "texto": "Sala norte, ancho: 20.75–22.10 m por «Sala norte y Sala sur tienen igual ancho», en lugar del supuesto de 21.80–23.80 m"
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "D",
+   "regla": "Sala norte y Sala sur tienen igual fondo",
+   "antes": [
+    19.1963,
+    20.383699999999997
+   ],
+   "despues": [
+    20.22,
+    22.22
+   ],
+   "texto": "Sala norte, fondo: 20.22–22.22 m por «Sala norte y Sala sur tienen igual fondo», en lugar del supuesto de 19.20–20.38 m"
   },
   {
    "pieza": "sala_norte",
@@ -1585,9 +1680,23 @@
    ],
    "despues": [
     10.3765,
-    12.3765
+    11.05
    ],
-   "texto": "Sala norte, mitad del ancho: 10.38–12.38 m por «Sala norte y Sala sur tienen igual mitad del ancho», en lugar del supuesto de 10.90–11.90 m"
+   "texto": "Sala norte, mitad del ancho: 10.38–11.05 m por «Sala norte y Sala sur tienen igual mitad del ancho», en lugar del supuesto de 10.90–11.90 m"
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "largo",
+   "regla": "Sala norte y Sala sur tienen igual largo",
+   "antes": [
+    19.1963,
+    20.383699999999997
+   ],
+   "despues": [
+    20.22,
+    22.22
+   ],
+   "texto": "Sala norte, largo: 20.22–22.22 m por «Sala norte y Sala sur tienen igual largo», en lugar del supuesto de 19.20–20.38 m"
   },
   {
    "pieza": "plaza",
@@ -1640,13 +1749,53 @@
     -3.0999999999999996
    ],
    "despues": [
-    -5.7165,
+    -4.390000000000001,
     -2.5764999999999993
    ],
-   "texto": "Sala norte, posición a lo ancho: -5.72–-2.58 m por «centro a lo ancho = borde + mitad del tamaño (Sala norte)», en lugar del supuesto de -5.24–-3.10 m"
+   "texto": "Sala norte, posición a lo ancho: -4.39–-2.58 m por «centro a lo ancho = borde + mitad del tamaño (Sala norte)», en lugar del supuesto de -5.24–-3.10 m"
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "y",
+   "regla": "centro en fondo = borde + mitad del tamaño (Sala norte)",
+   "antes": [
+    15.11815,
+    16.85185
+   ],
+   "despues": [
+    14.2,
+    16.34
+   ],
+   "texto": "Sala norte, posición en fondo: 14.20–16.34 m por «centro en fondo = borde + mitad del tamaño (Sala norte)», en lugar del supuesto de 15.12–16.85 m"
   }
  ],
  "jugadas": [
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "sala_norte",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "zt"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Sala norte: cota de la base y cota superior: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "sala_sur",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "zt"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Sala sur: cota de la base y cota superior: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
   {
    "prioridad": 2,
    "tipo": "supuesta",
@@ -1674,85 +1823,9 @@
    "texto": "Plaza (podio): cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
-   "prioridad": 2,
-   "tipo": "supuesta",
-   "pieza": "sala_norte",
-   "eje": "XY",
-   "variables": [
-    "largo"
-   ],
-   "nivel": 1,
-   "espera_a": null,
-   "texto": "Sala norte: largo: solo se apoya en un supuesto. Hace falta una vista desde arriba."
-  },
-  {
-   "prioridad": 2,
-   "tipo": "supuesta",
-   "pieza": "sala_norte",
-   "eje": "Y",
-   "variables": [
-    "y",
-    "D"
-   ],
-   "nivel": 1,
-   "espera_a": null,
-   "texto": "Sala norte: posición en fondo y fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
-  },
-  {
-   "prioridad": 2,
-   "tipo": "supuesta",
-   "pieza": "sala_norte",
-   "eje": "Z",
-   "variables": [
-    "z",
-    "zt"
-   ],
-   "nivel": 1,
-   "espera_a": null,
-   "texto": "Sala norte: cota de la base y cota superior: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
-  },
-  {
-   "prioridad": 2,
-   "tipo": "supuesta",
-   "pieza": "sala_sur",
-   "eje": "XY",
-   "variables": [
-    "largo"
-   ],
-   "nivel": 1,
-   "espera_a": null,
-   "texto": "Sala sur: largo: solo se apoya en un supuesto. Hace falta una vista desde arriba."
-  },
-  {
-   "prioridad": 2,
-   "tipo": "supuesta",
-   "pieza": "sala_sur",
-   "eje": "Y",
-   "variables": [
-    "y",
-    "D"
-   ],
-   "nivel": 1,
-   "espera_a": null,
-   "texto": "Sala sur: posición en fondo y fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
-  },
-  {
-   "prioridad": 2,
-   "tipo": "supuesta",
-   "pieza": "sala_sur",
-   "eje": "Z",
-   "variables": [
-    "z",
-    "zt"
-   ],
-   "nivel": 1,
-   "espera_a": null,
-   "texto": "Sala sur: cota de la base y cota superior: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
-  },
-  {
    "prioridad": 3,
    "tipo": "acotada",
-   "pieza": "plataforma",
+   "pieza": "sala_norte",
    "eje": "X",
    "variables": [
     "x",
@@ -1760,12 +1833,25 @@
    ],
    "nivel": 1,
    "espera_a": null,
-   "texto": "Plataforma de las salas: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+   "texto": "Sala norte: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
    "prioridad": 3,
    "tipo": "acotada",
-   "pieza": "plataforma",
+   "pieza": "sala_norte",
+   "eje": "XY",
+   "variables": [
+    "semiancho",
+    "largo"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Sala norte: mitad del ancho y largo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "sala_norte",
    "eje": "Y",
    "variables": [
     "y",
@@ -1773,7 +1859,95 @@
    ],
    "nivel": 1,
    "espera_a": null,
-   "texto": "Plataforma de las salas: posición en fondo y fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+   "texto": "Sala norte: posición en fondo y fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "sala_norte",
+   "eje": "Z",
+   "variables": [
+    "H",
+    "razon_trasera"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Sala norte: alto y cuánto baja hacia atrás: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "sala_sur",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Sala sur: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "sala_sur",
+   "eje": "XY",
+   "variables": [
+    "largo"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Sala sur: largo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "sala_sur",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Sala sur: posición en fondo y fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "sala_sur",
+   "eje": "Z",
+   "variables": [
+    "H",
+    "razon_trasera"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Sala sur: alto y cuánto baja hacia atrás: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "plataforma",
+   "eje": "X",
+   "variables": [
+    "x"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Plataforma de las salas: posición a lo ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "plataforma",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Plataforma de las salas: posición en fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 3,
@@ -1812,82 +1986,6 @@
    "nivel": 1,
    "espera_a": null,
    "texto": "Plaza (podio): posición en fondo y fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
-  },
-  {
-   "prioridad": 3,
-   "tipo": "acotada",
-   "pieza": "sala_norte",
-   "eje": "X",
-   "variables": [
-    "x",
-    "W"
-   ],
-   "nivel": 1,
-   "espera_a": null,
-   "texto": "Sala norte: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
-  },
-  {
-   "prioridad": 3,
-   "tipo": "acotada",
-   "pieza": "sala_norte",
-   "eje": "XY",
-   "variables": [
-    "semiancho"
-   ],
-   "nivel": 1,
-   "espera_a": null,
-   "texto": "Sala norte: mitad del ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
-  },
-  {
-   "prioridad": 3,
-   "tipo": "acotada",
-   "pieza": "sala_norte",
-   "eje": "Z",
-   "variables": [
-    "H",
-    "razon_trasera"
-   ],
-   "nivel": 1,
-   "espera_a": null,
-   "texto": "Sala norte: alto y cuánto baja hacia atrás: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
-  },
-  {
-   "prioridad": 3,
-   "tipo": "acotada",
-   "pieza": "sala_sur",
-   "eje": "X",
-   "variables": [
-    "x",
-    "W"
-   ],
-   "nivel": 1,
-   "espera_a": null,
-   "texto": "Sala sur: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
-  },
-  {
-   "prioridad": 3,
-   "tipo": "acotada",
-   "pieza": "sala_sur",
-   "eje": "XY",
-   "variables": [
-    "semiancho"
-   ],
-   "nivel": 1,
-   "espera_a": null,
-   "texto": "Sala sur: mitad del ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
-  },
-  {
-   "prioridad": 3,
-   "tipo": "acotada",
-   "pieza": "sala_sur",
-   "eje": "Z",
-   "variables": [
-    "H",
-    "razon_trasera"
-   ],
-   "nivel": 1,
-   "espera_a": null,
-   "texto": "Sala sur: alto y cuánto baja hacia atrás: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
   }
  ]
 }

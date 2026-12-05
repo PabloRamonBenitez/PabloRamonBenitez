@@ -2,6 +2,60 @@
  "formato": 1,
  "encargos": [
   {
+   "id": "medir_en_google_earth:sala_norte",
+   "herramienta": "medir_en_google_earth",
+   "pieza": "sala_norte",
+   "foto": null,
+   "texto": "Sala norte: medir cota de la base y cota superior en Google Earth.",
+   "responde_en": "google_earth.json",
+   "marcar": [
+    "en la vista 3D: el alto de Sala norte, desde su base hasta su punto más alto (o la altura del terreno en los dos puntos)"
+   ],
+   "respuesta": {
+    "quien": "quién ha medido",
+    "medidas": "[{pieza: sala_norte, variable: z | zt, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "google_earth",
+     "pieza": "sala_norte",
+     "variables": [
+      "z",
+      "zt"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
+   }
+  },
+  {
+   "id": "medir_en_google_earth:sala_sur",
+   "herramienta": "medir_en_google_earth",
+   "pieza": "sala_sur",
+   "foto": null,
+   "texto": "Sala sur: medir cota de la base y cota superior en Google Earth.",
+   "responde_en": "google_earth.json",
+   "marcar": [
+    "en la vista 3D: el alto de Sala sur, desde su base hasta su punto más alto (o la altura del terreno en los dos puntos)"
+   ],
+   "respuesta": {
+    "quien": "quién ha medido",
+    "medidas": "[{pieza: sala_sur, variable: z | zt, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "google_earth",
+     "pieza": "sala_sur",
+     "variables": [
+      "z",
+      "zt"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
+   }
+  },
+  {
    "id": "medir_en_google_earth:plataforma",
    "herramienta": "medir_en_google_earth",
    "pieza": "plataforma",
@@ -50,58 +104,6 @@
      "variables": [
       "z",
       "H"
-     ],
-     "motivo": "por qué no se puede, en una frase"
-    }
-   }
-  },
-  {
-   "id": "medir_en_google_earth:sala_norte",
-   "herramienta": "medir_en_google_earth",
-   "pieza": "sala_norte",
-   "foto": null,
-   "texto": "Sala norte: medir largo en Google Earth.",
-   "responde_en": "google_earth.json",
-   "marcar": [
-    "en la vista desde arriba, con la regla: largo de Sala norte, de borde a borde y pasando por el centro"
-   ],
-   "respuesta": {
-    "quien": "quién ha medido",
-    "medidas": "[{pieza: sala_norte, variable: largo, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
-   },
-   "si_no_se_puede": {
-    "responde_en": "no_se_puede.json",
-    "respuesta": {
-     "fuente": "google_earth",
-     "pieza": "sala_norte",
-     "variables": [
-      "largo"
-     ],
-     "motivo": "por qué no se puede, en una frase"
-    }
-   }
-  },
-  {
-   "id": "medir_en_google_earth:sala_sur",
-   "herramienta": "medir_en_google_earth",
-   "pieza": "sala_sur",
-   "foto": null,
-   "texto": "Sala sur: medir largo en Google Earth.",
-   "responde_en": "google_earth.json",
-   "marcar": [
-    "en la vista desde arriba, con la regla: largo de Sala sur, de borde a borde y pasando por el centro"
-   ],
-   "respuesta": {
-    "quien": "quién ha medido",
-    "medidas": "[{pieza: sala_sur, variable: largo, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
-   },
-   "si_no_se_puede": {
-    "responde_en": "no_se_puede.json",
-    "respuesta": {
-     "fuente": "google_earth",
-     "pieza": "sala_sur",
-     "variables": [
-      "largo"
      ],
      "motivo": "por qué no se puede, en una frase"
     }

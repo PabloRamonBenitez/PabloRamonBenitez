@@ -61,6 +61,48 @@ def comprobar(carpeta):
     return P
 
 
+def que_toca(carpeta):
+    """La pasada, pieza a pieza y de lo grande a lo pequeño: qué es lo siguiente que hay que conseguir de cada pieza que aún no está atada,
+    con qué fuente y con qué herramienta de las que hay; y, si ninguna sirve, qué falta exactamente. Es lo que encadena los encargos:
+    clasificar → medir el volumen → situar → lo de dentro. Devuelve una lista de pasos en palabras, con `herramienta` o `falta`."""
+    from proceso.seleccion import elegir
+    T, E, F = _lee(carpeta, "tablero.json"), _lee(carpeta, "tablero_estado.json"), _lee(carpeta, "fuentes.json")
+    V = {(v["pieza"], v["variable"]): v for v in E["variables"]}; ok = lambda p, k: V.get((p, k), {}).get("estado") in ("acotada", "cerrada")
+    nivel = {p["id"]: n["nivel"] for n in E.get("niveles", []) for p in n["piezas"]}; espera = {p["id"]: p["espera_a"] for n in E.get("niveles", []) for p in n["piezas"]}
+    piezas = sorted([p for p in T["piezas"] if not p.get("solo")], key=lambda p: nivel.get(p["id"], 1)); nombre = {p["id"]: p.get("nombre", p["id"]) for p in piezas}
+    cajas = [p["id"] for p in piezas if p.get("forma") in ("prisma", "caja")]; ref_lista = [a for a in cajas if all(ok(a, k) for k in ("x", "W", "y", "D", "z", "zt"))]
+    sin_clasificar = sum(1 for im in (F or {}).get("imagenes", []) if "sin revisar" in str(im.get("clasificada", "")) or (im.get("es_el_edificio") == "si" and not im.get("partes")))
+    pasos = []
+    if not F or not F.get("imagenes"): return [dict(pieza=None, falta="una lista de fuentes", texto="No hay lista de fuentes: lo primero es reunirlas.")]
+    if sin_clasificar: pasos.append(dict(pieza=None, herramienta="clasificar", texto=f"Clasificar {sin_clasificar} fuentes (qué vista son y qué piezas enseñan): sin eso no se pueden elegir."))
+    for p in piezas:
+        i = p["id"]; tam = [k for k in ("W", "D", "H") if not ok(i, k)]; pos = [k for k in ("x", "y", "z") if not ok(i, k)]
+        if not tam and not pos: continue
+        if espera.get(i): pasos.append(dict(pieza=i, espera_a=espera[i], texto=f"{nombre[i]}: todavía no toca; antes hay que atar {nombre[espera[i]]}.")); continue
+        def mejor(eje, variables):
+            c, _ = elegir(F, i, eje, variables, {(m.get("fuente"), m["pieza"], m["variable"]) for m in T["medidas"]}, E.get("epoca_del_proyecto")); return c[0] if c else None
+        paso = dict(pieza=i, falta_tamano=tam, falta_posicion=pos)
+        if tam:                                                     # primero cuánto mide; después dónde está
+            eje = "Z" if tam == ["H"] else "XY" if "H" not in tam else "X"; c = mejor("XY" if set(tam) & {"W", "D"} else "Z", tam); im = c["im"] if c else {}
+            redonda = "radio" in (p.get("variables") or {}); sabe_radio = redonda and ok(i, "radio")
+            if not c: paso.update(falta="una fuente que enseñe esa pieza", texto=f"{nombre[i]}: falta saber cuánto mide y ninguna fuente la enseña: hay que buscarla.")
+            elif im.get("acotado") or im.get("vista") == "dibujo": paso.update(herramienta="leer_plano", fuente=im["id"], texto=f"{nombre[i]}: leer sus medidas en el dibujo «{im['id']}».")
+            elif im.get("vista") == "cenital": paso.update(herramienta="vista_arriba", fuente=im["id"], texto=f"{nombre[i]}: medir su huella en la vista desde arriba «{im['id']}».")
+            elif p.get("forma") in ("prisma", "caja") and (ok(i, "W") or ok(i, "H")): paso.update(herramienta="leer_cajas", fuente=im["id"], texto=f"{nombre[i]}: medir lo que falta en la foto «{im['id']}», señalando sus dos caras.")
+            elif redonda and sabe_radio: paso.update(herramienta=None, texto=f"{nombre[i]}: su radio ya se sabe; lo que falta sale de él.")
+            else:
+                causa = ("no se sabe ninguna medida suya de la que partir (ni ancho ni alto)" if p.get("forma") in ("prisma", "caja") else "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas")
+                paso.update(falta="una herramienta", fuente=im["id"], texto=f"{nombre[i]}: la mejor fuente es «{im['id']}», pero no hay herramienta para medirla ahí: {causa}. Haría falta un dibujo, una vista desde arriba, o partir de otra pieza de medida conocida.")
+        elif pos:
+            refs = [a for a in ref_lista if a != i]; c = mejor("XY" if set(pos) & {"x", "y"} else "Z", pos)
+            if not c: paso.update(falta="una fuente que enseñe esa pieza", texto=f"{nombre[i]}: falta situarla y ninguna fuente la enseña.")
+            elif c["im"].get("acotado") or c["im"].get("vista") in ("dibujo", "cenital"): paso.update(herramienta="leer_plano" if c["im"].get("vista") == "dibujo" else "vista_arriba", fuente=c["fuente"], texto=f"{nombre[i]}: situarla leyendo «{c['fuente']}».")
+            elif refs: paso.update(herramienta="situar", fuente=c["fuente"], referencia=refs[0], texto=f"{nombre[i]}: situarla respecto a {nombre[refs[0]]} en la foto «{c['fuente']}».")
+            else: paso.update(falta="una pieza de referencia", texto=f"{nombre[i]}: falta situarla, y para hacerlo en una foto hace falta antes una pieza en forma de caja con posición y medidas conocidas. No hay ninguna todavía.")
+        pasos.append(paso)
+    return pasos
+
+
 def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4):
     unificar_fuentes(carpeta)
     from proceso import al_tablero, leer_cajas, situar, jugadas, planos_tablero
@@ -88,6 +130,9 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4):
 
 if __name__ == "__main__":
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    args = [a for a in sys.argv[1:] if a != "--comprobar"]
-    if "--comprobar" not in sys.argv: print(ejecutar(args[0], args[1] if len(args) > 1 else None, args[2] if len(args) > 2 else None))
-    for p in comprobar(args[0]): print("  NO CUADRA:", p)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--comprobar" not in sys.argv and "--que-toca" not in sys.argv: print(ejecutar(args[0], args[1] if len(args) > 1 else None, args[2] if len(args) > 2 else None))
+    if "--que-toca" in sys.argv:
+        for q in que_toca(args[0]): print("  TOCA:" if q.get("herramienta") else "  PARADO:" if q.get("falta") else "  ·", q["texto"])
+    else:
+        for p in comprobar(args[0]): print("  NO CUADRA:", p)

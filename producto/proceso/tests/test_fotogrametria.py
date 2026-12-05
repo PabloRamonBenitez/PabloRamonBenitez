@@ -32,3 +32,13 @@ def test_la_vertical_sale_del_suelo_aunque_las_camaras_miren_hacia_abajo():
     rng = np.random.default_rng(2); suelo = np.c_[rng.uniform(-40, 40, (1500, 2)), rng.normal(0, 0.05, 1500)]; cosa = rng.uniform([-8, -8, 0], [8, 8, 15], (700, 3)); P = np.vstack([suelo, cosa])
     a = 0.9; G = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]]); arriba = G @ np.array([0, 0, 1.0])
     u, frac = vertical_por_suelo(P @ G.T, (np.array([[0, -60, 50.0], [30, 40, 70.0]])) @ G.T); assert u @ arriba > 0.999 and frac > 0.6
+
+
+def test_paso_por_puntos_con_emparejamientos_falsos():
+    import numpy as np, cv2
+    from proceso import fotogrametria as F
+    rng = np.random.default_rng(1); A = rng.normal(size=(300, 3)) * [4, 3, 1]; G, _ = cv2.Rodrigues(np.array([0.4, -1.1, 0.7])); B = 3.7 * A @ G.T + [10, -5, 2] + rng.normal(size=A.shape) * 0.01
+    B[:120] = rng.normal(size=(120, 3)) * 12                                   # 40 % de emparejamientos falsos
+    r = F.paso_por_puntos(A, B); assert r["fiable"] and abs(r["s"] - 3.7) < 0.02 and 170 <= r["buenos"] <= 200 and np.allclose(r["R"], G, atol=0.01)
+    r = F.paso_por_puntos(A[:8], rng.normal(size=(8, 3))); assert not r["fiable"]                                   # nada en común
+    juntos = A[120:140] * 0.01; r = F.paso_por_puntos(np.vstack([juntos, A[:100]]), np.vstack([3.7 * juntos @ G.T + [10, -5, 2], B[:100]])); assert not r["fiable"]   # todo en un rincón

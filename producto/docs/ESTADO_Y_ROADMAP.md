@@ -135,6 +135,18 @@ edificio aislado de 33 × 27 m (con una sola toma salían 34 × 32); en los cort
 las otras cuatro reconstrucciones del vídeo están sueltas (no comparten fotos con esta) y no se han unido; el corte del vídeo y la
 colocación de cámaras siguen fuera del repositorio; la escala solo viene del alto.
 
+**Cuarta actualización del 05/12 (misma caja): unir los trozos del vídeo. Hecho el método, NO conseguido con el material real.**
+Dos vías, las dos en el repositorio con pruebas sobre edificio inventado (20 pruebas en `forma.py`, 4 en fotogrametría):
+`forma.casar` (por la forma: las dos nubes de pie, se busca giro, tamaño y posición; avisa si es ambiguo o no fiable) y
+`fotogrametria.paso_por_puntos` + `puntos_comunes` (por los puntos del espacio que las fotos de un trozo y otro ven en común, tolerando
+un 40 % de emparejamientos falsos). Con las cinco reconstrucciones del vídeo real: por la forma, las dos intentadas salen «no fiable»
+(encaje 0,27 y 0,06) y el sistema se niega a unirlas, que es lo correcto; la causa está antes: una nube es una vista a plomo de toda
+la plaza, donde separar el edificio falla, y la otra casi no tiene edificio. Por puntos comunes: entre los diez pares de trozos solo
+hay 5 emparejamientos en total; las fotos de tomas distintas apenas se casaron entre sí (lados y zoom muy distintos, y solo se probó
+una de cada tres fotos). **Lo siguiente aquí:** casar las fotos entre tomas con más intención (todas con todas las de vista parecida,
+no una de cada tres) y repetir; y separar el edificio en vistas a plomo usando la altura, no solo la mancha en planta. `de_pie` acepta
+ya vistas a plomo de dron (avisando de que no es fiable).
+
 **Los nueve pasos del usuario, hoy:** 1 nombre: sí, a mano · 2 el agente busca: a medias, igual que el 04/12 · 3 aceptas y añades: se sube, no
 hay aceptar/rechazar · 4 dividir en piezas: lo escribe quien prepara el caso, no sale solo · 5 medir y dibujar planos: **sí desde el tablero** ·
 6 volumen: de piezas simples sí; fiel, no · 7 comparar modelo y fotos: sin cambios · 8 corregir solo: la pasada recalcula todo; no avisa ·

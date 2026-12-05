@@ -124,3 +124,53 @@ def vertical_por_suelo(puntos, centros_de_camara, tolerancia=0.01, intentos=600,
     m, n, a = mejor; dentro = np.abs((P - a) @ n) < tolerancia * tam; Q = P[dentro]; _, _, vt = np.linalg.svd(Q - Q.mean(0), full_matrices=False); n = vt[2]
     if np.median((np.asarray(centros_de_camara, float) - Q.mean(0)) @ n) < 0: n = -n
     return n, float(dentro.mean())
+
+
+# ---------- unir trozos por los puntos del espacio que ven en común (aunque no compartan ninguna foto) ----------
+def _semejanza(A, B):
+    """El cambio de tamaño, giro y posición que mejor lleva los puntos A sobre los B (los dos n×3, emparejados)."""
+    import numpy as np
+    ma, mb = A.mean(0), B.mean(0); a, b = A - ma, B - mb; U, S, Vt = np.linalg.svd(b.T @ a / len(A)); D = np.diag([1, 1, np.sign(np.linalg.det(U @ Vt))]); R = U @ D @ Vt
+    s = float(np.trace(np.diag(S) @ D) / max((a ** 2).sum() / len(A), 1e-18)); return s, R, mb - s * R @ ma
+
+
+def paso_por_puntos(XA, XB, holgura=0.02, intentos=3000, minimo=12, semilla=0):
+    """XA[i] y XB[i] son el MISMO punto del edificio medido en dos trozos (sale de casar las fotos de un trozo con las del otro).
+    Muchos emparejamientos serán falsos: se buscan a suertes tríos de puntos y se queda el paso que más emparejamientos explica
+    (a menos de `holgura` del tamaño del trozo B). Devuelve dict(s, R, t, buenos, de, fiable) con punto_en_B = s·R·punto_en_A + t;
+    `fiable` exige al menos `minimo` emparejamientos buenos y que estén repartidos por el espacio, no amontonados en un rincón."""
+    import numpy as np
+    XA = np.asarray(XA, float); XB = np.asarray(XB, float); n = len(XA)
+    if n < 3: return dict(buenos=0, de=n, fiable=False)
+    rng = np.random.default_rng(semilla); tam = float(np.linalg.norm(np.percentile(XB, 95, 0) - np.percentile(XB, 5, 0))) or 1.0; mejor = (0, None)
+    for _ in range(intentos):
+        i = rng.choice(n, 3, replace=False)
+        if np.linalg.norm(np.cross(XA[i[1]] - XA[i[0]], XA[i[2]] - XA[i[0]])) < 1e-9: continue
+        s, R, t = _semejanza(XA[i], XB[i])
+        if not np.isfinite(s) or s <= 0: continue
+        d = np.linalg.norm(s * XA @ R.T + t - XB, axis=1) < holgura * tam; k = int(d.sum())
+        if k > mejor[0]: mejor = (k, d)
+    k, d = mejor
+    if k < 3: return dict(buenos=k, de=n, fiable=False)
+    for _ in range(3):                                                # se afina con todos los buenos
+        s, R, t = _semejanza(XA[d], XB[d]); d = np.linalg.norm(s * XA @ R.T + t - XB, axis=1) < holgura * tam
+        if d.sum() < 3: return dict(buenos=int(d.sum()), de=n, fiable=False)
+    reparto = float(np.linalg.norm(np.percentile(XB[d], 90, 0) - np.percentile(XB[d], 10, 0)) / tam)
+    return dict(s=s, R=R, t=t, buenos=int(d.sum()), de=n, reparto=reparto, fiable=bool(d.sum() >= minimo and reparto > 0.15))
+
+
+def puntos_comunes(base_de_datos, modelo_a, modelo_b):
+    """Los puntos del espacio que dos reconstrucciones ven en común: pares de fotos (una de cada trozo) que se casaron al buscar
+    parecidos, y de cada pareja de marcas casadas, el punto del espacio que cada trozo le dio. Devuelve (XA, XB) emparejados."""
+    import numpy as np, pycolmap
+    db = pycolmap.Database.open(str(base_de_datos)); ids, geos = db.read_two_view_geometries(); XA, XB = [], []
+    ia = {i for i in modelo_a.reg_image_ids()}; ib = {i for i in modelo_b.reg_image_ids()}
+    for pid, g in zip(ids, geos):
+        i, j = pycolmap.pair_id_to_image_pair(pid); m = np.asarray(g.inlier_matches)
+        if len(m) == 0: continue
+        if i in ib and j in ia: i, j, m = j, i, m[:, ::-1]
+        if not (i in ia and j in ib): continue
+        pa, pb = modelo_a.images[i].points2D, modelo_b.images[j].points2D
+        for u, v in m:
+            if pa[int(u)].has_point3D() and pb[int(v)].has_point3D(): XA.append(modelo_a.points3D[pa[int(u)].point3D_id].xyz); XB.append(modelo_b.points3D[pb[int(v)].point3D_id].xyz)
+    return np.array(XA).reshape(-1, 3), np.array(XB).reshape(-1, 3)

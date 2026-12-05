@@ -238,3 +238,39 @@ def test_si_la_relacion_no_es_segura_y_las_medidas_no_la_cumplen_se_duda_de_la_r
     d = _datos(); d["medidas"].append(_m("x2", "torre", "H", 55.0, 0.5, "foto_9", "objeto_de_escala")); I = resolver(d).informe()
     assert not I["minas"]; r = next(x for x in I["relaciones"] if x["tipo"] == "apoya_sobre"); assert r["estado"] == "desmentida"
     assert any(j["tipo"] == "relacion" and "apoya sobre" in j["texto"] for j in I["jugadas"])
+
+
+# ---------- lo que encontró la auditoría del 05/12/2026 (casos mínimos) ----------
+def _uno(medidas, piezas=None, reglas=(), epoca=None):
+    d = dict(piezas=piezas or [dict(id="a", nombre="A", forma="prisma")], medidas=medidas, reglas=list(reglas))
+    if epoca: d["epoca"] = epoca
+    return resolver(d).informe()
+
+
+def test_auditoria_un_dato_deducido_no_cierra_si_aquello_de_lo_que_sale_no_esta_cerrado():
+    I = _uno([_md("a", "z", 0.0, "fA", 0.02), _md("a", "H", 10.0, "fB", 0.02)]); assert _var(I, "a", "zt")["estado"] == "acotada"       # nadie ha medido dos veces la cota superior
+
+
+def test_auditoria_dos_medidas_que_cuelgan_de_la_misma_escala_cuentan_como_una():
+    M = [dict(_md("a", "D", 17.0, f, 0.05), mecanismo=f"caja@{f}", apoyada_en=["proyecto:plano@p"]) for f in ("f1", "f2")]
+    assert _var(_uno(M), "a", "D")["estado"] == "acotada"
+
+
+def test_auditoria_un_supuesto_no_estrecha_ni_gana_a_una_medida_y_el_orden_no_importa():
+    sup = lambda v, g: dict(id=f"s{v}", pieza="a", variable="W", valor=v, margen=g, fuente=None, metodo="supuesto", supuesto=True)
+    w = _var(_uno([_md("a", "W", 10.0, "f1", 2.0), sup(11.5, 1.0)]), "a", "W"); assert (w["min"], w["max"]) == (8.0, 12.0)
+    I = _uno([_md("a", "W", 10.0, "f1", 0.5), sup(20.0, 1.0), sup(20.5, 1.0)]); w = _var(I, "a", "W"); assert w["estado"] == "acotada" and (w["min"], w["max"]) == (9.5, 10.5) and not I["minas"] and I["supuestos_descartados"]
+    A, B = _md("a", "W", 10.0, "f1", 0.5), _md("a", "W", 20.0, "f2", 0.5)
+    for orden in ([A, B], [B, A]):                                                             # dos fuentes que se contradicen: no se elige bando
+        I = _uno(orden); w = _var(I, "a", "W"); assert len(I["minas"]) == 1 and (w["min"], w["max"]) == (9.5, 20.5) and w["estado"] == "acotada"
+
+
+def test_auditoria_dos_lecturas_gruesas_que_se_rozan_no_dan_un_dato_fino_y_la_posicion_no_depende_del_origen():
+    assert _var(_uno([_md("a", "W", 10.0, "fA", 1.0), _md("a", "W", 11.95, "fB", 1.0)]), "a", "W")["estado"] == "acotada"
+    lejos = [_md("a", "x", 160.0, "fA", 1.5), _md("a", "x", 160.2, "fB", 1.5), _md("a", "W", 5.0, "fA", 0.02)]
+    assert _var(_uno(lejos), "a", "x")["estado"] == "acotada"                                  # ±1,5 m no cierra la posición de una pieza de 5 m, esté donde esté
+
+
+def test_auditoria_dos_fuentes_de_otra_epoca_que_discrepan_son_un_cambio_y_la_epoca_puede_venir_como_numero():
+    I = _uno([dict(_md("a", "W", 10.0, "f1"), epoca="hoy"), dict(_md("a", "W", 20.0, "f2"), epoca="2010")], epoca="1971"); assert not I["minas"] and I["cambios_entre_epocas"]
+    I = _uno([dict(_md("a", "W", 10.0, "f1"), epoca=1971), dict(_md("a", "W", 10.02, "f2"), epoca="1971")], epoca="1971"); assert _var(I, "a", "W")["estado"] == "cerrada" and not _var(I, "a", "W")["de_otra_epoca"]

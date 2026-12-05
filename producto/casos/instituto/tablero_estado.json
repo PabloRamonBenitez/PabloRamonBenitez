@@ -280,8 +280,7 @@
    ],
    "fuentes": [
     "alzado_principal",
-    "hypeandhyper_2021",
-    "inst5.jpg"
+    "inst5"
    ],
    "medidas": [],
    "discordantes": [],
@@ -328,8 +327,8 @@
     "caja@inst5.jpg"
    ],
    "fuentes": [
-    "inst10.jpg",
-    "inst5.jpg"
+    "inst10",
+    "inst5"
    ],
    "medidas": [
     "inst5.jpg:torre.D",
@@ -353,11 +352,9 @@
     "caja@inst5.jpg"
    ],
    "fuentes": [
-    "hypeandhyper_2021",
-    "inst5.jpg"
+    "inst5"
    ],
    "medidas": [
-    "hypeandhyper_2021:torre.H",
     "inst5.jpg:torre.H"
    ],
    "discordantes": [],

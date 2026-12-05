@@ -15,7 +15,7 @@ def _estado(medidas=REF): return resolver(dict(piezas=PIEZAS, medidas=medidas, r
 
 
 def _sit(P, puntos):
-    F, L = _caras(P); return dict(foto="foto_1", epoca="1960", referencia="torre", frente_px=F, lado_px=L, puntos=puntos), camara_de_caja(F, L, TAM)
+    F, L = _caras(P); return dict(foto="foto_1", mira_desde="delante", epoca="1960", referencia="torre", frente_px=F, lado_px=L, puntos=puntos), camara_de_caja(F, L, TAM)
 
 
 def test_un_punto_de_altura_conocida_se_situa_con_una_sola_foto():
@@ -34,7 +34,7 @@ def _con_ruido(P, veces=25, semilla=5):
     rng = np.random.default_rng(semilla); dentro = 0; anchos = []
     for _ in range(veces):
         F, L = _caras(P); q = np.array(_px(P, (62.0, 30.0, 0.0))) + rng.normal(0, 1.5, 2)
-        s = dict(foto="f", referencia="torre", frente_px=(np.array(F) + rng.normal(0, 0.7, (4, 2))).tolist(), lado_px=(np.array(L) + rng.normal(0, 0.7, (4, 2))).tolist(),
+        s = dict(foto="f", mira_desde="delante", referencia="torre", frente_px=(np.array(F) + rng.normal(0, 0.7, (4, 2))).tolist(), lado_px=(np.array(L) + rng.normal(0, 0.7, (4, 2))).tolist(),
                  puntos=[dict(pieza="pabellon", punto="pie_delante_izq", px=q.tolist(), nivel=dict(pieza="torre", variable="z"))])
         c = camara_de_caja(F, L, TAM); r, _ = situar(s, _estado(), TAM, c["focal"], c["centro"], ruido_punto=3.0, n=150); p = r["puntos"][0]
         if not p["aceptado"]: continue
@@ -85,3 +85,8 @@ def test_la_fuente_se_calcula_por_lo_que_ensena_de_cada_eje_y_se_dice_por_que():
     sit = REF + [_m("pabellon", "x", 62.0, f="alzado"), _m("pabellon", "z", 0.0, f="alzado")]; T = dict(piezas=PIEZAS, medidas=sit, reglas=[], epoca="1960")
     e = next(x for x in encargos(T, resolver(T).informe(), F) if x["pieza"] == "pabellon")
     assert e["falta"] == ["y"] and e["foto"] == "aerea" and "ya está situada a lo ancho y en alto: alzado" in e["texto"] and "Falta situarla en fondo" in e["texto"] and "no enseña nada en fondo" in e["texto"]
+
+
+def test_auditoria_sin_saber_desde_que_lado_esta_tomada_la_foto_no_se_situa_nada():
+    s, c = _sit(DOS, [dict(pieza="pabellon", punto="pie_delante_izq", px=_px(DOS, (62.0, 30.0, 0.0)), nivel=dict(pieza="torre", variable="z"))]); s.pop("mira_desde")
+    r, M = situar(s, _estado(), TAM, c["focal"], c["centro"]); assert not r["aceptado"] and "en espejo" in r["motivo"] and not M

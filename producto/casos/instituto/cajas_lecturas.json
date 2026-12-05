@@ -156,14 +156,15 @@
    "min": 53.46,
    "max": 60.07,
    "valor": 56.47,
-   "fuente": "inst5.jpg",
+   "fuente": "inst5",
    "metodo": "caja_en_esquina",
    "lector": "leer_cajas",
    "mecanismo": "caja@inst5.jpg",
    "apoyada_en": [
     "proyecto:plano@alzado_principal"
    ],
-   "epoca": "hoy"
+   "epoca": "hoy",
+   "supuesto": false
   },
   {
    "id": "inst5.jpg:torre.D",
@@ -172,7 +173,7 @@
    "min": 15.42,
    "max": 18.51,
    "valor": 16.93,
-   "fuente": "inst5.jpg",
+   "fuente": "inst5",
    "metodo": "caja_en_esquina",
    "lector": "leer_cajas",
    "mecanismo": "caja@inst5.jpg",
@@ -189,7 +190,7 @@
    "min": 11.26,
    "max": 18.6,
    "valor": 15.02,
-   "fuente": "inst10.jpg",
+   "fuente": "inst10",
    "metodo": "caja_en_esquina",
    "lector": "leer_cajas",
    "mecanismo": "caja@inst10.jpg",

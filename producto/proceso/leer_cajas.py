@@ -81,9 +81,9 @@ def leer_proyecto(carpeta, dir_imagenes):
         if r.get("planta"): ref.setdefault(c["pieza"], ((r["planta"]["fino_m"] - 0.1, r["planta"]["fino_m"] + 0.1), f"caja@{c['foto']}", "la foto " + c["foto"]))
         if c.get("escala") == "planta": apoyo = sorted(set(apoyo) | {ref[c["pieza"]][1]})
         if r.get("alto_visible") and not c.get("pie_oculto"):       # el alto de lo que se ve de la pieza, del pie que asoma a su coronación
-            h = r["alto_visible"]; M.append(dict(id=f"{c['foto']}:{c['pieza']}.H", pieza=c["pieza"], variable="H", min=round(h["min"], 2), max=round(h["max"], 2), valor=round(h["valor"], 2), fuente=c["foto"],
-                                                 metodo="caja_en_esquina", lector="leer_cajas", mecanismo=f"caja@{c['foto']}", apoyada_en=apoyo, epoca=c.get("epoca")))
-        f = r["fondo"]; M.append(dict(id=f"{c['foto']}:{c['pieza']}.D", pieza=c["pieza"], variable="D", min=round(f["min"], 2), max=round(f["max"], 2), valor=round(f["valor"], 2), fuente=c["foto"],
+            h = r["alto_visible"]; M.append(dict(id=f"{c['foto']}:{c['pieza']}.H", pieza=c["pieza"], variable="H", min=round(h["min"], 2), max=round(h["max"], 2), valor=round(h["valor"], 2), fuente=os.path.splitext(c["foto"])[0],
+                                                 metodo="caja_en_esquina", lector="leer_cajas", mecanismo=f"caja@{c['foto']}", apoyada_en=apoyo, epoca=c.get("epoca"), supuesto=bool(r.get("inestable"))))
+        f = r["fondo"]; M.append(dict(id=f"{c['foto']}:{c['pieza']}.D", pieza=c["pieza"], variable="D", min=round(f["min"], 2), max=round(f["max"], 2), valor=round(f["valor"], 2), fuente=os.path.splitext(c["foto"])[0],
                                       metodo="caja_en_esquina", lector="leer_cajas", mecanismo=f"caja@{c['foto']}", apoyada_en=apoyo, epoca=c.get("epoca"), supuesto=bool(r.get("inestable"))))
     json.dump(dict(formato=1, lecturas=L, medidas=M), open(os.path.join(carpeta, "cajas_lecturas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=float)
     return L, M

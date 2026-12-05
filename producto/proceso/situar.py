@@ -20,7 +20,7 @@ para llevarlas al borde), y con ese error calcula los márgenes de lo que no se 
 
 Archivos del proyecto: `situaciones.json` (lo que el agente ha señalado) → `situar_lecturas.json` (medidas para el tablero y
 colaboración); `encargos.json` (lo que el algoritmo pide).
-  {"situaciones": [{"foto": "x.jpg", "epoca": "…", "senalado_por": "…", "referencia": id, "frente_px": [4], "lado_px": [4],
+  {"situaciones": [{"foto": "x.jpg", "mira_desde": "delante", "epoca": "…", "senalado_por": "…", "referencia": id, "frente_px": [4], "lado_px": [4],
                     "puntos": [{"pieza": id, "punto": "pie_delante_izq", "px": [x, y], "nivel": {"pieza": id, "variable": "z" | "zt"}}]}]}
 Convenio del tablero: X a lo ancho hacia la derecha mirando de frente, Y hacia atrás, Z en alto. La cara de frente es la de delante.
 Uso (desde producto/): python -m proceso.situar casos/<proyecto> [carpeta de imágenes]"""
@@ -72,6 +72,8 @@ def situar(sit, estado, tamano, f, centro, ruido_caras=0.7, ruido_punto=3.0, n=3
         v = V.get((p, k)); return v if v and v["min"] is not None and v["estado"] in ("acotada", "cerrada") else None
     ref = {k: sabido(A, k) for k in ("x", "W", "y", "D", "z", "zt")}; faltan = [k for k, v in ref.items() if v is None]
     if faltan: return dict(aceptado=False, motivo="el tablero no sabe todavía de la referencia: " + ", ".join(faltan)), []
+    if sit.get("mira_desde") != "delante":                          # una caja encaja igual vista desde delante que desde detrás, y desde detrás la posición sale en espejo
+        return dict(aceptado=False, motivo="hay que decir desde qué lado está tomada la foto. Desde detrás la referencia encaja igual de bien y la posición saldría en espejo; por ahora solo se mide en fotos tomadas desde delante"), []
     medio = lambda v: (v["min"] + v["max"]) / 2; caja0 = {k: medio(v) for k, v in ref.items()}; F0, L0 = np.asarray(sit["frente_px"], float), np.asarray(sit["lado_px"], float)
     K, R, t, encaje = camara(F0, L0, caja0, f, centro)
     if encaje > encaje_max:

@@ -42,6 +42,8 @@ def mismo_plano(variables, pieza_ref, cara, pieza, formas=None):
     Un cuerpo sin caras planas (redondo) nunca está «en el plano»: su contorno aparente no pertenece a él."""
     if formas and formas.get(pieza) not in (None, "prisma", "caja"): return "no", None
     k = PLANO_DE[cara]; V = {(v["pieza"], v["variable"]): v for v in variables}; a, b = V.get((pieza_ref, k)), V.get((pieza, k))
+    if a and b and a["min"] is not None and b["min"] is None:        # de la otra pieza solo se sabe un límite: puede bastar para saber que NO está en el plano
+        if (b.get("al_menos") is not None and b["al_menos"] > a["max"] + 0.3) or (b.get("como_mucho") is not None and b["como_mucho"] < a["min"] - 0.3): return "no", None
     if not a or not b or a["min"] is None or b["min"] is None or b["estado"] == "supuesta": return "no_se_sabe", None
     if b["min"] > a["max"] + 0.3 or b["max"] < a["min"] - 0.3: return "no", round(((b["min"] + b["max"]) - (a["min"] + a["max"])) / 2, 2)
     if (a["max"] - a["min"]) <= 1.0 and (b["max"] - b["min"]) <= 1.0: return "si", 0.0

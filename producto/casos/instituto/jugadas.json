@@ -294,8 +294,8 @@
     "inst7",
     "inst10"
    ],
-   "como": "abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
-   "texto": "Torre (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Torre (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Torre no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -319,7 +319,7 @@
    "otras": [
     "inst4",
     "inst7",
-    "inst10"
+    "inst"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Torre (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Torre no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."

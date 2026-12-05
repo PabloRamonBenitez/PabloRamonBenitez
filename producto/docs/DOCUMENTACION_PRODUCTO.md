@@ -10,7 +10,7 @@
 | **Qué cambió en la 1.4** | De lo grande a lo pequeño (criterio de Pablo del 05/12): niveles en el tablero, peticiones por nivel, orden de los puntos y ritmo de una cara. Apartados 9.2, 11, 14, 15 y 17 |
 | **Qué cambió en la 1.3** | Añade el estudio de «el mismo punto en varias fotos» (idea de Pablo del 05/12): componente, apartado 14, método, requisito F2A y riesgos |
 | **Qué cambió en la 1.2** | Lo construido en la segunda tanda de trabajo (05/12): la pantalla enseña el tablero; lo que las fotos dicen entre piezas entra como relación; el tablero admite límites por un solo lado y una regla de fuerza (lo débil no corrige a lo fuerte); una sola manera de situar cualquier pieza; alturas por sombra y por desplome. Cambian el resumen, el recorrido, los componentes, los apartados 9 a 17 |
-| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 183 pruebas automáticas, las 183 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
+| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 189 pruebas automáticas, las 189 pasan; auditoría independiente del 05/12 (`AUDITORIA_2026-12-05.md`); los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
 | **Decisiones de Pablo (04/12)** | Este documento es la referencia única · El tercer edificio de desarrollo es el de torre, bloque y sala en forma de disco; los tres reservados no cambian · Los proyectos en la pantalla van en el paso 5 |
 
 ---
@@ -267,6 +267,9 @@ nadie**.
 
 ## 10. Datos
 
+**Cómo se ejecuta un proyecto:** `python -m proceso.proyecto casos/<proyecto> [carpeta de imágenes] [carpeta de salida]`. Un solo comando:
+lleva las fuentes al tablero, lee lo que depende de él, repite hasta que nada cambie y escribe planos, peticiones y encargos.
+
 Cada proyecto es una carpeta. El contrato que comparten todos los lectores ya existe:
 
 > medida = pieza · variable · eje · rango · fuente · método · mecanismo · época · lector (· en qué otra medida se apoya, si se apoya en alguna)
@@ -362,7 +365,7 @@ Resumen: **13 hechos, 27 parciales, 6 sin empezar**, de 46. En la versión 1.1 e
 | C3 | Honestidad: lo dudoso se ve como dudoso | Revisión de planos y pantalla | Corregido el 05/12: la planta sin comprobar que se publicó el 04/12 ya no se enseña; la pantalla enseña los planos del tablero con su trazo. Queda: el modelo 3D de la pantalla es el anterior, y lo dice |
 | C4 | Funciona sin tarjeta gráfica y sin entrenar modelos | Entorno actual | Hecho, con dos salvedades: el filtro del buscador usa un modelo ya entrenado, y hay un modelo de fachadas entrenado aparte, hoy parado |
 | C5 | Licencias y privacidad | Fotos fuera del repositorio; sin claves en archivos | Hecho |
-| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 183 pruebas |
+| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 189 pruebas |
 | C7 | Coste conocido | Medir el gasto por edificio | Una sola medida: un modelo respondiendo a un encargo sobre una foto gastó unos 70.000 tokens y 20 s. Falta por edificio entero |
 
 ---
@@ -380,18 +383,18 @@ Resumen: **13 hechos, 27 parciales, 6 sin empezar**, de 46. En la versión 1.1 e
 | | Hotel | Láminas | Torre, bloque y sala |
 |---|---|---|---|
 | Piezas | 8 | 4 | 3 |
-| Medidas | 59 | 28 | 26 |
-| Variables cerradas | 19 | 3 | 1 (el origen) |
-| Acotadas | 7 | 15 | 28 |
-| Supuestas | 53 | 26 | 2 |
-| En niebla | 0 | 0 | 3 |
+| Medidas | 59 | 28 | 29 |
+| Variables cerradas | 10 (eran 19 antes de la auditoría: nueve no estaban confirmadas de verdad) | 3 | 1 (el origen) |
+| Acotadas | 16 | 15 | 31 |
+| Supuestas | 53 | 26 | 0 |
+| En niebla | 0 | 0 | 2 |
 | Minas | 0 | 0 | 0 |
 | Cambios entre épocas | — | — | 3 |
 | Lecturas discordantes | 1 | 0 | 0 |
 | Relaciones vistas en las fotos | — (sin lista de fuentes) | 1, sin comprobar | 3: una comprobada, una que no cuadra, una sin comprobar |
 | Planta / alzado / sección (piezas dibujadas) | 8 / 8 / 8 | 4 / 4 / 4 | 2 / 3 / 2 |
 | Líneas continuas | 10 | 0 | 0 |
-| Peticiones | 31 buscar | 23 leer | 9 leer, 2 buscar, 1 decidir |
+| Peticiones | 40 buscar | 23 leer | 11 leer, 1 decidir |
 
 Las cuentas de variables han subido respecto a la versión 1.1 porque cada pieza tiene ahora también su centro en cada eje; y han
 desaparecido 22 «en niebla» del hotel y de las láminas que no lo eran (el ancho de un cilindro de radio conocido).

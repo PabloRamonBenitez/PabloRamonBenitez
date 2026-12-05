@@ -2,7 +2,7 @@
  "formato": 1,
  "resumen": {
   "leer": 0,
-  "buscar": 31,
+  "buscar": 40,
   "resolver": 0
  },
  "caras_para_abatir": [
@@ -744,6 +744,78 @@
   },
   {
    "tipo": "buscar",
+   "pieza": "banda",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de frente",
+    "debe_verse": "Banda acristalada",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Banda acristalada (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Banda acristalada."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "banda",
+   "eje": "XY",
+   "estado": "acotada",
+   "falta": [
+    "radio"
+   ],
+   "lado": "desde arriba",
+   "nivel": 1,
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "desde arriba",
+    "debe_verse": "Banda acristalada",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Banda acristalada (radio): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Banda acristalada."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "banda",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de costado",
+    "debe_verse": "Banda acristalada",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Banda acristalada (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Banda acristalada."
+  },
+  {
+   "tipo": "buscar",
    "pieza": "remate",
    "eje": "X",
    "estado": "acotada",
@@ -789,6 +861,150 @@
     ]
    },
    "texto": "Remate (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Remate."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "tambor",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de frente",
+    "debe_verse": "Tambor",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Tambor (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Tambor."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "tambor",
+   "eje": "XY",
+   "estado": "acotada",
+   "falta": [
+    "radio"
+   ],
+   "lado": "desde arriba",
+   "nivel": 1,
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "desde arriba",
+    "debe_verse": "Tambor",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Tambor (radio): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Tambor."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "tambor",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de costado",
+    "debe_verse": "Tambor",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Tambor (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Tambor."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "visera",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de frente",
+    "debe_verse": "Visera",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Visera (ancho): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Visera."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "visera",
+   "eje": "XY",
+   "estado": "acotada",
+   "falta": [
+    "radio"
+   ],
+   "lado": "desde arriba",
+   "nivel": 1,
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "desde arriba",
+    "debe_verse": "Visera",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Visera (radio): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Visera."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "visera",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de costado",
+    "debe_verse": "Visera",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Hotel Salut (Салют)\" vista aérea",
+     "\"Hotel Salut (Салют)\" satélite",
+     "\"Hotel Salut (Салют)\" aerial view",
+     "\"Hotel Salut (Салют)\" satellite"
+    ]
+   },
+   "texto": "Visera (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Visera."
   }
  ],
  "en_espera": [],

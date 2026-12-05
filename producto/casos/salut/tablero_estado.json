@@ -1,9 +1,9 @@
 {
  "formato": 1,
  "resumen": {
-  "cerrada": 19,
+  "cerrada": 10,
   "supuesta": 53,
-  "acotada": 7
+  "acotada": 16
  },
  "libres": {
   "niebla": {},
@@ -984,7 +984,7 @@
    "pieza": "tambor",
    "variable": "W",
    "eje": "X",
-   "estado": "cerrada",
+   "estado": "acotada",
    "min": 26.331,
    "max": 27.022,
    "al_menos": null,
@@ -1011,7 +1011,7 @@
    "pieza": "tambor",
    "variable": "D",
    "eje": "Y",
-   "estado": "cerrada",
+   "estado": "acotada",
    "min": 26.331,
    "max": 27.022,
    "al_menos": null,
@@ -1114,7 +1114,7 @@
    "pieza": "tambor",
    "variable": "radio",
    "eje": "XY",
-   "estado": "cerrada",
+   "estado": "acotada",
    "min": 13.166,
    "max": 13.511,
    "al_menos": null,
@@ -1216,7 +1216,7 @@
    "pieza": "banda",
    "variable": "W",
    "eje": "X",
-   "estado": "cerrada",
+   "estado": "acotada",
    "min": 19.182,
    "max": 19.737,
    "al_menos": null,
@@ -1243,7 +1243,7 @@
    "pieza": "banda",
    "variable": "D",
    "eje": "Y",
-   "estado": "cerrada",
+   "estado": "acotada",
    "min": 19.182,
    "max": 19.737,
    "al_menos": null,
@@ -1346,7 +1346,7 @@
    "pieza": "banda",
    "variable": "radio",
    "eje": "XY",
-   "estado": "cerrada",
+   "estado": "acotada",
    "min": 9.591,
    "max": 9.868,
    "al_menos": null,
@@ -1448,7 +1448,7 @@
    "pieza": "visera",
    "variable": "W",
    "eje": "X",
-   "estado": "cerrada",
+   "estado": "acotada",
    "min": 24.44,
    "max": 25.15,
    "al_menos": null,
@@ -1475,7 +1475,7 @@
    "pieza": "visera",
    "variable": "D",
    "eje": "Y",
-   "estado": "cerrada",
+   "estado": "acotada",
    "min": 24.44,
    "max": 25.15,
    "al_menos": null,
@@ -1578,7 +1578,7 @@
    "pieza": "visera",
    "variable": "radio",
    "eje": "XY",
-   "estado": "cerrada",
+   "estado": "acotada",
    "min": 12.22,
    "max": 12.575,
    "al_menos": null,
@@ -2957,6 +2957,42 @@
   {
    "prioridad": 3,
    "tipo": "acotada",
+   "pieza": "banda",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Banda acristalada: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "banda",
+   "eje": "XY",
+   "variables": [
+    "radio"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Banda acristalada: radio: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "banda",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Banda acristalada: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
    "pieza": "remate",
    "eje": "X",
    "variables": [
@@ -2977,6 +3013,78 @@
    "nivel": 1,
    "espera_a": null,
    "texto": "Remate: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "tambor",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Tambor: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "tambor",
+   "eje": "XY",
+   "variables": [
+    "radio"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Tambor: radio: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "tambor",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Tambor: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "visera",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Visera: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "visera",
+   "eje": "XY",
+   "variables": [
+    "radio"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Visera: radio: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "visera",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Visera: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
   }
  ]
 }

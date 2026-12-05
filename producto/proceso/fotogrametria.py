@@ -1,129 +1,15 @@
-"""El otro motor: la forma real a partir de muchas fotos (fotogrametría). Encuentra por sí solo puntos comunes entre fotos, deduce dónde
-estaba cada cámara y levanta una nube de puntos del edificio. Da la forma, sin escala y sin garantía; la escala, la comprobación contra
-planos y medidas, y los planos, los pone el tablero. Vale para cualquier edificio y no mira qué edificio es.
+"""Del vídeo (o de una serie de fotos seguidas) a las cámaras colocadas en el espacio. Es la primera mitad del motor de forma; la
+segunda, la superficie, está en proceso/forma.py. Vale para cualquier edificio y no mira qué edificio es.
 
-Primera versión: solo la parte dispersa (cámaras y nube rala), sin tarjeta gráfica, con ajustes más tolerantes que los de fábrica porque
-las fotos de internet son de cámaras, fechas y luces distintas. Devuelve cuántas fotos ha conseguido colocar, que es la medida honrada
-de si ese juego de fotos sirve. Necesita `pip install pycolmap`.
-Uso (desde producto/): python -m proceso.fotogrametria <carpeta de fotos> <carpeta de trabajo>"""
-import json, pathlib, shutil, sys
+  tomas()      corta un vídeo en tomas (una cámara que se mueve sin saltos; entre toma y toma hay un corte).
+  preparar()   guarda los fotogramas de cada toma en su carpeta, con la máscara de lo que no es imagen (rótulos, botones).
+  colocar()    coloca las cámaras: una cámara por toma, cada foto casada con todas las demás. Devuelve los trozos que salen.
+  puntos_comunes() y paso_por_puntos()   unen dos trozos por los puntos del espacio que sus fotos ven en común.
 
-
-def levantar(dir_fotos, trabajo, max_puntos=8000):
-    import pycolmap
-    B = pathlib.Path(trabajo); B.mkdir(parents=True, exist_ok=True); db = B / "base.db"; sal = B / "modelos"
-    if db.exists(): db.unlink()
-    shutil.rmtree(sal, ignore_errors=True); sal.mkdir()
-    eo = pycolmap.FeatureExtractionOptions(); eo.sift.max_num_features = max_puntos; eo.sift.estimate_affine_shape = True; eo.sift.domain_size_pooling = True; eo.sift.peak_threshold = 0.004
-    pycolmap.extract_features(db, dir_fotos, camera_mode=pycolmap.CameraMode.PER_IMAGE, extraction_options=eo)
-    mo = pycolmap.FeatureMatchingOptions(); mo.guided_matching = True; pycolmap.match_exhaustive(db, matching_options=mo)
-    po = pycolmap.IncrementalPipelineOptions(); po.min_num_matches = 10; po.min_model_size = 3; po.multiple_models = True; po.max_num_models = 10
-    po.mapper.init_min_num_inliers = 40; po.mapper.abs_pose_min_num_inliers = 15; po.mapper.abs_pose_min_inlier_ratio = 0.1; po.mapper.init_min_tri_angle = 4
-    R = pycolmap.incremental_mapping(db, dir_fotos, sal, options=po); total = len([f for f in pathlib.Path(dir_fotos).iterdir() if f.is_file()])
-    grupos = sorted([dict(fotos=r.num_reg_images(), puntos=r.num_points3D(), error_px=round(r.compute_mean_reprojection_error(), 2), nombres=sorted(im.name for im in r.images.values() if im.has_pose)) for r in R.values()], key=lambda g: -g["fotos"])
-    out = dict(fotos=total, colocadas_en_el_grupo_mayor=grupos[0]["fotos"] if grupos else 0, grupos=grupos,
-               sirve=bool(grupos) and grupos[0]["fotos"] >= max(8, 0.5 * total), nota="«sirve» pide que al menos la mitad de las fotos queden en un mismo grupo: si no, hay trozos sueltos que no se sabe cómo casan entre sí")
-    json.dump(out, open(B / "resumen.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1); return out
-
-
-if __name__ == "__main__":
-    r = levantar(sys.argv[1], sys.argv[2]); print(f"{r['fotos']} fotos; {r['colocadas_en_el_grupo_mayor']} colocadas en el grupo mayor; grupos: {[(g['fotos'], g['puntos']) for g in r['grupos']]}; sirve: {r['sirve']}")
-
-
-# ---------- poner la nube en metros y de pie, con lo que el tablero ya sabe ----------
-def vertical_de_las_camaras(R_camaras):
-    """La vertical de la escena: casi todas las fotos se hacen con la cámara derecha, así que la media de sus «arriba» es la vertical.
-    R_camaras: matrices de giro mundo→cámara. Devuelve (vector unitario, acuerdo mínimo entre cámaras: 1 = todas iguales)."""
-    import numpy as np
-    U = np.array([-np.asarray(R)[1] for R in R_camaras]); u = np.median(U, axis=0); u /= np.linalg.norm(u); return u, float(min(U @ u))
-
-
-def escalar_por_altura(puntos, vertical, alto_m, percentiles=(1, 99)):
-    """Escala de la nube a partir de UNA altura conocida del edificio (mín, máx en metros): la altura de la nube, del suelo a lo más alto,
-    tiene que ser esa. Vale solo si la nube coge el edificio de abajo arriba; por eso devuelve también la planta que saldría (largo y
-    ancho de la nube, en metros), para contrastarla con lo que el tablero sepa: si no cuadra, la escala no vale.
-    Devuelve dict(m_por_unidad (mín, máx), cota_cero, planta_m (largo, ancho con la escala media))."""
-    import numpy as np
-    P = np.asarray(puntos, float); u = np.asarray(vertical, float); h = P @ u; lo, hi = np.percentile(h, percentiles); alto = hi - lo
-    if alto <= 1e-9: raise ValueError("la nube no tiene altura")
-    s = (alto_m[0] / alto, alto_m[1] / alto); H = P - np.outer(h, u); H = H - H.mean(0); _, _, vt = np.linalg.svd(H, full_matrices=False)
-    ext = [float(np.percentile(H @ vt[i], 98) - np.percentile(H @ vt[i], 2)) for i in (0, 1)]; sm = sum(s) / 2
-    return dict(m_por_unidad=s, cota_cero=float(lo), planta_m=(round(ext[0] * sm, 1), round(ext[1] * sm, 1)))
-
-
-# ---------- de un vídeo a fotos que sirvan ----------
-def fotogramas(video, salida, por_segundo=1.5, recorte=None, prefijo="v", nitidez_min=40.0, negro_max=0.35):
-    """Saca fotogramas de un vídeo para el motor: a un ritmo dado, recortando lo que no es imagen (barras y botones de una grabación de
-    pantalla; recorte = [x0, y0, x1, y1]), y descartando los borrosos, los que son casi todo negro (rótulos, cortinillas) y los que
-    repiten al anterior. Devuelve cuántos guarda y cuántos descarta por cada motivo."""
-    import cv2, os, numpy as np
-    os.makedirs(salida, exist_ok=True); c = cv2.VideoCapture(video); fps = c.get(cv2.CAP_PROP_FPS) or 30; paso = max(1, int(round(fps / por_segundo))); i = 0; ant = None; cuenta = dict(guardados=0, borrosos=0, negros=0, repetidos=0)
-    while True:
-        ok, f = c.read()
-        if not ok: break
-        if i % paso == 0:
-            if recorte: f = f[recorte[1]:recorte[3], recorte[0]:recorte[2]]
-            g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY); p = cv2.resize(g, (64, 64)).astype(float)
-            if (g < 25).mean() > negro_max: cuenta["negros"] += 1
-            elif cv2.Laplacian(g, cv2.CV_64F).var() < nitidez_min: cuenta["borrosos"] += 1
-            elif ant is not None and np.abs(p - ant).mean() < 2.0: cuenta["repetidos"] += 1
-            else:
-                cv2.imwrite(os.path.join(salida, f"{prefijo}_{i:05d}.jpg"), f, [cv2.IMWRITE_JPEG_QUALITY, 95]); cuenta["guardados"] += 1; ant = p
-        i += 1
-    return cuenta
-
-
-# ---------- unir trozos: dos reconstrucciones que comparten fotos son la misma escena en dos sistemas de medida ----------
-def paso_entre(poses_a, poses_b):
-    """El cambio de escala, giro y posición que lleva el trozo A al trozo B, a partir de las fotos que están en los dos. poses: {nombre:
-    (R, t)} con x_cámara = R·X + t. Una foto común da el giro; dos, además la escala. Devuelve dict(s, R, t, comunes, desajuste), donde
-    desajuste es lo que se apartan las cámaras comunes una vez pasadas, en proporción al tamaño de la escena (0 = casan perfectamente)."""
-    import numpy as np
-    com = sorted(set(poses_a) & set(poses_b))
-    if len(com) < 2: raise ValueError("hacen falta al menos dos fotos comunes para unir dos trozos")
-    C = lambda P, n: -np.asarray(P[n][0]).T @ np.asarray(P[n][1]); Ca = np.array([C(poses_a, n) for n in com]); Cb = np.array([C(poses_b, n) for n in com])
-    da = [np.linalg.norm(Ca[i] - Ca[j]) for i in range(len(com)) for j in range(i + 1, len(com))]; db = [np.linalg.norm(Cb[i] - Cb[j]) for i in range(len(com)) for j in range(i + 1, len(com))]
-    r = [b / a for a, b in zip(da, db) if a > 1e-6 * max(da)]
-    if not r: raise ValueError("las fotos comunes están tomadas desde el mismo sitio: no dan la escala")
-    s = float(np.median(r)); M = sum(np.asarray(poses_b[n][0]).T @ np.asarray(poses_a[n][0]) for n in com); U, _, Vt = np.linalg.svd(M); R = U @ np.diag([1, 1, np.linalg.det(U @ Vt)]) @ Vt
-    t = np.median(Cb - s * (Ca @ R.T), axis=0); res = np.linalg.norm(s * (Ca @ R.T) + t - Cb, axis=1); tam = max(np.ptp(Cb, axis=0).max(), 1e-9)
-    return dict(s=s, R=R, t=t, comunes=len(com), desajuste=float(np.median(res) / tam))
-
-
-def unir(trozos, desajuste_max=0.08):
-    """trozos: lista de dict(poses, puntos). Lleva todos los que se pueden al sistema del primero (el mayor), encadenando pasos por las
-    fotos comunes. Un trozo solo se une si sus cámaras comunes casan (desajuste pequeño): unir mal es peor que no unir. Devuelve
-    dict(puntos unidos, poses unidas, unidos=[índices], sueltos=[(índice, motivo)], pasos)."""
-    import numpy as np
-    T = {0: dict(s=1.0, R=np.eye(3), t=np.zeros(3))}; pasos = []; pend = set(range(1, len(trozos))); motivo = {}
-    poses = dict(trozos[0]["poses"]); avance = True
-    while pend and avance:
-        avance = False
-        for i in sorted(pend):
-            try: p = paso_entre(trozos[i]["poses"], poses)
-            except ValueError as e: motivo[i] = str(e); continue
-            if p["desajuste"] > desajuste_max: motivo[i] = f"sus {p['comunes']} fotos comunes no casan (se apartan un {100 * p['desajuste']:.0f} % del tamaño de la escena)"; continue
-            T[i] = p; pasos.append(dict(trozo=i, comunes=p["comunes"], desajuste=round(p["desajuste"], 3), escala=round(p["s"], 3))); pend.discard(i); avance = True
-            for n, (R, t) in trozos[i]["poses"].items():
-                if n not in poses: Rn = np.asarray(R) @ p["R"].T; C = p["s"] * (p["R"] @ (-np.asarray(R).T @ np.asarray(t))) + p["t"]; poses[n] = (Rn, -Rn @ C)
-    P = [np.asarray(trozos[0]["puntos"], float)] + [T[i]["s"] * (np.asarray(trozos[i]["puntos"], float) @ T[i]["R"].T) + T[i]["t"] for i in sorted(T) if i]
-    return dict(puntos=np.vstack(P), poses=poses, unidos=sorted(T), sueltos=[(i, motivo.get(i, "no comparte fotos con lo ya unido")) for i in sorted(pend)], pasos=pasos)
-
-
-def vertical_por_suelo(puntos, centros_de_camara, tolerancia=0.01, intentos=600, semilla=0):
-    """La vertical como la normal del plano más grande de la escena (el suelo, una plaza), con las cámaras por encima. Vale también cuando
-    las fotos están hechas desde un dron mirando hacia abajo, que es justo cuando «el arriba de la cámara» no sirve. tolerancia: fracción del
-    tamaño de la escena. Devuelve (vector unitario, fracción de puntos que están en ese plano)."""
-    import numpy as np
-    P = np.asarray(puntos, float); rng = np.random.default_rng(semilla); tam = np.linalg.norm(np.percentile(P, 95, 0) - np.percentile(P, 5, 0)); mejor = (0, None, None)
-    for _ in range(intentos):
-        a, b, c = P[rng.choice(len(P), 3, replace=False)]; n = np.cross(b - a, c - a); k = np.linalg.norm(n)
-        if k < 1e-12: continue
-        n /= k; d = np.abs((P - a) @ n); m = int((d < tolerancia * tam).sum())
-        if m > mejor[0]: mejor = (m, n, a)
-    m, n, a = mejor; dentro = np.abs((P - a) @ n) < tolerancia * tam; Q = P[dentro]; _, _, vt = np.linalg.svd(Q - Q.mean(0), full_matrices=False); n = vt[2]
-    if np.median((np.asarray(centros_de_camara, float) - Q.mean(0)) @ n) < 0: n = -n
-    return n, float(dentro.mean())
+Lo que sale no tiene escala ni vertical: eso lo pone forma.py con lo que el tablero sabe. Necesita `pip install pycolmap`.
+(Las funciones de la primera versión —una cámara por foto, recorte del fotograma, vertical por el plano mayor, unión por centros de
+cámara— se retiraron el 05/12/2026: la segunda y la tercera auditoría mostraron que daban resultados falsos sin avisar.)"""
+import pathlib, shutil
 
 
 # ---------- unir trozos por los puntos del espacio que ven en común (aunque no compartan ninguna foto) ----------
@@ -138,7 +24,8 @@ def paso_por_puntos(XA, XB, holgura=0.02, intentos=3000, minimo=12, semilla=0):
     """XA[i] y XB[i] son el MISMO punto del edificio medido en dos trozos (sale de casar las fotos de un trozo con las del otro).
     Muchos emparejamientos serán falsos: se buscan a suertes tríos de puntos y se queda el paso que más emparejamientos explica
     (a menos de `holgura` del tamaño del trozo B). Devuelve dict(s, R, t, buenos, de, fiable) con punto_en_B = s·R·punto_en_A + t;
-    `fiable` exige al menos `minimo` emparejamientos buenos y que estén repartidos por el espacio, no amontonados en un rincón."""
+    `fiable` exige al menos `minimo` emparejamientos buenos, repartidos por el espacio (no amontonados en un rincón) y que NO estén
+    todos en una línea: sobre una arista el giro alrededor de ella queda libre y el paso sale torcido sin que nada lo delate."""
     import numpy as np
     XA = np.asarray(XA, float); XB = np.asarray(XB, float); n = len(XA)
     if n < 3: return dict(buenos=0, de=n, fiable=False)
@@ -156,14 +43,16 @@ def paso_por_puntos(XA, XB, holgura=0.02, intentos=3000, minimo=12, semilla=0):
         s, R, t = _semejanza(XA[d], XB[d]); d = np.linalg.norm(s * XA @ R.T + t - XB, axis=1) < holgura * tam
         if d.sum() < 3: return dict(buenos=int(d.sum()), de=n, fiable=False)
     reparto = float(np.linalg.norm(np.percentile(XB[d], 90, 0) - np.percentile(XB[d], 10, 0)) / tam)
-    return dict(s=s, R=R, t=t, buenos=int(d.sum()), de=n, reparto=reparto, fiable=bool(d.sum() >= minimo and reparto > 0.15))
+    v = np.linalg.svd(XB[d] - XB[d].mean(0), compute_uv=False); anchura = float(v[1] / max(v[0], 1e-12))      # cuánto se abren los buenos fuera de una línea
+    return dict(s=s, R=R, t=t, buenos=int(d.sum()), de=n, reparto=reparto, anchura=anchura, fiable=bool(d.sum() >= minimo and reparto > 0.15 and anchura > 0.1))
 
 
 def puntos_comunes(base_de_datos, modelo_a, modelo_b):
     """Los puntos del espacio que dos reconstrucciones ven en común: pares de fotos (una de cada trozo) que se casaron al buscar
-    parecidos, y de cada pareja de marcas casadas, el punto del espacio que cada trozo le dio. Devuelve (XA, XB) emparejados."""
+    parecidos, y de cada pareja de marcas casadas, el punto del espacio que cada trozo le dio. Cada pareja de puntos cuenta una
+    sola vez, aunque la vean muchos pares de fotos. Devuelve (XA, XB) emparejados."""
     import numpy as np, pycolmap
-    db = pycolmap.Database.open(str(base_de_datos)); ids, geos = db.read_two_view_geometries(); XA, XB = [], []
+    db = pycolmap.Database.open(str(base_de_datos)); ids, geos = db.read_two_view_geometries(); vistos = {}
     ia = {i for i in modelo_a.reg_image_ids()}; ib = {i for i in modelo_b.reg_image_ids()}
     for pid, g in zip(ids, geos):
         i, j = pycolmap.pair_id_to_image_pair(pid); m = np.asarray(g.inlier_matches)
@@ -172,33 +61,39 @@ def puntos_comunes(base_de_datos, modelo_a, modelo_b):
         if not (i in ia and j in ib): continue
         pa, pb = modelo_a.images[i].points2D, modelo_b.images[j].points2D
         for u, v in m:
-            if pa[int(u)].has_point3D() and pb[int(v)].has_point3D(): XA.append(modelo_a.points3D[pa[int(u)].point3D_id].xyz); XB.append(modelo_b.points3D[pb[int(v)].point3D_id].xyz)
+            if pa[int(u)].has_point3D() and pb[int(v)].has_point3D(): vistos[(pa[int(u)].point3D_id, pb[int(v)].point3D_id)] = 1
+    db.close()
+    XA = [modelo_a.points3D[a].xyz for a, b in vistos]; XB = [modelo_b.points3D[b].xyz for a, b in vistos]
     return np.array(XA).reshape(-1, 3), np.array(XB).reshape(-1, 3)
 
 
 # ---------- cortar un vídeo en tomas: cada toma es una cámara que se mueve sin saltos; entre toma y toma hay un corte ----------
-def tomas(imagenes, salto=6.0, minimo=8, zona=None):
-    """imagenes: los fotogramas en orden (cualquier iterable de imágenes BGR). Un corte es un cambio brusco entre dos fotogramas
-    seguidos, muy por encima de lo que venía cambiando alrededor (`salto` veces la mediana de los vecinos). zona: (x0, y0, x1, y1)
-    donde mirar, para dejar fuera rótulos o botones fijos. Devuelve [(primero, último)] de cada toma de al menos `minimo`
-    fotogramas, y la fracción de fotogramas repetidos de cada una (un vídeo regrabado de una pantalla repite muchos)."""
+def tomas(imagenes, perdida_min=0.15, salto=3.0, minimo=8, zona=None):
+    """imagenes: los fotogramas en orden (cualquier iterable de imágenes BGR). Entre dos fotogramas seguidos de una misma toma el
+    parecido es alto (la cámara se ha movido un poco); en un corte cae de golpe, a veces a nada y a veces menos (dos tomas del
+    mismo edificio se parecen). Hay corte donde se pierde de golpe al menos `perdida_min` del parecido Y eso es `salto` veces más
+    que casi todo lo que se venía perdiendo alrededor (así una toma entera muy movida no se toma por una ristra de cortes, y un
+    corte vecino no tapa a otro). El parecido se mide con el brillo y el contraste de cada fotograma igualados,
+    así que un vídeo oscuro o lavado se corta igual que uno normal. zona: (x0, y0, x1, y1) donde mirar, para dejar fuera rótulos o
+    botones fijos. Devuelve la lista de tomas de al menos `minimo` fotogramas: dict(primero, ultimo, repetidos = fracción de
+    fotogramas repetidos; un vídeo regrabado de una pantalla repite muchos)."""
     import numpy as np, cv2
-    d = []; ant = None
+    d = []; ant = None                                                # d = 1 − parecido: 0 si son iguales, 1 si no tienen nada que ver
     for f in imagenes:
         if zona: f = f[zona[1]:zona[3], zona[0]:zona[2]]
-        g = cv2.resize(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (96, 96), interpolation=cv2.INTER_AREA).astype(float)
-        if ant is not None: d.append(float(np.abs(g - ant).mean()))
+        g = cv2.resize(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (96, 96), interpolation=cv2.INTER_AREA).astype(float); g = (g - g.mean()) / max(g.std(), 1e-6)
+        if ant is not None: d.append(1.0 - float((g * ant).mean()))
         ant = g
     d = np.array(d); n = len(d) + 1
-    cortes = [0] + [i + 1 for i in range(len(d)) if d[i] > 8 and d[i] > salto * max(np.median(np.r_[d[max(0, i - 8):i], d[i + 1:i + 9]]), 0.5)] + [n]
+    cortes = [0] + [i + 1 for i in range(len(d)) if d[i] > perdida_min and d[i] > salto * max(np.percentile(np.r_[d[max(0, i - 8):i], d[i + 1:i + 9]], 80), 1e-4)] + [n]
     out = []
     for a, b in zip(cortes[:-1], cortes[1:]):
-        if b - a >= minimo: out.append(dict(primero=a, ultimo=b - 1, repetidos=float((d[a:b - 1] < 0.15).mean()) if b - a > 1 else 0.0))
+        if b - a >= minimo: out.append(dict(primero=a, ultimo=b - 1, repetidos=float((d[a:b - 1] < 1e-5).mean()) if b - a > 1 else 0.0))
     return out
 
 
 def fotogramas_de(video):
-    """Los fotogramas de un archivo de vídeo, uno a uno, de pie si el vídeo está grabado en vertical."""
+    """Los fotogramas de un archivo de vídeo, uno a uno, tal como los entrega el archivo."""
     import cv2
     c = cv2.VideoCapture(video)
     while True:

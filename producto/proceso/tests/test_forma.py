@@ -56,12 +56,28 @@ def test_camaras_pegadas_no_miden(escena):
 
 def test_fusion_quita_lo_que_solo_ve_un_mapa(escena):
     cams, imgs = escena; P, C, O, r = forma.levantar(cams, imgs, conocidos())
-    assert r["mapas_buenos"] == 7 and 0 < r["puntos"] < r["brutos"] and len(P) > 100000
+    assert r["mapas_buenos"] == 7 and r["confirmacion"] == 2 and 0 < r["puntos"] < r["brutos"] and len(P) > 100000
     e = a_la_superficie(cerca(P)); assert np.median(e) < 0.015 and np.percentile(e, 95) < 0.06
+    k = conocidos(); mapas = [forma.profundidad(cams[i], cams[i + 1], imgs[i], imgs[i + 1], k) for i in range(5)]
+    mapas[2]["z"][150:200, 180:260] *= 1.08                          # un trozo de un mapa está mal (un 8 % más lejos) y ese mapa lo da por bueno
+    X, _ = forma._al_mundo(mapas[2], mapas[2]["ok"]); assert (a_la_superficie(X) > 0.25).mean() > 0.01
+    P2, _, _, _ = forma.fusionar(mapas); assert (a_la_superficie(P2) > 0.25).mean() < 0.0005      # ningún otro mapa lo confirma: no pasa
+
+def test_sin_dos_pares_de_fotos_distintos_no_hay_puntos(escena):
+    cams, imgs = escena; k = conocidos(); a = forma.profundidad(cams[0], cams[1], imgs[0], imgs[1], k); b = forma.profundidad(cams[1], cams[0], imgs[1], imgs[0], k)
+    P, _, _, r = forma.fusionar([a]); assert len(P) == 0 and "motivo" in r                                # un mapa solo no confirma nada
+    a["par"] = b["par"] = frozenset((0, 1)); P, _, _, r = forma.fusionar([a, b]); assert len(P) == 0 and r["confirmacion"] == 0      # un mapa y su gemelo (el mismo par de fotos) tampoco
+    c = forma.profundidad(cams[1], cams[2], imgs[1], imgs[2], k); c["par"] = frozenset((1, 2)); P, _, _, r = forma.fusionar([a, b, c])
+    assert len(P) > 1000 and r["confirmacion"] == 1 and np.median(a_la_superficie(cerca(P))) < 0.015
 
 def test_un_mapa_malo_se_aparta(escena):
-    cams, imgs = escena; k = conocidos(); mapas = [forma.profundidad(cams[i], cams[i + 1], imgs[i], imgs[i + 1], k) for i in range(4)]
-    malo = dict(mapas[0]); malo["z"] = malo["z"] * 1.2; malo["control"] = 0.2; P, C, O, r = forma.fusionar(mapas[1:] + [malo]); assert r["mapas_buenos"] == 3 and np.median(a_la_superficie(cerca(P))) < 0.015
+    """Una cámara mal colocada (un 8 % más lejos de su pareja de lo que se dice): su mapa no pasa el control frente a los puntos
+    conocidos, sin que nadie le ponga la nota a mano. Y un mapa sin puntos con que controlarlo tampoco cuenta como bueno."""
+    cams, imgs = escena; k = conocidos(); mapas = [forma.profundidad(cams[i], cams[i + 1], imgs[i], imgs[i + 1], k) for i in range(1, 4)]
+    cen = lambda c: -c["R"].T @ c["t"]; mal = dict(cams[1], t=-cams[1]["R"] @ (cen(cams[0]) + 1.08 * (cen(cams[1]) - cen(cams[0]))))
+    malo = forma.profundidad(cams[0], mal, imgs[0], imgs[1], k); assert malo["control"] > 0.015
+    P, C, O, r = forma.fusionar(mapas + [malo]); assert r["mapas_buenos"] == 3 and r["control_malo"] == 1 and np.median(a_la_superficie(cerca(P))) < 0.015
+    r = forma.fusionar(mapas[1:] + [dict(mapas[0], control=None)])[3]; assert r["sin_control"] == 1 and r["mapas_buenos"] == 2
 
 def test_malla_sobre_la_superficie(escena):
     cams, imgs = escena; P, C, O, r = forma.levantar(cams, imgs, conocidos()); V, T, col = forma.malla(P, C, O, detalle=7)
@@ -111,8 +127,13 @@ def test_corte_de_una_esfera():
     M = o3d.geometry.TriangleMesh.create_sphere(1.0, 40); V = np.asarray(M.vertices) + [0, 0, 1.0]; T = np.asarray(M.triangles)
     S = forma.corte(V, T, [0, 0, 1], [0, 0, 1.5]); r = np.linalg.norm(S.reshape(-1, 3)[:, :2], axis=1); assert len(S) > 50 and np.allclose(S[..., 2], 1.5) and abs(np.median(r) - np.sqrt(0.75)) < 0.01
     largo = np.linalg.norm(S[:, 0] - S[:, 1], axis=1).sum(); assert abs(largo - 2 * np.pi * np.sqrt(0.75)) < 0.05
+    lon = lambda S: np.linalg.norm(S[:, 0] - S[:, 1], axis=1).sum()
     S = forma.corte(V, T, [1, 0, 0], [0, 0, 0]); assert abs(np.linalg.norm(S.reshape(-1, 3) - [0, 0, 1.0], axis=1).mean() - 1) < 0.01
+    assert abs(lon(S) - 2 * np.pi) < 0.05                                # este plano pasa justo por vértices de la malla: ni huecos ni segmentos dobles
     assert len(forma.corte(V, T, [0, 0, 1], [0, 0, 5.0])) == 0
+    import trimesh
+    c = trimesh.creation.box(extents=[1, 1, 1]); assert abs(lon(forma.corte(np.asarray(c.vertices), np.asarray(c.faces), [0, 0, 1], [0, 0, 0.5])) - 4.0) < 1e-6      # el plano coincide con la cara de arriba
+    assert abs(lon(forma.corte(np.asarray(c.vertices), np.asarray(c.faces), [0, 0, 1], [0, 0, 0.0])) - 4.0) < 1e-6
 
 def test_terreno_en_cuesta_no_tuerce_la_vertical():
     """Cámaras que rodean media vuelta, niveladas; el terreno es una cuesta de 15°. La vertical la fijan las cámaras, no la cuesta."""
@@ -147,8 +168,9 @@ def _edificio(n=120000, seed=5):
 def test_casar_dos_vistas_desde_lados_opuestos():
     """Una nube ve el edificio desde el sur (le faltan las paredes norte) y la otra desde el norte, con otro tamaño, giro y posición."""
     E, cara = _edificio(); A = E[cara != 3]; g = np.radians(130); G = np.array([[np.cos(g), -np.sin(g), 0], [np.sin(g), np.cos(g), 0], [0, 0, 1]])
-    B = 2.3 * E[cara != 2] @ G.T + [40, -15, 0]; r = forma.casar(A, B); pasado = r["s"] * A @ r["R"].T + r["t"]; verdad = 2.3 * A @ G.T + [40, -15, 0]
-    assert r["fiable"] and abs(r["s"] - 2.3) < 0.05 and r["inclinacion"] < 2 and np.median(np.linalg.norm(pasado - verdad, axis=1)) < 0.03 * 2.3 * 7
+    E2, cara2 = _edificio(seed=9); E2 = E2 + np.random.default_rng(10).normal(0, 0.02, E2.shape)       # la otra nube no son los mismos puntos: otro muestreo de la superficie, y con ruido
+    B = 2.3 * E2[cara2 != 2] @ G.T + [40, -15, 0]; r = forma.casar(A, B); pasado = r["s"] * A @ r["R"].T + r["t"]; verdad = 2.3 * A @ G.T + [40, -15, 0]
+    assert r["fiable"] and abs(r["s"] - 2.3) < 0.05 and r["inclinacion"] < 3 and abs(r["R"][2, 2] - 1) < 1e-9 and np.median(np.linalg.norm(pasado - verdad, axis=1)) < 0.03 * 2.3 * 7
 
 def test_casar_avisa_si_no_hay_por_donde_distinguir():
     """Un cilindro (cualquier giro encaja), y dos trozos del edificio que solo comparten un tramo liso: en los dos casos hay que avisar."""
@@ -180,16 +202,26 @@ def test_crecer_por_pasos():
     r = forma.crecer([B, mala, A, suelta, C], levanta, enlaza, comprueba)
     assert r["dentro"][0] == "A" and set(r["dentro"]) == {"A", "B", "C", "mal colocada"} and "no se puede colocar" in r["apartadas"]["sin enlace"]
     assert any("mal colocada: entra tras recolocarla" in d for d in r["diario"])                 # estaba un 5 % grande: se recoloca contra lo ya levantado y entonces sí coincide
-    assert np.median(a_la_superficie(cerca(r["puntos"]))) < 0.015 and len(r["diario"]) >= 8
+    assert np.median(a_la_superficie(cerca(r["puntos"]))) < 0.015 and len(r["diario"]) >= 8 and r["contrastado"]
+    for i, n in enumerate(r["dentro"]): assert np.median(a_la_superficie(cerca(r["puntos"][r["origen"] == i]))) < 0.02, n        # cada toma por separado está en su sitio, no solo el conjunto
     esf = r["puntos"][(np.linalg.norm(r["puntos"] - [0, 0, 1.0], axis=1) < 1.1) & (r["puntos"][:, 2] > 0.3)]; assert esf[:, 1].max() > 0.85      # con B y C se ve más esfera que con A sola
 
 def test_crecer_para_si_el_nucleo_no_cuadra():
     A = _toma("A", 0, n=5); r = forma.crecer([A], lambda t, apoyo: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]), lambda t, n: None, lambda P, dentro: (False, "el alto no cuadra con el tablero"))
-    assert r["dentro"] == [] and "no cuadra" in r["diario"][-1]
+    assert r["dentro"] == [] and "no hay núcleo" in r["diario"][-1] and "no cuadra" in r["apartadas"]["A"] and not r["contrastado"]
+
+def test_si_la_toma_mayor_no_cuadra_el_nucleo_es_la_siguiente():
+    """La toma con más puntos está en otras medidas (2,5 veces mayor): sola no cuadra con lo que se sabe (la esfera mide 2 de
+    alto). El núcleo es la siguiente, y la mayor entra después, ya colocada."""
+    A = _toma("A", 0, n=5); B = _toma("B", 20, n=7, k=2.5)
+    def comprueba(P, dentro): h = float(np.percentile(P[np.linalg.norm(P[:, :2], axis=1) < 3 * 2.5, 2], 99.9)); return abs(h - 2.0) < 0.15, f"lo más alto está a {h:.2f}"
+    r = forma.crecer([A, B], lambda t, apoyo: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]), lambda t, n: t["al_mundo"], comprueba)
+    assert r["dentro"] == ["A", "B"] and any(d.startswith("B: no vale como núcleo") for d in r["diario"]) and r["contrastado"]
 
 def test_una_toma_en_otro_sitio_no_se_arregla_recolocando():
     A = _toma("A", 0, n=7); lejos = _toma("lejos", 20, k=1.3); lejos["al_mundo"] = dict(lejos["al_mundo"], t=lejos["al_mundo"]["t"] + np.array([1.5, 0.8, 0.4]))
     r = forma.crecer([A, lejos], lambda t, apoyo: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]), lambda t, n: t["al_mundo"]); assert r["dentro"] == ["A"] and "lejos" in r["apartadas"]
+    assert not r["contrastado"] and any("SIN CONTRASTAR" in d for d in r["diario"])           # sin medidas con que comprobar, se dice
 
 def test_una_toma_de_frente_entra_apoyada_en_el_nucleo():
     """La cámara avanza hacia el objeto: sola no da superficie; con las fotos del núcleo como pareja, sí."""
@@ -204,3 +236,61 @@ def test_cuerpos_y_distancia_entre_ellos():
     def torre(c, r, h, n): a = rng.random(n) * 2 * np.pi; return np.c_[c[0] + r * np.cos(a), c[1] + r * np.sin(a), rng.random(n) * h]
     P = np.vstack([suelo, torre((-4, 0), 1.5, 10, 30000), torre((5, 2), 1.0, 8, 15000), torre((0, -6), 0.5, 3, 5000)]); c = forma.cuerpos(P)
     assert len(c) == 2 and abs(np.hypot(c[0]["centro"][0] - c[1]["centro"][0], c[0]["centro"][1] - c[1]["centro"][1]) - np.hypot(9, 2)) < 0.3 and abs(c[0]["alto"] - 10) < 0.3
+
+
+# ---- lo que encontró la tercera auditoría: sitios donde se decía «fiable» sin serlo
+def _orbita(n=12, radio=20.0, alto=8.0, hacia=(0, 0, 3.0), balanceo=None):
+    """Cámaras que dan la vuelta entera, niveladas (o con el balanceo que se diga, en radianes, alrededor de su eje de mira)."""
+    cams = [camara((radio * np.cos(a), radio * np.sin(a), alto), hacia) for a in np.linspace(0, 2 * np.pi, n, endpoint=False)]
+    if balanceo is None: return cams
+    out = []
+    for c, b in zip(cams, balanceo):
+        Z = np.array([[np.cos(b), -np.sin(b), 0], [np.sin(b), np.cos(b), 0], [0, 0, 1]]); out.append(dict(c, R=Z @ c["R"], t=Z @ c["t"]))
+    return out
+
+def _bloque(rng, lado=10.0, alto=6.0, n=15000):
+    """Paredes y cubierta de un bloque cuadrado centrado en el origen."""
+    h = lado / 2; u = lambda: rng.random(n) * lado - h; z = lambda: rng.random(n) * alto
+    paredes = [np.c_[np.full(n, sx * h), u(), z()] for sx in (-1, 1)] + [np.c_[u(), np.full(n, sy * h), z()] for sy in (-1, 1)]
+    return np.vstack(paredes + [np.c_[rng.random((200000, 2)) * lado - h, np.full(200000, alto)]])
+
+def test_una_cubierta_grande_no_es_el_suelo():
+    """La cubierta plana ocupa mucho más que el poco suelo que se ve alrededor: el suelo es el plano más bajo, no el mayor."""
+    rng = np.random.default_rng(11); a = rng.random(15000) * 2 * np.pi; r = 7.2 + rng.random(15000) * 0.8; suelo = np.c_[r * np.cos(a), r * np.sin(a), np.zeros(15000)]
+    P, info = forma.de_pie(np.vstack([_bloque(rng), suelo]), _orbita())
+    assert info["fiable"] and "más bajo" in info["suelo"] and abs(np.percentile(P[:, 2], 99) - 6.0) < 0.1 and abs(forma.medir(P)["alto"] - 6.0) < 0.1
+
+def test_una_cuesta_suave_no_tuerce_la_vertical():
+    """Terreno inclinado 5°: es casi horizontal, pero la vertical sigue siendo la de las cámaras."""
+    rng = np.random.default_rng(12); xy = rng.random((300000, 2)) * 30 - 15; cuesta = np.c_[xy, xy[:, 0] * np.tan(np.radians(5))]
+    for grados in (3, 5):
+        cuesta = np.c_[xy, xy[:, 0] * np.tan(np.radians(grados))]; P, info = forma.de_pie(np.vstack([cuesta, _bloque(rng, 4, 8, 4000)]), _orbita())
+        assert info["fiable"] and np.degrees(np.arccos(info["R"][2, 2])) < 1.0, grados
+
+def test_camaras_sin_nivelar_no_dan_una_vertical_fiable():
+    rng = np.random.default_rng(13); suelo = np.c_[rng.random((200000, 2)) * 30 - 15, np.zeros(200000)]
+    P, info = forma.de_pie(np.vstack([suelo, _bloque(rng, 4, 8, 4000)]), _orbita(balanceo=rng.normal(0, np.radians(6), 12)))
+    assert not info["fiable"] and info["desnivel_camaras"] > 3.0
+    assert forma.de_pie(np.vstack([suelo, _bloque(rng, 4, 8, 4000)]), _orbita())[1]["desnivel_camaras"] < 0.5
+
+def test_una_fachada_de_frente_nunca_es_fiable():
+    """Cámaras que no giran, de frente a un muro: no se distingue de un suelo visto a plomo. Puede salir tumbada; lo que no puede es decir que es fiable."""
+    rng = np.random.default_rng(14); muro = np.c_[rng.random(200000) * 20 - 10, np.zeros(200000), rng.random(200000) * 8]
+    P, info = forma.de_pie(muro, [camara((x, -12.0, 3.0), hacia=(x, 0, 3.0)) for x in np.linspace(-3, 3, 6)]); assert P is None or not info["fiable"]
+
+def test_medir_no_depende_de_un_punto_suelto():
+    rng = np.random.default_rng(15); caja = np.c_[rng.random((60000, 2)) * [30, 10], rng.random(60000) * 5]; m0 = forma.medir(caja); m1 = forma.medir(np.vstack([caja, [[200.0, 0, 4.0]]]))
+    assert abs(m0["largo"] - 30) < 0.8 and abs(m0["ancho"] - 10) < 0.8 and abs(m1["largo"] - m0["largo"]) < 0.2
+    s = forma.sujeto(np.vstack([caja, [[2000.0, 0, 4.0]]]), [15, 5, 0]); assert s is not None and s[:-1].mean() > 0.9 and not s[-1]      # ni agranda la rejilla ni entra
+
+def test_coincide_aguanta_otra_exposicion():
+    """La misma superficie grabada más oscura, o más clara, sigue coincidiendo; y una toma mal colocada sigue sin coincidir.
+    Si la superficie es de un solo color no hay dibujo que comparar, y se dice."""
+    A = _toma("A", 0, n=7); B = _toma("B", 20); lev = lambda t: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]); PA, CA, _, _ = lev(A); PB, CB, _, _ = lev(B)
+    oscura = np.clip(CB * 0.6, 0, 255); clara = np.clip(CB.astype(float) * 0.8 + 50, 0, 255)
+    for c in (CB, oscura, clara): assert forma.coincide(PB, PA, colores_nuevos=c, colores_nucleo=CA)["dibujo"] > 0.5
+    assert forma.coincide(PB * 1.05, PA, colores_nuevos=oscura, colores_nucleo=CA)["dibujo"] < 0.5
+    liso = lambda P: np.full((len(P), 3), 128.0); k = forma.coincide(PB, PA, colores_nuevos=liso(PB), colores_nucleo=liso(PA)); assert k["dibujo"] is None and k["acuerdo"] > 0.6
+
+def test_camaras_en_paralelo_no_apuntan_a_ningun_sitio():
+    cams = [camara((x, -12.0, 3.0), hacia=(x, 0, 3.0)) for x in np.linspace(-3, 3, 6)]; assert forma.donde_miran(cams) is None and forma.sujeto(np.zeros((10, 3)), None) is None

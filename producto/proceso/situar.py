@@ -39,17 +39,23 @@ def _comun_izq(F, L):
     return np.linalg.norm(F[0] - L[1]) + np.linalg.norm(F[3] - L[2]) <= np.linalg.norm(F[1] - L[0]) + np.linalg.norm(F[2] - L[3])
 
 
-def esquinas_3d(c, izq):
-    """Las ocho esquinas señaladas (cara de frente y cara del costado) en coordenadas del tablero. c: x, W, y, D, z, zt de la referencia."""
+def esquinas_3d(c, izq, desde="delante"):
+    """Las ocho esquinas señaladas (cara ancha y cara del costado) en coordenadas del tablero. c: x, W, y, D, z, zt de la referencia.
+    Desde delante, la cara ancha es la de delante y lo que en la foto queda a la izquierda es lo de menor x. Desde detrás, la cara ancha
+    es la trasera y la foto la enseña al revés: lo que queda a la izquierda es lo de MAYOR x. Si no se distingue, la posición sale en espejo."""
     x0, x1, y0, y1, z0, z1 = c["x"], c["x"] + c["W"], c["y"], c["y"] + c["D"], c["z"], c["zt"]
-    F = [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)]
-    L = [(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)] if izq else [(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)]
+    if desde == "delante":
+        F = [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)]
+        L = [(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)] if izq else [(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)]
+    else:
+        F = [(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)]
+        L = [(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)] if izq else [(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)]
     return np.array(F + L, float)
 
 
-def camara(F, L, caja, f, centro):
+def camara(F, L, caja, f, centro, desde="delante"):
     """Dónde estaba la cámara, a partir de las dos caras señaladas y las medidas de la referencia. Devuelve (K, R, t, error de encaje en px)."""
-    obj = esquinas_3d(caja, _comun_izq(F, L)); img = np.array(list(F) + list(L), float); K = np.array([[f, 0, centro[0]], [0, f, centro[1]], [0, 0, 1.0]])
+    obj = esquinas_3d(caja, _comun_izq(F, L), desde); img = np.array(list(F) + list(L), float); K = np.array([[f, 0, centro[0]], [0, f, centro[1]], [0, 0, 1.0]])
     ok, rv, tv = cv2.solvePnP(obj, img, K, None, flags=cv2.SOLVEPNP_ITERATIVE)
     if not ok: raise ValueError("no se puede colocar la cámara con esas marcas")
     R = cv2.Rodrigues(rv)[0]; pr = (K @ (R @ obj.T + tv)).T; pr = pr[:, :2] / pr[:, 2:3]
@@ -72,10 +78,11 @@ def situar(sit, estado, tamano, f, centro, ruido_caras=0.7, ruido_punto=3.0, n=3
         v = V.get((p, k)); return v if v and v["min"] is not None and v["estado"] in ("acotada", "cerrada") else None
     ref = {k: sabido(A, k) for k in ("x", "W", "y", "D", "z", "zt")}; faltan = [k for k, v in ref.items() if v is None]
     if faltan: return dict(aceptado=False, motivo="el tablero no sabe todavía de la referencia: " + ", ".join(faltan)), []
-    if sit.get("mira_desde") != "delante":                          # una caja encaja igual vista desde delante que desde detrás, y desde detrás la posición sale en espejo
-        return dict(aceptado=False, motivo="hay que decir desde qué lado está tomada la foto. Desde detrás la referencia encaja igual de bien y la posición saldría en espejo; por ahora solo se mide en fotos tomadas desde delante"), []
+    desde = sit.get("mira_desde")
+    if desde not in ("delante", "detras"):                          # una caja encaja igual vista desde delante que desde detrás, y si se confunde la posición sale en espejo
+        return dict(aceptado=False, motivo="hay que decir desde qué lado está tomada la foto (delante o detrás): la referencia encaja igual de bien de las dos maneras, y si se confunde la posición sale en espejo"), []
     medio = lambda v: (v["min"] + v["max"]) / 2; caja0 = {k: medio(v) for k, v in ref.items()}; F0, L0 = np.asarray(sit["frente_px"], float), np.asarray(sit["lado_px"], float)
-    K, R, t, encaje = camara(F0, L0, caja0, f, centro)
+    K, R, t, encaje = camara(F0, L0, caja0, f, centro, desde)
     if encaje > encaje_max:
         return dict(aceptado=False, encaje_px=round(encaje, 1), motivo=f"las dos caras señaladas no encajan con las medidas que se tienen de la referencia (se apartan {encaje:.0f} px): o las marcas o esas medidas están mal"), []
     rng = np.random.default_rng(semilla); apoyo = sorted({m for v in ref.values() for m in v["mecanismos"]} - {"convenio"}); puntos, M = [], []
@@ -86,7 +93,7 @@ def situar(sit, estado, tamano, f, centro, ruido_caras=0.7, ruido_punto=3.0, n=3
         X0 = rayo_a_nivel(K, R, t, pt["px"], medio(niv)); S = []
         for _ in range(n):
             caja = {k: rng.uniform(v["min"], v["max"]) for k, v in ref.items()}
-            try: Kk, Rk, tk, e = camara(F0 + rng.normal(0, ruido_caras, F0.shape), L0 + rng.normal(0, ruido_caras, L0.shape), caja, f * (1 + rng.normal(0, 0.02)), centro)
+            try: Kk, Rk, tk, e = camara(F0 + rng.normal(0, ruido_caras, F0.shape), L0 + rng.normal(0, ruido_caras, L0.shape), caja, f * (1 + rng.normal(0, 0.02)), centro, desde)
             except ValueError: continue
             X = rayo_a_nivel(Kk, Rk, tk, np.asarray(pt["px"], float) + rng.normal(0, ruido_punto / 2, 2), rng.uniform(niv["min"], niv["max"]))
             if X is not None: S.append(X[:2])

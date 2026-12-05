@@ -55,11 +55,11 @@
        11.5
       ]
      ],
-     "trazo": "discontinua",
+     "trazo": "convenio",
      "depende_de": [
       "x"
      ],
-     "margen": 0.18
+     "margen": 0.0
     },
     {
      "pieza": "bloque_bajo",
@@ -79,7 +79,7 @@
       "x",
       "W"
      ],
-     "margen": 0.18
+     "margen": 0.02
     },
     {
      "pieza": "platillo",
@@ -350,11 +350,11 @@
        11.5
       ]
      ],
-     "trazo": "discontinua",
+     "trazo": "convenio",
      "depende_de": [
       "x"
      ],
-     "margen": 0.18
+     "margen": 0.0
     },
     {
      "pieza": "bloque_bajo",
@@ -374,7 +374,7 @@
       "x",
       "W"
      ],
-     "margen": 0.18
+     "margen": 0.02
     },
     {
      "pieza": "torre",

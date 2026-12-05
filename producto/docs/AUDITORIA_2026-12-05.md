@@ -5,7 +5,7 @@ casos. 18 hallazgos. Aquí, cada uno con lo que se ha hecho. «Arreglado» quier
 
 | N.º | Hallazgo | Tipo | Estado |
 |---|---|---|---|
-| 1 | Situar una pieza con una foto tomada desde detrás daba la posición en espejo, con encaje perfecto | Error | **Arreglado a medias**: ahora hay que declarar desde qué lado está tomada la foto y solo se mide desde delante; medir desde detrás está por hacer |
+| 1 | Situar una pieza con una foto tomada desde detrás daba la posición en espejo, con encaje perfecto | Error | **Arreglado**: hay que declarar desde qué lado está tomada la foto; se mide desde delante y desde detrás, y una prueba enseña que confundirlos da la posición en espejo |
 | 2 | Un dato podía cerrarse con dos mecanismos que no eran independientes (uno deducido de dos fuentes distintas; dos lecturas que cuelgan de la misma escala de un plano) | Error | **Arreglado** |
 | 3 | Un supuesto estrechaba una medida al cruzarse con ella; dos supuestos ganaban a una medida; en una contradicción ganaba la primera del archivo; coste exponencial | Error | **Arreglado**: lo firme primero, no se elige bando, sin combinatoria |
 | 4 | Dos lecturas gruesas que apenas se rozaban daban un dato «cerrado» de centímetros; la tolerancia de una posición dependía de lo lejos que estuviera del origen | Error | **Arreglado** |
@@ -13,7 +13,7 @@ casos. 18 hallazgos. Aquí, cada uno con lo que se ha hecho. «Arreglado» quier
 | 6 | Una proporción incumplida culpa a las medidas; un choque descarta todos los supuestos a la vez | Error | Pendiente |
 | 7 | Las peticiones volvían a pedir lo ya leído (identificadores de fuente distintos; datos deducidos; bordes declarados invisibles) | Error | **Arreglado en parte**: identificador único en las lecturas de volúmenes; lo demás, pendiente |
 | 8 | Una lectura no fiable metía su alto como medida firme; el «alto visible» se guarda como alto de la pieza | Error | **Arreglado** lo primero; lo segundo, pendiente |
-| 9 | El origen a lo ancho es implícito y distinto en cada plano; no se puede decir que un alzado es el trasero | Error | Pendiente. Es la otra mitad de por qué el tercer edificio no se cierra |
+| 9 | El origen a lo ancho es implícito y distinto en cada plano; no se puede decir que un alzado es el trasero | Error | **Arreglado en parte**: un plano declara desde dónde mira (un alzado trasero se lee al revés) y el origen es un convenio declarado, no una medida. Falta: que dos planos compartan origen |
 | 10 | No había un comando por proyecto; el orden era manual y circular | Deuda | **Arreglado**: `python -m proceso.proyecto casos/<x> [imágenes] [salida]`. Falta la huella de entradas en cada archivo derivado |
 | 11 | «¿Está en el mismo plano?» ignoraba lo que se sabe por un solo lado | Error | **Arreglado** |
 | 12 | Convenciones de ejes y de orden de esquinas implícitas y en parte contradictorias | Riesgo | Pendiente |

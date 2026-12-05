@@ -90,3 +90,23 @@ def test_la_fuente_se_calcula_por_lo_que_ensena_de_cada_eje_y_se_dice_por_que():
 def test_auditoria_sin_saber_desde_que_lado_esta_tomada_la_foto_no_se_situa_nada():
     s, c = _sit(DOS, [dict(pieza="pabellon", punto="pie_delante_izq", px=_px(DOS, (62.0, 30.0, 0.0)), nivel=dict(pieza="torre", variable="z"))]); s.pop("mira_desde")
     r, M = situar(s, _estado(), TAM, c["focal"], c["centro"]); assert not r["aceptado"] and "en espejo" in r["motivo"] and not M
+
+
+def test_auditoria_desde_detras_se_situa_bien_si_se_dice_y_en_espejo_si_se_dice_mal():
+    P = _cam((75, 87, 50), (20, 8, 10), f=900.0); c8 = lambda q: _px(P, q)                       # la cámara, detrás del edificio
+    Ftras = [c8((W, D, 0)), c8((0, D, 0)), c8((0, D, H)), c8((W, D, H))]; Lado = [c8((W, 0, 0)), c8((W, D, 0)), c8((W, D, H)), c8((W, 0, H))]      # cara trasera y costado x = W, como se ven
+    Fo, Lo = (Ftras, Lado) if Ftras[0][0] < Lado[0][0] else (Ftras, Lado)
+    s = dict(foto="f", mira_desde="detras", referencia="torre", frente_px=Ftras, lado_px=Lado, puntos=[dict(pieza="pabellon", punto="pie_delante_izq", px=c8((62.0, 30.0, 0.0)), nivel=dict(pieza="torre", variable="z"))])
+    cc = camara_de_caja(Ftras, Lado, TAM); r, _ = situar(s, _estado(), TAM, cc["focal"], cc["centro"], ruido_caras=0.01, ruido_punto=0.01, n=40)
+    assert r["aceptado"] and np.allclose(r["puntos"][0]["donde"], [62.0, 30.0], atol=0.3)
+    r2, _ = situar(dict(s, mira_desde="delante"), _estado(), TAM, cc["focal"], cc["centro"], ruido_caras=0.01, ruido_punto=0.01, n=40)
+    assert r2["aceptado"] and not np.allclose(r2["puntos"][0]["donde"], [62.0, 30.0], atol=5)   # por eso no se mide sin saberlo
+
+
+def test_auditoria_un_alzado_trasero_ensena_el_ancho_al_reves_y_el_origen_es_un_convenio():
+    from proceso.al_tablero import desde_plano
+    plano = dict(escala=dict(m_px=0.1, dispersion=0.01), cotas=[], niveles=[]); cajas = {"a": [100, 10, 500, 200], "b": [600, 10, 700, 200]}
+    de = lambda desde: {(m["pieza"], m["variable"]): m for m in desde_plano(dict(id="alz", mira_desde=desde, ejes=dict(h="X", v="Y"), piezas=cajas), plano)["medidas"]}
+    D, T = de("delante"), de("detras")
+    assert D[("a", "x")].get("convenio") and abs(D[("b", "x")]["valor"] - 50.0) < 1e-9                 # visto de frente: b empieza 50 m a la derecha de a
+    assert T[("b", "x")].get("convenio") and abs(T[("a", "x")]["valor"] - 20.0) < 1e-9                 # visto desde atrás: el origen lo pone b, y a empieza 20 m más allá

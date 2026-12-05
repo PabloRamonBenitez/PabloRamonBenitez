@@ -1,8 +1,8 @@
 {
  "formato": 1,
  "resumen": {
-  "acotada": 31,
-  "cerrada": 1,
+  "cerrada": 2,
+  "acotada": 30,
   "niebla": 2
  },
  "libres": {
@@ -18,19 +18,17 @@
    "pieza": "bloque_bajo",
    "variable": "x",
    "eje": "X",
-   "estado": "acotada",
-   "min": -0.177,
-   "max": 0.177,
+   "estado": "cerrada",
+   "min": 0.0,
+   "max": 0.0,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
-    "proyecto:plano@alzado_principal"
+    "convenio"
    ],
-   "fuentes": [
-    "alzado_principal"
-   ],
+   "fuentes": [],
    "medidas": [
-    "alzado_principal:bloque_bajo.x"
+    "origen:bloque_bajo.x"
    ],
    "discordantes": [],
    "deducida_de": [],
@@ -91,6 +89,7 @@
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
+    "convenio",
     "proyecto:plano@alzado_principal"
    ],
    "fuentes": [
@@ -100,7 +99,9 @@
     "alzado_principal:bloque_bajo.W"
    ],
    "discordantes": [],
-   "deducida_de": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Bloque bajo)"
+   ],
    "por_relacion_sin_comprobar": false,
    "de_otra_epoca": false
   },
@@ -181,11 +182,12 @@
    "variable": "xc",
    "eje": "X",
    "estado": "acotada",
-   "min": 82.763,
-   "max": 83.137,
+   "min": 82.94,
+   "max": 82.96,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
+    "convenio",
     "proyecto:plano@alzado_principal"
    ],
    "fuentes": [
@@ -1018,10 +1020,10 @@
     Infinity
    ],
    "despues": [
-    82.76306,
-    83.13694000000001
+    82.94,
+    82.96000000000001
    ],
-   "texto": "Bloque bajo, centro a lo ancho: sale 82.76–83.14 m por «centro a lo ancho = borde + mitad del tamaño (Bloque bajo)»"
+   "texto": "Bloque bajo, centro a lo ancho: sale 82.94–82.96 m por «centro a lo ancho = borde + mitad del tamaño (Bloque bajo)»"
   },
   {
    "pieza": "bloque_bajo",
@@ -1160,12 +1162,11 @@
    "pieza": "bloque_bajo",
    "eje": "X",
    "variables": [
-    "x",
     "W"
    ],
    "nivel": 1,
    "espera_a": null,
-   "texto": "Bloque bajo: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+   "texto": "Bloque bajo: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
    "prioridad": 3,

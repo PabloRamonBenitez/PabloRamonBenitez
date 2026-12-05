@@ -93,15 +93,15 @@
    "metodo": "cota_escrita"
   },
   {
-   "fuente": "alzado_principal",
-   "lector": "leer_plano",
-   "mecanismo": "proyecto:plano@alzado_principal",
-   "id": "alzado_principal:bloque_bajo.x",
+   "id": "origen:bloque_bajo.x",
    "pieza": "bloque_bajo",
    "variable": "x",
    "valor": 0.0,
-   "margen": 0.17694,
-   "metodo": "medido_a_escala"
+   "margen": 0.0,
+   "fuente": null,
+   "metodo": "origen_de_coordenadas",
+   "lector": "leer_plano",
+   "convenio": true
   },
   {
    "fuente": "alzado_principal",

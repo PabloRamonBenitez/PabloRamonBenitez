@@ -109,12 +109,17 @@ def desde_plano(pl, plano, tol_px=5):
     eh = pl.get("ejes", {}).get("h", "X"); ancho = {"X": "W", "Y": "D"}[eh]; pos = {"X": "x", "Y": "y"}[eh]
     mec = ("proyecto:" if pl.get("proyecto") else "") + f"plano@{pl['id']}"; base = dict(fuente=pl["id"], lector="leer_plano", mecanismo=mec)
     H = [c for c in plano["cotas"] if c["eje"] == "horizontal" and c["estado"] == "cuadra"]; fv, N = _vertical(plano)
-    x_ref = min(b[0] for b in pl["piezas"].values())
+    # Desde dónde mira el dibujo: un alzado trasero enseña el ancho al revés (lo que en el papel está a la izquierda es lo de mayor x).
+    # El origen lo fija una pieza de referencia (la declarada, o la primera por ese lado): su posición es un convenio, no una medida.
+    detras = pl.get("mira_desde") == "detras"; x_ref = (max(b[2] for b in pl["piezas"].values()) if detras else min(b[0] for b in pl["piezas"].values()))
+    ref = pl.get("referencia") or next(p for p, b in pl["piezas"].items() if (b[2] if detras else b[0]) == x_ref)
     for pid, (x0, y0, x1, y1) in pl["piezas"].items():
         c = next((c for c in H if abs(min(c["p0"][0], c["p1"][0]) - x0) <= tol_px and abs(max(c["p0"][0], c["p1"][0]) - x1) <= tol_px), None)
         if c: M.append(dict(base, id=f"{pl['id']}:{pid}.{ancho}", pieza=pid, variable=ancho, valor=c["valor_m"], margen=0.02, metodo="cota_escrita"))
         else: M.append(dict(base, id=f"{pl['id']}:{pid}.{ancho}", pieza=pid, variable=ancho, valor=(x1 - x0) * mpx, margen=(x1 - x0) * mpx * disp + 2 * mpx, metodo="medido_a_escala"))
-        M.append(dict(base, id=f"{pl['id']}:{pid}.{pos}", pieza=pid, variable=pos, valor=(x0 - x_ref) * mpx, margen=(x0 - x_ref) * mpx * disp + 2 * mpx, metodo="medido_a_escala"))
+        d = (x_ref - x1) if detras else (x0 - x_ref)
+        if pid == ref and d == 0: M.append(dict(id=f"origen:{pid}.{pos}", pieza=pid, variable=pos, valor=0.0, margen=0.0, fuente=None, metodo="origen_de_coordenadas", lector="leer_plano", convenio=True))
+        else: M.append(dict(base, id=f"{pl['id']}:{pid}.{pos}", pieza=pid, variable=pos, valor=d * mpx, margen=d * mpx * disp + 2 * mpx, metodo="medido_a_escala"))
         if pl.get("ejes", {}).get("v", "Z") != "Z": continue
         for var, y in (("zt", y0), ("z", y1)):
             if y is None: continue                                 # ese borde no se ve en el plano (lo tapa otra pieza)

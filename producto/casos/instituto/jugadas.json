@@ -85,7 +85,6 @@
    "eje": "X",
    "estado": "acotada",
    "falta": [
-    "x",
     "W"
    ],
    "lado": "de frente",
@@ -100,7 +99,7 @@
     "inst7"
    ],
    "como": "abatiendo la fachada de frente de Torre, si Bloque bajo está en su mismo plano (no se sabe)",
-   "texto": "Bloque bajo (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo la fachada de frente de Torre, si Bloque bajo está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
+   "texto": "Bloque bajo (ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo la fachada de frente de Torre, si Bloque bajo está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
   },
   {
    "tipo": "leer",

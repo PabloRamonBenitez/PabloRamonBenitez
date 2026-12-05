@@ -81,5 +81,7 @@ Encargo de Pablo: estudiar si los puntos se pueden encontrar comparando varias f
 
 | 19 | Auditoría independiente de código, documentación y datos (encargo de Pablo) | **Hecha; 8 de 18 hallazgos arreglados** | Detalle en `AUDITORIA_2026-12-05.md`. Lo grave era del tablero: se podía cerrar un dato con fuentes que no eran independientes, un supuesto podía estrechar una medida, y dos lecturas gruesas que se rozaban daban un dato fino. Arreglado, con 6 pruebas nuevas (189 en total). Consecuencia real: el primer edificio pasa de 19 datos cerrados a 10. También: un solo comando por proyecto, y situar ya no acepta una foto sin saber desde qué lado está tomada (desde detrás daba la posición en espejo sin avisar) |
 
+| 20 | Desde dónde mira cada fuente (primero de lo que quedaba de la auditoría) | **Hecho** | Situar una pieza funciona ya con fotos tomadas desde delante y desde detrás, siempre que se diga cuál; un plano declara si es el alzado de delante o el trasero, y el trasero se lee al revés; el origen a lo ancho es un convenio declarado. 2 pruebas nuevas, 191 en total. Los tres edificios dan lo mismo que antes. El tercer edificio sigue esperando saber desde qué lado está tomada la foto aérea de época |
+
 Lo siguiente: situar la torre en fondo y conseguir una segunda foto buena de ella; después, lo mismo con el volumen fundamental de los otros dos edificios.
 

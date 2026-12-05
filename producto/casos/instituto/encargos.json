@@ -15,7 +15,7 @@
    ],
    "ya_situada": [
     "a lo ancho: alzado principal",
-    "en alto: alzado principal, inst5.jpg"
+    "en alto: alzado principal, inst5"
    ],
    "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
    "no_sirven": [
@@ -26,7 +26,7 @@
     "el pie de su esquina de delante a la izquierda de Torre, o la esquina de su pie que se vea"
    ],
    "aviso": null,
-   "texto": "Torre: ya está situada a lo ancho: alzado principal; en alto: alzado principal, inst5.jpg. Falta situarla en fondo. La fuente que mejor lo da es la vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto. No sirve para esto: dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección. Hay que señalar en ella las dos caras de Bloque bajo y el pie de una esquina de Torre."
+   "texto": "Torre: ya está situada a lo ancho: alzado principal; en alto: alzado principal, inst5. Falta situarla en fondo. La fuente que mejor lo da es la vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto. No sirve para esto: dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección. Hay que señalar en ella las dos caras de Bloque bajo y el pie de una esquina de Torre."
   }
  ]
 }

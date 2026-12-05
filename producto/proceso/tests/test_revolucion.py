@@ -50,3 +50,36 @@ def test_en_un_proyecto_lo_senalado_entra_en_el_tablero_y_la_pasada_lo_propone(t
     json.dump(dict(lecturas=[dict(foto="foto_alta.jpg", tamano=list(TAM), referencia="fuste", marcas=_marcas(ALTA, 8.0, 10.0, 34.0), anillos=[dict(pieza="tambor", borde="arriba", izq=i, der=d)])]), open(tmp_path / "anillos.json", "w"))
     ejecutar(str(tmp_path)); V = {(v["pieza"], v["variable"]): v for v in json.load(open(tmp_path / "tablero_estado.json"))["variables"]}
     r, z = V[("tambor", "radio")], V[("tambor", "zt")]; assert r["estado"] == "acotada" and r["min"] <= 11.0 <= r["max"] and z["min"] <= 40.0 <= z["max"] and r["mecanismos"] == ["anillos@foto_alta:fuste"]
+
+
+def _plano(p, r, z): C = np.array([0.0, -abs(p[0]), p[1]]); return {c: _proyecta(p, TAM, punto_de_contorno(C, r, z, c))[0].tolist() for c in ("izq", "der", "cerca", "lejos")}
+
+
+def test_circulos_planos_una_plaza_conocida_da_la_altura_de_la_plataforma_que_tiene_encima():
+    from proceso.revolucion import ajustar_conjunto, medir_conjunto
+    DRON = [150.0, 90.0, -0.52, 0.01, 0.02, 1100.0]                 # desde lo alto: se ven enteros los dos círculos
+    A = [dict(radio=38.0, cota=0.0, marcas=_plano(DRON, 38.0, 0.0)), dict(radio=22.6, cota=None, marcas=_plano(DRON, 22.6, 1.4)), dict(radio=None, cota=None, marcas=_plano(DRON, 9.0, 6.0))]
+    R = ajustar_conjunto(A, TAM); assert R["error_px"] < 0.3 and abs(R["anillos"][1]["cota"] - 1.4) < 0.15 and abs(R["anillos"][2]["radio"] - 9.0) < 0.2 and abs(R["anillos"][2]["cota"] - 6.0) < 0.3
+    M = medir_conjunto(A, TAM, error_px=1.0, n=40, margenes=[dict(radio=0.05), dict(radio=0.3), {}]); c = M["anillos"][1]["cota"]
+    assert M["aceptado"] and c["min"] <= 1.4 <= c["max"] and c["max"] - c["min"] < 4                 # 1,4 m de escalón, visto desde lejos: sale, con el margen que toca
+
+
+def test_el_cilindro_es_el_mismo_caso_dos_anillos_del_mismo_radio():
+    from proceso.revolucion import ajustar_conjunto
+    m = _marcas(ALTA, 8.0, 10.0, 34.0); A = [dict(radio=8.0, cota=10.0, marcas=dict(izq=m["abajo_izq"], der=m["abajo_der"], cerca=m["abajo_cerca"])), dict(radio=8.0, cota=34.0, marcas=dict(izq=m["arriba_izq"], der=m["arriba_der"], cerca=m["arriba_cerca"])),
+                                                 dict(radio=None, cota=None, marcas=dict(zip(("izq", "der"), _ring(ALTA, 11.0, 40.0))))]
+    R = ajustar_conjunto(A, TAM); assert abs(R["anillos"][2]["radio"] - 11.0) < 0.3 and abs(R["anillos"][2]["cota"] - 40.0) < 0.5 and abs(R["camara"]["focal"] - 1300) < 60
+
+
+def test_en_un_proyecto_una_plaza_de_radio_conocido_da_la_altura_de_lo_que_tiene_encima(tmp_path):
+    import json
+    from proceso.proyecto import ejecutar, que_toca
+    rd = {"radio": {"eje": "XY"}}; P = [dict(id="plaza", nombre="Plaza", forma="cilindro", variables=rd), dict(id="plataforma", nombre="Plataforma", forma="cilindro", variables=rd)]
+    m = lambda p, k, v: dict(id=f"sat:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.05, fuente="satelite", metodo="medida")
+    json.dump(dict(formato=1, piezas=P, medidas_declaradas=[m("plaza", "radio", 38.0), m("plataforma", "radio", 22.6)], reglas=[]), open(tmp_path / "tablero_base.json", "w"))
+    json.dump(dict(formato=1, partes=["plaza", "plataforma"], imagenes=[dict(id="dron", es_el_edificio="si", vista="aerea_oblicua", partes=["plaza", "plataforma"])]), open(tmp_path / "fuentes.json", "w"))
+    ejecutar(str(tmp_path)); assert next(x for x in que_toca(str(tmp_path)) if x["pieza"] == "plataforma")["herramienta"] == "medir_anillos"
+    DRON = [150.0, 90.0, -0.52, 0.01, 0.02, 1100.0]
+    json.dump(dict(lecturas=[dict(foto="dron.jpg", tamano=list(TAM), error_al_senalar_px=1.0, conjunto=[dict(pieza="plaza", borde="arriba", cota_convenio=0.0, marcas=_plano(DRON, 38.0, 0.0)), dict(pieza="plataforma", borde="arriba", marcas=_plano(DRON, 22.6, 1.4))])]), open(tmp_path / "anillos.json", "w"))
+    ejecutar(str(tmp_path)); V = {(v["pieza"], v["variable"]): v for v in json.load(open(tmp_path / "tablero_estado.json"))["variables"]}; z = V[("plataforma", "zt")]
+    assert z["estado"] == "acotada" and z["min"] <= 1.4 <= z["max"]

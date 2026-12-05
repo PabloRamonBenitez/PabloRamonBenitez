@@ -74,7 +74,7 @@ def que_toca(carpeta):
     sin_clasificar = sum(1 for im in (F or {}).get("imagenes", []) if "sin revisar" in str(im.get("clasificada", "")) or (im.get("es_el_edificio") == "si" and not im.get("partes")))
     def redondas_ref(i, im):                                        # otra pieza redonda, de radio y cotas conocidos, que salga en la misma fuente
         ve = lambda q: any(q in parte.split("|") for parte in im.get("partes", []))
-        return next((q["id"] for q in piezas if q["id"] != i and "radio" in (q.get("variables") or {}) and all(ok(q["id"], k) for k in ("radio", "z", "zt")) and ve(q["id"])), None)
+        return next((q["id"] for q in piezas if q["id"] != i and "radio" in (q.get("variables") or {}) and ok(q["id"], "radio") and ve(q["id"])), None)          # basta su radio: la cota del suelo la puede declarar quien señala
     pasos = []
     if not F or not F.get("imagenes"): return [dict(pieza=None, falta="una lista de fuentes", texto="No hay lista de fuentes: lo primero es reunirlas.")]
     if sin_clasificar: pasos.append(dict(pieza=None, herramienta="clasificar", texto=f"Clasificar {sin_clasificar} fuentes (qué vista son y qué piezas enseñan): sin eso no se pueden elegir."))

@@ -9,7 +9,8 @@ import json, os, sys
 
 CON_LECTOR = {"tablero_base.json", "representacion.json", "cotas.json", "lecturas.json", "evidencias.json", "planos.json", "textos.json", "vistas_arriba.json", "vistas_arriba_lecturas.json",
               "abatimientos.json", "cajas.json", "cajas_lecturas.json", "situaciones.json", "situar_lecturas.json", "anillos.json", "anillos_lecturas.json", "fuentes.json", "seleccion.json", "edificio.json",
-              "tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "forma.json", "forma_lecturas.json"}
+              "tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "forma.json", "forma_lecturas.json", "diario.json"}
+RESPONDE_EN = {"situar": "situaciones.json", "abatir": "abatimientos.json", "leer_cajas": "cajas.json", "medir_anillos": "anillos.json"}     # dónde deja el agente lo que señala, por herramienta
 VISTA_DE_TIPO = {"satelite": "cenital", "ortofoto": "cenital", "plano": "dibujo", "dibujo": "dibujo", "maqueta": "maqueta", "foto": "suelo", "video": "recorrido"}
 
 
@@ -76,8 +77,33 @@ def que_toca(carpeta):
     V = {(v["pieza"], v["variable"]): v for v in E["variables"]}; ok = lambda p, k: V.get((p, k), {}).get("estado") in ("acotada", "cerrada")
     nivel = {p["id"]: n["nivel"] for n in E.get("niveles", []) for p in n["piezas"]}; espera = {p["id"]: p["espera_a"] for n in E.get("niveles", []) for p in n["piezas"]}
     piezas = sorted([p for p in T["piezas"] if not p.get("solo")], key=lambda p: nivel.get(p["id"], 1)); nombre = {p["id"]: p.get("nombre", p["id"]) for p in piezas}
+    from proceso.tablero import NOMBRE as NOMBRE_VAR
     cajas = [p["id"] for p in piezas if p.get("forma") in ("prisma", "caja")]; ref_lista = [a for a in cajas if all(ok(a, k) for k in ("x", "W", "y", "D", "z", "zt"))]
     sin_clasificar = sum(1 for im in (F or {}).get("imagenes", []) if "sin revisar" in str(im.get("clasificada", "")) or (im.get("es_el_edificio") == "si" and not im.get("partes")))
+    from proceso.jugadas import caras_listas, CARA_DICHA
+    from proceso.abatir import mismo_plano, CARAS
+    caras = caras_listas(E, T["piezas"]); formas = {p["id"]: p.get("forma") for p in T["piezas"]}; en_cara = {p["id"]: (p.get("dentro_de"), p.get("cara")) for p in T["piezas"] if p.get("dentro_de")}
+    EJE_DE = {"x": "X", "W": "X", "y": "Y", "D": "Y", "z": "Z", "H": "Z"}; LADO_PARA = {"frente": (None, "frente", "esquina"), "lado": (None, "costado", "esquina"), "cubierta": (None, "frente", "esquina", "costado", "detras")}
+    def para_abatir(i, faltan):
+        """La cara de otra pieza, con sus cuatro esquinas en el tablero, sobre la que se puede abatir para medir lo que falta de i, y la
+        foto (desde el suelo o aérea) que enseña las dos y ve esa cara. Antes las caras en cuyo plano se SABE que está i; antes las firmes."""
+        ejes = {EJE_DE[k] for k in faltan if k in EJE_DE}; mejores = []
+        for c in caras:
+            eh, ev, _ = CARAS[c["cara"]]
+            if c["pieza"] == i or not ejes & {eh, ev}: continue
+            r, _ = mismo_plano(E["variables"], c["pieza"], c["cara"], i, formas, en_cara)
+            if r == "no": continue
+            ve = lambda im, q: any(q in parte.split("|") for parte in im.get("partes", []))
+            fotos = [im for im in F["imagenes"] if im.get("es_el_edificio") == "si" and im.get("vista") in ("suelo", "aerea_oblicua") and ve(im, i) and ve(im, c["pieza"]) and im.get("lado") in LADO_PARA[c["cara"]]]
+            fotos.sort(key=lambda im: (not (E.get("epoca_del_proyecto") and str(im.get("epoca")) == str(E.get("epoca_del_proyecto"))), im.get("lado") is None))
+            if fotos: mejores.append(((r != "si", not c["firme"]), c, fotos[0], r))
+        return min(mejores, key=lambda x: x[0])[1:] if mejores else None
+    def abatir_paso(i, faltan, paso):
+        c, im, r = para_abatir(i, faltan)
+        mide = [k for k in faltan if EJE_DE.get(k) in CARAS[c["cara"]][:2]]
+        paso.update(herramienta="abatir", fuente=im["id"], referencia=c["pieza"], cara=c["cara"], mide=mide, en_el_plano=r,
+                    texto=f"{nombre[i]}: medir {' y '.join(NOMBRE_VAR.get(k, k) for k in mide)} abatiendo {CARA_DICHA[c['cara']]} de {nombre.get(c['pieza'], c['pieza'])}, que el tablero ya conoce, en la foto «{im['id']}» (hay que señalar sus cuatro esquinas y los bordes de {nombre[i]})"
+                          + (". Vale si está en el mismo plano que esa cara: no se sabe, así que lo medido saldrá como supuesto." if r != "si" else "."))
     def redondas_ref(i, im):                                        # otra pieza redonda, de radio y cotas conocidos, que salga en la misma fuente
         ve = lambda q: any(q in parte.split("|") for parte in im.get("partes", []))
         return next((q["id"] for q in piezas if q["id"] != i and "radio" in (q.get("variables") or {}) and ok(q["id"], "radio") and ve(q["id"])), None)          # basta su radio: la cota del suelo la puede declarar quien señala
@@ -103,10 +129,12 @@ def que_toca(carpeta):
             if not c: paso.update(falta="una fuente que enseñe esa pieza", texto=f"{nombre[i]}: falta saber cuánto mide y ninguna fuente la enseña: hay que buscarla.")
             elif im.get("acotado") or im.get("ejes"): paso.update(herramienta="leer_plano", fuente=im["id"], texto=f"{nombre[i]}: leer sus medidas en el dibujo «{im['id']}».")
             elif im.get("vista") == "cenital": paso.update(herramienta="vista_arriba", fuente=im["id"], texto=f"{nombre[i]}: medir su huella en la vista desde arriba «{im['id']}».")
+            elif para_abatir(i, tam) and para_abatir(i, tam)[2] == "si": abatir_paso(i, tam, paso)
             elif p.get("forma") in ("prisma", "caja") and (ok(i, "W") or ok(i, "H")): paso.update(herramienta="leer_cajas", fuente=im["id"], texto=f"{nombre[i]}: medir lo que falta en la foto «{im['id']}», señalando sus dos caras.")
             elif redonda and redondas_ref(i, im): paso.update(herramienta="medir_anillos", fuente=im["id"], referencia=redondas_ref(i, im), texto=f"{nombre[i]}: medir su radio y sus cotas por su contorno en «{im['id']}», tomando {nombre[redondas_ref(i, im)]} como referencia (hay que señalar el contorno de las dos).")
             elif redonda and sabe_radio and "H" in tam: paso.update(falta="una herramienta", fuente=im["id"], texto=f"{nombre[i]}: falta su alto. La mejor fuente es «{im['id']}», pero medir alturas en una foto solo está hecho para cajas o sobre una cara ya conocida.")
             elif redonda and sabe_radio: paso.update(herramienta=None, texto=f"{nombre[i]}: su radio ya se sabe; lo que falta sale de él.")
+            elif para_abatir(i, tam): abatir_paso(i, tam, paso)
             else:
                 causa = ("no se sabe ninguna medida suya de la que partir (ni ancho ni alto)" if p.get("forma") in ("prisma", "caja") else "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas")
                 paso.update(falta="una herramienta", fuente=im["id"], texto=f"{nombre[i]}: la mejor fuente es «{im['id']}», pero no hay herramienta para medirla ahí: {causa}. Haría falta un dibujo, una vista desde arriba, o partir de otra pieza de medida conocida."
@@ -116,16 +144,74 @@ def que_toca(carpeta):
             refs = [a for a in ref_lista if a != i]; c = mejor("XY" if set(pos) & {"x", "y"} else "Z", pos)
             if not c: paso.update(falta="una fuente que enseñe esa pieza", texto=f"{nombre[i]}: falta situarla y ninguna fuente la enseña.")
             elif c["im"].get("acotado") or c["im"].get("ejes") or c["im"].get("vista") == "cenital": paso.update(herramienta="vista_arriba" if c["im"].get("vista") == "cenital" else "leer_plano", fuente=c["fuente"], texto=f"{nombre[i]}: situarla leyendo «{c['fuente']}».")
+            elif para_abatir(i, pos): abatir_paso(i, pos, paso)
             elif refs: paso.update(herramienta="situar", fuente=c["fuente"], referencia=refs[0], texto=f"{nombre[i]}: situarla respecto a {nombre[refs[0]]} en la foto «{c['fuente']}».")
             else: paso.update(falta="una pieza de referencia", texto=f"{nombre[i]}: falta situarla, y para hacerlo en una foto hace falta antes una pieza en forma de caja con posición y medidas conocidas. No hay ninguna todavía.")
         pasos.append(paso)
     return pasos
 
 
+def encargos(carpeta, T, E, F):
+    """Todo lo que el algoritmo le pide al agente, en una lista: situar una pieza (proceso/situar.py), y de la pasada, abatir una cara,
+    medir un volumen en esquina o un cuerpo redondo por su contorno. Cada encargo dice en qué foto, qué señalar y en qué archivo del
+    proyecto se deja la respuesta (`responde_en`), que es el que el comando del proyecto lee en la vuelta siguiente."""
+    from proceso import situar
+    out = [dict(e, herramienta="situar", responde_en=RESPONDE_EN["situar"]) for e in situar.encargos(T, E, F)]
+    nombre = {p["id"]: p.get("nombre", p["id"]) for p in T["piezas"]}
+    from proceso.jugadas import CARA_DICHA
+    for q in que_toca(carpeta):
+        h = q.get("herramienta")
+        if h not in ("abatir", "leer_cajas", "medir_anillos"): continue
+        e = dict(id=f"{h}:{q['pieza']}" + (f":{q['referencia']}" if q.get("referencia") else ""), herramienta=h, pieza=q["pieza"], foto=q.get("fuente"), referencia=q.get("referencia"), texto=q["texto"], responde_en=RESPONDE_EN[h])
+        if h == "abatir":
+            e.update(cara=q["cara"], mide=q["mide"], marcar=[f"las cuatro esquinas de {CARA_DICHA[q['cara']]} de {nombre.get(q['referencia'], q['referencia'])}, en este orden: abajo a la izquierda, abajo a la derecha, arriba a la derecha, arriba a la izquierda",
+                                                        f"de {nombre[q['pieza']]}: sus bordes izquierdo y derecho y, si se ven, el de abajo y el de arriba (si no se ven los bordes, su centro)"],
+                     respuesta=dict(foto=q.get("fuente"), pieza=q["referencia"], cara_del_tablero=q["cara"], referencia_px="[[x, y] × 4, en ese orden]", marcas=f"[{{pieza: {q['pieza']}, que: izquierda | derecha | abajo | arriba | centro, px: [x, y]}}]"))
+        out.append(e)
+    return out
+
+
+def diario(carpeta, antes, E, T):
+    """El diario del buscaminas: qué ha cambiado en esta pasada respecto a la anterior, en frases (qué dato pasa a saberse o a cerrarse,
+    qué contradicción aparece o se resuelve, qué medidas nuevas han entrado y de qué lector). Se añade a `diario.json`; si no ha cambiado
+    nada y la última vuelta tampoco cambió nada, solo se actualiza su fecha."""
+    import datetime
+    from proceso.tablero import NOMBRE as NV
+    D = _lee(carpeta, "diario.json") or dict(formato=1, vueltas=[]); frases = []
+    viejo = {(v["pieza"], v["variable"]): v for v in ((antes or {}).get("estado") or {}).get("variables", [])}; nombre = {p["id"]: p.get("nombre", p["id"]) for p in T["piezas"]}
+    ancho = lambda v: (v["max"] - v["min"]) if v and v.get("min") is not None else None; por = {}
+    for v in E["variables"]:
+        if v["variable"] in ("xc", "yc") and v["pieza"] in nombre and v["estado"] == "niebla": continue
+        k = (v["pieza"], v["variable"]); a = viejo.get(k); que = NV.get(v["variable"], v["variable"])
+        if a is None and viejo: por.setdefault(v["pieza"], []).append(f"aparece {que} ({v['estado']})")
+        elif a and a["estado"] != v["estado"]: por.setdefault(v["pieza"], []).append(f"{que}: de {a['estado']} a {v['estado']}" + (f" ({v['min']:.2f}–{v['max']:.2f} m)" if v.get("min") is not None else ""))
+        elif a and ancho(a) and ancho(v) is not None and ancho(v) < 0.75 * ancho(a): por.setdefault(v["pieza"], []).append(f"{que} se estrecha de {ancho(a):.2f} a {ancho(v):.2f} m")
+    for p, cs in por.items(): frases.append(f"{nombre.get(p, p)}: " + "; ".join(cs) + ".")
+    clave = lambda m: (m.get("tipo"), m.get("pieza"), m.get("variable"), json.dumps(m.get("variables")), m.get("regla"))      # una contradicción es la misma aunque cambie cómo se cuenta
+    mv = {clave(m): m["texto"] for m in ((antes or {}).get("estado") or {}).get("minas", [])}; mn = {clave(m): m["texto"] for m in E.get("minas", [])}
+    frases += [f"Nueva contradicción: {mn[k]}" for k in sorted(set(mn) - set(mv), key=str)] + [f"Ya no se contradicen: {mv[k]}" for k in sorted(set(mv) - set(mn), key=str)]
+    ids = {m.get("id") for m in ((antes or {}).get("tablero") or {}).get("medidas", [])}; nuevas = {}
+    for m in T["medidas"]:
+        if m.get("id") not in ids: nuevas[m.get("lector") or m.get("metodo") or "?"] = nuevas.get(m.get("lector") or m.get("metodo") or "?", 0) + 1
+    if antes and antes.get("tablero") and nuevas: frases.append("Medidas nuevas: " + ", ".join(f"{n} de {l}" for l, n in sorted(nuevas.items())) + ".")
+    fa, fn = ((antes or {}).get("forma") or {}).get("contraste", {}).get("estado"), (_lee(carpeta, "forma_lecturas.json") or {}).get("contraste", {}).get("estado")
+    if fn and fa != fn: frases.append(f"La forma levantada con vídeo pasa a: {fn.replace('_', ' ')}.")
+    resumen = f"{', '.join(f'{n} {k}' for k, n in sorted(E['resumen'].items()))}; {len(E.get('minas', []))} contradicciones"
+    if not antes or not antes.get("estado"): frases = [f"Primera pasada: {resumen}."]
+    elif not D.get("vueltas"): frases = [f"Empieza el diario: {resumen}."] + frases
+    ahora = datetime.datetime.now().isoformat(timespec="seconds"); V = D.setdefault("vueltas", [])
+    if not frases:
+        if V and V[-1].get("frases") == ["Nada nuevo: el tablero sigue igual."]: V[-1]["fecha"] = ahora
+        else: V.append(dict(fecha=ahora, disparador="proyecto", frases=["Nada nuevo: el tablero sigue igual."]))
+    else: V.append(dict(fecha=ahora, disparador="proyecto", frases=frases))
+    D["vueltas"] = V[-60:]; json.dump(D, open(os.path.join(carpeta, "diario.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1); return V[-1]
+
+
 def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=None, videos=()):
     """forma_trabajo: carpeta de trabajo de la forma (fuera del repositorio). Con vídeos, o con fotos ya preparadas y sin nube, se
     levanta la forma (lo caro); con la nube, se mide. Haya o no carpeta de trabajo, lo medido se contrasta en cada vuelta con el tablero."""
     unificar_fuentes(carpeta)
+    antes_de_empezar = dict(estado=_lee(carpeta, "tablero_estado.json"), tablero=_lee(carpeta, "tablero.json"), forma=_lee(carpeta, "forma_lecturas.json"))
     from proceso import al_tablero, leer_cajas, situar, jugadas, planos_tablero, revolucion, levantar_forma
     from proceso.tablero import resolver
     if forma_trabajo:
@@ -144,6 +230,8 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=N
         revolucion.leer_proyecto(carpeta)
         levantar_forma.al_dia(carpeta)                              # lo medido en la forma, contrastado con el tablero de esta vuelta
     P = planos_tablero.dibujables(T, E); escribe("planos_tablero.json", P)
+    escribe("encargos.json", dict(formato=1, encargos=encargos(carpeta, T, E, lee("fuentes.json"))))
+    diario(carpeta, antes_de_empezar, E, T)
     ed = lee("edificio.json") or {}; FL = lee("forma_lecturas.json"); J = jugadas.peticiones(T, E, lee("fuentes.json"), nombres=[ed["nombre"]] if ed.get("nombre") else []) + jugadas.de_la_forma(FL)
     from proceso.entre_fotos import orden_de_puntos
     escribe("jugadas.json", dict(formato=1, resumen=jugadas.resumen(J), caras_para_abatir=jugadas.caras_listas(E, T["piezas"]), peticiones=J, en_espera=jugadas.en_espera(E), orden_de_puntos=orden_de_puntos(E),

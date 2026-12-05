@@ -167,3 +167,21 @@ def test_detecta_el_recorte_y_corrige_la_medida():
     bien = lado_por_charnela(esq, tam, 60.0, ruido_px=0.3, verticales=vert)
     assert "recortada" in bien["recorte"] and "corregido" in bien["recorte"] and abs(bien["valor_m"] - 14.0) < 0.05 and bien["min"] <= 14.0 <= bien["max"]
     esq, vert = _caja_vista(); ok = lado_por_charnela(esq, TAM, 60.0, ruido_px=0.3, verticales=vert); assert ok["recorte"] == "la foto no está recortada" and abs(ok["valor_m"] - 14.0) < 0.05
+
+
+def test_una_pieza_declarada_en_la_cara_esta_en_su_plano_y_el_centro_se_mide():
+    """Una ventana declarada EN la fachada del bloque está en su plano por definición: lo abatido no sale como supuesto. Con solo su
+    centro señalado sale dónde está su centro. Y un margen de más en las esquinas de abajo ensancha lo medido."""
+    M = []
+    for var, val in dict(x=0, W=60, y=0, z=0, zt=8).items(): M += [_m("bloque", var, val, "plano", "cota_escrita"), _m("bloque", var, val, "satelite", "escala_de_teselas")]
+    P = [dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="portal", nombre="Portal", forma="prisma", nivel=3, dentro_de="bloque", cara="frente")]
+    T = dict(formato=1, piezas=P, medidas=M, reglas=[]); E = resolver(T).informe(); en_cara = {"portal": ("bloque", "frente")}
+    marcas = [dict(pieza="portal", que=q, px=_px([pt])[0].tolist()) for q, pt in (("izquierda", [40, 1.5]), ("derecha", [44, 1.5]), ("abajo", [42, 0]), ("arriba", [42, 3]))]
+    sin, _ = medidas_para_el_tablero(E, "foto_7", "bloque", "frente", _px(REF_M).tolist(), marcas); assert all(m.get("supuesto") for m in sin)               # sin saber que está en la cara: supuesto
+    con, _ = medidas_para_el_tablero(E, "foto_7", "bloque", "frente", _px(REF_M).tolist(), marcas, en_cara=en_cara); v = {m["variable"]: m for m in con}
+    assert not any(m.get("supuesto") for m in con) and v["x"]["min"] <= 40 <= v["x"]["max"] and v["W"]["min"] <= 4 <= v["W"]["max"] and v["zt"]["min"] <= 3 <= v["zt"]["max"]
+    c, _ = medidas_para_el_tablero(E, "foto_7", "bloque", "frente", _px(REF_M).tolist(), [dict(pieza="portal", que="centro", px=_px([[42, 1.5]])[0].tolist())], en_cara=en_cara)
+    assert [m["variable"] for m in c] == ["xc"] and c[0]["min"] <= 42 <= c[0]["max"]
+    ancho = lambda ms: next(m["max"] - m["min"] for m in ms if m["variable"] == "zt")
+    mas, _ = medidas_para_el_tablero(E, "foto_7", "bloque", "frente", _px(REF_M).tolist(), marcas, en_cara=en_cara, margen_extra_m=[[0, 1.5], [0, 1.5], [0, 0], [0, 0]])
+    assert ancho(mas) > 1.5 * ancho(con)

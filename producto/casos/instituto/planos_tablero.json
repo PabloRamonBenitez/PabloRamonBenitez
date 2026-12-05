@@ -294,6 +294,24 @@
      "falta": [
       "posición en fondo"
      ]
+    },
+    {
+     "pieza": "entrada",
+     "nombre": "Entrada principal",
+     "falta": [
+      "posición en fondo",
+      "fondo"
+     ]
+    },
+    {
+     "pieza": "banda_entre_plantas",
+     "nombre": "Banda entre plantas",
+     "falta": [
+      "posición a lo ancho",
+      "ancho",
+      "posición en fondo",
+      "fondo"
+     ]
     }
    ]
   },
@@ -660,7 +678,24 @@
      "margen": 0.36
     }
    ],
-   "no_se_puede": []
+   "no_se_puede": [
+    {
+     "pieza": "entrada",
+     "nombre": "Entrada principal",
+     "falta": [
+      "cota de la base",
+      "cota superior"
+     ]
+    },
+    {
+     "pieza": "banda_entre_plantas",
+     "nombre": "Banda entre plantas",
+     "falta": [
+      "posición a lo ancho",
+      "ancho"
+     ]
+    }
+   ]
   },
   "seccion": {
    "tramos": [
@@ -954,6 +989,24 @@
      "nombre": "Torre",
      "falta": [
       "posición en fondo"
+     ]
+    },
+    {
+     "pieza": "entrada",
+     "nombre": "Entrada principal",
+     "falta": [
+      "posición en fondo",
+      "fondo",
+      "cota de la base",
+      "cota superior"
+     ]
+    },
+    {
+     "pieza": "banda_entre_plantas",
+     "nombre": "Banda entre plantas",
+     "falta": [
+      "posición en fondo",
+      "fondo"
      ]
     }
    ]

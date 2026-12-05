@@ -20,6 +20,22 @@
    "dentro_de": "bloque_bajo"
   },
   {
+   "id": "entrada",
+   "nombre": "Entrada principal",
+   "forma": "prisma",
+   "nivel": 3,
+   "dentro_de": "bloque_bajo",
+   "cara": "frente"
+  },
+  {
+   "id": "banda_entre_plantas",
+   "nombre": "Banda entre plantas",
+   "forma": "prisma",
+   "nivel": 3,
+   "dentro_de": "bloque_bajo",
+   "cara": "frente"
+  },
+  {
    "id": "alzado_principal_bloque_bajo_tramo1",
    "nombre": "Tramo 1 de bloque bajo",
    "solo": [
@@ -80,6 +96,54 @@
    "metodo": "origen_de_coordenadas",
    "lector": "convenio",
    "convenio": true
+  },
+  {
+   "id": "alzado_principal:entrada.x:a_escala",
+   "pieza": "entrada",
+   "variable": "x",
+   "valor": 34.3,
+   "margen": 0.3,
+   "fuente": "alzado_principal",
+   "metodo": "medido_a_escala",
+   "lector": "lectura",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
+  },
+  {
+   "id": "alzado_principal:entrada.W:a_escala",
+   "pieza": "entrada",
+   "variable": "W",
+   "valor": 11.1,
+   "margen": 0.6,
+   "fuente": "alzado_principal",
+   "metodo": "medido_a_escala",
+   "lector": "lectura",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
+  },
+  {
+   "id": "alzado_principal:banda_entre_plantas.z:a_escala",
+   "pieza": "banda_entre_plantas",
+   "variable": "z",
+   "valor": 6.4,
+   "margen": 0.3,
+   "fuente": "alzado_principal",
+   "metodo": "medido_a_escala",
+   "lector": "lectura",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
+  },
+  {
+   "id": "alzado_principal:banda_entre_plantas.zt:a_escala",
+   "pieza": "banda_entre_plantas",
+   "variable": "zt",
+   "valor": 7.8,
+   "margen": 0.3,
+   "fuente": "alzado_principal",
+   "metodo": "medido_a_escala",
+   "lector": "lectura",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
   },
   {
    "fuente": "alzado_principal",
@@ -416,6 +480,51 @@
    ],
    "epoca": "1971",
    "supuesto": false
+  },
+  {
+   "fuente": "aerea_bn_aportada_por_pablo",
+   "metodo": "abatimiento_con_puntos_conocidos",
+   "lector": "abatir",
+   "mecanismo": "abatimiento@aerea_bn_aportada_por_pablo:bloque_bajo.frente",
+   "apoyada_en": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "id": "aerea_bn_aportada_por_pablo:entrada.xc",
+   "pieza": "entrada",
+   "variable": "xc",
+   "min": 33.62517651778556,
+   "max": 51.93582687324365,
+   "valor": 42.7805016955146
+  },
+  {
+   "fuente": "aerea_bn_aportada_por_pablo",
+   "metodo": "abatimiento_con_puntos_conocidos",
+   "lector": "abatir",
+   "mecanismo": "abatimiento@aerea_bn_aportada_por_pablo:bloque_bajo.frente",
+   "apoyada_en": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "id": "aerea_bn_aportada_por_pablo:banda_entre_plantas.z",
+   "pieza": "banda_entre_plantas",
+   "variable": "z",
+   "min": 3.502728441241766,
+   "max": 6.06670902446772,
+   "valor": 4.784718732854743
+  },
+  {
+   "fuente": "aerea_bn_aportada_por_pablo",
+   "metodo": "abatimiento_con_puntos_conocidos",
+   "lector": "abatir",
+   "mecanismo": "abatimiento@aerea_bn_aportada_por_pablo:bloque_bajo.frente",
+   "apoyada_en": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "id": "aerea_bn_aportada_por_pablo:banda_entre_plantas.zt",
+   "pieza": "banda_entre_plantas",
+   "variable": "zt",
+   "min": 5.384253339477601,
+   "max": 7.692434165561083,
+   "valor": 6.538343752519342
   }
  ],
  "reglas": [
@@ -591,5 +700,8 @@
  "hechos_que_no_entran": [
   "bloque bajo y torre son paralelas: en esta capa todas las piezas van alineadas con los ejes: no añade nada"
  ],
- "epoca": "1971"
+ "epoca": "1971",
+ "notas_de_abatimiento": [
+  "aerea_bn_aportada_por_pablo: cara abatida con un error de ajuste de 0.00 m"
+ ]
 }

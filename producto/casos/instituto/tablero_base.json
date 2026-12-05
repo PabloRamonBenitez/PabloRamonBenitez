@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "nota": "Piezas declaradas leyendo las fuentes (04/12/2026). Sin reglas entre ellas: ninguna está comprobada todavía. Los nombres de las piezas son los mismos que en fuentes.json: un solo vocabulario por proyecto. El fondo se mide desde el plano de la fachada de la calle (convenio). Época del proyecto: el edificio tal como se entregó en 1971. Niveles (05/12/2026): el bloque bajo se toma como volumen fundamental (es el que ata la calle y sobre el que se sitúan los otros dos); la torre y la sala son volúmenes secundarios.",
+ "nota": "Piezas declaradas leyendo las fuentes (04/12/2026). Sin reglas entre ellas: ninguna está comprobada todavía. Los nombres de las piezas son los mismos que en fuentes.json: un solo vocabulario por proyecto. El fondo se mide desde el plano de la fachada de la calle (convenio). Época del proyecto: el edificio tal como se entregó en 1971. Niveles (05/12/2026): el bloque bajo se toma como volumen fundamental (es el que ata la calle y sobre el que se sitúan los otros dos); la torre y la sala son volúmenes secundarios. Huecos y salientes (05/12/2026): la entrada principal y la banda entre plantas, en la fachada de la calle del bloque bajo; sus medidas del alzado son las que se leyeron al comprobar el abatimiento de la foto aérea.",
  "piezas": [
   {
    "id": "bloque_bajo",
@@ -19,6 +19,22 @@
    "nombre": "Sala en forma de disco",
    "forma": "revolucion",
    "dentro_de": "bloque_bajo"
+  },
+  {
+   "id": "entrada",
+   "nombre": "Entrada principal",
+   "forma": "prisma",
+   "nivel": 3,
+   "dentro_de": "bloque_bajo",
+   "cara": "frente"
+  },
+  {
+   "id": "banda_entre_plantas",
+   "nombre": "Banda entre plantas",
+   "forma": "prisma",
+   "nivel": 3,
+   "dentro_de": "bloque_bajo",
+   "cara": "frente"
   }
  ],
  "reglas": [],
@@ -33,6 +49,54 @@
    "metodo": "origen_de_coordenadas",
    "lector": "convenio",
    "convenio": true
+  },
+  {
+   "id": "alzado_principal:entrada.x:a_escala",
+   "pieza": "entrada",
+   "variable": "x",
+   "valor": 34.3,
+   "margen": 0.3,
+   "fuente": "alzado_principal",
+   "metodo": "medido_a_escala",
+   "lector": "lectura",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
+  },
+  {
+   "id": "alzado_principal:entrada.W:a_escala",
+   "pieza": "entrada",
+   "variable": "W",
+   "valor": 11.1,
+   "margen": 0.6,
+   "fuente": "alzado_principal",
+   "metodo": "medido_a_escala",
+   "lector": "lectura",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
+  },
+  {
+   "id": "alzado_principal:banda_entre_plantas.z:a_escala",
+   "pieza": "banda_entre_plantas",
+   "variable": "z",
+   "valor": 6.4,
+   "margen": 0.3,
+   "fuente": "alzado_principal",
+   "metodo": "medido_a_escala",
+   "lector": "lectura",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
+  },
+  {
+   "id": "alzado_principal:banda_entre_plantas.zt:a_escala",
+   "pieza": "banda_entre_plantas",
+   "variable": "zt",
+   "valor": 7.8,
+   "margen": 0.3,
+   "fuente": "alzado_principal",
+   "metodo": "medido_a_escala",
+   "lector": "lectura",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
   }
  ],
  "epoca": "1971"

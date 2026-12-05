@@ -1,9 +1,11 @@
 {
  "formato": 1,
  "partes": [
-  "torre",
+  "banda_entre_plantas",
+  "bloque_bajo",
+  "entrada",
   "platillo",
-  "bloque_bajo"
+  "torre"
  ],
  "lector": "lectura visual de Claude, 04/12/2026",
  "imagenes": [
@@ -350,9 +352,11 @@
    ],
    "epoca": "1971",
    "partes": [
-    "torre",
+    "banda_entre_plantas",
+    "bloque_bajo",
+    "entrada",
     "platillo",
-    "bloque_bajo"
+    "torre"
    ],
    "hechos": [
     {
@@ -425,6 +429,79 @@
    ],
    "hechos": [],
    "nota": "desde el aparcamiento de atrás"
+  },
+  {
+   "id": "aerea_bn_aportada_por_pablo",
+   "autor": "aportada por Pablo",
+   "fuente": "aportada",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "frente",
+   "partes": [
+    "bloque_bajo",
+    "torre",
+    "platillo",
+    "entrada",
+    "banda_entre_plantas"
+   ],
+   "hechos": [],
+   "nota": "foto aérea en blanco y negro aportada por Pablo el 04/12/2026 (1550 × 962 px); sin fecha. La foto no está en el repositorio.",
+   "clasificada": "por Claude, 04/12/2026"
+  },
+  {
+   "id": "satelite_bing",
+   "autor": "Bing (mosaico de satélite)",
+   "fuente": "bing",
+   "url": null,
+   "año": null,
+   "epoca": "hoy",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "partes": [
+    "platillo",
+    "bloque_bajo",
+    "torre"
+   ],
+   "hechos": [],
+   "nota": "vista desde arriba de hoy, leída con proceso/vista_arriba.py (vistas_arriba_lecturas.json): el círculo del disco",
+   "clasificada": "por Claude, 05/12/2026"
+  },
+  {
+   "id": "huella_osm",
+   "autor": "OpenStreetMap (huella del edificio)",
+   "fuente": "openstreetmap",
+   "url": null,
+   "año": null,
+   "epoca": "hoy",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "partes": [
+    "bloque_bajo",
+    "torre",
+    "platillo"
+   ],
+   "hechos": [],
+   "nota": "huella del mapa de hoy, trazada sobre la vista de Bing (vistas_arriba.json: depende_de bing); del bloque bajo solo quedan dos tramos",
+   "clasificada": "por Claude, 05/12/2026"
+  },
+  {
+   "id": "hypeandhyper_2021",
+   "autor": "Dániel Kovács",
+   "fuente": "hypeandhyper.com",
+   "url": "https://hypeandhyper.com/soc-mod-part-2-the-institute-of-information-kyiv/",
+   "año": 2021,
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [],
+   "nota": "texto (textos.json): número de plantas de la torre y fecha de entrega; no es una imagen",
+   "clasificada": "por Claude, 05/12/2026"
   }
  ]
 }

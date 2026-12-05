@@ -1,14 +1,12 @@
 {
  "formato": 1,
- "nota": "Puntos señalados por Claude sobre la foto (04/12/2026), con un error estimado de ±3 píxeles. La foto no se guarda en el repositorio.",
+ "nota": "Puntos señalados por Claude sobre la foto (04/12/2026), con un error estimado de ±3 píxeles; la foto no se guarda en el repositorio. Pasado el 05/12/2026 al formato que lee el tablero: las esquinas de la cara las da el propio tablero (bloque bajo: x, ancho, base y coronación), en el orden abajo izquierda, abajo derecha, arriba derecha, arriba izquierda. Las dos esquinas de abajo se señalaron donde la fachada toca la calle, que tiene pendiente: llevan ±1,5 m de más en alto (margen_extra_m); y las cuatro, ±0,2 m de más a lo ancho, por lo que cuesta ver el canto. De los cuatro puntos de entonces entran tres: el centro de la entrada y los dos bordes de la banda entre plantas. El cuarto («suelo delante de la entrada») no es el pie de ninguna pieza: solo servía para comprobar la referencia, y cuadraba con el nivel 0 del alzado.",
  "abatimientos": [
   {
    "foto": "aerea_bn_aportada_por_pablo",
    "origen": "foto aérea en blanco y negro aportada por Pablo el 04/12/2026 (1550 × 962 px)",
-   "cara": "fachada principal del bloque bajo",
    "pieza": "bloque_bajo",
-   "error_al_senalar_px": 3.0,
-   "nota_referencia": "Esquinas de la fachada: arriba, la línea de coronación (11,50 m en el alzado); abajo, el encuentro con el suelo en cada extremo, que no está a cota 0 segura porque la calle tiene pendiente: se le da ±1,5 m. Columnas: a lo ancho, altura, margen a lo ancho, margen en altura.",
+   "cara_del_tablero": "frente",
    "referencia_px": [
     [
      214,
@@ -27,87 +25,51 @@
      725
     ]
    ],
-   "referencia_m": [
+   "margen_extra_m": [
     [
-     0,
-     0,
      0.2,
      1.5
     ],
     [
-     165.9,
-     0,
      0.2,
      1.5
     ],
     [
-     165.9,
-     11.5,
      0.2,
-     0.05
+     0.0
     ],
     [
-     0,
-     11.5,
      0.2,
-     0.05
+     0.0
     ]
    ],
-   "puntos": [
+   "error_al_senalar_px": 3.0,
+   "marcas": [
     {
-     "nombre": "Puerta de entrada (centro)",
+     "pieza": "entrada",
+     "que": "centro",
      "px": [
       555,
       737
-     ],
-     "mide": "a_lo_ancho",
-     "comparar": {
-      "de": "el alzado (puertas dibujadas entre 34,3 y 45,4 m)",
-      "min": 34.3,
-      "max": 45.4
-     }
+     ]
     },
     {
-     "nombre": "Borde de arriba de la banda entre plantas",
+     "pieza": "banda_entre_plantas",
+     "que": "arriba",
      "px": [
       540,
       709
-     ],
-     "mide": "altura",
-     "comparar": {
-      "de": "el alzado, medido a escala",
-      "min": 7.5,
-      "max": 8.1
-     }
+     ]
     },
     {
-     "nombre": "Borde de abajo de la banda entre plantas",
+     "pieza": "banda_entre_plantas",
+     "que": "abajo",
      "px": [
       540,
       722
-     ],
-     "mide": "altura",
-     "comparar": {
-      "de": "el alzado, medido a escala",
-      "min": 6.1,
-      "max": 6.7
-     }
-    },
-    {
-     "nombre": "Suelo delante de la entrada",
-     "px": [
-      545,
-      748
-     ],
-     "mide": "altura",
-     "comparar": {
-      "de": "el alzado (nivel 0,000)",
-      "min": -0.3,
-      "max": 0.3
-     }
+     ]
     }
-   ],
-   "nota_fuera_del_plano": "La torre (retirada) y el disco (vuela por delante) no están en el plano de la fachada: no se miden aquí."
+   ]
   }
  ]
 }

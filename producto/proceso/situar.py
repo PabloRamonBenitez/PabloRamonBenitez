@@ -159,8 +159,7 @@ def encargos(tablero, estado, fuentes):
 
 def leer_proyecto(carpeta, dir_imagenes=None):
     lee = lambda nm: json.load(open(os.path.join(carpeta, nm), encoding="utf-8")) if os.path.exists(os.path.join(carpeta, nm)) else None
-    T, E = lee("tablero.json"), lee("tablero_estado.json"); enc = encargos(T, E, lee("fuentes.json"))
-    json.dump(dict(formato=1, encargos=enc), open(os.path.join(carpeta, "encargos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    T, E = lee("tablero.json"), lee("tablero_estado.json"); enc = encargos(T, E, lee("fuentes.json"))   # los encargos los reúne y los escribe el comando del proyecto (proceso/proyecto.encargos)
     S = (lee("situaciones.json") or {}).get("situaciones", []); L, M, movidos = [], [], []
     if S and dir_imagenes:
         from proceso.abatir import ajustar_a_bordes, medir_caja_con_lineas, camara_de_caja

@@ -13,7 +13,9 @@
    "ya_situada": [],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Columna: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más."
+   "texto": "Columna: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
+   "herramienta": "situar",
+   "responde_en": "situaciones.json"
   },
   {
    "id": "situar:cuello",
@@ -29,7 +31,9 @@
    ],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Cuello: ya está situada en alto: F09, F14, F70. Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más."
+   "texto": "Cuello: ya está situada en alto: F09, F14, F70. Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
+   "herramienta": "situar",
+   "responde_en": "situaciones.json"
   },
   {
    "id": "situar:barril",
@@ -45,7 +49,9 @@
    ],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Barril: ya está situada en alto: F09, F14+F18. Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más."
+   "texto": "Barril: ya está situada en alto: F09, F14+F18. Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
+   "herramienta": "situar",
+   "responde_en": "situaciones.json"
   },
   {
    "id": "situar:tambor",
@@ -59,7 +65,9 @@
    "ya_situada": [],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Tambor: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más."
+   "texto": "Tambor: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
+   "herramienta": "situar",
+   "responde_en": "situaciones.json"
   },
   {
    "id": "situar:banda",
@@ -73,7 +81,9 @@
    "ya_situada": [],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Banda acristalada: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más."
+   "texto": "Banda acristalada: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
+   "herramienta": "situar",
+   "responde_en": "situaciones.json"
   },
   {
    "id": "situar:visera",
@@ -87,7 +97,9 @@
    "ya_situada": [],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Visera: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más."
+   "texto": "Visera: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
+   "herramienta": "situar",
+   "responde_en": "situaciones.json"
   },
   {
    "id": "situar:remate",
@@ -101,7 +113,54 @@
    "ya_situada": [],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Remate: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más."
+   "texto": "Remate: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más.",
+   "herramienta": "situar",
+   "responde_en": "situaciones.json"
+  },
+  {
+   "id": "medir_anillos:columna:cuello",
+   "herramienta": "medir_anillos",
+   "pieza": "columna",
+   "foto": "F09",
+   "referencia": "cuello",
+   "texto": "Columna: medir su radio y sus cotas por su contorno en «F09», tomando Cuello como referencia (hay que señalar el contorno de las dos).",
+   "responde_en": "anillos.json"
+  },
+  {
+   "id": "medir_anillos:tambor:columna",
+   "herramienta": "medir_anillos",
+   "pieza": "tambor",
+   "foto": "F09",
+   "referencia": "columna",
+   "texto": "Tambor: medir su radio y sus cotas por su contorno en «F09», tomando Columna como referencia (hay que señalar el contorno de las dos).",
+   "responde_en": "anillos.json"
+  },
+  {
+   "id": "medir_anillos:banda:columna",
+   "herramienta": "medir_anillos",
+   "pieza": "banda",
+   "foto": "F09",
+   "referencia": "columna",
+   "texto": "Banda acristalada: medir su radio y sus cotas por su contorno en «F09», tomando Columna como referencia (hay que señalar el contorno de las dos).",
+   "responde_en": "anillos.json"
+  },
+  {
+   "id": "medir_anillos:visera:columna",
+   "herramienta": "medir_anillos",
+   "pieza": "visera",
+   "foto": "F09",
+   "referencia": "columna",
+   "texto": "Visera: medir su radio y sus cotas por su contorno en «F09», tomando Columna como referencia (hay que señalar el contorno de las dos).",
+   "responde_en": "anillos.json"
+  },
+  {
+   "id": "medir_anillos:remate:columna",
+   "herramienta": "medir_anillos",
+   "pieza": "remate",
+   "foto": "F09",
+   "referencia": "columna",
+   "texto": "Remate: medir su radio y sus cotas por su contorno en «F09», tomando Columna como referencia (hay que señalar el contorno de las dos).",
+   "responde_en": "anillos.json"
   }
  ]
 }

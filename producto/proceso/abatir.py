@@ -37,10 +37,13 @@ def esquinas_de_cara(variables, pieza, cara):
 PLANO_DE = {"frente": "y", "lado": "x", "cubierta": "zt"}        # la coordenada que sitúa el plano de cada cara
 
 
-def mismo_plano(variables, pieza_ref, cara, pieza, formas=None):
+def mismo_plano(variables, pieza_ref, cara, pieza, formas=None, en_cara=None):
     """¿La cara `cara` de `pieza` está en el mismo plano que la de `pieza_ref`? Devuelve ("si" | "no" | "no_se_sabe", distancia en metros o None).
-    Un cuerpo sin caras planas (redondo) nunca está «en el plano»: su contorno aparente no pertenece a él."""
+    Un cuerpo sin caras planas (redondo) nunca está «en el plano»: su contorno aparente no pertenece a él. Una pieza declarada EN esa
+    cara (en_cara: {pieza: (dentro de qué pieza, en qué cara)}; un hueco, una ventana, una banda de una fachada) está en el plano por
+    definición."""
     if formas and formas.get(pieza) not in (None, "prisma", "caja"): return "no", None
+    if en_cara and tuple(en_cara.get(pieza) or ()) == (pieza_ref, cara): return "si", 0.0
     k = PLANO_DE[cara]; V = {(v["pieza"], v["variable"]): v for v in variables}; a, b = V.get((pieza_ref, k)), V.get((pieza, k))
     if a and b and a["min"] is not None and b["min"] is None:        # de la otra pieza solo se sabe un límite: puede bastar para saber que NO está en el plano
         if (b.get("al_menos") is not None and b["al_menos"] > a["max"] + 0.3) or (b.get("como_mucho") is not None and b["como_mucho"] < a["min"] - 0.3): return "no", None
@@ -79,21 +82,26 @@ def medir_en_cara(ref_px, ref_m, puntos_px, ref_margen_m=None, ruido_px=1.0, n=3
     return dict(puntos=centro.tolist(), min=lo.tolist(), max=hi.tolist(), error_de_ajuste_m=err)
 
 
-def medidas_para_el_tablero(estado, foto, pieza_ref, cara, ref_px, marcas, ruido_px=1.0, formas=None):
-    """Abate la cara `cara` de `pieza_ref` (esquinas conocidas por el tablero, señaladas en la foto en `ref_px`) y devuelve medidas nuevas
-    para el tablero. `marcas`: [{pieza, que: "izquierda"|"derecha"|"abajo"|"arriba", px: [x, y]}] — bordes de otras piezas que están en ese
-    mismo plano. Con izquierda y derecha de una pieza salen su posición y su ancho; con abajo y arriba, su base y su coronación.
+def medidas_para_el_tablero(estado, foto, pieza_ref, cara, ref_px, marcas, ruido_px=1.0, formas=None, en_cara=None, margen_extra_m=None):
+    """Abate la cara `cara` de `pieza_ref` (esquinas conocidas por el tablero, señaladas en la foto en `ref_px` en este orden: abajo
+    izquierda, abajo derecha, arriba derecha, arriba izquierda) y devuelve medidas nuevas para el tablero. `marcas`: [{pieza, que, px}]
+    con `que` = "izquierda" | "derecha" | "abajo" | "arriba" | "centro": bordes (o el centro, a lo ancho) de otras piezas que están en ese
+    mismo plano. Con izquierda y derecha salen su posición y su ancho; con el centro, solo dónde está su centro; con abajo y arriba, su base
+    y su coronación. margen_extra_m: por esquina, [a lo ancho, en alto] que se suma al margen que da el tablero, cuando quien señaló sabe
+    que esa esquina no se ve bien (p. ej. el pie de una fachada en una calle en cuesta).
     Antes de medir se comprueba con el tablero si cada pieza marcada está en ese plano: si se sabe que NO, sus marcas se descartan; si no
-    se sabe, sus medidas salen como supuesto («vale si está en el mismo plano»), que no cierra y se descarta solo si choca con otra medida."""
+    se sabe, sus medidas salen como supuesto («vale si está en el mismo plano»), que no cierra y se descarta solo si choca con otra medida.
+    Una pieza declarada en esa cara (en_cara) está en el plano."""
     E = esquinas_de_cara(estado["variables"], pieza_ref, cara)
     if E is None: return [], f"la cara «{cara}» de «{pieza_ref}» aún no tiene sus cuatro esquinas en el tablero"
-    plano = {p: mismo_plano(estado["variables"], pieza_ref, cara, p, formas) for p in {m["pieza"] for m in marcas}}
+    if margen_extra_m: E = dict(E, margenes=(np.asarray(E["margenes"], float) + np.asarray(margen_extra_m, float)).tolist())
+    plano = {p: mismo_plano(estado["variables"], pieza_ref, cara, p, formas, en_cara) for p in {m["pieza"] for m in marcas}}
     fuera = sorted(p for p, (r, _) in plano.items() if r == "no"); marcas = [m for m in marcas if plano[m["pieza"]][0] != "no"]
     aviso = (f"; no se miden {', '.join(fuera)}: no están en ese plano" if fuera else "")
     if not marcas: return [], "ninguna de las piezas marcadas está en el plano de esa cara" + aviso
     R = medir_en_cara(ref_px, E["puntos"], [m["px"] for m in marcas], E["margenes"], ruido_px); eh, ev = E["ejes"]; por = {}
     for m, lo, hi in zip(marcas, R["min"], R["max"]):
-        k = 0 if m["que"] in ("izquierda", "derecha") else 1; por.setdefault(m["pieza"], {})[m["que"]] = (lo[k], hi[k])
+        k = 0 if m["que"] in ("izquierda", "derecha", "centro") else 1; por.setdefault(m["pieza"], {})[m["que"]] = (lo[k], hi[k])
     # lo que sale de abatir una cara se apoya en las medidas que dieron las esquinas de esa cara: junto a ellas no cuenta como fuente aparte
     apoyo = sorted({x for v in estado["variables"] if v["pieza"] == pieza_ref and v["variable"] in CARAS[cara][2] for x in v.get("mecanismos", [])} - {"convenio"})
     mec = f"abatimiento@{foto}:{pieza_ref}.{cara}"; base = dict(fuente=foto, metodo="abatimiento_con_puntos_conocidos", lector="abatir", mecanismo=mec, apoyada_en=apoyo); M = []
@@ -103,6 +111,7 @@ def medidas_para_el_tablero(estado, foto, pieza_ref, cara, ref_px, marcas, ruido
         M.append(m)
     for pieza, b in por.items():
         (pos, tam) = VAR_POS[eh]
+        if "centro" in b: med(pieza, {"x": "xc", "y": "yc"}[pos], *b["centro"])
         if "izquierda" in b: med(pieza, pos, *b["izquierda"])
         if "izquierda" in b and "derecha" in b: med(pieza, tam, b["derecha"][0] - b["izquierda"][1], b["derecha"][1] - b["izquierda"][0])
         if ev == "Z":
@@ -177,32 +186,9 @@ def abatir_curva(ref_px, ref_m, curva_px, ref_margen_m=None, ruido_px=1.0, n=120
 
 
 # ---------- abatimientos guardados de un proyecto ----------
-def ejecutar(carpeta):
-    """Lee `<proyecto>/abatimientos.json` (qué cara se abate en qué foto, con qué puntos señalados) y devuelve lo medido, con su margen y,
-    si se da un valor de otra fuente con el que comparar, si cuadran. Las fotos no hacen falta: bastan los píxeles señalados."""
-    import json, os
-    A = json.load(open(os.path.join(carpeta, "abatimientos.json"), encoding="utf-8")); out = []
-    for a in A["abatimientos"]:
-        ref_m = [r[:2] for r in a["referencia_m"]]; gm = [r[2:4] if len(r) >= 4 else [0, 0] for r in a["referencia_m"]]
-        R = medir_en_cara(a["referencia_px"], ref_m, [p["px"] for p in a["puntos"]], gm, ruido_px=a.get("error_al_senalar_px", 2.0)); filas = []
-        for p, c, lo, hi in zip(a["puntos"], R["puntos"], R["min"], R["max"]):
-            k = 0 if p["mide"] == "a_lo_ancho" else 1; f = dict(nombre=p["nombre"], mide=p["mide"], valor_m=round(c[k], 2), min=round(lo[k], 2), max=round(hi[k], 2))
-            if "comparar" in p:
-                q = p["comparar"]; f.update(otra_fuente=q["de"], otra_min=q["min"], otra_max=q["max"], cuadra=bool(lo[k] <= q["max"] and hi[k] >= q["min"]))
-            filas.append(f)
-        out.append(dict(foto=a["foto"], cara=a["cara"], medidas=filas))
-    return out
-
-
-if __name__ == "__main__":
-    import json, os, sys
-    R = ejecutar(sys.argv[1]); json.dump(dict(formato=1, resultados=R), open(os.path.join(sys.argv[1], "abatimientos_resultado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    for r in R:
-        print(f"Foto «{r['foto']}», cara abatida: {r['cara']}")
-        for f in r["medidas"]:
-            t = f"  {f['nombre']}: {f['valor_m']:.1f} m (entre {f['min']:.1f} y {f['max']:.1f})"
-            if "cuadra" in f: t += f" — {f['otra_fuente']} dice {f['otra_min']:.1f}–{f['otra_max']:.1f}: " + ("cuadra" if f["cuadra"] else "NO cuadra")
-            print(t)
+# La primera versión (esquinas de la cara escritas a mano y un informe aparte, `abatimientos_resultado.json`) se retiró el 05/12/2026:
+# lo abatido entra ahora en el tablero por al_tablero.construir, con las esquinas que el propio tablero conoce, y allí se contrasta
+# con todo lo demás (si choca con otra fuente, sale como contradicción).
 
 
 # ---------- de una cara a la contigua por la arista común (la charnela) ----------

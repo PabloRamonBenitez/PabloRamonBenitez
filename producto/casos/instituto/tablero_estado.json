@@ -2,15 +2,19 @@
  "formato": 1,
  "resumen": {
   "cerrada": 2,
-  "acotada": 30,
-  "niebla": 2
+  "acotada": 36,
+  "niebla": 14
  },
  "libres": {
   "niebla": {
-   "Y": 1
+   "Y": 5,
+   "Z": 3,
+   "X": 2
   },
   "atadas_por_regla": {
-   "Y": 1
+   "Y": 1,
+   "Z": 2,
+   "X": 2
   }
  },
  "variables": [
@@ -637,6 +641,367 @@
    "de_otra_epoca": true
   },
   {
+   "pieza": "entrada",
+   "variable": "x",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 34.0,
+   "max": 34.6,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:entrada.x:a_escala"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": 0.618,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "Entrada principal está dentro de Bloque bajo"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 10.5,
+   "max": 11.7,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:entrada.W:a_escala"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": 11.55,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "Entrada principal está dentro de Bloque bajo"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 39.25,
+   "max": 40.45,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "abatimiento@aerea_bn_aportada_por_pablo:bloque_bajo.frente",
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "aerea_bn_aportada_por_pablo",
+    "alzado_principal"
+   ],
+   "medidas": [
+    "aerea_bn_aportada_por_pablo:entrada.xc"
+   ],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Entrada principal)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "x",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": 0.0,
+   "como_mucho": 165.92,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "Banda entre plantas está dentro de Bloque bajo"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 3.503,
+   "max": 6.7,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:banda_entre_plantas.z:a_escala"
+   ],
+   "discordantes": [
+    "aerea_bn_aportada_por_pablo:banda_entre_plantas.z"
+   ],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "W",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": 165.92,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "Banda entre plantas está dentro de Bloque bajo"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 0.8,
+   "max": 4.19,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "abatimiento@aerea_bn_aportada_por_pablo:bloque_bajo.frente",
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "aerea_bn_aportada_por_pablo",
+    "alzado_principal"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Banda entre plantas)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 7.5,
+   "max": 7.692,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "abatimiento@aerea_bn_aportada_por_pablo:bloque_bajo.frente",
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "aerea_bn_aportada_por_pablo",
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:banda_entre_plantas.zt:a_escala",
+    "aerea_bn_aportada_por_pablo:banda_entre_plantas.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
    "pieza": "alzado_principal_bloque_bajo_tramo1",
    "variable": "W",
    "eje": "X",
@@ -798,7 +1163,20 @@
    "de_otra_epoca": false
   }
  ],
- "minas": [],
+ "minas": [
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "z",
+   "tipo": "medidas",
+   "dentro": [
+    "alzado_principal:banda_entre_plantas.z:a_escala"
+   ],
+   "fuera": [
+    "aerea_bn_aportada_por_pablo:banda_entre_plantas.z"
+   ],
+   "texto": "Banda entre plantas, cota de la base: alzado_principal dice 6.10–6.70 m; aerea_bn_aportada_por_pablo dice 3.50–6.07 m"
+  }
+ ],
  "relaciones": [
   {
    "texto": "7 tramos suman el total",
@@ -937,6 +1315,30 @@
     }
    ],
    "atadas": 2,
+   "abierto": true
+  },
+  {
+   "nivel": 3,
+   "nombre": "huecos y salientes",
+   "piezas": [
+    {
+     "id": "entrada",
+     "nombre": "Entrada principal",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": "bloque_bajo",
+     "cara": "frente"
+    },
+    {
+     "id": "banda_entre_plantas",
+     "nombre": "Banda entre plantas",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": "bloque_bajo",
+     "cara": "frente"
+    }
+   ],
+   "atadas": 0,
    "abierto": true
   }
  ],
@@ -1096,6 +1498,90 @@
    "texto": "Sala en forma de disco, centro a lo ancho: sale 105.41–106.14 m por «centro a lo ancho = borde + mitad del tamaño (Sala en forma de disco)»"
   },
   {
+   "pieza": "entrada",
+   "variable": "xc",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Entrada principal)",
+   "antes": [
+    33.62517651778556,
+    51.93582687324365
+   ],
+   "despues": [
+    39.25,
+    40.449999999999996
+   ],
+   "texto": "Entrada principal, centro a lo ancho: se estrecha a 39.25–40.45 m por «centro a lo ancho = borde + mitad del tamaño (Entrada principal)»"
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Banda entre plantas)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    0.7999999999999998,
+    4.1897057243193165
+   ],
+   "texto": "Banda entre plantas, alto: sale 0.80–4.19 m por «cota superior = base + alto (Banda entre plantas)»"
+  },
+  {
+   "pieza": "entrada",
+   "variable": "z",
+   "regla": "Entrada principal está dentro de Bloque bajo",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    0.6181900000000011,
+    Infinity
+   ],
+   "texto": "Entrada principal, cota de la base: no baja de 0.62 m por «Entrada principal está dentro de Bloque bajo»"
+  },
+  {
+   "pieza": "entrada",
+   "variable": "zt",
+   "regla": "Entrada principal está dentro de Bloque bajo",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -Infinity,
+    11.55
+   ],
+   "texto": "Entrada principal, cota superior: no pasa de 11.55 m por «Entrada principal está dentro de Bloque bajo»"
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "x",
+   "regla": "Banda entre plantas está dentro de Bloque bajo",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    0.0,
+    Infinity
+   ],
+   "texto": "Banda entre plantas, posición a lo ancho: no baja de 0.00 m por «Banda entre plantas está dentro de Bloque bajo»"
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "x",
+   "regla": "Banda entre plantas está dentro de Bloque bajo",
+   "antes": [
+    0.0,
+    Infinity
+   ],
+   "despues": [
+    0.0,
+    165.92000000000002
+   ],
+   "texto": "Banda entre plantas, posición a lo ancho: sale 0.00–165.92 m por «Banda entre plantas está dentro de Bloque bajo»"
+  },
+  {
    "pieza": "platillo",
    "variable": "D",
    "regla": "Sala en forma de disco y Sala en forma de disco tienen igual ancho",
@@ -1124,6 +1610,20 @@
    "texto": "Sala en forma de disco, posición en fondo: sale -10.73–-7.71 m por «centro en fondo = borde + mitad del tamaño (Sala en forma de disco)»"
   },
   {
+   "pieza": "banda_entre_plantas",
+   "variable": "W",
+   "regla": "Banda entre plantas está dentro de Bloque bajo",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -Infinity,
+    165.92000000000002
+   ],
+   "texto": "Banda entre plantas, ancho: no pasa de 165.92 m por «Banda entre plantas está dentro de Bloque bajo»"
+  },
+  {
    "pieza": "torre",
    "variable": "y",
    "regla": "Torre está detrás de bloque bajo (posición en fondo)",
@@ -1139,6 +1639,11 @@
   }
  ],
  "jugadas": [
+  {
+   "prioridad": 0,
+   "tipo": "mina",
+   "texto": "Se contradicen: Banda entre plantas, cota de la base: alzado_principal dice 6.10–6.70 m; aerea_bn_aportada_por_pablo dice 3.50–6.07 m"
+  },
   {
    "prioridad": 0.5,
    "tipo": "relacion",
@@ -1280,6 +1785,84 @@
    "nivel": 2,
    "espera_a": null,
    "texto": "Torre: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "banda_entre_plantas",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "nivel": 3,
+   "espera_a": null,
+   "texto": "Banda entre plantas: no se sabe posición a lo ancho ni ancho (solo que posición a lo ancho no baja de 0.0 m y posición a lo ancho no pasa de 165.9 m y ancho no pasa de 165.9 m). Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "banda_entre_plantas",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "nivel": 3,
+   "espera_a": null,
+   "texto": "Banda entre plantas: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "entrada",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "nivel": 3,
+   "espera_a": null,
+   "texto": "Entrada principal: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "entrada",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 3,
+   "espera_a": null,
+   "texto": "Entrada principal: no se sabe cota de la base ni alto (solo que cota de la base no baja de 0.6 m). Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "banda_entre_plantas",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 3,
+   "espera_a": null,
+   "texto": "Banda entre plantas: cota de la base y alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "entrada",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "nivel": 3,
+   "espera_a": null,
+   "texto": "Entrada principal: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   }
  ]
 }

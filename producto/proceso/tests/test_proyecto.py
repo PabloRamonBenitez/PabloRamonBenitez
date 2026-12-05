@@ -44,3 +44,29 @@ def test_la_pasada_dice_que_toca_con_que_herramienta_y_donde_se_para(tmp_path):
     assert Q["nave"]["herramienta"] == "leer_cajas" and Q["nave"]["fuente"] == "foto_esquina"          # falta el fondo: un alzado no lo da; la foto en esquina sí
     assert Q["deposito"]["falta"] == "una herramienta" and "solo está hecho para cajas" in Q["deposito"]["texto"]      # y aquí se para, diciendo por qué
     assert Q["puerta"]["espera_a"] == "deposito"
+
+
+def test_el_buscaminas_propone_abatir_lo_encarga_lo_recoge_y_lo_apunta_en_el_diario(tmp_path):
+    """Un bloque conocido por dos fuentes y una ventana declarada en su fachada, de la que no se sabe nada. La pasada propone abatir la
+    fachada en la foto que enseña las dos; el encargo dice qué señalar y dónde contestar; con la respuesta (los píxeles que vería una
+    cámara inventada), el comando del proyecto mete la ventana en el tablero y el diario cuenta qué ha cambiado."""
+    import numpy as np
+    from proceso.proyecto import que_toca
+    pos, mira = np.array([95.0, -70.0, 9.0]), np.array([25.0, 0.0, 18.0]); z = mira - pos; z /= np.linalg.norm(z); x = np.cross(z, [0, 0, 1.0]); x /= np.linalg.norm(x); R = np.vstack([x, np.cross(z, x), z])
+    px = lambda h, v: (lambda q: [2600 * q[0] / q[2] + 2000, 2600 * q[1] / q[2] + 1500])((np.array([h, 0.0, v]) - pos) @ R.T)      # punto de la fachada (y = 0) → píxel
+    m = lambda p, k, v, f: dict(id=f"{f}:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.03, fuente=f, metodo="medida")
+    P = [dict(id="bloque", nombre="Bloque", forma="prisma", nivel=1), dict(id="ventana", nombre="Ventana", forma="prisma", nivel=3, dentro_de="bloque", cara="frente")]
+    M = [m("bloque", k, v, f) for k, v in dict(x=0, W=60, y=0, D=14, z=0, zt=8).items() for f in ("plano", "satelite")]
+    json.dump(dict(formato=1, piezas=P, medidas_declaradas=M, reglas=[]), open(tmp_path / "tablero_base.json", "w"))
+    json.dump(dict(formato=1, partes=["bloque", "ventana"], imagenes=[dict(id="plano", es_el_edificio="si", vista="dibujo", acotado=True, ejes=["X", "Z"], partes=["bloque"]), dict(id="satelite", es_el_edificio="si", vista="cenital", partes=["bloque"]),
+                   dict(id="foto_7", es_el_edificio="si", vista="suelo", lado="esquina", partes=["bloque", "ventana"])]), open(tmp_path / "fuentes.json", "w"))
+    c = str(tmp_path); ejecutar(c); Q = {q["pieza"]: q for q in que_toca(c) if q.get("pieza")}
+    assert Q["ventana"]["herramienta"] == "abatir" and Q["ventana"]["referencia"] == "bloque" and Q["ventana"]["cara"] == "frente" and Q["ventana"]["fuente"] == "foto_7" and set(Q["ventana"]["mide"]) >= {"W", "H"}
+    e = next(x for x in json.load(open(tmp_path / "encargos.json"))["encargos"] if x["herramienta"] == "abatir"); assert e["responde_en"] == "abatimientos.json" and "abajo a la izquierda" in e["marcar"][0]
+    D = json.load(open(tmp_path / "diario.json")); assert D["vueltas"][-1]["frases"][0].startswith("Primera pasada")
+    ejecutar(c); assert json.load(open(tmp_path / "diario.json"))["vueltas"][-1]["frases"] == ["Nada nuevo: el tablero sigue igual."]                 # sin nada nuevo, nada que contar
+    marcas = [dict(pieza="ventana", que=q, px=px(*pt)) for q, pt in (("izquierda", (40, 4.5)), ("derecha", (44, 4.5)), ("abajo", (42, 3)), ("arriba", (42, 6)))]
+    json.dump(dict(formato=1, abatimientos=[dict(foto="foto_7", pieza="bloque", cara_del_tablero="frente", referencia_px=[px(0, 0), px(60, 0), px(60, 8), px(0, 8)], marcas=marcas, error_al_senalar_px=1.0)]), open(tmp_path / "abatimientos.json", "w"))
+    ejecutar(c); E = json.load(open(tmp_path / "tablero_estado.json")); V = {(v["pieza"], v["variable"]): v for v in E["variables"]}
+    for k, verdad in dict(x=40, W=4, z=3, zt=6).items(): assert V[("ventana", k)]["estado"] == "acotada" and V[("ventana", k)]["min"] <= verdad <= V[("ventana", k)]["max"], (k, V[("ventana", k)])
+    frases = " ".join(json.load(open(tmp_path / "diario.json"))["vueltas"][-1]["frases"]); assert "Ventana:" in frases and "de niebla a acotada" in frases and "de abatir" in frases

@@ -30,6 +30,13 @@
     "que": "Leer fuentes que ya se tienen",
     "detalle": "4 fotos tienen imagen pero aún no hay lector para fotos desde el suelo"
    }
+  },
+  {
+   "fecha": "2026-12-05T19:54:27",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
   }
  ]
 }

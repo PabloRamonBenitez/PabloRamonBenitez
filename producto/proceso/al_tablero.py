@@ -18,7 +18,9 @@ Qué sabe leer hoy de la carpeta:
     apoyado en la medida que le dio la escala: proceso/levantar_forma.py).
   - `tablero_base.json` (piezas y reglas declaradas, cuando no hay representación).
   - `abatimientos.json` (caras abatidas en fotos, con los bordes de otras piezas señalados) → medidas por geometría descriptiva, tomando
-    las esquinas conocidas del propio tablero (proceso/abatir.py).
+    las esquinas conocidas del propio tablero (proceso/abatir.py). Cada entrada: {foto, pieza, cara_del_tablero, referencia_px (las cuatro
+    esquinas en la foto), marcas: [{pieza, que, px}], error_al_senalar_px?, margen_extra_m?}. Es lo que contesta el agente a un encargo
+    «abatir» de la pasada (proceso/proyecto.py).
 
 Lo que NO hace todavía: decidir solo qué pieza es cada cosa. Dónde cae cada pieza en un plano se declara en `planos.json`.
 Uso (desde producto/): python -m proceso.al_tablero casos/<proyecto>"""
@@ -276,7 +278,8 @@ def construir(carpeta):
         from proceso.sombras import medidas_para_el_tablero as alturas_para_el_tablero
         E = resolver(T).informe(); nuevas_todas = []
         for a in ab:
-            nuevas, nota = medidas_para_el_tablero(E, a["foto"], a["pieza"], a["cara_del_tablero"], a["referencia_px"], a["marcas"], a.get("error_al_senalar_px", 2.0), formas={p["id"]: p.get("forma") for p in piezas.values()})
+            nuevas, nota = medidas_para_el_tablero(E, a["foto"], a["pieza"], a["cara_del_tablero"], a["referencia_px"], a["marcas"], a.get("error_al_senalar_px", 2.0), formas={p["id"]: p.get("forma") for p in piezas.values()},
+                                                   en_cara={p["id"]: (p.get("dentro_de"), p.get("cara")) for p in piezas.values() if p.get("dentro_de")}, margen_extra_m=a.get("margen_extra_m"))
             nuevas_todas += nuevas; T.setdefault("notas_de_abatimiento", []).append(f"{a['foto']}: {nota}")
         for v in al:                                               # alturas por sombra o por desplome, en una vista desde arriba
             nuevas, notas_v = alturas_para_el_tablero(E, dict(v, epoca=v.get("epoca", (_lee(carpeta, "vistas_arriba.json") or {}).get("epoca"))))

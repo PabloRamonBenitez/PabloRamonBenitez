@@ -274,3 +274,12 @@ def test_auditoria_dos_lecturas_gruesas_que_se_rozan_no_dan_un_dato_fino_y_la_po
 def test_auditoria_dos_fuentes_de_otra_epoca_que_discrepan_son_un_cambio_y_la_epoca_puede_venir_como_numero():
     I = _uno([dict(_md("a", "W", 10.0, "f1"), epoca="hoy"), dict(_md("a", "W", 20.0, "f2"), epoca="2010")], epoca="1971"); assert not I["minas"] and I["cambios_entre_epocas"]
     I = _uno([dict(_md("a", "W", 10.0, "f1"), epoca=1971), dict(_md("a", "W", 10.02, "f2"), epoca="1971")], epoca="1971"); assert _var(I, "a", "W")["estado"] == "cerrada" and not _var(I, "a", "W")["de_otra_epoca"]
+
+
+def test_una_contradiccion_dice_lo_que_dice_cada_fuente():
+    """Encontrado con el tercer edificio: con dos fuentes que empatan, el texto de la contradicción enseñaba para la primera el rango ya
+    abierto a las dos (y parecían solaparse). Cada fuente tiene que salir con lo suyo."""
+    from proceso.tablero import resolver
+    m = lambda f, lo, hi: dict(id=f"{f}:banda.z", pieza="banda", variable="z", min=lo, max=hi, valor=(lo + hi) / 2, fuente=f, metodo="medida")
+    I = resolver(dict(formato=1, piezas=[dict(id="banda", nombre="Banda", forma="prisma")], medidas=[m("alzado", 6.1, 6.7), m("foto", 3.5, 6.07)], reglas=[])).informe()
+    t = I["minas"][0]["texto"]; assert ("6.10–6.70" in t and "3.50–6.07" in t and "3.50–6.70" not in t), t

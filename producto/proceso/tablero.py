@@ -193,7 +193,7 @@ class Tablero:
                 g = tuple(m for m in ms if _rango(m)[0] <= _rango(a)[0] + 1e-9 <= _rango(m)[1] + 2e-9)
                 grupos.append((len({_mec(m) for m in g if not m.get("supuesto")}), len(g), g))
             grupos.sort(key=lambda t: (-t[0], -t[1])); _, _, g = grupos[0]
-            lo = max(_rango(m)[0] for m in g); hi = min(_rango(m)[1] for m in g)
+            lo = max(_rango(m)[0] for m in g); hi = min(_rango(m)[1] for m in g); glo, ghi = lo, hi       # lo que dice el bando elegido, antes de abrirlo por un empate
             empate = any(t[0] == grupos[0][0] and not set(map(id, t[2])) & set(map(id, g)) for t in grupos[1:])
             if empate:                                                         # dos bandos con el mismo respaldo: no se elige; el dato queda entre los dos y no puede cerrarse
                 lo = min(_rango(m)[0] for m in ms); hi = max(_rango(m)[1] for m in ms)
@@ -213,10 +213,10 @@ class Tablero:
             fuera = [m for m in ms if m not in g and not m.get("supuesto")]
             if fuera and len(self._independientes(v)) >= 2:                            # la mayoría tiene dos apoyos independientes: la que discrepa es una lectura discordante, no una mina
                 self.discordancias.append(dict(pieza=k[0], variable=k[1], medidas=[m.get("id") for m in fuera],
-                                               texto=f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: {len(v['mecanismos'])} fuentes coinciden en {lo:.2f}–{hi:.2f} m; se aparta la lectura de {', '.join(str(m.get('fuente')) for m in fuera)}"))
+                                               texto=f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: {len(v['mecanismos'])} fuentes coinciden en {glo:.2f}–{ghi:.2f} m; se aparta la lectura de {', '.join(str(m.get('fuente')) for m in fuera)}"))
             elif fuera:
                 self.minas.append(dict(pieza=k[0], variable=k[1], tipo="medidas", dentro=[m.get("id") for m in g], fuera=[m.get("id") for m in fuera],
-                                       texto=f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: {', '.join(sorted({str(m.get('fuente')) for m in g}))} dice{'n' if len({m.get('fuente') for m in g}) > 1 else ''} {lo:.2f}–{hi:.2f} m; "
+                                       texto=f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: {', '.join(sorted({str(m.get('fuente')) for m in g}))} dice{'n' if len({m.get('fuente') for m in g}) > 1 else ''} {glo:.2f}–{ghi:.2f} m; "
                                             + "; ".join(f"{m.get('fuente')} dice {_rango(m)[0]:.2f}–{_rango(m)[1]:.2f} m" for m in fuera)))
 
     # ---------- propagación en cascada ----------

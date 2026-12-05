@@ -8,7 +8,7 @@ repositorio: solo su identificador, autor y dirección.
      "imagenes": [{"id": "...", "autor": "...", "fuente": "...", "url": "...", "año": 2019,
                    "curador": {"rechazo": null, "parecido": 0.8, "banda": "street"},
                    "es_el_edificio": "si" | "no" | "entorno" | "dudoso",
-                   "vista": "cenital" | "aerea_oblicua" | "suelo" | "interior" | "maqueta" | "dibujo" | "obra" | "detalle" | "recorrido",
+                   "vista": "cenital" | "aerea_oblicua" | "suelo" | "interior" | "maqueta" | "dibujo" | "obra" | "detalle" | "recorrido" | "texto",
                    # «recorrido»: un vídeo o una serie de fotos seguidas alrededor del edificio; con él se levanta la forma
                    "partes": ["parte_a", "parte_a|parte_b"],          # «a|b»: una de las dos, sin saber cuál
                    "sirve_para": ["planta", "alzado", "seccion"],
@@ -33,7 +33,7 @@ EQUIVALENCIAS = ("simetria", "igual")
 # relaciones en las que importa el orden: «a apoya sobre b» no es «b apoya sobre a»
 DIRIGIDAS = ("apoya_sobre", "encima_de", "detras_de", "delante_de", "mas_alto_que", "mas_bajo_que", "sobresale")
 VISTA_USO = {"cenital": {"planta"}, "aerea_oblicua": {"planta", "alzado"}, "maqueta": {"planta", "alzado"}, "dibujo": {"planta", "alzado"},
-             "suelo": {"alzado"}, "interior": {"seccion"}, "obra": {"seccion"}, "detalle": set(), "recorrido": {"planta", "alzado"}}
+             "suelo": {"alzado"}, "interior": {"seccion"}, "obra": {"seccion"}, "detalle": set(), "recorrido": {"planta", "alzado"}, "texto": set()}
 
 
 def cargar(caso):

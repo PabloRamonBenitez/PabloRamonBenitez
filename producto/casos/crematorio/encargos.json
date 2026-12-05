@@ -13,7 +13,9 @@
    "ya_situada": [],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Plataforma de las salas: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros."
+   "texto": "Plataforma de las salas: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros.",
+   "herramienta": "situar",
+   "responde_en": "situaciones.json"
   },
   {
    "id": "situar:sala_sur",
@@ -34,7 +36,9 @@
     "foto de interior «b3bbf92391612f» no enseña nada en fondo: mira justo en esa dirección"
    ],
    "marcar": [],
-   "texto": "Sala sur: ya está situada a lo ancho: Fa37b6c, ortofoto. Falta situarla en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros."
+   "texto": "Sala sur: ya está situada a lo ancho: Fa37b6c, ortofoto. Falta situarla en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros.",
+   "herramienta": "situar",
+   "responde_en": "situaciones.json"
   },
   {
    "id": "situar:sala_norte",
@@ -55,7 +59,18 @@
     "foto de interior «b3bbf92391612f» no enseña nada en fondo: mira justo en esa dirección"
    ],
    "marcar": [],
-   "texto": "Sala norte: ya está situada a lo ancho: Fa37b6c, ortofoto. Falta situarla en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros."
+   "texto": "Sala norte: ya está situada a lo ancho: Fa37b6c, ortofoto. Falta situarla en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros.",
+   "herramienta": "situar",
+   "responde_en": "situaciones.json"
+  },
+  {
+   "id": "medir_anillos:plaza:plataforma",
+   "herramienta": "medir_anillos",
+   "pieza": "plaza",
+   "foto": "sm_mpk1",
+   "referencia": "plataforma",
+   "texto": "Plaza (podio): medir su radio y sus cotas por su contorno en «sm_mpk1», tomando Plataforma de las salas como referencia (hay que señalar el contorno de las dos).",
+   "responde_en": "anillos.json"
   }
  ]
 }

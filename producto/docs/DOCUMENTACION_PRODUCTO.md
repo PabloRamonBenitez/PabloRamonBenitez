@@ -2,10 +2,11 @@
 
 | | |
 |---|---|
-| **Versión** | 1.2 — 05/12/2026 (la 1.0 es del 04/12/2026; la 1.1, de la madrugada del 05/12) |
+| **Versión** | 1.3 — 05/12/2026 (la 1.0 es del 04/12/2026; la 1.1 y la 1.2, de la madrugada del 05/12) |
 | **Qué es este documento** | La referencia única del producto: qué es, para quién, cómo funciona, qué exige, qué hay construido y en qué orden se sigue |
-| **Qué cambia en la 1.2** | Lo construido en la segunda tanda de trabajo (05/12): la pantalla enseña el tablero; lo que las fotos dicen entre piezas entra como relación; el tablero admite límites por un solo lado y una regla de fuerza (lo débil no corrige a lo fuerte); una sola manera de situar cualquier pieza; alturas por sombra y por desplome. Cambian el resumen, el recorrido, los componentes, los apartados 9 a 17 |
-| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 158 pruebas automáticas, las 158 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
+| **Qué cambia en la 1.3** | Añade el estudio de «el mismo punto en varias fotos» (idea de Pablo del 05/12): componente, apartado 14, método, requisito F2A y riesgos |
+| **Qué cambió en la 1.2** | Lo construido en la segunda tanda de trabajo (05/12): la pantalla enseña el tablero; lo que las fotos dicen entre piezas entra como relación; el tablero admite límites por un solo lado y una regla de fuerza (lo débil no corrige a lo fuerte); una sola manera de situar cualquier pieza; alturas por sombra y por desplome. Cambian el resumen, el recorrido, los componentes, los apartados 9 a 17 |
+| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 164 pruebas automáticas, las 164 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
 | **Decisiones de Pablo (04/12)** | Este documento es la referencia única · El tercer edificio de desarrollo es el de torre, bloque y sala en forma de disco; los tres reservados no cambian · Los proyectos en la pantalla van en el paso 5 |
 
 ---
@@ -163,6 +164,7 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 | Vistas desde arriba | Mosaico de satélite con su escala, huella del mapa, ejes del edificio, círculos con pista y aviso de fiabilidad | `proceso/vista_arriba.py` | Funciona; un caso real; los rectángulos no se miden solos |
 | Lector de vistas desde arriba (anterior) | Círculos, rectas, manchas; comparación entre dos vistas | `proceso/inventario_planta.py`, `planta_cubiertas.py`, `comparar_vistas.py` | Funciona; no escribe en el tablero; confunde sombra con cubierta oscura |
 | Alturas por sombra y por desplome | En una vista de satélite, con una pieza de altura conocida, la altura de las demás | `proceso/sombras.py` | Funciona con imágenes inventadas; **ninguna lectura real todavía**; los puntos se señalan a mano |
+| El mismo punto en varias fotos | De pocos puntos señalados en tres fotos saca los demás: cada uno estrecha dónde buscar el siguiente y la tercera foto lo confirma; dice qué puntos no están en el plano; con una cara conocida en dos fotos da en metros lo que está fuera de ella | `proceso/entre_fotos.py` | Funciona con fotos inventadas; **sin probar con fotos reales**; sin unir todavía al tablero |
 | Geometría descriptiva | Abatir una cara conocida y medir sobre ella; curvas planas; de una cara a la contigua; detectar y corregir un recorte | `proceso/abatir.py` | Funciona con cámara inventada; una prueba real; los puntos se señalan a mano |
 | Lector de fotos | Medidas y hechos de cada foto | — | **No existe como programa** |
 | Escala por objetos | Personas, coches, puertas como referencia de tamaño | `expediente/escala.py` | Catálogo hecho; la medición es manual |
@@ -299,6 +301,7 @@ Estado: **H** hecho · **P** parcial · **N** no existe.
 | F22 | Leer una vista desde arriba | P |
 | F29 | Sacar alturas de sombras y desplomes en una vista desde arriba | P (puntos a mano; sin lectura real) |
 | F23 | Leer una foto: medidas y hechos | N (manual) |
+| F2A | Encontrar el mismo punto en varias fotos a partir de unos pocos señalados, y comprobarlo en una tercera | P (fotos inventadas) |
 | F24 | Sacar la escala de objetos reconocibles | P |
 | F25 | Comparar vistas entre sí y separar planta de altura | P |
 | F26 | Situar la cámara de una foto | P |
@@ -330,7 +333,7 @@ Estado: **H** hecho · **P** parcial · **N** no existe.
 | F52 | Enseñar lo que falta y preguntar, dibujado y sin códigos | P |
 | F53 | Enseñar el tablero, los planos y las peticiones | P (planos, contradicciones, relaciones y peticiones, sí; el modelo 3D aún no sale del tablero; un edificio publicado) |
 
-Resumen: **13 hechos, 23 parciales, 6 sin empezar**, de 42. En la versión 1.1 eran 11, 21 y 7, de 39; en la 1.0, 5, 17 y 14, de 36.
+Resumen: **13 hechos, 24 parciales, 6 sin empezar**, de 43. En la versión 1.1 eran 11, 21 y 7, de 39; en la 1.0, 5, 17 y 14, de 36.
 
 ---
 
@@ -343,7 +346,7 @@ Resumen: **13 hechos, 23 parciales, 6 sin empezar**, de 42. En la versión 1.1 e
 | C3 | Honestidad: lo dudoso se ve como dudoso | Revisión de planos y pantalla | Corregido el 05/12: la planta sin comprobar que se publicó el 04/12 ya no se enseña; la pantalla enseña los planos del tablero con su trazo. Queda: el modelo 3D de la pantalla es el anterior, y lo dice |
 | C4 | Funciona sin tarjeta gráfica y sin entrenar modelos | Entorno actual | Hecho, con dos salvedades: el filtro del buscador usa un modelo ya entrenado, y hay un modelo de fachadas entrenado aparte, hoy parado |
 | C5 | Licencias y privacidad | Fotos fuera del repositorio; sin claves en archivos | Hecho |
-| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 158 pruebas |
+| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 164 pruebas |
 | C7 | Coste conocido | Medir el gasto por edificio | Sin medir |
 
 ---
@@ -405,7 +408,7 @@ Las operaciones clásicas para obtener verdaderas magnitudes tienen su sitio en 
 | **Abatir una curva plana** punto a punto y unirla | Un arco de fachada, un anillo del suelo o el borde de una lámina se abaten como cualquier figura de su plano; en verdadera magnitud se reconoce qué curva es (recta, circunferencia, parábola, elipse: gana la más simple) y se miden su radio, su luz y su flecha. Es la vía de entrada de los edificios curvos: por sus curvas planas | Hecho: `proceso/abatir.py`. Un arco de 5 m de radio visto en escorzo vuelve a ser circunferencia; un círculo del suelo, visto como elipse, también |
 | **La charnela no se mueve** | La arista que comparten dos caras pertenece a las dos. Si la cara contigua es un rectángulo, el ángulo recto fija su proporción en la foto, y con el largo conocido de la arista sale el otro lado (por ejemplo, el fondo a partir de la fachada) | Primera versión hecha (`lado_por_charnela`): con la cámara inventada, 14,0 m de fondo con ±0,3 m a 1 píxel de error. **Dos riesgos sin resolver:** supone que la cara es rectangular (no lo comprueba) y que la foto no está recortada (un recorte descentrado dio 17,4 m en vez de 14 sin avisar) |
 | **Afinidad** entre la proyección y la figura abatida | En planos y vistas desde arriba (proyección cilíndrica), para un plano inclinado basta la charnela y la cota de un punto: menos puntos conocidos que en una foto | Pendiente |
-| **Comprobar que el punto pertenece al plano** antes de abatirlo | Lo que sobresale o se retira del plano da una medida falsa. Antes de aceptar un punto hay que comprobar que está en la cara | Pendiente: hoy se confía en quien señala |
+| **Comprobar que el punto pertenece al plano** antes de abatirlo | Lo que sobresale o se retira del plano da una medida falsa. Con dos fotos se comprueba solo: los puntos de un plano cumplen entre las dos fotos una relación fija, y el que no la cumple está fuera del plano o mal casado | Hecho con fotos inventadas (`proceso/entre_fotos.py`): un punto 10 m detrás de la fachada se aparta decenas de píxeles. Con una sola foto se sigue confiando en quien señala |
 | **Cambio de plano** | Un alzado auxiliar paralelo a una pieza girada respecto a los ejes del edificio | Pendiente: hoy las piezas giradas no se dibujan giradas |
 | **Giro** | Lo mismo, girando la pieza en vez del plano | Pendiente |
 | **Desabatir**: de la verdadera magnitud a las proyecciones | Proponer una forma en su plano (un círculo, un polígono regular) y calcular cómo se vería en cada foto y en cada plano, para compararla con lo que se ve. Es el paso «simular» | Pendiente (paso 6) |
@@ -434,6 +437,29 @@ fecha ni hora (`proceso/sombras.py`). Se comprueba que los vectores sean paralel
 Probado con un edificio y un satélite inventados; con las dos vistas reales del tercer edificio no se ha podido leer nada con
 seguridad (vistas muy inclinadas y el pie de la torre tapado), y no se ha puesto ningún número.
 
+**El mismo punto en varias fotos (idea de Pablo, 05/12/2026).** Un punto señalado en una foto no es de fiar; lo es cuando se
+reconoce en dos y lo confirma una tercera. Y se encuentran de uno en uno: con dos puntos comunes entre dos fotos se sabe giro, tamaño
+y desplazamiento; con tres, además, cuánto se aplasta; con cuatro del mismo plano, la relación exacta para todo ese plano, que es lo
+que hace falta para abatir. Cada punto nuevo se busca solo dentro del círculo donde los anteriores dicen que tiene que estar.
+Resultados con una fachada inventada de 40 × 12 m y tres cámaras inventadas (fotos de 900 px):
+
+| Qué | Resultado |
+|---|---|
+| Radio del círculo donde buscar, según los puntos comunes | 43 px con dos; 23 con tres; 3 px con seis o más (con cuatro justos sube: aún no hay con qué comprobar la relación exacta) |
+| Fachada variada, 2 puntos señalados | 132 puntos más, ninguno falso |
+| Fachada de ventanas idénticas, 2 puntos señalados | 3 más, ninguno falso: se calla (el círculo abarca varias ventanas iguales) |
+| Fachada de ventanas idénticas, 4 puntos señalados | 132 más, ninguno falso |
+| Fotos que difieren hasta unos 40°, 2 puntos señalados | unos 130 más, ninguno falso |
+| Fotos que difieren 50–60°, 2 puntos señalados | casi nada |
+| Fotos que difieren 50–60°, 4 puntos señalados | unos 130 más, ninguno falso |
+| Punto 10 m detrás de la fachada | se delata: se aparta decenas de píxeles de donde lo pone la relación del plano |
+| Ese punto, en metros, con la fachada conocida en dos fotos y 1 px de error al señalar | fondo con ±1 m si las dos fotos están bien separadas y en escorzo; ±4 m si una ve la fachada casi de frente |
+
+Conclusión: bastan dos puntos en los casos fáciles y cuatro del mismo plano en los difíciles; a partir de ahí el sistema encuentra
+los demás y no da ninguno falso, porque prefiere callar. **Límites:** son fotos inventadas (misma luz, sin árboles ni coches delante,
+fachada plana); con fotos reales de autores y fechas distintas no está probado. La búsqueda automática es para puntos de un plano;
+lo que está fuera se detecta y se mide, pero hay que casarlo a mano.
+
 Una superficie de doble curvatura no se abate entera: se describe por sus curvas planas (bordes, arcos, secciones), y cada una sí.
 
 Las caras conocidas salen del tablero y lo medido vuelve a él con su margen y su mecanismo («abatimiento sobre esta foto con estas
@@ -461,6 +487,7 @@ referencias»): el tablero sabe que esa medida hereda el error de las esquinas d
 | Lector de planos | No se fía de lo que lee: escala, cadenas y niveles se comprueban entre sí | Plano inventado; un alzado real (8 cotas, cadena que suma, un nivel mal leído señalado) | Dos convenciones de marca; situar las piezas en el dibujo es manual |
 | Vistas desde arriba | Escala de la proyección del mapa; círculo con pista y aviso de fiabilidad; la huella del mapa no es fuente aparte si coincide con una vista | Imágenes inventadas; tercer edificio (una lectura buena, una mala descartada por su ajuste) | Rectángulos y alturas no se miden solos |
 | Alturas por sombra y desplome | Vectores paralelos y proporcionales a la altura; una referencia basta; dos se comprueban entre sí | Edificio y satélite inventados, con ruido al señalar | Ninguna lectura real; puntos a mano; suelo horizontal |
+| El mismo punto en varias fotos | Cada punto común estrecha dónde buscar el siguiente; la tercera foto confirma; lo que se parece a más de un sitio se rechaza | Fachada y tres cámaras inventadas (tabla del apartado 14) | Sin fotos reales; solo puntos de un plano; sin unir al tablero |
 | Geometría descriptiva | Apartado 14 | Cámara inventada; una fachada real | Puntos señalados a mano |
 | Mismo plano | Solo se mide por abatimiento lo que está en el plano de la cara; si no se sabe, es un supuesto | Inventado; tercer edificio | — |
 | Foto recortada | Tres direcciones de una caja dan el eje de la cámara; se detecta y se corrige | Cámara inventada | Sin probar con fotos reales |
@@ -498,7 +525,7 @@ no depende de situar cámaras. Estado de cada paso:
 
 | Riesgo | Efecto | Qué se hace |
 |---|---|---|
-| Los puntos de las fotos se señalan a mano | No hay producto autónomo; el margen depende de quién señala | Paso 7; entre tanto, que los señale el usuario en la pantalla |
+| Los puntos de las fotos se señalan a mano | No hay producto autónomo; el margen depende de quién señala | Paso 7. Primer avance: con 2 a 4 puntos señalados en tres fotos, el sistema encuentra los demás (fotos inventadas). Falta probarlo con fotos reales y que el usuario señale esos pocos en la pantalla |
 | El sistema se ajusta a tres edificios | No serviría para otros | Regla R2 y prueba a ciegas |
 | Una pieza con la forma equivocada | El modelo cuadra con números y no se parece | El registro de formas tiene tres; unirlo al catálogo de formas |
 | Suponer que una cara es rectangular o que una foto no está recortada | Medidas falsas sin aviso | El recorte ya se detecta con verticales señaladas; la rectangularidad no se comprueba |

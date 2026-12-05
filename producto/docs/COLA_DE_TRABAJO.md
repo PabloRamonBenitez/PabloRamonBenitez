@@ -55,3 +55,16 @@ Siguen abiertas las cuatro de arriba. Se añade una y cambia el peso de otra:
 - El modelo 3D que enseña la pantalla sigue siendo el anterior, no el que sale del tablero.
 - La simetría entra sin eje: iguala tamaños, no coloca una pieza frente a la otra.
 - No se ha lanzado ninguna búsqueda ni se ha tocado el entorno.
+
+---
+
+# Tercera tanda (05/12/2026)
+
+Encargo de Pablo: estudiar si los puntos se pueden encontrar comparando varias fotos, de dos en dos y de tres en tres, apoyándose cada uno en los anteriores, hasta tener medidas o planos que abatir.
+
+| N.º | Punto | Estado | Resultado |
+|---|---|---|---|
+| 11 | El mismo punto en varias fotos | **Hecho como estudio, con fotos inventadas** | `proceso/entre_fotos.py` y 6 pruebas. La idea funciona: de 2 puntos señalados salen unos 130 sin ninguno falso; con ventanas idénticas o fotos muy distintas hacen falta 4 del mismo plano. De paso resuelve «¿este punto está en el plano?» y da en metros lo que está fuera de una cara conocida (la torre detrás de la fachada). Números y límites en `DOCUMENTACION_PRODUCTO.md`, apartado 14. **No está probado con fotos reales ni unido al tablero** |
+
+Lo siguiente, si Pablo lo quiere: probarlo con tres fotos reales de un edificio de desarrollo y unirlo al abatimiento (señalar las cuatro esquinas una vez y que valgan para todas las fotos).
+

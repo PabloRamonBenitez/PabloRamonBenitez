@@ -5,7 +5,7 @@ import json, os, sys
 
 
 CON_LECTOR = {"tablero_base.json", "representacion.json", "cotas.json", "lecturas.json", "evidencias.json", "planos.json", "textos.json", "vistas_arriba.json", "vistas_arriba_lecturas.json",
-              "abatimientos.json", "cajas.json", "cajas_lecturas.json", "situaciones.json", "situar_lecturas.json", "fuentes.json", "seleccion.json", "edificio.json",
+              "abatimientos.json", "cajas.json", "cajas_lecturas.json", "situaciones.json", "situar_lecturas.json", "anillos.json", "anillos_lecturas.json", "fuentes.json", "seleccion.json", "edificio.json",
               "tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json"}
 VISTA_DE_TIPO = {"satelite": "cenital", "ortofoto": "cenital", "plano": "dibujo", "dibujo": "dibujo", "maqueta": "maqueta", "foto": "suelo"}
 
@@ -72,6 +72,9 @@ def que_toca(carpeta):
     piezas = sorted([p for p in T["piezas"] if not p.get("solo")], key=lambda p: nivel.get(p["id"], 1)); nombre = {p["id"]: p.get("nombre", p["id"]) for p in piezas}
     cajas = [p["id"] for p in piezas if p.get("forma") in ("prisma", "caja")]; ref_lista = [a for a in cajas if all(ok(a, k) for k in ("x", "W", "y", "D", "z", "zt"))]
     sin_clasificar = sum(1 for im in (F or {}).get("imagenes", []) if "sin revisar" in str(im.get("clasificada", "")) or (im.get("es_el_edificio") == "si" and not im.get("partes")))
+    def redondas_ref(i, im):                                        # otra pieza redonda, de radio y cotas conocidos, que salga en la misma fuente
+        ve = lambda q: any(q in parte.split("|") for parte in im.get("partes", []))
+        return next((q["id"] for q in piezas if q["id"] != i and "radio" in (q.get("variables") or {}) and all(ok(q["id"], k) for k in ("radio", "z", "zt")) and ve(q["id"])), None)
     pasos = []
     if not F or not F.get("imagenes"): return [dict(pieza=None, falta="una lista de fuentes", texto="No hay lista de fuentes: lo primero es reunirlas.")]
     if sin_clasificar: pasos.append(dict(pieza=None, herramienta="clasificar", texto=f"Clasificar {sin_clasificar} fuentes (qué vista son y qué piezas enseñan): sin eso no se pueden elegir."))
@@ -89,6 +92,7 @@ def que_toca(carpeta):
             elif im.get("acotado") or im.get("ejes"): paso.update(herramienta="leer_plano", fuente=im["id"], texto=f"{nombre[i]}: leer sus medidas en el dibujo «{im['id']}».")
             elif im.get("vista") == "cenital": paso.update(herramienta="vista_arriba", fuente=im["id"], texto=f"{nombre[i]}: medir su huella en la vista desde arriba «{im['id']}».")
             elif p.get("forma") in ("prisma", "caja") and (ok(i, "W") or ok(i, "H")): paso.update(herramienta="leer_cajas", fuente=im["id"], texto=f"{nombre[i]}: medir lo que falta en la foto «{im['id']}», señalando sus dos caras.")
+            elif redonda and redondas_ref(i, im): paso.update(herramienta="medir_anillos", fuente=im["id"], referencia=redondas_ref(i, im), texto=f"{nombre[i]}: medir su radio y sus cotas por su contorno en «{im['id']}», tomando {nombre[redondas_ref(i, im)]} como referencia (hay que señalar el contorno de las dos).")
             elif redonda and sabe_radio and "H" in tam: paso.update(falta="una herramienta", fuente=im["id"], texto=f"{nombre[i]}: falta su alto. La mejor fuente es «{im['id']}», pero medir alturas en una foto solo está hecho para cajas o sobre una cara ya conocida.")
             elif redonda and sabe_radio: paso.update(herramienta=None, texto=f"{nombre[i]}: su radio ya se sabe; lo que falta sale de él.")
             else:
@@ -106,7 +110,7 @@ def que_toca(carpeta):
 
 def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4):
     unificar_fuentes(carpeta)
-    from proceso import al_tablero, leer_cajas, situar, jugadas, planos_tablero
+    from proceso import al_tablero, leer_cajas, situar, jugadas, planos_tablero, revolucion
     from proceso.tablero import resolver
     lee = lambda n: json.load(open(os.path.join(carpeta, n), encoding="utf-8")) if os.path.exists(os.path.join(carpeta, n)) else None
     escribe = lambda n, d: json.dump(d, open(os.path.join(carpeta, n), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -118,6 +122,7 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4):
         antes = huella
         if dir_imagenes and lee("cajas.json"): leer_cajas.leer_proyecto(carpeta, dir_imagenes)
         situar.leer_proyecto(carpeta, dir_imagenes)
+        revolucion.leer_proyecto(carpeta)
     P = planos_tablero.dibujables(T, E); escribe("planos_tablero.json", P)
     ed = lee("edificio.json") or {}; J = jugadas.peticiones(T, E, lee("fuentes.json"), nombres=[ed["nombre"]] if ed.get("nombre") else [])
     from proceso.entre_fotos import orden_de_puntos

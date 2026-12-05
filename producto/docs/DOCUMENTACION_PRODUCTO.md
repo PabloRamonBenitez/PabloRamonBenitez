@@ -10,7 +10,7 @@
 | **Qué cambió en la 1.4** | De lo grande a lo pequeño (criterio de Pablo del 05/12): niveles en el tablero, peticiones por nivel, orden de los puntos y ritmo de una cara. Apartados 9.2, 11, 14, 15 y 17 |
 | **Qué cambió en la 1.3** | Añade el estudio de «el mismo punto en varias fotos» (idea de Pablo del 05/12): componente, apartado 14, método, requisito F2A y riesgos |
 | **Qué cambió en la 1.2** | Lo construido en la segunda tanda de trabajo (05/12): la pantalla enseña el tablero; lo que las fotos dicen entre piezas entra como relación; el tablero admite límites por un solo lado y una regla de fuerza (lo débil no corrige a lo fuerte); una sola manera de situar cualquier pieza; alturas por sombra y por desplome. Cambian el resumen, el recorrido, los componentes, los apartados 9 a 17 |
-| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 189 pruebas automáticas, las 189 pasan; auditoría independiente del 05/12 (`AUDITORIA_2026-12-05.md`); los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
+| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 199 pruebas automáticas, las 199 pasan; auditoría independiente del 05/12 (`AUDITORIA_2026-12-05.md`); los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
 | **Decisiones de Pablo (04/12)** | Este documento es la referencia única · El tercer edificio de desarrollo es el de torre, bloque y sala en forma de disco; los tres reservados no cambian · Los proyectos en la pantalla van en el paso 5 |
 
 ---
@@ -173,6 +173,8 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 | Situar una pieza respecto a otra | De una pieza conocida vista en esquina sale la cámara; un punto de altura conocida de otra pieza (su pie en el suelo o en una cubierta) se sitúa cortando su recta con ese plano. Con una sola foto. Comprueba que las marcas encajen con las medidas de la referencia | `proceso/situar.py` | Funciona con edificio y cámaras inventados; **sin lectura real**; necesita una referencia con forma de caja |
 | Selector de fuentes | Calcula qué fuente da cada dato: de dónde mira cada fuente sale qué ejes enseña y con qué finura (un alzado no dice nada del fondo; un dibujo acotado da centímetros; una foto, un metro o más según lo de canto que vea ese eje). Ordena las que sirven y dice por qué no sirven las demás. Lo usan las peticiones y los encargos | `proceso/seleccion.py` | Funciona; desde dónde mira cada fuente lo declara quien la clasifica; la finura es de orden de magnitud |
 | Encargos y colaboración | El algoritmo pide al agente qué señalar y en qué foto; afina, mide, acepta o rechaza con motivo, y estima de sus respuestas cuánto se equivoca quien señala | `proceso/situar.py` (`encargos`, `colaboracion`) | Primera versión; solo para situar piezas; el error de quien señala se estima por proyecto |
+| Cuerpo redondo como referencia | De un cilindro de radio y cotas conocidos, la cámara (ajustando su contorno); de cualquier otro anillo del mismo eje, su radio y su cota con dos puntos | `proceso/revolucion.py` | Funciona con torre y cámaras inventadas; **sin lectura real**; no da direcciones, solo alturas, radios y distancias al eje |
+| La pasada | Qué toca en cada pieza, con qué fuente y herramienta, o dónde se para y por qué | `proceso/proyecto.py` (`--que-toca`, `--comprobar`) | Funciona en los tres edificios |
 | Geometría descriptiva | Abatir una cara conocida y medir sobre ella; curvas planas; de una cara a la contigua; detectar y corregir un recorte | `proceso/abatir.py` | Funciona con cámara inventada; una prueba real; los puntos se señalan a mano |
 | Lector de fotos | Medidas y hechos de cada foto | — | **No existe como programa** |
 | Escala por objetos | Personas, coches, puertas como referencia de tamaño | `expediente/escala.py` | Catálogo hecho; la medición es manual |
@@ -365,7 +367,7 @@ Resumen: **13 hechos, 27 parciales, 6 sin empezar**, de 46. En la versión 1.1 e
 | C3 | Honestidad: lo dudoso se ve como dudoso | Revisión de planos y pantalla | Corregido el 05/12: la planta sin comprobar que se publicó el 04/12 ya no se enseña; la pantalla enseña los planos del tablero con su trazo. Queda: el modelo 3D de la pantalla es el anterior, y lo dice |
 | C4 | Funciona sin tarjeta gráfica y sin entrenar modelos | Entorno actual | Hecho, con dos salvedades: el filtro del buscador usa un modelo ya entrenado, y hay un modelo de fachadas entrenado aparte, hoy parado |
 | C5 | Licencias y privacidad | Fotos fuera del repositorio; sin claves en archivos | Hecho |
-| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 189 pruebas |
+| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 199 pruebas |
 | C7 | Coste conocido | Medir el gasto por edificio | Dos medidas: señalar las dos caras de un volumen en una foto, unos 70.000 tokens y 20 s; clasificar 16 fotos, unos 98.000 tokens y 49 s (unos 6.000 por foto). Falta un edificio entero |
 
 ---

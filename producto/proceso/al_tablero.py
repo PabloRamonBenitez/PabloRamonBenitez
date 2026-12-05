@@ -251,6 +251,7 @@ def construir(carpeta):
     medidas += desde_textos((_lee(carpeta, "textos.json") or {}).get("textos", []))
     medidas += desde_vistas_arriba(_lee(carpeta, "vistas_arriba.json"), _lee(carpeta, "vistas_arriba_lecturas.json"))
     medidas += (_lee(carpeta, "situar_lecturas.json") or {}).get("medidas", [])      # piezas situadas respecto a otra en una foto (proceso/situar.py)
+    medidas += (_lee(carpeta, "anillos_lecturas.json") or {}).get("medidas", [])     # radios y cotas de cuerpos redondos, por su contorno (proceso/revolucion.py)
     medidas += (_lee(carpeta, "cajas_lecturas.json") or {}).get("medidas", [])      # volúmenes medidos en esquina en fotos reales (proceso/leer_cajas.py)
     medidas = [m for m in medidas if m["pieza"] in piezas]
     if os.path.exists(os.path.join(carpeta, "fuentes.json")):      # los hechos se cruzan de nuevo desde la lista de fuentes: así no dependen de una selección antigua

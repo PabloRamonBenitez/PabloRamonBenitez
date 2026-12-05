@@ -87,3 +87,20 @@ def caja_comun(camaras, tamanos, alcance, n=40):
     ok = cuenta >= 0.8 * len(camaras)
     if not ok.any(): raise ValueError("no hay ninguna zona que vean casi todas las cámaras")
     return P[ok].min(0), P[ok].max(0)
+
+
+# ---------- la silueta de un cuerpo claro contra su fondo ----------
+def silueta_por_color(imagen_bgr, claro_min=150, saturacion_max=45, area_min=0.01, pasadas=4):
+    """Primera silueta, sin modelo entrenado: parte de lo claro y poco saturado (hormigón, piedra, encalado) y deja que un recorte por
+    color (GrabCut) decida el borde, para que entren las manchas y los vidrios que quedan rodeados y salga el suelo claro de alrededor.
+    Es una propuesta: su calidad hay que mirarla, y por eso el tallado nunca quita una celda por una sola foto. Devuelve unos y ceros."""
+    import cv2
+    from scipy.ndimage import binary_fill_holes
+    hsv = cv2.cvtColor(imagen_bgr, cv2.COLOR_BGR2HSV); semilla = ((hsv[..., 2] > claro_min) & (hsv[..., 1] < saturacion_max)).astype(np.uint8)
+    semilla = cv2.morphologyEx(semilla, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)); n, lab, st, _ = cv2.connectedComponentsWithStats(semilla); firme = np.zeros_like(semilla)
+    for i in range(1, n):
+        if st[i, cv2.CC_STAT_AREA] > area_min * semilla.size: firme[lab == i] = 1
+    if not firme.any(): return firme
+    cerca = cv2.dilate(firme, np.ones((41, 41), np.uint8)); M = np.full(firme.shape, cv2.GC_BGD, np.uint8); M[cerca > 0] = cv2.GC_PR_BGD; M[binary_fill_holes(firme)] = cv2.GC_PR_FGD; M[cv2.erode(firme, np.ones((9, 9), np.uint8)) > 0] = cv2.GC_FGD
+    cv2.grabCut(imagen_bgr, M, None, np.zeros((1, 65)), np.zeros((1, 65)), pasadas, cv2.GC_INIT_WITH_MASK)
+    out = binary_fill_holes(np.isin(M, (cv2.GC_FGD, cv2.GC_PR_FGD))).astype(np.uint8); return cv2.morphologyEx(out, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))

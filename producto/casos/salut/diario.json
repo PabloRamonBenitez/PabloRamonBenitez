@@ -9,11 +9,20 @@
    ]
   },
   {
-   "fecha": "2026-12-05T21:17:02",
+   "fecha": "2026-12-05T21:21:22",
    "disparador": "proyecto",
    "frases": [
     "Nada nuevo: el tablero sigue igual."
    ]
   }
- ]
+ ],
+ "entradas": {
+  "anillos.json": "f532ba25624e",
+  "cotas.json": "ced9cf1ec15c",
+  "edificio.json": "ee67abdfa69d",
+  "evidencias.json": "846dd644c21a",
+  "fuentes.json": "68b06b75ea0a",
+  "lecturas.json": "9b962f092f7f",
+  "representacion.json": "8202f16cce8d"
+ }
 }

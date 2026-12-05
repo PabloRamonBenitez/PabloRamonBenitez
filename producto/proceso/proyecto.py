@@ -14,6 +14,46 @@ CON_LECTOR = {"tablero_base.json", "representacion.json", "cotas.json", "lectura
 RESPONDE_EN = {"situar": "situaciones.json", "abatir": "abatimientos.json", "leer_cajas": "cajas.json", "medir_anillos": "anillos.json",     # dónde deja el agente lo que
                "leer_plano": "planos.json", "vista_arriba": "vistas_arriba.json", "clasificar": "clasificacion.json"}                       # señala o contesta, por herramienta
 ESQUINAS = "abajo a la izquierda, abajo a la derecha, arriba a la derecha, arriba a la izquierda"
+SALIDAS = {"tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "diario.json", "cajas_lecturas.json", "situar_lecturas.json",
+           "anillos_lecturas.json", "forma_lecturas.json"}                # lo que escribe el propio comando: no cuenta como algo que llega
+
+
+def huellas(carpeta):
+    """Una huella por cada archivo de entrada del proyecto (fuentes, respuestas del agente, lo declarado): si cambia alguna, ha llegado
+    algo que leer. Lo que escribe el propio comando no cuenta."""
+    import hashlib
+    out = {}
+    for n in sorted(os.listdir(carpeta)):
+        if n.endswith(".json") and n not in SALIDAS and (n in CON_LECTOR or n.startswith("plano_")):
+            out[n] = hashlib.sha1(open(os.path.join(carpeta, n), "rb").read()).hexdigest()[:12]
+    return out
+
+
+def que_ha_llegado(carpeta):
+    """Los archivos de entrada que han cambiado, aparecido o desaparecido desde la última vuelta (la huella se guarda en el diario)."""
+    antes = (_lee(carpeta, "diario.json") or {}).get("entradas")
+    if antes is None: return ["(primera vuelta)"]
+    ahora = huellas(carpeta)
+    return sorted([n for n in ahora if ahora[n] != antes.get(n)] + [f"{n} (quitado)" for n in antes if n not in ahora])
+
+
+def si_hay_cambios(carpeta, dir_imagenes=None, **k):
+    """Lanza una vuelta solo si ha llegado algo (una respuesta a un encargo, una fuente nueva, una clasificación): así la vuelta se
+    lanza sola, desde `--vigilar` o desde cualquier tarea que lo llame cada cierto tiempo. Devuelve el resultado de la vuelta, o None."""
+    llega = que_ha_llegado(carpeta)
+    if not llega: return None
+    return ejecutar(carpeta, dir_imagenes, disparador="llega: " + ", ".join(llega), **k)
+
+
+def vigilar(carpeta, cada=20.0, dir_imagenes=None, veces=None, avisa=print):
+    """Mira cada `cada` segundos si ha llegado algo y, si es así, lanza la vuelta y lo cuenta. `veces`: cuántas miradas (None: sin fin)."""
+    import time
+    n = 0
+    while veces is None or n < veces:
+        r = si_hay_cambios(carpeta, dir_imagenes)
+        if r: avisa(f"vuelta lanzada ({r.get('disparador')}): {r}")
+        n += 1
+        if veces is None or n < veces: time.sleep(cada)
 VISTA_DE_TIPO = {"satelite": "cenital", "ortofoto": "cenital", "plano": "dibujo", "dibujo": "dibujo", "maqueta": "maqueta", "foto": "suelo", "video": "recorrido"}
 
 
@@ -189,7 +229,7 @@ def encargos(carpeta, T, E, F):
     return out
 
 
-def diario(carpeta, antes, E, T, notas=()):
+def diario(carpeta, antes, E, T, notas=(), disparador="proyecto"):
     """El diario del buscaminas: qué ha cambiado en esta pasada respecto a la anterior, en frases (qué dato pasa a saberse o a cerrarse,
     qué contradicción aparece o se resuelve, qué medidas nuevas han entrado y de qué lector). Se añade a `diario.json`; si no ha cambiado
     nada y la última vuelta tampoco cambió nada, solo se actualiza su fecha."""
@@ -225,13 +265,14 @@ def diario(carpeta, antes, E, T, notas=()):
     elif not D.get("vueltas"): frases = [f"Empieza el diario: {resumen}."] + frases
     ahora = datetime.datetime.now().isoformat(timespec="seconds"); V = D.setdefault("vueltas", [])
     if not frases:
-        if V and V[-1].get("frases") == ["Nada nuevo: el tablero sigue igual."]: V[-1]["fecha"] = ahora
-        else: V.append(dict(fecha=ahora, disparador="proyecto", frases=["Nada nuevo: el tablero sigue igual."]))
-    else: V.append(dict(fecha=ahora, disparador="proyecto", frases=frases))
-    D["vueltas"] = V[-60:]; json.dump(D, open(os.path.join(carpeta, "diario.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1); return V[-1]
+        if V and V[-1].get("frases") == ["Nada nuevo: el tablero sigue igual."]: V[-1].update(fecha=ahora, disparador=disparador)
+        else: V.append(dict(fecha=ahora, disparador=disparador, frases=["Nada nuevo: el tablero sigue igual."]))
+    else: V.append(dict(fecha=ahora, disparador=disparador, frases=frases))
+    D["vueltas"] = V[-60:]; D["entradas"] = huellas(carpeta)                # la huella de las entradas: para saber, la próxima vez, si ha llegado algo
+    json.dump(D, open(os.path.join(carpeta, "diario.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1); return V[-1]
 
 
-def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=None, videos=()):
+def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=None, videos=(), disparador="proyecto"):
     """forma_trabajo: carpeta de trabajo de la forma (fuera del repositorio). Con vídeos, o con fotos ya preparadas y sin nube, se
     levanta la forma (lo caro); con la nube, se mide. Haya o no carpeta de trabajo, lo medido se contrasta en cada vuelta con el tablero."""
     unificar_fuentes(carpeta); clasificada = aplicar_clasificacion(carpeta); no_se_puede = aplicar_no_se_puede(carpeta)
@@ -255,7 +296,7 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=N
         levantar_forma.al_dia(carpeta)                              # lo medido en la forma, contrastado con el tablero de esta vuelta
     P = planos_tablero.dibujables(T, E); escribe("planos_tablero.json", P)
     escribe("encargos.json", dict(formato=1, encargos=encargos(carpeta, T, E, lee("fuentes.json"))))
-    diario(carpeta, antes_de_empezar, E, T, notas=[clasificada, no_se_puede])
+    diario(carpeta, antes_de_empezar, E, T, notas=[clasificada, no_se_puede], disparador=disparador)
     ed = lee("edificio.json") or {}; FL = lee("forma_lecturas.json"); J = jugadas.peticiones(T, E, lee("fuentes.json"), nombres=[ed["nombre"]] if ed.get("nombre") else []) + jugadas.de_la_forma(FL)
     escribe("jugadas.json", dict(formato=1, resumen=jugadas.resumen(J), caras_para_abatir=jugadas.caras_listas(E, T["piezas"]), peticiones=J, en_espera=jugadas.en_espera(E),
                                  forma=dict(resumen=FL.get("resumen"), avisos=FL.get("avisos", [])) if FL else None))
@@ -263,7 +304,7 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=N
         os.makedirs(salida, exist_ok=True); nombre = os.path.basename(os.path.normpath(carpeta)); planos_tablero.dibujar(P, os.path.join(salida, nombre + ".png"))
         m, _ = planos_tablero.volumen(T, E)
         if m is not None: m.export(os.path.join(salida, nombre + ".stl"))
-    return dict(vueltas=vuelta + 1, resumen=E["resumen"], peticiones=jugadas.resumen(J), minas=len(E["minas"]), encargos=len((lee("encargos.json") or {}).get("encargos", [])),
+    return dict(disparador=disparador, vueltas=vuelta + 1, resumen=E["resumen"], peticiones=jugadas.resumen(J), minas=len(E["minas"]), encargos=len((lee("encargos.json") or {}).get("encargos", [])),
                 forma=(FL or {}).get("resumen"))
 
 
@@ -278,6 +319,10 @@ if __name__ == "__main__":
         return v if varias else (v[0] if v else None)
     forma_trabajo, videos = opcion("--forma"), opcion("--video", varias=True)
     args = [a for a in sys.argv[1:] if not a.startswith("--") and a != forma_trabajo and a not in videos]
+    if "--vigilar" in sys.argv:                                     # se queda mirando: cada vez que llega una respuesta o una fuente, lanza la vuelta
+        cada = opcion("--vigilar"); vigilar(args[0], float(cada) if cada and cada.replace(".", "", 1).isdigit() else 20.0, args[1] if len(args) > 1 and args[1] != cada else None); sys.exit(0)
+    if "--si-hay-cambios" in sys.argv:
+        r = si_hay_cambios(args[0], args[1] if len(args) > 1 else None); print(r if r else "Nada nuevo que leer: no se lanza la vuelta."); sys.exit(0)
     if "--comprobar" not in sys.argv and "--que-toca" not in sys.argv: print(ejecutar(args[0], args[1] if len(args) > 1 else None, args[2] if len(args) > 2 else None, forma_trabajo=forma_trabajo, videos=videos))
     if "--que-toca" in sys.argv:
         for q in que_toca(args[0]): print("  TOCA:" if q.get("herramienta") else "  PARADO:" if q.get("falta") else "  ·", q["texto"])

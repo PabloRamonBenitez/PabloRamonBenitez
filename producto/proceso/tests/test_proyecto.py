@@ -120,3 +120,21 @@ def test_si_quien_mira_contesta_que_no_se_puede_el_buscaminas_pasa_a_la_siguient
     C = json.load(open(tmp_path / "no_se_puede.json")); assert C["aplicada"]["aceptadas"] == 1 and len(C["aplicada"]["rechazadas"]) == 2
     frases = " ".join(json.load(open(tmp_path / "diario.json"))["vueltas"][-1]["frases"]); assert "No se puede, según un modelo: torre en «" + primera + "» (la torre sale tapada por su sombra)" in frases
     ejecutar(c); assert json.load(open(tmp_path / "no_se_puede.json"))["aplicada"]["fecha"] == C["aplicada"]["fecha"]       # no se vuelve a aplicar
+
+
+def test_la_vuelta_se_lanza_sola_cuando_llega_una_respuesta(tmp_path):
+    """Sin nada nuevo, no se lanza la vuelta. Cuando llega una respuesta a un encargo (aquí, una clasificación), se lanza sola, y el
+    diario dice qué la ha lanzado. Lo que escribe el propio comando no cuenta como algo que llega."""
+    from proceso.proyecto import si_hay_cambios, que_ha_llegado, vigilar
+    m = lambda p, k, v, f: dict(id=f"{f}:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.03, fuente=f, metodo="medida")
+    json.dump(dict(formato=1, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma", nivel=1)], medidas_declaradas=[m("bloque", k, v, f) for k, v in dict(x=0, W=60, y=0, D=14, z=0, zt=8).items() for f in ("plano", "satelite")], reglas=[]), open(tmp_path / "tablero_base.json", "w"))
+    json.dump(dict(formato=1, partes=["bloque"], imagenes=[dict(id="foto_8", es_el_edificio="si", vista="suelo", partes=[], clasificada="deducido; sin revisar")]), open(tmp_path / "fuentes.json", "w"))
+    c = str(tmp_path); assert que_ha_llegado(c) == ["(primera vuelta)"]
+    assert si_hay_cambios(c)["disparador"] == "llega: (primera vuelta)"
+    assert que_ha_llegado(c) == [] and si_hay_cambios(c) is None                                           # nada nuevo: no se lanza
+    json.dump(dict(quien="una persona", respuestas=[dict(id="foto_8", es_el_edificio="si", vista="aerea_oblicua", lado="esquina", partes=["bloque"])]), open(tmp_path / "clasificacion.json", "w"))
+    assert que_ha_llegado(c) == ["clasificacion.json"]
+    avisos = []; vigilar(c, cada=0.01, veces=2, avisa=avisos.append)                                        # el vigilante la lanza una vez, y la segunda mirada ya no
+    assert len(avisos) == 1 and "llega: clasificacion.json" in avisos[0]
+    V = json.load(open(tmp_path / "diario.json"))["vueltas"][-1]; assert V["disparador"] == "llega: clasificacion.json" and any("Clasificación de una persona" in f for f in V["frases"])
+    assert que_ha_llegado(c) == []

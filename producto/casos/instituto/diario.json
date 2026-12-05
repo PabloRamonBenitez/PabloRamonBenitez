@@ -68,11 +68,24 @@
    ]
   },
   {
-   "fecha": "2026-12-05T21:16:55",
+   "fecha": "2026-12-05T21:21:15",
    "disparador": "proyecto",
    "frases": [
     "Nada nuevo: el tablero sigue igual."
    ]
   }
- ]
+ ],
+ "entradas": {
+  "abatimientos.json": "8bb38ebc6bea",
+  "cajas.json": "9d73ce463551",
+  "fuentes.json": "5de0dc3c19c1",
+  "no_se_puede.json": "e4fef8075826",
+  "plano_alzado_principal.json": "52b0bc48fac1",
+  "planos.json": "3da5d308a352",
+  "seleccion.json": "88e97b4c527c",
+  "tablero_base.json": "cf89964536f9",
+  "textos.json": "0df6a085c161",
+  "vistas_arriba.json": "87afe4055569",
+  "vistas_arriba_lecturas.json": "85b63c32e889"
+ }
 }

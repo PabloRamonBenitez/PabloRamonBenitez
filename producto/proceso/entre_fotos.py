@@ -179,7 +179,7 @@ def orden_de_puntos(estado):
             caras = [en_cara] if en_cara else [c for c in ("frente", "lado", "cubierta") if c not in p["caras_atadas"]]
             for c in caras:
                 como = "buscar" if en_cara else "señalar"          # dentro de una cara atada el sistema ya sabe dónde mirar; las esquinas de un volumen hay que darlas
-                donde = f"en {CARA_DICHA[c]} de su marco" if en_cara else f"de {CARA_DICHA[c]}"
+                donde = (f"en {CARA_DICHA[c]} de su marco" if en_cara else f"de {CARA_DICHA[c]}").replace("de el ", "del ")
                 pasos.append(dict(nivel=n["nivel"], pieza=p["id"], nombre=p["nombre"], cara=c, como=como, puntos=[e[0] for e in ESQUINAS],
                                   texto=f"{n['nombre'].capitalize()} · {p['nombre']}: las cuatro esquinas {donde}" + (" (se buscan dentro de ella)" if en_cara else " (hay que señalarlas en dos o tres fotos)")))
     return dict(pasos=sorted(pasos, key=lambda x: x["nivel"]), en_espera=espera)

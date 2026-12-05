@@ -144,8 +144,10 @@ lo hay. Estado del 05/12 por la noche, comprobado ejecutando los tres edificios:
 **Segundo edificio (05/12, noche).** Clasificadas todas sus fuentes (cuatro fotos estaban dos veces, con dos nombres: quedan unidas como
 una sola fuente). Medidos en las ortofotos el centro de la plataforma y el ancho de la plaza, con margen honesto. El largo de las salas y
 las alturas de la plaza y la plataforma **no salen de las fotos que hay** (desde arriba la cubierta en concha vuela; en las fotos lejanas
-o de maqueta los bordes no se distinguen): son justo las cotas que faltan para contrastar la forma del vídeo. Harían falta un plano o
-sección del proyecto, o el vídeo original del dron. Al medir la plaza salió una **precisión falsa del tablero** (dos lecturas de la misma
+o de maqueta los bordes no se distinguen): son justo las cotas que faltan para contrastar la forma del vídeo. **Corrección de Pablo:** no se piden
+planos: se mide con lo que hay. El buscaminas tiene ya la herramienta de medir con un objeto de tamaño conocido (personas, coches,
+furgonetas reconocidas por su modelo) y, cuando algo se para, pide medirlo en Google Earth, diciendo qué. Con ella, el alto de la sala
+sur sale de una furgoneta de techo alto y dos personas que tiene delante: 20,2 ± 1,3 m (con la otra fuente, 18,9–19,3 m, sin cerrar). Al medir la plaza salió una **precisión falsa del tablero** (dos lecturas de la misma
 imagen que apenas coincidían se cruzaban y daban un radio de ±5 cm): corregida, con su prueba.
 
 **Los abatimientos, dónde están.** Caja LECTORES, herramienta «abatir». La pasada lo propone cuando la pieza que falta está en el plano

@@ -137,5 +137,9 @@ Encargo de Pablo: estudiar si los puntos se pueden encontrar comparando varias f
 | 54 | Encargos reales del Crematorio | **Hecho** | Centro de la plataforma y ancho de la plaza medidos en las ortofotos, con margen honesto; «no se puede» con su motivo en el largo de las salas y en las alturas de la plaza y la plataforma: no salen de las fotos que hay |
 | 55 | Precisión falsa en el tablero | **Corregido** | Dos lecturas de una misma fuente que apenas se rozan se juntan en vez de cruzarse. Lo destapó la plaza del Crematorio (radio 38,0–38,1 m de dos lecturas de 39,0 y 37,1 m), cuyo ancho salía «cerrado» |
 
+| 56 | Medir con lo que hay (corrección de Pablo) | **Hecho** | El buscaminas ya no pide planos: mide con objetos de tamaño conocido de las fotos (herramienta nueva, con encargo, respuesta y lector) y pide medir en Google Earth lo que se para (fuente que existe siempre). Primera medida real: el alto de la sala sur con una furgoneta y dos personas |
+| 57 | Salut: lo antiguo es historia | **Hecho** | Los registros del expediente antiguo dejan de contarse como pendientes: el modelo del Salut ya está hecho |
+| 58 | «No se puede» por herramienta | **Hecho** | Decir que con una herramienta no se puede ya no bloquea las demás en esa foto |
+
 Lo siguiente: la lista única está en `ESTADO_Y_ROADMAP.md`, sección 2c.
 

@@ -26,6 +26,10 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 - **Método, no ejemplo.** Cada pieza se prueba primero con un edificio INVENTADO del que se conoce la respuesta, y luego se pasa por los
   tres de desarrollo sin tocar el código entre uno y otro. Ningún nombre de edificio en el código general (hay una prueba que lo vigila).
 - **Honestidad con los números.** Lo que no se sabe se dice. Lo dudoso se dibuja como dudoso. Nunca un número inventado.
+- **Medir con lo que hay; nunca pedir planos ni fotos de archivo** (Pablo, 05/12 por la noche: «tú tienes que hacer tu trabajo»). Si en
+  una foto sale una persona, un coche o una furgoneta, se mide con ellos (se reconoce el modelo si se puede). Y Google Earth existe
+  siempre, para cualquier edificio: lo que no se puede medir en las fotos se pide medirlo ahí, diciendo exactamente qué. El modelo del
+  Salut ya está hecho: no se le piden fotos viejas.
 - **Hablar claro, en español, sin jerga ni códigos** en lo que lee Pablo ni en la pantalla.
 - **Revisar la documentación antes y después** de cada tanda de trabajo.
 - Fotos y vídeos de terceros: NUNCA al repositorio (es público). Solo en la carpeta de trabajo de la sesión o en artefactos privados.

@@ -1,14 +1,14 @@
 {
  "formato": 1,
  "resumen": {
-  "leer": 17,
-  "buscar": 0,
+  "leer": 11,
+  "buscar": 4,
   "resolver": 0
  },
  "caras_para_abatir": [],
  "peticiones": [
   {
-   "pieza": "plaza",
+   "pieza": "plataforma",
    "eje": "Z",
    "estado": "supuesta",
    "falta": [
@@ -18,14 +18,14 @@
    "lado": "de frente o de costado",
    "nivel": 1,
    "tipo": "leer",
-   "fuente": "sm_mpk1",
-   "vista": "maqueta",
+   "fuente": "baa2d4c03a060c",
+   "vista": "suelo",
    "otras": [
-    "15ddceeb9607b6",
-    "a37b6c82662557",
-    "1909899375c199"
+    "f8291ed7eff833",
+    "33f8f281859b4e",
+    "F33f8f2"
    ],
-   "porque": "maqueta «sm_mpk1»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "ortofoto",
@@ -36,10 +36,35 @@
      "motivo": "vista desde arriba «ortofoto_bing» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "herramienta": "medir_anillos",
-   "referencia": "plataforma",
-   "como": "por su contorno, tomando Plataforma de las salas como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Plaza (podio) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (maqueta). Se puede sacar por su contorno, tomando Plataforma de las salas como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "medir alturas en una foto solo está hecho para cajas o sobre una cara ya conocida",
+   "texto": "Plataforma de las salas (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Su radio ya se sabe, pero medir alturas en una foto solo está hecho para cajas o sobre una cara ya conocida."
+  },
+  {
+   "pieza": "plaza",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "buscar",
+   "para_el_buscador": {
+    "altura_de_camara": "street",
+    "lado": "de frente o de costado",
+    "debe_verse": "Plaza (podio)",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Crematorio de Kyiv (Київський крематорій)\" fachada",
+     "\"Crematorio de Kyiv (Київський крематорій)\" lateral",
+     "\"Crematorio de Kyiv (Київський крематорій)\" facade",
+     "\"Crematorio de Kyiv (Київський крематорій)\" side view"
+    ]
+   },
+   "texto": "Plaza (podio) (cota de la base y alto): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista de frente o de costado, con el edificio entero, de lejos o desde arriba, donde se vea Plaza (podio)."
   },
   {
    "pieza": "sala_norte",
@@ -51,14 +76,14 @@
    "lado": "desde arriba",
    "nivel": 1,
    "tipo": "leer",
-   "fuente": "ortofoto",
-   "vista": "cenital",
+   "fuente": "15ddceeb9607b6",
+   "vista": "aerea_oblicua",
    "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
+    "a37b6c82662557",
+    "1909899375c199",
+    "Fa37b6c"
    ],
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros",
+   "porque": "vista aérea en escorzo «15ddceeb9607b6»: enseña esa pieza en planta, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "6a14ea2611fdd6",
@@ -73,9 +98,10 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en planta: mira justo en esa dirección"
     }
    ],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Sala norte (largo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
+   "texto": "Sala norte (largo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
    "pieza": "sala_norte",
@@ -125,14 +151,14 @@
    "lado": "desde arriba",
    "nivel": 1,
    "tipo": "leer",
-   "fuente": "ortofoto",
-   "vista": "cenital",
+   "fuente": "15ddceeb9607b6",
+   "vista": "aerea_oblicua",
    "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
+    "a37b6c82662557",
+    "1909899375c199",
+    "Fa37b6c"
    ],
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros",
+   "porque": "vista aérea en escorzo «15ddceeb9607b6»: enseña esa pieza en planta, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "6a14ea2611fdd6",
@@ -147,9 +173,10 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en planta: mira justo en esa dirección"
     }
    ],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Sala sur (largo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
+   "texto": "Sala sur (largo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
    "pieza": "sala_sur",
@@ -192,82 +219,52 @@
   {
    "pieza": "plataforma",
    "eje": "X",
-   "estado": "supuesta",
+   "estado": "acotada",
    "falta": [
-    "x"
+    "x",
+    "W"
    ],
    "lado": "de frente",
    "nivel": 1,
    "tipo": "leer",
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
-   ],
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Plataforma de las salas (posición a lo ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
-  },
-  {
-   "pieza": "plataforma",
-   "eje": "Y",
-   "estado": "supuesta",
-   "falta": [
-    "y"
-   ],
-   "lado": "de costado",
-   "nivel": 1,
-   "tipo": "leer",
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
-   ],
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros",
-   "no_sirven": [],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Plataforma de las salas (posición en fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
-  },
-  {
-   "pieza": "plataforma",
-   "eje": "Z",
-   "estado": "supuesta",
-   "falta": [
-    "z",
-    "H"
-   ],
-   "lado": "de frente o de costado",
-   "nivel": 1,
-   "tipo": "leer",
-   "fuente": "sm_mpk1",
-   "vista": "maqueta",
+   "fuente": "sm_mpk9",
+   "vista": "aerea_oblicua",
    "otras": [
     "baa2d4c03a060c",
     "f8291ed7eff833",
     "33f8f281859b4e"
    ],
-   "porque": "maqueta «sm_mpk1»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [
-    {
-     "fuente": "ortofoto",
-     "motivo": "vista desde arriba «ortofoto» no enseña nada en alto: mira justo en esa dirección"
-    },
-    {
-     "fuente": "ortofoto_bing",
-     "motivo": "vista desde arriba «ortofoto_bing» no enseña nada en alto: mira justo en esa dirección"
-    }
+   "porque": "vista aérea en escorzo «sm_mpk9»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene, y medirla en una foto solo está hecho para cajas o tomando como referencia otra pieza redonda de radio conocido",
+   "texto": "Plataforma de las salas (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene, y para medirla haría falta otra pieza redonda de radio conocido en la misma foto. Hace falta una vista desde arriba o un dibujo."
+  },
+  {
+   "pieza": "plataforma",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "y",
+    "D"
    ],
-   "herramienta": "medir_anillos",
-   "referencia": "plaza",
-   "como": "por su contorno, tomando Plaza (podio) como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Plataforma de las salas (cota de la base y alto): ya hay una imagen sin leer que lo enseña (maqueta). Se puede sacar por su contorno, tomando Plaza (podio) como referencia (hay que señalar el contorno de las dos)."
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "sm_mpk9",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "baa2d4c03a060c",
+    "f8291ed7eff833",
+    "33f8f281859b4e"
+   ],
+   "porque": "vista aérea en escorzo «sm_mpk9»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene, y medirla en una foto solo está hecho para cajas o tomando como referencia otra pieza redonda de radio conocido",
+   "texto": "Plataforma de las salas (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene, y para medirla haría falta otra pieza redonda de radio conocido en la misma foto. Hace falta una vista desde arriba o un dibujo."
   },
   {
    "pieza": "plaza",
@@ -279,19 +276,20 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "tipo": "leer",
-   "fuente": "ortofoto_bing",
-   "vista": "cenital",
-   "otras": [
-    "15ddceeb9607b6",
-    "a37b6c82662557",
-    "1909899375c199"
-   ],
-   "porque": "vista desde arriba «ortofoto_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Plaza (podio) (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "tipo": "buscar",
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de frente",
+    "debe_verse": "Plaza (podio)",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Crematorio de Kyiv (Київський крематорій)\" vista aérea",
+     "\"Crematorio de Kyiv (Київський крематорій)\" satélite",
+     "\"Crematorio de Kyiv (Київський крематорій)\" aerial view",
+     "\"Crematorio de Kyiv (Київський крематорій)\" satellite"
+    ]
+   },
+   "texto": "Plaza (podio) (posición a lo ancho y ancho): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Plaza (podio)."
   },
   {
    "pieza": "plaza",
@@ -302,19 +300,20 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
-   "tipo": "leer",
-   "fuente": "ortofoto_bing",
-   "vista": "cenital",
-   "otras": [
-    "15ddceeb9607b6",
-    "a37b6c82662557",
-    "1909899375c199"
-   ],
-   "porque": "vista desde arriba «ortofoto_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Plaza (podio) (radio): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "tipo": "buscar",
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "desde arriba",
+    "debe_verse": "Plaza (podio)",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Crematorio de Kyiv (Київський крематорій)\" vista aérea",
+     "\"Crematorio de Kyiv (Київський крематорій)\" satélite",
+     "\"Crematorio de Kyiv (Київський крематорій)\" aerial view",
+     "\"Crematorio de Kyiv (Київський крематорій)\" satellite"
+    ]
+   },
+   "texto": "Plaza (podio) (radio): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Plaza (podio)."
   },
   {
    "pieza": "plaza",
@@ -326,19 +325,20 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "tipo": "leer",
-   "fuente": "ortofoto_bing",
-   "vista": "cenital",
-   "otras": [
-    "15ddceeb9607b6",
-    "a37b6c82662557",
-    "1909899375c199"
-   ],
-   "porque": "vista desde arriba «ortofoto_bing»: enseña esa pieza en fondo, con un margen esperable de decímetros",
-   "no_sirven": [],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Plaza (podio) (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "tipo": "buscar",
+   "para_el_buscador": {
+    "altura_de_camara": "top_down",
+    "lado": "de costado",
+    "debe_verse": "Plaza (podio)",
+    "encuadre": "con el edificio entero, de lejos o desde arriba",
+    "consultas": [
+     "\"Crematorio de Kyiv (Київський крематорій)\" vista aérea",
+     "\"Crematorio de Kyiv (Київський крематорій)\" satélite",
+     "\"Crematorio de Kyiv (Київський крематорій)\" aerial view",
+     "\"Crematorio de Kyiv (Київський крематорій)\" satellite"
+    ]
+   },
+   "texto": "Plaza (podio) (posición en fondo y fondo): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Plaza (podio)."
   },
   {
    "pieza": "sala_norte",
@@ -350,14 +350,14 @@
    "lado": "desde arriba",
    "nivel": 1,
    "tipo": "leer",
-   "fuente": "ortofoto",
-   "vista": "cenital",
+   "fuente": "15ddceeb9607b6",
+   "vista": "aerea_oblicua",
    "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "1909899375c199"
+    "1909899375c199",
+    "7fd6101bd77b2e",
+    "sm_mpk9"
    ],
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros",
+   "porque": "vista aérea en escorzo «15ddceeb9607b6»: enseña esa pieza en planta, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "6a14ea2611fdd6",
@@ -372,9 +372,10 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en planta: mira justo en esa dirección"
     }
    ],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Sala norte (mitad del ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
+   "texto": "Sala norte (mitad del ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
    "pieza": "sala_norte",
@@ -424,14 +425,14 @@
    "lado": "desde arriba",
    "nivel": 1,
    "tipo": "leer",
-   "fuente": "ortofoto",
-   "vista": "cenital",
+   "fuente": "15ddceeb9607b6",
+   "vista": "aerea_oblicua",
    "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "1909899375c199"
+    "1909899375c199",
+    "7fd6101bd77b2e",
+    "sm_mpk9"
    ],
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros",
+   "porque": "vista aérea en escorzo «15ddceeb9607b6»: enseña esa pieza en planta, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "6a14ea2611fdd6",
@@ -446,9 +447,10 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en planta: mira justo en esa dirección"
     }
    ],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Sala sur (mitad del ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
+   "texto": "Sala sur (mitad del ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
    "pieza": "sala_sur",
@@ -487,54 +489,6 @@
    "como": "solo proporciones",
    "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
    "texto": "Sala sur (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
-  },
-  {
-   "pieza": "plataforma",
-   "eje": "X",
-   "estado": "acotada",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "tipo": "leer",
-   "fuente": "15ddceeb9607b6",
-   "vista": "aerea_oblicua",
-   "otras": [
-    "a37b6c82662557",
-    "1909899375c199",
-    "Fa37b6c"
-   ],
-   "porque": "vista aérea en escorzo «15ddceeb9607b6»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "herramienta": null,
-   "como": "no sería independiente",
-   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (ortofoto, ortofoto_bing), así que no sería una segunda fuente independiente",
-   "texto": "Plataforma de las salas (ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (ortofoto, ortofoto_bing): no sería una segunda fuente independiente."
-  },
-  {
-   "pieza": "plataforma",
-   "eje": "Y",
-   "estado": "acotada",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "nivel": 1,
-   "tipo": "leer",
-   "fuente": "15ddceeb9607b6",
-   "vista": "aerea_oblicua",
-   "otras": [
-    "a37b6c82662557",
-    "1909899375c199",
-    "Fa37b6c"
-   ],
-   "porque": "vista aérea en escorzo «15ddceeb9607b6»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "herramienta": null,
-   "como": "no sería independiente",
-   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (ortofoto, ortofoto_bing), así que no sería una segunda fuente independiente",
-   "texto": "Plataforma de las salas (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (ortofoto, ortofoto_bing): no sería una segunda fuente independiente."
   }
  ],
  "en_espera": [],

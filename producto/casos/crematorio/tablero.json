@@ -430,6 +430,42 @@
    "lector": "lectura del expediente anterior",
    "mecanismo": "huella@ortofoto",
    "epoca": null
+  },
+  {
+   "id": "ortofoto:plataforma.xc",
+   "pieza": "plataforma",
+   "variable": "xc",
+   "valor": 10.17,
+   "margen": 1.79,
+   "fuente": "ortofoto",
+   "metodo": "circulo_ajustado_en_vista_de_satelite",
+   "lector": "lectura señalada en la vista desde arriba",
+   "mecanismo": "huella@ortofoto",
+   "epoca": null
+  },
+  {
+   "id": "ortofoto:plataforma.yc",
+   "pieza": "plataforma",
+   "variable": "yc",
+   "valor": 8.57,
+   "margen": 0.72,
+   "fuente": "ortofoto",
+   "metodo": "circulo_ajustado_en_vista_de_satelite",
+   "lector": "lectura señalada en la vista desde arriba",
+   "mecanismo": "huella@ortofoto",
+   "epoca": null
+  },
+  {
+   "id": "ortofoto_bing:plaza.W",
+   "pieza": "plaza",
+   "variable": "W",
+   "valor": 78.49,
+   "margen": 4.0,
+   "fuente": "ortofoto_bing",
+   "metodo": "circulo_ajustado_en_vista_de_satelite",
+   "lector": "lectura señalada en la vista desde arriba",
+   "mecanismo": "satelite@bing",
+   "epoca": null
   }
  ],
  "reglas": [

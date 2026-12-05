@@ -114,8 +114,7 @@
    "vista": "aerea_oblicua",
    "otras": [
     "aerea_bn_aportada_por_pablo",
-    "inst7",
-    "inst10"
+    "inst7"
    ],
    "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más, y es de la época del proyecto",
    "no_sirven": [],
@@ -135,14 +134,14 @@
    "lado": "de frente o de costado",
    "nivel": 1,
    "tipo": "leer",
-   "fuente": "inst10",
+   "fuente": "inst",
    "vista": "suelo",
    "otras": [
-    "inst",
     "color_trasera",
-    "inst2"
+    "inst2",
+    "inst5"
    ],
-   "porque": "foto desde el suelo «inst10»: enseña esa pieza en alto, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "porque": "foto desde el suelo «inst»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "satelite_bing",
@@ -229,8 +228,7 @@
    "fuente": "inst10",
    "vista": "suelo",
    "otras": [
-    "inst7",
-    "aerea_epoca"
+    "inst7"
    ],
    "porque": "foto desde el suelo «inst10»: enseña esa pieza en alto, con un margen esperable de un metro o más, y es de la época del proyecto",
    "no_sirven": [
@@ -347,18 +345,19 @@
    "lado": "de frente",
    "nivel": 2,
    "tipo": "leer",
-   "fuente": "satelite_bing",
-   "vista": "cenital",
+   "fuente": "aerea_bn_aportada_por_pablo",
+   "vista": "aerea_oblicua",
    "otras": [
-    "huella_osm",
-    "aerea_epoca",
-    "aerea_bn_aportada_por_pablo"
+    "inst4",
+    "inst7",
+    "inst10"
    ],
-   "porque": "vista desde arriba «satelite_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
+   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Torre (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal), así que no sería una segunda fuente independiente",
+   "texto": "Torre (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (alzado_principal): no sería una segunda fuente independiente."
   },
   {
    "pieza": "torre",
@@ -370,23 +369,24 @@
    "lado": "de costado",
    "nivel": 2,
    "tipo": "leer",
-   "fuente": "satelite_bing",
-   "vista": "cenital",
+   "fuente": "aerea_bn_aportada_por_pablo",
+   "vista": "aerea_oblicua",
    "otras": [
-    "huella_osm",
-    "aerea_epoca",
-    "aerea_bn_aportada_por_pablo"
+    "inst4",
+    "inst7",
+    "inst"
    ],
-   "porque": "vista desde arriba «satelite_bing»: enseña esa pieza en fondo, con un margen esperable de decímetros",
+   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "alzado_principal",
      "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
     }
    ],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Torre (fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "herramienta": "leer_cajas",
+   "escala_de": "W",
+   "como": "señalando en la foto sus dos caras en esquina (ya se sabe su ancho, que da la escala)",
+   "texto": "Torre (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar señalando en la foto sus dos caras en esquina (ya se sabe su ancho, que da la escala)."
   },
   {
    "pieza": "banda_entre_plantas",

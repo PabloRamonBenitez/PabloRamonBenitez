@@ -295,3 +295,17 @@ def test_una_contradiccion_entre_el_dibujo_del_proyecto_y_lo_construido_lo_dice(
     M[1]["mecanismo"] = "proyecto:plano@seccion"                                                          # dos dibujos del proyecto que no coinciden: no es eso
     E = resolver(dict(formato=1, piezas=[dict(id="b", nombre="Bloque", forma="prisma")], medidas=M, reglas=[])).informe()
     m = next(m for m in E["minas"] if m.get("variable") == "zt"); assert not m["proyecto_frente_a_obra"] and "dibujo del proyecto" not in m["texto"]
+
+
+def test_dos_lecturas_de_la_misma_fuente_que_apenas_se_rozan_no_afinan_el_dato():
+    """Dos lecturas de la misma imagen (39,0 ± 1 y 37,1 ± 1) solo coinciden en 0,1 m: cruzarlas daría un radio de 38,0–38,1 m, una
+    precisión falsa que además pasaba a lo que se deduce de él (el ancho). Se juntan; y si se solapan de verdad, sí se cruzan."""
+    m = lambda i, v, f, mec: dict(id=i, pieza="plaza", variable="radio", valor=v, margen=1.0, fuente=f, metodo="lectura", mecanismo=mec)
+    P = [dict(id="plaza", nombre="Plaza", forma="cilindro", variables={"radio": {"eje": "XY"}})]
+    E = resolver(dict(formato=1, piezas=P, medidas=[m("a", 39.01, "orto", "evidencia@orto"), m("b", 37.11, "orto", "evidencia@orto")], reglas=[])).informe()
+    V = {(v["pieza"], v["variable"]): v for v in E["variables"]}; r, w = V[("plaza", "radio")], V[("plaza", "W")]
+    assert abs(r["min"] - 36.11) < 0.01 and abs(r["max"] - 40.01) < 0.01 and w["max"] - w["min"] > 7                      # se juntan; el ancho hereda la duda
+    E = resolver(dict(formato=1, piezas=P, medidas=[m("a", 39.0, "orto", "evidencia@orto"), m("b", 38.6, "orto", "evidencia@orto")], reglas=[])).informe()
+    r = {(v["pieza"], v["variable"]): v for v in E["variables"]}[("plaza", "radio")]; assert abs(r["min"] - 38.0) < 0.01 and abs(r["max"] - 39.6) < 0.01   # se solapan de verdad: se cruzan
+    E = resolver(dict(formato=1, piezas=P, medidas=[m("a", 39.01, "orto", "evidencia@orto"), m("c", 37.11, "bing", "satelite@bing")], reglas=[])).informe()
+    r = {(v["pieza"], v["variable"]): v for v in E["variables"]}[("plaza", "radio")]; assert abs(r["max"] - r["min"] - 0.1) < 0.01            # de fuentes distintas, sí se cruzan

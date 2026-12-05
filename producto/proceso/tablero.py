@@ -64,6 +64,20 @@ VE = {"X": "una vista desde arriba o un alzado de frente", "Y": "una vista desde
 def _mec(m): return m.get("mecanismo") or f"{m.get('metodo', '?')}@{m.get('fuente', '?')}"
 
 
+def _juntar(g):
+    """Rango de un grupo de medidas compatibles y lo fino que da cada mecanismo por sí solo (ver la nota de _cruzar)."""
+    por = defaultdict(list)
+    for m in g: por[_mec(m) if not m.get("supuesto") else ("supuesto", id(m))].append(m)
+    lo, hi, anchos = -INF, INF, {}
+    for mec, ms in por.items():
+        l = max(_rango(m)[0] for m in ms); h = min(_rango(m)[1] for m in ms); estrecho = min(_rango(m)[1] - _rango(m)[0] for m in ms)
+        juntas = len(ms) > 1 and h - l < 0.5 * estrecho - 1e-9
+        if juntas: l = min(_rango(m)[0] for m in ms); h = max(_rango(m)[1] for m in ms)                                         # apenas se rozan: se juntan
+        lo, hi = max(lo, l), min(hi, h)
+        if not isinstance(mec, tuple): anchos[mec] = h - l if juntas else estrecho
+    return (lo, hi), anchos
+
+
 def _rango(m):
     if "min" in m and "max" in m: return float(m["min"]), float(m["max"])
     g = float(m.get("margen", max(0.05, 0.01 * abs(m["valor"])))); return m["valor"] - g, m["valor"] + g
@@ -174,6 +188,9 @@ class Tablero:
         return self.objetivo is None or m.get("epoca") is None or str(m["epoca"]) == str(self.objetivo)
 
     # ---------- medidas → rango de cada variable ----------
+    # Lecturas de una MISMA fuente (mismo mecanismo) que apenas se rozan no afinan el dato: sus errores van juntos, y si casi no coinciden
+    # es que su margen era corto. Se juntan (de la más baja a la más alta) en vez de cruzarse; solo se cruzan si se solapan de verdad
+    # (al menos la mitad de la más estrecha). Entre fuentes distintas, sí se cruzan siempre.
     def _cruzar(self):
         por = defaultdict(list)
         for m in self.datos.get("medidas", []):
@@ -193,7 +210,7 @@ class Tablero:
                 g = tuple(m for m in ms if _rango(m)[0] <= _rango(a)[0] + 1e-9 <= _rango(m)[1] + 2e-9)
                 grupos.append((len({_mec(m) for m in g if not m.get("supuesto")}), len(g), g))
             grupos.sort(key=lambda t: (-t[0], -t[1])); _, _, g = grupos[0]
-            lo = max(_rango(m)[0] for m in g); hi = min(_rango(m)[1] for m in g); glo, ghi = lo, hi       # lo que dice el bando elegido, antes de abrirlo por un empate
+            (lo, hi), anchos = _juntar(g); glo, ghi = lo, hi                    # lo que dice el bando elegido, antes de abrirlo por un empate
             empate = any(t[0] == grupos[0][0] and not set(map(id, t[2])) & set(map(id, g)) for t in grupos[1:])
             if empate:                                                         # dos bandos con el mismo respaldo: no se elige; el dato queda entre los dos y no puede cerrarse
                 lo = min(_rango(m)[0] for m in ms); hi = max(_rango(m)[1] for m in ms)
@@ -202,9 +219,7 @@ class Tablero:
             for m in g:
                 if m.get("apoyada_en") and not m.get("supuesto"): v["apoyos"].setdefault(_mec(m), set()).update(m["apoyada_en"])
             v.update(lo=lo, hi=hi, medidas=[m.get("id") for m in g], discordantes=[m.get("id") for m in ms if m not in g])
-            v["anchos"] = {}                                                   # lo fino que es lo que da cada mecanismo por sí solo: dos lecturas gruesas que se rozan no dan un dato fino
-            for m in g:
-                if not m.get("supuesto"): v["anchos"][_mec(m)] = min(v["anchos"].get(_mec(m), INF), _rango(m)[1] - _rango(m)[0])
+            v["anchos"] = anchos                                               # lo fino que es lo que da cada mecanismo por sí solo: dos lecturas gruesas que se rozan no dan un dato fino
             v["mecanismos"] = {_mec(m) for m in g if not m.get("supuesto")}; v["fuentes"] = {m.get("fuente") for m in g}; v["supuesto"] = not v["mecanismos"]
             if any(m.get("convenio") for m in g): v["mecanismos"] = {"convenio"}; v["supuesto"] = False        # el origen de coordenadas: una definición, no una incógnita
             v["raices"] = {k}; v["directo"] = (lo, hi)

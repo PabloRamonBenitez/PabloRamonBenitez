@@ -103,18 +103,50 @@
    "frases": [
     "Plaza (podio): posición a lo ancho: de cerrada a acotada (-29.35–-26.59 m); ancho: de cerrada a acotada (74.49–80.02 m)."
    ]
+  },
+  {
+   "fecha": "2026-12-05T22:07:56",
+   "disparador": "llega: clasificacion.json",
+   "frases": [
+    "Clasificación de Claude, mirando cada imagen (05/12, noche): 13 fuentes clasificadas."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T22:08:41",
+   "disparador": "llega: fuentes.json, no_se_puede.json",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche): sala_norte en «ortofoto» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda); sala_sur en «ortofoto» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda); sala_norte en «ortofoto_bing» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)); sala_sur en «ortofoto_bing» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)); y 10 más."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T22:10:15",
+   "disparador": "llega: no_se_puede.json, objetos.json",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche): sala_sur en «1909899375c199» (el pie derecho de la concha queda medio tapado y se curva hacia atrás, detrás de la fachada: con la furgoneta delante, la escala no vale para ese ancho); sala_norte en «1909899375c199» (la sala que sale entera es la otra (la de las gradas a su derecha, la sur): de la norte solo se ve la punta de atrás); plataforma en «a37b6c82662557» (la persona está lejos del escalón de la plataforma, a otra distancia de la cámara: su escala no vale para él); plaza en «a37b6c82662557» (la persona está lejos del borde de la plaza, a otra distancia de la cámara: su escala no vale para él).",
+    "Sala sur: alto se estrecha de 3.00 a 0.43 m.",
+    "Sala norte: alto se estrecha de 3.00 a 0.43 m.",
+    "Medidas nuevas: 1 de objetos."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T22:10:48",
+   "disparador": "llega: no_se_puede.json",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche): plataforma en «1909899375c199» (la furgoneta y las personas están delante de la sala, lejos de las gradas de la plataforma y del borde de la plaza, a otra distancia de la cámara: su escala no vale para ellos); plaza en «1909899375c199» (la furgoneta y las personas están delante de la sala, lejos de las gradas de la plataforma y del borde de la plaza, a otra distancia de la cámara: su escala no vale para ellos)."
+   ]
   }
  ],
  "entradas": {
-  "clasificacion.json": "3261633aca4f",
+  "clasificacion.json": "f514435c9da2",
   "cotas.json": "107fbfed5be0",
   "edificio.json": "d0a070133356",
   "evidencias.json": "655d82176ce9",
   "forma.json": "0ab8722e23cd",
-  "fuentes.json": "2468bfd1c634",
+  "fuentes.json": "dde4913d7ced",
   "lecturas.json": "b69ec54f7c0a",
   "lecturas_proceso.json": "6b4b210fc071",
-  "no_se_puede.json": "58795cc1e736",
+  "no_se_puede.json": "89af87296540",
+  "objetos.json": "b1fdca7ab409",
   "representacion.json": "479e121c89a3",
   "seleccion.json": "10d547aec91d",
   "vistas_arriba.json": "e7bdf61ef265"

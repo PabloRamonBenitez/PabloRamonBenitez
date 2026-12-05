@@ -212,7 +212,7 @@
    "herramienta": null,
    "como": "solo proporciones",
    "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
-   "texto": "Sala en forma de disco (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
+   "texto": "Sala en forma de disco (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
   },
   {
    "pieza": "torre",
@@ -269,7 +269,7 @@
    "herramienta": null,
    "como": "solo proporciones",
    "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene, y medirla en una foto solo está hecho para cajas o tomando como referencia otra pieza redonda de radio conocido",
-   "texto": "Sala en forma de disco (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene, y para medirla haría falta otra pieza redonda de radio conocido en la misma foto. Hace falta una vista desde arriba o un dibujo."
+   "texto": "Sala en forma de disco (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene, y para medirla haría falta otra pieza redonda de radio conocido en la misma foto. Se puede situar en una vista desde arriba o en Google Earth."
   },
   {
    "pieza": "platillo",

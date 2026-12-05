@@ -85,7 +85,8 @@ def test_los_encargos_salen_de_la_pasada_y_una_clasificacion_contestada_entra_en
                    dict(id="foto_7", es_el_edificio="si", vista="suelo", lado="esquina", partes=["bloque", "ventana"]), dict(id="foto_8", es_el_edificio="si", vista="suelo", partes=[], clasificada="deducido; sin revisar")]), open(tmp_path / "fuentes.json", "w"))
     c = str(tmp_path); ejecutar(c); Q = que_toca(c); enc = json.load(open(tmp_path / "encargos.json"))["encargos"]
     toca = {(q.get("pieza"), q["herramienta"]) for q in Q if q.get("herramienta")}
-    assert {(e.get("pieza"), e["herramienta"]) for e in enc} <= toca                                        # nada que la pasada no pida
+    assert {(e.get("pieza"), e["herramienta"]) for e in enc if e["herramienta"] != "medir_en_google_earth"} <= toca          # nada que la pasada no pida
+    assert {e["pieza"] for e in enc if e["herramienta"] == "medir_en_google_earth"} <= {q.get("pieza") for q in Q if q.get("google_earth")}   # y lo parado, en Google Earth
     assert not any(e["pieza"] == "ventana" and e["herramienta"] == "situar" for e in enc if e.get("pieza"))  # la ventana está en la fachada: no se sitúa
     ab = next(e for e in enc if e["herramienta"] == "abatir"); assert ab["pieza"] == "ventana" and ab["foto"] == "foto_7" and ab["respuesta"]["cara_del_tablero"] == "frente"
     cl = next(e for e in enc if e["herramienta"] == "clasificar"); assert cl["fuentes"] == ["foto_8"] and cl["responde_en"] == "clasificacion.json" and {p["id"] for p in cl["piezas"]} == {"bloque", "ventana", "torre"}
@@ -159,3 +160,16 @@ def test_la_clasificacion_acepta_una_de_dos_piezas_sin_saber_cual():
     ok, mal, dis = aplicar_clasificacion(F, [dict(id="f1", es_el_edificio="si", vista="suelo", lado="frente", partes=["sala_a|sala_b"]), dict(id="f2", es_el_edificio="si", vista="suelo", lado="esquina", partes=["sala_a", "sala_b"])], "una persona")
     im = {x["id"]: x for x in F["imagenes"]}
     assert ok == 2 and not mal and not dis and im["f1"]["partes"] == ["sala_a|sala_b"] and im["f2"]["partes"] == ["sala_a", "sala_b"]
+
+
+def test_lo_medido_con_objetos_conocidos_y_en_google_earth_entra_al_tablero():
+    """Con una persona de 40 píxeles (1,70 m) y una furgoneta de techo alto de 66 (2,70 m) a su lado, una sala de 470 píxeles mide unos
+    19–20 m, con el margen del objeto, el de señalar y el de no estar justo en el mismo plano. Lo medido en Google Earth entra como una
+    fuente más, del edificio de hoy."""
+    from proceso.al_tablero import desde_objetos, desde_google_earth
+    M = desde_objetos(dict(lecturas=[dict(foto="f.jpg", pieza="sala", que="H", pieza_px=[[200, 600], [200, 130]], profundidad="delante",
+                                          objetos=[dict(objeto="persona_adulta", px=[[300, 656], [300, 616]]), dict(objeto="furgoneta_techo_alto", px=[[400, 651], [400, 585]])])]))
+    assert len(M) == 1 and M[0]["variable"] == "H" and M[0]["mecanismo"] == "objeto@f" and 18.5 < M[0]["valor"] < 20.5 and 0.8 < M[0]["margen"] < 2.0
+    assert desde_objetos(dict(lecturas=[dict(foto="f.jpg", pieza="sala", que="x", pieza_px=[[0, 0], [0, 10]], objetos=[dict(objeto="persona_adulta", px=[[0, 0], [0, 40]])])])) == []      # una posición no
+    G = desde_google_earth(dict(quien="Pablo", medidas=[dict(pieza="plaza", variable="W", valor=78.0, margen=1.0, como="regla de borde a borde")]))
+    assert G[0]["fuente"] == "google_earth" and G[0]["epoca"] == "hoy" and G[0]["valor"] == 78.0

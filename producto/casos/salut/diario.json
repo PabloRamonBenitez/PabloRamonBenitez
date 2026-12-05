@@ -23,7 +23,7 @@
    ]
   },
   {
-   "fecha": "2026-12-05T21:53:01",
+   "fecha": "2026-12-05T22:13:37",
    "disparador": "proyecto",
    "frases": [
     "Nada nuevo: el tablero sigue igual."
@@ -36,7 +36,7 @@
   "cotas.json": "ced9cf1ec15c",
   "edificio.json": "ee67abdfa69d",
   "evidencias.json": "846dd644c21a",
-  "fuentes.json": "874c66faf98a",
+  "fuentes.json": "cc699efb2e48",
   "lecturas.json": "9b962f092f7f",
   "representacion.json": "8202f16cce8d"
  }

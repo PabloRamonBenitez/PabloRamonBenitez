@@ -195,6 +195,49 @@ def desde_vistas_arriba(decl, lect):
     return M
 
 
+# ---------- de objetos de tamaño conocido que salen en las fotos ----------
+PROFUNDIDAD = {"junto": 0.02, "delante": 0.05, "detras": 0.05}           # lo que se aparta la escala si el objeto no está justo en el plano de lo que se mide
+TAMANOS_OBJETO = ("H", "W", "D", "largo", "semiancho", "radio")
+
+
+def desde_objetos(decl):
+    """`objetos.json`: {"lecturas": [{foto, pieza, que (H, W, D, largo…), pieza_px: [[x, y], [x, y]] (los dos extremos de lo que se
+    mide), objetos: [{objeto (del catálogo de expediente/escala.py), px: [[x, y], [x, y]] (los dos extremos de su medida)}],
+    profundidad: junto | delante | detras, error_al_senalar_px?}]}. Con cada objeto sale una escala (píxeles por metro) a esa distancia
+    de la cámara; se combinan, y lo que se mide sale de ella, con el margen del objeto, el de señalar y el de no estar justo en el mismo
+    plano. Solo para tamaños (un alto, un ancho, un largo): no da posiciones."""
+    from expediente.escala import OBJETOS
+    import math
+    M = []
+    for l in (decl or {}).get("lecturas", []):
+        if l.get("que") not in TAMANOS_OBJETO or not l.get("objetos") or l.get("profundidad", "junto") not in PROFUNDIDAD: continue
+        dist = lambda P: math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]); err = float(l.get("error_al_senalar_px", 2.0)); esc = []
+        for o in l["objetos"]:
+            if o.get("objeto") not in OBJETOS: continue
+            med, sig, _, _ = OBJETOS[o["objeto"]]; px = dist(o["px"])
+            if px <= 2 * err: continue                                  # un objeto de pocos píxeles no da escala
+            e = px / med; esc.append((e, e * math.sqrt((sig / med) ** 2 + (err / px) ** 2)))
+        if not esc: continue
+        w = [1 / s_ ** 2 for _, s_ in esc]; e = sum(x * wi for (x, _), wi in zip(esc, w)) / sum(w); se = math.sqrt(1 / sum(w))
+        px = dist(l["pieza_px"]); v = px / e
+        rel = math.sqrt((se / e) ** 2 + (err / px) ** 2 + PROFUNDIDAD[l.get("profundidad", "junto")] ** 2)
+        fu = os.path.splitext(str(l["foto"]))[0]
+        M.append(dict(id=f"{fu}:{l['pieza']}.{l['que']}:objetos", pieza=l["pieza"], variable=l["que"], valor=round(v, 2), margen=round(v * rel, 2), fuente=fu, metodo="objeto_de_tamano_conocido",
+                      lector="objetos", mecanismo=f"objeto@{fu}", epoca=l.get("epoca"), nota=", ".join(sorted({o["objeto"] for o in l["objetos"] if o.get("objeto") in OBJETOS}))))
+    return M
+
+
+def desde_google_earth(decl):
+    """`google_earth.json`: {quien, medidas: [{pieza, variable, valor, margen, como}]}: lo que quien usa el sistema ha medido con la regla
+    de Google Earth (o de Google Maps). Es una fuente que existe siempre, de cualquier edificio; enseña el edificio de hoy."""
+    M = []
+    for k, l in enumerate((decl or {}).get("medidas", [])):
+        if l.get("valor") is None or l.get("margen") is None: continue
+        M.append(dict(id=f"google_earth:{l['pieza']}.{l['variable']}:{k}", pieza=l["pieza"], variable=l["variable"], valor=float(l["valor"]), margen=float(l["margen"]), fuente="google_earth",
+                      metodo="regla_de_google_earth", lector=(decl or {}).get("quien") or "quien usa el sistema", mecanismo="google_earth", epoca="hoy", nota=l.get("como")))
+    return M
+
+
 # ---------- de los hechos cruzados entre fotos ----------
 TAMANOS = ("W", "D", "H")
 SIN_ECUACION = {"paralelo": "en esta capa todas las piezas van alineadas con los ejes: no añade nada", "perpendicular": "en esta capa todas las piezas van alineadas con los ejes: no añade nada"}
@@ -276,6 +319,8 @@ def construir(carpeta):
         for p in d["piezas"]: piezas[p["id"]] = p
     medidas += desde_textos((_lee(carpeta, "textos.json") or {}).get("textos", []))
     medidas += desde_vistas_arriba(_lee(carpeta, "vistas_arriba.json"), _lee(carpeta, "vistas_arriba_lecturas.json"))
+    medidas += desde_objetos(_lee(carpeta, "objetos.json"))           # tamaños medidos con personas, coches, puertas… que salen al lado
+    medidas += desde_google_earth(_lee(carpeta, "google_earth.json"))   # lo medido con la regla de Google Earth: una fuente que existe siempre
     medidas += (_lee(carpeta, "situar_lecturas.json") or {}).get("medidas", [])      # piezas situadas respecto a otra en una foto (proceso/situar.py)
     medidas += (_lee(carpeta, "anillos_lecturas.json") or {}).get("medidas", [])     # radios y cotas de cuerpos redondos, por su contorno (proceso/revolucion.py)
     medidas += (_lee(carpeta, "cajas_lecturas.json") or {}).get("medidas", [])      # volúmenes medidos en esquina en fotos reales (proceso/leer_cajas.py)

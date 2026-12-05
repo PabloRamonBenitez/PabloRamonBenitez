@@ -466,6 +466,19 @@
    "lector": "lectura señalada en la vista desde arriba",
    "mecanismo": "satelite@bing",
    "epoca": null
+  },
+  {
+   "id": "1909899375c199:sala_sur.H:objetos",
+   "pieza": "sala_sur",
+   "variable": "H",
+   "valor": 20.23,
+   "margen": 1.32,
+   "fuente": "1909899375c199",
+   "metodo": "objeto_de_tamano_conocido",
+   "lector": "objetos",
+   "mecanismo": "objeto@1909899375c199",
+   "epoca": null,
+   "nota": "furgoneta_techo_alto, persona_adulta"
   }
  ],
  "reglas": [

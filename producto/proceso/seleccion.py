@@ -50,7 +50,7 @@ def elegir(fuentes, pieza, eje, variables=(), leido=(), epoca=None):
         if not ve(im): fuera.append(dict(fuente=im["id"], motivo="no enseña esa pieza")); continue
         if f is None: fuera.append(dict(fuente=im["id"], motivo=f"{nombre_de(im)} no enseña nada {EJE_DICHO[eje]}: mira justo en esa dirección")); continue
         if variables and all((im["id"], pieza, k) in leido for k in variables): fuera.append(dict(fuente=im["id"], motivo="ya ha dado justo ese dato")); continue
-        ns = [n for n in im.get("no_sirve", []) if n.get("pieza") == pieza and (not n.get("variables") or not variables or set(n["variables"]) & set(variables))]
+        ns = [n for n in im.get("no_sirve", []) if n.get("pieza") == pieza and not n.get("herramienta") and (not n.get("variables") or not variables or set(n["variables"]) & set(variables))]
         if ns: fuera.append(dict(fuente=im["id"], motivo=f"quien la miró dice que no sirve para eso: {ns[0].get('motivo') or 'sin motivo'}")); continue
         propia = bool(epoca) and str(im.get("epoca")) == str(epoca)
         cand.append(dict(fuente=im["id"], im=im, finura_m=round(f, 2), de_la_epoca=propia,
@@ -73,9 +73,15 @@ def ya_lo_da(estado, pieza):
 VISTAS = ("cenital", "aerea_oblicua", "suelo", "interior", "maqueta", "dibujo", "obra", "detalle", "recorrido", "texto"); LADOS = ("frente", "esquina", "costado", "detras")
 
 
+def _objetos():
+    from expediente.escala import OBJETOS
+    return list(OBJETOS)
+
+
 def pendiente(im):
     """¿Falta clasificar esta fuente? Si lo que se sabe de ella es una deducción sin revisar, o si es una imagen del edificio que no dice
     qué piezas enseña. Un texto o un vídeo no se miden como una imagen: no tienen que decir qué piezas enseñan."""
+    if str(im.get("clasificada", "")).startswith("historia"): return False      # un registro de un trabajo anterior ya hecho: no se vuelve a revisar
     return "sin revisar" in str(im.get("clasificada", "")) or (im.get("es_el_edificio") == "si" and not im.get("partes") and im.get("vista") not in ("texto", "recorrido"))
 
 
@@ -88,7 +94,8 @@ def encargo_de_clasificar(tablero, estado, fuentes):
     desc = [dict(id=p["id"], nombre=p.get("nombre", p["id"]), forma=p.get("forma"), desde_m=V.get((p["id"], "z"), {}).get("min"), hasta_m=V.get((p["id"], "zt"), {}).get("max")) for p in piezas]
     pend = [im["id"] for im in (fuentes or {}).get("imagenes", []) if pendiente(im)]
     return dict(piezas=desc, pendientes=pend, preguntas=dict(es_el_edificio=["si", "no", "entorno", "dudoso"], vista=list(VISTAS), lado=list(LADOS) + [None], partes="lista de ids de las piezas que se ven, aunque sea en parte",
-                                                          misma_que="si es la misma imagen que otra fuente de la lista (con otro nombre), el id de esa otra; si no, nada"))
+                                                          misma_que="si es la misma imagen que otra fuente de la lista (con otro nombre), el id de esa otra; si no, nada",
+                                                          objetos="objetos de tamaño conocido que se ven junto al edificio (personas, coches, furgonetas, puertas…): " + ", ".join(_objetos())))
 
 
 def aplicar_clasificacion(fuentes, respuestas, quien):
@@ -110,4 +117,5 @@ def aplicar_clasificacion(fuentes, respuestas, quien):
         im.update(es_el_edificio=r["es_el_edificio"], vista=r["vista"], partes=sorted(set(nuevas) | {p for p in im.get("partes", []) if not cubre(p) or p in nuevas}), clasificada=f"por {quien}"); ok += 1
         if r.get("lado"): im["lado"] = r["lado"]
         if r.get("misma_que"): im["misma_que"] = r["misma_que"]          # la misma imagen con dos nombres: para el buscaminas, una sola fuente
+        if r.get("objetos"): im["objetos"] = sorted({o for o in r["objetos"] if o in _objetos()})      # personas, coches…: dan escala
     return ok, mal, dis

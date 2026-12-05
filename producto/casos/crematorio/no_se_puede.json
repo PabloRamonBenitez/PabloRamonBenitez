@@ -8,7 +8,8 @@
    "variables": [
     "largo"
    ],
-   "motivo": "desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda"
+   "motivo": "desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda",
+   "herramienta": "vista_arriba"
   },
   {
    "fuente": "ortofoto",
@@ -16,7 +17,8 @@
    "variables": [
     "largo"
    ],
-   "motivo": "desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda"
+   "motivo": "desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda",
+   "herramienta": "vista_arriba"
   },
   {
    "fuente": "ortofoto_bing",
@@ -24,7 +26,8 @@
    "variables": [
     "largo"
    ],
-   "motivo": "desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)"
+   "motivo": "desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)",
+   "herramienta": "vista_arriba"
   },
   {
    "fuente": "ortofoto_bing",
@@ -32,73 +35,129 @@
    "variables": [
     "largo"
    ],
-   "motivo": "desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)"
+   "motivo": "desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)",
+   "herramienta": "vista_arriba"
   },
   {
    "fuente": "sm_mpk1",
    "pieza": "plaza",
    "variables": [],
-   "motivo": "es la maqueta del parque entero: las salas y la plaza salen diminutas (unas decenas de píxeles) y sus bordes no se distinguen con la precisión que hace falta para medir por el contorno"
+   "motivo": "es la maqueta del parque entero: las salas y la plaza salen diminutas (unas decenas de píxeles) y sus bordes no se distinguen con la precisión que hace falta para medir por el contorno",
+   "herramienta": "medir_anillos"
   },
   {
    "fuente": "sm_mpk1",
    "pieza": "plataforma",
    "variables": [],
-   "motivo": "es la maqueta del parque entero: las salas y la plaza salen diminutas (unas decenas de píxeles) y sus bordes no se distinguen con la precisión que hace falta para medir por el contorno"
+   "motivo": "es la maqueta del parque entero: las salas y la plaza salen diminutas (unas decenas de píxeles) y sus bordes no se distinguen con la precisión que hace falta para medir por el contorno",
+   "herramienta": "medir_anillos"
   },
   {
    "fuente": "15ddceeb9607b6",
    "pieza": "plaza",
    "variables": [],
-   "motivo": "el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza"
+   "motivo": "el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza",
+   "herramienta": "medir_anillos"
   },
   {
    "fuente": "15ddceeb9607b6",
    "pieza": "plataforma",
    "variables": [],
-   "motivo": "el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza"
+   "motivo": "el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza",
+   "herramienta": "medir_anillos"
   },
   {
    "fuente": "a37b6c82662557",
    "pieza": "plaza",
    "variables": [],
-   "motivo": "el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto; el borde de la plaza lo cortan los caminos y el seto: con eso no se pueden medir sus alturas por el contorno"
+   "motivo": "el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto; el borde de la plaza lo cortan los caminos y el seto: con eso no se pueden medir sus alturas por el contorno",
+   "herramienta": "medir_anillos"
   },
   {
    "fuente": "a37b6c82662557",
    "pieza": "plataforma",
    "variables": [],
-   "motivo": "el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto; el borde de la plaza lo cortan los caminos y el seto: con eso no se pueden medir sus alturas por el contorno"
+   "motivo": "el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto; el borde de la plaza lo cortan los caminos y el seto: con eso no se pueden medir sus alturas por el contorno",
+   "herramienta": "medir_anillos"
   },
   {
    "fuente": "1909899375c199",
    "pieza": "plaza",
    "variables": [],
-   "motivo": "de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda), y medir por el contorno necesita sus dos extremos; el borde de la plaza lo cortan los coches y el seto"
+   "motivo": "de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda), y medir por el contorno necesita sus dos extremos; el borde de la plaza lo cortan los coches y el seto",
+   "herramienta": "medir_anillos"
   },
   {
    "fuente": "1909899375c199",
    "pieza": "plataforma",
    "variables": [],
-   "motivo": "de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda), y medir por el contorno necesita sus dos extremos; el borde de la plaza lo cortan los coches y el seto"
+   "motivo": "de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda), y medir por el contorno necesita sus dos extremos; el borde de la plaza lo cortan los coches y el seto",
+   "herramienta": "medir_anillos"
   },
   {
    "fuente": "sm_mpk10",
    "pieza": "plaza",
    "variables": [],
-   "motivo": "es una perspectiva dibujada del proyecto, sin escala ni cotas, y no se sabe si es una perspectiva exacta: sus anillos no sirven para medir alturas"
+   "motivo": "es una perspectiva dibujada del proyecto, sin escala ni cotas, y no se sabe si es una perspectiva exacta: sus anillos no sirven para medir alturas",
+   "herramienta": "medir_anillos"
   },
   {
    "fuente": "sm_mpk10",
    "pieza": "plataforma",
    "variables": [],
-   "motivo": "es una perspectiva dibujada del proyecto, sin escala ni cotas, y no se sabe si es una perspectiva exacta: sus anillos no sirven para medir alturas"
+   "motivo": "es una perspectiva dibujada del proyecto, sin escala ni cotas, y no se sabe si es una perspectiva exacta: sus anillos no sirven para medir alturas",
+   "herramienta": "medir_anillos"
+  },
+  {
+   "fuente": "1909899375c199",
+   "pieza": "sala_sur",
+   "variables": [
+    "semiancho",
+    "W"
+   ],
+   "herramienta": "objeto_de_escala",
+   "motivo": "el pie derecho de la concha queda medio tapado y se curva hacia atrás, detrás de la fachada: con la furgoneta delante, la escala no vale para ese ancho"
+  },
+  {
+   "fuente": "1909899375c199",
+   "pieza": "sala_norte",
+   "variables": [],
+   "herramienta": "objeto_de_escala",
+   "motivo": "la sala que sale entera es la otra (la de las gradas a su derecha, la sur): de la norte solo se ve la punta de atrás"
+  },
+  {
+   "fuente": "a37b6c82662557",
+   "pieza": "plataforma",
+   "variables": [],
+   "herramienta": "objeto_de_escala",
+   "motivo": "la persona está lejos del escalón de la plataforma, a otra distancia de la cámara: su escala no vale para él"
+  },
+  {
+   "fuente": "a37b6c82662557",
+   "pieza": "plaza",
+   "variables": [],
+   "herramienta": "objeto_de_escala",
+   "motivo": "la persona está lejos del borde de la plaza, a otra distancia de la cámara: su escala no vale para él"
+  },
+  {
+   "fuente": "1909899375c199",
+   "pieza": "plataforma",
+   "variables": [],
+   "herramienta": "objeto_de_escala",
+   "motivo": "la furgoneta y las personas están delante de la sala, lejos de las gradas de la plataforma y del borde de la plaza, a otra distancia de la cámara: su escala no vale para ellos"
+  },
+  {
+   "fuente": "1909899375c199",
+   "pieza": "plaza",
+   "variables": [],
+   "herramienta": "objeto_de_escala",
+   "motivo": "la furgoneta y las personas están delante de la sala, lejos de las gradas de la plataforma y del borde de la plaza, a otra distancia de la cámara: su escala no vale para ellos"
   }
  ],
  "aplicada": {
-  "huella": "2ceb99f516a7",
-  "fecha": "2026-12-05T21:50:03",
-  "aceptadas": 14,
+  "huella": "e39875c59287",
+  "fecha": "2026-12-05T22:10:47",
+  "aceptadas": 20,
   "rechazadas": []
  }
 }

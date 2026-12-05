@@ -10,9 +10,10 @@ import json, os, sys
 CON_LECTOR = {"tablero_base.json", "representacion.json", "cotas.json", "lecturas.json", "evidencias.json", "planos.json", "textos.json", "vistas_arriba.json", "vistas_arriba_lecturas.json",
               "abatimientos.json", "cajas.json", "cajas_lecturas.json", "situaciones.json", "situar_lecturas.json", "anillos.json", "anillos_lecturas.json", "fuentes.json", "seleccion.json", "edificio.json",
               "tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "forma.json", "forma_lecturas.json", "diario.json",
-              "clasificacion.json", "no_se_puede.json", "lecturas_proceso.json"}                 # lecturas_proceso.json lo lee el expediente antiguo (expediente/formato.py) al construir el tablero
+              "clasificacion.json", "no_se_puede.json", "lecturas_proceso.json", "objetos.json", "google_earth.json"}                 # lecturas_proceso.json lo lee el expediente antiguo (expediente/formato.py) al construir el tablero
 RESPONDE_EN = {"situar": "situaciones.json", "abatir": "abatimientos.json", "leer_cajas": "cajas.json", "medir_anillos": "anillos.json",     # dónde deja el agente lo que
-               "leer_plano": "planos.json", "vista_arriba": "vistas_arriba.json", "clasificar": "clasificacion.json"}                       # señala o contesta, por herramienta
+               "leer_plano": "planos.json", "vista_arriba": "vistas_arriba.json", "clasificar": "clasificacion.json",                       # señala o contesta, por herramienta
+               "objeto_de_escala": "objetos.json", "medir_en_google_earth": "google_earth.json"}
 ESQUINAS = "abajo a la izquierda, abajo a la derecha, arriba a la derecha, arriba a la izquierda"
 SALIDAS = {"tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "diario.json", "cajas_lecturas.json", "situar_lecturas.json",
            "anillos_lecturas.json", "forma_lecturas.json"}                # lo que escribe el propio comando: no cuenta como algo que llega
@@ -116,6 +117,7 @@ def aplicar_no_se_puede(carpeta):
         im = por.get(r.get("fuente"))
         if not im or r.get("pieza") not in piezas or not str(r.get("motivo") or "").strip(): mal.append(dict(r, rechazo="fuente o pieza que no existe, o sin motivo")); continue
         n = dict(pieza=r["pieza"], variables=list(r.get("variables") or []), motivo=r["motivo"].strip(), quien=C.get("quien") or "quien la miró")
+        if r.get("herramienta"): n["herramienta"] = r["herramienta"]   # no se puede con esa herramienta; con otra, quizá sí
         if n not in im.setdefault("no_sirve", []): im["no_sirve"].append(n); ok.append(r)        # en el diario, solo lo que entra ahora
     json.dump(F, open(os.path.join(carpeta, "fuentes.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     C["aplicada"] = dict(huella=huella, fecha=datetime.datetime.now().isoformat(timespec="seconds"), aceptadas=len(C["respuestas"]) - len(mal), rechazadas=mal)
@@ -199,6 +201,18 @@ def encargos(carpeta, T, E, F):
                             marcar=["de cada imagen: si es el edificio, qué tipo de vista es, desde qué lado, y cuáles de estas piezas se ven (aunque sea en parte)"],
                             respuesta=dict(quien="quién las ha mirado (una persona o un modelo)", respuestas="[{id, es_el_edificio, vista, lado, partes: [ids de piezas]}]")))
             continue
+        if not h and q.get("google_earth") and q.get("pieza"):           # se para: siempre queda medirlo en Google Earth (lo hace quien usa el sistema, con su regla)
+            from proceso.tablero import NOMBRE as NV
+            vs = [v for v in q.get("variables", []) if v in ("H", "W", "D", "largo", "semiancho", "radio", "z", "zt")]
+            if vs:
+                i = q["pieza"]; nom = nombre.get(i, i); alto = [v for v in vs if v in ("H", "z", "zt")]; planta = [v for v in vs if v not in alto]
+                que = " y ".join(NV.get(v, v) for v in vs)
+                out.append(dict(id=f"medir_en_google_earth:{i}", herramienta="medir_en_google_earth", pieza=i, foto=None, texto=f"{nom}: medir {que} en Google Earth.", responde_en=RESPONDE_EN["medir_en_google_earth"],
+                                marcar=([f"en la vista desde arriba, con la regla: {', '.join(NV.get(v, v) for v in planta)} de {nom}, de borde a borde y pasando por el centro"] if planta else [])
+                                       + ([f"en la vista 3D: el alto de {nom}, desde su base hasta su punto más alto (o la altura del terreno en los dos puntos)"] if alto else []),
+                                respuesta=dict(quien="quién ha medido", medidas=f"[{{pieza: {i}, variable: {' | '.join(vs)}, valor: metros, margen: metros (lo que dudas), como: en una frase}}]"),
+                                si_no_se_puede=dict(responde_en="no_se_puede.json", respuesta=dict(fuente="google_earth", pieza=i, variables=vs, motivo="por qué no se puede, en una frase"))))
+            continue
         if h not in RESPONDE_EN or not q.get("pieza"): continue
         i, ref, f = q["pieza"], q.get("referencia"), q.get("fuente"); nom, nref = nombre.get(i, i), nombre.get(ref, ref)
         e = dict(id=f"{h}:{i}" + (f":{ref}" if ref else ""), herramienta=h, pieza=i, foto=f, referencia=ref, texto=q["texto"], responde_en=RESPONDE_EN[h])
@@ -220,13 +234,20 @@ def encargos(carpeta, T, E, F):
         elif h == "leer_plano":
             e.update(marcar=[f"en el dibujo, el rectángulo que ocupa {nom}: sus bordes izquierdo, de arriba, derecho y de abajo, en píxeles del dibujo (el que no se vea, vacío)"],
                      respuesta=dict(plano=f, piezas={i: "[izquierda, arriba, derecha, abajo]"}))
+        elif h == "objeto_de_escala":
+            from proceso.tablero import NOMBRE as NV
+            vs = [v for v in q.get("variables") or [] if v in ("H", "W", "D", "largo", "semiancho", "radio")]
+            e.update(marcar=[f"los dos extremos de cada {('objeto de tamaño conocido')} que se vea junto a {nom} (de una persona, el pie y la cabeza; de un coche o una furgoneta, el suelo y el techo), y qué es (de qué modelo, si se reconoce)",
+                             f"los dos extremos de lo que se mide de {nom} ({' y '.join(NV.get(v, v) for v in vs)}): si es un alto, su base y su punto más alto"],
+                     respuesta=dict(foto=f, pieza=i, que=" | ".join(vs), pieza_px="[[x, y], [x, y]]", objetos="[{objeto: persona_adulta | turismo_alto | furgoneta_techo_alto | puerta_paso | …, px: [[x, y], [x, y]]}]",
+                                    profundidad="junto | delante | detras (dónde está el objeto respecto a lo que se mide)"))
         elif h == "vista_arriba":
             vs = q.get("variables") or ["x", "W", "y", "D"]; k = next((v for v in vs if v in ("radio", "W", "D")), None)      # de un círculo sale su diámetro: vale para el ancho, el fondo o el radio
             redonda = forma.get(i) in ("cilindro", "revolucion") and k is not None                                          # su posición, en cambio, se lee como cualquier otra
             e.update(marcar=["en la vista desde arriba, " + (f"tres puntos o más del borde de {nom}" + ("" if redonda else ", para leer dónde está su centro") if forma.get(i) in ("cilindro", "revolucion") else f"las cuatro esquinas de la planta de {nom}")],
                      respuesta=dict(circulos=f"[{{pieza: {i}, variable: {k}, factor: {1 if k == 'radio' else 2}, pista: {{centro_m: [x, y], radio_m: r}}}}]") if redonda
                                else dict(lecturas_declaradas=f"[{{pieza: {i}, variable: {' | '.join(vs)}, valor: metros, margen: metros, fuente: {f}}}]"))
-        e["si_no_se_puede"] = dict(responde_en="no_se_puede.json", respuesta=dict(fuente=f, pieza=i, variables=q.get("variables") or [], motivo="por qué no se puede, en una frase"))
+        e["si_no_se_puede"] = dict(responde_en="no_se_puede.json", respuesta=dict(fuente=f, pieza=i, variables=q.get("variables") or [], herramienta=h, motivo="por qué no se puede, en una frase"))
         out.append(e)
     return out
 

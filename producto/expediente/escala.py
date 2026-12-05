@@ -13,6 +13,8 @@ OBJETOS = {
     "turismo_alto": (1.50, 0.08, "alto", "turismo; un todoterreno o furgoneta es más alto"),
     "turismo_rueda": (0.65, 0.04, "diámetro de la rueda", "turismo"),
     "furgoneta_alto": (2.10, 0.25, "alto", ""),
+    "furgoneta_techo_alto": (2.70, 0.15, "alto, del suelo al techo (sin lo que lleve encima)", "furgoneta o microbús de techo alto, tipo Mercedes Sprinter o Volkswagen Crafter"),
+    "microbus_largo": (7.0, 0.5, "largo", "microbús urbano (marshrutka)"),
     "autobus_largo": (12.0, 0.6, "largo", "autobús urbano rígido"),
     "puerta_paso": (2.10, 0.10, "alto del paso de una puerta corriente", "las puertas de servicio y de vivienda; un portón no sirve"),
     "escalon_contrahuella": (0.17, 0.015, "alto de un escalón", "escaleras exteriores de uso público"),

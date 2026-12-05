@@ -109,12 +109,41 @@
    "vista": "texto",
    "lado": null,
    "partes": []
+  },
+  {
+   "id": "1909899375c199",
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma",
+    "plaza"
+   ],
+   "objetos": [
+    "furgoneta_techo_alto",
+    "persona_adulta"
+   ]
+  },
+  {
+   "id": "a37b6c82662557",
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma",
+    "plaza"
+   ],
+   "objetos": [
+    "persona_adulta"
+   ]
   }
  ],
  "aplicada": {
-  "huella": "32945a023e9f",
-  "fecha": "2026-12-05T21:42:32",
-  "aceptadas": 11,
+  "huella": "40544168325c",
+  "fecha": "2026-12-05T22:07:55",
+  "aceptadas": 13,
   "rechazadas": [],
   "discrepancias": []
  }

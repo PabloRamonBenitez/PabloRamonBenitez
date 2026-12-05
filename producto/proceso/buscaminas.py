@@ -40,6 +40,11 @@ LADO_PARA = {"frente": (None, "frente", "esquina"), "lado": (None, "costado", "e
 EJE_DE = {"x": "X", "W": "X", "xc": "X", "y": "Y", "D": "Y", "yc": "Y", "z": "Z", "H": "Z", "zt": "Z"}
 REDONDAS = ("cilindro", "revolucion")
 CARAS_VARS = {"frente": ("x", "W", "z", "zt"), "lado": ("y", "D", "z", "zt"), "cubierta": ("x", "W", "y", "D")}      # las esquinas de cada cara
+TAMANOS = ("H", "W", "D", "largo", "semiancho", "radio")                # lo que se puede medir con un objeto de tamaño conocido al lado (no posiciones)
+DICHO_OBJETO = {"persona_adulta": "una persona", "turismo_largo": "un coche", "turismo_alto": "un coche", "turismo_rueda": "un coche", "furgoneta_alto": "una furgoneta",
+                "furgoneta_techo_alto": "una furgoneta de techo alto", "autobus_largo": "un autobús", "microbus_largo": "un microbús", "puerta_paso": "una puerta",
+                "escalon_contrahuella": "un escalón", "escalon_huella": "un escalón", "bordillo": "un bordillo", "barandilla": "una barandilla"}
+def objetos_dichos(objetos): return " y ".join(dict.fromkeys(DICHO_OBJETO.get(o, o.replace("_", " ")) for o in objetos))
 CAJAS = (None, "prisma", "caja")
 ATRAVIESA = {"frente": "Y", "lado": "X"}                              # el eje que atraviesa cada cara (la cubierta, el Z, sí se pide: lo que hay encima tiene alto)
 NO_SE_PIDE = ("espera", "en_su_cara", "sale_de", "girada")          # decisiones que no son una petición
@@ -76,7 +81,10 @@ class Contexto:
             if self.formas.get(q) in REDONDAS and k in ("W", "D", "radio"): self.cambio |= {(q, "W"), (q, "D"), (q, "radio")}
         self.rechazo = {(f, q, r.get("herramienta")): r.get("motivo") for r in tablero.get("rechazadas", []) for q in r.get("piezas", [])
                         for f in {r.get("fuente")} | self.alias.get(r.get("fuente"), set())}      # respuestas que el algoritmo rechazó (también con el otro nombre de la imagen)
-        self.no_sirve = {(a, n.get("pieza")) for im in self.F.get("imagenes", []) for n in im.get("no_sirve", []) for a in {im["id"]} | self.alias.get(im["id"], set())}
+        self.no_sirve = {(a, n.get("pieza")) for im in self.F.get("imagenes", []) for n in im.get("no_sirve", []) if not n.get("herramienta") for a in {im["id"]} | self.alias.get(im["id"], set())}
+        for im in self.F.get("imagenes", []):                           # «no se puede» con una herramienta concreta: esa no, otra quizá sí
+            for n in im.get("no_sirve", []):
+                if n.get("herramienta"): self.rechazo.update({(a, n.get("pieza"), n["herramienta"]): "según quien la miró, " + str(n.get("motivo")) for a in {im["id"]} | self.alias.get(im["id"], set())})
         self.huecos = {(j["pieza"], k) for j in estado.get("jugadas", []) if j.get("pieza") and j.get("variables") for k in j["variables"]}
         self.refs = [i for i, p in self.piezas.items() if p.get("forma") in ("prisma", "caja") and all(self.ok(i, k) for k in ("x", "W", "y", "z", "zt"))]
         self.hay_video = any(im.get("vista") == "recorrido" and im.get("es_el_edificio") == "si" for im in self.F.get("imagenes", []))
@@ -151,6 +159,11 @@ def _herramientas(c, hueco, im, firme_solo):
         for ref in sorted([a for a in c.refs if a != i and c.ve(im, a)], key=lambda a: a != marco):
             como = f"situándola respecto a {c.nombre[ref]}: señalar las dos caras de {c.nombre[ref]} y el pie de una esquina de {nom}"
             yield dict(herramienta="situar", referencia=ref, como=como, frase="Se puede sacar " + como + ".")
+    redonda = p.get("forma") in REDONDAS                                # con un objeto al lado solo se mide lo que queda de frente a la cámara: el alto siempre;
+    de_frente = {"H"} | ({"W", "D", "radio"} if redonda else set()) | ({"W", "semiancho"} if im.get("lado") in ("frente", "detras") else set()) | ({"D", "largo"} if im.get("lado") == "costado" else set())
+    if im.get("objetos") and im.get("vista") in ("suelo", "aerea_oblicua", "obra") and set(vs) & de_frente:      # una persona o un coche al lado: dan la escala
+        como = f"con {objetos_dichos(im['objetos'])} que sale{'n' if len(im['objetos']) > 1 else ''} a su lado en la foto (hay que señalar sus extremos y los de {nom})"
+        yield dict(herramienta="objeto_de_escala", objetos=im["objetos"], como=como, frase="Se puede sacar " + como + ".")
     for _, k, r in (valen if not firme_solo else []):
         como = f"abatiendo {CARA_DICHA[k['cara']]} de {c.nombre[k['pieza']]}, si {nom} está en su mismo plano (no se sabe)"
         yield dict(herramienta="abatir", referencia=k["pieza"], cara=k["cara"], en_el_plano=r, como=como, frase=f"Se podría sacar {como}; mientras no se compruebe, lo medido será un supuesto.")
@@ -161,9 +174,9 @@ def _sin_herramienta(c, hueco, im):
     i, eje, vs = hueco["pieza"], hueco["eje"], hueco["falta"]; p = c.piezas.get(i, {}); nom = c.nombre[i]; _, fuera = _abatir(c, i, eje, im)
     rechazadas = [h for h in _herramientas(c, hueco, im, False) if (im["id"], i, h["herramienta"]) in c.rechazo]
     if rechazadas:
-        motivo = c.rechazo[(im["id"], i, rechazadas[0]["herramienta"])]
-        return ("ya se intentó", f"Ya se intentó en esta foto y el algoritmo rechazó la respuesta: {motivo}.",
-                f"ya se intentó en esa foto y el algoritmo rechazó la respuesta ({motivo})")
+        motivo = c.rechazo[(im["id"], i, rechazadas[0]["herramienta"])]; agente = str(motivo).startswith("según quien la miró")
+        return ("ya se intentó", f"Ya se intentó en esta foto: {motivo}." if agente else f"Ya se intentó en esta foto y el algoritmo rechazó la respuesta: {motivo}.",
+                f"ya se intentó en esa foto: no se puede {motivo}" if agente else f"ya se intentó en esa foto y el algoritmo rechazó la respuesta ({motivo})")
     dependen = [h for h in _herramientas(c, hueco, im, False) if not _independiente(c, hueco, h)]
     if dependen:
         de = sorted(c.ya_lo_dan(hueco["pieza"], hueco["falta"]))
@@ -171,7 +184,7 @@ def _sin_herramienta(c, hueco, im):
                 f"lo que lo mediría en esa foto se apoya en lo mismo que ya lo da ({', '.join(de)}), así que no sería una segunda fuente independiente")
     if set(vs) & {"x", "y"} and p.get("forma") not in CAJAS and im.get("vista") in FOTOS:
         mide = bool(set(vs) & {"W", "D", "H", "z", "zt", "radio"})          # además de situarla, hay que medirla
-        return ("solo proporciones", "Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene" + (", y para medirla haría falta otra pieza redonda de radio conocido en la misma foto" if mide else "") + ". Hace falta una vista desde arriba o un dibujo.",
+        return ("solo proporciones", "Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene" + (", y para medirla haría falta otra pieza redonda de radio conocido en la misma foto" if mide else "") + ". Se puede situar en una vista desde arriba o en Google Earth.",
                 "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene" + (", y medirla en una foto solo está hecho para cajas o tomando como referencia otra pieza redonda de radio conocido" if mide else ""))
     if fuera and im.get("vista") in FOTOS:
         return ("ninguna cara conocida está en su plano", f"No se puede abatir sobre {c.nombre[fuera[0]['pieza']]}: {nom} no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones.",
@@ -269,19 +282,18 @@ def por_pieza(decisiones, contexto):
             texto = {"leer_plano": f"{nom}: leer {que} en el dibujo «{f}».", "vista_arriba": f"{nom}: medir {que} en la vista desde arriba «{f}».",
                      "leer_cajas": f"{nom}: medir {que} en la foto «{f}», señalando sus dos caras.",
                      "medir_anillos": f"{nom}: medir su radio y sus cotas por su contorno en «{f}», tomando {ref} como referencia (hay que señalar el contorno de las dos).",
-                     "situar": f"{nom}: situarla respecto a {ref} en la foto «{f}»."}[h]
+                     "situar": f"{nom}: situarla respecto a {ref} en la foto «{f}».",
+                     "objeto_de_escala": f"{nom}: medir {que} en la foto «{f}» con {objetos_dichos(toca.get('objetos', []))} que sale{'n' if len(toca.get('objetos', [])) > 1 else ''} a su lado (hay que señalar sus extremos y los de {nom})."}[h]
             texto += por_que.get(toca["estado"], "")
-            pasos.append(dict(info, herramienta=h, fuente=f, referencia=toca.get("referencia"), estado=toca["estado"], variables=toca["falta"], texto=texto)); continue
+            pasos.append(dict(info, herramienta=h, fuente=f, referencia=toca.get("referencia"), estado=toca["estado"], variables=toca["falta"], objetos=toca.get("objetos"), texto=texto)); continue
         d = vivas[0]; que = " y ".join(NOMBRE.get(k, k) for k in d["falta"])
-        if d["tipo"] == "buscar": pasos.append(dict(info, falta="una fuente que enseñe esa pieza", estado=d["estado"], texto=f"{nom}: falta saber {que} y ninguna fuente lo enseña: hay que buscarla (va en las peticiones al buscador).")); continue
+        if d["tipo"] == "buscar": pasos.append(dict(info, falta="una fuente que enseñe esa pieza", estado=d["estado"], variables=d["falta"], google_earth=True, texto=f"{nom}: falta saber {que} y ninguna fuente lo enseña: hay que buscarla (va en las peticiones al buscador), o medirlo en Google Earth.")); continue
         causa = d.get("causa") or "no hay herramienta para medirla ahí"; independiente = "no sería una segunda fuente independiente" in causa
         falta = "una fuente independiente" if independiente else "otra respuesta u otra fuente" if causa.startswith("ya se intentó") else "una pieza de referencia" if "pieza en forma de caja" in causa else "una herramienta"
         texto = (f"{nom}: falta {que}. La mejor fuente es «{d['fuente']}», pero no hay herramienta para medirlo ahí: {causa}. "
-                 + ("Haría falta otra fuente que no dependa de esa: otro dibujo, una vista desde arriba de la época, o una foto donde salga junto a otra pieza medida por otro lado." if independiente
-                    else "Se puede señalar otra vez con más cuidado (borrando la respuesta rechazada) o buscar otra fuente." if causa.startswith("ya se intentó")
-                    else "Haría falta un dibujo, una vista desde arriba, o partir de otra pieza de medida conocida.")
-                 + ("" if c.hay_video else " Un vídeo o una serie de fotos seguidas alrededor del edificio permitiría levantar su forma real (hoy eso da la forma y las medidas del conjunto, no las de cada pieza por separado)."))
-        paso = dict(info, falta=falta, fuente=d["fuente"], estado=d["estado"], texto=texto)
-        if not c.hay_video: paso["pide"] = "un vídeo o una serie de fotos seguidas alrededor del edificio"
+                 + ("Haría falta una fuente que no dependa de esa: una foto con una persona o un coche a su lado, o medirlo en Google Earth." if independiente
+                    else "Se puede pasar a otra foto (con una persona o un coche a su lado) o medirlo en Google Earth." if causa.startswith("ya se intentó")
+                    else "Se puede medir con una persona o un coche que salga a su lado en alguna foto, o en Google Earth."))
+        paso = dict(info, falta=falta, fuente=d["fuente"], estado=d["estado"], variables=d["falta"], google_earth=True, texto=texto)
         pasos.append(paso)
     return sorted(pasos, key=lambda p: (p["nivel"], bool(p.get("espera_a")), p["urgencia"]))

@@ -2,136 +2,6 @@
  "formato": 1,
  "encargos": [
   {
-   "id": "clasificar",
-   "herramienta": "clasificar",
-   "fuentes": [
-    "satélite",
-    "dron",
-    "foto de frente",
-    "satélite A–D + A–E",
-    "satélite D–C",
-    "Google",
-    "satélite PDF",
-    "satélite F61",
-    "satélite F60",
-    "foto lateral",
-    "Bing",
-    "satélite F37",
-    "satélite F36",
-    "F19",
-    "F08",
-    "F04",
-    "F06",
-    "F10",
-    "F11",
-    "F12",
-    "F13",
-    "F22",
-    "F35",
-    "F38",
-    "F58",
-    "ESC-LAT",
-    "BOOKING",
-    "FRONTAL"
-   ],
-   "piezas": [
-    {
-     "id": "base",
-     "nombre": "Base (planta baja y alas)",
-     "forma": "prisma",
-     "desde_m": -0.5,
-     "hasta_m": 7.5
-    },
-    {
-     "id": "columna",
-     "nombre": "Columna",
-     "forma": "cilindro",
-     "desde_m": -0.5,
-     "hasta_m": 9.32
-    },
-    {
-     "id": "cuello",
-     "nombre": "Cuello",
-     "forma": "cilindro",
-     "desde_m": 8.9,
-     "hasta_m": 14.8
-    },
-    {
-     "id": "barril",
-     "nombre": "Barril",
-     "forma": "cilindro",
-     "desde_m": 14.11,
-     "hasta_m": 34.22
-    },
-    {
-     "id": "tambor",
-     "nombre": "Tambor",
-     "forma": "cilindro",
-     "desde_m": 32.117,
-     "hasta_m": 38.6
-    },
-    {
-     "id": "banda",
-     "nombre": "Banda acristalada",
-     "forma": "cilindro",
-     "desde_m": 37.587,
-     "hasta_m": 42.549
-    },
-    {
-     "id": "visera",
-     "nombre": "Visera",
-     "forma": "cilindro",
-     "desde_m": 40.071,
-     "hasta_m": 44.496
-    },
-    {
-     "id": "remate",
-     "nombre": "Remate",
-     "forma": "cilindro",
-     "desde_m": 41.904,
-     "hasta_m": 50.14
-    }
-   ],
-   "preguntas": {
-    "es_el_edificio": [
-     "si",
-     "no",
-     "entorno",
-     "dudoso"
-    ],
-    "vista": [
-     "cenital",
-     "aerea_oblicua",
-     "suelo",
-     "interior",
-     "maqueta",
-     "dibujo",
-     "obra",
-     "detalle",
-     "recorrido",
-     "texto"
-    ],
-    "lado": [
-     "frente",
-     "esquina",
-     "costado",
-     "detras",
-     null
-    ],
-    "partes": "lista de ids de las piezas que se ven, aunque sea en parte",
-    "misma_que": "si es la misma imagen que otra fuente de la lista (con otro nombre), el id de esa otra; si no, nada"
-   },
-   "texto": "Clasificar 28 fuentes (qué vista son y qué piezas enseñan): sin eso no se pueden elegir.",
-   "responde_en": "clasificacion.json",
-   "marcar": [
-    "de cada imagen: si es el edificio, qué tipo de vista es, desde qué lado, y cuáles de estas piezas se ven (aunque sea en parte)"
-   ],
-   "respuesta": {
-    "quien": "quién las ha mirado (una persona o un modelo)",
-    "respuestas": "[{id, es_el_edificio, vista, lado, partes: [ids de piezas]}]"
-   }
-  },
-  {
    "id": "medir_anillos:barril:visera",
    "herramienta": "medir_anillos",
    "pieza": "barril",
@@ -155,6 +25,7 @@
      "variables": [
       "radio"
      ],
+     "herramienta": "medir_anillos",
      "motivo": "por qué no se puede, en una frase"
     }
    }
@@ -183,6 +54,7 @@
      "variables": [
       "H"
      ],
+     "herramienta": "medir_anillos",
      "motivo": "por qué no se puede, en una frase"
     }
    }
@@ -212,6 +84,7 @@
       "z",
       "H"
      ],
+     "herramienta": "medir_anillos",
      "motivo": "por qué no se puede, en una frase"
     }
    }
@@ -241,6 +114,7 @@
       "z",
       "H"
      ],
+     "herramienta": "medir_anillos",
      "motivo": "por qué no se puede, en una frase"
     }
    }
@@ -270,6 +144,7 @@
       "z",
       "H"
      ],
+     "herramienta": "medir_anillos",
      "motivo": "por qué no se puede, en una frase"
     }
    }
@@ -298,6 +173,33 @@
      "variables": [
       "z",
       "H"
+     ],
+     "herramienta": "medir_anillos",
+     "motivo": "por qué no se puede, en una frase"
+    }
+   }
+  },
+  {
+   "id": "medir_en_google_earth:base",
+   "herramienta": "medir_en_google_earth",
+   "pieza": "base",
+   "foto": null,
+   "texto": "Base (planta baja y alas): medir ancho en Google Earth.",
+   "responde_en": "google_earth.json",
+   "marcar": [
+    "en la vista desde arriba, con la regla: ancho de Base (planta baja y alas), de borde a borde y pasando por el centro"
+   ],
+   "respuesta": {
+    "quien": "quién ha medido",
+    "medidas": "[{pieza: base, variable: W, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "google_earth",
+     "pieza": "base",
+     "variables": [
+      "W"
      ],
      "motivo": "por qué no se puede, en una frase"
     }
@@ -328,6 +230,7 @@
       "z",
       "H"
      ],
+     "herramienta": "medir_anillos",
      "motivo": "por qué no se puede, en una frase"
     }
    }

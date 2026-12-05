@@ -109,3 +109,17 @@ def test_la_misma_imagen_con_dos_nombres_es_una_sola_fuente():
     fondo = next(d for d in D if d.get("pieza") == "bloque" and "D" in d.get("falta", [])); assert fondo["tipo"] == "buscar"      # sin otra, hay que buscarla
     T2 = dict(T, medidas=_bien("bloque", x=0, W=60, y=0, z=0, zt=8)); F2 = dict(imagenes=[_im("F1", "aerea_oblicua", ["bloque"], misma_que="f1_del_buscador", no_sirve=[dict(pieza="bloque", motivo="tapada")]), _im("f1_del_buscador", "aerea_oblicua", ["bloque"])])
     D, c, E = _decide(T2, F2); fondo = next(d for d in D if d.get("pieza") == "bloque" and "D" in d.get("falta", [])); assert fondo["tipo"] == "buscar"
+
+
+def test_una_pieza_sin_herramienta_geometrica_se_mide_con_una_persona_o_un_coche_al_lado():
+    """Una sala de forma rara (ni caja ni redonda) no se mide en esquina ni por su contorno; pero si en la foto sale una furgoneta o
+    una persona a su lado, su alto sale de ellas. Y si no hay nada, se para diciendo que se puede medir así o en Google Earth, sin pedir
+    planos."""
+    T = dict(formato=1, piezas=[dict(id="sala", nombre="Sala", forma="tronco_arcos")], medidas=[_m("sala", "H", 18.0, "otra", "lectura")], reglas=[])
+    F = dict(imagenes=[_im("con_gente", "aerea_oblicua", ["sala"], objetos=["furgoneta_techo_alto", "persona_adulta"])])
+    D, c, E = _decide(T, F)
+    alto = next(d for d in D if d.get("pieza") == "sala" and "H" in d.get("falta", []))
+    assert alto["herramienta"] == "objeto_de_escala" and "furgoneta" in alto["como"] and "persona" in alto["como"]
+    F = dict(imagenes=[_im("sin_gente", "aerea_oblicua", ["sala"])]); D, c, E = _decide(T, F)
+    paso = next(p for p in por_pieza(D, c) if p["pieza"] == "sala")
+    assert not paso.get("herramienta") and "Google Earth" in paso["texto"] and "persona" in paso["texto"] and "dibujo" not in paso["texto"] and paso.get("google_earth")

@@ -133,5 +133,9 @@ Encargo de Pablo: estudiar si los puntos se pueden encontrar comparando varias f
 | 51 | La pantalla: lo que toca, lo que espera respuesta y el diario | **Hecho** | Y dos arreglos: un proyecto sin zonas ya no rompe la página; la página declara su codificación |
 | 52 | Contornos del primer edificio | **Pendiente** | Las fotos antiguas no dejan señalar los bordes del barril y del cuello con la precisión que pide el algoritmo (2–3 píxeles): mejor no contestar a medias |
 
+| 53 | Clasificación real de fuentes | **Hecho en el Crematorio; en parte en el Salut** | Crematorio: 11 clasificadas; cuatro fotos del expediente antiguo eran las mismas que trajo el buscador con otro nombre y quedan unidas (`misma_que`): para el buscaminas, una sola fuente. Salut: 16 corregidas por su tipo; 28 siguen pendientes porque sus imágenes no están en esta máquina |
+| 54 | Encargos reales del Crematorio | **Hecho** | Centro de la plataforma y ancho de la plaza medidos en las ortofotos, con margen honesto; «no se puede» con su motivo en el largo de las salas y en las alturas de la plaza y la plataforma: no salen de las fotos que hay |
+| 55 | Precisión falsa en el tablero | **Corregido** | Dos lecturas de una misma fuente que apenas se rozan se juntan en vez de cruzarse. Lo destapó la plaza del Crematorio (radio 38,0–38,1 m de dos lecturas de 39,0 y 37,1 m), cuyo ancho salía «cerrado» |
+
 Lo siguiente: la lista única está en `ESTADO_Y_ROADMAP.md`, sección 2c.
 

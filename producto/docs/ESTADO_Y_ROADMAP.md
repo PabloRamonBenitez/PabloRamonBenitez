@@ -141,6 +141,13 @@ lo hay. Estado del 05/12 por la noche, comprobado ejecutando los tres edificios:
 - En el primer edificio, los contornos que pide en sus fotos antiguas necesitan una precisión de 2–3 píxeles que esas fotos no dejan
   señalar con seguridad: quedan para una pasada con más cuidado (o con ampliación en la pantalla).
 
+**Segundo edificio (05/12, noche).** Clasificadas todas sus fuentes (cuatro fotos estaban dos veces, con dos nombres: quedan unidas como
+una sola fuente). Medidos en las ortofotos el centro de la plataforma y el ancho de la plaza, con margen honesto. El largo de las salas y
+las alturas de la plaza y la plataforma **no salen de las fotos que hay** (desde arriba la cubierta en concha vuela; en las fotos lejanas
+o de maqueta los bordes no se distinguen): son justo las cotas que faltan para contrastar la forma del vídeo. Harían falta un plano o
+sección del proyecto, o el vídeo original del dron. Al medir la plaza salió una **precisión falsa del tablero** (dos lecturas de la misma
+imagen que apenas coincidían se cruzaban y daban un radio de ±5 cm): corregida, con su prueba.
+
 **Los abatimientos, dónde están.** Caja LECTORES, herramienta «abatir». La pasada lo propone cuando la pieza que falta está en el plano
 de una cara ya medida (sus cuatro esquinas medidas, no supuestas) y hay una foto que enseña las dos; el encargo dice qué señalar (las
 cuatro esquinas de la cara, en orden, y los bordes de la pieza) y que se conteste en `abatimientos.json`; la vuelta siguiente lo mide y

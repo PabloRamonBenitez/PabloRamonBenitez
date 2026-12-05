@@ -111,6 +111,14 @@ dibujando otro) y se dice por qué. Si algo no cabe en el diagrama, es una seña
 | Flecha tablero ↔ motor de forma | — | no existe | Es lo siguiente |
 | Pantalla (etapa G) | a medias | planos del tablero, relaciones, encargos, niveles; **modelo 3D antiguo; un solo edificio; sin «¿es lo mismo?», minas ni diario** | **Casi parada** |
 
+**Actualización de la tarde del 05/12 (cajas «motor de forma» y su flecha con el tablero):** el motor de forma ya está en el repositorio,
+`proceso/forma.py`, con 11 pruebas sobre una escena inventada (esfera sobre suelo): profundidad entre dos fotos, fusión, malla que no
+inventa lo que no se vio, poner de pie, medir y escala con contraste. Probado con un plano real del vídeo del segundo edificio: 63
+fotogramas → 30 mapas de profundidad, todos con error de control del 0,5 %, 7,4 millones de puntos en 32 segundos; puesta de pie, la
+vertical queda a 6° de la que el auditor sacó a mano, y los alzados muestran el edificio reconocible. **Lo que falta en la flecha:**
+separar el edificio de su entorno (hoy largo y ancho miden toda la escena, árboles incluidos, y no sirven para contrastar); comprobar
+esos 6°; juntar varios planos del vídeo; y los planos desde la malla.
+
 **Los nueve pasos del usuario, hoy:** 1 nombre: sí, a mano · 2 el agente busca: a medias, igual que el 04/12 · 3 aceptas y añades: se sube, no
 hay aceptar/rechazar · 4 dividir en piezas: lo escribe quien prepara el caso, no sale solo · 5 medir y dibujar planos: **sí desde el tablero** ·
 6 volumen: de piezas simples sí; fiel, no · 7 comparar modelo y fotos: sin cambios · 8 corregir solo: la pasada recalcula todo; no avisa ·

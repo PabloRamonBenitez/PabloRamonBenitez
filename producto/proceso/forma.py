@@ -1,0 +1,164 @@
+"""Motor de forma: la SUPERFICIE real a partir de fotos seguidas cuyas cámaras ya están colocadas (proceso/fotogrametria.py).
+No necesita tarjeta gráfica. Tres pasos, cada uno comprobado con una escena inventada de la que se conoce la superficie:
+
+  1. profundidad(A, B, ...): de dos fotos vecinas, a qué distancia está cada píxel de la primera. Se enderezan las dos fotos para que
+     el mismo punto caiga en la misma fila, se busca cada píxel en la otra en los dos sentidos y solo se guarda si los dos coinciden.
+  2. fusionar(mapas): un punto solo vale si al menos otros dos mapas de profundidad lo ven a la misma distancia (1 %).
+  3. malla(puntos): superficie continua sobre los puntos, quitando lo que apenas tiene puntos debajo.
+
+Lo que sale NO tiene escala ni vertical: está en las unidades de las cámaras. Ponerlo de pie y en metros es de en_metros(), con medidas
+que da el tablero, y esa función dice además cuánto discrepan entre sí las medidas usadas.
+
+Una cámara es {"K": 3×3, "dist": 5 coeficientes o None, "R": 3×3, "t": 3} con  x_cámara = R · x_mundo + t.  Imágenes en BGR."""
+import numpy as np, cv2
+
+
+def _sgbm(mind, nd, bs=5):
+    return cv2.StereoSGBM_create(minDisparity=mind, numDisparities=nd, blockSize=bs, P1=8 * bs * bs, P2=32 * bs * bs, uniquenessRatio=10,
+                                 speckleWindowSize=200, speckleRange=2, disp12MaxDiff=1, mode=cv2.STEREO_SGBM_MODE_HH)
+
+
+def profundidad(A, B, imgA, imgB, puntos, mascaraA=None, mascaraB=None):
+    """Mapa de profundidad de la foto A usando la B. puntos: puntos del espacio ya conocidos (los dispersos), que dan entre qué
+    distancias buscar y sirven de control. Devuelve None si las dos cámaras están demasiado juntas para medir nada, o si una avanza hacia la escena respecto a la otra.
+    El mapa: z (profundidad en la foto A enderezada), ok (dónde vale), color, y `control`: error relativo mediano frente a `puntos`."""
+    h, w = imgA.shape[:2]; sz = (w, h); dA_ = np.zeros(5) if A.get("dist") is None else np.asarray(A["dist"], float); dB_ = np.zeros(5) if B.get("dist") is None else np.asarray(B["dist"], float)
+    Ri, ti, Rj, tj = [np.asarray(x, float) for x in (A["R"], A["t"], B["R"], B["t"])]; Rr = Rj @ Ri.T; tr = tj - Rr @ ti
+    R1, R2, P1, P2, _, _, _ = cv2.stereoRectify(np.asarray(A["K"], float), dA_, np.asarray(B["K"], float), dB_, sz, Rr, tr.reshape(3, 1), flags=cv2.CALIB_ZERO_DISPARITY, alpha=0)
+    if not 0.5 < P1[0, 0] / float(A["K"][0][0]) < 2.0: return None       # una cámara va hacia delante respecto a la otra: el par no se puede enderezar bien
+    m1 = cv2.initUndistortRectifyMap(np.asarray(A["K"], float), dA_, R1, P1, sz, cv2.CV_32FC1); m2 = cv2.initUndistortRectifyMap(np.asarray(B["K"], float), dB_, R2, P2, sz, cv2.CV_32FC1)
+    MA0 = np.full((h, w), 255, np.uint8) if mascaraA is None else mascaraA; MB0 = np.full((h, w), 255, np.uint8) if mascaraB is None else mascaraB
+    IA = cv2.remap(imgA, *m1, cv2.INTER_LINEAR); IB = cv2.remap(imgB, *m2, cv2.INTER_LINEAR); MA = cv2.remap(MA0, *m1, cv2.INTER_NEAREST); MB = cv2.remap(MB0, *m2, cv2.INTER_NEAREST)
+    vert = abs(P2[1, 3]) > abs(P2[0, 3])                          # las cámaras se separan en vertical: se gira todo un cuarto de vuelta
+    if vert: IA, IB, MA, MB = [cv2.rotate(x, cv2.ROTATE_90_CLOCKWISE) for x in (IA, IB, MA, MB)]
+    bf = P2[1, 3] if vert else -P2[0, 3]                           # focal × separación, con signo
+    Xc = (np.asarray(puntos, float) @ Ri.T + ti) @ R1.T; zs = Xc[:, 2]; zs = zs[zs > 0]
+    if len(zs) < 10 or abs(bf) < 1e-9: return None
+    zlo, zhi = np.percentile(zs, [0.5, 99.5]); d0, d1 = abs(bf) / zhi, abs(bf) / zlo
+    if d1 < 4: return None                                         # menos de 4 píxeles de desplazamiento: no se puede medir
+    cambia = bf < 0; L, Rg, ML, MR = (IB, IA, MB, MA) if cambia else (IA, IB, MA, MB)
+    mind = int(np.floor(d0 * 0.7)) - 2; nd = int(np.ceil((d1 * 1.3 - d0 * 0.7) / 16) + 1) * 16; pad = max(0, mind + nd)
+    gL, gR = [cv2.copyMakeBorder(cv2.cvtColor(x, cv2.COLOR_BGR2GRAY), 0, 0, pad, pad, cv2.BORDER_CONSTANT) for x in (L, Rg)]
+    d = _sgbm(mind, nd).compute(gL, gR).astype(np.float32)[:, pad:gL.shape[1] - pad] / 16
+    dr = _sgbm(mind, nd).compute(gR[:, ::-1].copy(), gL[:, ::-1].copy()).astype(np.float32)[:, ::-1][:, pad:gL.shape[1] - pad] / 16
+    hh, ww = d.shape; xs = np.tile(np.arange(ww, dtype=np.float32), (hh, 1)); ys = np.tile(np.arange(hh, dtype=np.float32)[:, None], (1, ww))
+    if cambia: dd = dr; ok = (dr > mind) & (np.abs(cv2.remap(d, xs + dd, ys, cv2.INTER_NEAREST) - dd) < 1.0); mk = (MR > 0) & (cv2.remap(ML, xs + dd, ys, cv2.INTER_NEAREST) > 0); col = Rg
+    else: dd = d; ok = (d > mind) & (np.abs(cv2.remap(dr, xs - dd, ys, cv2.INTER_NEAREST) - dd) < 1.0); mk = (ML > 0) & (cv2.remap(MR, xs - dd, ys, cv2.INTER_NEAREST) > 0); col = L
+    ok &= cv2.erode(mk.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    g = cv2.cvtColor(col, cv2.COLOR_BGR2GRAY).astype(np.float32); liso = cv2.blur(g * g, (9, 9)) - cv2.blur(g, (9, 9)) ** 2 < 4.0; ok &= ~liso   # donde no hay dibujo (cielo, fondo liso) no se puede medir
+    if vert: dd, col = [cv2.rotate(x, cv2.ROTATE_90_COUNTERCLOCKWISE) for x in (dd, col)]; ok = cv2.rotate(ok.astype(np.uint8), cv2.ROTATE_90_COUNTERCLOCKWISE) > 0
+    z = np.where(ok, abs(bf) / np.maximum(dd, 1e-3), 0).astype(np.float32); ok &= (z > zlo * 0.6) & (z < zhi * 1.5)
+    m = dict(z=z, ok=ok, color=col, R1=R1, P1=P1, R=Ri, t=ti, centro=-Ri.T @ ti)
+    zr, zm, val = _ver_en(m, np.asarray(puntos, float)); m["control"] = float(np.median(np.abs(zr[val] - zm[val]) / zr[val])) if val.sum() >= 30 else None; m["validos"] = float(ok.mean())
+    return m
+
+
+def _al_mundo(m, sel):
+    v, u = np.nonzero(sel); z = m["z"][v, u]; f = m["P1"][0, 0]; X = np.c_[(u - m["P1"][0, 2]) * z / f, (v - m["P1"][1, 2]) * z / f, z]
+    return ((X @ m["R1"]) - m["t"]) @ m["R"], m["color"][v, u]
+
+
+def _ver_en(m, Xw):
+    """Para cada punto del espacio: su profundidad vista desde el mapa m, la que el mapa tiene en ese píxel, y si el mapa vale ahí."""
+    Xc = (Xw @ m["R"].T + m["t"]) @ m["R1"].T; z = Xc[:, 2]; f = m["P1"][0, 0]; zz = np.where(np.abs(z) > 1e-12, z, 1e-12)
+    u = np.round(Xc[:, 0] / zz * f + m["P1"][0, 2]); v = np.round(Xc[:, 1] / zz * f + m["P1"][1, 2]); h, w = m["z"].shape
+    d = (z > 0) & (u >= 0) & (u < w) & (v >= 0) & (v < h); zm = np.zeros(len(Xw)); val = np.zeros(len(Xw), bool); ui, vi = u[d].astype(int), v[d].astype(int)
+    zm[d] = m["z"][vi, ui]; val[d] = m["ok"][vi, ui]; return z, zm, val
+
+
+def fusionar(mapas, acuerdo=0.01, minimo=2, vecinos=4, control_max=0.05):
+    """Puntos del espacio en los que coinciden varios mapas. Se apartan antes los mapas cuyo control frente a los puntos conocidos
+    falla (más de control_max). Devuelve puntos, colores (BGR), el centro de la cámara que vio cada punto, y un resumen."""
+    buenos = [m for m in mapas if m is not None and (m["control"] is None or m["control"] <= control_max)]; P, C, O = [], [], []; bruto = 0
+    cen = np.array([m["centro"] for m in buenos]) if buenos else np.zeros((0, 3))
+    for a, m in enumerate(buenos):
+        X, c = _al_mundo(m, m["ok"]); bruto += len(X); votos = np.zeros(len(X), int)
+        for b in np.argsort(np.linalg.norm(cen - cen[a], axis=1))[1:vecinos + 1]:
+            z, zm, val = _ver_en(buenos[b], X); votos += val & (np.abs(z - zm) < acuerdo * np.abs(z))
+        s = votos >= min(minimo, len(buenos) - 1); P.append(X[s]); C.append(c[s]); O.append(np.repeat(m["centro"][None], int(s.sum()), 0))
+    if not P: return np.zeros((0, 3)), np.zeros((0, 3), np.uint8), np.zeros((0, 3)), dict(mapas=len(mapas), mapas_buenos=0, brutos=0, puntos=0)
+    P = np.vstack(P); return P, np.vstack(C), np.vstack(O), dict(mapas=len(mapas), mapas_buenos=len(buenos), brutos=bruto, puntos=len(P))
+
+
+def malla(puntos, colores, centros, celda=None, detalle=9, quitar=0.10, sin_datos=3.0):
+    """Superficie continua sobre los puntos. celda: tamaño al que se igualan los puntos (por defecto, 1/300 de lo que ocupan).
+    Se quitan los trozos a más de `sin_datos` celdas de cualquier punto: lo que no se vio no se dibuja.
+    centros: desde dónde se vio cada punto (para saber qué lado de la superficie es el de fuera). Devuelve vértices, triángulos y colores."""
+    import open3d as o3d
+    P = np.asarray(puntos, float); celda = celda or float(np.linalg.norm(np.percentile(P, 98, axis=0) - np.percentile(P, 2, axis=0))) / 300
+    hacia = np.asarray(centros, float) - P; hacia /= np.maximum(np.linalg.norm(hacia, axis=1, keepdims=True), 1e-12)
+    pc = o3d.geometry.PointCloud(); pc.points = o3d.utility.Vector3dVector(P); pc.colors = o3d.utility.Vector3dVector(np.asarray(colores)[:, ::-1] / 255.0); pc.normals = o3d.utility.Vector3dVector(hacia)
+    pc = pc.voxel_down_sample(celda); pc, _ = pc.remove_statistical_outlier(20, 2.0); hacia = np.asarray(pc.normals).copy()
+    pc.estimate_normals(o3d.geometry.KDTreeSearchParamHybrid(radius=5 * celda, max_nn=40)); n = np.asarray(pc.normals); n[(n * hacia).sum(1) < 0] *= -1; pc.normals = o3d.utility.Vector3dVector(n)
+    M, dens = o3d.geometry.TriangleMesh.create_from_point_cloud_poisson(pc, depth=detalle); dens = np.asarray(dens); M.remove_vertices_by_mask(dens < np.quantile(dens, quitar))
+    arbol = o3d.geometry.KDTreeFlann(pc); V = np.asarray(M.vertices)                 # no se inventa superficie donde no hay puntos debajo
+    lejos = np.array([arbol.search_knn_vector_3d(v, 1)[2][0] > (sin_datos * celda) ** 2 for v in V]); M.remove_vertices_by_mask(lejos)
+    return np.asarray(M.vertices).copy(), np.asarray(M.triangles).copy(), (np.asarray(M.vertex_colors)[:, ::-1] * 255).astype(np.uint8)
+
+
+def levantar(camaras, imagenes, puntos, mascaras=None, salto=1, cada=1):
+    """De una serie ordenada de fotos con sus cámaras: mapas de profundidad de cada `cada` fotos con la que está `salto` puestos
+    después, y su fusión. Devuelve (puntos, colores, centros, resumen)."""
+    mapas = []
+    for i in range(0, len(camaras) - salto, cada):
+        mapas.append(profundidad(camaras[i], camaras[i + salto], imagenes[i], imagenes[i + salto], puntos, None if mascaras is None else mascaras[i], None if mascaras is None else mascaras[i + salto]))
+    P, C, O, r = fusionar(mapas); r["controles"] = [None if m is None else m["control"] for m in mapas]; return P, C, O, r
+
+
+def desde_reconstruccion(carpeta_modelo, carpeta_imagenes, mascara=None, escala=1.0):
+    """Lee una reconstrucción dispersa (la de fotogrametria.levantar) y la deja como (cámaras, imágenes, puntos) para levantar().
+    escala < 1 reduce las fotos para ir más deprisa. mascara: imagen con lo que sí es foto en blanco, común a todas."""
+    import pycolmap, os
+    r = pycolmap.Reconstruction(carpeta_modelo); cams, imgs = [], []
+    for im in sorted((i for i in r.images.values() if i.has_pose), key=lambda i: i.name):
+        c = r.cameras[im.camera_id]; p = list(c.params); T = im.cam_from_world() if callable(im.cam_from_world) else im.cam_from_world
+        f, cx, cy = (p[0], p[1], p[2]) if len(p) <= 4 else (p[0], p[2], p[3]); k1 = p[3] if len(p) == 4 else 0.0
+        K = np.array([[f, 0, cx], [0, (p[1] if len(p) > 4 else f), cy], [0, 0, 1.0]]); K[:2] *= escala
+        I = cv2.imread(os.path.join(carpeta_imagenes, im.name)); I = cv2.resize(I, (int(c.width * escala), int(c.height * escala)), interpolation=cv2.INTER_AREA)
+        cams.append(dict(K=K, dist=np.array([k1, 0, 0, 0, 0.0]), R=T.rotation.matrix(), t=np.array(T.translation), nombre=im.name)); imgs.append(I)
+    P3 = np.array([p.xyz for p in r.points3D.values()])
+    M = None if mascara is None else [cv2.resize(mascara, (imgs[0].shape[1], imgs[0].shape[0]), interpolation=cv2.INTER_NEAREST)] * len(imgs)
+    return cams, imgs, P3, M
+
+
+# ---------------------------------------------------------------- unir con el tablero: de pie y en metros
+
+def de_pie(puntos, camaras, planos=4):
+    """Pone la nube de pie: busca los planos grandes y se queda con el más poblado de los que miran hacia donde las cámaras tienen
+    su «arriba» (a menos de 40°). Así un muro o una cubierta inclinada no se toman por suelo. Devuelve (puntos con z hacia arriba y
+    suelo en z=0, {"R", "z0", "inclinacion_camaras", "apoyo"}). Si no hay ningún plano que valga devuelve (None, motivo)."""
+    import open3d as o3d
+    P = np.asarray(puntos, float); arriba = -np.mean([np.asarray(c["R"], float)[1] for c in camaras], axis=0); arriba /= np.linalg.norm(arriba)
+    pc = o3d.geometry.PointCloud(); pc.points = o3d.utility.Vector3dVector(P); tam = float(np.linalg.norm(np.percentile(P, 98, axis=0) - np.percentile(P, 2, axis=0)))
+    pc = pc.voxel_down_sample(tam / 200); n0 = len(pc.points); mejor = None
+    for _ in range(planos):
+        if len(pc.points) < 200: break
+        (a, b, c, d), dentro = pc.segment_plane(tam / 300, 3, 800); n = np.array([a, b, c]); k = np.linalg.norm(n); n, d = n / k, d / k
+        if n @ arriba < 0: n, d = -n, -d
+        ang = float(np.degrees(np.arccos(np.clip(n @ arriba, -1, 1))))
+        if ang < 40 and (mejor is None or len(dentro) > mejor[2]): mejor = (n, d, len(dentro), ang)
+        pc = pc.select_by_index(dentro, invert=True)
+    if mejor is None: return None, "no se ve ningún plano grande que pueda ser el suelo"
+    n, d, cuantos, ang = mejor; x = np.cross(n, [1.0, 0, 0]); x = x if np.linalg.norm(x) > 0.1 else np.cross(n, [0, 1.0, 0]); x /= np.linalg.norm(x); R = np.vstack([x, np.cross(n, x), n])
+    return P @ R.T + [0, 0, d], dict(R=R, z0=float(d), inclinacion_camaras=ang, apoyo=cuantos / n0)
+
+
+def medir(P, minimo=0.05):
+    """Tres medidas de lo que sobresale del suelo, en las unidades de la nube: alto, y largo y ancho del rectángulo más ajustado en
+    planta. Solo cuenta lo que levanta más de `minimo` del alto (para dejar fuera el suelo). OJO: mide lo que se VIO; si las fotos solo
+    rodean media pieza, el fondo sale corto. Contrastar con el tablero solo las medidas de lados que las cámaras recorren enteros."""
+    z = P[:, 2]; alto = float(np.percentile(z, 99.8)); s = z > minimo * alto
+    (cx, cy), (a, b), g = cv2.minAreaRect(P[s][::max(1, int(s.sum() // 200000)), :2].astype(np.float32))
+    return dict(alto=alto, largo=float(max(a, b)), ancho=float(min(a, b)), centro=(float(cx), float(cy)), giro=float(g))
+
+
+def escala(pares, error_malla=0.02):
+    """pares: {nombre: (medida en la nube, (mín, máx) en metros según el tablero)}. Cada medida da un intervalo para «metros por unidad»;
+    si todos se cortan, esa es la escala y las medidas CUADRAN; si no, se dice cuáles discrepan y no se elige ninguna en silencio:
+    se devuelve la escala de la primera (la que el que llama pone como más fiable) y `cuadran` = False."""
+    I = {k: (lo / (m * (1 + error_malla)), hi / (m * (1 - error_malla))) for k, (m, (lo, hi)) in pares.items() if m > 0}
+    if not I: return None
+    lo, hi = max(i[0] for i in I.values()), min(i[1] for i in I.values()); cuadran = lo <= hi; base = next(iter(I))
+    if not cuadran: lo, hi = I[base]
+    e = (lo + hi) / 2; por = {k: dict(en_metros=pares[k][0] * e, tablero=pares[k][1], cuadra=I[k][0] <= e <= I[k][1]) for k in I}
+    return dict(escala=e, escala_min=lo, escala_max=hi, cuadran=cuadran, discrepan=[k for k, v in por.items() if not v["cuadra"]], medidas=por)

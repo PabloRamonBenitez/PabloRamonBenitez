@@ -754,6 +754,90 @@
    "metodo": "valor_del_modelo_sin_fuente",
    "lector": "expediente",
    "supuesto": true
+  },
+  {
+   "id": "F09:barril.radio",
+   "pieza": "barril",
+   "variable": "radio",
+   "min": 13.1,
+   "max": 13.82,
+   "valor": 13.44,
+   "fuente": "F09",
+   "metodo": "contorno_de_varios_anillos",
+   "lector": "revolucion",
+   "mecanismo": "anillos@F09",
+   "apoyada_en": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F14+F18",
+    "evidencia@F70"
+   ],
+   "epoca": null
+  },
+  {
+   "id": "F09:barril.zt",
+   "pieza": "barril",
+   "variable": "zt",
+   "min": 32.94,
+   "max": 34.22,
+   "valor": 33.55,
+   "fuente": "F09",
+   "metodo": "contorno_de_varios_anillos",
+   "lector": "revolucion",
+   "mecanismo": "anillos@F09",
+   "apoyada_en": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F14+F18",
+    "evidencia@F70"
+   ],
+   "epoca": null
+  },
+  {
+   "id": "F09:tambor.zt",
+   "pieza": "tambor",
+   "variable": "zt",
+   "min": 37.2,
+   "max": 38.6,
+   "valor": 37.86,
+   "fuente": "F09",
+   "metodo": "contorno_de_varios_anillos",
+   "lector": "revolucion",
+   "mecanismo": "anillos@F09",
+   "apoyada_en": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F14+F18",
+    "evidencia@F70"
+   ],
+   "epoca": null
+  },
+  {
+   "id": "F09:remate.zt",
+   "pieza": "remate",
+   "variable": "zt",
+   "min": 48.37,
+   "max": 50.14,
+   "valor": 49.23,
+   "fuente": "F09",
+   "metodo": "contorno_de_varios_anillos",
+   "lector": "revolucion",
+   "mecanismo": "anillos@F09",
+   "apoyada_en": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F14+F18",
+    "evidencia@F70"
+   ],
+   "epoca": null
   }
  ],
  "reglas": [

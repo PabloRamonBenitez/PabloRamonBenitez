@@ -1,7 +1,7 @@
 {
  "formato": 1,
  "resumen": {
-  "leer": 40,
+  "leer": 44,
   "buscar": 0,
   "resolver": 0
  },
@@ -38,6 +38,50 @@
   }
  ],
  "peticiones": [
+  {
+   "tipo": "leer",
+   "pieza": "barril",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Barril (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "barril",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F72",
+    "F01",
+    "F23"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Barril (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
   {
    "tipo": "leer",
    "pieza": "cuello",
@@ -148,140 +192,6 @@
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Columna (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Columna no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "banda",
-   "eje": "X",
-   "estado": "supuesta",
-   "falta": [
-    "x"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F09",
-   "vista": "suelo",
-   "otras": [
-    "F02",
-    "F14",
-    "F70"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Banda acristalada (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "banda",
-   "eje": "Y",
-   "estado": "supuesta",
-   "falta": [
-    "y"
-   ],
-   "lado": "de costado",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F73",
-   "vista": "suelo",
-   "otras": [
-    "F01",
-    "F23",
-    "Alamy"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Banda acristalada (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "banda",
-   "eje": "Z",
-   "estado": "supuesta",
-   "falta": [
-    "z",
-    "H"
-   ],
-   "lado": "de frente o de costado",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F09",
-   "vista": "suelo",
-   "otras": [
-    "F02",
-    "F14",
-    "F70"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Banda acristalada (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "base",
-   "eje": "X",
-   "estado": "supuesta",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F09",
-   "vista": "suelo",
-   "otras": [
-    "F02",
-    "F14",
-    "F70"
-   ],
-   "como": "solo proporciones",
-   "texto": "Base (planta baja y alas) (ancho): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "base",
-   "eje": "Y",
-   "estado": "supuesta",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F73",
-   "vista": "suelo",
-   "otras": [
-    "F72",
-    "F01",
-    "F23"
-   ],
-   "como": "solo proporciones",
-   "texto": "Base (planta baja y alas) (fondo): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "base",
-   "eje": "Z",
-   "estado": "supuesta",
-   "falta": [
-    "z",
-    "H"
-   ],
-   "lado": "de frente o de costado",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F09",
-   "vista": "suelo",
-   "otras": [
-    "F02",
-    "F14",
-    "F70"
-   ],
-   "como": "solo proporciones",
-   "texto": "Base (planta baja y alas) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -419,6 +329,140 @@
   },
   {
    "tipo": "leer",
+   "pieza": "banda",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Banda acristalada (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "banda",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F01",
+    "F23",
+    "Alamy"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Banda acristalada (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "banda",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Banda acristalada (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "base",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "como": "solo proporciones",
+   "texto": "Base (planta baja y alas) (ancho): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "base",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F72",
+    "F01",
+    "F23"
+   ],
+   "como": "solo proporciones",
+   "texto": "Base (planta baja y alas) (fondo): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "base",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "como": "solo proporciones",
+   "texto": "Base (planta baja y alas) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
    "pieza": "visera",
    "eje": "X",
    "estado": "supuesta",
@@ -488,9 +532,8 @@
    "tipo": "leer",
    "pieza": "barril",
    "eje": "X",
-   "estado": "supuesta",
+   "estado": "acotada",
    "falta": [
-    "x",
     "W"
    ],
    "lado": "de frente",
@@ -505,13 +548,13 @@
     "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
-   "texto": "Barril (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "texto": "Barril (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
    "pieza": "barril",
    "eje": "XY",
-   "estado": "supuesta",
+   "estado": "acotada",
    "falta": [
     "radio"
    ],
@@ -533,9 +576,8 @@
    "tipo": "leer",
    "pieza": "barril",
    "eje": "Y",
-   "estado": "supuesta",
+   "estado": "acotada",
    "falta": [
-    "y",
     "D"
    ],
    "lado": "de costado",
@@ -550,13 +592,13 @@
     "F23"
    ],
    "como": "ninguna cara conocida está en su plano",
-   "texto": "Barril (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "texto": "Barril (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
    "pieza": "barril",
    "eje": "Z",
-   "estado": "supuesta",
+   "estado": "acotada",
    "falta": [
     "H"
    ],
@@ -686,71 +728,6 @@
   },
   {
    "tipo": "leer",
-   "pieza": "banda",
-   "eje": "X",
-   "estado": "acotada",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F09",
-   "vista": "suelo",
-   "otras": [
-    "F02",
-    "F14",
-    "F70"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Banda acristalada (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "banda",
-   "eje": "XY",
-   "estado": "acotada",
-   "falta": [
-    "radio"
-   ],
-   "lado": "desde arriba",
-   "nivel": 1,
-   "porque": "vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F01",
-   "vista": "aerea_oblicua",
-   "otras": [
-    "F23",
-    "F76"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Banda acristalada (radio): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "banda",
-   "eje": "Y",
-   "estado": "acotada",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F73",
-   "vista": "suelo",
-   "otras": [
-    "F01",
-    "F23",
-    "Alamy"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Banda acristalada (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
    "pieza": "remate",
    "eje": "X",
    "estado": "acotada",
@@ -792,6 +769,28 @@
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Remate (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "remate",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "zt"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F02",
+   "vista": "suelo",
+   "otras": [
+    "F14",
+    "F70",
+    "F73"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Remate (cota superior): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -857,6 +856,93 @@
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Tambor (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "tambor",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "zt"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F02",
+   "vista": "suelo",
+   "otras": [
+    "F14",
+    "F70",
+    "F73"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Tambor (cota superior): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "banda",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Banda acristalada (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "banda",
+   "eje": "XY",
+   "estado": "acotada",
+   "falta": [
+    "radio"
+   ],
+   "lado": "desde arriba",
+   "nivel": 1,
+   "porque": "vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F01",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "F23",
+    "F76"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Banda acristalada (radio): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "banda",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F01",
+    "F23",
+    "Alamy"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Banda acristalada (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",

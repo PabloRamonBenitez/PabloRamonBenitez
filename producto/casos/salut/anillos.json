@@ -1,0 +1,99 @@
+{
+ "formato": 1,
+ "nota": "Contornos señalados por un modelo (no por una persona) el 05/12/2026 en la foto F09, respondiendo a un encargo. Se ha quitado un punto («cerca» del borde inferior del cuello) porque estaba a la misma altura que los extremos del arco, cosa que no puede ser en un borde visto desde abajo; y no se usa la visera porque no se sabe si lo señalado es su canto de arriba o el de abajo. La foto no se guarda aquí.",
+ "lecturas": [
+  {
+   "foto": "F09.webp",
+   "tamano": [
+    874,
+    890
+   ],
+   "error_al_senalar_px": 5.0,
+   "senalado_por": "un modelo",
+   "conjunto": [
+    {
+     "pieza": "cuello",
+     "borde": "abajo",
+     "marcas": {
+      "izq": [
+       205,
+       677
+      ],
+      "der": [
+       428,
+       673
+      ]
+     }
+    },
+    {
+     "pieza": "cuello",
+     "borde": "arriba",
+     "marcas": {
+      "izq": [
+       205,
+       620
+      ],
+      "der": [
+       428,
+       625
+      ]
+     }
+    },
+    {
+     "pieza": "barril",
+     "borde": "arriba",
+     "marcas": {
+      "izq": [
+       133,
+       368
+      ],
+      "der": [
+       481,
+       368
+      ],
+      "cerca": [
+       307,
+       363
+      ]
+     }
+    },
+    {
+     "pieza": "tambor",
+     "borde": "arriba",
+     "marcas": {
+      "izq": [
+       133,
+       315
+      ],
+      "der": [
+       482,
+       317
+      ],
+      "cerca": [
+       307,
+       291
+      ]
+     }
+    },
+    {
+     "pieza": "remate",
+     "borde": "arriba",
+     "marcas": {
+      "izq": [
+       251,
+       167
+      ],
+      "der": [
+       375,
+       169
+      ],
+      "cerca": [
+       310,
+       158
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

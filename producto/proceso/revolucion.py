@@ -134,9 +134,10 @@ def ajustar_conjunto(anillos, tam, arranques=None):
     e, q = mejor; return dict(q=q.tolist(), error_px=round(e, 2), camara=dict(distancia=abs(q[0]), altura=q[1], focal=abs(q[5])), anillos=valores(q[6:]))
 
 
-def medir_conjunto(anillos, tam, error_px=1.5, n=80, semilla=0, encaje_max=3.0, margenes=None):
+def medir_conjunto(anillos, tam, error_px=1.5, n=80, semilla=0, encaje_max=None, margenes=None):
     """Lo mismo con margen: se repite moviendo las marcas (y lo conocido, dentro de `margenes`: lista paralela de {"radio": ±, "cota": ±})."""
     rng = np.random.default_rng(semilla); R0 = ajustar_conjunto(anillos, tam)
+    if encaje_max is None: encaje_max = max(3.0, 3.0 * error_px)    # lo que se tolera de desajuste va con lo fino que señala quien señala
     if R0["error_px"] > encaje_max: return dict(aceptado=False, encaje_px=R0["error_px"], motivo=f"los contornos señalados no encajan con lo que se sabe de esas piezas (se apartan {R0['error_px']:.0f} px)")
     S = []
     for _ in range(n):

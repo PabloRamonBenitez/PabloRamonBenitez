@@ -28,3 +28,24 @@ def levantar(dir_fotos, trabajo, max_puntos=8000):
 
 if __name__ == "__main__":
     r = levantar(sys.argv[1], sys.argv[2]); print(f"{r['fotos']} fotos; {r['colocadas_en_el_grupo_mayor']} colocadas en el grupo mayor; grupos: {[(g['fotos'], g['puntos']) for g in r['grupos']]}; sirve: {r['sirve']}")
+
+
+# ---------- poner la nube en metros y de pie, con lo que el tablero ya sabe ----------
+def vertical_de_las_camaras(R_camaras):
+    """La vertical de la escena: casi todas las fotos se hacen con la cámara derecha, así que la media de sus «arriba» es la vertical.
+    R_camaras: matrices de giro mundo→cámara. Devuelve (vector unitario, acuerdo mínimo entre cámaras: 1 = todas iguales)."""
+    import numpy as np
+    U = np.array([-np.asarray(R)[1] for R in R_camaras]); u = np.median(U, axis=0); u /= np.linalg.norm(u); return u, float(min(U @ u))
+
+
+def escalar_por_altura(puntos, vertical, alto_m, percentiles=(1, 99)):
+    """Escala de la nube a partir de UNA altura conocida del edificio (mín, máx en metros): la altura de la nube, del suelo a lo más alto,
+    tiene que ser esa. Vale solo si la nube coge el edificio de abajo arriba; por eso devuelve también la planta que saldría (largo y
+    ancho de la nube, en metros), para contrastarla con lo que el tablero sepa: si no cuadra, la escala no vale.
+    Devuelve dict(m_por_unidad (mín, máx), cota_cero, planta_m (largo, ancho con la escala media))."""
+    import numpy as np
+    P = np.asarray(puntos, float); u = np.asarray(vertical, float); h = P @ u; lo, hi = np.percentile(h, percentiles); alto = hi - lo
+    if alto <= 1e-9: raise ValueError("la nube no tiene altura")
+    s = (alto_m[0] / alto, alto_m[1] / alto); H = P - np.outer(h, u); H = H - H.mean(0); _, _, vt = np.linalg.svd(H, full_matrices=False)
+    ext = [float(np.percentile(H @ vt[i], 98) - np.percentile(H @ vt[i], 2)) for i in (0, 1)]; sm = sum(s) / 2
+    return dict(m_por_unidad=s, cota_cero=float(lo), planta_m=(round(ext[0] * sm, 1), round(ext[1] * sm, 1)))

@@ -49,3 +49,25 @@ def escalar_por_altura(puntos, vertical, alto_m, percentiles=(1, 99)):
     s = (alto_m[0] / alto, alto_m[1] / alto); H = P - np.outer(h, u); H = H - H.mean(0); _, _, vt = np.linalg.svd(H, full_matrices=False)
     ext = [float(np.percentile(H @ vt[i], 98) - np.percentile(H @ vt[i], 2)) for i in (0, 1)]; sm = sum(s) / 2
     return dict(m_por_unidad=s, cota_cero=float(lo), planta_m=(round(ext[0] * sm, 1), round(ext[1] * sm, 1)))
+
+
+# ---------- de un vídeo a fotos que sirvan ----------
+def fotogramas(video, salida, por_segundo=1.5, recorte=None, prefijo="v", nitidez_min=40.0, negro_max=0.35):
+    """Saca fotogramas de un vídeo para el motor: a un ritmo dado, recortando lo que no es imagen (barras y botones de una grabación de
+    pantalla; recorte = [x0, y0, x1, y1]), y descartando los borrosos, los que son casi todo negro (rótulos, cortinillas) y los que
+    repiten al anterior. Devuelve cuántos guarda y cuántos descarta por cada motivo."""
+    import cv2, os, numpy as np
+    os.makedirs(salida, exist_ok=True); c = cv2.VideoCapture(video); fps = c.get(cv2.CAP_PROP_FPS) or 30; paso = max(1, int(round(fps / por_segundo))); i = 0; ant = None; cuenta = dict(guardados=0, borrosos=0, negros=0, repetidos=0)
+    while True:
+        ok, f = c.read()
+        if not ok: break
+        if i % paso == 0:
+            if recorte: f = f[recorte[1]:recorte[3], recorte[0]:recorte[2]]
+            g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY); p = cv2.resize(g, (64, 64)).astype(float)
+            if (g < 25).mean() > negro_max: cuenta["negros"] += 1
+            elif cv2.Laplacian(g, cv2.CV_64F).var() < nitidez_min: cuenta["borrosos"] += 1
+            elif ant is not None and np.abs(p - ant).mean() < 2.0: cuenta["repetidos"] += 1
+            else:
+                cv2.imwrite(os.path.join(salida, f"{prefijo}_{i:05d}.jpg"), f, [cv2.IMWRITE_JPEG_QUALITY, 95]); cuenta["guardados"] += 1; ant = p
+        i += 1
+    return cuenta

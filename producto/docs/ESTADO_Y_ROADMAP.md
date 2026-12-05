@@ -1,4 +1,4 @@
-# Estado y roadmap del producto (rehecho el 04/12/2026)
+# Estado y roadmap del producto (rehecho el 04/12/2026; sección 2c añadida el 05/12)
 
 Este documento reúne, en un solo sitio, **lo que ya habíamos hablado** y dónde estamos. Se rehízo a partir de:
 
@@ -86,6 +86,61 @@ Es el «Mapa del producto» del 01/12. Se lee de izquierda a derecha y está hec
 | Lista de proyectos, abrir, crear uno nuevo, duplicar, archivar | **No existe** en la pantalla (una página publicada por edificio) |
 | Versiones de cada volumen con su fecha y qué medida las cambió | **No existe** |
 | Guardar el trabajo de la persona (marcas, parejas confirmadas, decisiones) | **Sí** para marcas y fotos subidas (base de datos de la página); decisiones y diario, en el expediente |
+
+### 2c. Diagrama de hoy (05/12) y auditoría de rumbo
+
+`docs/MAPA_PRODUCTO_05DIC.html` (imagen: `docs/ARQUITECTURA.png`). **Este diagrama es la referencia principal del producto.** Todo trabajo se
+sitúa en una de sus cajas o flechas; si hace falta una caja nueva se añade AL DIAGRAMA (copiando el anterior y actualizándolo, nunca
+dibujando otro) y se dice por qué. Si algo no cabe en el diagrama, es una señal de que nos estamos saliendo del camino.
+
+**Caja por caja: qué se ha hecho y cuánto nos hemos desviado**
+
+| Caja o flecha | 04/12 | Hoy (05/12) | ¿En el camino? |
+|---|---|---|---|
+| Proyectos (barra de arriba, etapa P) | a medias | a medias: tres carpetas, un comando por proyecto; **sin lista ni versiones en pantalla** | **Parada.** Estaba marcada «va pronto» y no se tocó |
+| Agente de búsqueda, pasos 1–3 | hecho | hecho, sin cambios | Sí |
+| Agente, paso 4 (¿es del edificio?) | a medias | a medias, sin cambios | Parada |
+| Agente, paso 5 (elegir) | a medias | **hecho**: elige la fuente que da cada dato antes y mejor | Sí |
+| Flecha tablero → buscador (etapa F) | sin conectar | el tablero ya escribe qué pedir; **nunca se ha lanzado** (es de pago; decide Pablo) | A medias |
+| Expediente → **Tablero** (el centro) | hecho | hecho y mucho más fuerte: relaciones, niveles de lo grande a lo pequeño, épocas, auditado | Sí; es donde más se ha avanzado |
+| Medidor entrenado → **Lectores** (etapas B, C, D) | parado | el agente señala y el algoritmo mide. Con material real: plano acotado, caja en esquina, contorno redondo. Solo con edificio inventado: situar, sombras, mismo punto, círculos planos | Sí, pero **demasiado ancho**: seis lectores empezados, tres sin probar en real |
+| Planos y volumen (etapa H) | STL a mano | planta, sección y alzado y volumen de piezas simples salen solos del tablero | Sí |
+| Comprobador | hecho | hecho; la auditoría quitó cierres falsos (Salut: de 19 a 10 cerrados) | Sí |
+| Ciclo buscaminas → **La pasada** (etapas A, E) | no existía | **existe**: un comando dice qué toca, con qué fuente y encargo, o dónde se para | Sí |
+| **Motor de forma** (caja nueva) | — | vídeo → cámaras funciona; superficie y malla probadas fuera del repositorio | **Caja añadida** porque Pablo pidió el volumen fiel, no de piezas simples. Se construyó sin ponerla antes en el diagrama: ese fue el fallo |
+| Flecha tablero ↔ motor de forma | — | no existe | Es lo siguiente |
+| Pantalla (etapa G) | a medias | planos del tablero, relaciones, encargos, niveles; **modelo 3D antiguo; un solo edificio; sin «¿es lo mismo?», minas ni diario** | **Casi parada** |
+
+**Los nueve pasos del usuario, hoy:** 1 nombre: sí, a mano · 2 el agente busca: a medias, igual que el 04/12 · 3 aceptas y añades: se sube, no
+hay aceptar/rechazar · 4 dividir en piezas: lo escribe quien prepara el caso, no sale solo · 5 medir y dibujar planos: **sí desde el tablero** ·
+6 volumen: de piezas simples sí; fiel, no · 7 comparar modelo y fotos: sin cambios · 8 corregir solo: la pasada recalcula todo; no avisa ·
+9 medir y descargar: planos en pantalla sí; descarga no.
+
+**Etapas del roadmap:** P sin empezar · A hecha · B a medias (una lectura real buena de caja y otra de contorno; situar, solo inventado) ·
+C a medias por otra vía (encargos al agente en vez de leer la foto entera) · D solo con edificio inventado · E hecha (la pasada), sin diario
+propio · F preparada, sin lanzar · G a medias · H hecha para piezas simples · I al final.
+
+**Cuánto nos hemos separado del camino, sin maquillar**
+
+1. **Todo el trabajo se fue a la columna derecha** (tablero, lectores, comprobador). La izquierda (buscador), la de arriba (proyectos) y la
+   de abajo (pantalla, que es por donde Pablo ve y corrige) están casi como el 4 de diciembre. El circuito completo del diagrama, de «Tú»
+   a «Pantalla» y vuelta, **no se ha recorrido entero con ningún edificio**.
+2. **Se abrieron lectores de más.** Sombras, mismo punto entre fotos, círculos planos y tallar con siluetas se quedaron en edificio
+   inventado. Cada uno era razonable; juntos son dar vueltas. Regla desde hoy: no se abre un lector nuevo mientras haya uno sin probar
+   con material real.
+3. **El motor de forma se construyó fuera del diagrama y fuera del repositorio.** Es necesario para el volumen fiel, pero al no estar en
+   el diagrama no se vio que faltaba su flecha con el tablero, y se trabajó dos días sin unirlo a nada.
+4. **Se dejó de mantener el diagrama.** Del 4 al 5 de diciembre la documentación creció por su cuenta (dos auditorías, cola de 35 puntos,
+   una guía de relevo) sin referirse a él. Ahí es donde se pierde el rumbo.
+
+**Lo siguiente, dicho con el diagrama** (sustituye a la sección 8):
+
+1. Caja **Motor de forma**: traerla al repositorio con pruebas, para que pase de ámbar a verde.
+2. Flecha **tablero ↔ motor de forma**: la malla de pie y en metros, contrastada con las medidas del tablero. De ahí, **Planos y volumen** desde la malla.
+3. Caja **Pantalla**: enseñar la malla y el modelo nuevo; lista de proyectos (etapa P en su mínimo).
+4. Flecha **tablero → buscador** (etapa F): lanzarlo con lo que pide el tablero, cuando Pablo lo autorice.
+5. **Lectores**: probar con material real los tres que solo tienen edificio inventado, o retirarlos. Ninguno nuevo.
+6. Recorrer **el circuito entero** con un edificio, y después la prueba a ciegas (etapa I).
 
 ## 3. La línea temporal del usuario (9 pasos) y dónde está cada uno
 

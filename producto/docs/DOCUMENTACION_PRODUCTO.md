@@ -634,5 +634,7 @@ no depende de situar cámaras. Estado de cada paso:
 | `INTERFAZ_BUSCAMINAS.md` | Detalle de la pantalla |
 | `ESPECIFICACION_AGENTE.md` | Detalle del buscador |
 | `PROBLEMA_PARA_MODELO_EXTERNO.md` | El planteamiento enviado a otro modelo |
-| `ESTADO_Y_ROADMAP.md`, `DEFINICION_PRODUCTO.md`, `MAPA_PRODUCTO_*.html` | Historia: cómo se llegó hasta aquí |
+| `MAPA_PRODUCTO_05DIC.html` (el más reciente) | **El diagrama de arquitectura: referencia principal.** Todo trabajo se sitúa en una de sus cajas |
+| `ESTADO_Y_ROADMAP.md` (sección 2c) | Estado de cada caja del diagrama, auditoría de rumbo y lo siguiente |
+| `DEFINICION_PRODUCTO.md`, `MAPA_PRODUCTO_01DIC/04DIC.html` | Historia: cómo se llegó hasta aquí |
 | `casos/PRUEBA.md` | Edificios de desarrollo y reservados |

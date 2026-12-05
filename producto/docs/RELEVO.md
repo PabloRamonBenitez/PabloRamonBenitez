@@ -2,6 +2,14 @@
 
 Para quien continúe (otra sesión, otro modelo). Léelo entero antes de tocar nada. Fecha: 05/12/2026.
 
+## 0. El diagrama manda
+
+El **diagrama de arquitectura** (`docs/MAPA_PRODUCTO_05DIC.html`, imagen en `docs/ARQUITECTURA.png`) es la referencia principal. Antes de
+empezar cualquier trabajo, di en qué caja o flecha del diagrama está. Si no está en ninguna, para y pregunta a Pablo. Al acabar cada
+bloque, copia el diagrama con la fecha nueva y actualiza el color de las cajas; nunca dibujes otro distinto. El estado caja por caja y la
+auditoría de cuánto nos desviamos están en `docs/ESTADO_Y_ROADMAP.md`, sección 2c. **Salirse del diagrama es como se pierde el rumbo:**
+ya pasó (lectores de más, un motor de forma construido sin unir a nada, la pantalla y el buscador parados).
+
 ## 1. Qué es el producto, en dos frases
 
 Se dice el nombre de un edificio y se obtienen sus planos (planta, sección, alzado) y un volumen 3D fiel y medible, sacado de fotos,
@@ -63,6 +71,8 @@ siguiendo `AUDITORIA_2_2026-12-05.md`, que describe cada paso.**
 **Ningún edificio está resuelto de punta a punta.**
 
 ## 6. Lo siguiente, por orden
+
+El orden bueno, dicho con las cajas del diagrama, es el de `ESTADO_Y_ROADMAP.md` sección 2c. Lo de abajo es el detalle técnico de sus puntos 1, 2 y 5.
 
 1. **Traer el motor de forma al repositorio como piezas generales con pruebas** (edificio y cámaras inventados, imágenes sintéticas):
    cortar un vídeo en planos; imagen entera con máscara de lo que no es imagen; una cámara por plano; casado seguido dentro del plano y

@@ -78,7 +78,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
   <text class="tb" x="36" y="26">PROYECTOS · un edificio = un proyecto</text>
   <text class="t" x="330" y="26">Hotel Salut  ·  Crematorio de Kyiv  ·  Instituto de Información  ·  + nuevo</text>
   <text class="ts" x="36" y="44">Cada proyecto guarda: fuentes (fotos, planos, vídeo) · lecturas y medidas · tablero · planos y volumen · diario</text>
-  <text class="tm" x="36" y="58">hoy: una carpeta y un solo comando por edificio; las fotos, fuera del repositorio (son de terceros); sin lista de proyectos en la pantalla</text>
+  <text class="tm" x="36" y="58">hoy: una carpeta y un comando por edificio (sin el motor de forma); las fotos, fuera del repositorio (son de terceros); sin lista de proyectos en la pantalla</text>
   <line class="fl" x1="645" y1="64" x2="645" y2="238" marker-end="url(#fa)" marker-start="url(#fa)"/>
   <text class="ts" x="653" y="96">todo lo que sigue</text><text class="ts" x="653" y="110">pasa dentro de</text><text class="ts" x="653" y="124">un proyecto</text>
 
@@ -101,7 +101,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
   <text class="t" x="216" y="410">Commons · PastVu · Flickr</text><text class="ts" x="216" y="425">fotos con licencia, fecha y posición</text>
   <text class="t" x="216" y="450">Ortofoto (Esri, Bing) · SerpAPI</text><text class="ts" x="216" y="465">vista desde arriba con escala · web</text>
   <text class="t" x="216" y="490">Wikipedia · Prozorro · webs de geometría</text><text class="ts" x="216" y="505">textos, licitaciones, dibujos de formas</text>
-  <text class="t" x="216" y="530">Fotos, planos y vídeo que aportas tú</text><text class="ts" x="216" y="545">lo que más ha resuelto hasta ahora</text>
+  <text class="t" x="216" y="530">Fotos, planos y vídeo que aportas tú</text><text class="ts" x="216" y="545">el vídeo aún no se registra como fuente</text>
   <line class="fl" x1="350" y1="320" x2="350" y2="272" marker-end="url(#fa)"/><text class="ts" x="358" y="312">responden</text>
 
   <rect class="bh" x="560" y="170" width="170" height="170" rx="4"/>
@@ -131,10 +131,10 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 
   <rect class="bp" x="790" y="445" width="190" height="100" rx="4"/>
   <text class="tb" x="805" y="467">MOTOR DE FORMA</text>
-  <text class="ts" x="805" y="484">vídeo → cámaras: funciona</text><text class="ts" x="805" y="499">superficie y malla: en el sistema,</text>
-  <text class="ts" x="805" y="514">con pruebas; 1 plano real hecho</text><text class="ts" x="805" y="529">da la forma real, sin escala</text>
+  <text class="ts" x="805" y="484">vídeo → cámaras: funciona</text><text class="ts" x="805" y="499">en el sistema, con pruebas; se</text>
+  <text class="ts" x="805" y="514">lanza A MANO, fuera del proyecto</text><text class="ts" x="805" y="529">vídeo real: 2 tomas de 8 unidas</text>
   <path class="fld" d="M788 495 H700 V342" marker-end="url(#fa)" marker-start="url(#fa)"/>
-  <text class="ts" x="707" y="462" style="fill:var(--falta)">unir: primera</text><text class="ts" x="707" y="476" style="fill:var(--falta)">versión, a medias</text>
+  <text class="ts" x="707" y="462" style="fill:var(--falta)">unir: NO hay</text><text class="ts" x="707" y="476" style="fill:var(--falta)">conexión en código</text>
   <g transform="translate(0,110)">
   <rect class="bp" x="560" y="445" width="420" height="150" rx="4"/>
   <text class="tb" x="576" y="469">PANTALLA</text>
@@ -158,6 +158,6 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
   <path class="fl" d="M560 718 H85 V104" marker-end="url(#fa)" marker-start="url(#fa)"/><text class="ts" x="100" y="710">ves, mides y señalas</text>
   </g>
 </svg>
-</div><figcaption>Lo que cambió desde el 4 de diciembre: el expediente es ya el <b>tablero</b> (rangos con fuente, cierre con dos fuentes, de lo grande a lo pequeño); el ciclo del buscaminas existe y es <b>la pasada</b>, un comando por proyecto; el medidor entrenado dejó paso a los <b>lectores</b>, donde un agente señala y el algoritmo mide; y aparece el <b>motor de forma</b>, que saca la superficie real de un vídeo. Lo que falta es lo rojo: terminar de <b>unir los dos motores</b> (la nube ya se pone de pie y en metros con una medida del tablero y dice si las demás cuadran; falta separar el edificio de lo que lo rodea) y sacar de ahí los planos. Ningún edificio está resuelto todavía de punta a punta.</figcaption></figure></section>
+</div><figcaption>Estado tras la tercera auditoría (tarde del 5 de diciembre). El <b>motor de forma</b> está en el repositorio con pruebas y, con el vídeo real, une 2 tomas de 8; pero <b>es una isla</b>: nada del sistema lo llama, las medidas del tablero con las que se comprobó se copiaron a mano y lo que mide no vuelve al tablero. La flecha roja a trazos es por tanto lo que falta de verdad: el vídeo como fuente del proyecto, tablero → motor y motor → tablero por código, y que <b>la pasada</b> sepa decir «toca levantar la forma». Los cortes de la malla existen como función; no hay todavía planos dibujados con ellos. Ningún edificio está resuelto de punta a punta.</figcaption></figure></section>
 </main>
 </body></html>

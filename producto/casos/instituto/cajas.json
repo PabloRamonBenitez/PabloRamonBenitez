@@ -1,0 +1,91 @@
+{
+ "formato": 1,
+ "nota": "Dos caras de la torre señaladas a grandes rasgos en fotos de socialistmodernism.com (© BACU; las fotos no se guardan aquí). Señaladas por Claude, 05/12/2026. inst5: foto actual desde la esquina; inst10: foto de época, con el pie de la torre tapado por la sala y la fachada ancha vista casi de canto (por eso toma la escala del módulo de planta).",
+ "cajas": [
+  {
+   "foto": "inst5.jpg",
+   "epoca": "hoy",
+   "pieza": "torre",
+   "frente_px": [
+    [
+     417,
+     648
+    ],
+    [
+     598,
+     664
+    ],
+    [
+     598,
+     311
+    ],
+    [
+     414,
+     131
+    ]
+   ],
+   "lado_px": [
+    [
+     320,
+     655
+    ],
+    [
+     417,
+     648
+    ],
+    [
+     414,
+     131
+    ],
+    [
+     325,
+     201
+    ]
+   ],
+   "escala": "ancho"
+  },
+  {
+   "foto": "inst10.jpg",
+   "epoca": "1971",
+   "pieza": "torre",
+   "frente_px": [
+    [
+     272,
+     318
+    ],
+    [
+     345,
+     300
+    ],
+    [
+     345,
+     61
+    ],
+    [
+     274,
+     172
+    ]
+   ],
+   "lado_px": [
+    [
+     345,
+     300
+    ],
+    [
+     463,
+     312
+    ],
+    [
+     463,
+     76
+    ],
+    [
+     345,
+     61
+    ]
+   ],
+   "pie_oculto": true,
+   "escala": "planta"
+  }
+ ]
+}

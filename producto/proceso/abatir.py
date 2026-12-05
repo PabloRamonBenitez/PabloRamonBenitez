@@ -12,6 +12,7 @@ La idea, en el orden en que lo haría un delineante:
 No hace falta situar la cámara ni conocer su lente (si la lente no deforma: un gran angular hay que corregirlo antes).
 Solo vale para puntos que estén en el plano abatido. Lo que sobresale o se retira del plano se mide con otra cara o con otra foto.
 """
+import math
 import numpy as np, cv2
 
 # caras de una caja: nombre → (eje horizontal del plano, eje vertical, variables que dan sus cuatro esquinas)
@@ -272,3 +273,150 @@ def lado_por_charnela(esquinas_px, tamano_imagen, largo_conocido_m, margen_largo
         S.append((largo_conocido_m + rng.uniform(-1, 1) * margen_largo_m) / rk)
     if len(S) < n / 2: raise ValueError("con ese error al señalar, la mitad de las veces las esquinas no dan un rectángulo: la foto no sirve para esto")
     return dict(valor_m=float(largo_conocido_m / r), min=float(np.percentile(S, 2.5)), max=float(np.percentile(S, 97.5)), focal_px=f, **info)
+
+
+# ---------- afinar lo señalado contra los bordes de la imagen ----------
+def ajustar_a_bordes(gris, esquinas_px, radio=6.0, muestras=40):
+    """Quien señala una cara lo hace con unos píxeles de error. Aquí cada lado se lleva al borde más marcado que haya cerca de él (a menos
+    de `radio` píxeles) y las esquinas salen de cruzar los cuatro lados. Devuelve las esquinas afinadas y, por lado, cuánto se ha movido,
+    lo recto que es el borde encontrado (dispersión en píxeles) y si es de fiar. Un lado sin borde claro se deja donde se señaló."""
+    import cv2
+    g = cv2.GaussianBlur(np.asarray(gris, np.float32), (0, 0), 1.0); gx = cv2.Sobel(g, cv2.CV_32F, 1, 0); gy = cv2.Sobel(g, cv2.CV_32F, 0, 1)
+    P = np.asarray(esquinas_px, float); n = len(P); rectas, info = [], []; h, w = g.shape
+    for i in range(n):
+        a, b = P[i], P[(i + 1) % n]; d = (b - a) / np.linalg.norm(b - a); nor = np.array([-d[1], d[0]]); pts = []
+        for t in np.linspace(0.12, 0.88, muestras):
+            c = a + t * (b - a); ss = np.arange(-radio, radio + 0.5, 0.5); q = c[None, :] + ss[:, None] * nor[None, :]
+            xi = np.clip(np.round(q[:, 0]).astype(int), 0, w - 1); yi = np.clip(np.round(q[:, 1]).astype(int), 0, h - 1)
+            fuerza = np.abs(gx[yi, xi] * nor[0] + gy[yi, xi] * nor[1]) * np.exp(-0.5 * (ss / (0.6 * radio)) ** 2)     # el cambio a través del lado, mejor cuanto más cerca de lo señalado
+            k = int(np.argmax(fuerza))
+            if fuerza[k] > 4.0: pts.append(q[k])
+        if len(pts) < muestras // 3:
+            rectas.append((a, d)); info.append(dict(lado=i, fiable=False, movido_px=0.0, motivo="no hay un borde claro cerca")); continue
+        pts = np.array(pts, np.float32); vx, vy, x0, y0 = cv2.fitLine(pts, cv2.DIST_HUBER, 0, 0.01, 0.01).ravel(); p0, dd = np.array([x0, y0], float), np.array([vx, vy], float)
+        res = np.abs((pts - p0) @ np.array([-dd[1], dd[0]])); disp = float(np.median(res)); mov = float(abs((p0 - a) @ nor))
+        rectas.append((p0, dd)); info.append(dict(lado=i, fiable=disp <= 1.5, movido_px=round(mov, 1), dispersion_px=round(disp, 2), puntos=len(pts)))
+    out = []
+    for i in range(n):                                             # la esquina i es el cruce del lado anterior con el lado i
+        (p1, d1), (p2, d2) = rectas[i - 1], rectas[i]; A = np.array([d1, -d2]).T
+        out.append((p1 + np.linalg.solve(A, p2 - p1)[0] * d1).tolist() if abs(np.linalg.det(A)) > 1e-9 else P[i].tolist())
+    return out, info
+
+
+# ---------- una caja vista en esquina: perspectiva de dos o de tres puntos de fuga ----------
+def _proporcion_con_camara(esquinas_px, centro, f):
+    """lado1 / lado2 de un rectángulo (A, B, C, D; lado1 = AB, lado2 = BC) cuando ya se sabe el eje de la cámara y su focal."""
+    A, B, C, D = [np.array([p[0] - centro[0], p[1] - centro[1], 1.0]) for p in esquinas_px]; m1, m2, m3, m4 = A, B, D, C
+    k2 = np.dot(np.cross(m1, m4), m3) / np.dot(np.cross(m2, m4), m3); k3 = np.dot(np.cross(m1, m4), m2) / np.dot(np.cross(m3, m4), m2); n2, n3 = k2 * m2 - m1, k3 * m3 - m1
+    return float(np.sqrt((n2[0] ** 2 + n2[1] ** 2 + f * f * n2[2] ** 2) / (n3[0] ** 2 + n3[1] ** 2 + f * f * n3[2] ** 2)))
+
+
+def _arista_comun(F, L):
+    """Las dos caras comparten una arista vertical: a la izquierda de la de frente (y derecha de la otra) o al revés. Devuelve la cara
+    del costado recorrida empezando por esa arista (pie, cabeza, cabeza lejana, pie lejano) y las tres verticales de la caja."""
+    F, L = np.asarray(F, float), np.asarray(L, float)
+    if np.linalg.norm(F[0] - L[1]) + np.linalg.norm(F[3] - L[2]) <= np.linalg.norm(F[1] - L[0]) + np.linalg.norm(F[2] - L[3]):
+        return np.array([L[1], L[2], L[3], L[0]]), [[L[0], L[3]], [F[0], F[3]], [F[1], F[2]]]
+    return np.array([L[0], L[3], L[2], L[1]]), [[F[0], F[3]], [F[1], F[2]], [L[1], L[2]]]
+
+
+def caras_por_fugas(gris, frente_px, lado_px, radio=5.0):
+    """Cuando el pie de la caja no se ve (lo tapa otra cosa), basta un punto cualquiera de la arista común: desde él, el borde de abajo de
+    cada cara se traza hacia su punto de fuga, como se haría a mano. Los lados que sí se ven se afinan contra los bordes de la imagen.
+    Devuelve las dos caras completas: una banda de la caja de la misma altura en las dos."""
+    F, _ = ajustar_a_bordes(gris, frente_px, radio); L, _ = ajustar_a_bordes(gris, lado_px, radio); F, L = np.array(F), np.array(L)
+    v1, _ = fuga_de_cara(gris, frente_px); v2, _ = fuga_de_cara(gris, lado_px); F0, L0 = np.asarray(frente_px, float), np.asarray(lado_px, float)
+    corte = lambda p, q, r, t: p + np.linalg.solve(np.array([q - p, -(t - r)]).T, r - p)[0] * (q - p)       # cruce de la recta pq con la recta rt
+    izq = np.linalg.norm(F0[0] - L0[1]) + np.linalg.norm(F0[3] - L0[2]) <= np.linalg.norm(F0[1] - L0[0]) + np.linalg.norm(F0[2] - L0[3])
+    if izq:                                                         # arista común: izquierda de la de frente, derecha de la del costado
+        B = corte(F[0], F[3], F0[0], F0[0] + np.array([1.0, 0.0])); F[0] = L[1] = B; F[1] = corte(B, v1, F[1], F[2]); L[0] = corte(B, v2, L[0], L[3])
+    else:
+        B = corte(F[1], F[2], F0[1], F0[1] + np.array([1.0, 0.0])); F[1] = L[0] = B; F[0] = corte(B, v1, F[0], F[3]); L[1] = corte(B, v2, L[1], L[2])
+    return F.tolist(), L.tolist()
+
+
+def camara_de_caja(frente_px, lado_px, tamano_imagen, paralelas_grados=0.6):
+    """Eje y focal de la cámara a partir de una caja vista en esquina (dos caras verticales contiguas; cada una: abajo-izq, abajo-der,
+    arriba-der, arriba-izq). Dos casos, los dos de la geometría descriptiva:
+      - tres puntos de fuga (las verticales también convergen): el eje pasa por el ortocentro del triángulo de fugas;
+      - dos puntos de fuga (verticales paralelas en la foto: tomada a nivel o con las verticales corregidas, como casi toda la fotografía
+        de arquitectura): el eje está sobre la línea del horizonte; se supone que la foto no está recortada a lo ancho.
+    Devuelve dict(centro, focal, tipo, horizonte_y)."""
+    F, L = np.asarray(frente_px, float), np.asarray(lado_px, float)
+    v1 = punto_de_fuga([[F[0], F[1]], [F[3], F[2]]]); v2 = punto_de_fuga([[L[0], L[1]], [L[3], L[2]]]); _, V = _arista_comun(F, L)
+    ang = [math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) for a, b in V]
+    if max(ang) - min(ang) < paralelas_grados:
+        d = (v2 - v1) / np.linalg.norm(v2 - v1); c = np.array([tamano_imagen[0] / 2.0, tamano_imagen[1] / 2.0]); p = v1 + ((c - v1) @ d) * d; f2 = -((v1 - p) @ (v2 - p))
+        if f2 <= 0: raise ValueError("los dos puntos de fuga caen al mismo lado del centro: esas dos caras no pueden ser perpendiculares en una foto sin recortar")
+        return dict(centro=p, focal=float(np.sqrt(f2)), tipo="dos puntos de fuga (verticales paralelas)", horizonte_y=float(p[1]))
+    p, f = centro_optico(v1, v2, punto_de_fuga(V)); return dict(centro=p, focal=f, tipo="tres puntos de fuga", horizonte_y=None)
+
+
+def medir_caja(frente_px, lado_px, tamano_imagen, ancho_m, margen_ancho_m=0.0, ruido_px=1.5, n=400, semilla=0, holgura_centro=0.05):
+    """Alto y fondo de una caja vista en esquina, conocido el ancho de su cara de frente. Con margen: se repite moviendo las esquinas dentro
+    del error de señalar, el ancho dentro de su margen y, en perspectiva de dos puntos de fuga, el eje de la cámara a lo largo del horizonte
+    (por si la foto está recortada a lo ancho hasta `holgura_centro` × ancho de la imagen)."""
+    rng = np.random.default_rng(semilla); F0, L0 = np.asarray(frente_px, float), np.asarray(lado_px, float); S = []; cam0 = camara_de_caja(F0, L0, tamano_imagen)
+    def una(F, L, W, corr):
+        cam = camara_de_caja(F, L, tamano_imagen); p = np.array(cam["centro"], float)
+        if cam["horizonte_y"] is not None and corr:
+            p = p + np.array([corr, 0.0]); v1 = punto_de_fuga([[F[0], F[1]], [F[3], F[2]]]); v2 = punto_de_fuga([[L[0], L[1]], [L[3], L[2]]]); f2 = -((v1 - p) @ (v2 - p))
+            if f2 <= 0: raise ValueError
+            cam = dict(cam, centro=p, focal=float(np.sqrt(f2)))
+        H = W / _proporcion_con_camara(F, cam["centro"], cam["focal"]); D = H / _proporcion_con_camara(_arista_comun(F, L)[0], cam["centro"], cam["focal"]); return H, D
+    H0, D0 = una(F0, L0, ancho_m, 0.0)
+    for _ in range(n):
+        try: S.append(una(F0 + rng.normal(0, ruido_px, F0.shape), L0 + rng.normal(0, ruido_px, L0.shape), ancho_m + rng.uniform(-1, 1) * margen_ancho_m, rng.uniform(-1, 1) * holgura_centro * tamano_imagen[0]))
+        except (ValueError, np.linalg.LinAlgError): continue
+    if len(S) < n / 2: raise ValueError("con ese error al señalar, la mitad de las veces las dos caras no dan una caja: la foto no sirve para esto")
+    S = np.array(S); q = lambda k, a: float(np.percentile(S[:, k], a))
+    return dict(alto=dict(valor=H0, min=q(0, 2.5), max=q(0, 97.5)), fondo=dict(valor=D0, min=q(1, 2.5), max=q(1, 97.5)), focal_px=cam0["focal"], tipo=cam0["tipo"],
+                eje_de_camara_px=[round(float(cam0["centro"][0]), 1), round(float(cam0["centro"][1]), 1)], validas=len(S))
+
+
+def fuga_de_cara(gris, esquinas_px, largo_min=12, tol_grados=4.0, verticales=False):
+    """Punto de fuga de las horizontales de una cara usando TODAS las líneas que hay dentro de ella (forjados, dinteles, antepechos), no
+    solo su borde de arriba y el de abajo. esquinas: abajo-izq, abajo-der, arriba-der, arriba-izq. Devuelve (punto, segmentos usados)."""
+    Q = np.asarray(esquinas_px, float); mask = np.zeros(gris.shape[:2], np.uint8); cv2.fillPoly(mask, [np.round(Q).astype(np.int32)], 255)
+    segs = cv2.createLineSegmentDetector(cv2.LSD_REFINE_STD).detect(cv2.bitwise_and(gris, gris, mask=mask))[0]
+    if segs is None: raise ValueError("no se ven líneas dentro de la cara")
+    v0 = punto_de_fuga([[Q[0], Q[3]], [Q[1], Q[2]]] if verticales else [[Q[0], Q[1]], [Q[3], Q[2]]]); usados = []      # verticales: montantes y aristas, en vez de forjados
+    for x0, y0, x1, y1 in segs.reshape(-1, 4):
+        a, b = np.array([x0, y0]), np.array([x1, y1]); m = (a + b) / 2
+        if np.linalg.norm(b - a) < largo_min or cv2.pointPolygonTest(Q.astype(np.float32), (float(m[0]), float(m[1])), True) < 3: continue
+        d, e = b - a, v0 - m; cosang = abs(d @ e) / (np.linalg.norm(d) * np.linalg.norm(e))          # ¿apunta hacia donde fugan los bordes de la cara?
+        if math.degrees(math.acos(min(1.0, cosang))) <= tol_grados: usados.append([a.tolist(), b.tolist()])
+    if len(usados) < 6: raise ValueError("hay pocas líneas dentro de la cara para fijar su fuga")
+    return punto_de_fuga(usados), usados
+
+
+def medir_caja_con_lineas(gris, frente_px, lado_px, ancho_m, margen_ancho_m=0.0, ruido_px=0.7, n=400, semilla=0, holgura_centro=0.05):
+    """Como medir_caja, pero los puntos de fuga salen de todas las líneas de cada cara (se repite quitando y repitiendo líneas al azar para
+    ver cuánto bailan). Las esquinas solo sitúan las aristas. Si las verticales son paralelas en la foto, las dos fugas se obligan a estar
+    a la misma altura: la del horizonte."""
+    rng = np.random.default_rng(semilla); F0, L0 = np.asarray(frente_px, float), np.asarray(lado_px, float); tam = (gris.shape[1], gris.shape[0])
+    _, s1 = fuga_de_cara(gris, F0); _, s2 = fuga_de_cara(gris, L0); V = [[np.asarray(a, float), np.asarray(b, float)] for a, b in _arista_comun(F0, L0)[1]]
+    for Q in (F0, L0):                                             # las verticales también se sacan de todas las líneas que haya (montantes), no solo de tres aristas
+        try: V += [[np.asarray(a, float), np.asarray(b, float)] for a, b in fuga_de_cara(gris, Q, verticales=True)[1]]
+        except ValueError: pass
+    v3 = punto_de_fuga(V); dos = float(np.linalg.norm(v3 - np.array(tam) / 2)) > 12 * max(tam)      # fuga de las verticales tan lejos que en la foto son paralelas
+    def una(F, L, W, S1, S2, corr):
+        v1, v2 = punto_de_fuga(S1), punto_de_fuga(S2)
+        if dos:
+            yh = (v1[1] + v2[1]) / 2; v1, v2 = np.array([v1[0], yh]), np.array([v2[0], yh]); p = np.array([tam[0] / 2 + corr, yh]); f2 = -((v1 - p) @ (v2 - p))
+            if f2 <= 0: raise ValueError
+            f = math.sqrt(f2)
+        else: p, f = centro_optico(v1, v2, punto_de_fuga([V[i] for i in rng.integers(0, len(V), len(V))]) if corr else v3)
+        H = W / _proporcion_con_camara(F, p, f); D = H / _proporcion_con_camara(_arista_comun(F, L)[0], p, f); return H, D, f, p, v1, v2
+    H0, D0, f0, p0, a1, a2 = una(F0, L0, ancho_m, s1, s2, 0.0); S = []
+    for _ in range(n):
+        try:
+            b1 = [s1[i] for i in rng.integers(0, len(s1), len(s1))]; b2 = [s2[i] for i in rng.integers(0, len(s2), len(s2))]
+            S.append(una(F0 + rng.normal(0, ruido_px, F0.shape), L0 + rng.normal(0, ruido_px, L0.shape), ancho_m + rng.uniform(-1, 1) * margen_ancho_m, b1, b2, rng.uniform(-1, 1) * holgura_centro * tam[0])[:2])
+        except (ValueError, np.linalg.LinAlgError): continue
+    if len(S) < n / 2: raise ValueError("la mitad de las veces las dos caras no dan una caja: la foto no sirve para esto")
+    S = np.array(S); q = lambda k, a: float(np.percentile(S[:, k], a))
+    R = S[:, 1] / S[:, 0]                                         # fondo / alto: no depende del ancho conocido, solo de la cara del costado y de la cámara
+    return dict(alto=dict(valor=H0, min=q(0, 2.5), max=q(0, 97.5)), fondo=dict(valor=D0, min=q(1, 2.5), max=q(1, 97.5)), fondo_por_alto=dict(valor=D0 / H0, min=float(np.percentile(R, 2.5)), max=float(np.percentile(R, 97.5))),
+                focal_px=f0, tipo="dos puntos de fuga (verticales paralelas)" if dos else "tres puntos de fuga",
+                eje_de_camara_px=[round(float(p0[0]), 1), round(float(p0[1]), 1)], fugas_px=[np.round(a1, 1).tolist(), np.round(a2, 1).tolist()], lineas=[len(s1), len(s2)], validas=len(S))

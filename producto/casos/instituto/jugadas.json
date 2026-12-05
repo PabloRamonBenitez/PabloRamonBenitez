@@ -1,8 +1,8 @@
 {
  "formato": 1,
  "resumen": {
-  "leer": 9,
-  "buscar": 2,
+  "leer": 7,
+  "buscar": 4,
   "resolver": 1
  },
  "caras_para_abatir": [
@@ -118,8 +118,7 @@
    "eje": "Y",
    "estado": "niebla",
    "falta": [
-    "y",
-    "D"
+    "y"
    ],
    "lado": "de costado",
    "nivel": 2,
@@ -131,28 +130,7 @@
     "inst5"
    ],
    "como": "ninguna cara conocida está en su plano",
-   "texto": "Torre (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Torre no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "torre",
-   "eje": "Z",
-   "estado": "supuesta",
-   "falta": [
-    "z",
-    "H"
-   ],
-   "lado": "de frente o de costado",
-   "nivel": 2,
-   "fuente": "inst",
-   "vista": "suelo",
-   "otras": [
-    "inst1",
-    "inst4",
-    "inst5"
-   ],
-   "como": "abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
-   "texto": "Torre (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
+   "texto": "Torre (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Torre no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "buscar",
@@ -168,6 +146,41 @@
     "epoca": "1971",
     "debe_verse": "Sala en forma de disco",
     "lado": "de costado",
+    "consultas": []
+   }
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "torre",
+   "eje": "Y",
+   "estado": "otra_epoca",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "texto": "Torre: fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado.",
+   "para_el_buscador": {
+    "epoca": "1971",
+    "debe_verse": "Torre",
+    "lado": "de costado",
+    "consultas": []
+   }
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "torre",
+   "eje": "Z",
+   "estado": "otra_epoca",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "texto": "Torre: cota de la base y alto: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta un alzado, una sección o una foto desde el suelo.",
+   "para_el_buscador": {
+    "epoca": "1971",
+    "debe_verse": "Torre",
+    "lado": "de frente o de costado",
     "consultas": []
    }
   },
@@ -253,45 +266,11 @@
    ],
    "como": "abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
    "texto": "Torre (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "torre",
-   "eje": "Z",
-   "estado": "acotada",
-   "falta": [
-    "zt"
-   ],
-   "lado": "de frente o de costado",
-   "nivel": 2,
-   "fuente": "inst",
-   "vista": "suelo",
-   "otras": [
-    "inst1",
-    "inst4",
-    "inst5"
-   ],
-   "como": "abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
-   "texto": "Torre (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
   }
  ],
  "en_espera": [],
  "orden_de_puntos": {
   "pasos": [
-   {
-    "nivel": 2,
-    "pieza": "torre",
-    "nombre": "Torre",
-    "cara": "frente",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volúmenes secundarios · Torre: las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
-   },
    {
     "nivel": 2,
     "pieza": "torre",

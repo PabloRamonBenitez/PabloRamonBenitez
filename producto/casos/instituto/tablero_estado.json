@@ -1,14 +1,13 @@
 {
  "formato": 1,
  "resumen": {
-  "acotada": 28,
+  "acotada": 31,
   "cerrada": 1,
-  "niebla": 3,
-  "supuesta": 2
+  "niebla": 2
  },
  "libres": {
   "niebla": {
-   "Y": 2
+   "Y": 1
   },
   "atadas_por_regla": {
    "Y": 1
@@ -270,17 +269,19 @@
    "pieza": "torre",
    "variable": "z",
    "eje": "Z",
-   "estado": "supuesta",
-   "min": -1.188,
-   "max": 25.066,
+   "estado": "acotada",
+   "min": 5.942,
+   "max": 13.206,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
+    "caja@inst5.jpg",
     "proyecto:plano@alzado_principal"
    ],
    "fuentes": [
     "alzado_principal",
-    "hypeandhyper_2021"
+    "hypeandhyper_2021",
+    "inst5.jpg"
    ],
    "medidas": [],
    "discordantes": [],
@@ -288,7 +289,7 @@
     "cota superior = base + alto (Torre)"
    ],
    "por_relacion_sin_comprobar": false,
-   "de_otra_epoca": false
+   "de_otra_epoca": true
   },
   {
    "pieza": "torre",
@@ -317,39 +318,51 @@
    "pieza": "torre",
    "variable": "D",
    "eje": "Y",
-   "estado": "niebla",
-   "min": null,
-   "max": null,
+   "estado": "acotada",
+   "min": 15.42,
+   "max": 18.51,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [],
-   "fuentes": [],
-   "medidas": [],
-   "discordantes": [],
+   "mecanismos": [
+    "caja@inst5.jpg"
+   ],
+   "fuentes": [
+    "inst5.jpg"
+   ],
+   "medidas": [
+    "inst5.jpg:torre.D"
+   ],
+   "discordantes": [
+    "inst10.jpg:torre.D"
+   ],
    "deducida_de": [],
    "por_relacion_sin_comprobar": false,
-   "de_otra_epoca": false
+   "de_otra_epoca": true
   },
   {
    "pieza": "torre",
    "variable": "H",
    "eje": "Z",
-   "estado": "supuesta",
-   "min": 41.6,
-   "max": 67.2,
+   "estado": "acotada",
+   "min": 53.46,
+   "max": 60.07,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [],
+   "mecanismos": [
+    "caja@inst5.jpg"
+   ],
    "fuentes": [
-    "hypeandhyper_2021"
+    "hypeandhyper_2021",
+    "inst5.jpg"
    ],
    "medidas": [
-    "hypeandhyper_2021:torre.H"
+    "hypeandhyper_2021:torre.H",
+    "inst5.jpg:torre.H"
    ],
    "discordantes": [],
    "deducida_de": [],
    "por_relacion_sin_comprobar": false,
-   "de_otra_epoca": false
+   "de_otra_epoca": true
   },
   {
    "pieza": "torre",
@@ -903,7 +916,9 @@
     {
      "id": "torre",
      "nombre": "Torre",
-     "caras_atadas": [],
+     "caras_atadas": [
+      "frente"
+     ],
      "espera_a": null,
      "dentro_de": "bloque_bajo",
      "cara": null
@@ -921,7 +936,7 @@
      "cara": null
     }
    ],
-   "atadas": 1,
+   "atadas": 2,
    "abierto": true
   }
  ],
@@ -1033,10 +1048,10 @@
     Infinity
    ],
    "despues": [
-    -1.1884699999999953,
-    25.065710000000003
+    5.941530000000007,
+    13.205710000000003
    ],
-   "texto": "Torre, cota de la base: sale -1.19–25.07 m por «cota superior = base + alto (Torre)»"
+   "texto": "Torre, cota de la base: sale 5.94–13.21 m por «cota superior = base + alto (Torre)»"
   },
   {
    "pieza": "torre",
@@ -1173,25 +1188,11 @@
    "pieza": "torre",
    "eje": "Y",
    "variables": [
-    "y",
-    "D"
+    "y"
    ],
    "nivel": 2,
    "espera_a": null,
-   "texto": "Torre: no se sabe posición en fondo ni fondo (solo que posición en fondo no baja de 10.0 m). Hace falta una vista desde arriba o una vista de lado."
-  },
-  {
-   "prioridad": 2,
-   "tipo": "supuesta",
-   "pieza": "torre",
-   "eje": "Z",
-   "variables": [
-    "z",
-    "H"
-   ],
-   "nivel": 2,
-   "espera_a": null,
-   "texto": "Torre: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+   "texto": "Torre: no se sabe posición en fondo (solo que posición en fondo no baja de 10.0 m). Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 2.5,
@@ -1204,6 +1205,31 @@
    "nivel": 2,
    "espera_a": null,
    "texto": "Sala en forma de disco: posición en fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2.5,
+   "tipo": "otra_epoca",
+   "pieza": "torre",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Torre: fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2.5,
+   "tipo": "otra_epoca",
+   "pieza": "torre",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Torre: cota de la base y alto: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
    "prioridad": 3,
@@ -1255,18 +1281,6 @@
    "nivel": 2,
    "espera_a": null,
    "texto": "Torre: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
-  },
-  {
-   "prioridad": 3,
-   "tipo": "acotada",
-   "pieza": "torre",
-   "eje": "Z",
-   "variables": [
-    "zt"
-   ],
-   "nivel": 2,
-   "espera_a": null,
-   "texto": "Torre: cota superior: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
   }
  ]
 }

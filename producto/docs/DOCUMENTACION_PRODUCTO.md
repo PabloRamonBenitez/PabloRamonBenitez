@@ -2,12 +2,13 @@
 
 | | |
 |---|---|
-| **Versión** | 1.4 — 05/12/2026 (la 1.0 es del 04/12/2026; de la 1.1 a la 1.3, del 05/12) |
+| **Versión** | 1.5 — 05/12/2026 (la 1.0 es del 04/12/2026; de la 1.1 a la 1.4, del 05/12) |
 | **Qué es este documento** | La referencia única del producto: qué es, para quién, cómo funciona, qué exige, qué hay construido y en qué orden se sigue |
-| **Qué cambia en la 1.4** | De lo grande a lo pequeño (criterio de Pablo del 05/12): niveles en el tablero, peticiones por nivel, orden de los puntos y ritmo de una cara. Apartados 9.2, 11, 14, 15 y 17 |
+| **Qué cambia en la 1.5** | Primera medida real de un volumen en fotos reales: lector de un volumen visto en esquina (dos y tres puntos de fuga, bordes afinados, fugas por todas las líneas, ritmo de plantas, aviso de lectura no fiable). Apartados 8.1, 11, 13, 14, 15 y 17 |
+| **Qué cambió en la 1.4** | De lo grande a lo pequeño (criterio de Pablo del 05/12): niveles en el tablero, peticiones por nivel, orden de los puntos y ritmo de una cara. Apartados 9.2, 11, 14, 15 y 17 |
 | **Qué cambió en la 1.3** | Añade el estudio de «el mismo punto en varias fotos» (idea de Pablo del 05/12): componente, apartado 14, método, requisito F2A y riesgos |
 | **Qué cambió en la 1.2** | Lo construido en la segunda tanda de trabajo (05/12): la pantalla enseña el tablero; lo que las fotos dicen entre piezas entra como relación; el tablero admite límites por un solo lado y una regla de fuerza (lo débil no corrige a lo fuerte); una sola manera de situar cualquier pieza; alturas por sombra y por desplome. Cambian el resumen, el recorrido, los componentes, los apartados 9 a 17 |
-| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 173 pruebas automáticas, las 173 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
+| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 176 pruebas automáticas, las 176 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
 | **Decisiones de Pablo (04/12)** | Este documento es la referencia única · El tercer edificio de desarrollo es el de torre, bloque y sala en forma de disco; los tres reservados no cambian · Los proyectos en la pantalla van en el paso 5 |
 
 ---
@@ -166,6 +167,7 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 | Lector de vistas desde arriba (anterior) | Círculos, rectas, manchas; comparación entre dos vistas | `proceso/inventario_planta.py`, `planta_cubiertas.py`, `comparar_vistas.py` | Funciona; no escribe en el tablero; confunde sombra con cubierta oscura |
 | Alturas por sombra y por desplome | En una vista de satélite, con una pieza de altura conocida, la altura de las demás | `proceso/sombras.py` | Funciona con imágenes inventadas; **ninguna lectura real todavía**; los puntos se señalan a mano |
 | El mismo punto en varias fotos | De pocos puntos señalados en tres fotos saca los demás: cada uno estrecha dónde buscar el siguiente y la tercera foto lo confirma; dice qué puntos no están en el plano; con una cara conocida en dos fotos da en metros lo que está fuera de ella | `proceso/entre_fotos.py` | Funciona con fotos inventadas; **sin probar con fotos reales**; sin unir todavía al tablero |
+| Volumen visto en esquina | En una foto real: afina contra los bordes lo señalado a grandes rasgos, saca las fugas de todas las líneas de cada cara, distingue perspectiva de dos y de tres puntos de fuga, da el alto y el fondo con margen, pone cada cara de frente y lee su ritmo; avisa si la lectura no es de fiar | `proceso/leer_cajas.py`, `proceso/abatir.py` | Funciona con caja inventada y **con dos fotos reales del tercer edificio** (una lectura buena, una marcada como no fiable); las dos caras se señalan a mano, a grandes rasgos |
 | Geometría descriptiva | Abatir una cara conocida y medir sobre ella; curvas planas; de una cara a la contigua; detectar y corregir un recorte | `proceso/abatir.py` | Funciona con cámara inventada; una prueba real; los puntos se señalan a mano |
 | Lector de fotos | Medidas y hechos de cada foto | — | **No existe como programa** |
 | Escala por objetos | Personas, coches, puertas como referencia de tamaño | `expediente/escala.py` | Catálogo hecho; la medición es manual |
@@ -312,7 +314,7 @@ Estado: **H** hecho · **P** parcial · **N** no existe.
 | F25 | Comparar vistas entre sí y separar planta de altura | P |
 | F26 | Situar la cámara de una foto | P |
 | F27 | Abatir una cara conocida y medir sobre ella, también curvas planas | P (puntos a mano; una prueba real) |
-| F28 | Pasar de una cara a la contigua y detectar una foto recortada | P (solo con cámara inventada) |
+| F28 | Pasar de una cara a la contigua y detectar una foto recortada | P (cámara inventada y dos fotos reales; las caras se señalan a grandes rasgos y el sistema las afina) |
 | **Tablero** | | |
 | F30 | Dividir el edificio en piezas con variables por eje | P (las piezas se declaran) |
 | F31 | Guardar cada medida como rango con fuente, método, mecanismo y época | H |
@@ -353,7 +355,7 @@ Resumen: **13 hechos, 25 parciales, 6 sin empezar**, de 44. En la versión 1.1 e
 | C3 | Honestidad: lo dudoso se ve como dudoso | Revisión de planos y pantalla | Corregido el 05/12: la planta sin comprobar que se publicó el 04/12 ya no se enseña; la pantalla enseña los planos del tablero con su trazo. Queda: el modelo 3D de la pantalla es el anterior, y lo dice |
 | C4 | Funciona sin tarjeta gráfica y sin entrenar modelos | Entorno actual | Hecho, con dos salvedades: el filtro del buscador usa un modelo ya entrenado, y hay un modelo de fachadas entrenado aparte, hoy parado |
 | C5 | Licencias y privacidad | Fotos fuera del repositorio; sin claves en archivos | Hecho |
-| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 173 pruebas |
+| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 176 pruebas |
 | C7 | Coste conocido | Medir el gasto por edificio | Sin medir |
 
 ---
@@ -394,8 +396,9 @@ Cómo leerlo:
 - **Láminas:** casi todo es supuesto. Sus salas se dibujan como su caja, porque su forma no está en el registro. Nueve fuentes
   independientes ven que las dos salas son simétricas: el alto y el ancho medidos en una pasan a la otra, sin cerrar, hasta que haya
   medidas de las dos.
-- **Torre, bloque y sala:** todo viene de un alzado de proyecto y de una vista de satélite de hoy; nada puede cerrarse aún. Falta el
-  fondo de la torre (solo se sabe que empieza detrás del bloque). Las fotos dicen que la sala «apoya sobre» el bloque y el alzado
+- **Torre, bloque y sala:** casi todo viene de un alzado de proyecto y de una vista de satélite de hoy; nada puede cerrarse aún. El
+  fondo de la torre ya está medido en una foto real (16,9 m, de 15,4 a 18,5); falta dónde está la torre en fondo (solo se sabe que
+  empieza detrás del bloque), y por eso aún no se dibuja en planta. Las fotos dicen que la sala «apoya sobre» el bloque y el alzado
   dice que su base está 3 m por debajo de la cubierta del bloque: no cuadra, y el tablero pide decidir. Que la sala sobresale del
   bloque por delante y por detrás sí lo confirman las medidas.
 
@@ -443,6 +446,27 @@ alto, son paralelos en toda la imagen y proporcionales a la altura. Con una piez
 fecha ni hora (`proceso/sombras.py`). Se comprueba que los vectores sean paralelos y que dos referencias den la misma constante.
 Probado con un edificio y un satélite inventados; con las dos vistas reales del tercer edificio no se ha podido leer nada con
 seguridad (vistas muy inclinadas y el pie de la torre tapado), y no se ha puesto ningún número.
+
+**Primera medida real de un volumen (05/12/2026).** La torre del tercer edificio, en una foto actual tomada desde la esquina (1024 px).
+Se señalaron a grandes rasgos sus dos caras; el sistema las afinó contra los bordes (se movieron de 0 a 3 px), sacó las fugas de 316 y
+205 líneas de forjado, reconoció que es una perspectiva de dos puntos de fuga (verticales corregidas, como casi toda la fotografía
+de arquitectura: el primer intento, que suponía una cámara normal, dio 12 m de alto) y, con el ancho de la fachada tomado del alzado
+(40,2 m), midió:
+
+| Qué | En la foto | Con qué se compara | |
+|---|---|---|---|
+| Alto de la torre sobre el bloque | 56,5 m (53,5 a 60,1) | 54,8 m en el alzado | cuadra |
+| Altura de planta (ritmo de la fachada puesta de frente) | 4,2 m | 66,3 m ÷ 16 plantas del texto = 4,15 m | cuadra |
+| Plantas visibles sobre el bloque | 13,4 | — | |
+| **Fondo de la torre** | **16,9 m (15,4 a 18,5)** | no se sabía | dato nuevo |
+
+La segunda foto, la de época, tiene el pie de la torre tapado y la fachada ancha casi de canto. Su proporción fondo/alto es estable,
+pero su escala tenía que entrar por el ritmo de plantas, y ese ritmo admite dos lecturas (el fondo sale 15,7 u 11,8 m según cuál se
+tome). El lector lo detecta y la entrega como pista, no como medida: **el fondo de la torre se apoya hoy en una sola foto**.
+
+Lo que enseñó: (1) hay que usar todas las líneas de la cara, no ocho esquinas: con las esquinas solas el margen del fondo era de 4,5 a
+77 m; (2) una fachada tiene ritmos dentro de ritmos (el despiece del vidrio dentro de la planta) y elegir mal el periodo cambia la
+escala por 1,5; (3) una lectura que cambia al calcularla de otra forma igual de válida no es una medida, y eso se puede comprobar solo.
 
 **El mismo punto en varias fotos (idea de Pablo, 05/12/2026).** Un punto señalado en una foto no es de fiar; lo es cuando se
 reconoce en dos y lo confirma una tercera. Y se encuentran de uno en uno: con dos puntos comunes entre dos fotos se sabe giro, tamaño
@@ -503,6 +527,7 @@ referencias»): el tablero sabe que esa medida hereda el error de las esquinas d
 | Alturas por sombra y desplome | Vectores paralelos y proporcionales a la altura; una referencia basta; dos se comprueban entre sí | Edificio y satélite inventados, con ruido al señalar | Ninguna lectura real; puntos a mano; suelo horizontal |
 | El mismo punto en varias fotos | Cada punto común estrecha dónde buscar el siguiente; la tercera foto confirma; lo que se parece a más de un sitio se rechaza | Fachada y tres cámaras inventadas (tabla del apartado 14) | Sin fotos reales; solo puntos de un plano; lo hallado aún no vuelve al tablero como medida |
 | De lo grande a lo pequeño | Niveles y marco de cada pieza; no se busca un nivel sin su marco atado; el orden de los puntos sale de ahí; el ritmo de una cara | Edificio inventado con los cinco niveles; tercer edificio (un volumen fundamental y dos secundarios) | Los niveles se declaran a mano con las piezas; el ritmo, solo con fachada inventada |
+| Volumen visto en esquina | Bordes afinados, fugas por todas las líneas, dos o tres puntos de fuga, escala por el ancho conocido o por el módulo de planta, aviso de lectura no fiable | Caja y cámaras inventadas; dos fotos reales del tercer edificio | Las dos caras se señalan a mano; el ritmo de plantas puede ser ambiguo; no da todavía dónde está la pieza, solo cuánto mide |
 | Geometría descriptiva | Apartado 14 | Cámara inventada; una fachada real | Puntos señalados a mano |
 | Mismo plano | Solo se mide por abatimiento lo que está en el plano de la cara; si no se sabe, es un supuesto | Inventado; tercer edificio | — |
 | Foto recortada | Tres direcciones de una caja dan el eje de la cámara; se detecta y se corrige | Cámara inventada | Sin probar con fotos reales |
@@ -554,7 +579,8 @@ no depende de situar cámaras. Estado de cada paso:
 1. ¿De qué época es el alzado «propuesta» del tercer edificio?
 2. ¿Quién señala los puntos en las fotos: el usuario en la pantalla, o se intenta que los encuentre el sistema?
 3. ¿Se lanza el buscador con las peticiones del tablero? Consume cuota de pago.
-4. En el tercer edificio, ¿la sala en forma de disco apoya sobre el bloque o está encajada 3 m en él? Las fotos dicen lo primero; el alzado, lo segundo.
+4. La torre del tercer edificio: hace falta una segunda foto buena desde otra esquina (para confirmar el fondo) y una vista desde arriba o de costado (para saber dónde está en fondo). ¿Las busco, con el coste que tiene?
+5. En el tercer edificio, ¿la sala en forma de disco apoya sobre el bloque o está encajada 3 m en él? Las fotos dicen lo primero; el alzado, lo segundo.
 
 ---
 

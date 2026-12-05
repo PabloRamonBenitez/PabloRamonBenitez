@@ -365,6 +365,57 @@
    "lector": "lectura",
    "mecanismo": "satelite@bing",
    "epoca": "hoy"
+  },
+  {
+   "id": "inst5.jpg:torre.H",
+   "pieza": "torre",
+   "variable": "H",
+   "min": 53.46,
+   "max": 60.07,
+   "valor": 56.47,
+   "fuente": "inst5.jpg",
+   "metodo": "caja_en_esquina",
+   "lector": "leer_cajas",
+   "mecanismo": "caja@inst5.jpg",
+   "apoyada_en": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "epoca": "hoy"
+  },
+  {
+   "id": "inst5.jpg:torre.D",
+   "pieza": "torre",
+   "variable": "D",
+   "min": 15.42,
+   "max": 18.51,
+   "valor": 16.93,
+   "fuente": "inst5.jpg",
+   "metodo": "caja_en_esquina",
+   "lector": "leer_cajas",
+   "mecanismo": "caja@inst5.jpg",
+   "apoyada_en": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "epoca": "hoy",
+   "supuesto": false
+  },
+  {
+   "id": "inst10.jpg:torre.D",
+   "pieza": "torre",
+   "variable": "D",
+   "min": 9.5,
+   "max": 13.32,
+   "valor": 11.77,
+   "fuente": "inst10.jpg",
+   "metodo": "caja_en_esquina",
+   "lector": "leer_cajas",
+   "mecanismo": "caja@inst10.jpg",
+   "apoyada_en": [
+    "caja@inst5.jpg",
+    "proyecto:plano@alzado_principal"
+   ],
+   "epoca": "1971",
+   "supuesto": true
   }
  ],
  "reglas": [

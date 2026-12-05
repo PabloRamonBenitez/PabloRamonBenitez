@@ -1,0 +1,203 @@
+{
+ "formato": 1,
+ "lecturas": [
+  {
+   "foto": "inst5.jpg",
+   "pieza": "torre",
+   "epoca": "hoy",
+   "tipo": "dos puntos de fuga (verticales paralelas)",
+   "inestable": false,
+   "fondo_por_alto": [
+    0.3,
+    0.302
+   ],
+   "focal_px": 620,
+   "eje_de_camara_px": [
+    512.0,
+    705.1
+   ],
+   "lineas": [
+    316,
+    205
+   ],
+   "frente_px": [
+    [
+     414.1,
+     645.7
+    ],
+    [
+     598.0,
+     661.5
+    ],
+    [
+     598.0,
+     311.7
+    ],
+    [
+     416.1,
+     132.2
+    ]
+   ],
+   "lado_px": [
+    [
+     318.7,
+     656.5
+    ],
+    [
+     414.5,
+     648.5
+    ],
+    [
+     416.1,
+     129.7
+    ],
+    [
+     319.7,
+     205.0
+    ]
+   ],
+   "escala": "ancho de la cara de frente",
+   "fondo": {
+    "valor": 16.933654352981595,
+    "min": 15.419415970383396,
+    "max": 18.50584389737428
+   },
+   "alto_visible": {
+    "valor": 56.46670573877393,
+    "min": 53.45588990667546,
+    "max": 60.07439227540648
+   },
+   "fondo_en_plantas": 4.03,
+   "planta": {
+    "ambiguo": true,
+    "cada_m": 4.2,
+    "min": 4.0737150041702455,
+    "max": 4.32756719074828,
+    "plantas_visibles": 13.4
+   },
+   "vanos": {
+    "ambiguo": false,
+    "cada_m": 3.3,
+    "veces": 12,
+    "claridad": 0.73
+   }
+  },
+  {
+   "foto": "inst10.jpg",
+   "pieza": "torre",
+   "epoca": "1971",
+   "tipo": "tres puntos de fuga",
+   "inestable": true,
+   "fondo_por_alto": [
+    0.484,
+    0.516
+   ],
+   "focal_px": 1329,
+   "eje_de_camara_px": [
+    632.3,
+    348.8
+   ],
+   "lineas": [
+    34,
+    83
+   ],
+   "frente_px": [
+    [
+     267.6,
+     353.7
+    ],
+    [
+     341.6,
+     300.0
+    ],
+    [
+     345.8,
+     58.4
+    ],
+    [
+     272.6,
+     174.6
+    ]
+   ],
+   "lado_px": [
+    [
+     341.6,
+     300.0
+    ],
+    [
+     463.0,
+     310.2
+    ],
+    [
+     463.0,
+     77.1
+    ],
+    [
+     345.8,
+     60.7
+    ]
+   ],
+   "motivo": "el ritmo de plantas admite más de una lectura: la escala que sale de él es una pista, no una medida",
+   "escala": "módulo de planta leído en otra foto",
+   "fondo": {
+    "valor": 11.765066991944607,
+    "min": 9.499375250455532,
+    "max": 13.320620151983405
+   },
+   "fondo_en_plantas": 2.8
+  }
+ ],
+ "medidas": [
+  {
+   "id": "inst5.jpg:torre.H",
+   "pieza": "torre",
+   "variable": "H",
+   "min": 53.46,
+   "max": 60.07,
+   "valor": 56.47,
+   "fuente": "inst5.jpg",
+   "metodo": "caja_en_esquina",
+   "lector": "leer_cajas",
+   "mecanismo": "caja@inst5.jpg",
+   "apoyada_en": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "epoca": "hoy"
+  },
+  {
+   "id": "inst5.jpg:torre.D",
+   "pieza": "torre",
+   "variable": "D",
+   "min": 15.42,
+   "max": 18.51,
+   "valor": 16.93,
+   "fuente": "inst5.jpg",
+   "metodo": "caja_en_esquina",
+   "lector": "leer_cajas",
+   "mecanismo": "caja@inst5.jpg",
+   "apoyada_en": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "epoca": "hoy",
+   "supuesto": false
+  },
+  {
+   "id": "inst10.jpg:torre.D",
+   "pieza": "torre",
+   "variable": "D",
+   "min": 9.5,
+   "max": 13.32,
+   "valor": 11.77,
+   "fuente": "inst10.jpg",
+   "metodo": "caja_en_esquina",
+   "lector": "leer_cajas",
+   "mecanismo": "caja@inst10.jpg",
+   "apoyada_en": [
+    "caja@inst5.jpg",
+    "proyecto:plano@alzado_principal"
+   ],
+   "epoca": "1971",
+   "supuesto": true
+  }
+ ]
+}

@@ -200,14 +200,19 @@ def _periodo(senal, px_por_m, minimo_m=0.6, claridad_min=0.45):
     ac = np.correlate(s, s, "full")[n - 1:] / (np.arange(n, 0, -1) * s.var())      # normalizada por los pares que entran en cada desfase
     a, b = int(minimo_m * px_por_m), n // 2
     if b <= a + 2: return None
-    k = a + int(np.argmax(ac[a:b])); picos = [i for i in range(a, b) if ac[i] >= ac[i - 1] and ac[i] >= ac[i + 1] and ac[i] >= 0.8 * ac[k]]
-    k = picos[0] if picos else k                                   # el primero de los picos altos: el periodo, no un múltiplo suyo
+    picos = [i for i in range(a, b) if ac[i] > ac[i - 1] and ac[i] >= ac[i + 1] and ac[i] > 0.2]
+    if not picos: return None
+    # una fachada tiene ritmos dentro de ritmos (el despiece del vidrio dentro de la planta): vale el periodo corto que mejor se repite en sus múltiplos
+    def armonia(t): return float(np.mean([ac[max(a, m * t - 2):m * t + 3].max() for m in (1, 2, 3) if m * t + 3 < n * 0.75]))
+    notas = {t: armonia(t) for t in picos}; mejor = max(notas.values()); k = min(t for t in picos if notas[t] >= 0.93 * mejor)
     if ac[k] < claridad_min: return None
-    return dict(cada_m=round(k / px_por_m, 2), veces=int(round(n / k)), claridad=round(float(ac[k]), 2))
+    entero = lambda q: abs(q - round(q)) < 0.08 and round(q) >= 1
+    rivales = [t for t in picos if t != k and not entero(t / k) and not entero(k / t) and notas[t] >= 0.85 * notas[k]]      # otro periodo, que no es múltiplo ni divisor, casi igual de bueno
+    return dict(ambiguo=bool(rivales), cada_m=round(k / px_por_m, 4 if px_por_m > 50 else 2), veces=int(round(n / k)), claridad=round(float(ac[k]), 2))
 
 
-def ritmo(cara, px_por_m=10.0):
+def ritmo(cara, px_por_m=10.0, minimo_m=0.6):
     """Con la cara ya de frente, las ventanas iguales dejan de ser una confusión y pasan a ser un dato: cuántas y cada cuánto, a lo ancho y
     en alto. Devuelve None en la dirección en la que no hay repetición clara."""
     g = cara.astype(float); gx = np.abs(np.diff(g, axis=1)).mean(axis=0); gz = np.abs(np.diff(g, axis=0)).mean(axis=1)
-    return dict(a_lo_ancho=_periodo(gx, px_por_m), en_alto=_periodo(gz, px_por_m))
+    return dict(a_lo_ancho=_periodo(gx, px_por_m, minimo_m), en_alto=_periodo(gz, px_por_m, minimo_m))

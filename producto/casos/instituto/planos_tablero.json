@@ -292,8 +292,7 @@
      "pieza": "torre",
      "nombre": "Torre",
      "falta": [
-      "posición en fondo",
-      "fondo"
+      "posición en fondo"
      ]
     }
    ]
@@ -383,18 +382,18 @@
      "puntos": [
       [
        13.359,
-       11.939
+       9.574
       ],
       [
        53.525,
-       11.939
+       9.574
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "otra_epoca",
      "depende_de": [
       "z"
      ],
-     "margen": 13.13
+     "margen": 3.63
     },
     {
      "pieza": "torre",
@@ -421,7 +420,7 @@
      "puntos": [
       [
        13.359,
-       11.939
+       9.574
       ],
       [
        13.359,
@@ -440,7 +439,7 @@
      "puntos": [
       [
        53.525,
-       11.939
+       9.574
       ],
       [
        53.525,
@@ -954,8 +953,7 @@
      "pieza": "torre",
      "nombre": "Torre",
      "falta": [
-      "posición en fondo",
-      "fondo"
+      "posición en fondo"
      ]
     }
    ]

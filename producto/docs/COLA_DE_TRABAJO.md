@@ -141,6 +141,24 @@ Encargo de Pablo: estudiar si los puntos se pueden encontrar comparando varias f
 | 57 | Salut: lo antiguo es historia | **Hecho** | Los registros del expediente antiguo dejan de contarse como pendientes: el modelo del Salut ya está hecho |
 | 58 | «No se puede» por herramienta | **Hecho** | Decir que con una herramienta no se puede ya no bloquea las demás en esa foto |
 
+| 59 | El 3D del tablero pieza a pieza | **Hecho** | `proceso/modelo3d.py`: cada pieza con su malla, su estado y sus medidas en palabras (de dónde sale cada una, sin códigos). Las salas del Crematorio salen como conchas entre dos arcos, giradas a 150°; antes eran cajas rectas. Tres preguntas por pieza, cada una con su estado: dónde está, cuánto mide, a qué altura empieza. 5 pruebas |
+| 60 | Qué le queda a cada edificio | **Hecho** | `proceso/que_le_queda.py`: Crematorio, 4 de 34 medidas con dos fuentes, 20 con una, 10 supuestas, 4 de 4 piezas en 3D; Instituto, 0 de 37, 35 con una, 2 sin dato, 4 de 5 piezas (falta la torre); y pieza a pieza, quién puede conseguir lo que falta. 2 pruebas |
+| 61 | Google Earth: cada medida dice cómo tomarla | **Hecho** | Los encargos traen pasos exactos (en 3D, con la regla, de dónde a dónde) y el factor con que entra al tablero. Lo que va sobre otra pieza pide el alto de la de debajo, una sola vez (antes, tres veces lo mismo) |
+| 62 | **Método de Pablo: leer una foto como un alzado** | **Hecho como herramienta; la lectura real, pendiente** | `proceso/alzado.py`: dos pies (su medida en planta es la escala) y lo más alto; comprueba que la foto está de frente (verticales, horizontales, simetría) y lo que queda entra en el margen; la escala se toma solo de fuentes que no dan ya el dato. El buscaminas lo propone solo (Crematorio: alto de las salas con la foto lateral; Salut: altos de los cilindros). 3 pruebas con fotos fabricadas. **Con fotos reales no se ha metido nada**: ver «Lo que encontró el alzado» abajo |
+| 63 | Recoger lo que se escribe en la pantalla | **Hecho** | `pantalla/recoger.py`: medidas de Google Earth y «aquí no se puede» pasan a `google_earth.json` y `no_se_puede.json`, una sola vez cada fila, con su factor. 1 prueba |
+| 64 | Diseño de piezas giradas y plantas de polígono | **Escrito, por decidir** | `docs/DISENO_PIEZAS_GIRADAS.md`: el giro como variable, medidas en el marco de la pieza, catálogo de plantas; orden de trabajo y riesgos. El centro, sin tocar |
+| 65 | Cámara por trozos de arco | **Aparcado** | Funciona desde cerca de la solución; a ciegas aún cae en soluciones falsas. En `experimentos/arcos/` |
+
+**Lo que encontró el alzado en el Crematorio (para Pablo).** La foto frontal en blanco y negro es casi un alzado exacto (arco simétrico,
+verticales paralelas) y la del montículo da la misma proporción del borde exterior del arco (0,69 y 0,70): eso es firme. Pero el alto en
+metros depende de qué borde sean los 21 m de la planta: 18,3 m (borde de dentro de la banda oscura), 14,1 m (borde de fuera de la concha)
+o 12,1 m (contorno entero). La persona junto a la puerta (foto del montículo) da unos 16,5 m; la furgoneta, desde lo alto, unos 20 m.
+Sospecha: los altos leídos desde arriba salen de más, porque la concha que se aleja detrás del arco asoma por encima de su cima (el error
+que un alzado verdadero, a la altura de los ojos, evita). Otra sospecha: que las dos salas no sean iguales. No se mete ningún número
+hasta saberlo; lo decide una medida de Google Earth en 3D (la altura de la cima del arco sobre la plaza), que está pedida. Y otra cosa
+por comprobar: hacia dónde miran las salas (150° es un supuesto del modelo antiguo); en la foto lateral los frentes parecen mirar hacia
+fuera de las aletas, y eso decide cuál de los 21,1 y 21,22 m es el largo y cuál el ancho (se diferencian en 12 cm: no cambia nada hoy).
+
 ## Plan de la noche del 5 al 6 de diciembre (cambiado por Pablo a las 23:30)
 
 Pablo: «el plan tiene que ser otro: saber qué le queda, saber cómo se puede hacer una interfaz buena para el usuario (yo), cómo se puede

@@ -42,15 +42,21 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 
 | Qué | Dónde |
 |---|---|
-| **Diagrama de arquitectura: la referencia principal** | `docs/MAPA_PRODUCTO_05DIC.html` (imagen en `docs/ARQUITECTURA.png`). Se actualiza copiando el anterior; nunca se dibuja otro |
+| **Diagrama de arquitectura: la referencia principal** | `docs/MAPA_PRODUCTO_06DIC.html` (imagen en `docs/ARQUITECTURA.png`). Se actualiza copiando el anterior; nunca se dibuja otro |
 | **Estado caja por caja y lo siguiente (la única lista de «lo siguiente»)** | `docs/ESTADO_Y_ROADMAP.md`, sección 2c |
 | Referencia del producto (larga; fíate antes del código) | `docs/DOCUMENTACION_PRODUCTO.md` |
 | Diario de todo lo hecho, punto a punto, con lo que falló | `docs/COLA_DE_TRABAJO.md` |
 | Auditorías: tablero (1.ª), motor de forma por dentro (2.ª), encaje con la arquitectura y código (3.ª), buscaminas sin vídeo y abatimientos (4.ª), con el estado de cada hallazgo | `docs/AUDITORIA_2026-12-05.md`, `docs/AUDITORIA_2_2026-12-05.md`, `docs/AUDITORIA_3_2026-12-05.md`, `docs/AUDITORIA_4_2026-12-05.md` |
 | **El cerebro del buscaminas** (qué toca para cada dato; de ahí salen la pasada, las peticiones y los encargos) | `proceso/buscaminas.py` |
 | Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida] [--forma <carpeta de trabajo>] [--video <archivos>]`; `--que-toca`; `--comprobar`; `--si-hay-cambios` (lanza la vuelta solo si ha llegado algo); `--vigilar [segundos]` (se queda mirando y la lanza cada vez que llega algo) |
+| **Leer una foto como un alzado** (el método de Pablo: planta + alzado frontal + alzado lateral, que comparten medidas) | `proceso/alzado.py`; encargo «leer_alzado», respuesta en `alzados.json`. El buscaminas lo propone solo cuando hay una foto de frente o de lado y la planta da la medida que hace de escala |
+| **El 3D por piezas, con su estado** (el que enseña el visor; las piezas giradas, giradas) | `python -m proceso.modelo3d casos/<x> [SALIDA.stl]` |
+| **Qué le queda a un edificio** (números y, pieza a pieza, lo siguiente y quién puede conseguirlo) | `python -m proceso.que_le_queda casos/<x>` |
+| **El visor** (pantalla nueva: 3D, planta, alzado y sección con corte, medir, qué le queda, medidas de Google Earth) y **recoger lo escrito en él** | `python -m pantalla.visor SALIDA casos/salut casos/crematorio casos/instituto`; las medidas que escribe Pablo se leen de la base de datos del artefacto y se pasan al proyecto con `python -m pantalla.recoger FILAS.json casos/` |
+| Diseño por decidir: piezas giradas y plantas de polígono | `docs/DISENO_PIEZAS_GIRADAS.md` |
+| Aparcado: la cámara por trozos de arco | `experimentos/arcos/` |
 | Contestar un encargo | En el archivo que dice el propio encargo (`responde_en`), con la forma de `respuesta`; si ahí no se puede, en `no_se_puede.json` con el motivo. Las imágenes, fuera del repositorio |
-| Pruebas (263; tardan unos 3 min, una de ellas coloca cámaras de verdad) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
+| Pruebas (287; tardan unos 3 min, una de ellas coloca cámaras de verdad) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
 
 ## 4. La arquitectura, en una idea
 

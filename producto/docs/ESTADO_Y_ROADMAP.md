@@ -208,6 +208,33 @@ Hecho de la lista anterior (05/12): el motor de forma en el repositorio con prue
 buscaminas con encargos para cada herramienta y diario; el abatimiento dentro del ciclo; encargos reales contestados en el tercer
 edificio; la vuelta que se lanza sola; la pantalla con lo que toca, lo que espera respuesta y el diario.
 
+### 2d. Noche del 5 al 6 de diciembre: el método de Pablo, el 3D por piezas y qué le queda
+
+Diagrama: `docs/MAPA_PRODUCTO_06DIC.html` (copia del 05/12 con estas cajas al día). Pablo cambió el plan a las 23:30: «saber qué le
+queda, una interfaz buena para el usuario (yo), un buen visor… podemos hacer cosas ya»; y a las 23:50: lo que hay que planear es lo
+difícil de código. Después propuso su método: «con un alzado lateral, un alzado frontal y una planta de cubiertas, yo no necesito más
+como arquitecto para sacar un volumen».
+
+| Caja | Qué cambió esta noche | Cómo se comprueba |
+|---|---|---|
+| **Lectores** | Nuevo lector de alzados (`proceso/alzado.py`), el método de Pablo: en una foto casi de frente o de lado, dos pies (su medida en planta es la escala) y lo más alto; comprueba que la foto está de frente y lo que no lo está entra en el margen; la escala sale solo de fuentes que no dan ya el dato | 3 pruebas con fotos fabricadas (de frente, girada, lateral). Con fotos reales, **todavía nada en el tablero**: en el Crematorio el alto depende de qué borde del arco son los 21 m de la planta, y los altos medidos desde arriba (furgoneta) parecen salir de más (`COLA_DE_TRABAJO.md`, punto 62). Lo decide una medida de Google Earth en 3D, pedida |
+| **Buscaminas** | Propone el alzado solo, cuando hay foto de frente o de lado y una medida de planta para la escala: Crematorio, alto de las salas y cuánto bajan hacia atrás; Salut, altos de los cilindros. Google Earth: cada medida pedida dice cómo tomarla, y una medida que sirve a varias piezas se pide una vez | Encargos de los tres edificios |
+| **Planos y volumen** | El 3D sale pieza a pieza (`proceso/modelo3d.py`), cada una con su estado y sus medidas en palabras; las salas del Crematorio, como conchas giradas (antes, cajas rectas) | 5 pruebas |
+| **Pantalla** | Qué le queda a cada edificio (`proceso/que_le_queda.py`); el visor nuevo (`pantalla/visor.py`); recoger lo que Pablo escribe en él (`pantalla/recoger.py`) | Ver el resumen de la mañana |
+| **Tablero** (diseño, sin tocar) | `docs/DISENO_PIEZAS_GIRADAS.md`: el giro como variable y un catálogo de plantas, para decidir con Pablo | — |
+
+**Qué le queda al producto** para ir de «digo un nombre» a «planos y 3D medibles», sin adornos:
+1. **Quien señala en las fotos soy yo, a mano.** El algoritmo mide solo, pero no hay un lector automático (necesita una clave de la API
+   con coste: decisión de Pablo).
+2. **Las alturas son lo más flojo** de los tres edificios. El alzado (método de Pablo) es la herramienta para ellas; falta su primera
+   lectura real que cuadre con otra fuente.
+3. **Formas:** cajas alineadas, cuerpos redondos, lente y concha entre arcos. Faltan piezas giradas en general y plantas de polígono
+   (diseño escrito), y los huecos (ventanas, puertas) en los alzados.
+4. **«Digo un nombre» de punta a punta:** las piezas existen (búsqueda en Wikimedia, clasificación, buscaminas, encargos, vuelta que se
+   lanza sola, 3D y planos), pero no hay un comando que las encadene desde un nombre, y la búsqueda de pago está apagada.
+5. **El vídeo** saca una superficie sin escala que no se puede contrastar hasta que las alturas se sepan.
+6. **Pantalla:** el visor enseña y recoge medidas; señalar sobre la imagen desde la pantalla y la lista de proyectos, sin hacer.
+
 ## 3. La línea temporal del usuario (9 pasos) y dónde está cada uno
 
 La del mapa del 01/12, con su estado hoy:

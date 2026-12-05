@@ -1,0 +1,71 @@
+"""El cerebro del buscaminas (proceso/buscaminas.py) con edificios inventados: qué jugada propone para cada hueco y, sobre todo, qué NO
+pide. Una puerta en una fachada no pide su fondo; el ancho de una pieza redonda sale de su radio; la segunda fuente que cierra un dato
+tiene que ser independiente (ni la misma foto, ni una de otra época si ya se sabe que el dato cambió); una pieza redonda no se sitúa
+por una esquina. Y la pasada (`--que-toca`) y las peticiones dicen lo mismo, porque salen del mismo sitio."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+from proceso.tablero import resolver
+from proceso.buscaminas import jugadas, por_pieza
+from proceso.jugadas import peticiones
+
+
+def _m(pieza, var, val, fuente, metodo, **k): return dict(id=f"{pieza}.{var}.{fuente}", pieza=pieza, variable=var, valor=val, margen=0.03, fuente=fuente, metodo=metodo, **k)
+def _im(i, vista, partes, **k): return dict(id=i, vista=vista, partes=partes, es_el_edificio="si", **k)
+def _bien(pieza, **vals):                                               # dos fuentes independientes por variable: queda cerrada
+    return [m for var, val in vals.items() for m in (_m(pieza, var, val, "plano", "cota_escrita"), _m(pieza, var, val, "satelite", "escala_de_teselas"))]
+def _decide(T, F): E = resolver(T).informe(); D, c = jugadas(T, E, F); return D, c, E
+RD = {"radio": {"eje": "XY"}}
+
+
+def test_una_puerta_en_la_fachada_no_pide_su_fondo_y_se_mide_abatiendo_la_fachada():
+    T = dict(formato=1, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="puerta", nombre="Puerta", forma="prisma", dentro_de="bloque", cara="frente")],
+             medidas=_bien("bloque", x=0, W=60, y=0, D=14, z=0, zt=8), reglas=[])
+    F = dict(imagenes=[_im("f1", "suelo", ["bloque", "puerta"], lado="frente")])
+    D, c, E = _decide(T, F)
+    y = [d for d in D if d.get("pieza") == "puerta" and d["eje"] == "Y"]
+    assert y and all(d["tipo"] == "en_su_cara" for d in y) and "fachada de frente de Bloque" in y[0]["texto"]
+    P = peticiones(T, E, F); assert not [p for p in P if p.get("pieza") == "puerta" and p["eje"] == "Y"]          # no se pide
+    paso = next(p for p in por_pieza(D, c) if p["pieza"] == "puerta")
+    assert paso["herramienta"] == "abatir" and paso["referencia"] == "bloque" and paso["cara"] == "frente" and paso["en_el_plano"] == "si"
+    assert set(paso["mide"]) <= {"x", "W", "z", "zt", "H"} and "y" not in paso["mide"] and "D" not in paso["mide"]
+    assert any(p.get("pieza") == "puerta" and p.get("fuente") == paso["fuente"] and p.get("herramienta") == "abatir" for p in P)      # la pasada y las peticiones dicen lo mismo
+
+
+def test_lo_redondo_se_pide_por_su_radio_y_la_segunda_fuente_no_es_la_misma_foto():
+    T = dict(formato=1, piezas=[dict(id="fuste", nombre="Fuste", forma="cilindro", variables=RD), dict(id="tambor", nombre="Tambor", forma="cilindro", variables=RD)],
+             medidas=_bien("fuste", x=0, y=0, radio=8, z=10, zt=34) + [_m("tambor", k, v, "f1", "anillos") for k, v in dict(radio=11, z=34, zt=40).items()], reglas=[])
+    F = dict(imagenes=[_im("f1", "suelo", ["fuste", "tambor"]), _im("f2", "suelo", ["fuste", "tambor"])])
+    D, c, E = _decide(T, F)
+    tam = {(d["eje"], tuple(d["falta"])): d for d in D if d.get("pieza") == "tambor"}
+    anchos = [d for (eje, vs), d in tam.items() if set(vs) <= {"W", "D"}]
+    assert anchos and all(d["tipo"] == "sale_de" and d["de"] == "radio" for d in anchos)                    # el ancho y el fondo salen del radio
+    assert not [p for p in peticiones(T, E, F) if p.get("pieza") == "tambor" and set(p.get("falta", [])) <= {"W", "D"}]
+    radio = next(d for (eje, vs), d in tam.items() if "radio" in vs)
+    assert radio["tipo"] == "leer" and radio["fuente"] == "f2" and radio["herramienta"] == "medir_anillos" and radio["referencia"] == "fuste"
+    alto = [d for (eje, vs), d in tam.items() if eje == "Z" and d["estado"] == "acotada"]
+    assert alto and all(d.get("fuente") != "f1" for d in alto)                                              # el alto sale de lo leído en f1: volver a f1 no es independiente
+
+
+def test_si_ya_se_sabe_que_el_dato_cambio_entre_epocas_no_se_confirma_con_una_foto_de_hoy():
+    M = _bien("bloque", x=0, y=0, D=14, z=0, zt=8) + [_m("bloque", "W", 60, "plano_71", "cota_escrita", epoca=1971), _m("bloque", "W", 40, "satelite_hoy", "escala_de_teselas", epoca="hoy")]
+    T = dict(formato=1, epoca=1971, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma")], medidas=M, reglas=[])
+    F = dict(imagenes=[_im("orto_hoy", "cenital", ["bloque"], epoca="hoy"), _im("aerea_71", "aerea_oblicua", ["bloque"], epoca=1971)])
+    D, c, E = _decide(T, F)
+    assert ("bloque", "W") in c.cambio                                                                      # el tablero ha anotado el cambio
+    x = next(d for d in D if d.get("pieza") == "bloque" and "W" in d.get("falta", []))
+    assert x["estado"] == "acotada" and x["fuente"] == "aerea_71" and x["herramienta"] == "leer_cajas"      # la de hoy sería más fina, pero no confirmaría nada
+    T["medidas"] = [m for m in M if m["fuente"] != "satelite_hoy"]; D, c, E = _decide(T, F)                 # sin cambio anotado, una de hoy sí puede apoyar
+    x = next(d for d in D if d.get("pieza") == "bloque" and "W" in d.get("falta", [])); assert x["fuente"] == "orto_hoy"
+
+
+def test_una_pieza_redonda_no_se_situa_por_una_esquina():
+    T = dict(formato=1, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="disco", nombre="Disco", forma="cilindro", variables=RD),
+                                dict(id="caseta", nombre="Caseta", forma="prisma")],
+             medidas=_bien("bloque", x=0, W=60, y=0, D=14, z=0, zt=8) + _bien("disco", radio=10, z=8, zt=12) + _bien("caseta", W=4, D=4, z=0, zt=3), reglas=[])
+    F = dict(imagenes=[_im("f1", "aerea_oblicua", ["bloque", "disco", "caseta"])])
+    D, c, E = _decide(T, F)
+    disco = [d for d in D if d.get("pieza") == "disco" and set(d.get("falta", [])) & {"x", "y"}]
+    assert disco and all(d.get("herramienta") != "situar" for d in disco) and any("redonda" in (d.get("causa") or "") for d in disco)
+    caseta = [d for d in D if d.get("pieza") == "caseta" and set(d.get("falta", [])) & {"x", "y"}]
+    assert caseta and all(d.get("herramienta") == "situar" and d["referencia"] == "bloque" for d in caseta)  # una caja sí
+    paso = next(p for p in por_pieza(D, c) if p["pieza"] == "disco"); assert not paso.get("herramienta") and "redonda" in paso["texto"]

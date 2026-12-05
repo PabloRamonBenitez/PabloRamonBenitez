@@ -82,52 +82,13 @@
    "responde_en": "situaciones.json"
   },
   {
-   "id": "abatir:entrada:bloque_bajo",
-   "herramienta": "abatir",
-   "pieza": "entrada",
-   "foto": "aerea_bn_aportada_por_pablo",
-   "referencia": "bloque_bajo",
-   "texto": "Entrada principal: medir alto abatiendo la fachada de frente de Bloque bajo, que el tablero ya conoce, en la foto «aerea_bn_aportada_por_pablo» (hay que señalar sus cuatro esquinas y los bordes de Entrada principal).",
-   "responde_en": "abatimientos.json",
-   "cara": "frente",
-   "mide": [
-    "H"
-   ],
-   "marcar": [
-    "las cuatro esquinas de la fachada de frente de Bloque bajo, en este orden: abajo a la izquierda, abajo a la derecha, arriba a la derecha, arriba a la izquierda",
-    "de Entrada principal: sus bordes izquierdo y derecho y, si se ven, el de abajo y el de arriba (si no se ven los bordes, su centro)"
-   ],
-   "respuesta": {
-    "foto": "aerea_bn_aportada_por_pablo",
-    "pieza": "bloque_bajo",
-    "cara_del_tablero": "frente",
-    "referencia_px": "[[x, y] × 4, en ese orden]",
-    "marcas": "[{pieza: entrada, que: izquierda | derecha | abajo | arriba | centro, px: [x, y]}]"
-   }
-  },
-  {
-   "id": "abatir:banda_entre_plantas:bloque_bajo",
-   "herramienta": "abatir",
-   "pieza": "banda_entre_plantas",
-   "foto": "aerea_bn_aportada_por_pablo",
-   "referencia": "bloque_bajo",
-   "texto": "Banda entre plantas: medir ancho abatiendo la fachada de frente de Bloque bajo, que el tablero ya conoce, en la foto «aerea_bn_aportada_por_pablo» (hay que señalar sus cuatro esquinas y los bordes de Banda entre plantas).",
-   "responde_en": "abatimientos.json",
-   "cara": "frente",
-   "mide": [
-    "W"
-   ],
-   "marcar": [
-    "las cuatro esquinas de la fachada de frente de Bloque bajo, en este orden: abajo a la izquierda, abajo a la derecha, arriba a la derecha, arriba a la izquierda",
-    "de Banda entre plantas: sus bordes izquierdo y derecho y, si se ven, el de abajo y el de arriba (si no se ven los bordes, su centro)"
-   ],
-   "respuesta": {
-    "foto": "aerea_bn_aportada_por_pablo",
-    "pieza": "bloque_bajo",
-    "cara_del_tablero": "frente",
-    "referencia_px": "[[x, y] × 4, en ese orden]",
-    "marcas": "[{pieza: banda_entre_plantas, que: izquierda | derecha | abajo | arriba | centro, px: [x, y]}]"
-   }
+   "id": "leer_cajas:bloque_bajo",
+   "herramienta": "leer_cajas",
+   "pieza": "bloque_bajo",
+   "foto": "aerea_epoca",
+   "referencia": null,
+   "texto": "Bloque bajo: medir fondo en la foto «aerea_epoca», señalando sus dos caras. Lo que se sabe de eso es de otra época: hace falta verlo en la del proyecto (1971).",
+   "responde_en": "cajas.json"
   }
  ]
 }

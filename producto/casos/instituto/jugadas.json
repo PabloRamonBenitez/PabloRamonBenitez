@@ -1,8 +1,8 @@
 {
  "formato": 1,
  "resumen": {
-  "leer": 17,
-  "buscar": 0,
+  "leer": 14,
+  "buscar": 1,
   "resolver": 2
  },
  "caras_para_abatir": [
@@ -59,7 +59,6 @@
    "accion": "comprobar las medidas de las dos piezas o la lectura de las fotos: una de las dos cosas no es cierta"
   },
   {
-   "tipo": "leer",
    "pieza": "bloque_bajo",
    "eje": "Y",
    "estado": "otra_epoca",
@@ -68,6 +67,13 @@
    ],
    "lado": "de costado",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "aerea_epoca",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst7",
+    "inst10"
+   ],
    "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
    "no_sirven": [
     {
@@ -75,17 +81,11 @@
      "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
     }
    ],
-   "fuente": "aerea_epoca",
-   "vista": "aerea_oblicua",
-   "otras": [
-    "inst7",
-    "inst10"
-   ],
-   "como": "solo proporciones",
-   "texto": "Bloque bajo (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+   "herramienta": "leer_cajas",
+   "como": "señalando en la foto sus dos caras en esquina (ya se sabe su ancho)",
+   "texto": "Bloque bajo (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar señalando en la foto sus dos caras en esquina (ya se sabe su ancho)."
   },
   {
-   "tipo": "leer",
    "pieza": "bloque_bajo",
    "eje": "X",
    "estado": "acotada",
@@ -94,20 +94,21 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "vista desde arriba «satelite_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [],
-   "fuente": "satelite_bing",
-   "vista": "cenital",
+   "tipo": "leer",
+   "fuente": "aerea_epoca",
+   "vista": "aerea_oblicua",
    "otras": [
-    "aerea_epoca",
     "aerea_bn_aportada_por_pablo",
-    "inst4"
+    "inst7",
+    "inst10"
    ],
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Bloque bajo (ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [],
+   "herramienta": "leer_cajas",
+   "como": "señalando en la foto sus dos caras en esquina (ya se sabe su ancho)",
+   "texto": "Bloque bajo (ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar señalando en la foto sus dos caras en esquina (ya se sabe su ancho)."
   },
   {
-   "tipo": "leer",
    "pieza": "bloque_bajo",
    "eje": "Z",
    "estado": "acotada",
@@ -117,7 +118,15 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
-   "porque": "dibujo acotado «alzado_principal»: enseña esa pieza en alto, con un margen esperable de centímetros, y es de la época del proyecto",
+   "tipo": "leer",
+   "fuente": "inst10",
+   "vista": "suelo",
+   "otras": [
+    "inst",
+    "color_trasera",
+    "inst2"
+   ],
+   "porque": "foto desde el suelo «inst10»: enseña esa pieza en alto, con un margen esperable de un metro o más, y es de la época del proyecto",
    "no_sirven": [
     {
      "fuente": "satelite_bing",
@@ -128,18 +137,11 @@
      "motivo": "vista desde arriba «huella_osm» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "fuente": "alzado_principal",
-   "vista": "dibujo acotado",
-   "otras": [
-    "inst10",
-    "inst",
-    "color_trasera"
-   ],
-   "como": "leyendo sus cotas y midiendo a escala sobre el dibujo",
-   "texto": "Bloque bajo (cota de la base y alto): ya hay una imagen sin leer que lo enseña (dibujo). Es un dibujo acotado: se lee directamente, con sus cotas y su escala."
+   "herramienta": "leer_cajas",
+   "como": "señalando en la foto sus dos caras en esquina (ya se sabe su ancho)",
+   "texto": "Bloque bajo (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar señalando en la foto sus dos caras en esquina (ya se sabe su ancho)."
   },
   {
-   "tipo": "leer",
    "pieza": "torre",
    "eje": "Y",
    "estado": "niebla",
@@ -148,13 +150,7 @@
    ],
    "lado": "de costado",
    "nivel": 2,
-   "porque": "vista desde arriba «satelite_bing»: enseña esa pieza en fondo, con un margen esperable de decímetros",
-   "no_sirven": [
-    {
-     "fuente": "alzado_principal",
-     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
-    }
-   ],
+   "tipo": "leer",
    "fuente": "satelite_bing",
    "vista": "cenital",
    "otras": [
@@ -162,11 +158,18 @@
     "aerea_epoca",
     "aerea_bn_aportada_por_pablo"
    ],
+   "porque": "vista desde arriba «satelite_bing»: enseña esa pieza en fondo, con un margen esperable de decímetros",
+   "no_sirven": [
+    {
+     "fuente": "alzado_principal",
+     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
+    }
+   ],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Torre (posición en fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "platillo",
    "eje": "Y",
    "estado": "otra_epoca",
@@ -175,6 +178,13 @@
    ],
    "lado": "de costado",
    "nivel": 2,
+   "tipo": "leer",
+   "fuente": "aerea_epoca",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst7",
+    "inst10"
+   ],
    "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
    "no_sirven": [
     {
@@ -182,17 +192,12 @@
      "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
     }
    ],
-   "fuente": "aerea_epoca",
-   "vista": "aerea_oblicua",
-   "otras": [
-    "inst7",
-    "inst10"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Sala en forma de disco (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Sala en forma de disco (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "torre",
    "eje": "Z",
    "estado": "otra_epoca",
@@ -202,7 +207,14 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 2,
-   "porque": "dibujo acotado «alzado_principal»: enseña esa pieza en alto, con un margen esperable de centímetros, y es de la época del proyecto",
+   "tipo": "leer",
+   "fuente": "inst10",
+   "vista": "suelo",
+   "otras": [
+    "inst7",
+    "aerea_epoca"
+   ],
+   "porque": "foto desde el suelo «inst10»: enseña esa pieza en alto, con un margen esperable de un metro o más, y es de la época del proyecto",
    "no_sirven": [
     {
      "fuente": "satelite_bing",
@@ -213,18 +225,11 @@
      "motivo": "vista desde arriba «huella_osm» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "fuente": "alzado_principal",
-   "vista": "dibujo acotado",
-   "otras": [
-    "inst10",
-    "inst7",
-    "aerea_epoca"
-   ],
-   "como": "leyendo sus cotas y midiendo a escala sobre el dibujo",
-   "texto": "Torre (cota de la base y alto): ya hay una imagen sin leer que lo enseña (dibujo). Es un dibujo acotado: se lee directamente, con sus cotas y su escala."
+   "herramienta": "leer_cajas",
+   "como": "señalando en la foto sus dos caras en esquina (ya se sabe su ancho)",
+   "texto": "Torre (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar señalando en la foto sus dos caras en esquina (ya se sabe su ancho)."
   },
   {
-   "tipo": "leer",
    "pieza": "platillo",
    "eje": "X",
    "estado": "acotada",
@@ -234,20 +239,22 @@
    ],
    "lado": "de frente",
    "nivel": 2,
-   "porque": "vista desde arriba «satelite_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [],
-   "fuente": "satelite_bing",
-   "vista": "cenital",
+   "tipo": "leer",
+   "fuente": "aerea_epoca",
+   "vista": "aerea_oblicua",
    "otras": [
-    "huella_osm",
-    "aerea_epoca",
-    "aerea_bn_aportada_por_pablo"
+    "aerea_bn_aportada_por_pablo",
+    "inst7",
+    "inst10"
    ],
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Sala en forma de disco (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene, y medirla en una foto solo está hecho para cajas o tomando como referencia otra pieza redonda de radio conocido",
+   "texto": "Sala en forma de disco (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene, y para medirla haría falta otra pieza redonda de radio conocido en la misma foto. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "platillo",
    "eje": "Y",
    "estado": "acotada",
@@ -256,13 +263,7 @@
    ],
    "lado": "de costado",
    "nivel": 2,
-   "porque": "vista desde arriba «satelite_bing»: enseña esa pieza en fondo, con un margen esperable de decímetros",
-   "no_sirven": [
-    {
-     "fuente": "alzado_principal",
-     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
-    }
-   ],
+   "tipo": "leer",
    "fuente": "satelite_bing",
    "vista": "cenital",
    "otras": [
@@ -270,11 +271,18 @@
     "aerea_epoca",
     "aerea_bn_aportada_por_pablo"
    ],
+   "porque": "vista desde arriba «satelite_bing»: enseña esa pieza en fondo, con un margen esperable de decímetros",
+   "no_sirven": [
+    {
+     "fuente": "alzado_principal",
+     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
+    }
+   ],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Sala en forma de disco (fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "platillo",
    "eje": "Z",
    "estado": "acotada",
@@ -284,7 +292,15 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 2,
-   "porque": "dibujo acotado «alzado_principal»: enseña esa pieza en alto, con un margen esperable de centímetros, y es de la época del proyecto",
+   "tipo": "leer",
+   "fuente": "inst10",
+   "vista": "suelo",
+   "otras": [
+    "inst",
+    "color_trasera",
+    "inst2"
+   ],
+   "porque": "foto desde el suelo «inst10»: enseña esa pieza en alto, con un margen esperable de un metro o más, y es de la época del proyecto",
    "no_sirven": [
     {
      "fuente": "satelite_bing",
@@ -295,18 +311,12 @@
      "motivo": "vista desde arriba «huella_osm» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "fuente": "alzado_principal",
-   "vista": "dibujo acotado",
-   "otras": [
-    "inst10",
-    "inst",
-    "color_trasera"
-   ],
-   "como": "leyendo sus cotas y midiendo a escala sobre el dibujo",
-   "texto": "Sala en forma de disco (cota de la base y alto): ya hay una imagen sin leer que lo enseña (dibujo). Es un dibujo acotado: se lee directamente, con sus cotas y su escala."
+   "herramienta": null,
+   "como": "ninguna cara conocida está en su plano",
+   "causa": "ninguna cara conocida está en su plano, y medir en una foto solo está hecho para cajas",
+   "texto": "Sala en forma de disco (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
-   "tipo": "leer",
    "pieza": "torre",
    "eje": "X",
    "estado": "acotada",
@@ -316,8 +326,7 @@
    ],
    "lado": "de frente",
    "nivel": 2,
-   "porque": "vista desde arriba «satelite_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "satelite_bing",
    "vista": "cenital",
    "otras": [
@@ -325,11 +334,13 @@
     "aerea_epoca",
     "aerea_bn_aportada_por_pablo"
    ],
+   "porque": "vista desde arriba «satelite_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
+   "no_sirven": [],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Torre (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "torre",
    "eje": "Y",
    "estado": "acotada",
@@ -338,6 +349,14 @@
    ],
    "lado": "de costado",
    "nivel": 2,
+   "tipo": "leer",
+   "fuente": "satelite_bing",
+   "vista": "cenital",
+   "otras": [
+    "huella_osm",
+    "aerea_epoca",
+    "aerea_bn_aportada_por_pablo"
+   ],
    "porque": "vista desde arriba «satelite_bing»: enseña esa pieza en fondo, con un margen esperable de decímetros",
    "no_sirven": [
     {
@@ -345,18 +364,11 @@
      "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
     }
    ],
-   "fuente": "satelite_bing",
-   "vista": "cenital",
-   "otras": [
-    "huella_osm",
-    "aerea_epoca",
-    "aerea_bn_aportada_por_pablo"
-   ],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Torre (fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "banda_entre_plantas",
    "eje": "X",
    "estado": "niebla",
@@ -366,66 +378,19 @@
    ],
    "lado": "de frente",
    "nivel": 3,
-   "porque": "dibujo acotado «alzado_principal»: enseña esa pieza a lo ancho, con un margen esperable de centímetros, y es de la época del proyecto",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "alzado_principal",
    "vista": "dibujo acotado",
    "otras": [
     "aerea_bn_aportada_por_pablo"
    ],
+   "porque": "dibujo acotado «alzado_principal»: enseña esa pieza a lo ancho, con un margen esperable de centímetros, y es de la época del proyecto",
+   "no_sirven": [],
+   "herramienta": "leer_plano",
    "como": "leyendo sus cotas y midiendo a escala sobre el dibujo",
    "texto": "Banda entre plantas (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (dibujo). Es un dibujo acotado: se lee directamente, con sus cotas y su escala."
   },
   {
-   "tipo": "leer",
-   "pieza": "banda_entre_plantas",
-   "eje": "Y",
-   "estado": "niebla",
-   "falta": [
-    "y",
-    "D"
-   ],
-   "lado": "de costado",
-   "nivel": 3,
-   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [
-    {
-     "fuente": "alzado_principal",
-     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
-    }
-   ],
-   "fuente": "aerea_bn_aportada_por_pablo",
-   "vista": "aerea_oblicua",
-   "otras": [],
-   "como": "abatiendo el costado de Bloque bajo, si Banda entre plantas está en su mismo plano (no se sabe)",
-   "texto": "Banda entre plantas (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo el costado de Bloque bajo, si Banda entre plantas está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "entrada",
-   "eje": "Y",
-   "estado": "niebla",
-   "falta": [
-    "y",
-    "D"
-   ],
-   "lado": "de costado",
-   "nivel": 3,
-   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [
-    {
-     "fuente": "alzado_principal",
-     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
-    }
-   ],
-   "fuente": "aerea_bn_aportada_por_pablo",
-   "vista": "aerea_oblicua",
-   "otras": [],
-   "como": "abatiendo la cubierta de Bloque bajo, si Entrada principal está en su mismo plano (no se sabe)",
-   "texto": "Entrada principal (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo la cubierta de Bloque bajo, si Entrada principal está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
-  },
-  {
-   "tipo": "leer",
    "pieza": "entrada",
    "eje": "Z",
    "estado": "niebla",
@@ -435,18 +400,19 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 3,
-   "porque": "dibujo acotado «alzado_principal»: enseña esa pieza en alto, con un margen esperable de centímetros, y es de la época del proyecto",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "alzado_principal",
    "vista": "dibujo acotado",
    "otras": [
     "aerea_bn_aportada_por_pablo"
    ],
+   "porque": "dibujo acotado «alzado_principal»: enseña esa pieza en alto, con un margen esperable de centímetros, y es de la época del proyecto",
+   "no_sirven": [],
+   "herramienta": "leer_plano",
    "como": "leyendo sus cotas y midiendo a escala sobre el dibujo",
    "texto": "Entrada principal (cota de la base y alto): ya hay una imagen sin leer que lo enseña (dibujo). Es un dibujo acotado: se lee directamente, con sus cotas y su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "banda_entre_plantas",
    "eje": "Z",
    "estado": "acotada",
@@ -456,18 +422,22 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 3,
-   "porque": "dibujo acotado «alzado_principal»: enseña esa pieza en alto, con un margen esperable de centímetros, y es de la época del proyecto",
-   "no_sirven": [],
-   "fuente": "alzado_principal",
-   "vista": "dibujo acotado",
-   "otras": [
-    "aerea_bn_aportada_por_pablo"
-   ],
-   "como": "leyendo sus cotas y midiendo a escala sobre el dibujo",
-   "texto": "Banda entre plantas (cota de la base y alto): ya hay una imagen sin leer que lo enseña (dibujo). Es un dibujo acotado: se lee directamente, con sus cotas y su escala."
+   "tipo": "buscar",
+   "para_el_buscador": {
+    "altura_de_camara": "street",
+    "lado": "de frente o de costado",
+    "debe_verse": "Banda entre plantas",
+    "encuadre": "con la fachada entera",
+    "consultas": [
+     "fachada",
+     "lateral",
+     "facade",
+     "side view"
+    ]
+   },
+   "texto": "Banda entre plantas (cota de la base y alto): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista de frente o de costado, con la fachada entera, donde se vea Banda entre plantas."
   },
   {
-   "tipo": "leer",
    "pieza": "entrada",
    "eje": "X",
    "estado": "acotada",
@@ -477,13 +447,18 @@
    ],
    "lado": "de frente",
    "nivel": 3,
-   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "aerea_bn_aportada_por_pablo",
    "vista": "aerea_oblicua",
    "otras": [],
-   "como": "abatiendo la fachada de frente de Bloque bajo, si Entrada principal está en su mismo plano (no se sabe)",
-   "texto": "Entrada principal (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Entrada principal está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
+   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "abatir",
+   "referencia": "bloque_bajo",
+   "cara": "frente",
+   "en_el_plano": "si",
+   "como": "abatiendo la fachada de frente de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Entrada principal",
+   "texto": "Entrada principal (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar abatiendo la fachada de frente de Bloque bajo, que ya se conoce, y señalando en la foto los bordes de Entrada principal."
   }
  ],
  "en_espera": [],

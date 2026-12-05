@@ -8,7 +8,6 @@
  "caras_para_abatir": [],
  "peticiones": [
   {
-   "tipo": "leer",
    "pieza": "plaza",
    "eje": "Z",
    "estado": "supuesta",
@@ -18,6 +17,14 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "sm_mpk1",
+   "vista": "maqueta",
+   "otras": [
+    "15ddceeb9607b6",
+    "a37b6c82662557",
+    "1909899375c199"
+   ],
    "porque": "maqueta «sm_mpk1»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
@@ -29,18 +36,12 @@
      "motivo": "vista desde arriba «ortofoto_bing» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "fuente": "sm_mpk1",
-   "vista": "maqueta",
-   "otras": [
-    "15ddceeb9607b6",
-    "a37b6c82662557",
-    "1909899375c199"
-   ],
-   "como": "solo proporciones",
-   "texto": "Plaza (podio) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (maqueta). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+   "herramienta": "medir_anillos",
+   "referencia": "plataforma",
+   "como": "por su contorno, tomando Plataforma de las salas como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Plaza (podio) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (maqueta). Se puede sacar por su contorno, tomando Plataforma de las salas como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "sala_norte",
    "eje": "XY",
    "estado": "supuesta",
@@ -49,6 +50,14 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "ortofoto",
+   "vista": "cenital",
+   "otras": [
+    "ortofoto_bing",
+    "15ddceeb9607b6",
+    "a37b6c82662557"
+   ],
    "porque": "vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros",
    "no_sirven": [
     {
@@ -64,18 +73,11 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en planta: mira justo en esa dirección"
     }
    ],
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
-   ],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Sala norte (largo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "sala_norte",
    "eje": "Y",
    "estado": "supuesta",
@@ -85,6 +87,14 @@
    ],
    "lado": "de costado",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "ortofoto",
+   "vista": "cenital",
+   "otras": [
+    "ortofoto_bing",
+    "15ddceeb9607b6",
+    "a37b6c82662557"
+   ],
    "porque": "vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros",
    "no_sirven": [
     {
@@ -100,18 +110,11 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en fondo: mira justo en esa dirección"
     }
    ],
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
-   ],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Sala norte (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "sala_norte",
    "eje": "Z",
    "estado": "supuesta",
@@ -121,6 +124,14 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "baa2d4c03a060c",
+   "vista": "suelo",
+   "otras": [
+    "f8291ed7eff833",
+    "73b279f9032817",
+    "cb08ef61211d84"
+   ],
    "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
@@ -136,18 +147,12 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "fuente": "baa2d4c03a060c",
-   "vista": "suelo",
-   "otras": [
-    "f8291ed7eff833",
-    "73b279f9032817",
-    "cb08ef61211d84"
-   ],
+   "herramienta": null,
    "como": "solo proporciones",
+   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
    "texto": "Sala norte (cota de la base y cota superior): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
-   "tipo": "leer",
    "pieza": "sala_sur",
    "eje": "XY",
    "estado": "supuesta",
@@ -156,6 +161,14 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "ortofoto",
+   "vista": "cenital",
+   "otras": [
+    "ortofoto_bing",
+    "15ddceeb9607b6",
+    "a37b6c82662557"
+   ],
    "porque": "vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros",
    "no_sirven": [
     {
@@ -171,18 +184,11 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en planta: mira justo en esa dirección"
     }
    ],
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
-   ],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Sala sur (largo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "sala_sur",
    "eje": "Y",
    "estado": "supuesta",
@@ -192,6 +198,14 @@
    ],
    "lado": "de costado",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "ortofoto",
+   "vista": "cenital",
+   "otras": [
+    "ortofoto_bing",
+    "15ddceeb9607b6",
+    "a37b6c82662557"
+   ],
    "porque": "vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros",
    "no_sirven": [
     {
@@ -207,18 +221,11 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en fondo: mira justo en esa dirección"
     }
    ],
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
-   ],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Sala sur (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "sala_sur",
    "eje": "Z",
    "estado": "supuesta",
@@ -228,6 +235,14 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "baa2d4c03a060c",
+   "vista": "suelo",
+   "otras": [
+    "f8291ed7eff833",
+    "73b279f9032817",
+    "cb08ef61211d84"
+   ],
    "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
@@ -243,18 +258,12 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "fuente": "baa2d4c03a060c",
-   "vista": "suelo",
-   "otras": [
-    "f8291ed7eff833",
-    "73b279f9032817",
-    "cb08ef61211d84"
-   ],
+   "herramienta": null,
    "como": "solo proporciones",
+   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
    "texto": "Sala sur (cota de la base y cota superior): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
-   "tipo": "leer",
    "pieza": "plataforma",
    "eje": "X",
    "estado": "supuesta",
@@ -263,8 +272,7 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "ortofoto",
    "vista": "cenital",
    "otras": [
@@ -272,11 +280,13 @@
     "15ddceeb9607b6",
     "a37b6c82662557"
    ],
+   "porque": "vista desde arriba «ortofoto»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
+   "no_sirven": [],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Plataforma de las salas (posición a lo ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "plataforma",
    "eje": "Y",
    "estado": "supuesta",
@@ -285,8 +295,7 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "ortofoto",
    "vista": "cenital",
    "otras": [
@@ -294,11 +303,13 @@
     "15ddceeb9607b6",
     "a37b6c82662557"
    ],
+   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros",
+   "no_sirven": [],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Plataforma de las salas (posición en fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "plataforma",
    "eje": "Z",
    "estado": "supuesta",
@@ -308,7 +319,15 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "tipo": "leer",
+   "fuente": "sm_mpk1",
+   "vista": "maqueta",
+   "otras": [
+    "baa2d4c03a060c",
+    "f8291ed7eff833",
+    "c1ad498b9c667f"
+   ],
+   "porque": "maqueta «sm_mpk1»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "ortofoto",
@@ -319,18 +338,12 @@
      "motivo": "vista desde arriba «ortofoto_bing» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "fuente": "baa2d4c03a060c",
-   "vista": "suelo",
-   "otras": [
-    "f8291ed7eff833",
-    "c1ad498b9c667f",
-    "0693284ef5d34c"
-   ],
-   "como": "solo proporciones",
-   "texto": "Plataforma de las salas (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+   "herramienta": "medir_anillos",
+   "referencia": "plaza",
+   "como": "por su contorno, tomando Plaza (podio) como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Plataforma de las salas (cota de la base y alto): ya hay una imagen sin leer que lo enseña (maqueta). Se puede sacar por su contorno, tomando Plaza (podio) como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "plaza",
    "eje": "X",
    "estado": "acotada",
@@ -340,20 +353,21 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [],
-   "fuente": "ortofoto",
+   "tipo": "leer",
+   "fuente": "ortofoto_bing",
    "vista": "cenital",
    "otras": [
-    "ortofoto_bing",
     "15ddceeb9607b6",
-    "a37b6c82662557"
+    "a37b6c82662557",
+    "1909899375c199"
    ],
+   "porque": "vista desde arriba «ortofoto_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
+   "no_sirven": [],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Plaza (podio) (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "plaza",
    "eje": "XY",
    "estado": "acotada",
@@ -362,8 +376,7 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
-   "porque": "vista desde arriba «ortofoto_bing»: enseña esa pieza en planta, con un margen esperable de decímetros",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "ortofoto_bing",
    "vista": "cenital",
    "otras": [
@@ -371,11 +384,13 @@
     "a37b6c82662557",
     "1909899375c199"
    ],
+   "porque": "vista desde arriba «ortofoto_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
+   "no_sirven": [],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Plaza (podio) (radio): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "plaza",
    "eje": "Y",
    "estado": "acotada",
@@ -385,20 +400,21 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros",
-   "no_sirven": [],
-   "fuente": "ortofoto",
+   "tipo": "leer",
+   "fuente": "ortofoto_bing",
    "vista": "cenital",
    "otras": [
-    "ortofoto_bing",
     "15ddceeb9607b6",
-    "a37b6c82662557"
+    "a37b6c82662557",
+    "1909899375c199"
    ],
+   "porque": "vista desde arriba «ortofoto_bing»: enseña esa pieza en fondo, con un margen esperable de decímetros",
+   "no_sirven": [],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Plaza (podio) (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "sala_norte",
    "eje": "X",
    "estado": "acotada",
@@ -408,7 +424,15 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
+   "tipo": "leer",
+   "fuente": "ortofoto_bing",
+   "vista": "cenital",
+   "otras": [
+    "15ddceeb9607b6",
+    "a37b6c82662557",
+    "1909899375c199"
+   ],
+   "porque": "vista desde arriba «ortofoto_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
    "no_sirven": [
     {
      "fuente": "6a14ea2611fdd6",
@@ -423,18 +447,11 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada a lo ancho: mira justo en esa dirección"
     }
    ],
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
-   ],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Sala norte (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "sala_norte",
    "eje": "XY",
    "estado": "acotada",
@@ -443,6 +460,14 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "ortofoto",
+   "vista": "cenital",
+   "otras": [
+    "ortofoto_bing",
+    "15ddceeb9607b6",
+    "a37b6c82662557"
+   ],
    "porque": "vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros",
    "no_sirven": [
     {
@@ -458,18 +483,11 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en planta: mira justo en esa dirección"
     }
    ],
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
-   ],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Sala norte (mitad del ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "sala_norte",
    "eje": "Z",
    "estado": "acotada",
@@ -479,6 +497,14 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "baa2d4c03a060c",
+   "vista": "suelo",
+   "otras": [
+    "f8291ed7eff833",
+    "73b279f9032817",
+    "cb08ef61211d84"
+   ],
    "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
@@ -494,18 +520,12 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "fuente": "baa2d4c03a060c",
-   "vista": "suelo",
-   "otras": [
-    "f8291ed7eff833",
-    "73b279f9032817",
-    "cb08ef61211d84"
-   ],
+   "herramienta": null,
    "como": "solo proporciones",
+   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
    "texto": "Sala norte (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
-   "tipo": "leer",
    "pieza": "sala_sur",
    "eje": "X",
    "estado": "acotada",
@@ -515,7 +535,15 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
+   "tipo": "leer",
+   "fuente": "ortofoto_bing",
+   "vista": "cenital",
+   "otras": [
+    "15ddceeb9607b6",
+    "a37b6c82662557",
+    "1909899375c199"
+   ],
+   "porque": "vista desde arriba «ortofoto_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
    "no_sirven": [
     {
      "fuente": "6a14ea2611fdd6",
@@ -530,18 +558,11 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada a lo ancho: mira justo en esa dirección"
     }
    ],
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
-   ],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Sala sur (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "sala_sur",
    "eje": "XY",
    "estado": "acotada",
@@ -550,6 +571,14 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "ortofoto",
+   "vista": "cenital",
+   "otras": [
+    "ortofoto_bing",
+    "15ddceeb9607b6",
+    "a37b6c82662557"
+   ],
    "porque": "vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros",
    "no_sirven": [
     {
@@ -565,18 +594,11 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en planta: mira justo en esa dirección"
     }
    ],
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
-   ],
+   "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Sala sur (mitad del ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
-   "tipo": "leer",
    "pieza": "sala_sur",
    "eje": "Z",
    "estado": "acotada",
@@ -586,6 +608,14 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "baa2d4c03a060c",
+   "vista": "suelo",
+   "otras": [
+    "f8291ed7eff833",
+    "73b279f9032817",
+    "cb08ef61211d84"
+   ],
    "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
@@ -601,18 +631,12 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "fuente": "baa2d4c03a060c",
-   "vista": "suelo",
-   "otras": [
-    "f8291ed7eff833",
-    "73b279f9032817",
-    "cb08ef61211d84"
-   ],
+   "herramienta": null,
    "como": "solo proporciones",
+   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
    "texto": "Sala sur (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
-   "tipo": "leer",
    "pieza": "plataforma",
    "eje": "X",
    "estado": "acotada",
@@ -621,20 +645,22 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [],
-   "fuente": "ortofoto",
-   "vista": "cenital",
+   "tipo": "leer",
+   "fuente": "15ddceeb9607b6",
+   "vista": "aerea_oblicua",
    "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
+    "a37b6c82662557",
+    "1909899375c199",
+    "sm_mpk9"
    ],
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Plataforma de las salas (ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "porque": "vista aérea en escorzo «15ddceeb9607b6»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "plaza",
+   "como": "por su contorno, tomando Plaza (podio) como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Plataforma de las salas (ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar por su contorno, tomando Plaza (podio) como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "plataforma",
    "eje": "Y",
    "estado": "acotada",
@@ -643,17 +669,20 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros",
-   "no_sirven": [],
-   "fuente": "ortofoto",
-   "vista": "cenital",
+   "tipo": "leer",
+   "fuente": "15ddceeb9607b6",
+   "vista": "aerea_oblicua",
    "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
+    "a37b6c82662557",
+    "1909899375c199",
+    "sm_mpk9"
    ],
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Plataforma de las salas (fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "porque": "vista aérea en escorzo «15ddceeb9607b6»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "plaza",
+   "como": "por su contorno, tomando Plaza (podio) como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Plataforma de las salas (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar por su contorno, tomando Plaza (podio) como referencia (hay que señalar el contorno de las dos)."
   }
  ],
  "en_espera": [],

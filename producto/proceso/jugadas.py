@@ -55,53 +55,13 @@ def _ve(im, pieza):
 
 
 def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
-    """Una petición por hueco (pieza y eje), de más a menos urgente. `fuentes`: el contenido de fuentes.json del proyecto, si existe."""
-    nombre = {p["id"]: p.get("nombre", p["id"]) for p in tablero["piezas"]}; leido = {(m.get("fuente"), m["pieza"], m["variable"]) for m in tablero.get("medidas", [])}
-    formas = {p["id"]: p.get("forma") for p in tablero["piezas"]}; refs = caras_listas(estado, tablero["piezas"]); ims = [im for im in (fuentes or {}).get("imagenes", []) if im.get("es_el_edificio") == "si"]; out = []
-    for j in estado["jugadas"]:
-        if j["tipo"] == "mina":
-            out.append(dict(tipo="resolver", texto=j["texto"], accion="decidir cuál de las fuentes vale, o conseguir una tercera que desempate")); continue
-        if j.get("espera_a"): continue                              # su marco aún no está atado: no toca buscarlo (ver en_espera)
-        if j["tipo"] == "relacion":
-            out.append(dict(tipo="resolver", texto=j["texto"], accion="comprobar las medidas de las dos piezas o la lectura de las fotos: una de las dos cosas no es cierta")); continue
-        eje, pieza = j["eje"], j["pieza"]; V = VISTAS[eje]
-        # Qué fuente da ESTE dato antes y mejor: lo calcula proceso/seleccion.py (qué ejes enseña cada fuente y con qué finura)
-        from .seleccion import elegir
-        epoca = estado.get("epoca_del_proyecto"); elegidas, descartadas = elegir(fuentes, pieza, eje, j["variables"], leido, epoca); ya = [c["im"] for c in elegidas if c["im"].get("vista") in V["vistas"]]
-        if j["tipo"] == "otra_epoca": ya = [im for im in ya if epoca and str(im.get("epoca")) == str(epoca)]       # antes de buscar fuera: ¿hay ya una fuente de la época del proyecto sin leer?
-        if j["tipo"] == "otra_epoca" and not ya:                               # lo que hay es de otra época: hace falta una fuente de la del proyecto (fotos antiguas, planos, archivo)
-            out.append(dict(tipo="buscar", pieza=pieza, eje=eje, estado="otra_epoca", falta=j["variables"], lado=V["lado"], texto=j["texto"],
-                            para_el_buscador=dict(epoca=estado.get("epoca_del_proyecto"), debe_verse=nombre[pieza], lado=V["lado"], consultas=[f'"{n}" {estado.get("epoca_del_proyecto") or ""}'.strip() for n in list(nombres)[:2]])))
-            continue
-        # solo vale abatir una cara de otra pieza si esta pieza está en ese mismo plano (o, al menos, no se sabe que no lo esté)
-        from .abatir import mismo_plano
-        cand = [(r, mismo_plano(estado["variables"], r["pieza"], r["cara"], pieza, formas)[0]) for r in refs if r["pieza"] != pieza and r["cara"] in CARA_PARA[eje]]
-        apoyo = [r for r, q in cand if q == "si"]; dudoso = [r for r, q in cand if q == "no_se_sabe"]; descartado = [r for r, q in cand if q == "no"]
-        niv = j.get("nivel", 1); p = dict(tipo="leer" if ya else "buscar", pieza=pieza, eje=eje, estado=j["tipo"], falta=j["variables"], lado=V["lado"], nivel=niv)
-        if ya:
-            im = ya[0]; por_planta = im["vista"] == "cenital"
-            if im.get("acotado"): como, frase = "leyendo sus cotas y midiendo a escala sobre el dibujo", "Es un dibujo acotado: se lee directamente, con sus cotas y su escala."
-            elif por_planta: como, frase = "midiendo sobre ella con su escala", "Se puede medir sobre ella con su escala."
-            elif apoyo:
-                como = f"abatiendo {CARA_DICHA[apoyo[0]['cara']]} de {apoyo[0]['nombre']}, que ya se conoce, y señalando en la foto los bordes de {nombre[pieza]}"; frase = "Se puede sacar " + como + "."
-            elif dudoso:
-                como = f"abatiendo {CARA_DICHA[dudoso[0]['cara']]} de {dudoso[0]['nombre']}, si {nombre[pieza]} está en su mismo plano (no se sabe)"
-                frase = f"Se podría sacar {como}; mientras no se compruebe, lo medido será un supuesto."
-            elif descartado:
-                como, frase = "ninguna cara conocida está en su plano", f"No se puede abatir sobre {descartado[0]['nombre']}: {nombre[pieza]} no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-            else: como, frase = "solo proporciones", "Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
-            p.update(porque=next(c["porque"] for c in elegidas if c["im"] is im), no_sirven=[d for d in descartadas if "no enseña nada" in d["motivo"]][:3])
-            p.update(fuente=im["id"], vista="dibujo acotado" if im.get("acotado") else im["vista"], otras=[x["id"] for x in ya[1:4]], como=como,
-                     texto=f"{nombre[pieza]} ({' y '.join(NOMBRE.get(k, k) for k in j['variables'])}): ya hay una imagen sin leer que lo enseña ({im['vista'].replace('_', ' ')}). {frase}")
-        else:
-            banda = V["bandas"][0] if niv <= 2 else "street"; pal = [w for i in idiomas for w in (PALABRAS_NIVEL.get(niv, {}).get(i) or PALABRAS[banda].get(i, [])[:2])]
-            p.update(para_el_buscador=dict(altura_de_camara=banda, lado=V["lado"], debe_verse=nombre[pieza], encuadre=ENCUADRE.get(niv, ENCUADRE[1]),
-                                           consultas=[f'"{n}" {w}' for n in list(nombres)[:2] for w in pal] or pal),
-                     texto=f"{nombre[pieza]} ({' y '.join(NOMBRE.get(k, k) for k in j['variables'])}): "
-                           + ("no hay ninguna imagen sin leer que lo enseñe" if ims else "el proyecto no tiene lista de imágenes") + ". Hay que buscar una vista "
-                           + ("desde arriba" if banda == "top_down" else V["lado"]) + f", {ENCUADRE.get(niv, ENCUADRE[1])}, donde se vea {nombre[pieza]}.")
-        out.append(p)
-    return out
+    """Una petición por hueco (pieza y eje), de más a menos urgente: leer una fuente que ya hay (con qué herramienta), buscar una nueva,
+    o resolver una contradicción. La decide el cerebro del buscaminas (proceso/buscaminas.py), el mismo que la pasada: aquí solo se
+    quitan las que no son una petición (las que esperan a su marco, ver en_espera; las de una pieza en una cara, en el eje que la
+    atraviesa; y lo que sale de otra variable de la misma pieza). `fuentes`: el contenido de fuentes.json del proyecto, si existe."""
+    from .buscaminas import jugadas
+    from .buscaminas import NO_SE_PIDE
+    D, _ = jugadas(tablero, estado, fuentes, nombres, idiomas); return [d for d in D if d["tipo"] not in NO_SE_PIDE]
 
 
 def agrupar(P, nombres_de_pieza):

@@ -69,45 +69,11 @@ def comprobar(carpeta):
 
 
 def que_toca(carpeta):
-    """La pasada, pieza a pieza y de lo grande a lo pequeño: qué es lo siguiente que hay que conseguir de cada pieza que aún no está atada,
-    con qué fuente y con qué herramienta de las que hay; y, si ninguna sirve, qué falta exactamente. Es lo que encadena los encargos:
-    clasificar → medir el volumen → situar → lo de dentro. Devuelve una lista de pasos en palabras, con `herramienta` o `falta`."""
-    from proceso.seleccion import elegir
+    """La pasada: lo que toca ya, en palabras. Primero lo de todo el proyecto (clasificar fuentes, levantar la forma si hay vídeo) y lo
+    que se contradice; después, pieza a pieza y de lo grande a lo pequeño, la jugada que decide el buscaminas (proceso/buscaminas.py):
+    con qué fuente y con qué herramienta, o dónde se para y por qué. Cada paso lleva `herramienta`, o `falta`, o `espera_a`."""
     T, E, F = _lee(carpeta, "tablero.json"), _lee(carpeta, "tablero_estado.json"), _lee(carpeta, "fuentes.json")
-    V = {(v["pieza"], v["variable"]): v for v in E["variables"]}; ok = lambda p, k: V.get((p, k), {}).get("estado") in ("acotada", "cerrada")
-    nivel = {p["id"]: n["nivel"] for n in E.get("niveles", []) for p in n["piezas"]}; espera = {p["id"]: p["espera_a"] for n in E.get("niveles", []) for p in n["piezas"]}
-    piezas = sorted([p for p in T["piezas"] if not p.get("solo")], key=lambda p: nivel.get(p["id"], 1)); nombre = {p["id"]: p.get("nombre", p["id"]) for p in piezas}
-    from proceso.tablero import NOMBRE as NOMBRE_VAR
-    cajas = [p["id"] for p in piezas if p.get("forma") in ("prisma", "caja")]; ref_lista = [a for a in cajas if all(ok(a, k) for k in ("x", "W", "y", "D", "z", "zt"))]
     sin_clasificar = sum(1 for im in (F or {}).get("imagenes", []) if "sin revisar" in str(im.get("clasificada", "")) or (im.get("es_el_edificio") == "si" and not im.get("partes")))
-    from proceso.jugadas import caras_listas, CARA_DICHA
-    from proceso.abatir import mismo_plano, CARAS
-    caras = caras_listas(E, T["piezas"]); formas = {p["id"]: p.get("forma") for p in T["piezas"]}; en_cara = {p["id"]: (p.get("dentro_de"), p.get("cara")) for p in T["piezas"] if p.get("dentro_de")}
-    EJE_DE = {"x": "X", "W": "X", "y": "Y", "D": "Y", "z": "Z", "H": "Z"}; LADO_PARA = {"frente": (None, "frente", "esquina"), "lado": (None, "costado", "esquina"), "cubierta": (None, "frente", "esquina", "costado", "detras")}
-    def para_abatir(i, faltan):
-        """La cara de otra pieza, con sus cuatro esquinas en el tablero, sobre la que se puede abatir para medir lo que falta de i, y la
-        foto (desde el suelo o aérea) que enseña las dos y ve esa cara. Antes las caras en cuyo plano se SABE que está i; antes las firmes."""
-        ejes = {EJE_DE[k] for k in faltan if k in EJE_DE}; mejores = []
-        for c in caras:
-            eh, ev, _ = CARAS[c["cara"]]
-            if c["pieza"] == i or not ejes & {eh, ev}: continue
-            r, _ = mismo_plano(E["variables"], c["pieza"], c["cara"], i, formas, en_cara)
-            if r == "no": continue
-            ve = lambda im, q: any(q in parte.split("|") for parte in im.get("partes", []))
-            vistas = ("aerea_oblicua",) if c["cara"] == "cubierta" else ("suelo", "aerea_oblicua")              # una cubierta solo se ve desde arriba
-            fotos = [im for im in F["imagenes"] if im.get("es_el_edificio") == "si" and im.get("vista") in vistas and ve(im, i) and ve(im, c["pieza"]) and im.get("lado") in LADO_PARA[c["cara"]]]
-            fotos.sort(key=lambda im: (not (E.get("epoca_del_proyecto") and str(im.get("epoca")) == str(E.get("epoca_del_proyecto"))), im.get("lado") is None))
-            if fotos: mejores.append(((r != "si", not c["firme"]), c, fotos[0], r))
-        return min(mejores, key=lambda x: x[0])[1:] if mejores else None
-    def abatir_paso(i, faltan, paso):
-        c, im, r = para_abatir(i, faltan)
-        mide = [k for k in faltan if EJE_DE.get(k) in CARAS[c["cara"]][:2]]
-        paso.update(herramienta="abatir", fuente=im["id"], referencia=c["pieza"], cara=c["cara"], mide=mide, en_el_plano=r,
-                    texto=f"{nombre[i]}: medir {' y '.join(NOMBRE_VAR.get(k, k) for k in mide)} abatiendo {CARA_DICHA[c['cara']]} de {nombre.get(c['pieza'], c['pieza'])}, que el tablero ya conoce, en la foto «{im['id']}» (hay que señalar sus cuatro esquinas y los bordes de {nombre[i]})"
-                          + (". Vale si está en el mismo plano que esa cara: no se sabe, así que lo medido saldrá como supuesto." if r != "si" else "."))
-    def redondas_ref(i, im):                                        # otra pieza redonda, de radio y cotas conocidos, que salga en la misma fuente
-        ve = lambda q: any(q in parte.split("|") for parte in im.get("partes", []))
-        return next((q["id"] for q in piezas if q["id"] != i and "radio" in (q.get("variables") or {}) and ok(q["id"], "radio") and ve(q["id"])), None)          # basta su radio: la cota del suelo la puede declarar quien señala
     pasos = []
     if not F or not F.get("imagenes"): return [dict(pieza=None, falta="una lista de fuentes", texto="No hay lista de fuentes: lo primero es reunirlas.")]
     if sin_clasificar: pasos.append(dict(pieza=None, herramienta="clasificar", texto=f"Clasificar {sin_clasificar} fuentes (qué vista son y qué piezas enseñan): sin eso no se pueden elegir."))
@@ -117,39 +83,10 @@ def que_toca(carpeta):
         elif FL.get("fuente") != im["id"] or "en_unidades" not in (FL.get("medido") or {}): pasos.append(dict(pieza=None, herramienta="levantar_forma", fuente=im["id"], texto=f"Levantar la forma con el vídeo «{im['id']}» y contrastarla con el tablero (python -m proceso.proyecto <proyecto> --forma <carpeta de trabajo> --video <archivos>)."))
         elif (FL.get("contraste") or {}).get("estado") == "no_cuadra": pasos.append(dict(pieza=None, falta="decidir", fuente=im["id"], texto="La forma levantada no cuadra con el tablero: " + " ".join(a["texto"] for a in FL.get("avisos", []) if a["tipo"] == "no_cuadra")))
         else: pasos.append(dict(pieza=None, fuente=im["id"], texto=f"Forma levantada con «{im['id']}»: {FL.get('resumen', '')}."))
-    for p in piezas:
-        i = p["id"]; tam = [k for k in ("W", "D", "H") if not ok(i, k)]; pos = [k for k in ("x", "y", "z") if not ok(i, k)]
-        if not tam and not pos: continue
-        if espera.get(i): pasos.append(dict(pieza=i, espera_a=espera[i], texto=f"{nombre[i]}: todavía no toca; antes hay que atar {nombre[espera[i]]}.")); continue
-        def mejor(eje, variables):
-            c, _ = elegir(F, i, eje, variables, {(m.get("fuente"), m["pieza"], m["variable"]) for m in T["medidas"]}, E.get("epoca_del_proyecto")); return c[0] if c else None
-        paso = dict(pieza=i, falta_tamano=tam, falta_posicion=pos)
-        if tam:                                                     # primero cuánto mide; después dónde está
-            eje = "Z" if tam == ["H"] else "XY" if "H" not in tam else "X"; c = mejor("XY" if set(tam) & {"W", "D"} else "Z", tam); im = c["im"] if c else {}
-            redonda = "radio" in (p.get("variables") or {}); sabe_radio = redonda and ok(i, "radio")
-            if not c: paso.update(falta="una fuente que enseñe esa pieza", texto=f"{nombre[i]}: falta saber cuánto mide y ninguna fuente la enseña: hay que buscarla.")
-            elif im.get("acotado") or im.get("ejes"): paso.update(herramienta="leer_plano", fuente=im["id"], texto=f"{nombre[i]}: leer sus medidas en el dibujo «{im['id']}».")
-            elif im.get("vista") == "cenital": paso.update(herramienta="vista_arriba", fuente=im["id"], texto=f"{nombre[i]}: medir su huella en la vista desde arriba «{im['id']}».")
-            elif para_abatir(i, tam) and para_abatir(i, tam)[2] == "si": abatir_paso(i, tam, paso)
-            elif p.get("forma") in ("prisma", "caja") and (ok(i, "W") or ok(i, "H")): paso.update(herramienta="leer_cajas", fuente=im["id"], texto=f"{nombre[i]}: medir lo que falta en la foto «{im['id']}», señalando sus dos caras.")
-            elif redonda and redondas_ref(i, im): paso.update(herramienta="medir_anillos", fuente=im["id"], referencia=redondas_ref(i, im), texto=f"{nombre[i]}: medir su radio y sus cotas por su contorno en «{im['id']}», tomando {nombre[redondas_ref(i, im)]} como referencia (hay que señalar el contorno de las dos).")
-            elif redonda and sabe_radio and "H" in tam: paso.update(falta="una herramienta", fuente=im["id"], texto=f"{nombre[i]}: falta su alto. La mejor fuente es «{im['id']}», pero medir alturas en una foto solo está hecho para cajas o sobre una cara ya conocida.")
-            elif redonda and sabe_radio: paso.update(herramienta=None, texto=f"{nombre[i]}: su radio ya se sabe; lo que falta sale de él.")
-            elif para_abatir(i, tam): abatir_paso(i, tam, paso)
-            else:
-                causa = ("no se sabe ninguna medida suya de la que partir (ni ancho ni alto)" if p.get("forma") in ("prisma", "caja") else "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas")
-                paso.update(falta="una herramienta", fuente=im["id"], texto=f"{nombre[i]}: la mejor fuente es «{im['id']}», pero no hay herramienta para medirla ahí: {causa}. Haría falta un dibujo, una vista desde arriba, o partir de otra pieza de medida conocida."
-                            + ("" if rec else " Un vídeo o una serie de fotos seguidas alrededor del edificio permitiría levantar su forma real (hoy eso da la forma y las medidas del conjunto, no las de cada pieza por separado)."))
-                if not rec: paso["pide"] = "un vídeo o una serie de fotos seguidas alrededor del edificio"
-        elif pos:
-            refs = [a for a in ref_lista if a != i]; c = mejor("XY" if set(pos) & {"x", "y"} else "Z", pos)
-            if not c: paso.update(falta="una fuente que enseñe esa pieza", texto=f"{nombre[i]}: falta situarla y ninguna fuente la enseña.")
-            elif c["im"].get("acotado") or c["im"].get("ejes") or c["im"].get("vista") == "cenital": paso.update(herramienta="vista_arriba" if c["im"].get("vista") == "cenital" else "leer_plano", fuente=c["fuente"], texto=f"{nombre[i]}: situarla leyendo «{c['fuente']}».")
-            elif para_abatir(i, pos): abatir_paso(i, pos, paso)
-            elif refs: paso.update(herramienta="situar", fuente=c["fuente"], referencia=refs[0], texto=f"{nombre[i]}: situarla respecto a {nombre[refs[0]]} en la foto «{c['fuente']}».")
-            else: paso.update(falta="una pieza de referencia", texto=f"{nombre[i]}: falta situarla, y para hacerlo en una foto hace falta antes una pieza en forma de caja con posición y medidas conocidas. No hay ninguna todavía.")
-        pasos.append(paso)
-    return pasos
+    from proceso.buscaminas import jugadas as jugadas_del_buscaminas, por_pieza
+    D, ctx = jugadas_del_buscaminas(T, E, F)
+    pasos += [dict(pieza=None, falta="decidir", texto=d["texto"].rstrip(". ") + ". Hay que " + d["accion"] + ".") for d in D if d["tipo"] == "resolver"]
+    return pasos + por_pieza(D, ctx)
 
 
 def encargos(carpeta, T, E, F):

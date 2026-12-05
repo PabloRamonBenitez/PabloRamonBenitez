@@ -1,7 +1,7 @@
 {
  "formato": 1,
  "resumen": {
-  "leer": 44,
+  "leer": 36,
   "buscar": 0,
   "resolver": 0
  },
@@ -39,7 +39,6 @@
  ],
  "peticiones": [
   {
-   "tipo": "leer",
    "pieza": "barril",
    "eje": "X",
    "estado": "supuesta",
@@ -48,8 +47,7 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -57,11 +55,14 @@
     "F14",
     "F70"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Barril (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Barril (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "barril",
    "eje": "Y",
    "estado": "supuesta",
@@ -70,8 +71,7 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F73",
    "vista": "suelo",
    "otras": [
@@ -79,11 +79,14 @@
     "F01",
     "F23"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Barril (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Barril (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "cuello",
    "eje": "X",
    "estado": "supuesta",
@@ -92,8 +95,7 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -101,11 +103,14 @@
     "F14",
     "F70"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Cuello (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Cuello no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Cuello (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "cuello",
    "eje": "Y",
    "estado": "supuesta",
@@ -114,8 +119,7 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F73",
    "vista": "suelo",
    "otras": [
@@ -123,11 +127,14 @@
     "F01",
     "F23"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Cuello (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Cuello no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Cuello (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "columna",
    "eje": "X",
    "estado": "supuesta",
@@ -136,8 +143,7 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -145,11 +151,14 @@
     "F14",
     "F70"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Columna (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Columna no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Columna (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "columna",
    "eje": "Y",
    "estado": "supuesta",
@@ -158,8 +167,7 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F72»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F72",
    "vista": "suelo",
    "otras": [
@@ -167,11 +175,14 @@
     "F23",
     "F09"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Columna (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Columna no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F72»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Columna (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "columna",
    "eje": "Z",
    "estado": "supuesta",
@@ -181,8 +192,7 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -190,11 +200,14 @@
     "F14",
     "F70"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Columna (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Columna no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "cuello",
+   "como": "por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Columna (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "remate",
    "eje": "X",
    "estado": "supuesta",
@@ -203,8 +216,7 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -212,11 +224,14 @@
     "F14",
     "F70"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Remate (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Remate (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "remate",
    "eje": "Y",
    "estado": "supuesta",
@@ -225,8 +240,7 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F73",
    "vista": "suelo",
    "otras": [
@@ -234,11 +248,14 @@
     "F23",
     "Alamy"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Remate (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Remate (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "remate",
    "eje": "Z",
    "estado": "supuesta",
@@ -248,8 +265,7 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -257,11 +273,14 @@
     "F14",
     "F70"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Remate (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Remate (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "tambor",
    "eje": "X",
    "estado": "supuesta",
@@ -270,8 +289,7 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -279,11 +297,14 @@
     "F14",
     "F70"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Tambor (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Tambor (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "tambor",
    "eje": "Y",
    "estado": "supuesta",
@@ -292,8 +313,7 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F73",
    "vista": "suelo",
    "otras": [
@@ -301,11 +321,14 @@
     "F23",
     "Alamy"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Tambor (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Tambor (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "tambor",
    "eje": "Z",
    "estado": "supuesta",
@@ -315,8 +338,7 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -324,11 +346,14 @@
     "F14",
     "F70"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Tambor (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Tambor (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "banda",
    "eje": "X",
    "estado": "supuesta",
@@ -337,8 +362,7 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -346,11 +370,14 @@
     "F14",
     "F70"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Banda acristalada (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Banda acristalada (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "banda",
    "eje": "Y",
    "estado": "supuesta",
@@ -359,8 +386,7 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F73",
    "vista": "suelo",
    "otras": [
@@ -368,11 +394,14 @@
     "F23",
     "Alamy"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Banda acristalada (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Banda acristalada (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "banda",
    "eje": "Z",
    "estado": "supuesta",
@@ -382,8 +411,7 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -391,11 +419,14 @@
     "F14",
     "F70"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Banda acristalada (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Banda acristalada (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "base",
    "eje": "X",
    "estado": "supuesta",
@@ -404,8 +435,7 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -413,11 +443,14 @@
     "F14",
     "F70"
    ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
    "como": "solo proporciones",
+   "causa": "no se sabe ninguna medida suya de la que partir (ni ancho ni alto)",
    "texto": "Base (planta baja y alas) (ancho): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
-   "tipo": "leer",
    "pieza": "base",
    "eje": "Y",
    "estado": "supuesta",
@@ -426,8 +459,7 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F73",
    "vista": "suelo",
    "otras": [
@@ -435,11 +467,14 @@
     "F01",
     "F23"
    ],
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
    "como": "solo proporciones",
+   "causa": "no se sabe ninguna medida suya de la que partir (ni ancho ni alto)",
    "texto": "Base (planta baja y alas) (fondo): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
-   "tipo": "leer",
    "pieza": "base",
    "eje": "Z",
    "estado": "supuesta",
@@ -449,8 +484,7 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -458,11 +492,14 @@
     "F14",
     "F70"
    ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
    "como": "solo proporciones",
+   "causa": "no se sabe ninguna medida suya de la que partir (ni ancho ni alto)",
    "texto": "Base (planta baja y alas) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
-   "tipo": "leer",
    "pieza": "visera",
    "eje": "X",
    "estado": "supuesta",
@@ -471,8 +508,7 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
@@ -480,11 +516,14 @@
     "F14",
     "F70"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Visera (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Visera no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Visera (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "visera",
    "eje": "Y",
    "estado": "supuesta",
@@ -493,8 +532,7 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F73",
    "vista": "suelo",
    "otras": [
@@ -502,11 +540,14 @@
     "F23",
     "Alamy"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Visera (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Visera no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Visera (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Hace falta una vista desde arriba o un dibujo."
   },
   {
-   "tipo": "leer",
    "pieza": "visera",
    "eje": "Z",
    "estado": "supuesta",
@@ -516,42 +557,22 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
    "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
-   "vista": "suelo",
-   "otras": [
-    "F02",
-    "F14",
-    "F70"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Visera (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Visera no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Visera (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
-   "pieza": "barril",
-   "eje": "X",
-   "estado": "acotada",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F09",
-   "vista": "suelo",
-   "otras": [
-    "F02",
-    "F14",
-    "F70"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Barril (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
    "pieza": "barril",
    "eje": "XY",
    "estado": "acotada",
@@ -560,108 +581,94 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
-   "porque": "vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F01",
-   "vista": "aerea_oblicua",
+   "tipo": "leer",
+   "fuente": "F02",
+   "vista": "suelo",
    "otras": [
+    "F14",
+    "F70",
+    "F18"
+   ],
+   "porque": "foto desde el suelo «F02»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Barril (radio): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+  },
+  {
+   "pieza": "barril",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F02",
+   "vista": "suelo",
+   "otras": [
+    "F14",
+    "F70",
+    "F73"
+   ],
+   "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Barril (alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+  },
+  {
+   "pieza": "cuello",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F14",
+   "vista": "suelo",
+   "otras": [
+    "F70",
+    "F18",
+    "F71"
+   ],
+   "porque": "foto desde el suelo «F14»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Cuello (ancho): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+  },
+  {
+   "pieza": "cuello",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F72",
     "F23",
-    "Alamy",
     "F78"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Barril (radio): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "barril",
-   "eje": "Y",
-   "estado": "acotada",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "nivel": 1,
    "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F73",
-   "vista": "suelo",
-   "otras": [
-    "F72",
-    "F01",
-    "F23"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Barril (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "herramienta": "medir_anillos",
+   "referencia": "barril",
+   "como": "por su contorno, tomando Barril como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Cuello (fondo): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Barril como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
-   "pieza": "barril",
-   "eje": "Z",
-   "estado": "acotada",
-   "falta": [
-    "H"
-   ],
-   "lado": "de frente o de costado",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F09",
-   "vista": "suelo",
-   "otras": [
-    "F02",
-    "F14",
-    "F70"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Barril (alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "cuello",
-   "eje": "X",
-   "estado": "acotada",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F09",
-   "vista": "suelo",
-   "otras": [
-    "F02",
-    "F14",
-    "F70"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Cuello (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Cuello no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "cuello",
-   "eje": "Y",
-   "estado": "acotada",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F73",
-   "vista": "suelo",
-   "otras": [
-    "F72",
-    "F01",
-    "F23"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Cuello (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Cuello no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
    "pieza": "cuello",
    "eje": "Z",
    "estado": "acotada",
@@ -670,20 +677,22 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F09",
+   "tipo": "leer",
+   "fuente": "F02",
    "vista": "suelo",
    "otras": [
-    "F02",
-    "F14",
-    "F70"
+    "F73",
+    "F18",
+    "F71"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Cuello (alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Cuello no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Cuello (alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "columna",
    "eje": "X",
    "estado": "acotada",
@@ -692,20 +701,22 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F09",
+   "tipo": "leer",
+   "fuente": "F02",
    "vista": "suelo",
    "otras": [
-    "F02",
     "F14",
-    "F70"
+    "F70",
+    "F18"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Columna (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Columna no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F02»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "cuello",
+   "como": "por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Columna (ancho): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "columna",
    "eje": "Y",
    "estado": "acotada",
@@ -714,20 +725,22 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F72»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F72",
    "vista": "suelo",
    "otras": [
     "F01",
     "F23",
-    "F09"
+    "F02"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Columna (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Columna no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F72»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "cuello",
+   "como": "por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Columna (fondo): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "remate",
    "eje": "X",
    "estado": "acotada",
@@ -736,20 +749,22 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F09",
+   "tipo": "leer",
+   "fuente": "F02",
    "vista": "suelo",
    "otras": [
-    "F02",
     "F14",
-    "F70"
+    "F70",
+    "F23"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Remate (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F02»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Remate (ancho): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "remate",
    "eje": "Y",
    "estado": "acotada",
@@ -758,107 +773,70 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F73",
    "vista": "suelo",
    "otras": [
-    "F01",
     "F23",
-    "Alamy"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Remate (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "remate",
-   "eje": "Z",
-   "estado": "acotada",
-   "falta": [
-    "zt"
-   ],
-   "lado": "de frente o de costado",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F02",
-   "vista": "suelo",
-   "otras": [
-    "F14",
-    "F70",
-    "F73"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Remate (cota superior): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "tambor",
-   "eje": "X",
-   "estado": "acotada",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F09",
-   "vista": "suelo",
-   "otras": [
-    "F02",
-    "F14",
-    "F70"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Tambor (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "tambor",
-   "eje": "XY",
-   "estado": "acotada",
-   "falta": [
-    "radio"
-   ],
-   "lado": "desde arriba",
-   "nivel": 1,
-   "porque": "vista aérea en escorzo «F23»: enseña esa pieza en planta, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F23",
-   "vista": "aerea_oblicua",
-   "otras": [
     "Alamy",
     "F76"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Tambor (radio): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "tambor",
-   "eje": "Y",
-   "estado": "acotada",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "nivel": 1,
    "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F73",
-   "vista": "suelo",
-   "otras": [
-    "F01",
-    "F23",
-    "Alamy"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Tambor (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "herramienta": "medir_anillos",
+   "referencia": "cuello",
+   "como": "por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Remate (fondo): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)."
   },
   {
+   "pieza": "remate",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "zt"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
    "tipo": "leer",
+   "fuente": "F02",
+   "vista": "suelo",
+   "otras": [
+    "F14",
+    "F70",
+    "F73"
+   ],
+   "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Remate (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+  },
+  {
+   "pieza": "tambor",
+   "eje": "XY",
+   "estado": "acotada",
+   "falta": [
+    "radio"
+   ],
+   "lado": "desde arriba",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F14",
+   "vista": "suelo",
+   "otras": [
+    "F70",
+    "F18",
+    "F71"
+   ],
+   "porque": "foto desde el suelo «F14»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Tambor (radio): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+  },
+  {
    "pieza": "tambor",
    "eje": "Z",
    "estado": "acotada",
@@ -867,8 +845,7 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
-   "no_sirven": [],
+   "tipo": "leer",
    "fuente": "F02",
    "vista": "suelo",
    "otras": [
@@ -876,33 +853,14 @@
     "F70",
     "F73"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Tambor (cota superior): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "banda",
-   "eje": "X",
-   "estado": "acotada",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
-   "vista": "suelo",
-   "otras": [
-    "F02",
-    "F14",
-    "F70"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Banda acristalada (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Tambor (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "banda",
    "eje": "XY",
    "estado": "acotada",
@@ -911,63 +869,22 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
-   "porque": "vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F01",
-   "vista": "aerea_oblicua",
-   "otras": [
-    "F23",
-    "F76"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Banda acristalada (radio): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
    "tipo": "leer",
-   "pieza": "banda",
-   "eje": "Y",
-   "estado": "acotada",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F73",
+   "fuente": "F14",
    "vista": "suelo",
    "otras": [
-    "F01",
-    "F23",
-    "Alamy"
+    "F70",
+    "F18",
+    "F71"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Banda acristalada (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "visera",
-   "eje": "X",
-   "estado": "acotada",
-   "falta": [
-    "W"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F14»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
-   "vista": "suelo",
-   "otras": [
-    "F02",
-    "F14",
-    "F70"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Visera (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Visera no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Banda acristalada (radio): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
   },
   {
-   "tipo": "leer",
    "pieza": "visera",
    "eje": "XY",
    "estado": "acotada",
@@ -976,37 +893,20 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
-   "porque": "vista aérea en escorzo «F23»: enseña esa pieza en planta, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F23",
-   "vista": "aerea_oblicua",
-   "otras": [
-    "F76"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Visera (radio): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Base (planta baja y alas): Visera no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
    "tipo": "leer",
-   "pieza": "visera",
-   "eje": "Y",
-   "estado": "acotada",
-   "falta": [
-    "D"
-   ],
-   "lado": "de costado",
-   "nivel": 1,
-   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
-   "no_sirven": [],
-   "fuente": "F73",
+   "fuente": "F09",
    "vista": "suelo",
    "otras": [
-    "F01",
-    "F23",
-    "Alamy"
+    "F02",
+    "F14",
+    "F70"
    ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Visera (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Visera no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Visera (radio): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
   }
  ],
  "en_espera": [],

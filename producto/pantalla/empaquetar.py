@@ -157,7 +157,9 @@ def tablero_para_pantalla(carpeta_caso, salida):
                 colaboracion=(lee("situar_lecturas.json") or {}).get("colaboracion"),
                 niveles=[dict(nombre=n["nombre"], piezas=len(n["piezas"]), atadas=n["atadas"], abierto=n["abierto"]) for n in E.get("niveles", [])] if len(E.get("niveles", [])) > 1 else [], espera=en_espera(E),
                 no_se_puede=[dict(vista=v, nombre=x["nombre"], falta=x["falta"]) for v, D in P["vistas"].items() for x in D["no_se_puede"]],
-                peticiones=agrupar(J, {p["id"]: p.get("nombre", p["id"]) for p in T["piezas"]}), peticiones_total=len(J))
+                peticiones=agrupar(J, {p["id"]: p.get("nombre", p["id"]) for p in T["piezas"]}), peticiones_total=len(J),
+                forma=(lambda L: dict(resumen=L.get("resumen"), avisos=[a["texto"] for a in L.get("avisos", []) if a["tipo"] != "toma_apartada"],
+                                      apartadas=sum(1 for a in L.get("avisos", []) if a["tipo"] == "toma_apartada"), dentro=len((L.get("medido") or {}).get("tomas", {}).get("dentro", []))) if L else None)(lee("forma_lecturas.json")))
 
 
 def empaquetar(carpeta_caso, dir_fotos, salida, stl, dir_fuentes=None):

@@ -94,7 +94,8 @@ def que_toca(carpeta):
             r, _ = mismo_plano(E["variables"], c["pieza"], c["cara"], i, formas, en_cara)
             if r == "no": continue
             ve = lambda im, q: any(q in parte.split("|") for parte in im.get("partes", []))
-            fotos = [im for im in F["imagenes"] if im.get("es_el_edificio") == "si" and im.get("vista") in ("suelo", "aerea_oblicua") and ve(im, i) and ve(im, c["pieza"]) and im.get("lado") in LADO_PARA[c["cara"]]]
+            vistas = ("aerea_oblicua",) if c["cara"] == "cubierta" else ("suelo", "aerea_oblicua")              # una cubierta solo se ve desde arriba
+            fotos = [im for im in F["imagenes"] if im.get("es_el_edificio") == "si" and im.get("vista") in vistas and ve(im, i) and ve(im, c["pieza"]) and im.get("lado") in LADO_PARA[c["cara"]]]
             fotos.sort(key=lambda im: (not (E.get("epoca_del_proyecto") and str(im.get("epoca")) == str(E.get("epoca_del_proyecto"))), im.get("lado") is None))
             if fotos: mejores.append(((r != "si", not c["firme"]), c, fotos[0], r))
         return min(mejores, key=lambda x: x[0])[1:] if mejores else None

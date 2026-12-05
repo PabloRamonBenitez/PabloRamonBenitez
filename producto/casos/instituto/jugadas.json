@@ -54,46 +54,6 @@
    "accion": "comprobar las medidas de las dos piezas o la lectura de las fotos: una de las dos cosas no es cierta"
   },
   {
-   "tipo": "leer",
-   "pieza": "torre",
-   "eje": "Y",
-   "estado": "niebla",
-   "falta": [
-    "y",
-    "D"
-   ],
-   "lado": "de costado",
-   "fuente": "inst4",
-   "vista": "aerea_oblicua",
-   "otras": [
-    "inst",
-    "inst1",
-    "inst5"
-   ],
-   "como": "ninguna cara conocida está en su plano",
-   "texto": "Torre (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Torre no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "torre",
-   "eje": "Z",
-   "estado": "supuesta",
-   "falta": [
-    "z",
-    "H"
-   ],
-   "lado": "de frente o de costado",
-   "fuente": "inst",
-   "vista": "suelo",
-   "otras": [
-    "inst1",
-    "inst4",
-    "inst5"
-   ],
-   "como": "abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
-   "texto": "Torre (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
-  },
-  {
    "tipo": "buscar",
    "pieza": "bloque_bajo",
    "eje": "Y",
@@ -111,23 +71,6 @@
    }
   },
   {
-   "tipo": "buscar",
-   "pieza": "platillo",
-   "eje": "Y",
-   "estado": "otra_epoca",
-   "falta": [
-    "y"
-   ],
-   "lado": "de costado",
-   "texto": "Sala en forma de disco: posición en fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado.",
-   "para_el_buscador": {
-    "epoca": "1971",
-    "debe_verse": "Sala en forma de disco",
-    "lado": "de costado",
-    "consultas": []
-   }
-  },
-  {
    "tipo": "leer",
    "pieza": "bloque_bajo",
    "eje": "X",
@@ -137,6 +80,7 @@
     "W"
    ],
    "lado": "de frente",
+   "nivel": 1,
    "fuente": "inst3",
    "vista": "aerea_oblicua",
    "otras": [
@@ -157,6 +101,7 @@
     "H"
    ],
    "lado": "de frente o de costado",
+   "nivel": 1,
    "fuente": "inst",
    "vista": "suelo",
    "otras": [
@@ -169,6 +114,65 @@
   },
   {
    "tipo": "leer",
+   "pieza": "torre",
+   "eje": "Y",
+   "estado": "niebla",
+   "falta": [
+    "y",
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 2,
+   "fuente": "inst4",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst",
+    "inst1",
+    "inst5"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Torre (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Torre no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "tipo": "leer",
+   "pieza": "torre",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 2,
+   "fuente": "inst",
+   "vista": "suelo",
+   "otras": [
+    "inst1",
+    "inst4",
+    "inst5"
+   ],
+   "como": "abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
+   "texto": "Torre (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
+  },
+  {
+   "tipo": "buscar",
+   "pieza": "platillo",
+   "eje": "Y",
+   "estado": "otra_epoca",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "texto": "Sala en forma de disco: posición en fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado.",
+   "para_el_buscador": {
+    "epoca": "1971",
+    "debe_verse": "Sala en forma de disco",
+    "lado": "de costado",
+    "consultas": []
+   }
+  },
+  {
+   "tipo": "leer",
    "pieza": "platillo",
    "eje": "X",
    "estado": "acotada",
@@ -177,6 +181,7 @@
     "W"
    ],
    "lado": "de frente",
+   "nivel": 2,
    "fuente": "inst3",
    "vista": "aerea_oblicua",
    "otras": [
@@ -196,6 +201,7 @@
     "D"
    ],
    "lado": "de costado",
+   "nivel": 2,
    "fuente": "inst3",
    "vista": "aerea_oblicua",
    "otras": [
@@ -216,6 +222,7 @@
     "H"
    ],
    "lado": "de frente o de costado",
+   "nivel": 2,
    "fuente": "inst",
    "vista": "suelo",
    "otras": [
@@ -236,6 +243,7 @@
     "W"
    ],
    "lado": "de frente",
+   "nivel": 2,
    "fuente": "inst4",
    "vista": "aerea_oblicua",
    "otras": [
@@ -255,6 +263,7 @@
     "zt"
    ],
    "lado": "de frente o de costado",
+   "nivel": 2,
    "fuente": "inst",
    "vista": "suelo",
    "otras": [
@@ -265,5 +274,6 @@
    "como": "abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
    "texto": "Torre (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
   }
- ]
+ ],
+ "en_espera": []
 }

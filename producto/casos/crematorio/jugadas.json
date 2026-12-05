@@ -17,6 +17,7 @@
     "H"
    ],
    "lado": "de frente o de costado",
+   "nivel": 1,
    "fuente": "a37b6c82662557",
    "vista": "aerea_oblicua",
    "otras": [
@@ -36,6 +37,7 @@
     "x"
    ],
    "lado": "de frente",
+   "nivel": 1,
    "fuente": "7fd6101bd77b2e",
    "vista": "aerea_oblicua",
    "otras": [
@@ -55,6 +57,7 @@
     "largo"
    ],
    "lado": "desde arriba",
+   "nivel": 1,
    "fuente": "7fd6101bd77b2e",
    "vista": "aerea_oblicua",
    "otras": [
@@ -75,6 +78,7 @@
     "D"
    ],
    "lado": "de costado",
+   "nivel": 1,
    "fuente": "7fd6101bd77b2e",
    "vista": "aerea_oblicua",
    "otras": [
@@ -95,6 +99,7 @@
     "zt"
    ],
    "lado": "de frente o de costado",
+   "nivel": 1,
    "fuente": "fe89db13e8f15e",
    "vista": "suelo",
    "otras": [
@@ -114,6 +119,7 @@
     "x"
    ],
    "lado": "de frente",
+   "nivel": 1,
    "fuente": "7fd6101bd77b2e",
    "vista": "aerea_oblicua",
    "otras": [
@@ -133,6 +139,7 @@
     "largo"
    ],
    "lado": "desde arriba",
+   "nivel": 1,
    "fuente": "7fd6101bd77b2e",
    "vista": "aerea_oblicua",
    "otras": [
@@ -153,6 +160,7 @@
     "D"
    ],
    "lado": "de costado",
+   "nivel": 1,
    "fuente": "7fd6101bd77b2e",
    "vista": "aerea_oblicua",
    "otras": [
@@ -173,6 +181,7 @@
     "zt"
    ],
    "lado": "de frente o de costado",
+   "nivel": 1,
    "fuente": "fe89db13e8f15e",
    "vista": "suelo",
    "otras": [
@@ -192,6 +201,7 @@
     "x"
    ],
    "lado": "de frente",
+   "nivel": 1,
    "fuente": "a37b6c82662557",
    "vista": "aerea_oblicua",
    "otras": [
@@ -211,6 +221,7 @@
     "y"
    ],
    "lado": "de costado",
+   "nivel": 1,
    "fuente": "a37b6c82662557",
    "vista": "aerea_oblicua",
    "otras": [
@@ -231,6 +242,7 @@
     "H"
    ],
    "lado": "de frente o de costado",
+   "nivel": 1,
    "fuente": "a37b6c82662557",
    "vista": "aerea_oblicua",
    "otras": [
@@ -251,6 +263,7 @@
     "W"
    ],
    "lado": "de frente",
+   "nivel": 1,
    "fuente": "a37b6c82662557",
    "vista": "aerea_oblicua",
    "otras": [
@@ -270,6 +283,7 @@
     "radio"
    ],
    "lado": "desde arriba",
+   "nivel": 1,
    "fuente": "a37b6c82662557",
    "vista": "aerea_oblicua",
    "otras": [
@@ -290,6 +304,7 @@
     "D"
    ],
    "lado": "de costado",
+   "nivel": 1,
    "fuente": "a37b6c82662557",
    "vista": "aerea_oblicua",
    "otras": [
@@ -309,6 +324,7 @@
     "W"
    ],
    "lado": "de frente",
+   "nivel": 1,
    "fuente": "7fd6101bd77b2e",
    "vista": "aerea_oblicua",
    "otras": [
@@ -328,6 +344,7 @@
     "semiancho"
    ],
    "lado": "desde arriba",
+   "nivel": 1,
    "fuente": "7fd6101bd77b2e",
    "vista": "aerea_oblicua",
    "otras": [
@@ -348,6 +365,7 @@
     "razon_trasera"
    ],
    "lado": "de frente o de costado",
+   "nivel": 1,
    "fuente": "fe89db13e8f15e",
    "vista": "suelo",
    "otras": [
@@ -367,6 +385,7 @@
     "W"
    ],
    "lado": "de frente",
+   "nivel": 1,
    "fuente": "7fd6101bd77b2e",
    "vista": "aerea_oblicua",
    "otras": [
@@ -386,6 +405,7 @@
     "semiancho"
    ],
    "lado": "desde arriba",
+   "nivel": 1,
    "fuente": "7fd6101bd77b2e",
    "vista": "aerea_oblicua",
    "otras": [
@@ -406,6 +426,7 @@
     "razon_trasera"
    ],
    "lado": "de frente o de costado",
+   "nivel": 1,
    "fuente": "fe89db13e8f15e",
    "vista": "suelo",
    "otras": [
@@ -425,6 +446,7 @@
     "W"
    ],
    "lado": "de frente",
+   "nivel": 1,
    "fuente": "a37b6c82662557",
    "vista": "aerea_oblicua",
    "otras": [
@@ -444,6 +466,7 @@
     "D"
    ],
    "lado": "de costado",
+   "nivel": 1,
    "fuente": "a37b6c82662557",
    "vista": "aerea_oblicua",
    "otras": [
@@ -454,5 +477,6 @@
    "como": "solo proporciones",
    "texto": "Plataforma de las salas (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   }
- ]
+ ],
+ "en_espera": []
 }

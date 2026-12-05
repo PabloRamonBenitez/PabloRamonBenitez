@@ -1976,6 +1976,80 @@
   }
  ],
  "relaciones_vistas": [],
+ "niveles": [
+  {
+   "nivel": 1,
+   "nombre": "volumen fundamental",
+   "piezas": [
+    {
+     "id": "base",
+     "nombre": "Base (planta baja y alas)",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "columna",
+     "nombre": "Columna",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "cuello",
+     "nombre": "Cuello",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "barril",
+     "nombre": "Barril",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "tambor",
+     "nombre": "Tambor",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "banda",
+     "nombre": "Banda acristalada",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "visera",
+     "nombre": "Visera",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "remate",
+     "nombre": "Remate",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    }
+   ],
+   "atadas": 0,
+   "abierto": true
+  }
+ ],
  "epoca_del_proyecto": null,
  "cambios_entre_epocas": [],
  "lecturas_discordantes": [
@@ -2532,6 +2606,8 @@
    "variables": [
     "x"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Cuello: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -2542,6 +2618,8 @@
    "variables": [
     "y"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Cuello: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -2552,6 +2630,8 @@
    "variables": [
     "x"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Columna: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -2562,6 +2642,8 @@
    "variables": [
     "y"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Columna: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -2573,6 +2655,8 @@
     "z",
     "H"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Columna: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -2583,6 +2667,8 @@
    "variables": [
     "x"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Banda acristalada: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -2593,6 +2679,8 @@
    "variables": [
     "y"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Banda acristalada: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -2604,6 +2692,8 @@
     "z",
     "H"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Banda acristalada: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -2614,6 +2704,8 @@
    "variables": [
     "W"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Base (planta baja y alas): ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -2624,6 +2716,8 @@
    "variables": [
     "D"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Base (planta baja y alas): fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -2635,6 +2729,8 @@
     "z",
     "H"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Base (planta baja y alas): cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -2645,6 +2741,8 @@
    "variables": [
     "x"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Remate: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -2655,6 +2753,8 @@
    "variables": [
     "y"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Remate: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -2666,6 +2766,8 @@
     "z",
     "H"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Remate: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -2676,6 +2778,8 @@
    "variables": [
     "x"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Tambor: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -2686,6 +2790,8 @@
    "variables": [
     "y"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Tambor: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -2697,6 +2803,8 @@
     "z",
     "H"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Tambor: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -2707,6 +2815,8 @@
    "variables": [
     "x"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Visera: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -2717,6 +2827,8 @@
    "variables": [
     "y"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Visera: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -2728,6 +2840,8 @@
     "z",
     "H"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Visera: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -2739,6 +2853,8 @@
     "x",
     "W"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Barril: posición a lo ancho y ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -2749,6 +2865,8 @@
    "variables": [
     "radio"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Barril: radio: solo se apoya en un supuesto. Hace falta una vista desde arriba."
   },
   {
@@ -2760,6 +2878,8 @@
     "y",
     "D"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Barril: posición en fondo y fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -2770,6 +2890,8 @@
    "variables": [
     "H"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Barril: alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -2780,6 +2902,8 @@
    "variables": [
     "W"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Cuello: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -2790,6 +2914,8 @@
    "variables": [
     "D"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Cuello: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -2800,6 +2926,8 @@
    "variables": [
     "H"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Cuello: alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -2810,6 +2938,8 @@
    "variables": [
     "W"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Columna: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -2820,6 +2950,8 @@
    "variables": [
     "D"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Columna: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -2830,6 +2962,8 @@
    "variables": [
     "W"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Remate: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -2840,6 +2974,8 @@
    "variables": [
     "D"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Remate: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
   }
  ]

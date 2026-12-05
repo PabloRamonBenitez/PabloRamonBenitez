@@ -1097,6 +1097,50 @@
    "detalle": null
   }
  ],
+ "niveles": [
+  {
+   "nivel": 1,
+   "nombre": "volumen fundamental",
+   "piezas": [
+    {
+     "id": "plaza",
+     "nombre": "Plaza (podio)",
+     "caras_atadas": [
+      "cubierta"
+     ],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "plataforma",
+     "nombre": "Plataforma de las salas",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "sala_sur",
+     "nombre": "Sala sur",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "sala_norte",
+     "nombre": "Sala norte",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    }
+   ],
+   "atadas": 1,
+   "abierto": true
+  }
+ ],
  "epoca_del_proyecto": null,
  "cambios_entre_epocas": [],
  "lecturas_discordantes": [],
@@ -1491,6 +1535,8 @@
     "z",
     "H"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Plaza (podio): cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -1501,6 +1547,8 @@
    "variables": [
     "x"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala norte: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -1511,6 +1559,8 @@
    "variables": [
     "largo"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala norte: largo: solo se apoya en un supuesto. Hace falta una vista desde arriba."
   },
   {
@@ -1522,6 +1572,8 @@
     "y",
     "D"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala norte: posición en fondo y fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -1533,6 +1585,8 @@
     "z",
     "zt"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala norte: cota de la base y cota superior: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -1543,6 +1597,8 @@
    "variables": [
     "x"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala sur: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -1553,6 +1609,8 @@
    "variables": [
     "largo"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala sur: largo: solo se apoya en un supuesto. Hace falta una vista desde arriba."
   },
   {
@@ -1564,6 +1622,8 @@
     "y",
     "D"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala sur: posición en fondo y fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -1575,6 +1635,8 @@
     "z",
     "zt"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala sur: cota de la base y cota superior: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -1585,6 +1647,8 @@
    "variables": [
     "x"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Plataforma de las salas: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -1595,6 +1659,8 @@
    "variables": [
     "y"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Plataforma de las salas: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -1606,6 +1672,8 @@
     "z",
     "H"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Plataforma de las salas: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -1617,6 +1685,8 @@
     "x",
     "W"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Plaza (podio): posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -1627,6 +1697,8 @@
    "variables": [
     "radio"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Plaza (podio): radio: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
   },
   {
@@ -1638,6 +1710,8 @@
     "y",
     "D"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Plaza (podio): posición en fondo y fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -1648,6 +1722,8 @@
    "variables": [
     "W"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala norte: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -1658,6 +1734,8 @@
    "variables": [
     "semiancho"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala norte: mitad del ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
   },
   {
@@ -1669,6 +1747,8 @@
     "H",
     "razon_trasera"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala norte: alto y cuánto baja hacia atrás: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -1679,6 +1759,8 @@
    "variables": [
     "W"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala sur: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -1689,6 +1771,8 @@
    "variables": [
     "semiancho"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala sur: mitad del ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
   },
   {
@@ -1700,6 +1784,8 @@
     "H",
     "razon_trasera"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Sala sur: alto y cuánto baja hacia atrás: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -1710,6 +1796,8 @@
    "variables": [
     "W"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Plataforma de las salas: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -1720,6 +1808,8 @@
    "variables": [
     "D"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Plataforma de las salas: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
   }
  ]

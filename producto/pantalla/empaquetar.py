@@ -143,7 +143,7 @@ def tablero_para_pantalla(carpeta_caso, salida):
     if not os.path.exists(rt): return None
     from proceso.tablero import resolver
     from proceso.planos_tablero import dibujables, dibujar
-    from proceso.jugadas import peticiones, agrupar
+    from proceso.jugadas import peticiones, agrupar, en_espera
     T = json.load(open(rt, encoding="utf-8")); E = resolver(T).informe(); P = dibujables(T, E); dibujar(P, os.path.join(salida, "planos_tablero.png"))
     lee = lambda n: json.load(open(os.path.join(carpeta_caso, n), encoding="utf-8")) if os.path.exists(os.path.join(carpeta_caso, n)) else None
     J = peticiones(T, E, lee("fuentes.json"), nombres=[(lee("edificio.json") or {}).get("nombre")] if (lee("edificio.json") or {}).get("nombre") else [])
@@ -153,6 +153,7 @@ def tablero_para_pantalla(carpeta_caso, salida):
                 minas=[m["texto"] for m in E["minas"]], cambios=[c["texto"] for c in E["cambios_entre_epocas"]], discordantes=[x["texto"] for x in E["lecturas_discordantes"]],
                 descartados=[x["texto"] for x in E["supuestos_descartados"]], avisos=P["avisos"] + T.get("notas_de_alturas", []), vistas=[_vista_en_palabras(r) for r in E.get("relaciones_vistas", [])],
                 no_entran=T.get("hechos_que_no_entran", []),
+                niveles=[dict(nombre=n["nombre"], piezas=len(n["piezas"]), atadas=n["atadas"], abierto=n["abierto"]) for n in E.get("niveles", [])] if len(E.get("niveles", [])) > 1 else [], espera=en_espera(E),
                 no_se_puede=[dict(vista=v, nombre=x["nombre"], falta=x["falta"]) for v, D in P["vistas"].items() for x in D["no_se_puede"]],
                 peticiones=agrupar(J, {p["id"]: p.get("nombre", p["id"]) for p in T["piezas"]}), peticiones_total=len(J))
 

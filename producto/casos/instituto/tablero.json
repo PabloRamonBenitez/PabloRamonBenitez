@@ -4,17 +4,20 @@
   {
    "id": "bloque_bajo",
    "nombre": "Bloque bajo",
-   "forma": "prisma"
+   "forma": "prisma",
+   "nivel": 1
   },
   {
    "id": "torre",
    "nombre": "Torre",
-   "forma": "prisma"
+   "forma": "prisma",
+   "dentro_de": "bloque_bajo"
   },
   {
    "id": "platillo",
    "nombre": "Sala en forma de disco",
-   "forma": "revolucion"
+   "forma": "revolucion",
+   "dentro_de": "bloque_bajo"
   },
   {
    "id": "alzado_principal_bloque_bajo_tramo1",

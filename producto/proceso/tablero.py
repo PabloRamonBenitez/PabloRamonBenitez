@@ -51,6 +51,11 @@ BASE = {"x": "X", "y": "Y", "z": "Z", "W": "X", "D": "Y", "H": "Z", "zt": "Z", "
 # variables propias de una forma que, por definición, fijan una medida general: el ancho de un cuerpo redondo es dos veces su radio
 DEFINE = {"radio": {"W": 2.0, "D": 2.0}, "semiancho": {"W": 2.0}, "largo": {"D": 1.0}}
 INF = math.inf
+# De lo grande a lo pequeño, como se dibuja un edificio. Cada nivel es el marco del siguiente: no se busca una ventana antes de tener el
+# muro en el que está. Cada pieza declara su nivel, o dentro de qué pieza está ("dentro_de") y en cuál de sus caras ("cara").
+NIVELES = {1: "volumen fundamental", 2: "volúmenes secundarios", 3: "huecos y salientes", 4: "ventanas", 5: "carpinterías"}
+TOL_NIVEL = {3: 0.10, 4: 0.05, 5: 0.02}      # cuánto hay que afinar para dar un dato por cerrado: metros en el volumen, centímetros en la carpintería
+CARAS_DE = {"frente": ("x", "W", "z", "zt"), "lado": ("y", "D", "z", "zt"), "cubierta": ("x", "W", "y", "D")}
 VE = {"X": "una vista desde arriba o un alzado de frente", "Y": "una vista desde arriba o una vista de lado", "Z": "un alzado, una sección o una foto desde el suelo",
       "XY": "una vista desde arriba"}
 
@@ -82,8 +87,51 @@ class Tablero:
                 for gen, veces in (spec.get("define") or DEFINE.get(k, {})).items():
                     if (i, gen) in self.vars and (i, k) in self.vars: self._ec("identidad", f"{NOMBRE.get(gen, gen)} = {veces:g} × {NOMBRE.get(k, k)} ({nom})", [((i, gen), 1), ((i, k), -veces)])
         self.auxiliar = {p["id"] for p in datos["piezas"] if p.get("solo")}
+        self.marco = {p["id"]: p.get("dentro_de") for p in datos["piezas"]}; self.cara = {p["id"]: p.get("cara") for p in datos["piezas"]}; dicho = {p["id"]: p.get("nivel") for p in datos["piezas"]}
+        def nivel(i, visto=()):
+            if dicho.get(i): return int(dicho[i])
+            m = self.marco.get(i); return 1 if not m or m in visto or m not in dicho else min(5, nivel(m, visto + (i,)) + 1)
+        self.nivel = {i: nivel(i) for i in dicho}
+        for (i, k), v in self.vars.items(): v["nivel"] = self.nivel[i]
+        for p in datos["piezas"]:                                              # lo que está en una cara de otra pieza cabe dentro de esa cara: es su definición
+            m, c = p.get("dentro_de"), p.get("cara")
+            if not m or c not in CARAS_DE or p.get("solo"): continue
+            i = p["id"]; txt = f"{p.get('nombre', i)} está dentro de {self.nombre_de(datos, m)}"
+            for pos, tam in {"frente": (("x", "W"),), "lado": (("y", "D"),), "cubierta": (("x", "W"), ("y", "D"))}[c]:
+                if all(k in self.vars for k in ((i, pos), (m, pos), (i, tam), (m, tam))):
+                    self._ec("contencion", txt, [((i, pos), 1), ((m, pos), -1)], rango=(0, None), firme=True)
+                    self._ec("contencion", txt, [((m, pos), 1), ((m, tam), 1), ((i, pos), -1), ((i, tam), -1)], rango=(0, None), firme=True)
+                    self._ec("contencion", txt, [((m, pos), 1), ((m, tam), 1), ((i, pos), -1)], rango=(0, None), firme=True)      # ni empieza más allá de donde acaba su marco
+            if c != "cubierta" and all(k in self.vars for k in ((i, "z"), (m, "z"), (i, "zt"), (m, "zt"))):
+                self._ec("contencion", txt, [((i, "z"), 1), ((m, "z"), -1)], rango=(0, None), firme=True)
+                self._ec("contencion", txt, [((m, "zt"), 1), ((i, "zt"), -1)], rango=(0, None), firme=True)
         self.nombre = {p["id"]: p.get("nombre", p["id"]) for p in datos["piezas"]}
         for r in datos.get("reglas", []): self._regla(r)
+
+    @staticmethod
+    def nombre_de(datos, i): return next((p.get("nombre", i) for p in datos["piezas"] if p["id"] == i), i)
+
+    # ---------- niveles: qué está atado y qué espera ----------
+    def caras_atadas(self, i):
+        """Caras de la pieza de las que ya se conocen las cuatro esquinas por medidas (no por supuestos)."""
+        ok = lambda k: self.vars.get((i, k), {}).get("estado") in ("acotada", "cerrada")
+        return [c for c, ks in CARAS_DE.items() if all(ok(k) for k in ks)]
+
+    def espera_a(self, i):
+        """La pieza que hay que atar antes de buscar esta, o None si ya se puede. Lo que está en una cara espera a esa cara; un volumen
+        secundario, a que su marco tenga atada al menos una."""
+        m = self.marco.get(i)
+        if not m or m not in self.nivel: return None
+        atadas = self.caras_atadas(m); c = self.cara.get(i)
+        return None if (c in atadas if c else bool(atadas)) else m
+
+    def niveles(self):
+        out = []
+        for n in sorted(set(self.nivel[i] for i in self.nivel if i not in self.auxiliar)):
+            P = [dict(id=i, nombre=self.nombre[i], caras_atadas=self.caras_atadas(i), espera_a=self.espera_a(i), dentro_de=self.marco.get(i), cara=self.cara.get(i))
+                 for i in self.nivel if self.nivel[i] == n and i not in self.auxiliar]
+            out.append(dict(nivel=n, nombre=NIVELES.get(n, f"nivel {n}"), piezas=P, atadas=sum(bool(p["caras_atadas"]) for p in P), abierto=any(not p["espera_a"] for p in P)))
+        return out
 
     # ---------- reglas → ecuaciones lineales: Σ coef·var = c ± margen ----------
     def _ec(self, tipo, texto, terminos, c=0.0, margen=0.0, firme=None, rango=None):
@@ -191,7 +239,7 @@ class Tablero:
                         self._mina_de_regla(v["raices"] | rai, ec); continue
                     finito = math.isfinite(lo) and math.isfinite(hi); vfin = math.isfinite(v["lo"]) and math.isfinite(v["hi"])
                     # lo más débil nunca corrige a lo más fuerte: un supuesto no estrecha un dato medido, y una relación sin comprobar no toca un dato ya cerrado
-                    if vfin and not v["supuesto"] and (sup or (flojo and self._estado(v) == "cerrada")): continue
+                    if vfin and not v["supuesto"] and not v.get("solo_limites") and (sup or (flojo and self._estado(v) == "cerrada")): continue
                     if vfin and v["supuesto"] and finito and not sup:          # y al revés: lo que sale de medidas SUSTITUYE al supuesto, no se cruza con él
                         if (v["lo"], v["hi"]) != (lo, hi):
                             antes = (v["lo"], v["hi"]); v.update(lo=lo, hi=hi, mecanismos=set(mec), fuentes=set(fu), raices=set(rai), supuesto=False, sin_comprobar=flojo, deducida_de=[ec["texto"]], apoyos={q: set(d) for q, d in apo.items()})
@@ -202,11 +250,14 @@ class Tablero:
                         continue
                     nlo, nhi = max(v["lo"], lo), min(v["hi"], hi)
                     estrecha = nlo > v["lo"] + 1e-6 or nhi < v["hi"] - 1e-6
-                    nuevos = not (mec <= v["mecanismos"]) and lo >= v["lo"] - 1e-6 and hi <= v["hi"] + 1e-6 and (hi - lo) <= (v["hi"] - v["lo"]) + 1e-6
+                    nuevos = "rango" not in ec and not (mec <= v["mecanismos"]) and lo >= v["lo"] - 1e-6 and hi <= v["hi"] + 1e-6 and (hi - lo) <= (v["hi"] - v["lo"]) + 1e-6
                     if estrecha or nuevos:
                         antes = (v["lo"], v["hi"]); era_niebla = not math.isfinite(v["lo"]) or not math.isfinite(v["hi"])
-                        v.update(lo=nlo, hi=nhi); v["mecanismos"] |= mec; v["fuentes"] |= fu; v["raices"] |= rai
-                        for q, d in apo.items(): v.setdefault("apoyos", {}).setdefault(q, set()).update(d)
+                        v.update(lo=nlo, hi=nhi); v["raices"] |= rai
+                        if "rango" in ec: v["solo_limites"] = era_niebla or v.get("solo_limites", False)     # un límite no es una medida ni una confirmación: no suma fuentes
+                        else:
+                            v["solo_limites"] = False; v["mecanismos"] |= mec; v["fuentes"] |= fu
+                            for q, d in apo.items(): v.setdefault("apoyos", {}).setdefault(q, set()).update(d)
                         if estrecha: v["sin_comprobar"] = v["sin_comprobar"] or flojo
                         if estrecha and ajeno and not v["medidas"]: v["otra_epoca"] = True
                         if era_niebla: v["supuesto"] = sup
@@ -239,9 +290,9 @@ class Tablero:
 
     # ---------- estados, lo que queda libre y la siguiente jugada ----------
     def _estado(self, v):
-        if not math.isfinite(v["lo"]) or not math.isfinite(v["hi"]): return "niebla"
+        if not math.isfinite(v["lo"]) or not math.isfinite(v["hi"]) or v.get("solo_limites"): return "niebla"      # saber entre qué límites cae no es saber cuánto mide
         if v["supuesto"] or not v["mecanismos"]: return "supuesta"
-        mid = (v["lo"] + v["hi"]) / 2; tol = v["tolerancia"] or max(0.10, 0.02 * abs(mid))
+        mid = (v["lo"] + v["hi"]) / 2; tol = v["tolerancia"] or TOL_NIVEL.get(v.get("nivel"), max(0.10, 0.02 * abs(mid)))
         if v["mecanismos"] == {"convenio"}: return "cerrada"
         if v.get("otra_epoca"): return "acotada"                                             # solo se conoce por fuentes de otra época: no cierra
         if v["sin_comprobar"]: return "acotada"                                              # deducida a través de una relación declarada y no comprobada
@@ -284,7 +335,7 @@ class Tablero:
         for _ in range(8):                                                     # se repite si hubo que descartar algún supuesto
             self.minas, self.cascada, self.discordancias, self._repetir = [], [], [], False
             for v in self.vars.values():
-                v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), sin_comprobar=False, otra_epoca=False, medidas=[], discordantes=[], deducida_de=[], apoyos={}); v.pop("directo", None)
+                v.update(lo=-INF, hi=INF, mecanismos=set(), fuentes=set(), supuesto=True, raices=set(), sin_comprobar=False, otra_epoca=False, medidas=[], discordantes=[], deducida_de=[], apoyos={}, solo_limites=False); v.pop("directo", None)
             self._cruzar()
             for ec in self.ecuaciones: ec.setdefault("firme0", ec.get("firme", False)); ec["firme"] = ec["firme0"]; ec["activa"] = ec["firme0"]
             self._propagar()                                                   # primero, solo lo seguro: medidas y definiciones
@@ -344,8 +395,11 @@ class Tablero:
                 lados = [f"{NOMBRE.get(k, k)} no baja de {self.vars[(p, k)]['lo']:.1f} m" for k in ks if math.isfinite(self.vars[(p, k)]["lo"])] + \
                         [f"{NOMBRE.get(k, k)} no pasa de {self.vars[(p, k)]['hi']:.1f} m" for k in ks if math.isfinite(self.vars[(p, k)]["hi"])]
                 if lados: frase += " (solo que " + " y ".join(lados) + ")"
-            J.append(dict(prioridad=orden[est], tipo=est, pieza=p, eje=eje, variables=ks, texto=f"{self.nombre[p]}: {frase}. Hace falta {VE[eje]}."))
-        return J
+            esp = self.espera_a(p)
+            J.append(dict(prioridad=orden[est], tipo=est, pieza=p, eje=eje, variables=ks, nivel=self.nivel[p], espera_a=esp,
+                          texto=f"{self.nombre[p]}: {frase}. " + (f"Antes hay que atar {self.nombre[esp]}." if esp else f"Hace falta {VE[eje]}.")))
+        # de lo grande a lo pequeño: primero lo que no cuadra; después, nivel a nivel; lo que espera a su marco, al final
+        return sorted(J, key=lambda j: (0 if j["tipo"] in ("mina", "relacion") else 1, bool(j.get("espera_a")), j.get("nivel", 0)))
 
     def vistas(self):
         """Las relaciones que vienen de un hecho visto en las fuentes, una por hecho: en qué se ha comprobado, en qué se ha desmentido y en qué
@@ -368,14 +422,14 @@ class Tablero:
 
     def informe(self):
         M = [{k: v for k, v in m.items() if k != "clave"} for m in self.minas]
-        fin = lambda v: math.isfinite(v["lo"]) and math.isfinite(v["hi"])     # min y max van siempre juntos: lo acotado por un solo lado sigue siendo niebla y se dice aparte
+        fin = lambda v: math.isfinite(v["lo"]) and math.isfinite(v["hi"]) and not v.get("solo_limites")     # min y max van siempre juntos: lo acotado por un solo lado sigue siendo niebla y se dice aparte
         V = [dict(pieza=p, variable=k, eje=v["eje"], estado=v["estado"], min=round(v["lo"], 3) if fin(v) else None, max=round(v["hi"], 3) if fin(v) else None,
                   al_menos=round(v["lo"], 3) if not fin(v) and math.isfinite(v["lo"]) else None, como_mucho=round(v["hi"], 3) if not fin(v) and math.isfinite(v["hi"]) else None, mecanismos=sorted(v["mecanismos"]), fuentes=sorted(x for x in v["fuentes"] if x),
                   medidas=v["medidas"], discordantes=v["discordantes"], deducida_de=v["deducida_de"], por_relacion_sin_comprobar=v["sin_comprobar"], de_otra_epoca=bool(v.get("otra_epoca"))) for (p, k), v in self.vars.items()]
         cuenta = defaultdict(int)
         for v in V: cuenta[v["estado"]] += 1
-        return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, relaciones=[dict(texto=e["texto"], tipo=e["tipo"], estado=e.get("estado", "sin_comprobar"), detalle=e.get("detalle"), grupo=e.get("grupo")) for e in self.ecuaciones if e["tipo"] != "identidad"],
-                    relaciones_vistas=self.vistas(),
+        return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, relaciones=[dict(texto=e["texto"], tipo=e["tipo"], estado=e.get("estado", "sin_comprobar"), detalle=e.get("detalle"), grupo=e.get("grupo")) for e in self.ecuaciones if e["tipo"] not in ("identidad", "contencion")],
+                    relaciones_vistas=self.vistas(), niveles=self.niveles(),
                     epoca_del_proyecto=self.objetivo, cambios_entre_epocas=self.cambios, lecturas_discordantes=self.discordancias, supuestos_descartados=self.descartes, cascada=self.cascada, jugadas=self.jugadas())
 
 

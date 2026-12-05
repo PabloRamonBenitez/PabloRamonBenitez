@@ -35,6 +35,21 @@ def caras_listas(estado, piezas):
     return out
 
 
+# cada nivel pide un encuadre distinto: el volumen se ata con fotos lejanas; la carpintería, con fotos de cerca
+ENCUADRE = {1: "con el edificio entero, de lejos o desde arriba", 2: "con el edificio entero, de lejos o desde arriba", 3: "con la fachada entera", 4: "de la fachada, de cerca", 5: "de detalle, muy de cerca"}
+PALABRAS_NIVEL = {4: {"es": ["ventanas"], "en": ["windows"]}, 5: {"es": ["detalle carpintería"], "en": ["window detail"]}}
+
+
+def en_espera(estado):
+    """Lo que todavía no toca buscar, en una frase por marco: «3 piezas (huecos y salientes, ventanas) esperan a que se ate Bloque»."""
+    por = {}
+    for n in estado.get("niveles", []):
+        for p in n["piezas"]:
+            if p["espera_a"]: por.setdefault(p["espera_a"], []).append((p["nombre"], n["nombre"]))
+    nombre = {p["id"]: p["nombre"] for n in estado.get("niveles", []) for p in n["piezas"]}
+    return [f"{len(v)} pieza{'s' if len(v) > 1 else ''} ({', '.join(dict.fromkeys(b for _, b in v))}) espera{'n' if len(v) > 1 else ''} a que se ate {nombre.get(m, m)}: {', '.join(a for a, _ in v)}" for m, v in por.items()]
+
+
 def _ve(im, pieza):
     return any(pieza in parte.split("|") for parte in im.get("partes", []))
 
@@ -46,6 +61,7 @@ def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
     for j in estado["jugadas"]:
         if j["tipo"] == "mina":
             out.append(dict(tipo="resolver", texto=j["texto"], accion="decidir cuál de las fuentes vale, o conseguir una tercera que desempate")); continue
+        if j.get("espera_a"): continue                              # su marco aún no está atado: no toca buscarlo (ver en_espera)
         if j["tipo"] == "relacion":
             out.append(dict(tipo="resolver", texto=j["texto"], accion="comprobar las medidas de las dos piezas o la lectura de las fotos: una de las dos cosas no es cierta")); continue
         eje, pieza = j["eje"], j["pieza"]; V = VISTAS[eje]
@@ -59,7 +75,7 @@ def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
         from .abatir import mismo_plano
         cand = [(r, mismo_plano(estado["variables"], r["pieza"], r["cara"], pieza, formas)[0]) for r in refs if r["pieza"] != pieza and r["cara"] in CARA_PARA[eje]]
         apoyo = [r for r, q in cand if q == "si"]; dudoso = [r for r, q in cand if q == "no_se_sabe"]; descartado = [r for r, q in cand if q == "no"]
-        p = dict(tipo="leer" if ya else "buscar", pieza=pieza, eje=eje, estado=j["tipo"], falta=j["variables"], lado=V["lado"])
+        niv = j.get("nivel", 1); p = dict(tipo="leer" if ya else "buscar", pieza=pieza, eje=eje, estado=j["tipo"], falta=j["variables"], lado=V["lado"], nivel=niv)
         if ya:
             im = ya[0]; por_planta = im["vista"] == "cenital"
             if por_planta: como, frase = "midiendo sobre ella con su escala", "Se puede medir sobre ella con su escala."
@@ -74,12 +90,12 @@ def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
             p.update(fuente=im["id"], vista=im["vista"], otras=[x["id"] for x in ya[1:4]], como=como,
                      texto=f"{nombre[pieza]} ({' y '.join(NOMBRE.get(k, k) for k in j['variables'])}): ya hay una imagen sin leer que lo enseña ({im['vista'].replace('_', ' ')}). {frase}")
         else:
-            banda = V["bandas"][0]; pal = [w for i in idiomas for w in PALABRAS[banda].get(i, [])[:2]]
-            p.update(para_el_buscador=dict(altura_de_camara=banda, lado=V["lado"], debe_verse=nombre[pieza],
+            banda = V["bandas"][0] if niv <= 2 else "street"; pal = [w for i in idiomas for w in (PALABRAS_NIVEL.get(niv, {}).get(i) or PALABRAS[banda].get(i, [])[:2])]
+            p.update(para_el_buscador=dict(altura_de_camara=banda, lado=V["lado"], debe_verse=nombre[pieza], encuadre=ENCUADRE.get(niv, ENCUADRE[1]),
                                            consultas=[f'"{n}" {w}' for n in list(nombres)[:2] for w in pal] or pal),
                      texto=f"{nombre[pieza]} ({' y '.join(NOMBRE.get(k, k) for k in j['variables'])}): "
                            + ("no hay ninguna imagen sin leer que lo enseñe" if ims else "el proyecto no tiene lista de imágenes") + ". Hay que buscar una vista "
-                           + ("desde arriba" if banda == "top_down" else V["lado"]) + f" donde se vea {nombre[pieza]}.")
+                           + ("desde arriba" if banda == "top_down" else V["lado"]) + f", {ENCUADRE.get(niv, ENCUADRE[1])}, donde se vea {nombre[pieza]}.")
         out.append(p)
     return out
 
@@ -114,6 +130,7 @@ if __name__ == "__main__":
     carpeta = sys.argv[1]; lee = lambda n: json.load(open(os.path.join(carpeta, n), encoding="utf-8")) if os.path.exists(os.path.join(carpeta, n)) else None
     T = lee("tablero.json"); E = resolver(T).informe(); ed = lee("edificio.json") or {}
     P = peticiones(T, E, lee("fuentes.json"), nombres=[ed["nombre"]] if ed.get("nombre") else [])
-    json.dump(dict(formato=1, resumen=resumen(P), caras_para_abatir=caras_listas(E, T["piezas"]), peticiones=P), open(os.path.join(carpeta, "jugadas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(dict(formato=1, resumen=resumen(P), caras_para_abatir=caras_listas(E, T["piezas"]), peticiones=P, en_espera=en_espera(E)), open(os.path.join(carpeta, "jugadas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(resumen(P), "| caras que ya sirven de referencia:", [f"{c['nombre']} ({c['cara']})" for c in caras_listas(E, T["piezas"])])
     for p in P[:8]: print(" ", p["tipo"].upper() + ":", p["texto"])
+    for e in en_espera(E): print("  ESPERA:", e)

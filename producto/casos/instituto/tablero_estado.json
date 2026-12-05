@@ -256,13 +256,8 @@
    "max": null,
    "al_menos": 10.0,
    "como_mucho": null,
-   "mecanismos": [
-    "convenio",
-    "satelite@bing"
-   ],
-   "fuentes": [
-    "huella_osm"
-   ],
+   "mecanismos": [],
+   "fuentes": [],
    "medidas": [],
    "discordantes": [],
    "deducida_de": [
@@ -880,6 +875,56 @@
    "detalle": null
   }
  ],
+ "niveles": [
+  {
+   "nivel": 1,
+   "nombre": "volumen fundamental",
+   "piezas": [
+    {
+     "id": "bloque_bajo",
+     "nombre": "Bloque bajo",
+     "caras_atadas": [
+      "frente",
+      "lado",
+      "cubierta"
+     ],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    }
+   ],
+   "atadas": 1,
+   "abierto": true
+  },
+  {
+   "nivel": 2,
+   "nombre": "volúmenes secundarios",
+   "piezas": [
+    {
+     "id": "torre",
+     "nombre": "Torre",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": "bloque_bajo",
+     "cara": null
+    },
+    {
+     "id": "platillo",
+     "nombre": "Sala en forma de disco",
+     "caras_atadas": [
+      "frente",
+      "lado",
+      "cubierta"
+     ],
+     "espera_a": null,
+     "dentro_de": "bloque_bajo",
+     "cara": null
+    }
+   ],
+   "atadas": 1,
+   "abierto": true
+  }
+ ],
  "epoca_del_proyecto": "1971",
  "cambios_entre_epocas": [
   {
@@ -1085,28 +1130,6 @@
    "texto": "No cuadra: «Platillo apoya sobre bloque bajo» (lo dicen 2 fuentes), pero la base de una es la cota superior de la otra: las medidas dan una diferencia de -3.32 a -3.01 m"
   },
   {
-   "prioridad": 1,
-   "tipo": "niebla",
-   "pieza": "torre",
-   "eje": "Y",
-   "variables": [
-    "y",
-    "D"
-   ],
-   "texto": "Torre: no se sabe posición en fondo ni fondo (solo que posición en fondo no baja de 10.0 m). Hace falta una vista desde arriba o una vista de lado."
-  },
-  {
-   "prioridad": 2,
-   "tipo": "supuesta",
-   "pieza": "torre",
-   "eje": "Z",
-   "variables": [
-    "z",
-    "H"
-   ],
-   "texto": "Torre: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
-  },
-  {
    "prioridad": 2.5,
    "tipo": "otra_epoca",
    "pieza": "bloque_bajo",
@@ -1114,17 +1137,9 @@
    "variables": [
     "D"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Bloque bajo: fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado."
-  },
-  {
-   "prioridad": 2.5,
-   "tipo": "otra_epoca",
-   "pieza": "platillo",
-   "eje": "Y",
-   "variables": [
-    "y"
-   ],
-   "texto": "Sala en forma de disco: posición en fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 3,
@@ -1135,6 +1150,8 @@
     "x",
     "W"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Bloque bajo: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -1146,7 +1163,47 @@
     "z",
     "H"
    ],
+   "nivel": 1,
+   "espera_a": null,
    "texto": "Bloque bajo: cota de la base y alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "torre",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Torre: no se sabe posición en fondo ni fondo (solo que posición en fondo no baja de 10.0 m). Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "torre",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Torre: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2.5,
+   "tipo": "otra_epoca",
+   "pieza": "platillo",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Sala en forma de disco: posición en fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 3,
@@ -1157,6 +1214,8 @@
     "x",
     "W"
    ],
+   "nivel": 2,
+   "espera_a": null,
    "texto": "Sala en forma de disco: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -1167,6 +1226,8 @@
    "variables": [
     "D"
    ],
+   "nivel": 2,
+   "espera_a": null,
    "texto": "Sala en forma de disco: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
   },
   {
@@ -1178,6 +1239,8 @@
     "z",
     "H"
    ],
+   "nivel": 2,
+   "espera_a": null,
    "texto": "Sala en forma de disco: cota de la base y alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
@@ -1189,6 +1252,8 @@
     "x",
     "W"
    ],
+   "nivel": 2,
+   "espera_a": null,
    "texto": "Torre: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
   },
   {
@@ -1199,6 +1264,8 @@
    "variables": [
     "zt"
    ],
+   "nivel": 2,
+   "espera_a": null,
    "texto": "Torre: cota superior: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
   }
  ]

@@ -1,21 +1,24 @@
 {
  "formato": 1,
- "nota": "Piezas declaradas leyendo las fuentes (04/12/2026). Sin reglas entre ellas: ninguna está comprobada todavía. Los nombres de las piezas son los mismos que en fuentes.json: un solo vocabulario por proyecto. El fondo se mide desde el plano de la fachada de la calle (convenio). Época del proyecto: el edificio tal como se entregó en 1971.",
+ "nota": "Piezas declaradas leyendo las fuentes (04/12/2026). Sin reglas entre ellas: ninguna está comprobada todavía. Los nombres de las piezas son los mismos que en fuentes.json: un solo vocabulario por proyecto. El fondo se mide desde el plano de la fachada de la calle (convenio). Época del proyecto: el edificio tal como se entregó en 1971. Niveles (05/12/2026): el bloque bajo se toma como volumen fundamental (es el que ata la calle y sobre el que se sitúan los otros dos); la torre y la sala son volúmenes secundarios.",
  "piezas": [
   {
    "id": "bloque_bajo",
    "nombre": "Bloque bajo",
-   "forma": "prisma"
+   "forma": "prisma",
+   "nivel": 1
   },
   {
    "id": "torre",
    "nombre": "Torre",
-   "forma": "prisma"
+   "forma": "prisma",
+   "dentro_de": "bloque_bajo"
   },
   {
    "id": "platillo",
    "nombre": "Sala en forma de disco",
-   "forma": "revolucion"
+   "forma": "revolucion",
+   "dentro_de": "bloque_bajo"
   }
  ],
  "reglas": [],

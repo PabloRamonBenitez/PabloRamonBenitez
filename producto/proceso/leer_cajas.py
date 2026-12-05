@@ -13,7 +13,15 @@ import json, os, sys
 import numpy as np, cv2
 
 
-def leer(caja, gris, ancho=None, modulo_ref=None, px_por_m=10.0, modulo_dudoso=False):
+def modulo_del_plano(gris_plano, caja_px, m_px, aumento=4):
+    """El despiece de una pieza tal como está dibujado en un plano a escala: cada cuánto se repite, en alto. caja_px: [x0, y0, x1, y1]."""
+    from proceso.entre_fotos import ritmo
+    x0, y0, x1, y1 = [int(v) for v in caja_px]; t = cv2.resize(gris_plano[y0:y1, x0:x1], None, fx=aumento, fy=aumento, interpolation=cv2.INTER_CUBIC)
+    r = ritmo(t, aumento / m_px)["en_alto"]; paso = m_px / aumento
+    return None if not r else (r["fino_m"] - paso, r["fino_m"] + paso)
+
+
+def leer(caja, gris, ancho=None, modulo_ref=None, px_por_m=10.0, de_donde=None):
     """ancho: (mín, máx) de la cara de frente, si se usa como escala. modulo_ref: (mín, máx) de la altura de planta, si la escala es esa."""
     from proceso.abatir import ajustar_a_bordes, caras_por_fugas, medir_caja_con_lineas, medir_caja
     from proceso.entre_fotos import cara_de_frente, ritmo
@@ -34,13 +42,13 @@ def leer(caja, gris, ancho=None, modulo_ref=None, px_por_m=10.0, modulo_dudoso=F
                frente_px=np.round(F, 1).tolist(), lado_px=np.round(L, 1).tolist())
     if caja.get("escala") == "planta":
         if not planta or not modulo_ref: return dict(out, error="no se lee el ritmo de plantas en esta foto, o no hay con qué compararlo")
-        if planta.get("ambiguo") or modulo_dudoso: out.update(inestable=True, motivo="el ritmo de plantas admite más de una lectura: la escala que sale de él es una pista, no una medida")
-        paso = 1.0 / px_por_m; fac = [modulo_ref[0] / (planta["cada_m"] + paso), modulo_ref[1] / (planta["cada_m"] - paso)]
-        out.update(escala="módulo de planta leído en otra foto", fondo=dict(valor=k["valor"] * H0 * sum(modulo_ref) / 2 / planta["cada_m"], min=k["min"] * H0 * fac[0], max=k["max"] * H0 * fac[1]),
+        # se compara el ritmo más menudo (el despiece), que es el que no tiene la duda de la planta y su mitad
+        paso = 1.0 / px_por_m; mio = planta["fino_m"]; fac = [modulo_ref[0] / (mio + paso), modulo_ref[1] / (mio - paso)]
+        out.update(escala="despiece de la fachada, leído en " + (de_donde or "otra fuente"), fondo=dict(valor=k["valor"] * H0 * sum(modulo_ref) / 2 / mio, min=k["min"] * H0 * fac[0], max=k["max"] * H0 * fac[1]),
                    fondo_en_plantas=round(k["valor"] * H0 / planta["cada_m"], 2))
     else:
         out.update(escala="ancho de la cara de frente", fondo=M["fondo"], alto_visible=M["alto"], fondo_en_plantas=round(D0 / planta["cada_m"], 2) if planta else None,
-                   planta=dict(ambiguo=planta.get("ambiguo", False), cada_m=planta["cada_m"], min=(planta["cada_m"] - 1 / px_por_m) * w[0] / (sum(w) / 2), max=(planta["cada_m"] + 1 / px_por_m) * w[1] / (sum(w) / 2), plantas_visibles=round(H0 / planta["cada_m"], 1)) if planta else None,
+                   planta=dict(ambiguo=planta.get("ambiguo", False), fino_m=planta["fino_m"], cada_m=planta["cada_m"], min=(planta["cada_m"] - 1 / px_por_m) * w[0] / (sum(w) / 2), max=(planta["cada_m"] + 1 / px_por_m) * w[1] / (sum(w) / 2), plantas_visibles=round(H0 / planta["cada_m"], 1)) if planta else None,
                    vanos=rf["a_lo_ancho"])
     return out
 
@@ -48,19 +56,29 @@ def leer(caja, gris, ancho=None, modulo_ref=None, px_por_m=10.0, modulo_dudoso=F
 def leer_proyecto(carpeta, dir_imagenes):
     lee = lambda n: json.load(open(os.path.join(carpeta, n), encoding="utf-8")); C = lee("cajas.json")["cajas"]; V = {(v["pieza"], v["variable"]): v for v in lee("tablero_estado.json")["variables"]}
     L, M, ref = [], [], {}
+    try: planos = lee("planos.json")["planos"]
+    except FileNotFoundError: planos = []
+    for pl in planos:                                               # un dibujo a escala manda: su despiece vale de referencia para todas las fotos de esa pieza
+        gp = cv2.imread(os.path.join(dir_imagenes, pl.get("imagen", pl["id"] + ".png")), 0); lec = lee(pl["lectura"])
+        if gp is None: continue
+        ys = sorted(n["y"] for n in lec.get("niveles", []) if n.get("estado") == "cuadra")
+        for pieza, (x0, y0, x1, y1) in pl["piezas"].items():
+            y1 = y1 if y1 is not None else next((y for y in ys if y > y0 + 20), None)      # si su pie no se ve en el dibujo, hasta el primer nivel acotado
+            mod = modulo_del_plano(gp, [x0, y0, x1, y1], lec["escala"]["m_px"]) if y1 else None
+            if mod: ref[pieza] = (mod, ("proyecto:" if pl.get("proyecto") else "") + f"plano@{pl['id']}", "el plano «" + pl["id"].replace("_", " ") + "»")
     for c in sorted(C, key=lambda c: c.get("escala") == "planta"):                 # primero las que traen escala propia; las que la toman de otra foto, después
         g = cv2.imread(os.path.join(dir_imagenes, c["foto"]), 0)
         if g is None: L.append(dict(foto=c["foto"], pieza=c["pieza"], error="no está la imagen")); continue
         w = V.get((c["pieza"], "W")); sabe = w and w["min"] is not None and w["estado"] in ("acotada", "cerrada")
         try:
-            if c.get("escala") == "planta": r = leer(c, g, (w["min"], w["max"]) if sabe else None, ref.get(c["pieza"], (None,))[0], modulo_dudoso=ref.get(c["pieza"], (0, 0, False))[2])
+            if c.get("escala") == "planta": r = leer(c, g, (w["min"], w["max"]) if sabe else None, ref.get(c["pieza"], (None,))[0], de_donde=ref.get(c["pieza"], (0, 0, None))[2])
             elif not sabe: r = dict(foto=c["foto"], pieza=c["pieza"], error="el tablero no sabe todavía el ancho de esa cara")
             else: r = leer(c, g, (w["min"], w["max"]))
         except ValueError as e: r = dict(foto=c["foto"], pieza=c["pieza"], error=str(e))
         L.append(r)
         if r.get("error"): continue
         apoyo = sorted(set(w["mecanismos"]) - {"convenio"}) if sabe else []
-        if r.get("planta"): ref.setdefault(c["pieza"], ((r["planta"]["min"], r["planta"]["max"]), f"caja@{c['foto']}", r["planta"]["ambiguo"]))
+        if r.get("planta"): ref.setdefault(c["pieza"], ((r["planta"]["fino_m"] - 0.1, r["planta"]["fino_m"] + 0.1), f"caja@{c['foto']}", "la foto " + c["foto"]))
         if c.get("escala") == "planta": apoyo = sorted(set(apoyo) | {ref[c["pieza"]][1]})
         if r.get("alto_visible") and not c.get("pie_oculto"):       # el alto de lo que se ve de la pieza, del pie que asoma a su coronación
             h = r["alto_visible"]; M.append(dict(id=f"{c['foto']}:{c['pieza']}.H", pieza=c["pieza"], variable="H", min=round(h["min"], 2), max=round(h["max"], 2), valor=round(h["valor"], 2), fuente=c["foto"],

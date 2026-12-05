@@ -2,13 +2,14 @@
 
 | | |
 |---|---|
-| **Versión** | 1.5 — 05/12/2026 (la 1.0 es del 04/12/2026; de la 1.1 a la 1.4, del 05/12) |
+| **Versión** | 1.6 — 05/12/2026 (la 1.0 es del 04/12/2026; de la 1.1 a la 1.5, del 05/12) |
 | **Qué es este documento** | La referencia única del producto: qué es, para quién, cómo funciona, qué exige, qué hay construido y en qué orden se sigue |
-| **Qué cambia en la 1.5** | Primera medida real de un volumen en fotos reales: lector de un volumen visto en esquina (dos y tres puntos de fuga, bordes afinados, fugas por todas las líneas, ritmo de plantas, aviso de lectura no fiable). Apartados 8.1, 11, 13, 14, 15 y 17 |
+| **Qué cambia en la 1.6** | La selección de la fuente para cada dato (fallo señalado por Pablo: no se eligió el alzado acotado que ya se tenía). Apartados 8.1, 14, 15 y 17 |
+| **Qué cambió en la 1.5** | Primera medida real de un volumen en fotos reales: lector de un volumen visto en esquina (dos y tres puntos de fuga, bordes afinados, fugas por todas las líneas, ritmo de plantas, aviso de lectura no fiable). Apartados 8.1, 11, 13, 14, 15 y 17 |
 | **Qué cambió en la 1.4** | De lo grande a lo pequeño (criterio de Pablo del 05/12): niveles en el tablero, peticiones por nivel, orden de los puntos y ritmo de una cara. Apartados 9.2, 11, 14, 15 y 17 |
 | **Qué cambió en la 1.3** | Añade el estudio de «el mismo punto en varias fotos» (idea de Pablo del 05/12): componente, apartado 14, método, requisito F2A y riesgos |
 | **Qué cambió en la 1.2** | Lo construido en la segunda tanda de trabajo (05/12): la pantalla enseña el tablero; lo que las fotos dicen entre piezas entra como relación; el tablero admite límites por un solo lado y una regla de fuerza (lo débil no corrige a lo fuerte); una sola manera de situar cualquier pieza; alturas por sombra y por desplome. Cambian el resumen, el recorrido, los componentes, los apartados 9 a 17 |
-| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 176 pruebas automáticas, las 176 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
+| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 177 pruebas automáticas, las 177 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
 | **Decisiones de Pablo (04/12)** | Este documento es la referencia única · El tercer edificio de desarrollo es el de torre, bloque y sala en forma de disco; los tres reservados no cambian · Los proyectos en la pantalla van en el paso 5 |
 
 ---
@@ -176,7 +177,7 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 | De las fuentes al tablero | Lleva al tablero lo que haya en la carpeta del proyecto | `proceso/al_tablero.py` | Funciona con los tres edificios |
 | **Tablero** | Piezas × ejes, mecanismos, reglas en cascada (igualdades y límites por un lado), minas, épocas, relaciones comprobadas o desmentidas, lo que falta | `proceso/tablero.py` | Capa 1 hecha; capa 2 (celdas) sin empezar |
 | Planos y volumen | Planta, alzado, sección y malla desde el tablero | `proceso/planos_tablero.py` | Funciona; tres formas; sin giros ni cortes elegidos |
-| Siguiente jugada | De lo que falta a una petición: leer una imagen que ya hay, buscar, o decidir | `proceso/jugadas.py` | Genera las peticiones y las junta en frases |
+| Siguiente jugada | De lo que falta a una petición: leer una fuente que ya hay, buscar, o decidir. Para cada dato elige la fuente que lo da antes y mejor: primero un dibujo acotado (solo para los ejes que enseña), después lo de la época del proyecto, después la vista más directa; una fuente solo está «leída» para lo que ya dio; no se pide buscar fuera mientras quede dentro algo sin leer | `proceso/jugadas.py` | Genera las peticiones y las junta en frases. Exige que TODAS las fuentes del proyecto estén en una sola lista: en el tercer edificio no lo estaban |
 | Ciclo | Memoria de lo leído, diario, preguntas | `proceso/ciclo.py` | Versión mínima anterior al tablero; sin unir a él |
 | Formas | Reconoce y construye formas matemáticas | `representador/formas.py` | Funciona; sin unir al registro de formas de los planos |
 | Constructor del volumen (anterior) | Levanta el modelo desde el expediente | `representador/construir.py` | Funciona; descripción de piezas a mano |
@@ -355,7 +356,7 @@ Resumen: **13 hechos, 25 parciales, 6 sin empezar**, de 44. En la versión 1.1 e
 | C3 | Honestidad: lo dudoso se ve como dudoso | Revisión de planos y pantalla | Corregido el 05/12: la planta sin comprobar que se publicó el 04/12 ya no se enseña; la pantalla enseña los planos del tablero con su trazo. Queda: el modelo 3D de la pantalla es el anterior, y lo dice |
 | C4 | Funciona sin tarjeta gráfica y sin entrenar modelos | Entorno actual | Hecho, con dos salvedades: el filtro del buscador usa un modelo ya entrenado, y hay un modelo de fachadas entrenado aparte, hoy parado |
 | C5 | Licencias y privacidad | Fotos fuera del repositorio; sin claves en archivos | Hecho |
-| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 176 pruebas |
+| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 177 pruebas |
 | C7 | Coste conocido | Medir el gasto por edificio | Sin medir |
 
 ---
@@ -461,12 +462,16 @@ de arquitectura: el primer intento, que suponía una cámara normal, dio 12 m de
 | **Fondo de la torre** | **16,9 m (15,4 a 18,5)** | no se sabía | dato nuevo |
 
 La segunda foto, la de época, tiene el pie de la torre tapado y la fachada ancha casi de canto. Su proporción fondo/alto es estable,
-pero su escala tenía que entrar por el ritmo de plantas, y ese ritmo admite dos lecturas (el fondo sale 15,7 u 11,8 m según cuál se
-tome). El lector lo detecta y la entrega como pista, no como medida: **el fondo de la torre se apoya hoy en una sola foto**.
+pero su escala tenía que entrar por el ritmo de la fachada, y leído de otra foto ese ritmo admitía dos lecturas (15,7 u 11,8 m).
+**El fallo era de selección:** el proyecto tenía un alzado acotado que dibuja el despiece de esa fachada, y no se había elegido
+porque estaba en otra lista y figuraba como «ya leído». Tomando de él la referencia (el despiece más menudo, que no tiene la duda de
+la planta y su mitad), la foto de época da **15,0 m (11,3 a 18,6)**, que solapa con la actual. El alzado además confirma la fachada
+puesta de frente: diez vanos, paño ciego a un lado y banda ciega arriba, igual que sale de la foto.
 
 Lo que enseñó: (1) hay que usar todas las líneas de la cara, no ocho esquinas: con las esquinas solas el margen del fondo era de 4,5 a
 77 m; (2) una fachada tiene ritmos dentro de ritmos (el despiece del vidrio dentro de la planta) y elegir mal el periodo cambia la
-escala por 1,5; (3) una lectura que cambia al calcularla de otra forma igual de válida no es una medida, y eso se puede comprobar solo.
+escala por 1,5; (3) una lectura que cambia al calcularla de otra forma igual de válida no es una medida, y eso se puede comprobar solo; (4) antes de
+medir en una foto hay que preguntar qué fuente da ese dato antes y mejor: un dibujo acotado manda.
 
 **El mismo punto en varias fotos (idea de Pablo, 05/12/2026).** Un punto señalado en una foto no es de fiar; lo es cuando se
 reconoce en dos y lo confirma una tercera. Y se encuentran de uno en uno: con dos puntos comunes entre dos fotos se sabe giro, tamaño
@@ -521,7 +526,7 @@ referencias»): el tablero sabe que esa medida hereda el error de las esquinas d
 | Relaciones | Segura, comprobada, compatible, sin comprobar o «no cuadra»; las vistas en las fotos entran con su respaldo | Inventado; segundo edificio (simetría de 9 fuentes) y tercero (una comprobada, una que no cuadra) | Los hechos los escribe quien lee las fotos; «paralelas» no se usa |
 | Épocas | Adoptar, apoyar o anotar un cambio; nunca una mina | Inventado; tercer edificio (3 cambios) | La época de cada fuente se declara a mano |
 | Planos | Cada línea lleva el trazo de la coordenada que la sitúa; lo que falta no se dibuja y se dice | Inventado; tres de desarrollo | Tres formas; sin giros; sección sin corte elegido |
-| Peticiones | Leer una imagen que ya hay (y cómo) o buscar (lado, altura, época, palabras) | Inventado; tres de desarrollo | El buscador no se ha lanzado con ellas |
+| Peticiones y selección de fuente | Leer una fuente que ya hay (y cómo) o buscar (lado, altura, época, palabras). Para cada dato: acotado antes que foto, época del proyecto antes que otra, solo los ejes que la fuente enseña, leída solo para lo que ya dio | Inventado; tres de desarrollo (en el tercero, de 3 «buscar» a 0: todo lo que falta está en fuentes que ya se tienen) | El buscador no se ha lanzado; qué enseña cada fuente lo declara quien la clasifica |
 | Lector de planos | No se fía de lo que lee: escala, cadenas y niveles se comprueban entre sí | Plano inventado; un alzado real (8 cotas, cadena que suma, un nivel mal leído señalado) | Dos convenciones de marca; situar las piezas en el dibujo es manual |
 | Vistas desde arriba | Escala de la proyección del mapa; círculo con pista y aviso de fiabilidad; la huella del mapa no es fuente aparte si coincide con una vista | Imágenes inventadas; tercer edificio (una lectura buena, una mala descartada por su ajuste) | Rectángulos y alturas no se miden solos |
 | Alturas por sombra y desplome | Vectores paralelos y proporcionales a la altura; una referencia basta; dos se comprueban entre sí | Edificio y satélite inventados, con ruido al señalar | Ninguna lectura real; puntos a mano; suelo horizontal |
@@ -567,6 +572,7 @@ no depende de situar cámaras. Estado de cada paso:
 |---|---|---|
 | Los puntos de las fotos se señalan a mano | No hay producto autónomo; el margen depende de quién señala | Paso 7. Primer avance: con 2 a 4 puntos señalados en tres fotos, el sistema encuentra los demás (fotos inventadas). Falta probarlo con fotos reales y que el usuario señale esos pocos en la pantalla |
 | El sistema se ajusta a tres edificios | No serviría para otros | Regla R2 y prueba a ciegas |
+| Las fuentes del proyecto en listas separadas | La selección no ve lo que no está en su lista: se midió en una foto lo que un alzado acotado ya daba | Corregido en el tercer edificio (una sola lista); falta que la pantalla y el buscador escriban siempre en esa lista |
 | Los niveles y las piezas se declaran a mano | El orden de trabajo depende de quien los declara | Entran con la declaración de piezas; que el sistema divida el edificio solo sigue sin existir (recorrido, paso 4) |
 | Una pieza con la forma equivocada | El modelo cuadra con números y no se parece | El registro de formas tiene tres; unirlo al catálogo de formas |
 | Suponer que una cara es rectangular o que una foto no está recortada | Medidas falsas sin aviso | El recorte ya se detecta con verticales señaladas; la rectangularidad no se comprueba |
@@ -579,7 +585,7 @@ no depende de situar cámaras. Estado de cada paso:
 1. ¿De qué época es el alzado «propuesta» del tercer edificio?
 2. ¿Quién señala los puntos en las fotos: el usuario en la pantalla, o se intenta que los encuentre el sistema?
 3. ¿Se lanza el buscador con las peticiones del tablero? Consume cuota de pago.
-4. La torre del tercer edificio: hace falta una segunda foto buena desde otra esquina (para confirmar el fondo) y una vista desde arriba o de costado (para saber dónde está en fondo). ¿Las busco, con el coste que tiene?
+4. La torre del tercer edificio: su fondo ya lo dan dos fotos. Dónde está en fondo se puede leer en la foto aérea de época que ya se tiene (no hace falta buscar); está por hacer.
 5. En el tercer edificio, ¿la sala en forma de disco apoya sobre el bloque o está encajada 3 m en él? Las fotos dicen lo primero; el alzado, lo segundo.
 
 ---

@@ -208,7 +208,8 @@ def _periodo(senal, px_por_m, minimo_m=0.6, claridad_min=0.45):
     if ac[k] < claridad_min: return None
     entero = lambda q: abs(q - round(q)) < 0.08 and round(q) >= 1
     rivales = [t for t in picos if t != k and not entero(t / k) and not entero(k / t) and notas[t] >= 0.85 * notas[k]]      # otro periodo, que no es múltiplo ni divisor, casi igual de bueno
-    return dict(ambiguo=bool(rivales), cada_m=round(k / px_por_m, 4 if px_por_m > 50 else 2), veces=int(round(n / k)), claridad=round(float(ac[k]), 2))
+    fino = min(t for t in picos if ac[t] >= 0.6 * ac[k])           # el ritmo más menudo que se repite con claridad (el despiece): no tiene la duda de «¿es la planta o su mitad?»
+    return dict(fino_m=round(fino / px_por_m, 4 if px_por_m > 50 else 2), ambiguo=bool(rivales), cada_m=round(k / px_por_m, 4 if px_por_m > 50 else 2), veces=int(round(n / k)), claridad=round(float(ac[k]), 2))
 
 
 def ritmo(cara, px_por_m=10.0, minimo_m=0.6):

@@ -47,7 +47,8 @@
      ]
     }
    ],
-   "nota": "desde la calle, en escorzo"
+   "nota": "desde la calle, en escorzo",
+   "epoca": "hoy"
   },
   {
    "id": "inst1",
@@ -61,7 +62,8 @@
     "torre"
    ],
    "hechos": [],
-   "nota": "torre detrás de una valla; el platillo asoma"
+   "nota": "torre detrás de una valla; el platillo asoma",
+   "epoca": "hoy"
   },
   {
    "id": "inst2",
@@ -99,7 +101,8 @@
      "que": "el platillo es redondo en planta (cuerpo de revolución)"
     }
    ],
-   "nota": "de frente desde la calle"
+   "nota": "de frente desde la calle",
+   "epoca": "hoy"
   },
   {
    "id": "inst3",
@@ -120,7 +123,8 @@
      "que": "el platillo es redondo en planta (cuerpo de revolución)"
     }
    ],
-   "nota": "dron casi desde arriba: la cubierta del platillo con nervios radiales"
+   "nota": "dron casi desde arriba: la cubierta del platillo con nervios radiales",
+   "epoca": "hoy"
   },
   {
    "id": "inst4",
@@ -170,7 +174,8 @@
      ]
     }
    ],
-   "nota": "desde lejos y alto"
+   "nota": "desde lejos y alto",
+   "epoca": "hoy"
   },
   {
    "id": "inst5",
@@ -202,7 +207,8 @@
      ]
     }
    ],
-   "nota": "torre sobre el bloque bajo"
+   "nota": "torre sobre el bloque bajo",
+   "epoca": "hoy"
   },
   {
    "id": "inst6",
@@ -214,7 +220,8 @@
    "vista": "interior",
    "partes": [],
    "hechos": [],
-   "nota": "concierto de música de color de Yuryev (1966): no es el edificio"
+   "nota": "concierto de música de color de Yuryev (1966): no es el edificio",
+   "epoca": "1971"
   },
   {
    "id": "inst7",
@@ -264,7 +271,8 @@
      ]
     }
    ],
-   "nota": "maqueta de proyecto"
+   "nota": "maqueta de proyecto",
+   "epoca": "1971"
   },
   {
    "id": "inst8",
@@ -276,7 +284,8 @@
    "vista": "maqueta",
    "partes": [],
    "hechos": [],
-   "nota": "maqueta de otro proyecto de Yuryev (Palacio de Cultura)"
+   "nota": "maqueta de otro proyecto de Yuryev (Palacio de Cultura)",
+   "epoca": "1971"
   },
   {
    "id": "inst9",
@@ -288,7 +297,8 @@
    "vista": "maqueta",
    "partes": [],
    "hechos": [],
-   "nota": "maqueta de otro conjunto"
+   "nota": "maqueta de otro conjunto",
+   "epoca": "1971"
   },
   {
    "id": "inst10",
@@ -322,7 +332,99 @@
      "eje": "Y"
     }
    ],
-   "nota": "foto de época desde la calle"
+   "nota": "foto de época desde la calle",
+   "epoca": "1971"
+  },
+  {
+   "fuente": "hypeandhyper.com",
+   "url": "https://hypeandhyper.com/soc-mod-part-2-the-institute-of-information-kyiv/",
+   "año": null,
+   "es_el_edificio": "si",
+   "id": "alzado_principal",
+   "autor": "proyecto (alzado principal acotado)",
+   "vista": "dibujo",
+   "acotado": true,
+   "ejes": [
+    "X",
+    "Z"
+   ],
+   "epoca": "1971",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    }
+   ],
+   "nota": "alzado principal a escala 1:450, con cotas y niveles; enseña el despiece de la fachada de la torre"
+  },
+  {
+   "fuente": "hypeandhyper.com",
+   "url": "https://hypeandhyper.com/soc-mod-part-2-the-institute-of-information-kyiv/",
+   "año": null,
+   "es_el_edificio": "si",
+   "id": "aerea_epoca",
+   "autor": "archivo (foto aérea de época)",
+   "vista": "aerea_oblicua",
+   "epoca": "1971",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "sobresale",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ],
+     "eje": "Y"
+    },
+    {
+     "tipo": "relacion",
+     "rel": "detras_de",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
+    }
+   ],
+   "nota": "conjunto entero desde arriba; reproducida en espejo (el rótulo de la cubierta se lee al revés) y ampliada con poca nitidez"
+  },
+  {
+   "fuente": "hypeandhyper.com",
+   "url": "https://hypeandhyper.com/soc-mod-part-2-the-institute-of-information-kyiv/",
+   "año": null,
+   "es_el_edificio": "si",
+   "id": "color_trasera",
+   "autor": "foto actual en color",
+   "vista": "suelo",
+   "epoca": "hoy",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [],
+   "nota": "desde el aparcamiento de atrás"
   }
  ]
 }

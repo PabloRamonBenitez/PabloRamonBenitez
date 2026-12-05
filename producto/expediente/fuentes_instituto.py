@@ -28,7 +28,15 @@ L = [  # (id, autor, es_el_edificio, vista, partes, hechos, nota)
     ("inst10", ARCH, "si", "suelo", PARTES, [SOBRE, VUELA], "foto de época desde la calle"),
 ]
 
+# Lo que aportó Pablo el 04/12/2026 (del artículo de hypeandhyper.com). Estaban fuera de esta lista y por eso la selección no las veía.
+PROPIAS = [dict(id="alzado_principal", autor="proyecto (alzado principal acotado)", vista="dibujo", acotado=True, ejes=["X", "Z"], epoca="1971", partes=PARTES, hechos=[SOBRE],
+                nota="alzado principal a escala 1:450, con cotas y niveles; enseña el despiece de la fachada de la torre"),
+           dict(id="aerea_epoca", autor="archivo (foto aérea de época)", vista="aerea_oblicua", epoca="1971", partes=PARTES, hechos=[SOBRE, VUELA, DETRAS],
+                nota="conjunto entero desde arriba; reproducida en espejo (el rótulo de la cubierta se lee al revés) y ampliada con poca nitidez"),
+           dict(id="color_trasera", autor="foto actual en color", vista="suelo", epoca="hoy", partes=PARTES, hechos=[], nota="desde el aparcamiento de atrás")]
+
 if __name__ == "__main__":
-    ims = [dict(id=i, autor=a, fuente=URL, url=URL, año=None, es_el_edificio=es, vista=v, partes=p, hechos=h, nota=n) for i, a, es, v, p, h, n in L]
+    ims = [dict(id=i, autor=a, fuente=URL, url=URL, año=None, es_el_edificio=es, vista=v, partes=p, hechos=h, nota=n, epoca="1971" if a == ARCH else "hoy") for i, a, es, v, p, h, n in L]
+    ims += [dict(dict(fuente="hypeandhyper.com", url="https://hypeandhyper.com/soc-mod-part-2-the-institute-of-information-kyiv/", año=None, es_el_edificio="si"), **x) for x in PROPIAS]
     json.dump(dict(formato=1, partes=PARTES, lector="lectura visual de Claude, 04/12/2026", imagenes=ims), open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(SALIDA, len(ims))

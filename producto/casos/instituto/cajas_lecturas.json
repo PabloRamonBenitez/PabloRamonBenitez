@@ -70,12 +70,14 @@
    "fondo_en_plantas": 4.03,
    "planta": {
     "ambiguo": true,
+    "fino_m": 1.4,
     "cada_m": 4.2,
     "min": 4.0737150041702455,
     "max": 4.32756719074828,
     "plantas_visibles": 13.4
    },
    "vanos": {
+    "fino_m": 3.3,
     "ambiguo": false,
     "cada_m": 3.3,
     "veces": 12,
@@ -87,7 +89,7 @@
    "pieza": "torre",
    "epoca": "1971",
    "tipo": "tres puntos de fuga",
-   "inestable": true,
+   "inestable": false,
    "fondo_por_alto": [
     0.484,
     0.516
@@ -137,12 +139,11 @@
      60.7
     ]
    ],
-   "motivo": "el ritmo de plantas admite más de una lectura: la escala que sale de él es una pista, no una medida",
-   "escala": "módulo de planta leído en otra foto",
+   "escala": "despiece de la fachada, leído en el plano «alzado principal»",
    "fondo": {
-    "valor": 11.765066991944607,
-    "min": 9.499375250455532,
-    "max": 13.320620151983405
+    "valor": 15.01917690194069,
+    "min": 11.25723497965096,
+    "max": 18.60384089789029
    },
    "fondo_en_plantas": 2.8
   }
@@ -185,19 +186,18 @@
    "id": "inst10.jpg:torre.D",
    "pieza": "torre",
    "variable": "D",
-   "min": 9.5,
-   "max": 13.32,
-   "valor": 11.77,
+   "min": 11.26,
+   "max": 18.6,
+   "valor": 15.02,
    "fuente": "inst10.jpg",
    "metodo": "caja_en_esquina",
    "lector": "leer_cajas",
    "mecanismo": "caja@inst10.jpg",
    "apoyada_en": [
-    "caja@inst5.jpg",
     "proyecto:plano@alzado_principal"
    ],
    "epoca": "1971",
-   "supuesto": true
+   "supuesto": false
   }
  ]
 }

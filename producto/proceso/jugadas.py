@@ -56,7 +56,7 @@ def _ve(im, pieza):
 
 def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
     """Una petición por hueco (pieza y eje), de más a menos urgente. `fuentes`: el contenido de fuentes.json del proyecto, si existe."""
-    nombre = {p["id"]: p.get("nombre", p["id"]) for p in tablero["piezas"]}; usadas = {m.get("fuente") for m in tablero.get("medidas", [])}
+    nombre = {p["id"]: p.get("nombre", p["id"]) for p in tablero["piezas"]}; leido = {(m.get("fuente"), m["pieza"], m["variable"]) for m in tablero.get("medidas", [])}
     formas = {p["id"]: p.get("forma") for p in tablero["piezas"]}; refs = caras_listas(estado, tablero["piezas"]); ims = [im for im in (fuentes or {}).get("imagenes", []) if im.get("es_el_edificio") == "si"]; out = []
     for j in estado["jugadas"]:
         if j["tipo"] == "mina":
@@ -65,12 +65,18 @@ def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
         if j["tipo"] == "relacion":
             out.append(dict(tipo="resolver", texto=j["texto"], accion="comprobar las medidas de las dos piezas o la lectura de las fotos: una de las dos cosas no es cierta")); continue
         eje, pieza = j["eje"], j["pieza"]; V = VISTAS[eje]
-        if j["tipo"] == "otra_epoca":                               # lo que hay es de otra época: hace falta una fuente de la del proyecto (fotos antiguas, planos, archivo)
+        # Qué fuente da ESTE dato antes y mejor. Una fuente no está «ya leída» por haber dado otra cosa: solo si ya dio todo lo que aquí falta.
+        # Un dibujo solo sirve para los ejes que enseña. Orden: primero lo acotado (da el número escrito), después lo de la época del
+        # proyecto, después el tipo de vista más directo para ese eje, y a igualdad, la que enseña más piezas a la vez (trae su marco).
+        ejes_de = lambda im: im.get("ejes") or None; sirve = lambda im: ejes_de(im) is None or all(e in ejes_de(im) for e in ([eje] if eje != "XY" else ["X", "Y"]))
+        ya = [im for im in ims if im.get("vista") in V["vistas"] and _ve(im, pieza) and sirve(im) and not all((im["id"], pieza, k) in leido for k in j["variables"])]
+        epoca = estado.get("epoca_del_proyecto")
+        ya.sort(key=lambda im: (0 if im.get("acotado") else 1, 0 if epoca and str(im.get("epoca")) == str(epoca) else 1, V["vistas"].index(im["vista"]) if eje in ("X", "Y", "XY") else 0, -len(im.get("partes", []))))
+        if j["tipo"] == "otra_epoca": ya = [im for im in ya if epoca and str(im.get("epoca")) == str(epoca)]       # antes de buscar fuera: ¿hay ya una fuente de la época del proyecto sin leer?
+        if j["tipo"] == "otra_epoca" and not ya:                               # lo que hay es de otra época: hace falta una fuente de la del proyecto (fotos antiguas, planos, archivo)
             out.append(dict(tipo="buscar", pieza=pieza, eje=eje, estado="otra_epoca", falta=j["variables"], lado=V["lado"], texto=j["texto"],
                             para_el_buscador=dict(epoca=estado.get("epoca_del_proyecto"), debe_verse=nombre[pieza], lado=V["lado"], consultas=[f'"{n}" {estado.get("epoca_del_proyecto") or ""}'.strip() for n in list(nombres)[:2]])))
             continue
-        ya = [im for im in ims if im.get("vista") in V["vistas"] and _ve(im, pieza) and im["id"] not in usadas]
-        if eje in ("X", "Y", "XY"): ya.sort(key=lambda im: V["vistas"].index(im["vista"]))                     # para la planta, antes lo visto desde arriba
         # solo vale abatir una cara de otra pieza si esta pieza está en ese mismo plano (o, al menos, no se sabe que no lo esté)
         from .abatir import mismo_plano
         cand = [(r, mismo_plano(estado["variables"], r["pieza"], r["cara"], pieza, formas)[0]) for r in refs if r["pieza"] != pieza and r["cara"] in CARA_PARA[eje]]
@@ -78,7 +84,8 @@ def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
         niv = j.get("nivel", 1); p = dict(tipo="leer" if ya else "buscar", pieza=pieza, eje=eje, estado=j["tipo"], falta=j["variables"], lado=V["lado"], nivel=niv)
         if ya:
             im = ya[0]; por_planta = im["vista"] == "cenital"
-            if por_planta: como, frase = "midiendo sobre ella con su escala", "Se puede medir sobre ella con su escala."
+            if im.get("acotado"): como, frase = "leyendo sus cotas y midiendo a escala sobre el dibujo", "Es un dibujo acotado: se lee directamente, con sus cotas y su escala."
+            elif por_planta: como, frase = "midiendo sobre ella con su escala", "Se puede medir sobre ella con su escala."
             elif apoyo:
                 como = f"abatiendo {CARA_DICHA[apoyo[0]['cara']]} de {apoyo[0]['nombre']}, que ya se conoce, y señalando en la foto los bordes de {nombre[pieza]}"; frase = "Se puede sacar " + como + "."
             elif dudoso:
@@ -87,7 +94,7 @@ def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
             elif descartado:
                 como, frase = "ninguna cara conocida está en su plano", f"No se puede abatir sobre {descartado[0]['nombre']}: {nombre[pieza]} no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
             else: como, frase = "solo proporciones", "Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
-            p.update(fuente=im["id"], vista=im["vista"], otras=[x["id"] for x in ya[1:4]], como=como,
+            p.update(fuente=im["id"], vista="dibujo acotado" if im.get("acotado") else im["vista"], otras=[x["id"] for x in ya[1:4]], como=como,
                      texto=f"{nombre[pieza]} ({' y '.join(NOMBRE.get(k, k) for k in j['variables'])}): ya hay una imagen sin leer que lo enseña ({im['vista'].replace('_', ' ')}). {frase}")
         else:
             banda = V["bandas"][0] if niv <= 2 else "street"; pal = [w for i in idiomas for w in (PALABRAS_NIVEL.get(niv, {}).get(i) or PALABRAS[banda].get(i, [])[:2])]
@@ -112,7 +119,7 @@ def agrupar(P, nombres_de_pieza):
         if "piezas" not in g: out.append(g); continue
         lista = "; ".join(f"{nombres_de_pieza.get(pz, pz)} ({', '.join(dict.fromkeys(NOMBRE.get(v, v) for v in vs))})" for pz, vs in g["piezas"].items()); p = g["p"]
         if p["tipo"] == "leer":
-            cola = {"midiendo sobre ella con su escala": "Se puede medir sobre ella con su escala.", "solo proporciones": "Todavía no hay ninguna cara conocida con la que abatir: por ahora solo daría proporciones."}.get(p["como"], "Se puede sacar " + p["como"] + ".")
+            cola = {"midiendo sobre ella con su escala": "Se puede medir sobre ella con su escala.", "leyendo sus cotas y midiendo a escala sobre el dibujo": "Es un dibujo acotado: se lee directamente, con sus cotas y su escala.", "solo proporciones": "Todavía no hay ninguna cara conocida con la que abatir: por ahora solo daría proporciones."}.get(p["como"], "Se puede sacar " + p["como"] + ".")
             out.append(dict(tipo="leer", texto=f"Ya hay imágenes sin leer ({p['vista'].replace('_', ' ')}) que enseñan: {lista}. {cola}"))
         else:
             motivo = {"niebla": "no se sabe nada", "supuesta": "solo hay un supuesto", "acotada": "solo lo dice una fuente", "otra_epoca": "solo se conoce por fuentes de otra época"}.get(p.get("estado"), "falta")

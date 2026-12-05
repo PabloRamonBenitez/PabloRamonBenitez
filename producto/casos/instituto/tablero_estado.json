@@ -324,20 +324,21 @@
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
+    "caja@inst10.jpg",
     "caja@inst5.jpg"
    ],
    "fuentes": [
+    "inst10.jpg",
     "inst5.jpg"
    ],
    "medidas": [
-    "inst5.jpg:torre.D"
-   ],
-   "discordantes": [
+    "inst5.jpg:torre.D",
     "inst10.jpg:torre.D"
    ],
+   "discordantes": [],
    "deducida_de": [],
    "por_relacion_sin_comprobar": false,
-   "de_otra_epoca": true
+   "de_otra_epoca": false
   },
   {
    "pieza": "torre",
@@ -847,8 +848,8 @@
   {
    "texto": "Platillo apoya sobre bloque bajo",
    "respaldo": {
-    "fuentes": 2,
-    "fotos": 5
+    "fuentes": 4,
+    "fotos": 7
    },
    "estado": "desmentida",
    "comprobada_en": [],
@@ -861,8 +862,8 @@
   {
    "texto": "Platillo sobresale de bloque bajo por los dos lados en fondo",
    "respaldo": {
-    "fuentes": 2,
-    "fotos": 5
+    "fuentes": 3,
+    "fotos": 6
    },
    "estado": "comprobada",
    "comprobada_en": [
@@ -876,8 +877,8 @@
   {
    "texto": "Torre está detrás de bloque bajo",
    "respaldo": {
-    "fuentes": 2,
-    "fotos": 4
+    "fuentes": 3,
+    "fotos": 5
    },
    "estado": "sin_comprobar",
    "comprobada_en": [],
@@ -1142,7 +1143,7 @@
   {
    "prioridad": 0.5,
    "tipo": "relacion",
-   "texto": "No cuadra: «Platillo apoya sobre bloque bajo» (lo dicen 2 fuentes), pero la base de una es la cota superior de la otra: las medidas dan una diferencia de -3.32 a -3.01 m"
+   "texto": "No cuadra: «Platillo apoya sobre bloque bajo» (lo dicen 4 fuentes), pero la base de una es la cota superior de la otra: las medidas dan una diferencia de -3.32 a -3.01 m"
   },
   {
    "prioridad": 2.5,
@@ -1210,18 +1211,6 @@
    "prioridad": 2.5,
    "tipo": "otra_epoca",
    "pieza": "torre",
-   "eje": "Y",
-   "variables": [
-    "D"
-   ],
-   "nivel": 2,
-   "espera_a": null,
-   "texto": "Torre: fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado."
-  },
-  {
-   "prioridad": 2.5,
-   "tipo": "otra_epoca",
-   "pieza": "torre",
    "eje": "Z",
    "variables": [
     "z",
@@ -1281,6 +1270,18 @@
    "nivel": 2,
    "espera_a": null,
    "texto": "Torre: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "torre",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Torre: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
   }
  ]
 }

@@ -67,3 +67,20 @@ def test_las_peticiones_iguales_se_juntan_en_una_frase():
     F = dict(imagenes=[_im("f2", "cenital", ["torre", "anexo"])]); P = _pet(T, F); G = agrupar(P, {p["id"]: p["nombre"] for p in T["piezas"]})
     assert len(G) < len(P)
     una = next(g for g in G if g["tipo"] == "leer" and "Torre" in g["texto"] and "Anexo" in g["texto"]); assert "escala" in una["texto"] and not any(c in una["texto"] for c in "_{}[]")
+
+
+# ---------- elegir la fuente que da el dato antes y mejor ----------
+def test_se_elige_primero_el_dibujo_acotado_y_solo_para_los_ejes_que_ensena():
+    from proceso.tablero import resolver
+    from proceso.jugadas import peticiones
+    P = [dict(id="nave", nombre="Nave", forma="prisma")]
+    F = dict(imagenes=[dict(id="foto_calle", es_el_edificio="si", vista="suelo", partes=["nave"], epoca="hoy"),
+                       dict(id="aerea", es_el_edificio="si", vista="aerea_oblicua", partes=["nave"], epoca="1960"),
+                       dict(id="alzado", es_el_edificio="si", vista="dibujo", acotado=True, ejes=["X", "Z"], partes=["nave"], epoca="1960")])
+    T = dict(piezas=P, medidas=[], reglas=[], epoca="1960"); J = {p["eje"]: p for p in peticiones(T, resolver(T).informe(), F)}
+    assert J["Z"]["fuente"] == "alzado" and J["X"]["fuente"] == "alzado" and "dibujo acotado" in J["Z"]["texto"]      # lo que tiene el número escrito, antes que cualquier foto
+    assert J["Y"]["fuente"] == "aerea"                                                                               # un alzado no enseña el fondo: no se ofrece para eso
+    # que el alzado ya haya dado el ancho no lo retira para el alto: una fuente solo está leída para lo que ya dio
+    T["medidas"] = [dict(id="a", pieza="nave", variable="W", valor=30, margen=0.02, fuente="alzado", metodo="cota_escrita", mecanismo="proyecto:plano@alzado"),
+                    dict(id="b", pieza="nave", variable="x", valor=0, margen=0.02, fuente="alzado", metodo="cota_escrita", mecanismo="proyecto:plano@alzado")]
+    J = {p["eje"]: p for p in peticiones(T, resolver(T).informe(), F)}; assert J["Z"]["fuente"] == "alzado" and J["X"]["fuente"] != "alzado"

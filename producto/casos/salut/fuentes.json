@@ -20,16 +20,19 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "columna",
-    "barril",
-    "tambor",
     "banda",
-    "visera",
-    "remate"
+    "barril",
+    "base",
+    "columna",
+    "cuello",
+    "remate",
+    "tambor",
+    "visera"
    ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "frente"
   },
   {
    "id": "F01",
@@ -38,15 +41,21 @@
    "url": null,
    "año": null,
    "es_el_edificio": "si",
-   "vista": "suelo",
+   "vista": "aerea_oblicua",
    "partes": [
+    "banda",
     "barril",
+    "base",
+    "columna",
+    "cuello",
+    "remate",
     "tambor",
-    "remate"
+    "visera"
    ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "frente"
   },
   {
    "id": "F02",
@@ -57,14 +66,19 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "barril",
-    "tambor",
     "banda",
+    "barril",
+    "base",
+    "columna",
+    "cuello",
+    "remate",
+    "tambor",
     "visera"
    ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "frente"
   },
   {
    "id": "satélite",
@@ -86,16 +100,18 @@
    "url": null,
    "año": null,
    "es_el_edificio": "si",
-   "vista": "suelo",
+   "vista": "aerea_oblicua",
    "partes": [
-    "tambor",
     "banda",
-    "visera",
-    "remate"
+    "barril",
+    "remate",
+    "tambor",
+    "visera"
    ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "esquina"
   },
   {
    "id": "dron",
@@ -121,11 +137,15 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "columna"
+    "barril",
+    "base",
+    "columna",
+    "cuello"
    ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "frente"
   },
   {
    "id": "F14",
@@ -135,10 +155,20 @@
    "año": null,
    "es_el_edificio": "si",
    "vista": "suelo",
-   "partes": [],
+   "partes": [
+    "banda",
+    "barril",
+    "base",
+    "columna",
+    "cuello",
+    "remate",
+    "tambor",
+    "visera"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "frente"
   },
   {
    "id": "F70",
@@ -148,10 +178,20 @@
    "año": null,
    "es_el_edificio": "si",
    "vista": "suelo",
-   "partes": [],
+   "partes": [
+    "banda",
+    "barril",
+    "base",
+    "columna",
+    "cuello",
+    "remate",
+    "tambor",
+    "visera"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "frente"
   },
   {
    "id": "foto de frente",
@@ -173,11 +213,16 @@
    "url": null,
    "año": null,
    "es_el_edificio": "si",
-   "vista": "suelo",
-   "partes": [],
+   "vista": "aerea_oblicua",
+   "partes": [
+    "barril",
+    "base",
+    "cuello"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "costado"
   },
   {
    "id": "F73",
@@ -187,10 +232,19 @@
    "año": null,
    "es_el_edificio": "si",
    "vista": "suelo",
-   "partes": [],
+   "partes": [
+    "banda",
+    "barril",
+    "base",
+    "cuello",
+    "remate",
+    "tambor",
+    "visera"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "costado"
   },
   {
    "id": "F47",
@@ -199,11 +253,16 @@
    "url": null,
    "año": null,
    "es_el_edificio": "si",
-   "vista": "suelo",
-   "partes": [],
+   "vista": "aerea_oblicua",
+   "partes": [
+    "barril",
+    "base",
+    "cuello"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "frente"
   },
   {
    "id": "satélite A–D + A–E",
@@ -291,10 +350,19 @@
    "año": null,
    "es_el_edificio": "si",
    "vista": "suelo",
-   "partes": [],
+   "partes": [
+    "banda",
+    "barril",
+    "base",
+    "columna",
+    "cuello",
+    "tambor",
+    "visera"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "frente"
   },
   {
    "id": "sección AA del usuario",
@@ -317,10 +385,18 @@
    "año": null,
    "es_el_edificio": "si",
    "vista": "maqueta",
-   "partes": [],
+   "partes": [
+    "banda",
+    "barril",
+    "base",
+    "cuello",
+    "remate",
+    "tambor",
+    "visera"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026"
   },
   {
    "id": "usuario + fotos 25/11",
@@ -382,10 +458,16 @@
    "año": null,
    "es_el_edificio": "si",
    "vista": "suelo",
-   "partes": [],
+   "partes": [
+    "barril",
+    "base",
+    "columna",
+    "cuello"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "costado"
   },
   {
    "id": "usuario 28/11",
@@ -433,11 +515,21 @@
    "url": null,
    "año": null,
    "es_el_edificio": "si",
-   "vista": "suelo",
-   "partes": [],
+   "vista": "aerea_oblicua",
+   "partes": [
+    "banda",
+    "barril",
+    "base",
+    "columna",
+    "cuello",
+    "remate",
+    "tambor",
+    "visera"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "frente"
   },
   {
    "id": "F19",
@@ -590,10 +682,19 @@
    "año": null,
    "es_el_edificio": "si",
    "vista": "suelo",
-   "partes": [],
+   "partes": [
+    "banda",
+    "barril",
+    "base",
+    "columna",
+    "cuello",
+    "tambor",
+    "visera"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por un modelo, 05/12/2026",
+   "lado": "frente"
   },
   {
    "id": "F58",

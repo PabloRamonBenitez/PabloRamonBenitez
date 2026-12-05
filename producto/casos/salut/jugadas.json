@@ -1,8 +1,8 @@
 {
  "formato": 1,
  "resumen": {
-  "leer": 28,
-  "buscar": 12,
+  "leer": 40,
+  "buscar": 0,
   "resolver": 0
  },
  "caras_para_abatir": [
@@ -39,7 +39,7 @@
  ],
  "peticiones": [
   {
-   "tipo": "buscar",
+   "tipo": "leer",
    "pieza": "cuello",
    "eje": "X",
    "estado": "supuesta",
@@ -48,22 +48,20 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de frente",
-    "debe_verse": "Cuello",
-    "encuadre": "con el edificio entero, de lejos o desde arriba",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Cuello (posición a lo ancho): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Cuello."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Cuello (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Cuello no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
-   "tipo": "buscar",
+   "tipo": "leer",
    "pieza": "cuello",
    "eje": "Y",
    "estado": "supuesta",
@@ -72,19 +70,17 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de costado",
-    "debe_verse": "Cuello",
-    "encuadre": "con el edificio entero, de lejos o desde arriba",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Cuello (posición en fondo): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Cuello."
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F72",
+    "F01",
+    "F23"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Cuello (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Cuello no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -101,7 +97,9 @@
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
-    "F15"
+    "F02",
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Columna (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Columna no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -116,12 +114,14 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F72»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
+   "fuente": "F72",
    "vista": "suelo",
    "otras": [
-    "F15"
+    "F01",
+    "F23",
+    "F09"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Columna (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Columna no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -142,7 +142,9 @@
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
-    "F15"
+    "F02",
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Columna (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Columna no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -163,7 +165,8 @@
    "vista": "suelo",
    "otras": [
     "F02",
-    "Alamy"
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Banda acristalada (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -178,12 +181,13 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
+   "fuente": "F73",
    "vista": "suelo",
    "otras": [
-    "F02",
+    "F01",
+    "F23",
     "Alamy"
    ],
    "como": "ninguna cara conocida está en su plano",
@@ -206,13 +210,14 @@
    "vista": "suelo",
    "otras": [
     "F02",
-    "Alamy"
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Banda acristalada (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
-   "tipo": "buscar",
+   "tipo": "leer",
    "pieza": "base",
    "eje": "X",
    "estado": "supuesta",
@@ -221,22 +226,20 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de frente",
-    "debe_verse": "Base (planta baja y alas)",
-    "encuadre": "con el edificio entero, de lejos o desde arriba",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Base (planta baja y alas) (ancho): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Base (planta baja y alas)."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "como": "solo proporciones",
+   "texto": "Base (planta baja y alas) (ancho): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
-   "tipo": "buscar",
+   "tipo": "leer",
    "pieza": "base",
    "eje": "Y",
    "estado": "supuesta",
@@ -245,22 +248,20 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de costado",
-    "debe_verse": "Base (planta baja y alas)",
-    "encuadre": "con el edificio entero, de lejos o desde arriba",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Base (planta baja y alas) (fondo): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Base (planta baja y alas)."
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F72",
+    "F01",
+    "F23"
+   ],
+   "como": "solo proporciones",
+   "texto": "Base (planta baja y alas) (fondo): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
-   "tipo": "buscar",
+   "tipo": "leer",
    "pieza": "base",
    "eje": "Z",
    "estado": "supuesta",
@@ -270,19 +271,17 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
-   "para_el_buscador": {
-    "altura_de_camara": "street",
-    "lado": "de frente o de costado",
-    "debe_verse": "Base (planta baja y alas)",
-    "encuadre": "con el edificio entero, de lejos o desde arriba",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" fachada",
-     "\"Hotel Salut (Салют)\" lateral",
-     "\"Hotel Salut (Салют)\" facade",
-     "\"Hotel Salut (Салют)\" side view"
-    ]
-   },
-   "texto": "Base (planta baja y alas) (cota de la base y alto): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista de frente o de costado, con el edificio entero, de lejos o desde arriba, donde se vea Base (planta baja y alas)."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "como": "solo proporciones",
+   "texto": "Base (planta baja y alas) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -299,8 +298,9 @@
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
-    "Alamy",
-    "F01"
+    "F02",
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Remate (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -315,13 +315,14 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
+   "fuente": "F73",
    "vista": "suelo",
    "otras": [
-    "Alamy",
-    "F01"
+    "F01",
+    "F23",
+    "Alamy"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Remate (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -342,8 +343,9 @@
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
-    "Alamy",
-    "F01"
+    "F02",
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Remate (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -364,8 +366,8 @@
    "vista": "suelo",
    "otras": [
     "F02",
-    "Alamy",
-    "F01"
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Tambor (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -380,14 +382,14 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
+   "fuente": "F73",
    "vista": "suelo",
    "otras": [
-    "F02",
-    "Alamy",
-    "F01"
+    "F01",
+    "F23",
+    "Alamy"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Tambor (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -409,8 +411,8 @@
    "vista": "suelo",
    "otras": [
     "F02",
-    "Alamy",
-    "F01"
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Tambor (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -431,8 +433,8 @@
    "vista": "suelo",
    "otras": [
     "F02",
-    "Alamy",
-    "dron"
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Visera (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Visera no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -447,14 +449,14 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
+   "fuente": "F73",
    "vista": "suelo",
    "otras": [
-    "F02",
-    "Alamy",
-    "dron"
+    "F01",
+    "F23",
+    "Alamy"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Visera (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Visera no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -476,8 +478,8 @@
    "vista": "suelo",
    "otras": [
     "F02",
-    "Alamy",
-    "dron"
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Visera (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Visera no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -499,13 +501,14 @@
    "vista": "suelo",
    "otras": [
     "F02",
-    "F01"
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Barril (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
-   "tipo": "buscar",
+   "tipo": "leer",
    "pieza": "barril",
    "eje": "XY",
    "estado": "supuesta",
@@ -514,19 +517,17 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "desde arriba",
-    "debe_verse": "Barril",
-    "encuadre": "con el edificio entero, de lejos o desde arriba",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Barril (radio): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Barril."
+   "porque": "vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F01",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "F23",
+    "Alamy",
+    "F78"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Barril (radio): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -539,13 +540,14 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
+   "fuente": "F73",
    "vista": "suelo",
    "otras": [
-    "F02",
-    "F01"
+    "F72",
+    "F01",
+    "F23"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Barril (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -566,13 +568,14 @@
    "vista": "suelo",
    "otras": [
     "F02",
-    "F01"
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Barril (alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Barril no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
-   "tipo": "buscar",
+   "tipo": "leer",
    "pieza": "cuello",
    "eje": "X",
    "estado": "acotada",
@@ -581,22 +584,20 @@
    ],
    "lado": "de frente",
    "nivel": 1,
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de frente",
-    "debe_verse": "Cuello",
-    "encuadre": "con el edificio entero, de lejos o desde arriba",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Cuello (ancho): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Cuello."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Cuello (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Cuello no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
-   "tipo": "buscar",
+   "tipo": "leer",
    "pieza": "cuello",
    "eje": "Y",
    "estado": "acotada",
@@ -605,22 +606,20 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "de costado",
-    "debe_verse": "Cuello",
-    "encuadre": "con el edificio entero, de lejos o desde arriba",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Cuello (fondo): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Cuello."
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F72",
+    "F01",
+    "F23"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Cuello (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Cuello no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
-   "tipo": "buscar",
+   "tipo": "leer",
    "pieza": "cuello",
    "eje": "Z",
    "estado": "acotada",
@@ -629,19 +628,17 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
-   "para_el_buscador": {
-    "altura_de_camara": "street",
-    "lado": "de frente o de costado",
-    "debe_verse": "Cuello",
-    "encuadre": "con el edificio entero, de lejos o desde arriba",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" fachada",
-     "\"Hotel Salut (Салют)\" lateral",
-     "\"Hotel Salut (Салют)\" facade",
-     "\"Hotel Salut (Салют)\" side view"
-    ]
-   },
-   "texto": "Cuello (alto): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista de frente o de costado, con el edificio entero, de lejos o desde arriba, donde se vea Cuello."
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Cuello (alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Cuello no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -658,7 +655,9 @@
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
-    "F15"
+    "F02",
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Columna (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Columna no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -673,12 +672,14 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F72»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
+   "fuente": "F72",
    "vista": "suelo",
    "otras": [
-    "F15"
+    "F01",
+    "F23",
+    "F09"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Columna (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Columna no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -699,13 +700,14 @@
    "vista": "suelo",
    "otras": [
     "F02",
-    "Alamy"
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Banda acristalada (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
-   "tipo": "buscar",
+   "tipo": "leer",
    "pieza": "banda",
    "eje": "XY",
    "estado": "acotada",
@@ -714,19 +716,16 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "desde arriba",
-    "debe_verse": "Banda acristalada",
-    "encuadre": "con el edificio entero, de lejos o desde arriba",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Banda acristalada (radio): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Banda acristalada."
+   "porque": "vista aérea en escorzo «F01»: enseña esa pieza en planta, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F01",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "F23",
+    "F76"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Banda acristalada (radio): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Base (planta baja y alas): Banda acristalada no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -738,12 +737,13 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
+   "fuente": "F73",
    "vista": "suelo",
    "otras": [
-    "F02",
+    "F01",
+    "F23",
     "Alamy"
    ],
    "como": "ninguna cara conocida está en su plano",
@@ -764,8 +764,9 @@
    "fuente": "F09",
    "vista": "suelo",
    "otras": [
-    "Alamy",
-    "F01"
+    "F02",
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Remate (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -780,13 +781,14 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
+   "fuente": "F73",
    "vista": "suelo",
    "otras": [
-    "Alamy",
-    "F01"
+    "F01",
+    "F23",
+    "Alamy"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Remate (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Remate no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -807,14 +809,14 @@
    "vista": "suelo",
    "otras": [
     "F02",
-    "Alamy",
-    "F01"
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Tambor (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
-   "tipo": "buscar",
+   "tipo": "leer",
    "pieza": "tambor",
    "eje": "XY",
    "estado": "acotada",
@@ -823,19 +825,16 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "desde arriba",
-    "debe_verse": "Tambor",
-    "encuadre": "con el edificio entero, de lejos o desde arriba",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Tambor (radio): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Tambor."
+   "porque": "vista aérea en escorzo «F23»: enseña esa pieza en planta, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F23",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "Alamy",
+    "F76"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Tambor (radio): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -847,14 +846,14 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
+   "fuente": "F73",
    "vista": "suelo",
    "otras": [
-    "F02",
-    "Alamy",
-    "F01"
+    "F01",
+    "F23",
+    "Alamy"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Tambor (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Tambor no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -875,14 +874,14 @@
    "vista": "suelo",
    "otras": [
     "F02",
-    "Alamy",
-    "dron"
+    "F14",
+    "F70"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Visera (ancho): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Visera no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
-   "tipo": "buscar",
+   "tipo": "leer",
    "pieza": "visera",
    "eje": "XY",
    "estado": "acotada",
@@ -891,19 +890,15 @@
    ],
    "lado": "desde arriba",
    "nivel": 1,
-   "para_el_buscador": {
-    "altura_de_camara": "top_down",
-    "lado": "desde arriba",
-    "debe_verse": "Visera",
-    "encuadre": "con el edificio entero, de lejos o desde arriba",
-    "consultas": [
-     "\"Hotel Salut (Салют)\" vista aérea",
-     "\"Hotel Salut (Салют)\" satélite",
-     "\"Hotel Salut (Салют)\" aerial view",
-     "\"Hotel Salut (Салют)\" satellite"
-    ]
-   },
-   "texto": "Visera (radio): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Visera."
+   "porque": "vista aérea en escorzo «F23»: enseña esa pieza en planta, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "fuente": "F23",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "F76"
+   ],
+   "como": "ninguna cara conocida está en su plano",
+   "texto": "Visera (radio): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Base (planta baja y alas): Visera no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -915,14 +910,14 @@
    ],
    "lado": "de costado",
    "nivel": 1,
-   "porque": "foto desde el suelo «F09»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "fuente": "F09",
+   "fuente": "F73",
    "vista": "suelo",
    "otras": [
-    "F02",
-    "Alamy",
-    "dron"
+    "F01",
+    "F23",
+    "Alamy"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Visera (fondo): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Base (planta baja y alas): Visera no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."

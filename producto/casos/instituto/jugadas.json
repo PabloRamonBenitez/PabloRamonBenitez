@@ -426,10 +426,10 @@
     "debe_verse": "Banda entre plantas",
     "encuadre": "con la fachada entera",
     "consultas": [
-     "fachada",
-     "lateral",
-     "facade",
-     "side view"
+     "\"Instituto de Información (Kyiv)\" fachada",
+     "\"Instituto de Información (Kyiv)\" lateral",
+     "\"Instituto de Información (Kyiv)\" facade",
+     "\"Instituto de Información (Kyiv)\" side view"
     ]
    },
    "texto": "Banda entre plantas (cota de la base y alto): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista de frente o de costado, con la fachada entera, donde se vea Banda entre plantas."

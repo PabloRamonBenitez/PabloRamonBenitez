@@ -130,6 +130,8 @@ def _herramienta(c, hueco, im, firme_solo):
 def _independiente(c, hueco, h):
     """¿Lo que mediría la herramienta h sería independiente de lo que ya se sabe de ese hueco? Solo importa cuando ya hay una fuente."""
     if hueco["estado"] not in ("acotada", "otra_epoca"): return True
+    if h["herramienta"] == "leer_alzado":                               # el lector toma la escala solo de las fuentes que no dan ya el dato (proceso/alzado.py)
+        return bool(c.ya_lo_dan(hueco["pieza"], [h.get("escala_de")]) - c.ya_lo_dan(hueco["pieza"], hueco["falta"]))
     if h["herramienta"] == "leer_cajas": de, usa = hueco["pieza"], (h.get("escala_de"),)               # toma la escala de una medida de la propia pieza
     else: de, usa = h.get("referencia"), {"abatir": CARAS_VARS.get(h.get("cara"), ()), "situar": ("x", "W", "y", "D", "z", "zt"), "medir_anillos": ("radio", "z", "zt")}.get(h["herramienta"], ())
     return not (de and usa and c.ya_lo_dan(de, [k for k in usa if k]) & c.ya_lo_dan(hueco["pieza"], hueco["falta"]))
@@ -150,6 +152,15 @@ def _herramientas(c, hueco, im, firme_solo):
     if p.get("forma") in ("prisma", "caja") and not en_una_cara and eje in ("Y", "Z") and im.get("vista") in ("suelo", "aerea_oblicua") and c.ok(i, "W") and set(vs) & {"D", "H"}:
         como = "señalando en la foto sus dos caras en esquina (ya se sabe su ancho, que da la escala)"            # de una caja en esquina salen su fondo y su alto, con la escala de su ancho
         yield dict(herramienta="leer_cajas", escala_de="W", como=como, frase="Se puede sacar " + como + ".")
+    if im.get("vista") in ("suelo", "aerea_oblicua", "obra") and im.get("lado") in ("frente", "detras", "costado") and not en_una_cara:
+        mide = {"H", "razon_trasera"} | ({"zt"} if c.ok(i, "z") else set())        # lo que da un alzado: alturas desde el pie (y con un lateral, cuánto baja hacia atrás)
+        girada = i in c.girada; vars_ = (p.get("variables") or {})
+        orden = ("largo", "D", "radio") if im.get("lado") == "costado" else ("semiancho", "W", "radio")
+        escala = next((k for k in orden if c.ok(i, k) and not (girada and k in ("W", "D")) and (k in ("W", "D") or k in vars_)), None)
+        if set(vs) & mide and escala:
+            dicho = "su diámetro" if escala == "radio" or (escala == "W" and p.get("forma") in REDONDAS) else {"semiancho": "su ancho de lado a lado"}.get(escala, NOMBRE.get(escala, escala))
+            como = f"leyendo la foto como un alzado: señalar sus dos pies ({dicho}, que la planta ya da, hace de escala) y lo más alto"
+            yield dict(herramienta="leer_alzado", escala_de=escala, vista_de=im.get("lado"), como=como, frase="Se puede sacar " + como + ".")
     if p.get("forma") in REDONDAS and set(vs) & {"radio", "W", "D", "z", "zt", "H"}:
         for ref in [q for q, pq in c.piezas.items() if q != i and pq.get("forma") in REDONDAS and "radio" in (pq.get("variables") or {}) and c.ok(q, "radio") and c.ve(im, q)]:
             como = f"por su contorno, tomando {c.nombre[ref]} como referencia (hay que señalar el contorno de las dos)"
@@ -193,9 +204,11 @@ def _sin_herramienta(c, hueco, im):
         return ("solo proporciones", "Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situarla: por ahora solo daría proporciones.",
                 "para situarla en una foto hace falta antes una pieza en forma de caja con posición y medidas conocidas, y no hay ninguna todavía")
     if p.get("forma") in REDONDAS and c.ok(i, "radio") and set(vs) & {"z", "zt", "H"}:
-        return ("solo proporciones", "Su radio ya se sabe, pero medir alturas en una foto solo está hecho para cajas o sobre una cara ya conocida.", "medir alturas en una foto solo está hecho para cajas o sobre una cara ya conocida")
+        return ("solo proporciones", "Su radio ya se sabe, pero en esta foto no se pueden medir sus alturas: hace falta una foto de frente o de lado para leerla como alzado (con su ancho de escala), o una caja o una cara ya conocidas.",
+                "en esa foto no se pueden medir sus alturas: hace falta una de frente o de lado para leerla como alzado, o una caja o una cara ya conocidas")
     if p.get("forma") not in ("prisma", "caja"):
-        return ("solo proporciones", "Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones.", "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas")
+        return ("solo proporciones", "Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones.",
+                "es una pieza redonda o de otra forma: medirla en una foto pide leerla como alzado (una foto de frente o de lado y una medida suya en planta) o una caja")
     return ("solo proporciones", "Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones.", "no se sabe ninguna medida suya de la que partir (ni ancho ni alto)")
 
 
@@ -281,11 +294,13 @@ def por_pieza(decisiones, contexto):
                 pasos.append(dict(info, herramienta=h, fuente=f, referencia=toca["referencia"], cara=toca["cara"], mide=mide, en_el_plano=toca.get("en_el_plano"), estado=toca["estado"], variables=toca["falta"], texto=texto)); continue
             texto = {"leer_plano": f"{nom}: leer {que} en el dibujo «{f}».", "vista_arriba": f"{nom}: medir {que} en la vista desde arriba «{f}».",
                      "leer_cajas": f"{nom}: medir {que} en la foto «{f}», señalando sus dos caras.",
+                     "leer_alzado": f"{nom}: medir {' y '.join(NOMBRE.get(k, k) for k in toca['falta'] if k in ('H', 'razon_trasera', 'zt')) or que} leyendo la foto «{f}» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto).",
                      "medir_anillos": f"{nom}: medir su radio y sus cotas por su contorno en «{f}», tomando {ref} como referencia (hay que señalar el contorno de las dos).",
                      "situar": f"{nom}: situarla respecto a {ref} en la foto «{f}».",
                      "objeto_de_escala": f"{nom}: medir {que} en la foto «{f}» con {objetos_dichos(toca.get('objetos', []))} que sale{'n' if len(toca.get('objetos', [])) > 1 else ''} a su lado (hay que señalar sus extremos y los de {nom})."}[h]
             texto += por_que.get(toca["estado"], "")
-            pasos.append(dict(info, herramienta=h, fuente=f, referencia=toca.get("referencia"), estado=toca["estado"], variables=toca["falta"], objetos=toca.get("objetos"), texto=texto)); continue
+            pasos.append(dict(info, herramienta=h, fuente=f, referencia=toca.get("referencia"), estado=toca["estado"], variables=toca["falta"], objetos=toca.get("objetos"),
+                              escala_de=toca.get("escala_de"), vista_de=toca.get("vista_de"), texto=texto)); continue
         d = vivas[0]; que = " y ".join(NOMBRE.get(k, k) for k in d["falta"])
         if d["tipo"] == "buscar": pasos.append(dict(info, falta="una fuente que enseñe esa pieza", estado=d["estado"], variables=d["falta"], google_earth=True, texto=f"{nom}: falta saber {que} y ninguna fuente lo enseña: hay que buscarla (va en las peticiones al buscador), o medirlo en Google Earth.")); continue
         causa = d.get("causa") or "no hay herramienta para medirla ahí"; independiente = "no sería una segunda fuente independiente" in causa

@@ -8,15 +8,15 @@ import json, os, sys
 
 
 CON_LECTOR = {"tablero_base.json", "representacion.json", "cotas.json", "lecturas.json", "evidencias.json", "planos.json", "textos.json", "vistas_arriba.json", "vistas_arriba_lecturas.json",
-              "abatimientos.json", "cajas.json", "cajas_lecturas.json", "situaciones.json", "situar_lecturas.json", "anillos.json", "anillos_lecturas.json", "fuentes.json", "seleccion.json", "edificio.json",
+              "abatimientos.json", "cajas.json", "cajas_lecturas.json", "situaciones.json", "situar_lecturas.json", "anillos.json", "anillos_lecturas.json", "alzados.json", "alzados_lecturas.json", "fuentes.json", "seleccion.json", "edificio.json",
               "tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "forma.json", "forma_lecturas.json", "diario.json",
               "clasificacion.json", "no_se_puede.json", "lecturas_proceso.json", "objetos.json", "google_earth.json"}                 # lecturas_proceso.json lo lee el expediente antiguo (expediente/formato.py) al construir el tablero
 RESPONDE_EN = {"situar": "situaciones.json", "abatir": "abatimientos.json", "leer_cajas": "cajas.json", "medir_anillos": "anillos.json",     # dónde deja el agente lo que
                "leer_plano": "planos.json", "vista_arriba": "vistas_arriba.json", "clasificar": "clasificacion.json",                       # señala o contesta, por herramienta
-               "objeto_de_escala": "objetos.json", "medir_en_google_earth": "google_earth.json"}
+               "objeto_de_escala": "objetos.json", "medir_en_google_earth": "google_earth.json", "leer_alzado": "alzados.json"}
 ESQUINAS = "abajo a la izquierda, abajo a la derecha, arriba a la derecha, arriba a la izquierda"
 SALIDAS = {"tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "diario.json", "cajas_lecturas.json", "situar_lecturas.json",
-           "anillos_lecturas.json", "forma_lecturas.json"}                # lo que escribe el propio comando: no cuenta como algo que llega
+           "anillos_lecturas.json", "alzados_lecturas.json", "forma_lecturas.json"}                # lo que escribe el propio comando: no cuenta como algo que llega
 
 
 def huellas(carpeta):
@@ -262,6 +262,20 @@ def encargos(carpeta, T, E, F):
         elif h == "medir_anillos":
             e.update(marcar=[f"de {nref} (la referencia) y de {nom}: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"],
                      respuesta=dict(foto=f, tamano="[ancho, alto] de la foto en píxeles", conjunto=f"[{{pieza: {ref} o {i}, borde: arriba | abajo, marcas: {{izq: [x, y], der: [x, y], cerca?: [x, y]}}}}]"))
+        elif h == "leer_alzado":
+            from proceso.tablero import NOMBRE as NV
+            k = q.get("escala_de"); fac = 2 if k in ("semiancho", "radio") else 1
+            redonda = forma.get(i) in ("cilindro", "revolucion")
+            dicho = "su diámetro" if k == "radio" or (k == "W" and redonda) else {"semiancho": "su ancho de lado a lado"}.get(k, NV.get(k, k))
+            lateral = q.get("vista_de") == "costado"
+            e.update(marcar=[f"los dos pies de {nom}, sobre su línea de suelo: los extremos de {dicho}, que la planta ya da y hace de escala",
+                             f"lo más alto de {nom} en ese mismo plano" + (", su frente y su fondo por separado (para ver cuánto baja hacia atrás)" if lateral else " (la cima del arco, si es un arco)")
+                             + (": al ser redonda, los pies y lo alto se toman en sus bordes izquierdo y derecho, no en el centro" if redonda else ""),
+                             "si se ven, dos verticales (marcos, juntas, aristas) y dos horizontales (la línea del suelo, un dintel): sirven para comprobar que la foto está de frente",
+                             "todo lo señalado tiene que estar en el mismo plano que la escala; lo que esté más cerca o más lejos sale a otra escala"],
+                     respuesta=dict(foto=f, pieza=i, vista="frente | costado | detras", tamano="[ancho, alto] de la foto en píxeles", escala=dict(variable=k, factor=fac),
+                                    base="[[x, y], [x, y]]", puntos="[{variable: H, punto: [x, y]}" + (", {variable: H_trasera, punto: [x, y]}]" if lateral else "]"),
+                                    simetrica="true si es un arco simétrico", verticales="[[x0, y0, x1, y1], …]", horizontales="[[x0, y0, x1, y1], …]"))
         elif h == "leer_plano":
             e.update(marcar=[f"en el dibujo, el rectángulo que ocupa {nom}: sus bordes izquierdo, de arriba, derecho y de abajo, en píxeles del dibujo (el que no se vea, vacío)"],
                      respuesta=dict(plano=f, piezas={i: "[izquierda, arriba, derecha, abajo]"}))
@@ -333,7 +347,7 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=N
     levanta la forma (lo caro); con la nube, se mide. Haya o no carpeta de trabajo, lo medido se contrasta en cada vuelta con el tablero."""
     unificar_fuentes(carpeta); clasificada = aplicar_clasificacion(carpeta); no_se_puede = aplicar_no_se_puede(carpeta)
     antes_de_empezar = dict(estado=_lee(carpeta, "tablero_estado.json"), tablero=_lee(carpeta, "tablero.json"), forma=_lee(carpeta, "forma_lecturas.json"))
-    from proceso import al_tablero, leer_cajas, situar, jugadas, planos_tablero, revolucion, levantar_forma
+    from proceso import al_tablero, leer_cajas, situar, jugadas, planos_tablero, revolucion, levantar_forma, alzado
     from proceso.tablero import resolver
     if forma_trabajo:
         if videos or (os.path.isdir(os.path.join(forma_trabajo, "img")) and not os.path.exists(os.path.join(forma_trabajo, "forma_nube.npz"))): levantar_forma.levantar(carpeta, forma_trabajo, videos)
@@ -349,6 +363,7 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=N
         if dir_imagenes and lee("cajas.json"): leer_cajas.leer_proyecto(carpeta, dir_imagenes)
         situar.leer_proyecto(carpeta, dir_imagenes)
         revolucion.leer_proyecto(carpeta)
+        alzado.leer_proyecto(carpeta)                               # fotos leídas como alzados, con la escala de una medida de la planta
         levantar_forma.al_dia(carpeta)                              # lo medido en la forma, contrastado con el tablero de esta vuelta
     P = planos_tablero.dibujables(T, E); escribe("planos_tablero.json", P)
     escribe("encargos.json", dict(formato=1, encargos=encargos(carpeta, T, E, lee("fuentes.json"))))

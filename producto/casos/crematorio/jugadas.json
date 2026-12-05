@@ -42,7 +42,7 @@
    ],
    "herramienta": null,
    "como": "solo proporciones",
-   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
+   "causa": "es una pieza redonda o de otra forma: medirla en una foto pide leerla como alzado (una foto de frente o de lado y una medida suya en planta) o una caja",
    "texto": "Sala norte (cota de la base y cota superior): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
@@ -80,7 +80,7 @@
    ],
    "herramienta": null,
    "como": "solo proporciones",
-   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
+   "causa": "es una pieza redonda o de otra forma: medirla en una foto pide leerla como alzado (una foto de frente o de lado y una medida suya en planta) o una caja",
    "texto": "Sala sur (cota de la base y cota superior): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
@@ -94,14 +94,14 @@
    "lado": "de frente o de costado",
    "nivel": 1,
    "tipo": "leer",
-   "fuente": "baa2d4c03a060c",
+   "fuente": "33f8f281859b4e",
    "vista": "suelo",
    "otras": [
+    "baa2d4c03a060c",
     "f8291ed7eff833",
-    "33f8f281859b4e",
     "F33f8f2"
    ],
-   "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «33f8f281859b4e»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "ortofoto",
@@ -112,10 +112,11 @@
      "motivo": "vista desde arriba «ortofoto_bing» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "herramienta": null,
-   "como": "solo proporciones",
-   "causa": "medir alturas en una foto solo está hecho para cajas o sobre una cara ya conocida",
-   "texto": "Plataforma de las salas (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Su radio ya se sabe, pero medir alturas en una foto solo está hecho para cajas o sobre una cara ya conocida."
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "detras",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Plataforma de las salas (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
   },
   {
    "pieza": "plaza",
@@ -128,14 +129,14 @@
    "lado": "de frente o de costado",
    "nivel": 1,
    "tipo": "leer",
-   "fuente": "sm_mpk1",
-   "vista": "maqueta",
+   "fuente": "a37b6c82662557",
+   "vista": "aerea_oblicua",
    "otras": [
+    "sm_mpk1",
     "15ddceeb9607b6",
-    "a37b6c82662557",
     "1909899375c199"
    ],
-   "porque": "maqueta «sm_mpk1»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "porque": "vista aérea en escorzo «a37b6c82662557»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "ortofoto",
@@ -146,10 +147,11 @@
      "motivo": "vista desde arriba «ortofoto_bing» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "herramienta": null,
-   "como": "ya se intentó",
-   "causa": "ya se intentó en esa foto: no se puede según quien la miró, es la maqueta del parque entero: las salas y la plaza salen diminutas (unas decenas de píxeles) y sus bordes no se distinguen con la precisión que hace falta para medir por el contorno",
-   "texto": "Plaza (podio) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (maqueta). Ya se intentó en esta foto: según quien la miró, es la maqueta del parque entero: las salas y la plaza salen diminutas (unas decenas de píxeles) y sus bordes no se distinguen con la precisión que hace falta para medir por el contorno."
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Plaza (podio) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
   },
   {
    "pieza": "sala_norte",
@@ -200,14 +202,14 @@
    "lado": "de frente o de costado",
    "nivel": 1,
    "tipo": "leer",
-   "fuente": "baa2d4c03a060c",
+   "fuente": "33f8f281859b4e",
    "vista": "suelo",
    "otras": [
+    "baa2d4c03a060c",
     "f8291ed7eff833",
-    "73b279f9032817",
-    "cb08ef61211d84"
+    "73b279f9032817"
    ],
-   "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «33f8f281859b4e»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "6a14ea2611fdd6",
@@ -222,10 +224,11 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "herramienta": null,
-   "como": "solo proporciones",
-   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
-   "texto": "Sala norte (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+   "herramienta": "leer_alzado",
+   "escala_de": "semiancho",
+   "vista_de": "detras",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su ancho de lado a lado, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Sala norte (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su ancho de lado a lado, que la planta ya da, hace de escala) y lo más alto."
   },
   {
    "pieza": "sala_sur",
@@ -275,14 +278,14 @@
    "lado": "de frente o de costado",
    "nivel": 1,
    "tipo": "leer",
-   "fuente": "baa2d4c03a060c",
+   "fuente": "33f8f281859b4e",
    "vista": "suelo",
    "otras": [
+    "baa2d4c03a060c",
     "f8291ed7eff833",
-    "73b279f9032817",
-    "cb08ef61211d84"
+    "73b279f9032817"
    ],
-   "porque": "foto desde el suelo «baa2d4c03a060c»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "porque": "foto desde el suelo «33f8f281859b4e»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "6a14ea2611fdd6",
@@ -297,10 +300,11 @@
      "motivo": "foto de interior «459280d5c7385e» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "herramienta": null,
-   "como": "solo proporciones",
-   "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
-   "texto": "Sala sur (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+   "herramienta": "leer_alzado",
+   "escala_de": "semiancho",
+   "vista_de": "detras",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su ancho de lado a lado, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Sala sur (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su ancho de lado a lado, que la planta ya da, hace de escala) y lo más alto."
   },
   {
    "pieza": "plataforma",

@@ -14,6 +14,7 @@ Qué sabe leer hoy de la carpeta:
     dato hasta que las medidas de los dos lados las comprueban; y si las medidas las desmienten, se dice.
   - `situar_lecturas.json` (dónde está una pieza respecto a otra, por recta y plano en una foto: proceso/situar.py).
   - `cajas_lecturas.json` (lo que `proceso/leer_cajas.py` mide en fotos reales de un volumen visto en esquina: su fondo).
+  - `alzados_lecturas.json` (lo que `proceso/alzado.py` lee en fotos de frente o de lado, como alzados, con la escala de la planta).
   - `forma_lecturas.json` (lo que la forma levantada con un vídeo dice de una variable, ya contrastado con el propio tablero y
     apoyado en la medida que le dio la escala: proceso/levantar_forma.py).
   - `tablero_base.json` (piezas y reglas declaradas, cuando no hay representación).
@@ -44,6 +45,8 @@ def rechazadas(carpeta):
     base = lambda f: os.path.splitext(str(f))[0]; out = []
     for l in (_lee(carpeta, "cajas_lecturas.json") or {}).get("lecturas", []):
         if l.get("error"): out.append(dict(fuente=base(l.get("foto")), piezas=[l.get("pieza")], herramienta="leer_cajas", motivo=l["error"]))
+    for l in (_lee(carpeta, "alzados_lecturas.json") or {}).get("lecturas", []):
+        if l.get("aceptado") is False: out.append(dict(fuente=base(l.get("foto")), piezas=str(l.get("pieza")).split("|"), herramienta="leer_alzado", motivo=l.get("motivo")))
     for archivo, lecturas, clave, herramienta in (("anillos.json", "anillos_lecturas.json", "lecturas", "medir_anillos"), ("situaciones.json", "situar_lecturas.json", "situaciones", "situar")):
         marcadas = {}                                                # qué piezas se señalaron en cada foto
         for a in (_lee(carpeta, archivo) or {}).get(clave, []):
@@ -323,6 +326,7 @@ def construir(carpeta):
     medidas += desde_google_earth(_lee(carpeta, "google_earth.json"))   # lo medido con la regla de Google Earth: una fuente que existe siempre
     medidas += (_lee(carpeta, "situar_lecturas.json") or {}).get("medidas", [])      # piezas situadas respecto a otra en una foto (proceso/situar.py)
     medidas += (_lee(carpeta, "anillos_lecturas.json") or {}).get("medidas", [])     # radios y cotas de cuerpos redondos, por su contorno (proceso/revolucion.py)
+    medidas += (_lee(carpeta, "alzados_lecturas.json") or {}).get("medidas", [])     # altos leídos en fotos de frente o de lado, con la escala de la planta (proceso/alzado.py)
     medidas += (_lee(carpeta, "cajas_lecturas.json") or {}).get("medidas", [])      # volúmenes medidos en esquina en fotos reales (proceso/leer_cajas.py)
     medidas += (_lee(carpeta, "forma_lecturas.json") or {}).get("medidas", [])      # lo que la forma levantada con un vídeo dice de una variable (proceso/levantar_forma.py)
     medidas = [m for m in medidas if m["pieza"] in piezas]

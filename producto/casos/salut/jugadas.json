@@ -171,10 +171,11 @@
    ],
    "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "cuello",
-   "como": "por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Columna (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Columna (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
   },
   {
    "pieza": "remate",
@@ -244,10 +245,11 @@
    ],
    "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Remate (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Remate (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
   },
   {
    "pieza": "tambor",
@@ -317,10 +319,11 @@
    ],
    "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Tambor (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Tambor (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
   },
   {
    "pieza": "banda",
@@ -390,10 +393,11 @@
    ],
    "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Banda acristalada (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Banda acristalada (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
   },
   {
    "pieza": "base",
@@ -536,10 +540,11 @@
    ],
    "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Visera (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Visera (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
   },
   {
    "pieza": "barril",
@@ -656,10 +661,11 @@
    ],
    "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "visera",
-   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Cuello (alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Cuello (alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
   },
   {
    "pieza": "columna",

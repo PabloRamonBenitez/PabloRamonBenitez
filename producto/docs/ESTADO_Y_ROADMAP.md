@@ -157,6 +157,15 @@ una toma con un 5 % de error de tamaño y otra sin enlace). **Falta probarlo con
 por separado y los enlaces entre tomas. También en el repositorio: `fotogrametria.tomas` corta un vídeo en tomas (en un clip real da
 los mismos cortes que el auditor sacó a mano).
 
+**Sexta actualización del 05/12: el crecimiento por pasos, con el vídeo real.** Casando todas las fotos con todas, la reconstrucción
+junta 83 fotos de 8 tomas en un solo trozo. `forma.crecer` sobre él: 4 tomas no dan superficie solas (vuelos de frente y un giro);
+el núcleo (la toma lateral larga) pasa la comprobación contra el tablero (31 × 27 m con el alto de las salas; cabe entre los 27 m que
+separan las salas y los 76 m de la plaza); una segunda toma entra (solapa el 100 %, coincide el 97 %) y el conjunto sigue cuadrando
+(31 × 28 m); **las dos tomas a plomo se apartan: su superficie solo coincide un 40 % con la ya levantada.** Es decir, la reconstrucción
+«de golpe» las había colocado mal y las habría fundido en silencio; el método por pasos lo detecta y dice cuál y por qué. Pendiente:
+recolocar las tomas apartadas contra el núcleo (no contra todo), dar pareja a las tomas de frente con fotos del núcleo, y una segunda
+medida del tablero para la escala.
+
 **Los nueve pasos del usuario, hoy:** 1 nombre: sí, a mano · 2 el agente busca: a medias, igual que el 04/12 · 3 aceptas y añades: se sube, no
 hay aceptar/rechazar · 4 dividir en piezas: lo escribe quien prepara el caso, no sale solo · 5 medir y dibujar planos: **sí desde el tablero** ·
 6 volumen: de piezas simples sí; fiel, no · 7 comparar modelo y fotos: sin cambios · 8 corregir solo: la pasada recalcula todo; no avisa ·

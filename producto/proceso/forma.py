@@ -300,7 +300,8 @@ def coincide(nuevos, nucleo, holgura=0.004, colores_nuevos=None, colores_nucleo=
 def crecer(tomas, levanta, enlaza, comprueba=None, solape_min=0.05, acuerdo_min=0.6, dibujo_min=0.5):
     """El edificio se levanta POR PASOS, y cada paso se comprueba antes de dar el siguiente:
       1. cada toma se levanta sola (levanta(toma) -> (puntos, colores, centros, resumen), en las medidas propias de esa toma);
-      2. la que más superficie da es el núcleo; se comprueba (comprueba(puntos) -> (vale, nota), p. ej. contra medidas del tablero);
+      2. la que más superficie da es el núcleo; se comprueba (comprueba(puntos, tomas que están dentro) -> (vale, nota), p. ej. contra
+         medidas del tablero, y solo con las cámaras de las tomas que ya han entrado);
       3. las demás se intentan de una en una: enlaza(toma, núcleo) da el paso a las medidas del núcleo ({"s","R","t","fiable"});
          la toma solo entra si el paso es fiable, si su superficie COINCIDE con la ya levantada donde se solapan, y si el
          conjunto sigue pasando la comprobación. Si no, se aparta con su motivo;
@@ -316,7 +317,7 @@ def crecer(tomas, levanta, enlaza, comprueba=None, solape_min=0.05, acuerdo_min=
     if not L: return dict(puntos=np.zeros((0, 3)), colores=np.zeros((0, 3), np.uint8), centros=np.zeros((0, 3)), dentro=[], apartadas=apartadas, diario=diario)
     orden = sorted(L, key=lambda n: -len(L[n][1])); n0 = orden[0]; t0, P, C, O = L[n0]; dentro = [n0]; tomas_dentro = [t0]
     if comprueba:
-        vale, nota = comprueba(P); diario.append(f"núcleo {n0}: {nota}")
+        vale, nota = comprueba(P, tomas_dentro); diario.append(f"núcleo {n0}: {nota}")
         if not vale: return dict(puntos=P, colores=C, centros=O, dentro=[], apartadas=dict(apartadas, **{n: "el núcleo no pasó la comprobación" for n in orden}), diario=diario)
     else: diario.append(f"núcleo {n0} (sin comprobación contra medidas)")
     pend = orden[1:]; avance = True
@@ -331,9 +332,9 @@ def crecer(tomas, levanta, enlaza, comprueba=None, solape_min=0.05, acuerdo_min=
             if c["dibujo"] is not None and c["dibujo"] < dibujo_min: apartadas[n] = f"colocada y pegada a la superficie, pero el dibujo no coincide (solo el {100 * c['dibujo']:.0f} %): está desplazada, o la luz cambió mucho entre tomas"; continue
             P2 = np.vstack([P, Q])
             if comprueba:
-                vale, nota = comprueba(P2)
+                vale, nota = comprueba(P2, tomas_dentro + [dict(t, paso=e)])
                 if not vale: apartadas[n] = f"coincide, pero con ella el conjunto deja de cuadrar: {nota}"; continue
             P, C, O = P2, np.vstack([C, Cn]), np.vstack([O, e["s"] * On @ np.asarray(e["R"]).T + e["t"]]); dentro.append(n); tomas_dentro.append(dict(t, paso=e)); pend.remove(n); apartadas.pop(n, None); avance = True
-            diario.append(f"{n}: entra (solapa el {100 * c['solape']:.0f} %, coincide el {100 * c['acuerdo']:.0f} %); el edificio tiene ya {len(P)} puntos")
+            diario.append(f"{n}: entra (solapa el {100 * c['solape']:.0f} %, coincide el {100 * c['acuerdo']:.0f} %); el edificio tiene ya {len(P)} puntos" + (f"; {nota}" if comprueba else ""))
     for n in pend: diario.append(f"{n}: apartada: {apartadas[n]}")
     return dict(puntos=P, colores=C, centros=O, dentro=dentro, apartadas=apartadas, diario=diario)

@@ -176,12 +176,12 @@ def test_crecer_por_pasos():
     mala = _toma("mal colocada", 30, k=1.7); mala["al_mundo"] = dict(mala["al_mundo"], s=mala["al_mundo"]["s"] * 1.05)      # su enlace está mal: un 5 % de tamaño
     suelta = _toma("sin enlace", 60); suelta["al_mundo"] = dict(fiable=False)
     levanta = lambda t: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]); enlaza = lambda t, nucleo: t["al_mundo"]          # el núcleo es A, que ya está en el mundo
-    def comprueba(P): e = np.median(a_la_superficie(cerca(P))); return e < 0.03, f"error mediano {e:.3f}"
+    def comprueba(P, dentro): e = np.median(a_la_superficie(cerca(P))); return e < 0.03, f"error mediano {e:.3f}"
     r = forma.crecer([B, mala, A, suelta, C], levanta, enlaza, comprueba)
     assert r["dentro"][0] == "A" and set(r["dentro"]) == {"A", "B", "C"} and "no coincide" in r["apartadas"]["mal colocada"] and "no se puede colocar" in r["apartadas"]["sin enlace"]
     assert np.median(a_la_superficie(cerca(r["puntos"]))) < 0.015 and len(r["diario"]) >= 8
     esf = r["puntos"][(np.linalg.norm(r["puntos"] - [0, 0, 1.0], axis=1) < 1.1) & (r["puntos"][:, 2] > 0.3)]; assert esf[:, 1].max() > 0.85      # con B y C se ve más esfera que con A sola
 
 def test_crecer_para_si_el_nucleo_no_cuadra():
-    A = _toma("A", 0, n=5); r = forma.crecer([A], lambda t: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]), lambda t, n: None, lambda P: (False, "el alto no cuadra con el tablero"))
+    A = _toma("A", 0, n=5); r = forma.crecer([A], lambda t: forma.levantar(t["camaras"], t["imagenes"], t["puntos"]), lambda t, n: None, lambda P, dentro: (False, "el alto no cuadra con el tablero"))
     assert r["dentro"] == [] and "no cuadra" in r["diario"][-1]

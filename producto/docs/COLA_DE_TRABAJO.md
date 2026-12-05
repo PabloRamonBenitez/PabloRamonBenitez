@@ -141,25 +141,26 @@ Encargo de Pablo: estudiar si los puntos se pueden encontrar comparando varias f
 | 57 | Salut: lo antiguo es historia | **Hecho** | Los registros del expediente antiguo dejan de contarse como pendientes: el modelo del Salut ya está hecho |
 | 58 | «No se puede» por herramienta | **Hecho** | Decir que con una herramienta no se puede ya no bloquea las demás en esa foto |
 
-## Plan de la noche del 5 al 6 de diciembre (acordado con Pablo antes de acostarse)
+## Plan de la noche del 5 al 6 de diciembre (cambiado por Pablo a las 23:30)
 
-Trabajo sin preguntar; lo que necesite una decisión de Pablo se apunta para la mañana. Cada punto, con sus pruebas pasando, se sube aparte.
+Pablo: «el plan tiene que ser otro: saber qué le queda, saber cómo se puede hacer una interfaz buena para el usuario (yo), cómo se puede
+tener un buen visor… estamos haciendo muchos cambios y podemos hacer cosas ya». Sustituye al plan anterior (formulario de Google Earth,
+alturas con personas y coches, auditoría), que queda dentro de este o para después.
 
-1. **Pantalla: medidas de Google Earth y respuestas a los encargos desde ella** (caja PANTALLA y flecha encargo ↔ respuesta). Un formulario
-   (pieza, qué se mide, valor, cuánto se duda) y la lista de encargos con «contestar» o «aquí no se puede»; lo escrito se guarda en la
-   pantalla, el agente lo recoge, lo pone en el archivo de respuestas y la vuelta se lanza sola. Publicada, privada, con el Crematorio.
-   Hecho cuando una medida escrita en la pantalla aparece en el tablero y en el diario.
-2. **Crematorio: las alturas que faltan** (plaza, plataforma, base de las salas) con personas y coches de sus fotos; y que la forma del
-   vídeo tome su escala del alto de las salas ya medido. Hecho cuando cada altura está medida o parada con su motivo y su petición de
-   Google Earth.
-3. **Instituto: segundas fuentes con personas y coches** (alto de la torre y del bloque).
-4. **Auditoría independiente de lo construido hoy** (objetos de tamaño conocido, Google Earth, «no se puede», rechazos, la misma foto con
-   dos nombres, lecturas que apenas se rozan), con su encaje en la arquitectura y el proceso; y los arreglos.
-5. **Documentación y diagrama al día; resumen para la mañana.**
+1. **Qué le queda**, con números: al producto (de «digo un nombre» a «planos y 3D medibles»: qué va solo, qué hace una persona, qué no
+   existe) y a cada edificio (piezas, medidas con dos fuentes / con una / supuestas, qué bloquea cada una y quién la desbloquea).
+2. **El 3D por piezas, sacado del tablero**, cada pieza con su estado y sus medidas; las piezas giradas y las formas propias (las salas del
+   Crematorio: una concha entre dos arcos) bien hechas, no como cajas rectas.
+3. **Un buen visor 3D**: girar y encuadrar; planta, alzado y sección como planos, con un corte que se mueve; medir con dos clics; color
+   según lo segura que es cada pieza; al tocar una pieza, sus medidas, su margen y de dónde salen; descargar.
+4. **Una pantalla pensada para Pablo**, por edificio: el visor en grande; al lado «qué le queda» y «lo que solo tú puedes hacer» (medir en
+   Google Earth, con un campo para escribir la medida, que se recoge y la vuelta se lanza sola). Fotos y diario en segundo plano. Móvil.
+5. **Publicada (privada) con los tres edificios**, probada en móvil y ordenador; documentación y resumen para la mañana.
 
 Reglas: nada de pago ni búsquedas de pago; no se toca el entorno; ninguna foto de terceros al repositorio.
-Para Pablo por la mañana: qué son los 27,55 y los 11,55 m del Crematorio; qué es la franja marrón del Instituto; si se conecta Google
-(Map Tiles, con su clave).
+Contestado a Pablo: los 27,55 m (largo de la aleta en punta del sureste) y los 11,55 m (del triángulo central al borde norte del óvalo
+de la sala de arriba) son partes que el modelo aún no tiene como piezas; conectar Google se puede con una clave suya, pero sus condiciones
+prohíben sacar modelos de sus mapas: de momento no.
 
 Lo siguiente: la lista única está en `ESTADO_Y_ROADMAP.md`, sección 2c.
 

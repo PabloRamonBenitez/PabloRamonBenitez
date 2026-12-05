@@ -1,7 +1,7 @@
 {
  "formato": 1,
  "quien": "Pablo, con la regla de Google Maps (imagen del 28/09/2023)",
- "nota": "Medidas de Pablo en la vista desde arriba de Google Maps, contestando los encargos de la pasada. Leídas así (confirmadas por su posición en las capturas): 46 m, el diámetro de la plataforma redonda por su borde de fuera; 43 m, el mismo por el borde de dentro del anillo claro (el anillo mide 1,5 m: no es una variable del tablero); 21,22 m, el largo de la sala sur, de su frente a la punta de atrás, en el centro; 21,1 m, el ancho de la sala sur, de lado a lado. Pendientes de saber qué son: 27,55 m y 11,55 m.",
+ "nota": "Medidas de Pablo en la vista desde arriba de Google Maps, contestando los encargos de la pasada. Leídas así (confirmadas por su posición en las capturas): 46 m, el diámetro de la plataforma redonda por su borde de fuera; 43 m, el mismo por el borde de dentro del anillo claro (el anillo mide 1,5 m: no es una variable del tablero); 21,22 m, el largo de la sala sur, de su frente a la punta de atrás, en el centro; 21,1 m, el ancho de la sala sur, de lado a lado. Las otras dos, vistas en sus capturas: 27,55 m es el largo de la aleta de hormigón en punta que sale hacia el sureste (de la esquina de la cubierta a la punta) y 11,55 m va del borde del triángulo central al borde norte del óvalo de la sala de arriba. Ninguna de las dos partes es todavía una pieza del tablero; se guardan aquí para cuando lo sean.",
  "medidas": [
   {
    "pieza": "plataforma",

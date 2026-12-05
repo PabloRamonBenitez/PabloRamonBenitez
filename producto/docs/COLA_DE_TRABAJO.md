@@ -141,5 +141,25 @@ Encargo de Pablo: estudiar si los puntos se pueden encontrar comparando varias f
 | 57 | Salut: lo antiguo es historia | **Hecho** | Los registros del expediente antiguo dejan de contarse como pendientes: el modelo del Salut ya está hecho |
 | 58 | «No se puede» por herramienta | **Hecho** | Decir que con una herramienta no se puede ya no bloquea las demás en esa foto |
 
+## Plan de la noche del 5 al 6 de diciembre (acordado con Pablo antes de acostarse)
+
+Trabajo sin preguntar; lo que necesite una decisión de Pablo se apunta para la mañana. Cada punto, con sus pruebas pasando, se sube aparte.
+
+1. **Pantalla: medidas de Google Earth y respuestas a los encargos desde ella** (caja PANTALLA y flecha encargo ↔ respuesta). Un formulario
+   (pieza, qué se mide, valor, cuánto se duda) y la lista de encargos con «contestar» o «aquí no se puede»; lo escrito se guarda en la
+   pantalla, el agente lo recoge, lo pone en el archivo de respuestas y la vuelta se lanza sola. Publicada, privada, con el Crematorio.
+   Hecho cuando una medida escrita en la pantalla aparece en el tablero y en el diario.
+2. **Crematorio: las alturas que faltan** (plaza, plataforma, base de las salas) con personas y coches de sus fotos; y que la forma del
+   vídeo tome su escala del alto de las salas ya medido. Hecho cuando cada altura está medida o parada con su motivo y su petición de
+   Google Earth.
+3. **Instituto: segundas fuentes con personas y coches** (alto de la torre y del bloque).
+4. **Auditoría independiente de lo construido hoy** (objetos de tamaño conocido, Google Earth, «no se puede», rechazos, la misma foto con
+   dos nombres, lecturas que apenas se rozan), con su encaje en la arquitectura y el proceso; y los arreglos.
+5. **Documentación y diagrama al día; resumen para la mañana.**
+
+Reglas: nada de pago ni búsquedas de pago; no se toca el entorno; ninguna foto de terceros al repositorio.
+Para Pablo por la mañana: qué son los 27,55 y los 11,55 m del Crematorio; qué es la franja marrón del Instituto; si se conecta Google
+(Map Tiles, con su clave).
+
 Lo siguiente: la lista única está en `ESTADO_Y_ROADMAP.md`, sección 2c.
 

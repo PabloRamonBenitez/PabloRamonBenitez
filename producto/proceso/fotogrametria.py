@@ -71,3 +71,56 @@ def fotogramas(video, salida, por_segundo=1.5, recorte=None, prefijo="v", nitide
                 cv2.imwrite(os.path.join(salida, f"{prefijo}_{i:05d}.jpg"), f, [cv2.IMWRITE_JPEG_QUALITY, 95]); cuenta["guardados"] += 1; ant = p
         i += 1
     return cuenta
+
+
+# ---------- unir trozos: dos reconstrucciones que comparten fotos son la misma escena en dos sistemas de medida ----------
+def paso_entre(poses_a, poses_b):
+    """El cambio de escala, giro y posición que lleva el trozo A al trozo B, a partir de las fotos que están en los dos. poses: {nombre:
+    (R, t)} con x_cámara = R·X + t. Una foto común da el giro; dos, además la escala. Devuelve dict(s, R, t, comunes, desajuste), donde
+    desajuste es lo que se apartan las cámaras comunes una vez pasadas, en proporción al tamaño de la escena (0 = casan perfectamente)."""
+    import numpy as np
+    com = sorted(set(poses_a) & set(poses_b))
+    if len(com) < 2: raise ValueError("hacen falta al menos dos fotos comunes para unir dos trozos")
+    C = lambda P, n: -np.asarray(P[n][0]).T @ np.asarray(P[n][1]); Ca = np.array([C(poses_a, n) for n in com]); Cb = np.array([C(poses_b, n) for n in com])
+    da = [np.linalg.norm(Ca[i] - Ca[j]) for i in range(len(com)) for j in range(i + 1, len(com))]; db = [np.linalg.norm(Cb[i] - Cb[j]) for i in range(len(com)) for j in range(i + 1, len(com))]
+    r = [b / a for a, b in zip(da, db) if a > 1e-6 * max(da)]
+    if not r: raise ValueError("las fotos comunes están tomadas desde el mismo sitio: no dan la escala")
+    s = float(np.median(r)); M = sum(np.asarray(poses_b[n][0]).T @ np.asarray(poses_a[n][0]) for n in com); U, _, Vt = np.linalg.svd(M); R = U @ np.diag([1, 1, np.linalg.det(U @ Vt)]) @ Vt
+    t = np.median(Cb - s * (Ca @ R.T), axis=0); res = np.linalg.norm(s * (Ca @ R.T) + t - Cb, axis=1); tam = max(np.ptp(Cb, axis=0).max(), 1e-9)
+    return dict(s=s, R=R, t=t, comunes=len(com), desajuste=float(np.median(res) / tam))
+
+
+def unir(trozos, desajuste_max=0.08):
+    """trozos: lista de dict(poses, puntos). Lleva todos los que se pueden al sistema del primero (el mayor), encadenando pasos por las
+    fotos comunes. Un trozo solo se une si sus cámaras comunes casan (desajuste pequeño): unir mal es peor que no unir. Devuelve
+    dict(puntos unidos, poses unidas, unidos=[índices], sueltos=[(índice, motivo)], pasos)."""
+    import numpy as np
+    T = {0: dict(s=1.0, R=np.eye(3), t=np.zeros(3))}; pasos = []; pend = set(range(1, len(trozos))); motivo = {}
+    poses = dict(trozos[0]["poses"]); avance = True
+    while pend and avance:
+        avance = False
+        for i in sorted(pend):
+            try: p = paso_entre(trozos[i]["poses"], poses)
+            except ValueError as e: motivo[i] = str(e); continue
+            if p["desajuste"] > desajuste_max: motivo[i] = f"sus {p['comunes']} fotos comunes no casan (se apartan un {100 * p['desajuste']:.0f} % del tamaño de la escena)"; continue
+            T[i] = p; pasos.append(dict(trozo=i, comunes=p["comunes"], desajuste=round(p["desajuste"], 3), escala=round(p["s"], 3))); pend.discard(i); avance = True
+            for n, (R, t) in trozos[i]["poses"].items():
+                if n not in poses: Rn = np.asarray(R) @ p["R"].T; C = p["s"] * (p["R"] @ (-np.asarray(R).T @ np.asarray(t))) + p["t"]; poses[n] = (Rn, -Rn @ C)
+    P = [np.asarray(trozos[0]["puntos"], float)] + [T[i]["s"] * (np.asarray(trozos[i]["puntos"], float) @ T[i]["R"].T) + T[i]["t"] for i in sorted(T) if i]
+    return dict(puntos=np.vstack(P), poses=poses, unidos=sorted(T), sueltos=[(i, motivo.get(i, "no comparte fotos con lo ya unido")) for i in sorted(pend)], pasos=pasos)
+
+
+def vertical_por_suelo(puntos, centros_de_camara, tolerancia=0.01, intentos=600, semilla=0):
+    """La vertical como la normal del plano más grande de la escena (el suelo, una plaza), con las cámaras por encima. Vale también cuando
+    las fotos están hechas desde un dron mirando hacia abajo, que es justo cuando «el arriba de la cámara» no sirve. tolerancia: fracción del
+    tamaño de la escena. Devuelve (vector unitario, fracción de puntos que están en ese plano)."""
+    import numpy as np
+    P = np.asarray(puntos, float); rng = np.random.default_rng(semilla); tam = np.linalg.norm(np.percentile(P, 95, 0) - np.percentile(P, 5, 0)); mejor = (0, None, None)
+    for _ in range(intentos):
+        a, b, c = P[rng.choice(len(P), 3, replace=False)]; n = np.cross(b - a, c - a); k = np.linalg.norm(n)
+        if k < 1e-12: continue
+        n /= k; d = np.abs((P - a) @ n); m = int((d < tolerancia * tam).sum())
+        if m > mejor[0]: mejor = (m, n, a)
+    m, n, a = mejor; dentro = np.abs((P - a) @ n) < tolerancia * tam; Q = P[dentro]; _, _, vt = np.linalg.svd(Q - Q.mean(0), full_matrices=False); n = vt[2]
+    if np.median((np.asarray(centros_de_camara, float) - Q.mean(0)) @ n) < 0: n = -n
+    return n, float(dentro.mean())

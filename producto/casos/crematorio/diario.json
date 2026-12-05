@@ -37,14 +37,29 @@
    "frases": [
     "Nada nuevo: el tablero sigue igual."
    ]
+  },
+  {
+   "fecha": "2026-12-05T21:41:55",
+   "disparador": "llega: clasificacion.json",
+   "frases": [
+    "Clasificación de Claude, mirando cada imagen (05/12, noche): 7 fuentes clasificadas; 4 rechazadas (F6aa35d: nombra piezas que no existen: sala_sur|sala_norte; 6aa35df01b134b: nombra piezas que no existen: sala_sur|sala_norte; Fa37b6c: nombra piezas que no existen: sala_sur|sala_norte); 1 no coincide con lo que ya se sabía (0c6c71222ef914: en ella se midieron sala_sur|sala_norte y quien la ha mirado no las ve)."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:42:33",
+   "disparador": "llega: clasificacion.json",
+   "frases": [
+    "Clasificación de Claude, mirando cada imagen (05/12, noche): 11 fuentes clasificadas."
+   ]
   }
  ],
  "entradas": {
+  "clasificacion.json": "3261633aca4f",
   "cotas.json": "107fbfed5be0",
   "edificio.json": "d0a070133356",
   "evidencias.json": "655d82176ce9",
   "forma.json": "0ab8722e23cd",
-  "fuentes.json": "71d244ddcf81",
+  "fuentes.json": "7356f44c0f32",
   "lecturas.json": "b69ec54f7c0a",
   "lecturas_proceso.json": "6b4b210fc071",
   "representacion.json": "479e121c89a3",

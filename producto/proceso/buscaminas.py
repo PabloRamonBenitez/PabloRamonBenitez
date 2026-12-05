@@ -61,16 +61,22 @@ class Contexto:
             for g, spec in vs.items():
                 hijas = set((spec.get("define") or DEFINE.get(g, {})).keys())
                 if hijas: self.genera.setdefault(p["id"], {})[g] = hijas
+        self.alias = {}                                                 # la misma imagen con dos nombres (misma_que): para todo esto, una sola fuente
+        for im in self.F.get("imagenes", []):
+            if im.get("misma_que"): self.alias.setdefault(im["id"], set()).add(im["misma_que"]); self.alias.setdefault(im["misma_que"], set()).add(im["id"])
         self.leido = set()
         for m in tablero.get("medidas", []):                            # leer el radio en una fuente es leer también su ancho y su fondo, y al revés
-            f, i, k = m.get("fuente"), m["pieza"], m["variable"]; self.leido.add((f, i, k))
-            for g, hijas in self.genera.get(i, {}).items():
-                if k == g: self.leido |= {(f, i, h) for h in hijas}
-                elif k in hijas: self.leido.add((f, i, g))
+            for f in {m.get("fuente")} | self.alias.get(m.get("fuente"), set()):
+                i, k = m["pieza"], m["variable"]; self.leido.add((f, i, k))
+                for g, hijas in self.genera.get(i, {}).items():
+                    if k == g: self.leido |= {(f, i, h) for h in hijas}
+                    elif k in hijas: self.leido.add((f, i, g))
         self.cambio = {(x["pieza"], x["variable"]) for x in estado.get("cambios_entre_epocas", [])}
         for (q, k) in list(self.cambio):                                # en una pieza redonda, ancho, fondo y radio son la misma medida: si cambió una, cambiaron todas
             if self.formas.get(q) in REDONDAS and k in ("W", "D", "radio"): self.cambio |= {(q, "W"), (q, "D"), (q, "radio")}
-        self.rechazo = {(r.get("fuente"), q, r.get("herramienta")): r.get("motivo") for r in tablero.get("rechazadas", []) for q in r.get("piezas", [])}      # respuestas que el algoritmo rechazó
+        self.rechazo = {(f, q, r.get("herramienta")): r.get("motivo") for r in tablero.get("rechazadas", []) for q in r.get("piezas", [])
+                        for f in {r.get("fuente")} | self.alias.get(r.get("fuente"), set())}      # respuestas que el algoritmo rechazó (también con el otro nombre de la imagen)
+        self.no_sirve = {(a, n.get("pieza")) for im in self.F.get("imagenes", []) for n in im.get("no_sirve", []) for a in {im["id"]} | self.alias.get(im["id"], set())}
         self.huecos = {(j["pieza"], k) for j in estado.get("jugadas", []) if j.get("pieza") and j.get("variables") for k in j["variables"]}
         self.refs = [i for i, p in self.piezas.items() if p.get("forma") in ("prisma", "caja") and all(self.ok(i, k) for k in ("x", "W", "y", "z", "zt"))]
         self.hay_video = any(im.get("vista") == "recorrido" and im.get("es_el_edificio") == "si" for im in self.F.get("imagenes", []))
@@ -79,7 +85,8 @@ class Contexto:
     def ya_lo_dan(self, p, ks):
         """Las fuentes que ya sostienen esas variables de la pieza (o la variable de la que salen): volver a leerlas no es independiente."""
         gs = {g for g, hijas in self.genera.get(p, {}).items() if set(ks) & hijas}
-        return {f for k in set(ks) | gs for f in (self.V.get((p, k)) or {}).get("fuentes", []) if f}
+        dan = {f for k in set(ks) | gs for f in (self.V.get((p, k)) or {}).get("fuentes", []) if f}
+        return dan | {a for f in dan for a in self.alias.get(f, set())}
     def de_otra_epoca(self, im): return bool(self.epoca) and im.get("epoca") not in (None, "") and str(im.get("epoca")) != str(self.epoca)
     @staticmethod
     def ve(im, pieza): return any(pieza in parte.split("|") for parte in im.get("partes", []))
@@ -198,6 +205,7 @@ def decidir(c, j):
     if madre: return dict(base, tipo="sale_de", de=madre, texto=f"{nom}: {' y '.join(NOMBRE.get(k, k) for k in j['variables'])} sale de su {NOMBRE.get(madre, madre)}; se sabrá al saber eso.")
     mira = "X" if eje == "XY" and "radio" in j["variables"] else eje                # el radio de una pieza redonda se ve igual desde cualquier lado: como un ancho
     elegidas, descartadas = elegir(c.F, pieza, mira, j["variables"], c.leido, c.epoca); ya = [x for x in elegidas if x["im"].get("vista") in VISTAS[mira]["vistas"]]
+    ya = [x for x in ya if (x["im"]["id"], pieza) not in c.no_sirve]                 # «no sirve», también si se dijo de la misma imagen con otro nombre
     if j["tipo"] in ("acotada", "otra_epoca"):                          # la segunda fuente tiene que ser independiente de la que ya lo da
         dan = c.ya_lo_dan(pieza, j["variables"]); ya = [x for x in ya if x["im"]["id"] not in dan]
         if any((pieza, k) in c.cambio for k in j["variables"]): ya = [x for x in ya if not c.de_otra_epoca(x["im"])]      # ya se sabe que cambió entre épocas

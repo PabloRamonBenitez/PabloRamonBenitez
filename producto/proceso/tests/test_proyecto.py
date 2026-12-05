@@ -138,3 +138,24 @@ def test_la_vuelta_se_lanza_sola_cuando_llega_una_respuesta(tmp_path):
     assert len(avisos) == 1 and "llega: clasificacion.json" in avisos[0]
     V = json.load(open(tmp_path / "diario.json"))["vueltas"][-1]; assert V["disparador"] == "llega: clasificacion.json" and any("Clasificación de una persona" in f for f in V["frases"])
     assert que_ha_llegado(c) == []
+
+
+def test_la_clasificacion_puede_decir_que_dos_fuentes_son_la_misma_imagen_y_un_texto_no_tiene_que_decir_que_piezas_ensena():
+    from proceso.seleccion import aplicar_clasificacion, pendiente
+    F = dict(partes=["bloque"], imagenes=[dict(id="F1", es_el_edificio="si", vista="suelo", partes=[], clasificada="deducido; sin revisar"), dict(id="f1_bus", es_el_edificio="si", vista="suelo", partes=["bloque"]),
+                                          dict(id="nota", es_el_edificio="si", vista="suelo", partes=[], clasificada="deducido; sin revisar")])
+    ok, mal, dis = aplicar_clasificacion(F, [dict(id="F1", es_el_edificio="si", vista="suelo", lado="esquina", partes=["bloque"], misma_que="f1_bus"),
+                                             dict(id="nota", es_el_edificio="si", vista="texto", lado=None, partes=[]), dict(id="f1_bus", es_el_edificio="si", vista="suelo", lado=None, partes=["bloque"], misma_que="no_existe")], "una persona")
+    im = {x["id"]: x for x in F["imagenes"]}
+    assert ok == 2 and im["F1"]["misma_que"] == "f1_bus" and mal[0]["id"] == "f1_bus" and "no es otra fuente" in mal[0]["motivo"]
+    assert not pendiente(im["nota"]) and not pendiente(im["F1"])                                            # el texto no tiene que decir qué piezas enseña
+
+
+def test_la_clasificacion_acepta_una_de_dos_piezas_sin_saber_cual():
+    """«sala_a|sala_b» quiere decir que se ve una de las dos y no se sabe cuál: es una respuesta válida, y si después alguien ve las
+    dos, no es una discrepancia."""
+    from proceso.seleccion import aplicar_clasificacion
+    F = dict(partes=["sala_a", "sala_b"], imagenes=[dict(id="f1", es_el_edificio="si", vista="suelo", partes=[], clasificada="deducido; sin revisar"), dict(id="f2", es_el_edificio="si", vista="suelo", partes=["sala_a|sala_b"])])
+    ok, mal, dis = aplicar_clasificacion(F, [dict(id="f1", es_el_edificio="si", vista="suelo", lado="frente", partes=["sala_a|sala_b"]), dict(id="f2", es_el_edificio="si", vista="suelo", lado="esquina", partes=["sala_a", "sala_b"])], "una persona")
+    im = {x["id"]: x for x in F["imagenes"]}
+    assert ok == 2 and not mal and not dis and im["f1"]["partes"] == ["sala_a|sala_b"] and im["f2"]["partes"] == ["sala_a", "sala_b"]

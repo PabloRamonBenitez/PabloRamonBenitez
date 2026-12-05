@@ -95,3 +95,17 @@ def test_si_el_ancho_de_una_pieza_redonda_cambio_entre_epocas_tampoco_se_confirm
     D, c, E = _decide(T, F)
     assert ("disco", "W") in c.cambio and ("disco", "D") in c.cambio
     fondo = next(d for d in D if d.get("pieza") == "disco" and "D" in d.get("falta", [])); assert fondo["tipo"] == "buscar"      # la vista de hoy no confirma nada
+
+
+def test_la_misma_imagen_con_dos_nombres_es_una_sola_fuente():
+    """Una foto que llegó dos veces con nombres distintos (del expediente antiguo y del buscador) es una sola fuente: si de una salió
+    el dato, la otra no es su segunda fuente independiente; y lo que se dijo que no sirve de una, tampoco sirve de la otra."""
+    M = _bien("bloque", x=0, W=60, y=0, z=0, zt=8) + [_m("bloque", "D", 14, "F1", "caja_en_esquina")]
+    T = dict(formato=1, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma")], medidas=M, reglas=[])
+    F = dict(imagenes=[_im("F1", "aerea_oblicua", ["bloque"], misma_que="f1_del_buscador"), _im("f1_del_buscador", "aerea_oblicua", ["bloque"]), _im("otra", "suelo", ["bloque"])])
+    D, c, E = _decide(T, F)
+    fondo = next(d for d in D if d.get("pieza") == "bloque" and "D" in d.get("falta", [])); assert fondo["estado"] == "acotada" and fondo["fuente"] == "otra"
+    F["imagenes"] = F["imagenes"][:2]; D, c, E = _decide(T, F)
+    fondo = next(d for d in D if d.get("pieza") == "bloque" and "D" in d.get("falta", [])); assert fondo["tipo"] == "buscar"      # sin otra, hay que buscarla
+    T2 = dict(T, medidas=_bien("bloque", x=0, W=60, y=0, z=0, zt=8)); F2 = dict(imagenes=[_im("F1", "aerea_oblicua", ["bloque"], misma_que="f1_del_buscador", no_sirve=[dict(pieza="bloque", motivo="tapada")]), _im("f1_del_buscador", "aerea_oblicua", ["bloque"])])
+    D, c, E = _decide(T2, F2); fondo = next(d for d in D if d.get("pieza") == "bloque" and "D" in d.get("falta", [])); assert fondo["tipo"] == "buscar"

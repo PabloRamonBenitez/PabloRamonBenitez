@@ -54,7 +54,8 @@ def vigilar(carpeta, cada=20.0, dir_imagenes=None, veces=None, avisa=print):
         if r: avisa(f"vuelta lanzada ({r.get('disparador')}): {r}")
         n += 1
         if veces is None or n < veces: time.sleep(cada)
-VISTA_DE_TIPO = {"satelite": "cenital", "ortofoto": "cenital", "plano": "dibujo", "dibujo": "dibujo", "maqueta": "maqueta", "foto": "suelo", "video": "recorrido"}
+VISTA_DE_TIPO = {"satelite": "cenital", "ortofoto": "cenital", "mapa": "cenital", "plano": "dibujo", "dibujo": "dibujo", "maqueta": "maqueta", "foto": "suelo", "video": "recorrido",
+                 "usuario": "texto", "documento": "texto"}          # lo que dijo una persona o un documento es un texto, no una foto
 
 
 def _lee(carpeta, n):
@@ -136,7 +137,7 @@ def comprobar(carpeta):
         if piezas - partes: P.append("piezas del tablero que ninguna fuente puede enseñar porque no están entre las partes: " + ", ".join(sorted(piezas - partes)))
         citadas = {x for m in T["medidas"] if m.get("fuente") for x in str(m["fuente"]).split("+")}; sin = sorted(x for x in citadas if x not in ids and os.path.splitext(x)[0] not in ids)
         if sin: P.append(f"{len(sin)} fuentes que dan medidas y no están en la lista: " + ", ".join(sin[:8]) + ("…" if len(sin) > 8 else ""))
-        sin_partes = [im["id"] for im in F["imagenes"] if im.get("es_el_edificio") == "si" and not im.get("partes")]
+        sin_partes = [im["id"] for im in F["imagenes"] if im.get("es_el_edificio") == "si" and not im.get("partes") and im.get("vista") not in ("texto", "recorrido")]
         if sin_partes: P.append(f"{len(sin_partes)} fuentes del edificio sin decir qué piezas enseñan")
         sin_rev = sum(1 for im in F["imagenes"] if "sin revisar" in str(im.get("clasificada", "")))
         if sin_rev: P.append(f"{sin_rev} fuentes clasificadas por deducción, sin revisar")
@@ -160,7 +161,8 @@ def que_toca(carpeta):
     que se contradice; después, pieza a pieza y de lo grande a lo pequeño, la jugada que decide el buscaminas (proceso/buscaminas.py):
     con qué fuente y con qué herramienta, o dónde se para y por qué. Cada paso lleva `herramienta`, o `falta`, o `espera_a`."""
     T, E, F = _lee(carpeta, "tablero.json"), _lee(carpeta, "tablero_estado.json"), _lee(carpeta, "fuentes.json")
-    sin_clasificar = sum(1 for im in (F or {}).get("imagenes", []) if "sin revisar" in str(im.get("clasificada", "")) or (im.get("es_el_edificio") == "si" and not im.get("partes")))
+    from proceso.seleccion import pendiente
+    sin_clasificar = sum(1 for im in (F or {}).get("imagenes", []) if pendiente(im))
     pasos = []
     if not F or not F.get("imagenes"): return [dict(pieza=None, falta="una lista de fuentes", texto="No hay lista de fuentes: lo primero es reunirlas.")]
     if sin_clasificar: pasos.append(dict(pieza=None, herramienta="clasificar", texto=f"Clasificar {sin_clasificar} fuentes (qué vista son y qué piezas enseñan): sin eso no se pueden elegir."))

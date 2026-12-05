@@ -14,12 +14,8 @@
     "satélite PDF",
     "satélite F61",
     "satélite F60",
-    "sección AA del usuario",
-    "usuario + fotos 25/11",
     "foto lateral",
-    "usuario",
     "Bing",
-    "usuario 28/11",
     "satélite F37",
     "satélite F36",
     "F19",
@@ -122,9 +118,10 @@
      "detras",
      null
     ],
-    "partes": "lista de ids de las piezas que se ven, aunque sea en parte"
+    "partes": "lista de ids de las piezas que se ven, aunque sea en parte",
+    "misma_que": "si es la misma imagen que otra fuente de la lista (con otro nombre), el id de esa otra; si no, nada"
    },
-   "texto": "Clasificar 32 fuentes (qué vista son y qué piezas enseñan): sin eso no se pueden elegir.",
+   "texto": "Clasificar 28 fuentes (qué vista son y qué piezas enseñan): sin eso no se pueden elegir.",
    "responde_en": "clasificacion.json",
    "marcar": [
     "de cada imagen: si es el edificio, qué tipo de vista es, desde qué lado, y cuáles de estas piezas se ven (aunque sea en parte)"

@@ -73,6 +73,12 @@ def ya_lo_da(estado, pieza):
 VISTAS = ("cenital", "aerea_oblicua", "suelo", "interior", "maqueta", "dibujo", "obra", "detalle", "recorrido", "texto"); LADOS = ("frente", "esquina", "costado", "detras")
 
 
+def pendiente(im):
+    """¿Falta clasificar esta fuente? Si lo que se sabe de ella es una deducción sin revisar, o si es una imagen del edificio que no dice
+    qué piezas enseña. Un texto o un vídeo no se miden como una imagen: no tienen que decir qué piezas enseñan."""
+    return "sin revisar" in str(im.get("clasificada", "")) or (im.get("es_el_edificio") == "si" and not im.get("partes") and im.get("vista") not in ("texto", "recorrido"))
+
+
 def encargo_de_clasificar(tablero, estado, fuentes):
     """Lo que hay que preguntar de cada fuente sin clasificar, igual para cualquier edificio: si es el edificio, qué tipo de vista es, desde
     qué lado, y cuáles de las piezas se ven. Las piezas van descritas por su nombre y por dónde están (de abajo arriba), que es lo único
@@ -80,8 +86,9 @@ def encargo_de_clasificar(tablero, estado, fuentes):
     V = {(v["pieza"], v["variable"]): v for v in estado["variables"]}; alto = lambda p: (V.get((p, "z"), {}).get("min") if V.get((p, "z"), {}).get("min") is not None else 1e9)
     piezas = sorted([p for p in tablero["piezas"] if not p.get("solo")], key=lambda p: alto(p["id"]))
     desc = [dict(id=p["id"], nombre=p.get("nombre", p["id"]), forma=p.get("forma"), desde_m=V.get((p["id"], "z"), {}).get("min"), hasta_m=V.get((p["id"], "zt"), {}).get("max")) for p in piezas]
-    pend = [im["id"] for im in (fuentes or {}).get("imagenes", []) if "sin revisar" in str(im.get("clasificada", "")) or (im.get("es_el_edificio") == "si" and not im.get("partes"))]
-    return dict(piezas=desc, pendientes=pend, preguntas=dict(es_el_edificio=["si", "no", "entorno", "dudoso"], vista=list(VISTAS), lado=list(LADOS) + [None], partes="lista de ids de las piezas que se ven, aunque sea en parte"))
+    pend = [im["id"] for im in (fuentes or {}).get("imagenes", []) if pendiente(im)]
+    return dict(piezas=desc, pendientes=pend, preguntas=dict(es_el_edificio=["si", "no", "entorno", "dudoso"], vista=list(VISTAS), lado=list(LADOS) + [None], partes="lista de ids de las piezas que se ven, aunque sea en parte",
+                                                          misma_que="si es la misma imagen que otra fuente de la lista (con otro nombre), el id de esa otra; si no, nada"))
 
 
 def aplicar_clasificacion(fuentes, respuestas, quien):
@@ -93,10 +100,14 @@ def aplicar_clasificacion(fuentes, respuestas, quien):
         im = por.get(r.get("id")) or next((x for k, x in por.items() if k.lower() == str(r.get("id")).lower()), None)       # el nombre del archivo puede venir en otras mayúsculas
         if not im: mal.append(dict(id=r.get("id"), motivo="no es una fuente del proyecto")); continue
         if r.get("vista") not in VISTAS or r.get("es_el_edificio") not in ("si", "no", "entorno", "dudoso") or r.get("lado") not in LADOS + (None,): mal.append(dict(id=r["id"], motivo="respuesta fuera del vocabulario")); continue
-        nuevas = [p for p in r.get("partes", []) if p in piezas]; raras = [p for p in r.get("partes", []) if p not in piezas]
+        existe = lambda p: all(a in piezas for a in str(p).split("|"))     # «a|b»: una de las dos, sin saber cuál
+        nuevas = [p for p in r.get("partes", []) if existe(p)]; raras = [p for p in r.get("partes", []) if not existe(p)]
         if raras: mal.append(dict(id=r["id"], motivo="nombra piezas que no existen: " + ", ".join(raras))); continue
-        faltan = [p for p in im.get("partes", []) if p not in nuevas]
+        vistas = {a for n in nuevas for a in str(n).split("|")}; cubre = lambda p: any(a in vistas for a in str(p).split("|"))
+        faltan = [p for p in im.get("partes", []) if not cubre(p)]
         if faltan: dis.append(dict(id=r["id"], texto=f"en ella se midieron {', '.join(faltan)} y quien la ha mirado no las ve"))
-        im.update(es_el_edificio=r["es_el_edificio"], vista=r["vista"], partes=sorted(set(nuevas) | set(im.get("partes", []))), clasificada=f"por {quien}"); ok += 1
+        if r.get("misma_que") and (r["misma_que"] not in por or r["misma_que"] == im["id"]): mal.append(dict(id=r["id"], motivo=f"dice que es la misma que «{r['misma_que']}», que no es otra fuente del proyecto")); continue
+        im.update(es_el_edificio=r["es_el_edificio"], vista=r["vista"], partes=sorted(set(nuevas) | {p for p in im.get("partes", []) if not cubre(p) or p in nuevas}), clasificada=f"por {quien}"); ok += 1
         if r.get("lado"): im["lado"] = r["lado"]
+        if r.get("misma_que"): im["misma_que"] = r["misma_que"]          # la misma imagen con dos nombres: para el buscaminas, una sola fuente
     return ok, mal, dis

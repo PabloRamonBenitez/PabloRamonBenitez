@@ -160,7 +160,8 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur|sala_norte"
+    "sala_norte",
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -170,7 +171,9 @@
      "valor": 3
     }
    ],
-   "nota": "perfil de una sala"
+   "nota": "perfil de una sala",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
   },
   {
    "id": "7fd6101bd77b2e",
@@ -227,9 +230,9 @@
    "es_el_edificio": "si",
    "vista": "aerea_oblicua",
    "partes": [
-    "sala_sur|sala_norte",
     "plataforma",
-    "plaza"
+    "plaza",
+    "sala_sur|sala_norte"
    ],
    "hechos": [
     {
@@ -238,7 +241,9 @@
      "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
     }
    ],
-   "nota": "sala de frente con su portón"
+   "nota": "sala de frente con su portón",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente"
   },
   {
    "id": "15ddceeb9607b6",
@@ -281,7 +286,9 @@
     "sala_sur|sala_norte"
    ],
    "hechos": [],
-   "nota": "portón de frente"
+   "nota": "portón de frente",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente"
   },
   {
    "id": "fd18bc6cfcef6a",
@@ -441,8 +448,9 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur",
-    "sala_norte"
+    "plataforma",
+    "sala_norte",
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -459,7 +467,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": "las dos salas desde atrás"
+   "nota": "las dos salas desde atrás",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
   },
   {
    "id": "8709420c3e4f1c",
@@ -2447,10 +2457,14 @@
    "año": null,
    "es_el_edificio": "si",
    "vista": "suelo",
-   "partes": [],
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente",
+   "misma_que": "6aa35df01b134b"
   },
   {
    "id": "Fa37b6c",
@@ -2459,11 +2473,17 @@
    "url": null,
    "año": null,
    "es_el_edificio": "si",
-   "vista": "suelo",
-   "partes": [],
+   "vista": "aerea_oblicua",
+   "partes": [
+    "plataforma",
+    "plaza",
+    "sala_sur|sala_norte"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente",
+   "misma_que": "a37b6c82662557"
   },
   {
    "id": "F0c6c71",
@@ -2473,10 +2493,15 @@
    "año": null,
    "es_el_edificio": "si",
    "vista": "suelo",
-   "partes": [],
+   "partes": [
+    "sala_norte",
+    "sala_sur"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina",
+   "misma_que": "0c6c71222ef914"
   },
   {
    "id": "F33f8f2",
@@ -2486,10 +2511,16 @@
    "año": null,
    "es_el_edificio": "si",
    "vista": "suelo",
-   "partes": [],
+   "partes": [
+    "plataforma",
+    "sala_norte",
+    "sala_sur"
+   ],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras",
+   "misma_que": "33f8f281859b4e"
   },
   {
    "id": "wikipedia_uk",
@@ -2498,11 +2529,11 @@
    "url": null,
    "año": null,
    "es_el_edificio": "si",
-   "vista": "suelo",
+   "vista": "texto",
    "partes": [],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)"
   },
   {
    "id": "istpravda",
@@ -2511,11 +2542,11 @@
    "url": null,
    "año": null,
    "es_el_edificio": "si",
-   "vista": "suelo",
+   "vista": "texto",
    "partes": [],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)"
   },
   {
    "id": "prozorro_2026",
@@ -2524,11 +2555,11 @@
    "url": null,
    "año": null,
    "es_el_edificio": "si",
-   "vista": "suelo",
+   "vista": "texto",
    "partes": [],
    "hechos": [],
    "nota": "venía del expediente antiguo",
-   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)"
   },
   {
    "id": "video_dron_aportado",

@@ -6,14 +6,33 @@
    "herramienta": "medir_en_google_earth",
    "pieza": "sala_norte",
    "foto": null,
-   "texto": "Sala norte: medir cota de la base y cota superior en Google Earth.",
+   "texto": "Sala norte: medir en Google Earth el alto de Plaza (podio) y la altura de lo más alto de Sala norte sobre el terreno.",
    "responde_en": "google_earth.json",
    "marcar": [
-    "en la vista 3D: el alto de Sala norte, desde su base hasta su punto más alto (o la altura del terreno en los dos puntos)"
+    "el alto de Plaza (podio): en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo al lado de Sala norte (de ahí arranca Sala norte)",
+    "la altura de lo más alto de Sala norte sobre el terreno: en 3D, con la regla: un punto en el terreno junto al edificio y otro en lo más alto de Sala norte, justo encima"
+   ],
+   "pasos": [
+    {
+     "variable": "H",
+     "pieza": "plaza",
+     "pide": "el alto de Plaza (podio)",
+     "como": "en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo al lado de Sala norte (de ahí arranca Sala norte)",
+     "factor": 1.0,
+     "id": "plaza.H"
+    },
+    {
+     "variable": "zt",
+     "pide": "la altura de lo más alto de Sala norte sobre el terreno",
+     "como": "en 3D, con la regla: un punto en el terreno junto al edificio y otro en lo más alto de Sala norte, justo encima",
+     "factor": 1.0,
+     "pieza": "sala_norte",
+     "id": "sala_norte.zt"
+    }
    ],
    "respuesta": {
     "quien": "quién ha medido",
-    "medidas": "[{pieza: sala_norte, variable: z | zt, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
+    "medidas": "[{pieza y variable de cada paso, valor: metros (lo medido × factor del paso), margen: metros (lo que dudas), como: en una frase}]"
    },
    "si_no_se_puede": {
     "responde_en": "no_se_puede.json",
@@ -21,7 +40,7 @@
      "fuente": "google_earth",
      "pieza": "sala_norte",
      "variables": [
-      "z",
+      "H",
       "zt"
      ],
      "motivo": "por qué no se puede, en una frase"
@@ -33,14 +52,33 @@
    "herramienta": "medir_en_google_earth",
    "pieza": "sala_sur",
    "foto": null,
-   "texto": "Sala sur: medir cota de la base y cota superior en Google Earth.",
+   "texto": "Sala sur: medir en Google Earth el alto de Plaza (podio) y la altura de lo más alto de Sala sur sobre el terreno.",
    "responde_en": "google_earth.json",
    "marcar": [
-    "en la vista 3D: el alto de Sala sur, desde su base hasta su punto más alto (o la altura del terreno en los dos puntos)"
+    "el alto de Plaza (podio): en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo al lado de Sala sur (de ahí arranca Sala sur)",
+    "la altura de lo más alto de Sala sur sobre el terreno: en 3D, con la regla: un punto en el terreno junto al edificio y otro en lo más alto de Sala sur, justo encima"
+   ],
+   "pasos": [
+    {
+     "variable": "H",
+     "pieza": "plaza",
+     "pide": "el alto de Plaza (podio)",
+     "como": "en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo al lado de Sala sur (de ahí arranca Sala sur)",
+     "factor": 1.0,
+     "id": "plaza.H"
+    },
+    {
+     "variable": "zt",
+     "pide": "la altura de lo más alto de Sala sur sobre el terreno",
+     "como": "en 3D, con la regla: un punto en el terreno junto al edificio y otro en lo más alto de Sala sur, justo encima",
+     "factor": 1.0,
+     "pieza": "sala_sur",
+     "id": "sala_sur.zt"
+    }
    ],
    "respuesta": {
     "quien": "quién ha medido",
-    "medidas": "[{pieza: sala_sur, variable: z | zt, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
+    "medidas": "[{pieza y variable de cada paso, valor: metros (lo medido × factor del paso), margen: metros (lo que dudas), como: en una frase}]"
    },
    "si_no_se_puede": {
     "responde_en": "no_se_puede.json",
@@ -48,7 +86,7 @@
      "fuente": "google_earth",
      "pieza": "sala_sur",
      "variables": [
-      "z",
+      "H",
       "zt"
      ],
      "motivo": "por qué no se puede, en una frase"
@@ -60,14 +98,33 @@
    "herramienta": "medir_en_google_earth",
    "pieza": "plataforma",
    "foto": null,
-   "texto": "Plataforma de las salas: medir cota de la base y alto en Google Earth.",
+   "texto": "Plataforma de las salas: medir en Google Earth el alto de Plaza (podio) y el alto de Plataforma de las salas.",
    "responde_en": "google_earth.json",
    "marcar": [
-    "en la vista 3D: el alto de Plataforma de las salas, desde su base hasta su punto más alto (o la altura del terreno en los dos puntos)"
+    "el alto de Plaza (podio): en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo al lado de Plataforma de las salas (de ahí arranca Plataforma de las salas)",
+    "el alto de Plataforma de las salas: en 3D, con la regla: un punto al pie de Plataforma de las salas y otro en su borde de arriba, justo encima; la distancia es el alto"
+   ],
+   "pasos": [
+    {
+     "variable": "H",
+     "pieza": "plaza",
+     "pide": "el alto de Plaza (podio)",
+     "como": "en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo al lado de Plataforma de las salas (de ahí arranca Plataforma de las salas)",
+     "factor": 1.0,
+     "id": "plaza.H"
+    },
+    {
+     "variable": "H",
+     "pide": "el alto de Plataforma de las salas",
+     "como": "en 3D, con la regla: un punto al pie de Plataforma de las salas y otro en su borde de arriba, justo encima; la distancia es el alto",
+     "factor": 1.0,
+     "pieza": "plataforma",
+     "id": "plataforma.H"
+    }
    ],
    "respuesta": {
     "quien": "quién ha medido",
-    "medidas": "[{pieza: plataforma, variable: z | H, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
+    "medidas": "[{pieza y variable de cada paso, valor: metros (lo medido × factor del paso), margen: metros (lo que dudas), como: en una frase}]"
    },
    "si_no_se_puede": {
     "responde_en": "no_se_puede.json",
@@ -75,7 +132,7 @@
      "fuente": "google_earth",
      "pieza": "plataforma",
      "variables": [
-      "z",
+      "H",
       "H"
      ],
      "motivo": "por qué no se puede, en una frase"
@@ -87,14 +144,33 @@
    "herramienta": "medir_en_google_earth",
    "pieza": "plaza",
    "foto": null,
-   "texto": "Plaza (podio): medir cota de la base y alto en Google Earth.",
+   "texto": "Plaza (podio): medir en Google Earth a qué altura empieza Plaza (podio) y el alto de Plaza (podio).",
    "responde_en": "google_earth.json",
    "marcar": [
-    "en la vista 3D: el alto de Plaza (podio), desde su base hasta su punto más alto (o la altura del terreno en los dos puntos)"
+    "a qué altura empieza Plaza (podio): la altura del pie de Plaza (podio) sobre el terreno de alrededor (0 si arranca del suelo)",
+    "el alto de Plaza (podio): en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo encima; la distancia es el alto"
+   ],
+   "pasos": [
+    {
+     "variable": "z",
+     "pide": "a qué altura empieza Plaza (podio)",
+     "como": "la altura del pie de Plaza (podio) sobre el terreno de alrededor (0 si arranca del suelo)",
+     "factor": 1.0,
+     "pieza": "plaza",
+     "id": "plaza.z"
+    },
+    {
+     "variable": "H",
+     "pide": "el alto de Plaza (podio)",
+     "como": "en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo encima; la distancia es el alto",
+     "factor": 1.0,
+     "pieza": "plaza",
+     "id": "plaza.H"
+    }
    ],
    "respuesta": {
     "quien": "quién ha medido",
-    "medidas": "[{pieza: plaza, variable: z | H, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
+    "medidas": "[{pieza y variable de cada paso, valor: metros (lo medido × factor del paso), margen: metros (lo que dudas), como: en una frase}]"
    },
    "si_no_se_puede": {
     "responde_en": "no_se_puede.json",

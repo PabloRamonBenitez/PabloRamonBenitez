@@ -184,14 +184,24 @@
    "herramienta": "medir_en_google_earth",
    "pieza": "base",
    "foto": null,
-   "texto": "Base (planta baja y alas): medir ancho en Google Earth.",
+   "texto": "Base (planta baja y alas): medir en Google Earth el ancho de Base (planta baja y alas).",
    "responde_en": "google_earth.json",
    "marcar": [
-    "en la vista desde arriba, con la regla: ancho de Base (planta baja y alas), de borde a borde y pasando por el centro"
+    "el ancho de Base (planta baja y alas): desde arriba, con la regla: lo largo de su fachada principal, de esquina a esquina"
+   ],
+   "pasos": [
+    {
+     "variable": "W",
+     "pide": "el ancho de Base (planta baja y alas)",
+     "como": "desde arriba, con la regla: lo largo de su fachada principal, de esquina a esquina",
+     "factor": 1.0,
+     "pieza": "base",
+     "id": "base.W"
+    }
    ],
    "respuesta": {
     "quien": "quién ha medido",
-    "medidas": "[{pieza: base, variable: W, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
+    "medidas": "[{pieza y variable de cada paso, valor: metros (lo medido × factor del paso), margen: metros (lo que dudas), como: en una frase}]"
    },
    "si_no_se_puede": {
     "responde_en": "no_se_puede.json",

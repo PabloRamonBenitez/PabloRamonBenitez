@@ -189,3 +189,16 @@ def test_no_se_pide_medir_en_google_earth_lo_que_esta_en_una_fachada():
         ge = {e["pieza"] for e in enc if e["herramienta"] == "medir_en_google_earth"}
         assert "banda" not in ge and "sala" in ge
         assert not any("Google Earth" in q["texto"] for q in que_toca(c) if q.get("pieza") == "banda")
+
+
+def test_google_earth_pide_cada_medida_como_la_toma_quien_mide():
+    """Una pieza redonda se mide por su diámetro, una vez; de lado a lado se mide el ancho entero y el tablero guarda la mitad; lo que va
+    sobre otra pieza empieza donde acaba la de debajo, así que se pide el alto de esa (y no se repite)."""
+    from proceso.proyecto import pasos_google_earth
+    T = dict(piezas=[dict(id="podio", nombre="Podio", forma="cilindro"), dict(id="sala", nombre="Sala", forma="tronco_arcos")],
+             reglas=[dict(tipo="apoya_sobre", pieza="sala", sobre="podio")])
+    P = pasos_google_earth(T, "podio", ["W", "D", "radio", "H"])
+    assert [(x["pieza"], x["variable"]) for x in P] == [("podio", "W"), ("podio", "H")] and "diámetro" in P[0]["pide"]
+    P = pasos_google_earth(T, "sala", ["z", "semiancho", "largo"])
+    assert [(x["pieza"], x["variable"], x["factor"]) for x in P] == [("podio", "H", 1.0), ("sala", "semiancho", 0.5), ("sala", "largo", 1.0)]
+    assert "de ahí arranca Sala" in P[0]["como"] and P[0]["id"] == "podio.H"

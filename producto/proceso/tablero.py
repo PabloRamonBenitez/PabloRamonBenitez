@@ -487,7 +487,7 @@ class Tablero:
         for v in V: cuenta[v["estado"]] += 1
         return dict(formato=1, resumen=dict(cuenta), libres=self.libres(), variables=V, minas=M, relaciones=[dict(texto=e["texto"], tipo=e["tipo"], estado=e.get("estado", "sin_comprobar"), detalle=e.get("detalle"), grupo=e.get("grupo")) for e in self.ecuaciones if e["tipo"] not in ("identidad", "contencion")],
                     relaciones_vistas=self.vistas(), niveles=self.niveles(),
-                    epoca_del_proyecto=self.objetivo, cambios_entre_epocas=self.cambios, lecturas_discordantes=self.discordancias, supuestos_descartados=self.descartes, cascada=self.cascada, jugadas=self.jugadas())
+                    epoca_del_proyecto=self.objetivo, cambios_entre_epocas=self.cambios, lecturas_discordantes=self.discordancias, supuestos_descartados=sorted(self.descartes, key=lambda d: (d["pieza"], d["variable"], d["texto"])), cascada=self.cascada, jugadas=self.jugadas())
 
 
 NOMBRE = {"xc": "centro a lo ancho", "yc": "centro en fondo", "x": "posición a lo ancho", "y": "posición en fondo", "z": "cota de la base", "W": "ancho", "D": "fondo", "H": "alto", "zt": "cota superior",

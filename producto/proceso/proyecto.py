@@ -180,6 +180,38 @@ def que_toca(carpeta):
     return pasos + por_pieza(D, ctx)
 
 
+def pasos_google_earth(T, pieza, variables):
+    """Qué medir exactamente en Google Earth para cada variable que falta, dicho como lo hace quien mide, y cómo pasa su número al tablero:
+    lo que va al tablero es `factor` × lo medido (de lado a lado se mide el ancho entero; el tablero guarda la mitad). Una pieza redonda
+    se mide por su diámetro, una sola vez aunque falten su ancho, su fondo y su radio. Lo que va sobre otra pieza empieza donde acaba la de
+    debajo: se mide el alto de esa."""
+    P = {p["id"]: p for p in T["piezas"]}; p = P.get(pieza, {}); nom = p.get("nombre", pieza)
+    redonda = p.get("forma") in ("cilindro", "revolucion")
+    debajo = next((r["sobre"] for r in T.get("reglas", []) if r.get("tipo") == "apoya_sobre" and r.get("pieza") == pieza and r.get("sobre") in P), None)
+    out, hechas = [], set()
+    for v in variables:
+        if v == "H":
+            x = dict(variable="H", pide=f"el alto de {nom}", como=f"en 3D, con la regla: un punto al pie de {nom} y otro en su borde de arriba, justo encima; la distancia es el alto")
+        elif v == "zt":
+            x = dict(variable="zt", pide=f"la altura de lo más alto de {nom} sobre el terreno", como=f"en 3D, con la regla: un punto en el terreno junto al edificio y otro en lo más alto de {nom}, justo encima")
+        elif v == "z" and debajo:                                         # empieza donde acaba la de debajo: se mide el alto de esa
+            nd = P[debajo].get("nombre", debajo)
+            x = dict(variable="H", pieza=debajo, pide=f"el alto de {nd}", como=f"en 3D, con la regla: un punto al pie de {nd} y otro en su borde de arriba, justo al lado de {nom} (de ahí arranca {nom})")
+        elif v == "z":
+            x = dict(variable="z", pide=f"a qué altura empieza {nom}", como=f"la altura del pie de {nom} sobre el terreno de alrededor (0 si arranca del suelo)")
+        elif v in ("W", "D", "radio") and redonda:
+            if "diametro" in hechas: continue
+            hechas.add("diametro"); x = dict(variable="W", pide=f"el diámetro de {nom}", como=f"desde arriba, con la regla: de borde a borde de {nom}, pasando por el centro")
+        elif v == "W": x = dict(variable="W", pide=f"el ancho de {nom}", como=f"desde arriba, con la regla: lo largo de su fachada principal, de esquina a esquina")
+        elif v == "D": x = dict(variable="D", pide=f"el fondo de {nom}", como=f"desde arriba, con la regla: de su fachada principal a la de atrás, en perpendicular")
+        elif v == "semiancho": x = dict(variable="semiancho", factor=0.5, pide=f"el ancho de {nom} de lado a lado", como=f"desde arriba, con la regla: de un lado a otro por su parte más ancha, en perpendicular a hacia donde mira (el modelo guarda la mitad)")
+        elif v == "largo": x = dict(variable="largo", pide=f"el largo de {nom}", como=f"desde arriba, con la regla: de su frente a su punta de atrás, por el centro")
+        else: continue
+        x.setdefault("factor", 1.0); x.setdefault("pieza", pieza); x["id"] = f"{x['pieza']}.{x['variable']}"
+        if x["id"] not in hechas: hechas.add(x["id"]); out.append(x)
+    return out
+
+
 def encargos(carpeta, T, E, F):
     """Todo lo que el algoritmo le pide al agente (una persona en la pantalla o un modelo que mira la imagen), en una lista. Sale de la
     pasada, es decir, del buscaminas (proceso/buscaminas.py): un encargo por cada paso que TOCA con una herramienta que necesita que
@@ -202,17 +234,15 @@ def encargos(carpeta, T, E, F):
                             respuesta=dict(quien="quién las ha mirado (una persona o un modelo)", respuestas="[{id, es_el_edificio, vista, lado, partes: [ids de piezas]}]")))
             continue
         if not h and q.get("google_earth") and q.get("pieza"):           # se para: siempre queda medirlo en Google Earth (lo hace quien usa el sistema, con su regla)
-            from proceso.tablero import NOMBRE as NV
             de_fachada = next((p.get("cara") for p in T["piezas"] if p["id"] == q["pieza"] and p.get("dentro_de")), None) in ("frente", "lado")
             vs = [] if de_fachada else [v for v in q.get("variables", []) if v in ("H", "W", "D", "largo", "semiancho", "radio", "z", "zt")]      # lo de una fachada no se ve desde arriba
-            if vs:
-                i = q["pieza"]; nom = nombre.get(i, i); alto = [v for v in vs if v in ("H", "z", "zt")]; planta = [v for v in vs if v not in alto]
-                que = " y ".join(NV.get(v, v) for v in vs)
-                out.append(dict(id=f"medir_en_google_earth:{i}", herramienta="medir_en_google_earth", pieza=i, foto=None, texto=f"{nom}: medir {que} en Google Earth.", responde_en=RESPONDE_EN["medir_en_google_earth"],
-                                marcar=([f"en la vista desde arriba, con la regla: {', '.join(NV.get(v, v) for v in planta)} de {nom}, de borde a borde y pasando por el centro"] if planta else [])
-                                       + ([f"en la vista 3D: el alto de {nom}, desde su base hasta su punto más alto (o la altura del terreno en los dos puntos)"] if alto else []),
-                                respuesta=dict(quien="quién ha medido", medidas=f"[{{pieza: {i}, variable: {' | '.join(vs)}, valor: metros, margen: metros (lo que dudas), como: en una frase}}]"),
-                                si_no_se_puede=dict(responde_en="no_se_puede.json", respuesta=dict(fuente="google_earth", pieza=i, variables=vs, motivo="por qué no se puede, en una frase"))))
+            pasos = pasos_google_earth(T, q["pieza"], vs) if vs else []
+            if pasos:
+                i = q["pieza"]; nom = nombre.get(i, i); que = " y ".join(x["pide"] for x in pasos)
+                out.append(dict(id=f"medir_en_google_earth:{i}", herramienta="medir_en_google_earth", pieza=i, foto=None, texto=f"{nom}: medir en Google Earth {que}.", responde_en=RESPONDE_EN["medir_en_google_earth"],
+                                marcar=[f"{x['pide']}: {x['como']}" for x in pasos], pasos=pasos,
+                                respuesta=dict(quien="quién ha medido", medidas="[{pieza y variable de cada paso, valor: metros (lo medido × factor del paso), margen: metros (lo que dudas), como: en una frase}]"),
+                                si_no_se_puede=dict(responde_en="no_se_puede.json", respuesta=dict(fuente="google_earth", pieza=i, variables=[x["variable"] for x in pasos], motivo="por qué no se puede, en una frase"))))
             continue
         if h not in RESPONDE_EN or not q.get("pieza"): continue
         i, ref, f = q["pieza"], q.get("referencia"), q.get("fuente"); nom, nref = nombre.get(i, i), nombre.get(ref, ref)

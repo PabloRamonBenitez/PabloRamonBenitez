@@ -1261,19 +1261,24 @@
  "lecturas_discordantes": [],
  "supuestos_descartados": [
   {
+   "pieza": "plaza",
+   "variable": "zt",
+   "texto": "Plaza (podio), cota superior: el supuesto de -0.50–2.50 m no cuadra con las medidas y se descarta"
+  },
+  {
    "pieza": "sala_norte",
    "variable": "H",
    "texto": "Sala norte, alto: el supuesto de 17.27–18.33 m no cuadra con las medidas y se descarta"
   },
   {
    "pieza": "sala_norte",
-   "variable": "zt",
-   "texto": "Sala norte, cota superior: el supuesto de 18.24–19.36 m no cuadra con las medidas y se descarta"
+   "variable": "z",
+   "texto": "Sala norte, cota de la base: el supuesto de -0.50–2.50 m no cuadra con las medidas y se descarta"
   },
   {
    "pieza": "sala_norte",
-   "variable": "z",
-   "texto": "Sala norte, cota de la base: el supuesto de -0.50–2.50 m no cuadra con las medidas y se descarta"
+   "variable": "zt",
+   "texto": "Sala norte, cota superior: el supuesto de 18.24–19.36 m no cuadra con las medidas y se descarta"
   },
   {
    "pieza": "sala_sur",
@@ -1284,11 +1289,6 @@
    "pieza": "sala_sur",
    "variable": "zt",
    "texto": "Sala sur, cota superior: el supuesto de 18.24–19.36 m no cuadra con las medidas y se descarta"
-  },
-  {
-   "pieza": "plaza",
-   "variable": "zt",
-   "texto": "Plaza (podio), cota superior: el supuesto de -0.50–2.50 m no cuadra con las medidas y se descarta"
   }
  ],
  "cascada": [

@@ -157,6 +157,20 @@ alturas con personas y coches, auditoría), que queda dentro de este o para desp
    Google Earth, con un campo para escribir la medida, que se recoge y la vuelta se lanza sola). Fotos y diario en segundo plano. Móvil.
 5. **Publicada (privada) con los tres edificios**, probada en móvil y ordenador; documentación y resumen para la mañana.
 
+**Cambio de Pablo a las 23:50:** lo que importa planear es lo difícil de código; pantalla, visor y documentación «los vas a hacer y los vas
+a hacer bien». Orden acordado: (1) medir alturas con la cámara de cada foto (situar_foto.py existe y nadie lo usa: herramienta del
+buscaminas con encargo, respuesta y margen); (2) diseño escrito de piezas giradas y plantas de polígono en el tablero, para decidirlo con
+Pablo antes de tocar el centro; el visor, para ver el resultado. Lector automático y «digo un nombre» esperan a sus decisiones.
+
+**Cómo se sabe que está hecho (para que Pablo lo compruebe por la mañana):**
+- Alturas con la cámara: (a) prueba automática con un edificio inventado: una foto fabricada desde una cámara conocida, y el programa
+  recupera las alturas dentro de su margen; (b) a ciegas con datos reales: el alto de las salas ya medido por otro lado (unos 19 m) tiene
+  que salir dentro de ese margen en otra foto sin usarlo; (c) a ojo: por cada foto usada, una imagen con la circunferencia dibujada sobre
+  la foto real y las alturas escritas (privada, no en el repositorio); (d) el tablero y el diario dicen qué altura pasó de supuesta a
+  medida y con qué foto. Si algo no sale, se dice con su motivo.
+- Visor: medir con dos clics el diámetro de la plataforma da unos 46 m; tocar una pieza enseña sus medidas, su margen y de dónde salen.
+- Diseño del tablero: un documento con opciones; el centro sin tocar.
+
 Reglas: nada de pago ni búsquedas de pago; no se toca el entorno; ninguna foto de terceros al repositorio.
 Contestado a Pablo: los 27,55 m (largo de la aleta en punta del sureste) y los 11,55 m (del triángulo central al borde norte del óvalo
 de la sala de arriba) son partes que el modelo aún no tiene como piezas; conectar Google se puede con una clave suya, pero sus condiciones

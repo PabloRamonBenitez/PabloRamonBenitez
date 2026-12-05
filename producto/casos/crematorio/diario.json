@@ -151,6 +151,13 @@
     "Sala norte: mitad del ancho se estrecha de 2.00 a 0.67 m; largo: de supuesta a acotada (20.22–22.22 m).",
     "Medidas nuevas: 3 de Pablo, con la regla de Google Maps (imagen del 28/09/2023)."
    ]
+  },
+  {
+   "fecha": "2026-12-05T22:45:58",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
   }
  ],
  "entradas": {
@@ -160,7 +167,7 @@
   "evidencias.json": "655d82176ce9",
   "forma.json": "0ab8722e23cd",
   "fuentes.json": "dde4913d7ced",
-  "google_earth.json": "069aaf519b9a",
+  "google_earth.json": "eee8a2ff1d65",
   "lecturas.json": "b69ec54f7c0a",
   "lecturas_proceso.json": "6b4b210fc071",
   "no_se_puede.json": "89af87296540",

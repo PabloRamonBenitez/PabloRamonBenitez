@@ -6,14 +6,24 @@
    "herramienta": "medir_en_google_earth",
    "pieza": "bloque_bajo",
    "foto": null,
-   "texto": "Bloque bajo: medir fondo en Google Earth.",
+   "texto": "Bloque bajo: medir en Google Earth el fondo de Bloque bajo.",
    "responde_en": "google_earth.json",
    "marcar": [
-    "en la vista desde arriba, con la regla: fondo de Bloque bajo, de borde a borde y pasando por el centro"
+    "el fondo de Bloque bajo: desde arriba, con la regla: de su fachada principal a la de atrás, en perpendicular"
+   ],
+   "pasos": [
+    {
+     "variable": "D",
+     "pide": "el fondo de Bloque bajo",
+     "como": "desde arriba, con la regla: de su fachada principal a la de atrás, en perpendicular",
+     "factor": 1.0,
+     "pieza": "bloque_bajo",
+     "id": "bloque_bajo.D"
+    }
    ],
    "respuesta": {
     "quien": "quién ha medido",
-    "medidas": "[{pieza: bloque_bajo, variable: D, valor: metros, margen: metros (lo que dudas), como: en una frase}]"
+    "medidas": "[{pieza y variable de cada paso, valor: metros (lo medido × factor del paso), margen: metros (lo que dudas), como: en una frase}]"
    },
    "si_no_se_puede": {
     "responde_en": "no_se_puede.json",

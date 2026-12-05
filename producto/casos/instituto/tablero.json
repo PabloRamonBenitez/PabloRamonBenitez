@@ -98,54 +98,6 @@
    "convenio": true
   },
   {
-   "id": "alzado_principal:entrada.x:a_escala",
-   "pieza": "entrada",
-   "variable": "x",
-   "valor": 34.3,
-   "margen": 0.3,
-   "fuente": "alzado_principal",
-   "metodo": "medido_a_escala",
-   "lector": "lectura",
-   "mecanismo": "proyecto:plano@alzado_principal",
-   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
-  },
-  {
-   "id": "alzado_principal:entrada.W:a_escala",
-   "pieza": "entrada",
-   "variable": "W",
-   "valor": 11.1,
-   "margen": 0.6,
-   "fuente": "alzado_principal",
-   "metodo": "medido_a_escala",
-   "lector": "lectura",
-   "mecanismo": "proyecto:plano@alzado_principal",
-   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
-  },
-  {
-   "id": "alzado_principal:banda_entre_plantas.z:a_escala",
-   "pieza": "banda_entre_plantas",
-   "variable": "z",
-   "valor": 6.4,
-   "margen": 0.3,
-   "fuente": "alzado_principal",
-   "metodo": "medido_a_escala",
-   "lector": "lectura",
-   "mecanismo": "proyecto:plano@alzado_principal",
-   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
-  },
-  {
-   "id": "alzado_principal:banda_entre_plantas.zt:a_escala",
-   "pieza": "banda_entre_plantas",
-   "variable": "zt",
-   "valor": 7.8,
-   "margen": 0.3,
-   "fuente": "alzado_principal",
-   "metodo": "medido_a_escala",
-   "lector": "lectura",
-   "mecanismo": "proyecto:plano@alzado_principal",
-   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
-  },
-  {
    "fuente": "alzado_principal",
    "lector": "leer_plano",
    "mecanismo": "proyecto:plano@alzado_principal",
@@ -267,6 +219,98 @@
    "min": 8.22661,
    "max": 8.438469999999999,
    "valor": 8.33254,
+   "metodo": "medido_a_escala"
+  },
+  {
+   "fuente": "alzado_principal",
+   "lector": "leer_plano",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "id": "alzado_principal:entrada.W",
+   "pieza": "entrada",
+   "variable": "W",
+   "valor": 11.23569,
+   "margen": 0.19941137999999997,
+   "metodo": "medido_a_escala"
+  },
+  {
+   "fuente": "alzado_principal",
+   "lector": "leer_plano",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "id": "alzado_principal:entrada.x",
+   "pieza": "entrada",
+   "variable": "x",
+   "valor": 34.23789,
+   "margen": 0.24541577999999997,
+   "metodo": "medido_a_escala"
+  },
+  {
+   "fuente": "alzado_principal",
+   "lector": "leer_plano",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "id": "alzado_principal:entrada.zt",
+   "pieza": "entrada",
+   "variable": "zt",
+   "min": 4.864750000000001,
+   "max": 5.1134699999999995,
+   "valor": 4.98911,
+   "metodo": "medido_a_escala"
+  },
+  {
+   "fuente": "alzado_principal",
+   "lector": "leer_plano",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "id": "alzado_principal:entrada.z",
+   "pieza": "entrada",
+   "variable": "z",
+   "min": 2.122180000000001,
+   "max": 2.40097,
+   "valor": 2.2615750000000006,
+   "metodo": "medido_a_escala"
+  },
+  {
+   "fuente": "alzado_principal",
+   "lector": "leer_plano",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "id": "alzado_principal:banda_entre_plantas.W",
+   "pieza": "banda_entre_plantas",
+   "variable": "W",
+   "valor": 165.9,
+   "margen": 0.02,
+   "metodo": "cota_escrita"
+  },
+  {
+   "fuente": "alzado_principal",
+   "lector": "leer_plano",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "id": "alzado_principal:banda_entre_plantas.x",
+   "pieza": "banda_entre_plantas",
+   "variable": "x",
+   "valor": 0.0,
+   "margen": 0.17694,
+   "metodo": "medido_a_escala"
+  },
+  {
+   "fuente": "alzado_principal",
+   "lector": "leer_plano",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "id": "alzado_principal:banda_entre_plantas.zt",
+   "pieza": "banda_entre_plantas",
+   "variable": "zt",
+   "min": 7.0765,
+   "max": 7.3009699999999995,
+   "valor": 7.188734999999999,
+   "metodo": "medido_a_escala"
+  },
+  {
+   "fuente": "alzado_principal",
+   "lector": "leer_plano",
+   "mecanismo": "proyecto:plano@alzado_principal",
+   "id": "alzado_principal:banda_entre_plantas.z",
+   "pieza": "banda_entre_plantas",
+   "variable": "z",
+   "min": 5.39557,
+   "max": 5.63847,
+   "valor": 5.5170200000000005,
    "metodo": "medido_a_escala"
   },
   {
@@ -468,14 +512,15 @@
    "id": "inst10.jpg:torre.D",
    "pieza": "torre",
    "variable": "D",
-   "min": 11.26,
-   "max": 18.6,
-   "valor": 15.02,
+   "min": 11.45,
+   "max": 21.11,
+   "valor": 16.17,
    "fuente": "inst10",
    "metodo": "caja_en_esquina",
    "lector": "leer_cajas",
    "mecanismo": "caja@inst10.jpg",
    "apoyada_en": [
+    "caja@inst5.jpg",
     "proyecto:plano@alzado_principal"
    ],
    "epoca": "1971",
@@ -697,6 +742,16 @@
   }
  ],
  "sin_trasladar": [],
+ "rechazadas": [
+  {
+   "fuente": "aerea_epoca",
+   "piezas": [
+    "bloque_bajo"
+   ],
+   "herramienta": "leer_cajas",
+   "motivo": "hay pocas líneas dentro de la cara para fijar su fuga"
+  }
+ ],
  "hechos_que_no_entran": [
   "bloque bajo y torre son paralelas: en esta capa todas las piezas van alineadas con los ejes: no añade nada"
  ],

@@ -507,10 +507,10 @@
    ],
    "porque": "vista aérea en escorzo «15ddceeb9607b6»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "plaza",
-   "como": "por su contorno, tomando Plaza (podio) como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Plataforma de las salas (ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar por su contorno, tomando Plaza (podio) como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (ortofoto, ortofoto_bing), así que no sería una segunda fuente independiente",
+   "texto": "Plataforma de las salas (ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (ortofoto, ortofoto_bing): no sería una segunda fuente independiente."
   },
   {
    "pieza": "plataforma",
@@ -531,10 +531,10 @@
    ],
    "porque": "vista aérea en escorzo «15ddceeb9607b6»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "plaza",
-   "como": "por su contorno, tomando Plaza (podio) como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Plataforma de las salas (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar por su contorno, tomando Plaza (podio) como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (ortofoto, ortofoto_bing), así que no sería una segunda fuente independiente",
+   "texto": "Plataforma de las salas (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (ortofoto, ortofoto_bing): no sería una segunda fuente independiente."
   }
  ],
  "en_espera": [],

@@ -98,3 +98,25 @@ def test_los_encargos_salen_de_la_pasada_y_una_clasificacion_contestada_entra_en
     frases = " ".join(json.load(open(tmp_path / "diario.json"))["vueltas"][-1]["frases"]); assert "Clasificación de una persona: 1 fuente clasificada; 1 rechazada" in frases
     assert not any(q.get("herramienta") == "clasificar" for q in que_toca(c))                                # ya no queda nada sin clasificar
     ejecutar(c); assert json.load(open(tmp_path / "clasificacion.json"))["aplicada"]["fecha"] == C["aplicada"]["fecha"]          # no se vuelve a aplicar
+
+
+def test_si_quien_mira_contesta_que_no_se_puede_el_buscaminas_pasa_a_la_siguiente_fuente(tmp_path):
+    """Un encargo puede contestarse «aquí no se puede», con su motivo (no_se_puede.json). En la vuelta siguiente esa fuente queda
+    apuntada como que no sirve para eso, el buscaminas propone la siguiente, el diario lo cuenta y no se vuelve a aplicar. Sin motivo,
+    o con una fuente que no existe, no entra."""
+    from proceso.proyecto import que_toca
+    m = lambda p, k, v, f: dict(id=f"{f}:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.03, fuente=f, metodo="medida")
+    P = [dict(id="bloque", nombre="Bloque", forma="prisma", nivel=1), dict(id="torre", nombre="Torre", forma="prisma", nivel=1)]
+    json.dump(dict(formato=1, piezas=P, medidas_declaradas=[m("bloque", k, v, f) for k, v in dict(x=0, W=60, y=0, D=14, z=0, zt=8).items() for f in ("plano", "satelite")], reglas=[]), open(tmp_path / "tablero_base.json", "w"))
+    json.dump(dict(formato=1, partes=["bloque", "torre"], imagenes=[dict(id="orto_a", es_el_edificio="si", vista="cenital", partes=["bloque", "torre"]), dict(id="orto_b", es_el_edificio="si", vista="cenital", partes=["bloque", "torre"])]), open(tmp_path / "fuentes.json", "w"))
+    c = str(tmp_path); ejecutar(c)
+    paso = next(q for q in que_toca(c) if q.get("pieza") == "torre"); primera = paso["fuente"]; otra = {"orto_a": "orto_b", "orto_b": "orto_a"}[primera]
+    enc = next(e for e in json.load(open(tmp_path / "encargos.json"))["encargos"] if e.get("pieza") == "torre"); assert enc["si_no_se_puede"]["responde_en"] == "no_se_puede.json"
+    json.dump(dict(quien="un modelo", respuestas=[dict(fuente=primera, pieza="torre", variables=paso["variables"], motivo="la torre sale tapada por su sombra"),
+                                                 dict(fuente="no_existe", pieza="torre", motivo="x"), dict(fuente=otra, pieza="torre", motivo="  ")]), open(tmp_path / "no_se_puede.json", "w"))
+    ejecutar(c); F = {im["id"]: im for im in json.load(open(tmp_path / "fuentes.json"))["imagenes"]}
+    assert F[primera]["no_sirve"][0]["motivo"] == "la torre sale tapada por su sombra" and not F[otra].get("no_sirve")
+    paso2 = next(q for q in que_toca(c) if q.get("pieza") == "torre"); assert paso2["fuente"] == otra                     # pasa a la siguiente
+    C = json.load(open(tmp_path / "no_se_puede.json")); assert C["aplicada"]["aceptadas"] == 1 and len(C["aplicada"]["rechazadas"]) == 2
+    frases = " ".join(json.load(open(tmp_path / "diario.json"))["vueltas"][-1]["frases"]); assert "No se puede, según un modelo: torre en «" + primera + "» (la torre sale tapada por su sombra)" in frases
+    ejecutar(c); assert json.load(open(tmp_path / "no_se_puede.json"))["aplicada"]["fecha"] == C["aplicada"]["fecha"]       # no se vuelve a aplicar

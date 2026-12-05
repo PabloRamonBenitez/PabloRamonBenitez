@@ -135,37 +135,59 @@
    }
   },
   {
-   "id": "medir_anillos:barril:columna",
+   "id": "medir_anillos:barril:visera",
    "herramienta": "medir_anillos",
    "pieza": "barril",
    "foto": "F02",
-   "referencia": "columna",
-   "texto": "Barril: medir su radio y sus cotas por su contorno en «F02», tomando Columna como referencia (hay que señalar el contorno de las dos). Es la segunda fuente, independiente, que hace falta para cerrarlo.",
+   "referencia": "visera",
+   "texto": "Barril: medir su radio y sus cotas por su contorno en «F02», tomando Visera como referencia (hay que señalar el contorno de las dos). Es la segunda fuente, independiente, que hace falta para cerrarlo.",
    "responde_en": "anillos.json",
    "marcar": [
-    "de Columna (la referencia) y de Barril: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"
+    "de Visera (la referencia) y de Barril: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"
    ],
    "respuesta": {
     "foto": "F02",
     "tamano": "[ancho, alto] de la foto en píxeles",
-    "conjunto": "[{pieza: columna o barril, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+    "conjunto": "[{pieza: visera o barril, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F02",
+     "pieza": "barril",
+     "variables": [
+      "radio"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
    }
   },
   {
-   "id": "medir_anillos:cuello:columna",
+   "id": "medir_anillos:cuello:visera",
    "herramienta": "medir_anillos",
    "pieza": "cuello",
-   "foto": "F14",
-   "referencia": "columna",
-   "texto": "Cuello: medir su radio y sus cotas por su contorno en «F14», tomando Columna como referencia (hay que señalar el contorno de las dos). Es la segunda fuente, independiente, que hace falta para cerrarlo.",
+   "foto": "F02",
+   "referencia": "visera",
+   "texto": "Cuello: medir su radio y sus cotas por su contorno en «F02», tomando Visera como referencia (hay que señalar el contorno de las dos). Es la segunda fuente, independiente, que hace falta para cerrarlo.",
    "responde_en": "anillos.json",
    "marcar": [
-    "de Columna (la referencia) y de Cuello: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"
+    "de Visera (la referencia) y de Cuello: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"
    ],
    "respuesta": {
-    "foto": "F14",
+    "foto": "F02",
     "tamano": "[ancho, alto] de la foto en píxeles",
-    "conjunto": "[{pieza: columna o cuello, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+    "conjunto": "[{pieza: visera o cuello, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F02",
+     "pieza": "cuello",
+     "variables": [
+      "H"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
    }
   },
   {
@@ -183,6 +205,18 @@
     "foto": "F09",
     "tamano": "[ancho, alto] de la foto en píxeles",
     "conjunto": "[{pieza: cuello o columna, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F09",
+     "pieza": "columna",
+     "variables": [
+      "z",
+      "H"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
    }
   },
   {
@@ -200,6 +234,18 @@
     "foto": "F09",
     "tamano": "[ancho, alto] de la foto en píxeles",
     "conjunto": "[{pieza: columna o remate, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F09",
+     "pieza": "remate",
+     "variables": [
+      "z",
+      "H"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
    }
   },
   {
@@ -217,6 +263,18 @@
     "foto": "F09",
     "tamano": "[ancho, alto] de la foto en píxeles",
     "conjunto": "[{pieza: columna o tambor, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F09",
+     "pieza": "tambor",
+     "variables": [
+      "z",
+      "H"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
    }
   },
   {
@@ -234,6 +292,18 @@
     "foto": "F09",
     "tamano": "[ancho, alto] de la foto en píxeles",
     "conjunto": "[{pieza: columna o banda, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F09",
+     "pieza": "banda",
+     "variables": [
+      "z",
+      "H"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
    }
   },
   {
@@ -251,6 +321,18 @@
     "foto": "F09",
     "tamano": "[ancho, alto] de la foto en píxeles",
     "conjunto": "[{pieza: columna o visera, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F09",
+     "pieza": "visera",
+     "variables": [
+      "z",
+      "H"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
    }
   }
  ]

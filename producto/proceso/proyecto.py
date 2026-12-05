@@ -10,7 +10,7 @@ import json, os, sys
 CON_LECTOR = {"tablero_base.json", "representacion.json", "cotas.json", "lecturas.json", "evidencias.json", "planos.json", "textos.json", "vistas_arriba.json", "vistas_arriba_lecturas.json",
               "abatimientos.json", "cajas.json", "cajas_lecturas.json", "situaciones.json", "situar_lecturas.json", "anillos.json", "anillos_lecturas.json", "fuentes.json", "seleccion.json", "edificio.json",
               "tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "forma.json", "forma_lecturas.json", "diario.json",
-              "clasificacion.json", "lecturas_proceso.json"}                 # lecturas_proceso.json lo lee el expediente antiguo (expediente/formato.py) al construir el tablero
+              "clasificacion.json", "no_se_puede.json", "lecturas_proceso.json"}                 # lecturas_proceso.json lo lee el expediente antiguo (expediente/formato.py) al construir el tablero
 RESPONDE_EN = {"situar": "situaciones.json", "abatir": "abatimientos.json", "leer_cajas": "cajas.json", "medir_anillos": "anillos.json",     # dónde deja el agente lo que
                "leer_plano": "planos.json", "vista_arriba": "vistas_arriba.json", "clasificar": "clasificacion.json"}                       # señala o contesta, por herramienta
 ESQUINAS = "abajo a la izquierda, abajo a la derecha, arriba a la derecha, arriba a la izquierda"
@@ -58,6 +58,30 @@ def aplicar_clasificacion(carpeta):
     return (f"Clasificación de {C.get('quien') or 'quien las miró'}: {ok} fuente{'s' if ok != 1 else ''} clasificada{'s' if ok != 1 else ''}"
             + (f"; {len(mal)} rechazada{'s' if len(mal) != 1 else ''} ({'; '.join(str(m['id']) + ': ' + m['motivo'] for m in mal[:3])})" if mal else "")
             + (f"; {len(dis)} no coincide{'n' if len(dis) != 1 else ''} con lo que ya se sabía ({'; '.join(d['id'] + ': ' + d['texto'] for d in dis[:3])})" if dis else "") + ".")
+
+
+def aplicar_no_se_puede(carpeta):
+    """Si quien mira una imagen contesta a un encargo que ahí no se puede (`no_se_puede.json`: {quien, respuestas: [{fuente, pieza,
+    variables?, motivo}]}), se apunta en esa fuente de la lista (`no_sirve`), y el buscaminas ya no la propone para eso: pasa a la
+    siguiente fuente, o pide buscar otra. Solo se aceptan fuentes y piezas que existen, y siempre con un motivo. Unas respuestas ya
+    aplicadas no se vuelven a aplicar. Devuelve una frase para el diario, o None."""
+    import hashlib, datetime
+    C, F, T = _lee(carpeta, "no_se_puede.json"), _lee(carpeta, "fuentes.json"), _lee(carpeta, "tablero.json") or _lee(carpeta, "tablero_base.json") or {}
+    if not C or not F or not C.get("respuestas"): return None
+    huella = hashlib.sha1(json.dumps(C["respuestas"], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+    if (C.get("aplicada") or {}).get("huella") == huella: return None
+    por = {im["id"]: im for im in F["imagenes"]}; piezas = {p["id"] for p in T.get("piezas", [])} | set(F.get("partes", [])); ok, mal = [], []
+    for r in C["respuestas"]:
+        im = por.get(r.get("fuente"))
+        if not im or r.get("pieza") not in piezas or not str(r.get("motivo") or "").strip(): mal.append(dict(r, rechazo="fuente o pieza que no existe, o sin motivo")); continue
+        n = dict(pieza=r["pieza"], variables=list(r.get("variables") or []), motivo=r["motivo"].strip(), quien=C.get("quien") or "quien la miró")
+        if n not in im.setdefault("no_sirve", []): im["no_sirve"].append(n); ok.append(r)        # en el diario, solo lo que entra ahora
+    json.dump(F, open(os.path.join(carpeta, "fuentes.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    C["aplicada"] = dict(huella=huella, fecha=datetime.datetime.now().isoformat(timespec="seconds"), aceptadas=len(C["respuestas"]) - len(mal), rechazadas=mal)
+    json.dump(C, open(os.path.join(carpeta, "no_se_puede.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if not ok: return f"Respuestas «no se puede» rechazadas: {len(mal)} (fuente o pieza que no existe, o sin motivo)." if mal else None
+    return ("No se puede, según " + (C.get("quien") or "quien las miró") + ": " + "; ".join(f"{r['pieza']} en «{r['fuente']}» ({r['motivo'].strip()})" for r in ok[:4])
+            + (f"; y {len(ok) - 4} más" if len(ok) > 4 else "") + (f". Rechazadas: {len(mal)}" if mal else "") + ".")
 
 
 def comprobar(carpeta):
@@ -160,6 +184,7 @@ def encargos(carpeta, T, E, F):
             e.update(marcar=["en la vista desde arriba, " + (f"tres puntos o más del borde de {nom}" + ("" if redonda else ", para leer dónde está su centro") if forma.get(i) in ("cilindro", "revolucion") else f"las cuatro esquinas de la planta de {nom}")],
                      respuesta=dict(circulos=f"[{{pieza: {i}, variable: {k}, factor: {1 if k == 'radio' else 2}, pista: {{centro_m: [x, y], radio_m: r}}}}]") if redonda
                                else dict(lecturas_declaradas=f"[{{pieza: {i}, variable: {' | '.join(vs)}, valor: metros, margen: metros, fuente: {f}}}]"))
+        e["si_no_se_puede"] = dict(responde_en="no_se_puede.json", respuesta=dict(fuente=f, pieza=i, variables=q.get("variables") or [], motivo="por qué no se puede, en una frase"))
         out.append(e)
     return out
 
@@ -188,6 +213,11 @@ def diario(carpeta, antes, E, T, notas=()):
     for m in T["medidas"]:
         if m.get("id") not in ids: nuevas[m.get("lector") or m.get("metodo") or "?"] = nuevas.get(m.get("lector") or m.get("metodo") or "?", 0) + 1
     if antes and antes.get("tablero") and nuevas: frases.append("Medidas nuevas: " + ", ".join(f"{n} de {l}" for l, n in sorted(nuevas.items())) + ".")
+    clave_r = lambda r: (r.get("fuente"), tuple(r.get("piezas", [])), r.get("herramienta"), r.get("motivo"))
+    ya_r = {clave_r(r) for r in ((antes or {}).get("tablero") or {}).get("rechazadas", [])}
+    for r in T.get("rechazadas", []):
+        if antes and antes.get("tablero") is not None and clave_r(r) not in ya_r:
+            frases.append(f"Respuesta rechazada por el algoritmo ({r.get('herramienta')}, {', '.join(nombre.get(q, q) for q in r.get('piezas', []))} en «{r.get('fuente')}»): {r.get('motivo')}.")
     fa, fn = ((antes or {}).get("forma") or {}).get("contraste", {}).get("estado"), (_lee(carpeta, "forma_lecturas.json") or {}).get("contraste", {}).get("estado")
     if fn and fa != fn: frases.append(f"La forma levantada con vídeo pasa a: {fn.replace('_', ' ')}.")
     resumen = f"{', '.join(f'{n} {k}' for k, n in sorted(E['resumen'].items()))}; {len(E.get('minas', []))} contradicciones"
@@ -204,7 +234,7 @@ def diario(carpeta, antes, E, T, notas=()):
 def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=None, videos=()):
     """forma_trabajo: carpeta de trabajo de la forma (fuera del repositorio). Con vídeos, o con fotos ya preparadas y sin nube, se
     levanta la forma (lo caro); con la nube, se mide. Haya o no carpeta de trabajo, lo medido se contrasta en cada vuelta con el tablero."""
-    unificar_fuentes(carpeta); clasificada = aplicar_clasificacion(carpeta)
+    unificar_fuentes(carpeta); clasificada = aplicar_clasificacion(carpeta); no_se_puede = aplicar_no_se_puede(carpeta)
     antes_de_empezar = dict(estado=_lee(carpeta, "tablero_estado.json"), tablero=_lee(carpeta, "tablero.json"), forma=_lee(carpeta, "forma_lecturas.json"))
     from proceso import al_tablero, leer_cajas, situar, jugadas, planos_tablero, revolucion, levantar_forma
     from proceso.tablero import resolver
@@ -225,7 +255,7 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=N
         levantar_forma.al_dia(carpeta)                              # lo medido en la forma, contrastado con el tablero de esta vuelta
     P = planos_tablero.dibujables(T, E); escribe("planos_tablero.json", P)
     escribe("encargos.json", dict(formato=1, encargos=encargos(carpeta, T, E, lee("fuentes.json"))))
-    diario(carpeta, antes_de_empezar, E, T, notas=[clasificada])
+    diario(carpeta, antes_de_empezar, E, T, notas=[clasificada, no_se_puede])
     ed = lee("edificio.json") or {}; FL = lee("forma_lecturas.json"); J = jugadas.peticiones(T, E, lee("fuentes.json"), nombres=[ed["nombre"]] if ed.get("nombre") else []) + jugadas.de_la_forma(FL)
     escribe("jugadas.json", dict(formato=1, resumen=jugadas.resumen(J), caras_para_abatir=jugadas.caras_listas(E, T["piezas"]), peticiones=J, en_espera=jugadas.en_espera(E),
                                  forma=dict(resumen=FL.get("resumen"), avisos=FL.get("avisos", [])) if FL else None))

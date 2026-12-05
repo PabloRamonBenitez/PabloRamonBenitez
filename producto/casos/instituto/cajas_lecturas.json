@@ -85,6 +85,11 @@
    }
   },
   {
+   "foto": "aerea_epoca.jpg",
+   "pieza": "bloque_bajo",
+   "error": "hay pocas líneas dentro de la cara para fijar su fuga"
+  },
+  {
    "foto": "inst10.jpg",
    "pieza": "torre",
    "epoca": "1971",
@@ -139,11 +144,11 @@
      60.7
     ]
    ],
-   "escala": "despiece de la fachada, leído en el plano «alzado principal»",
+   "escala": "despiece de la fachada, leído en la foto inst5.jpg",
    "fondo": {
-    "valor": 15.01917690194069,
-    "min": 11.25723497965096,
-    "max": 18.60384089789029
+    "valor": 16.17449820208997,
+    "min": 11.452074407111958,
+    "max": 21.10686935679729
    },
    "fondo_en_plantas": 2.8
   }
@@ -187,14 +192,15 @@
    "id": "inst10.jpg:torre.D",
    "pieza": "torre",
    "variable": "D",
-   "min": 11.26,
-   "max": 18.6,
-   "valor": 15.02,
+   "min": 11.45,
+   "max": 21.11,
+   "valor": 16.17,
    "fuente": "inst10",
    "metodo": "caja_en_esquina",
    "lector": "leer_cajas",
    "mecanismo": "caja@inst10.jpg",
    "apoyada_en": [
+    "caja@inst5.jpg",
     "proyecto:plano@alzado_principal"
    ],
    "epoca": "1971",

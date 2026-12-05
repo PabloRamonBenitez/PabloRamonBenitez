@@ -335,7 +335,17 @@
     }
    ],
    "nota": "foto de época desde la calle",
-   "epoca": "1971"
+   "epoca": "1971",
+   "no_sirve": [
+    {
+     "pieza": "bloque_bajo",
+     "variables": [
+      "D"
+     ],
+     "motivo": "el bloque bajo se ve casi de canto a lo largo de la calle y no se ve ninguno de sus dos extremos (el cercano queda fuera de la foto y el lejano se ve de canto): no hay dos caras en esquina",
+     "quien": "Claude, mirando la imagen (05/12, noche)"
+    }
+   ]
   },
   {
    "fuente": "hypeandhyper.com",
@@ -411,7 +421,17 @@
      ]
     }
    ],
-   "nota": "conjunto entero desde arriba; reproducida en espejo (el rótulo de la cubierta se lee al revés) y ampliada con poca nitidez"
+   "nota": "conjunto entero desde arriba; reproducida en espejo (el rótulo de la cubierta se lee al revés) y ampliada con poca nitidez",
+   "no_sirve": [
+    {
+     "pieza": "torre",
+     "variables": [
+      "y"
+     ],
+     "motivo": "el pie de la torre no se ve: lo tapa el bloque bajo, y el punto donde su arista asoma por encima del bloque no está a una altura conocida de la torre",
+     "quien": "Claude, mirando la imagen (05/12, noche)"
+    }
+   ]
   },
   {
    "fuente": "hypeandhyper.com",
@@ -466,7 +486,17 @@
    ],
    "hechos": [],
    "nota": "vista desde arriba de hoy, leída con proceso/vista_arriba.py (vistas_arriba_lecturas.json): el círculo del disco",
-   "clasificada": "por Claude, 05/12/2026"
+   "clasificada": "por Claude, 05/12/2026",
+   "no_sirve": [
+    {
+     "pieza": "torre",
+     "variables": [
+      "y"
+     ],
+     "motivo": "en la vista de hoy no se distingue con seguridad la cubierta de la torre de su fachada y de su sombra, y la fachada de la calle del bloque bajo de 1971, desde la que se mide el fondo, ya no existe (del bloque quedan dos tramos y alrededor hay un centro comercial)",
+     "quien": "Claude, mirando la imagen (05/12, noche)"
+    }
+   ]
   },
   {
    "id": "huella_osm",
@@ -484,7 +514,17 @@
    ],
    "hechos": [],
    "nota": "huella del mapa de hoy, trazada sobre la vista de Bing (vistas_arriba.json: depende_de bing); del bloque bajo solo quedan dos tramos",
-   "clasificada": "por Claude, 05/12/2026"
+   "clasificada": "por Claude, 05/12/2026",
+   "no_sirve": [
+    {
+     "pieza": "torre",
+     "variables": [
+      "y"
+     ],
+     "motivo": "no tenemos la huella de la torre (la descarga del mapa abierto falló) y, aunque la hubiera, la fachada de la calle de 1971, desde la que se mide el fondo, ya no existe",
+     "quien": "Claude, mirando la imagen (05/12, noche)"
+    }
+   ]
   },
   {
    "id": "hypeandhyper_2021",

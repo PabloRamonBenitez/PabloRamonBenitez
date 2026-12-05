@@ -1,0 +1,44 @@
+{
+ "formato": 1,
+ "quien": "Claude, mirando la imagen (05/12, noche)",
+ "respuestas": [
+  {
+   "fuente": "satelite_bing",
+   "pieza": "torre",
+   "variables": [
+    "y"
+   ],
+   "motivo": "en la vista de hoy no se distingue con seguridad la cubierta de la torre de su fachada y de su sombra, y la fachada de la calle del bloque bajo de 1971, desde la que se mide el fondo, ya no existe (del bloque quedan dos tramos y alrededor hay un centro comercial)"
+  },
+  {
+   "fuente": "inst10",
+   "pieza": "bloque_bajo",
+   "variables": [
+    "D"
+   ],
+   "motivo": "el bloque bajo se ve casi de canto a lo largo de la calle y no se ve ninguno de sus dos extremos (el cercano queda fuera de la foto y el lejano se ve de canto): no hay dos caras en esquina"
+  },
+  {
+   "fuente": "huella_osm",
+   "pieza": "torre",
+   "variables": [
+    "y"
+   ],
+   "motivo": "no tenemos la huella de la torre (la descarga del mapa abierto falló) y, aunque la hubiera, la fachada de la calle de 1971, desde la que se mide el fondo, ya no existe"
+  },
+  {
+   "fuente": "aerea_epoca",
+   "pieza": "torre",
+   "variables": [
+    "y"
+   ],
+   "motivo": "el pie de la torre no se ve: lo tapa el bloque bajo, y el punto donde su arista asoma por encima del bloque no está a una altura conocida de la torre"
+  }
+ ],
+ "aplicada": {
+  "huella": "53d58e1b6893",
+  "fecha": "2026-12-05T21:10:18",
+  "aceptadas": 4,
+  "rechazadas": []
+ }
+}

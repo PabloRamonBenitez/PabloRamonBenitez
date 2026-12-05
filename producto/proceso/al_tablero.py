@@ -37,6 +37,23 @@ def _lee(carpeta, nombre):
     p = os.path.join(carpeta, nombre); return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
 
+def rechazadas(carpeta):
+    """Las respuestas del agente que el algoritmo ha rechazado, con su motivo: [{fuente, piezas, herramienta, motivo}]. El buscaminas no
+    vuelve a pedir lo mismo con esa fuente; se puede señalar otra vez con más cuidado (borrando la respuesta rechazada) o pasar a otra.
+    Las de abatir se añaden al construir el tablero, porque se miden con él."""
+    base = lambda f: os.path.splitext(str(f))[0]; out = []
+    for l in (_lee(carpeta, "cajas_lecturas.json") or {}).get("lecturas", []):
+        if l.get("error"): out.append(dict(fuente=base(l.get("foto")), piezas=[l.get("pieza")], herramienta="leer_cajas", motivo=l["error"]))
+    for archivo, lecturas, clave, herramienta in (("anillos.json", "anillos_lecturas.json", "lecturas", "medir_anillos"), ("situaciones.json", "situar_lecturas.json", "situaciones", "situar")):
+        marcadas = {}                                                # qué piezas se señalaron en cada foto
+        for a in (_lee(carpeta, archivo) or {}).get(clave, []):
+            marcadas.setdefault(a.get("foto"), set()).update(x.get("pieza") for x in (a.get("conjunto") or a.get("anillos") or a.get("puntos") or []) if x.get("pieza"))
+            if a.get("referencia"): marcadas[a.get("foto")].add(a["referencia"])
+        for l in (_lee(carpeta, lecturas) or {}).get("lecturas", []):
+            if l.get("aceptado") is False: out.append(dict(fuente=base(l.get("foto")), piezas=sorted(marcadas.get(l.get("foto"), set())), herramienta=herramienta, motivo=l.get("motivo")))
+    return out
+
+
 # ---------- del expediente que ya existe ----------
 def desde_expediente(carpeta):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -135,13 +152,15 @@ def desde_plano(pl, plano, tol_px=5):
             elif fv:
                 a, b = fv(y); M.append(dict(base, id=f"{pl['id']}:{pid}.{var}", pieza=pid, variable=var, min=a, max=b, valor=(a + b) / 2, metodo="medido_a_escala"))
         if not fv and y0 is not None and y1 is not None: M.append(dict(base, id=f"{pl['id']}:{pid}.H", pieza=pid, variable="H", valor=(y1 - y0) * mpx, margen=(y1 - y0) * mpx * 0.08 + 2 * mpx, metodo="medido_a_escala"))
+    hechas = set()                                                 # una misma cadena de cotas solo se pasa una vez: otra pieza del mismo ancho ya tiene la cota total
     for pid, (x0, y0, x1, y1) in pl["piezas"].items():           # cadena: tramos acotados que cubren el ancho de una pieza
         tr = sorted([c for c in H if min(c["p0"][0], c["p1"][0]) >= x0 - tol_px and max(c["p0"][0], c["p1"][0]) <= x1 + tol_px and c["largo_px"] < (x1 - x0) - tol_px], key=lambda c: min(c["p0"][0], c["p1"][0]))
         filas = {}
         for c in tr: filas.setdefault(c["p0"][1], []).append(c)
         for y, cs in filas.items():
-            if len(cs) >= 2 and abs(sum(c["largo_px"] for c in cs) - (x1 - x0)) <= tol_px * len(cs):
-                partes = []
+            clave = tuple((min(c["p0"][0], c["p1"][0]), max(c["p0"][0], c["p1"][0]), c["p0"][1]) for c in cs)
+            if len(cs) >= 2 and abs(sum(c["largo_px"] for c in cs) - (x1 - x0)) <= tol_px * len(cs) and clave not in hechas:
+                hechas.add(clave); partes = []
                 for k, c in enumerate(cs):
                     tid = f"{pl['id']}_{pid}_tramo{k + 1}"; P.append(dict(id=tid, nombre=f"Tramo {k + 1} de {pid.replace('_', ' ')}", solo=[ancho]))
                     M.append(dict(base, id=f"{tid}.{ancho}", pieza=tid, variable=ancho, valor=c["valor_m"], margen=0.02, metodo="cota_escrita")); partes.append([tid, ancho])
@@ -269,7 +288,7 @@ def construir(carpeta):
     reglas += vistos["reglas"]
     for p in piezas.values():                                      # un cuerpo redondo mide lo mismo de ancho que de fondo: es su definición
         if p.get("forma") in REDONDAS and not p.get("solo"): reglas.append(dict(tipo="igual", a=[p["id"], "W"], b=[p["id"], "D"], comprobada=True))
-    T = dict(formato=1, piezas=list(piezas.values()), medidas=medidas, reglas=reglas, sin_trasladar=notas)
+    T = dict(formato=1, piezas=list(piezas.values()), medidas=medidas, reglas=reglas, sin_trasladar=notas, rechazadas=rechazadas(carpeta))
     if vistos["fuera"]: T["hechos_que_no_entran"] = vistos["fuera"]
     if base.get("epoca"): T["epoca"] = base["epoca"]                # la época del proyecto: las medidas de otra época no se cruzan a ciegas
     # lo que se mide apoyándose en lo que el tablero ya sabe (una cara abatida, una altura por sombra) va en una segunda pasada, con el tablero resuelto
@@ -284,6 +303,7 @@ def construir(carpeta):
             nuevas, nota = medidas_para_el_tablero(E, a["foto"], a["pieza"], a["cara_del_tablero"], a["referencia_px"], a["marcas"], a.get("error_al_senalar_px", 2.0), formas={p["id"]: p.get("forma") for p in piezas.values()},
                                                    en_cara={p["id"]: (p.get("dentro_de"), p.get("cara")) for p in piezas.values() if p.get("dentro_de")}, margen_extra_m=a.get("margen_extra_m"))
             nuevas_todas += nuevas; T.setdefault("notas_de_abatimiento", []).append(f"{a['foto']}: {nota}")
+            if not nuevas: T.setdefault("rechazadas", []).append(dict(fuente=os.path.splitext(a["foto"])[0], piezas=sorted({m["pieza"] for m in a["marcas"]}), herramienta="abatir", motivo=nota))
         for v in al:                                               # alturas por sombra o por desplome, en una vista desde arriba
             nuevas, notas_v = alturas_para_el_tablero(E, dict(v, epoca=v.get("epoca", (_lee(carpeta, "vistas_arriba.json") or {}).get("epoca"))))
             nuevas_todas += nuevas; T.setdefault("notas_de_alturas", []).extend(f"{v['id']}: {n}" for n in notas_v)

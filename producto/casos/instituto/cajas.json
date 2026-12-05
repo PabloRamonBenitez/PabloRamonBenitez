@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "nota": "Dos caras de la torre señaladas a grandes rasgos en fotos de socialistmodernism.com (© BACU; las fotos no se guardan aquí). Señaladas por Claude, 05/12/2026. inst5: foto actual desde la esquina; inst10: foto de época, con el pie de la torre tapado por la sala y la fachada ancha vista casi de canto (por eso toma la escala del módulo de planta).",
+ "nota": "Dos caras de la torre señaladas a grandes rasgos en fotos de socialistmodernism.com (© BACU; las fotos no se guardan aquí). Señaladas por Claude, 05/12/2026. inst5: foto actual desde la esquina; inst10: foto de época, con el pie de la torre tapado por la sala y la fachada ancha vista casi de canto (por eso toma la escala del módulo de planta). aerea_epoca: el bloque bajo en la foto aérea de época, contestando el encargo de la pasada (medir su fondo), señalado por Claude el 05/12 por la noche sobre la copia corregida de la foto (la original está en espejo: el letrero de la torre se lee al revés); la cara ancha es la fachada larga entera y la del costado, el extremo que se ve junto a la torre. La planta baja está metida hacia dentro: su pie no se ve, se traza hacia las fugas.",
  "cajas": [
   {
    "foto": "inst5.jpg",
@@ -86,6 +86,49 @@
    ],
    "pie_oculto": true,
    "escala": "planta"
+  },
+  {
+   "foto": "aerea_epoca.jpg",
+   "epoca": "1971",
+   "pieza": "bloque_bajo",
+   "frente_px": [
+    [
+     232,
+     620
+    ],
+    [
+     1336,
+     802
+    ],
+    [
+     1336,
+     728
+    ],
+    [
+     232,
+     552
+    ]
+   ],
+   "lado_px": [
+    [
+     1336,
+     802
+    ],
+    [
+     1383,
+     733
+    ],
+    [
+     1383,
+     663
+    ],
+    [
+     1336,
+     728
+    ]
+   ],
+   "pie_oculto": true,
+   "escala": "ancho"
   }
  ]
 }

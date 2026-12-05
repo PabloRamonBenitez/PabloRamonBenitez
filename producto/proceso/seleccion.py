@@ -50,6 +50,8 @@ def elegir(fuentes, pieza, eje, variables=(), leido=(), epoca=None):
         if not ve(im): fuera.append(dict(fuente=im["id"], motivo="no enseña esa pieza")); continue
         if f is None: fuera.append(dict(fuente=im["id"], motivo=f"{nombre_de(im)} no enseña nada {EJE_DICHO[eje]}: mira justo en esa dirección")); continue
         if variables and all((im["id"], pieza, k) in leido for k in variables): fuera.append(dict(fuente=im["id"], motivo="ya ha dado justo ese dato")); continue
+        ns = [n for n in im.get("no_sirve", []) if n.get("pieza") == pieza and (not n.get("variables") or not variables or set(n["variables"]) & set(variables))]
+        if ns: fuera.append(dict(fuente=im["id"], motivo=f"quien la miró dice que no sirve para eso: {ns[0].get('motivo') or 'sin motivo'}")); continue
         propia = bool(epoca) and str(im.get("epoca")) == str(epoca)
         cand.append(dict(fuente=im["id"], im=im, finura_m=round(f, 2), de_la_epoca=propia,
                          porque=f"{nombre_de(im)}: enseña esa pieza {EJE_DICHO[eje]}, con un margen esperable de {'centímetros' if f < 0.15 else 'decímetros' if f < 0.8 else 'un metro o más'}"

@@ -49,54 +49,6 @@
    "metodo": "origen_de_coordenadas",
    "lector": "convenio",
    "convenio": true
-  },
-  {
-   "id": "alzado_principal:entrada.x:a_escala",
-   "pieza": "entrada",
-   "variable": "x",
-   "valor": 34.3,
-   "margen": 0.3,
-   "fuente": "alzado_principal",
-   "metodo": "medido_a_escala",
-   "lector": "lectura",
-   "mecanismo": "proyecto:plano@alzado_principal",
-   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
-  },
-  {
-   "id": "alzado_principal:entrada.W:a_escala",
-   "pieza": "entrada",
-   "variable": "W",
-   "valor": 11.1,
-   "margen": 0.6,
-   "fuente": "alzado_principal",
-   "metodo": "medido_a_escala",
-   "lector": "lectura",
-   "mecanismo": "proyecto:plano@alzado_principal",
-   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
-  },
-  {
-   "id": "alzado_principal:banda_entre_plantas.z:a_escala",
-   "pieza": "banda_entre_plantas",
-   "variable": "z",
-   "valor": 6.4,
-   "margen": 0.3,
-   "fuente": "alzado_principal",
-   "metodo": "medido_a_escala",
-   "lector": "lectura",
-   "mecanismo": "proyecto:plano@alzado_principal",
-   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
-  },
-  {
-   "id": "alzado_principal:banda_entre_plantas.zt:a_escala",
-   "pieza": "banda_entre_plantas",
-   "variable": "zt",
-   "valor": 7.8,
-   "margen": 0.3,
-   "fuente": "alzado_principal",
-   "metodo": "medido_a_escala",
-   "lector": "lectura",
-   "mecanismo": "proyecto:plano@alzado_principal",
-   "nota": "leído en el alzado el 04/12/2026, al comprobar el abatimiento de la foto aérea en blanco y negro"
   }
  ],
  "epoca": "1971"

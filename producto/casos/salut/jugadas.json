@@ -561,9 +561,9 @@
    "porque": "foto desde el suelo «F02»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
    "no_sirven": [],
    "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Barril (radio): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Barril (radio): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
   },
   {
    "pieza": "barril",
@@ -585,9 +585,9 @@
    "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [],
    "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Barril (alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Barril (alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
   },
   {
    "pieza": "cuello",
@@ -608,10 +608,10 @@
    ],
    "porque": "foto desde el suelo «F14»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Cuello (ancho): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (F01, F09), así que no sería una segunda fuente independiente",
+   "texto": "Cuello (ancho): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (F01, F09): no sería una segunda fuente independiente."
   },
   {
    "pieza": "cuello",
@@ -632,10 +632,10 @@
    ],
    "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "barril",
-   "como": "por su contorno, tomando Barril como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Cuello (fondo): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Barril como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (F01, F09), así que no sería una segunda fuente independiente",
+   "texto": "Cuello (fondo): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (F01, F09): no sería una segunda fuente independiente."
   },
   {
    "pieza": "cuello",
@@ -657,9 +657,9 @@
    "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [],
    "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Cuello (alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Cuello (alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
   },
   {
    "pieza": "columna",
@@ -681,9 +681,9 @@
    "porque": "foto desde el suelo «F02»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
    "no_sirven": [],
    "herramienta": "medir_anillos",
-   "referencia": "cuello",
-   "como": "por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Columna (ancho): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)."
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Columna (ancho): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
   },
   {
    "pieza": "columna",
@@ -695,19 +695,19 @@
    "lado": "de costado",
    "nivel": 1,
    "tipo": "leer",
-   "fuente": "F72",
-   "vista": "suelo",
+   "fuente": "F01",
+   "vista": "aerea_oblicua",
    "otras": [
-    "F01",
+    "F72",
     "F23",
     "F02"
    ],
-   "porque": "foto desde el suelo «F72»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "porque": "vista aérea en escorzo «F01»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
    "herramienta": "medir_anillos",
-   "referencia": "cuello",
-   "como": "por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Columna (fondo): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)."
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Columna (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
   },
   {
    "pieza": "remate",
@@ -728,10 +728,10 @@
    ],
    "porque": "foto desde el suelo «F02»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Remate (ancho): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (F01, F09), así que no sería una segunda fuente independiente",
+   "texto": "Remate (ancho): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (F01, F09): no sería una segunda fuente independiente."
   },
   {
    "pieza": "remate",
@@ -752,10 +752,10 @@
    ],
    "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "cuello",
-   "como": "por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Remate (fondo): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Cuello como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (F01, F09), así que no sería una segunda fuente independiente",
+   "texto": "Remate (fondo): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (F01, F09): no sería una segunda fuente independiente."
   },
   {
    "pieza": "remate",
@@ -777,9 +777,9 @@
    "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [],
    "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Remate (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Remate (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
   },
   {
    "pieza": "tambor",
@@ -800,10 +800,10 @@
    ],
    "porque": "foto desde el suelo «F14»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Tambor (radio): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (F01, F02, F09), así que no sería una segunda fuente independiente",
+   "texto": "Tambor (radio): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (F01, F02, F09): no sería una segunda fuente independiente."
   },
   {
    "pieza": "tambor",
@@ -825,9 +825,9 @@
    "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [],
    "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Tambor (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Tambor (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
   },
   {
    "pieza": "banda",
@@ -848,10 +848,10 @@
    ],
    "porque": "foto desde el suelo «F14»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
    "no_sirven": [],
-   "herramienta": "medir_anillos",
-   "referencia": "columna",
-   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
-   "texto": "Banda acristalada (radio): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (Alamy, F02, F09), así que no sería una segunda fuente independiente",
+   "texto": "Banda acristalada (radio): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (Alamy, F02, F09): no sería una segunda fuente independiente."
   },
   {
    "pieza": "visera",

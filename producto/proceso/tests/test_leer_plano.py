@@ -55,3 +55,17 @@ def test_interpretar_unidades():
     from proceso.leer_plano import interpretar
     assert interpretar("22 371") == (22.371, "mm") and interpretar("23.050") == (23.05, "m") and interpretar("11,500") == (11.5, "m")
     assert interpretar("12") is None and interpretar("abc") is None and interpretar("") is None
+
+
+def test_una_cadena_de_cotas_se_pasa_una_sola_vez_aunque_dos_piezas_tengan_el_mismo_ancho():
+    """Una banda que recorre toda la fachada tiene el mismo ancho que el bloque: la cadena de tramos acotados ya entró con el bloque; no
+    se repiten sus tramos como piezas nuevas (eso llenaba el diario de «tramos» que no son nada)."""
+    from proceso.al_tablero import desde_plano
+    cota = lambda a, b, v, y: dict(eje="horizontal", estado="cuadra", valor_m=v, p0=[a, y], p1=[b, y], largo_px=b - a)
+    lectura = dict(escala=dict(m_px=0.1, dispersion=0.002), cotas=[cota(0, 400, 40.0, 900), cota(400, 1000, 60.0, 900), cota(0, 1000, 100.0, 950)],
+                   niveles=[dict(y=100, valor_m=20.0, estado="cuadra"), dict(y=300, valor_m=0.0, estado="cuadra")])
+    pl = dict(id="alzado", proyecto=True, ejes=dict(h="X", v="Z"), piezas=dict(bloque=[0, 200, 1000, 300], banda=[0, 240, 1000, 260]))
+    d = desde_plano(pl, lectura)
+    tramos = [p["id"] for p in d["piezas"] if "tramo" in p["id"]]; assert tramos == ["alzado_bloque_tramo1", "alzado_bloque_tramo2"]
+    assert len([r for r in d["reglas"] if r["tipo"] == "cadena"]) == 1
+    W = {m["pieza"]: m["valor"] for m in d["medidas"] if m["variable"] == "W" and m["pieza"] in ("bloque", "banda")}; assert W == {"bloque": 100.0, "banda": 100.0}   # las dos tienen su ancho, por la cota total

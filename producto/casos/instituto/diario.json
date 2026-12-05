@@ -14,6 +14,65 @@
    "frases": [
     "Nada nuevo: el tablero sigue igual."
    ]
+  },
+  {
+   "fecha": "2026-12-05T21:02:09",
+   "disparador": "proyecto",
+   "frases": [
+    "Entrada principal: cota de la base: de niebla a acotada (2.12–2.40 m); ancho se estrecha de 1.20 a 0.40 m; alto: de niebla a acotada (2.46–2.99 m); cota superior: de niebla a acotada (4.87–5.11 m); centro a lo ancho se estrecha de 1.20 a 0.69 m.",
+    "Banda entre plantas: posición a lo ancho: de niebla a acotada (0.00–0.04 m); cota de la base se estrecha de 3.20 a 0.24 m; ancho: de niebla a acotada (165.88–165.92 m); alto se estrecha de 3.39 a 0.47 m; centro a lo ancho: de niebla a acotada (82.94–83.00 m).",
+    "Ya no se contradicen: Banda entre plantas, cota de la base: alzado_principal dice 6.10–6.70 m; aerea_bn_aportada_por_pablo dice 3.50–6.07 m. Una es un dibujo del proyecto y la otra enseña lo construido: puede que se construyera distinto de como se dibujó, o que falle una de las dos lecturas",
+    "Medidas nuevas: 15 de leer_plano."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:02:27",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:04:13",
+   "disparador": "proyecto",
+   "frases": [
+    "No se puede, según Claude, mirando la imagen (05/12, noche): torre en «satelite_bing» (en la vista de hoy no se distingue con seguridad la cubierta de la torre de su fachada y de su sombra, y la fachada de la calle del bloque bajo de 1971, desde la que se mide el fondo, ya no existe (del bloque quedan dos tramos y alrededor hay un centro comercial))."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:08:13",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:09:23",
+   "disparador": "proyecto",
+   "frases": [
+    "Respuesta rechazada por el algoritmo (leer_cajas, Bloque bajo en «aerea_epoca»): hay pocas líneas dentro de la cara para fijar su fuga."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:09:48",
+   "disparador": "proyecto",
+   "frases": [
+    "No se puede, según Claude, mirando la imagen (05/12, noche): torre en «satelite_bing» (en la vista de hoy no se distingue con seguridad la cubierta de la torre de su fachada y de su sombra, y la fachada de la calle del bloque bajo de 1971, desde la que se mide el fondo, ya no existe (del bloque quedan dos tramos y alrededor hay un centro comercial)); bloque_bajo en «inst10» (el bloque bajo se ve casi de canto a lo largo de la calle y no se ve ninguno de sus dos extremos (el cercano queda fuera de la foto y el lejano se ve de canto): no hay dos caras en esquina); torre en «huella_osm» (no tenemos la huella de la torre (la descarga del mapa abierto falló) y, aunque la hubiera, la fachada de la calle de 1971, desde la que se mide el fondo, ya no existe)."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:10:18",
+   "disparador": "proyecto",
+   "frases": [
+    "No se puede, según Claude, mirando la imagen (05/12, noche): torre en «aerea_epoca» (el pie de la torre no se ve: lo tapa el bloque bajo, y el punto donde su arista asoma por encima del bloque no está a una altura conocida de la torre)."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:16:55",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
   }
  ]
 }

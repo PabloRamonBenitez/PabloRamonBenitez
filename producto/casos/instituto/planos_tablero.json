@@ -307,8 +307,6 @@
      "pieza": "banda_entre_plantas",
      "nombre": "Banda entre plantas",
      "falta": [
-      "posición a lo ancho",
-      "ancho",
       "posición en fondo",
       "fondo"
      ]
@@ -676,26 +674,163 @@
       "zt"
      ],
      "margen": 0.36
-    }
-   ],
-   "no_se_puede": [
+    },
     {
      "pieza": "entrada",
      "nombre": "Entrada principal",
-     "falta": [
-      "cota de la base",
-      "cota superior"
-     ]
+     "puntos": [
+      [
+       34.237,
+       2.261
+      ],
+      [
+       45.473,
+       2.261
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "z"
+     ],
+     "margen": 0.14
+    },
+    {
+     "pieza": "entrada",
+     "nombre": "Entrada principal",
+     "puntos": [
+      [
+       34.237,
+       4.989
+      ],
+      [
+       45.473,
+       4.989
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "zt"
+     ],
+     "margen": 0.12
+    },
+    {
+     "pieza": "entrada",
+     "nombre": "Entrada principal",
+     "puntos": [
+      [
+       34.237,
+       2.261
+      ],
+      [
+       34.237,
+       4.989
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "x"
+     ],
+     "margen": 0.25
+    },
+    {
+     "pieza": "entrada",
+     "nombre": "Entrada principal",
+     "puntos": [
+      [
+       45.473,
+       2.261
+      ],
+      [
+       45.473,
+       4.989
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "x",
+      "W"
+     ],
+     "margen": 0.25
     },
     {
      "pieza": "banda_entre_plantas",
      "nombre": "Banda entre plantas",
-     "falta": [
-      "posición a lo ancho",
-      "ancho"
-     ]
+     "puntos": [
+      [
+       0.02,
+       5.517
+      ],
+      [
+       165.92,
+       5.517
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "z"
+     ],
+     "margen": 0.12
+    },
+    {
+     "pieza": "banda_entre_plantas",
+     "nombre": "Banda entre plantas",
+     "puntos": [
+      [
+       0.02,
+       7.189
+      ],
+      [
+       165.92,
+       7.189
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "zt"
+     ],
+     "margen": 0.11
+    },
+    {
+     "pieza": "banda_entre_plantas",
+     "nombre": "Banda entre plantas",
+     "puntos": [
+      [
+       0.02,
+       5.517
+      ],
+      [
+       0.02,
+       7.189
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "x"
+     ],
+     "margen": 0.02
+    },
+    {
+     "pieza": "banda_entre_plantas",
+     "nombre": "Banda entre plantas",
+     "puntos": [
+      [
+       165.92,
+       5.517
+      ],
+      [
+       165.92,
+       7.189
+      ]
+     ],
+     "trazo": "discontinua",
+     "depende_de": [
+      "x",
+      "W"
+     ],
+     "margen": 0.02
     }
-   ]
+   ],
+   "no_se_puede": []
   },
   "seccion": {
    "tramos": [
@@ -996,9 +1131,7 @@
      "nombre": "Entrada principal",
      "falta": [
       "posición en fondo",
-      "fondo",
-      "cota de la base",
-      "cota superior"
+      "fondo"
      ]
     },
     {

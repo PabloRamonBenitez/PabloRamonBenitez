@@ -96,6 +96,18 @@
     "foto": "sm_mpk1",
     "tamano": "[ancho, alto] de la foto en píxeles",
     "conjunto": "[{pieza: plataforma o plaza, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "sm_mpk1",
+     "pieza": "plaza",
+     "variables": [
+      "z",
+      "H"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
    }
   },
   {
@@ -111,6 +123,17 @@
    ],
    "respuesta": {
     "lecturas_declaradas": "[{pieza: sala_norte, variable: largo, valor: metros, margen: metros, fuente: ortofoto}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "ortofoto",
+     "pieza": "sala_norte",
+     "variables": [
+      "largo"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
    }
   },
   {
@@ -126,6 +149,17 @@
    ],
    "respuesta": {
     "lecturas_declaradas": "[{pieza: sala_sur, variable: largo, valor: metros, margen: metros, fuente: ortofoto}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "ortofoto",
+     "pieza": "sala_sur",
+     "variables": [
+      "largo"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
    }
   },
   {
@@ -141,6 +175,17 @@
    ],
    "respuesta": {
     "lecturas_declaradas": "[{pieza: plataforma, variable: x, valor: metros, margen: metros, fuente: ortofoto}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "ortofoto",
+     "pieza": "plataforma",
+     "variables": [
+      "x"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
    }
   }
  ]

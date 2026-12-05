@@ -651,5 +651,6 @@
   "sala_norte.a: supuesto (IGUAL_N * C07 / 2)",
   "sala_norte.b: supuesto (IGUAL_N * C04)",
   "sala_norte.L: supuesto (L_S)"
- ]
+ ],
+ "rechazadas": []
 }

@@ -12,7 +12,7 @@
     "h": "X",
     "v": "Z"
    },
-   "nota_piezas": "Dónde cae cada pieza en el dibujo, en píxeles [x0, y_arriba, x1, y_abajo]; null = ese borde no se ve. Leído por Claude.",
+   "nota_piezas": "Dónde cae cada pieza en el dibujo, en píxeles [x0, y_arriba, x1, y_abajo]; null = ese borde no se ve. Leído por Claude. La entrada y la banda entre plantas las señaló Claude el 05/12 por la noche contestando los encargos de la pasada (leer_plano): la entrada, el marco de las puertas (líneas verticales 449 y 576, dintel en 706, suelo en 737); la banda, la franja lisa entre el borde de abajo de las ventanas de arriba (línea 681) y el de arriba de la planta baja (línea 700), que recorre toda la fachada. Sustituyen la lectura hecha a mano antes, que tomaba la línea de la marquesina de la entrada (690) por el borde de abajo de la banda.",
    "piezas": {
     "bloque_bajo": [
      62,
@@ -31,6 +31,18 @@
      500,
      1469,
      668
+    ],
+    "entrada": [
+     449,
+     706,
+     576,
+     737
+    ],
+    "banda_entre_plantas": [
+     62,
+     681,
+     1937,
+     700
     ]
    },
    "imagen": "alzado_principal.png"

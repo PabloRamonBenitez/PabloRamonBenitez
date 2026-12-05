@@ -53,7 +53,8 @@ def test_si_ya_se_sabe_que_el_dato_cambio_entre_epocas_no_se_confirma_con_una_fo
     D, c, E = _decide(T, F)
     assert ("bloque", "W") in c.cambio                                                                      # el tablero ha anotado el cambio
     x = next(d for d in D if d.get("pieza") == "bloque" and "W" in d.get("falta", []))
-    assert x["estado"] == "acotada" and x["fuente"] == "aerea_71" and x["herramienta"] == "leer_cajas"      # la de hoy sería más fina, pero no confirmaría nada
+    assert x["estado"] == "acotada" and x["fuente"] == "aerea_71"                                           # la de hoy sería más fina, pero no confirmaría nada
+    assert x["herramienta"] is None                                                                         # y en una foto, el ancho de una caja no se mide: es su escala
     T["medidas"] = [m for m in M if m["fuente"] != "satelite_hoy"]; D, c, E = _decide(T, F)                 # sin cambio anotado, una de hoy sí puede apoyar
     x = next(d for d in D if d.get("pieza") == "bloque" and "W" in d.get("falta", [])); assert x["fuente"] == "orto_hoy"
 
@@ -82,3 +83,15 @@ def test_de_una_pieza_girada_no_se_pide_su_huella_en_los_ejes_del_tablero():
     assert huella and all(d["tipo"] == "girada" and "150°" in d["texto"] for d in huella)
     assert not [p for p in peticiones(T, E, F) if p.get("pieza") == "sala" and set(p.get("falta", [])) <= {"x", "W", "y", "D"}]
     largo = next(d for d in D if d.get("pieza") == "sala" and "largo" in d.get("falta", [])); assert largo["herramienta"] == "vista_arriba" and largo["fuente"] == "orto"
+
+
+def test_si_el_ancho_de_una_pieza_redonda_cambio_entre_epocas_tampoco_se_confirma_su_fondo_con_una_foto_de_hoy():
+    """En una pieza redonda el ancho, el fondo y el radio son la misma medida: si el tablero anotó que el ancho cambió entre la época
+    del proyecto y hoy, una vista de hoy tampoco sirve para confirmar su fondo."""
+    M = _bien("bloque", x=0, W=60, y=0, D=14, z=0, zt=8) + [_m("disco", "W", 37.4, "alzado_71", "cota_escrita", epoca=1971), _m("disco", "W", 34.0, "orto_hoy_1", "escala_de_teselas", epoca="hoy"),
+                                                          _m("disco", "D", 37.4, "planta_71", "cota_escrita", epoca=1971)]
+    T = dict(formato=1, epoca=1971, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="disco", nombre="Disco", forma="cilindro")], medidas=M, reglas=[])
+    F = dict(imagenes=[_im("orto_hoy_2", "cenital", ["disco", "bloque"], epoca="hoy")])
+    D, c, E = _decide(T, F)
+    assert ("disco", "W") in c.cambio and ("disco", "D") in c.cambio
+    fondo = next(d for d in D if d.get("pieza") == "disco" and "D" in d.get("falta", [])); assert fondo["tipo"] == "buscar"      # la vista de hoy no confirma nada

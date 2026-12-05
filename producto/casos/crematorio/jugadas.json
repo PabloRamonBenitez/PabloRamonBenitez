@@ -1,7 +1,7 @@
 {
  "formato": 1,
  "resumen": {
-  "leer": 23,
+  "leer": 21,
   "buscar": 0,
   "resolver": 0
  },
@@ -18,7 +18,7 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
-   "porque": "dibujo «sm_mpk10»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "porque": "maqueta «sm_mpk1»: enseña esa pieza en alto, con un margen esperable de un metro o más",
    "no_sirven": [
     {
      "fuente": "ortofoto",
@@ -29,50 +29,15 @@
      "motivo": "vista desde arriba «ortofoto_bing» no enseña nada en alto: mira justo en esa dirección"
     }
    ],
-   "fuente": "sm_mpk10",
-   "vista": "dibujo",
+   "fuente": "sm_mpk1",
+   "vista": "maqueta",
    "otras": [
-    "sm_mpk1",
     "15ddceeb9607b6",
-    "a37b6c82662557"
+    "a37b6c82662557",
+    "1909899375c199"
    ],
    "como": "solo proporciones",
-   "texto": "Plaza (podio) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (dibujo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "sala_norte",
-   "eje": "X",
-   "estado": "supuesta",
-   "falta": [
-    "x"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [
-    {
-     "fuente": "6a14ea2611fdd6",
-     "motivo": "foto de interior «6a14ea2611fdd6» no enseña nada a lo ancho: mira justo en esa dirección"
-    },
-    {
-     "fuente": "492c54eefb0fae",
-     "motivo": "foto de interior «492c54eefb0fae» no enseña nada a lo ancho: mira justo en esa dirección"
-    },
-    {
-     "fuente": "459280d5c7385e",
-     "motivo": "foto de interior «459280d5c7385e» no enseña nada a lo ancho: mira justo en esa dirección"
-    }
-   ],
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "sm_mpk10",
-    "sm_mpk11"
-   ],
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Sala norte (posición a lo ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "texto": "Plaza (podio) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (maqueta). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
   },
   {
    "tipo": "leer",
@@ -139,8 +104,8 @@
    "vista": "cenital",
    "otras": [
     "ortofoto_bing",
-    "sm_mpk10",
-    "sm_mpk11"
+    "15ddceeb9607b6",
+    "a37b6c82662557"
    ],
    "como": "midiendo sobre ella con su escala",
    "texto": "Sala norte (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
@@ -175,46 +140,11 @@
    "vista": "suelo",
    "otras": [
     "f8291ed7eff833",
-    "sm_mpk10",
-    "73b279f9032817"
+    "73b279f9032817",
+    "cb08ef61211d84"
    ],
    "como": "solo proporciones",
    "texto": "Sala norte (cota de la base y cota superior): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
-  },
-  {
-   "tipo": "leer",
-   "pieza": "sala_sur",
-   "eje": "X",
-   "estado": "supuesta",
-   "falta": [
-    "x"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [
-    {
-     "fuente": "6a14ea2611fdd6",
-     "motivo": "foto de interior «6a14ea2611fdd6» no enseña nada a lo ancho: mira justo en esa dirección"
-    },
-    {
-     "fuente": "492c54eefb0fae",
-     "motivo": "foto de interior «492c54eefb0fae» no enseña nada a lo ancho: mira justo en esa dirección"
-    },
-    {
-     "fuente": "459280d5c7385e",
-     "motivo": "foto de interior «459280d5c7385e» no enseña nada a lo ancho: mira justo en esa dirección"
-    }
-   ],
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "sm_mpk10",
-    "sm_mpk11"
-   ],
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Sala sur (posición a lo ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
    "tipo": "leer",
@@ -281,8 +211,8 @@
    "vista": "cenital",
    "otras": [
     "ortofoto_bing",
-    "sm_mpk10",
-    "sm_mpk11"
+    "15ddceeb9607b6",
+    "a37b6c82662557"
    ],
    "como": "midiendo sobre ella con su escala",
    "texto": "Sala sur (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
@@ -317,8 +247,8 @@
    "vista": "suelo",
    "otras": [
     "f8291ed7eff833",
-    "sm_mpk10",
-    "73b279f9032817"
+    "73b279f9032817",
+    "cb08ef61211d84"
    ],
    "como": "solo proporciones",
    "texto": "Sala sur (cota de la base y cota superior): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
@@ -339,8 +269,8 @@
    "vista": "cenital",
    "otras": [
     "ortofoto_bing",
-    "sm_mpk10",
-    "15ddceeb9607b6"
+    "15ddceeb9607b6",
+    "a37b6c82662557"
    ],
    "como": "midiendo sobre ella con su escala",
    "texto": "Plataforma de las salas (posición a lo ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
@@ -361,8 +291,8 @@
    "vista": "cenital",
    "otras": [
     "ortofoto_bing",
-    "sm_mpk10",
-    "15ddceeb9607b6"
+    "15ddceeb9607b6",
+    "a37b6c82662557"
    ],
    "como": "midiendo sobre ella con su escala",
    "texto": "Plataforma de las salas (posición en fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
@@ -393,8 +323,8 @@
    "vista": "suelo",
    "otras": [
     "f8291ed7eff833",
-    "sm_mpk10",
-    "c1ad498b9c667f"
+    "c1ad498b9c667f",
+    "0693284ef5d34c"
    ],
    "como": "solo proporciones",
    "texto": "Plataforma de las salas (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
@@ -416,8 +346,8 @@
    "vista": "cenital",
    "otras": [
     "ortofoto_bing",
-    "sm_mpk10",
-    "15ddceeb9607b6"
+    "15ddceeb9607b6",
+    "a37b6c82662557"
    ],
    "como": "midiendo sobre ella con su escala",
    "texto": "Plaza (podio) (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
@@ -461,8 +391,8 @@
    "vista": "cenital",
    "otras": [
     "ortofoto_bing",
-    "sm_mpk10",
-    "15ddceeb9607b6"
+    "15ddceeb9607b6",
+    "a37b6c82662557"
    ],
    "como": "midiendo sobre ella con su escala",
    "texto": "Plaza (podio) (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
@@ -473,6 +403,7 @@
    "eje": "X",
    "estado": "acotada",
    "falta": [
+    "x",
     "W"
    ],
    "lado": "de frente",
@@ -496,11 +427,11 @@
    "vista": "cenital",
    "otras": [
     "ortofoto_bing",
-    "sm_mpk10",
-    "sm_mpk11"
+    "15ddceeb9607b6",
+    "a37b6c82662557"
    ],
    "como": "midiendo sobre ella con su escala",
-   "texto": "Sala norte (ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "texto": "Sala norte (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
    "tipo": "leer",
@@ -567,8 +498,8 @@
    "vista": "suelo",
    "otras": [
     "f8291ed7eff833",
-    "sm_mpk10",
-    "73b279f9032817"
+    "73b279f9032817",
+    "cb08ef61211d84"
    ],
    "como": "solo proporciones",
    "texto": "Sala norte (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
@@ -579,6 +510,7 @@
    "eje": "X",
    "estado": "acotada",
    "falta": [
+    "x",
     "W"
    ],
    "lado": "de frente",
@@ -602,11 +534,11 @@
    "vista": "cenital",
    "otras": [
     "ortofoto_bing",
-    "sm_mpk10",
-    "sm_mpk11"
+    "15ddceeb9607b6",
+    "a37b6c82662557"
    ],
    "como": "midiendo sobre ella con su escala",
-   "texto": "Sala sur (ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
+   "texto": "Sala sur (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
    "tipo": "leer",
@@ -673,8 +605,8 @@
    "vista": "suelo",
    "otras": [
     "f8291ed7eff833",
-    "sm_mpk10",
-    "73b279f9032817"
+    "73b279f9032817",
+    "cb08ef61211d84"
    ],
    "como": "solo proporciones",
    "texto": "Sala sur (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
@@ -695,8 +627,8 @@
    "vista": "cenital",
    "otras": [
     "ortofoto_bing",
-    "sm_mpk10",
-    "15ddceeb9607b6"
+    "15ddceeb9607b6",
+    "a37b6c82662557"
    ],
    "como": "midiendo sobre ella con su escala",
    "texto": "Plataforma de las salas (ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
@@ -717,8 +649,8 @@
    "vista": "cenital",
    "otras": [
     "ortofoto_bing",
-    "sm_mpk10",
-    "15ddceeb9607b6"
+    "15ddceeb9607b6",
+    "a37b6c82662557"
    ],
    "como": "midiendo sobre ella con su escala",
    "texto": "Plataforma de las salas (fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."

@@ -21,19 +21,20 @@
    "referencia": null,
    "foto": null,
    "falta": [
-    "x",
     "y"
    ],
-   "ya_situada": [],
+   "ya_situada": [
+    "a lo ancho: Fa37b6c, ortofoto"
+   ],
    "no_sirven": [
-    "foto de interior «6a14ea2611fdd6» no enseña nada en planta: mira justo en esa dirección",
-    "foto de interior «492c54eefb0fae» no enseña nada en planta: mira justo en esa dirección",
-    "foto de interior «459280d5c7385e» no enseña nada en planta: mira justo en esa dirección",
-    "foto de interior «2eff6ba7f25767» no enseña nada en planta: mira justo en esa dirección",
-    "foto de interior «b3bbf92391612f» no enseña nada en planta: mira justo en esa dirección"
+    "foto de interior «6a14ea2611fdd6» no enseña nada en fondo: mira justo en esa dirección",
+    "foto de interior «492c54eefb0fae» no enseña nada en fondo: mira justo en esa dirección",
+    "foto de interior «459280d5c7385e» no enseña nada en fondo: mira justo en esa dirección",
+    "foto de interior «2eff6ba7f25767» no enseña nada en fondo: mira justo en esa dirección",
+    "foto de interior «b3bbf92391612f» no enseña nada en fondo: mira justo en esa dirección"
    ],
    "marcar": [],
-   "texto": "Sala sur: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros."
+   "texto": "Sala sur: ya está situada a lo ancho: Fa37b6c, ortofoto. Falta situarla en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros."
   },
   {
    "id": "situar:sala_norte",
@@ -41,19 +42,20 @@
    "referencia": null,
    "foto": null,
    "falta": [
-    "x",
     "y"
    ],
-   "ya_situada": [],
+   "ya_situada": [
+    "a lo ancho: Fa37b6c, ortofoto"
+   ],
    "no_sirven": [
-    "foto de interior «6a14ea2611fdd6» no enseña nada en planta: mira justo en esa dirección",
-    "foto de interior «492c54eefb0fae» no enseña nada en planta: mira justo en esa dirección",
-    "foto de interior «459280d5c7385e» no enseña nada en planta: mira justo en esa dirección",
-    "foto de interior «2eff6ba7f25767» no enseña nada en planta: mira justo en esa dirección",
-    "foto de interior «b3bbf92391612f» no enseña nada en planta: mira justo en esa dirección"
+    "foto de interior «6a14ea2611fdd6» no enseña nada en fondo: mira justo en esa dirección",
+    "foto de interior «492c54eefb0fae» no enseña nada en fondo: mira justo en esa dirección",
+    "foto de interior «459280d5c7385e» no enseña nada en fondo: mira justo en esa dirección",
+    "foto de interior «2eff6ba7f25767» no enseña nada en fondo: mira justo en esa dirección",
+    "foto de interior «b3bbf92391612f» no enseña nada en fondo: mira justo en esa dirección"
    ],
    "marcar": [],
-   "texto": "Sala norte: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista desde arriba «ortofoto»: enseña esa pieza en planta, con un margen esperable de decímetros."
+   "texto": "Sala norte: ya está situada a lo ancho: Fa37b6c, ortofoto. Falta situarla en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros."
   }
  ]
 }

@@ -422,7 +422,7 @@
        -9.895
       ],
       [
-       11.376,
+       11.377,
        -9.895
       ]
      ],
@@ -430,7 +430,7 @@
      "depende_de": [
       "y"
      ],
-     "margen": 0.8
+     "margen": 0.87
     },
     {
      "pieza": "sala_sur",
@@ -441,7 +441,7 @@
        9.895
       ],
       [
-       11.376,
+       11.377,
        9.895
       ]
      ],
@@ -450,7 +450,7 @@
       "y",
       "D"
      ],
-     "margen": 0.8
+     "margen": 0.87
     },
     {
      "pieza": "sala_sur",
@@ -465,26 +465,26 @@
        9.895
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "discontinua",
      "depende_de": [
       "x"
      ],
-     "margen": 1.5
+     "margen": 1.57
     },
     {
      "pieza": "sala_sur",
      "nombre": "Sala sur",
      "puntos": [
       [
-       11.376,
+       11.377,
        -9.895
       ],
       [
-       11.376,
+       11.377,
        9.895
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "discontinua",
      "depende_de": [
       "x",
       "W"
@@ -496,11 +496,11 @@
      "nombre": "Sala norte",
      "puntos": [
       [
-       -4.17,
+       -4.146,
        15.985
       ],
       [
-       18.583,
+       18.607,
        15.985
       ]
      ],
@@ -508,18 +508,18 @@
      "depende_de": [
       "y"
      ],
-     "margen": 1.07
+     "margen": 0.87
     },
     {
      "pieza": "sala_norte",
      "nombre": "Sala norte",
      "puntos": [
       [
-       -4.17,
+       -4.146,
        35.775
       ],
       [
-       18.583,
+       18.607,
        35.775
       ]
      ],
@@ -528,41 +528,41 @@
       "y",
       "D"
      ],
-     "margen": 1.07
+     "margen": 0.87
     },
     {
      "pieza": "sala_norte",
      "nombre": "Sala norte",
      "puntos": [
       [
-       -4.17,
+       -4.146,
        15.985
       ],
       [
-       -4.17,
+       -4.146,
        35.775
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "discontinua",
      "depende_de": [
       "x"
      ],
-     "margen": 1.0
+     "margen": 1.57
     },
     {
      "pieza": "sala_norte",
      "nombre": "Sala norte",
      "puntos": [
       [
-       18.583,
+       18.607,
        15.985
       ],
       [
-       18.583,
+       18.607,
        35.775
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "discontinua",
      "depende_de": [
       "x",
       "W"
@@ -739,7 +739,7 @@
        1.0
       ],
       [
-       11.376,
+       11.377,
        1.0
       ]
      ],
@@ -758,7 +758,7 @@
        18.8
       ],
       [
-       11.376,
+       11.377,
        18.8
       ]
      ],
@@ -781,26 +781,26 @@
        18.8
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "discontinua",
      "depende_de": [
       "x"
      ],
-     "margen": 1.5
+     "margen": 1.57
     },
     {
      "pieza": "sala_sur",
      "nombre": "Sala sur",
      "puntos": [
       [
-       11.376,
+       11.377,
        1.0
       ],
       [
-       11.376,
+       11.377,
        18.8
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "discontinua",
      "depende_de": [
       "x",
       "W"
@@ -812,11 +812,11 @@
      "nombre": "Sala norte",
      "puntos": [
       [
-       -4.17,
+       -4.146,
        1.0
       ],
       [
-       18.583,
+       18.607,
        1.0
       ]
      ],
@@ -831,11 +831,11 @@
      "nombre": "Sala norte",
      "puntos": [
       [
-       -4.17,
+       -4.146,
        18.8
       ],
       [
-       18.583,
+       18.607,
        18.8
       ]
      ],
@@ -850,34 +850,34 @@
      "nombre": "Sala norte",
      "puntos": [
       [
-       -4.17,
+       -4.146,
        1.0
       ],
       [
-       -4.17,
+       -4.146,
        18.8
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "discontinua",
      "depende_de": [
       "x"
      ],
-     "margen": 1.0
+     "margen": 1.57
     },
     {
      "pieza": "sala_norte",
      "nombre": "Sala norte",
      "puntos": [
       [
-       18.583,
+       18.607,
        1.0
       ],
       [
-       18.583,
+       18.607,
        18.8
       ]
      ],
-     "trazo": "punteada",
+     "trazo": "discontinua",
      "depende_de": [
       "x",
       "W"
@@ -1100,7 +1100,7 @@
      "depende_de": [
       "y"
      ],
-     "margen": 0.8
+     "margen": 0.87
     },
     {
      "pieza": "sala_sur",
@@ -1120,7 +1120,7 @@
       "y",
       "D"
      ],
-     "margen": 0.8
+     "margen": 0.87
     },
     {
      "pieza": "sala_norte",
@@ -1177,7 +1177,7 @@
      "depende_de": [
       "y"
      ],
-     "margen": 1.07
+     "margen": 0.87
     },
     {
      "pieza": "sala_norte",
@@ -1197,7 +1197,7 @@
       "y",
       "D"
      ],
-     "margen": 1.07
+     "margen": 0.87
     }
    ],
    "no_se_puede": []

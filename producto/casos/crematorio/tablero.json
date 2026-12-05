@@ -380,6 +380,54 @@
    "metodo": "valor_del_modelo_sin_fuente",
    "lector": "expediente",
    "supuesto": true
+  },
+  {
+   "id": "ortofoto:sala_sur.xc",
+   "pieza": "sala_sur",
+   "variable": "xc",
+   "valor": 0.0,
+   "margen": 0.57,
+   "fuente": "ortofoto",
+   "metodo": "centro_senalado_en_vista_de_satelite",
+   "lector": "lectura del expediente anterior",
+   "mecanismo": "huella@ortofoto",
+   "epoca": null
+  },
+  {
+   "id": "ortofoto:sala_sur.yc",
+   "pieza": "sala_sur",
+   "variable": "yc",
+   "valor": 0.0,
+   "margen": 0.57,
+   "fuente": "ortofoto",
+   "metodo": "centro_senalado_en_vista_de_satelite",
+   "lector": "lectura del expediente anterior",
+   "mecanismo": "huella@ortofoto",
+   "epoca": null
+  },
+  {
+   "id": "ortofoto:sala_norte.xc",
+   "pieza": "sala_norte",
+   "variable": "xc",
+   "valor": 7.23,
+   "margen": 0.57,
+   "fuente": "ortofoto",
+   "metodo": "centro_senalado_en_vista_de_satelite",
+   "lector": "lectura del expediente anterior",
+   "mecanismo": "huella@ortofoto",
+   "epoca": null
+  },
+  {
+   "id": "ortofoto:sala_norte.yc",
+   "pieza": "sala_norte",
+   "variable": "yc",
+   "valor": 25.88,
+   "margen": 0.57,
+   "fuente": "ortofoto",
+   "metodo": "centro_senalado_en_vista_de_satelite",
+   "lector": "lectura del expediente anterior",
+   "mecanismo": "huella@ortofoto",
+   "epoca": null
   }
  ],
  "reglas": [

@@ -86,9 +86,10 @@ def que_toca(carpeta):
             eje = "Z" if tam == ["H"] else "XY" if "H" not in tam else "X"; c = mejor("XY" if set(tam) & {"W", "D"} else "Z", tam); im = c["im"] if c else {}
             redonda = "radio" in (p.get("variables") or {}); sabe_radio = redonda and ok(i, "radio")
             if not c: paso.update(falta="una fuente que enseñe esa pieza", texto=f"{nombre[i]}: falta saber cuánto mide y ninguna fuente la enseña: hay que buscarla.")
-            elif im.get("acotado") or im.get("vista") == "dibujo": paso.update(herramienta="leer_plano", fuente=im["id"], texto=f"{nombre[i]}: leer sus medidas en el dibujo «{im['id']}».")
+            elif im.get("acotado") or im.get("ejes"): paso.update(herramienta="leer_plano", fuente=im["id"], texto=f"{nombre[i]}: leer sus medidas en el dibujo «{im['id']}».")
             elif im.get("vista") == "cenital": paso.update(herramienta="vista_arriba", fuente=im["id"], texto=f"{nombre[i]}: medir su huella en la vista desde arriba «{im['id']}».")
             elif p.get("forma") in ("prisma", "caja") and (ok(i, "W") or ok(i, "H")): paso.update(herramienta="leer_cajas", fuente=im["id"], texto=f"{nombre[i]}: medir lo que falta en la foto «{im['id']}», señalando sus dos caras.")
+            elif redonda and sabe_radio and "H" in tam: paso.update(falta="una herramienta", fuente=im["id"], texto=f"{nombre[i]}: falta su alto. La mejor fuente es «{im['id']}», pero medir alturas en una foto solo está hecho para cajas o sobre una cara ya conocida.")
             elif redonda and sabe_radio: paso.update(herramienta=None, texto=f"{nombre[i]}: su radio ya se sabe; lo que falta sale de él.")
             else:
                 causa = ("no se sabe ninguna medida suya de la que partir (ni ancho ni alto)" if p.get("forma") in ("prisma", "caja") else "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas")
@@ -96,7 +97,7 @@ def que_toca(carpeta):
         elif pos:
             refs = [a for a in ref_lista if a != i]; c = mejor("XY" if set(pos) & {"x", "y"} else "Z", pos)
             if not c: paso.update(falta="una fuente que enseñe esa pieza", texto=f"{nombre[i]}: falta situarla y ninguna fuente la enseña.")
-            elif c["im"].get("acotado") or c["im"].get("vista") in ("dibujo", "cenital"): paso.update(herramienta="leer_plano" if c["im"].get("vista") == "dibujo" else "vista_arriba", fuente=c["fuente"], texto=f"{nombre[i]}: situarla leyendo «{c['fuente']}».")
+            elif c["im"].get("acotado") or c["im"].get("ejes") or c["im"].get("vista") == "cenital": paso.update(herramienta="vista_arriba" if c["im"].get("vista") == "cenital" else "leer_plano", fuente=c["fuente"], texto=f"{nombre[i]}: situarla leyendo «{c['fuente']}».")
             elif refs: paso.update(herramienta="situar", fuente=c["fuente"], referencia=refs[0], texto=f"{nombre[i]}: situarla respecto a {nombre[refs[0]]} en la foto «{c['fuente']}».")
             else: paso.update(falta="una pieza de referencia", texto=f"{nombre[i]}: falta situarla, y para hacerlo en una foto hace falta antes una pieza en forma de caja con posición y medidas conocidas. No hay ninguna todavía.")
         pasos.append(paso)

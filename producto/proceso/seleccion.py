@@ -15,7 +15,8 @@ por qué, para que quien lo lea no tenga que adivinarlo."""
 # cuánto enseña cada tipo de vista de cada eje (0 = nada, 1 = lo mira de frente). `lado` afina las fotos desde el suelo.
 ENSENA = {"cenital": dict(X=1.0, Y=1.0, Z=0.0), "aerea_oblicua": dict(X=0.7, Y=0.7, Z=0.6), "maqueta": dict(X=0.6, Y=0.6, Z=0.6), "interior": dict(X=0.0, Y=0.0, Z=0.0),
           "suelo": dict(X=0.6, Y=0.35, Z=1.0), "suelo:frente": dict(X=1.0, Y=0.1, Z=1.0), "suelo:costado": dict(X=0.1, Y=1.0, Z=1.0), "suelo:esquina": dict(X=0.7, Y=0.7, Z=1.0),
-          "obra": dict(X=0.4, Y=0.4, Z=0.6), "detalle": dict(X=0.2, Y=0.2, Z=0.2)}
+          "obra": dict(X=0.4, Y=0.4, Z=0.6), "detalle": dict(X=0.2, Y=0.2, Z=0.2),
+          "dibujo": dict(X=0.5, Y=0.5, Z=0.5)}                        # un dibujo que no dice qué ejes enseña (una perspectiva, un croquis): como una foto, no como un plano
 FINURA = {"acotado": 0.05, "a_escala": 0.3, "foto": 1.0}            # metros, de orden de magnitud
 EJE_DICHO = {"X": "a lo ancho", "Y": "en fondo", "Z": "en alto", "XY": "en planta"}
 VISTA_DICHA = {"cenital": "vista desde arriba", "aerea_oblicua": "vista aérea en escorzo", "suelo": "foto desde el suelo", "maqueta": "maqueta", "dibujo": "dibujo", "obra": "foto de obra", "detalle": "foto de detalle", "interior": "foto de interior"}
@@ -31,7 +32,7 @@ def finura(im, eje):
     """Margen esperable, en metros, de lo que esta fuente da en ese eje. None si no lo enseña."""
     s = ensena(im); k = min(s[e] for e in (("X", "Y") if eje == "XY" else (eje,)))
     if k <= 0.05: return None
-    clase = "acotado" if im.get("acotado") else "a_escala" if im.get("vista") in ("cenital", "dibujo") or im.get("ejes") else "foto"
+    clase = "acotado" if im.get("acotado") else "a_escala" if im.get("vista") == "cenital" or im.get("ejes") else "foto"      # solo es «a escala» un dibujo que dice qué ejes enseña
     return FINURA[clase] / k
 
 

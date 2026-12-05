@@ -38,7 +38,7 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 | Segunda auditoría (el motor de forma): **el camino a seguir** | `docs/AUDITORIA_2_2026-12-05.md` |
 | Diagrama de arquitectura con el estado de cada pieza | `docs/MAPA_PRODUCTO_05DIC.html` (el diagrama de siempre: se copia el anterior y se actualiza; imagen en `docs/ARQUITECTURA.png`) |
 | Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida]`; `--que-toca`; `--comprobar` |
-| Pruebas (219; tardan ~65 s) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
+| Pruebas (223; tardan ~65 s) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
 
 ## 4. La arquitectura, en una idea
 
@@ -73,8 +73,7 @@ siguiendo `AUDITORIA_2_2026-12-05.md`, que describe cada paso.**
 ## 6. Lo siguiente, por orden
 
 **Hecho ya (tarde del 05/12):** el punto 1 en su parte dura (`proceso/forma.py`: profundidad, fusión, malla) y la primera versión del
-punto 3 (`de_pie`, `medir`, `escala`), con pruebas y una pasada real. **Empieza por aquí:** (a) separar el edificio de su entorno antes de
-medir (encargo al agente: señalar el contorno en la planta de la nube, o usar las piezas del tablero); (b) cortar el vídeo en planos y
+punto 3 (`de_pie`, `medir`, `escala`), con pruebas y una pasada real. Después se añadió separar el edificio (`sujeto`), la vertical por las cámaras y los cortes de la malla (`corte`); ver `ESTADO_Y_ROADMAP.md` 2c. **Empieza por aquí:** (a) contrastar la escala con una segunda medida del tablero (hoy solo el alto); (b) cortar el vídeo en planos y
 colocar cámaras con una cámara por plano, dentro del repositorio (hoy `forma.desde_reconstruccion` lee una reconstrucción ya hecha);
 (c) juntar varios planos; (d) cortes de la malla para los planos. Los datos reales de la prueba están en la carpeta temporal
 `auditoria2/pl3` (si ya no existe, se rehacen desde el vídeo de Pablo).

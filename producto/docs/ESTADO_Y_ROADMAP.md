@@ -119,6 +119,14 @@ vertical queda a 6° de la que el auditor sacó a mano, y los alzados muestran e
 separar el edificio de su entorno (hoy largo y ancho miden toda la escena, árboles incluidos, y no sirven para contrastar); comprobar
 esos 6°; juntar varios planos del vídeo; y los planos desde la malla.
 
+**Segunda actualización del 05/12 (misma caja y misma flecha):** `proceso/forma.py` tiene ya 15 pruebas. Añadido: la vertical la fijan
+las cámaras cuando rodean el edificio (un terreno en cuesta ya no la tuerce; si casi no giran se avisa de que no es fiable);
+`donde_miran` y `sujeto` separan el edificio de lo que lo rodea; `corte` saca planta y sección de la malla. Con el plano real: vertical
+a 3,6° de la del auditor; edificio aislado de unos 34 × 32 m con la escala sacada del alto (16–19 m), coherente con los ~27 m entre
+salas del tablero pero **sin contrastar todavía con una segunda medida**; malla de 1,4 millones de triángulos; los cortes dan trozos del
+perfil de las conchas, **no un plano legible**: con un solo plano de 7 s solo se ve una cara. Falta: juntar todos los planos del vídeo,
+cortar vídeo y colocar cámaras dentro del repositorio, y limpiar los cortes para dibujarlos con el criterio de trazo del tablero.
+
 **Los nueve pasos del usuario, hoy:** 1 nombre: sí, a mano · 2 el agente busca: a medias, igual que el 04/12 · 3 aceptas y añades: se sube, no
 hay aceptar/rechazar · 4 dividir en piezas: lo escribe quien prepara el caso, no sale solo · 5 medir y dibujar planos: **sí desde el tablero** ·
 6 volumen: de piezas simples sí; fiel, no · 7 comparar modelo y fotos: sin cambios · 8 corregir solo: la pasada recalcula todo; no avisa ·

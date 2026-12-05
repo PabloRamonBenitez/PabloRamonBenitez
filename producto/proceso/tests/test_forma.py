@@ -94,3 +94,28 @@ def test_un_muro_no_es_el_suelo(escena):
     Q, cams, k = _girada(escena); P, _ = forma.de_pie(Q, cams); rng = np.random.default_rng(1)
     muro = np.c_[rng.random(400000) * 8 * k - 4 * k, np.full(400000, 3 * k), rng.random(400000) * 6 * k]; camsP = [dict(c, R=c["R"] @ _["R"].T) for c in cams]
     P2, info = forma.de_pie(np.vstack([P, muro]), camsP); assert info["R"][2, 2] > 0.999
+
+# ---- el edificio y no lo que lo rodea; cortes
+def test_donde_miran(escena):
+    assert np.linalg.norm(forma.donde_miran(escena[0]) - [0, 0, 0.7]) < 0.05
+
+def test_sujeto_deja_fuera_lo_separado(escena):
+    cams, imgs = escena; P, C, O, r = forma.levantar(cams, imgs, conocidos()); rng = np.random.default_rng(2)
+    arbol = rng.normal(size=(60000, 3)) * 0.35 + [-1.5, 3.2, 1.2]; arbol[:, 2] = np.abs(arbol[:, 2]); Q = np.vstack([P, arbol])
+    s = forma.sujeto(Q, forma.donde_miran(cams), minimo=0.15); assert s[:len(P)].sum() > 20000 and s[len(P):].mean() < 0.01
+    e = Q[s]; assert np.linalg.norm(e[:, :2], axis=1).max() < 1.3            # solo la esfera
+    assert forma.sujeto(Q, [20, 20, 0], minimo=0.15) is None
+
+def test_corte_de_una_esfera():
+    import open3d as o3d
+    M = o3d.geometry.TriangleMesh.create_sphere(1.0, 40); V = np.asarray(M.vertices) + [0, 0, 1.0]; T = np.asarray(M.triangles)
+    S = forma.corte(V, T, [0, 0, 1], [0, 0, 1.5]); r = np.linalg.norm(S.reshape(-1, 3)[:, :2], axis=1); assert len(S) > 50 and np.allclose(S[..., 2], 1.5) and abs(np.median(r) - np.sqrt(0.75)) < 0.01
+    largo = np.linalg.norm(S[:, 0] - S[:, 1], axis=1).sum(); assert abs(largo - 2 * np.pi * np.sqrt(0.75)) < 0.05
+    S = forma.corte(V, T, [1, 0, 0], [0, 0, 0]); assert abs(np.linalg.norm(S.reshape(-1, 3) - [0, 0, 1.0], axis=1).mean() - 1) < 0.01
+    assert len(forma.corte(V, T, [0, 0, 1], [0, 0, 5.0])) == 0
+
+def test_terreno_en_cuesta_no_tuerce_la_vertical():
+    """Cámaras que rodean media vuelta, niveladas; el terreno es una cuesta de 15°. La vertical la fijan las cámaras, no la cuesta."""
+    rng = np.random.default_rng(4); cams = [camara((6 * np.cos(a), 6 * np.sin(a), 3.0)) for a in np.radians(np.arange(0, 181, 20))]
+    xy = rng.random((300000, 2)) * 10 - 5; cuesta = np.c_[xy, xy[:, 0] * np.tan(np.radians(15))]; P, info = forma.de_pie(cuesta, cams)
+    assert info["fiable"] and np.degrees(np.arccos(info["R"][2, 2])) < 2.0 and info["por"] == "las cámaras"

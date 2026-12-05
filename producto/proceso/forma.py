@@ -123,24 +123,33 @@ def desde_reconstruccion(carpeta_modelo, carpeta_imagenes, mascara=None, escala=
 
 # ---------------------------------------------------------------- unir con el tablero: de pie y en metros
 
-def de_pie(puntos, camaras, planos=4):
-    """Pone la nube de pie: busca los planos grandes y se queda con el más poblado de los que miran hacia donde las cámaras tienen
-    su «arriba» (a menos de 40°). Así un muro o una cubierta inclinada no se toman por suelo. Devuelve (puntos con z hacia arriba y
-    suelo en z=0, {"R", "z0", "inclinacion_camaras", "apoyo"}). Si no hay ningún plano que valga devuelve (None, motivo)."""
+def de_pie(puntos, camaras, planos=6):
+    """Pone la nube de pie. Quien graba lleva la cámara nivelada, así que el eje horizontal de cada foto es horizontal de verdad:
+      - si las cámaras giran lo bastante alrededor del edificio, entre todos esos ejes fijan la vertical; un plano grande del terreno
+        solo la afina si coincide con ella (a menos de 6°). Un terreno en cuesta o un muro no la tuercen;
+      - si casi no giran, se toma el plano más poblado que contenga ese eje y mire hacia el «arriba» de las fotos, y se avisa
+        (`fiable` = False): en un terreno en cuesta puede salir inclinada.
+    El suelo (z = 0) es el plano elegido o, si no lo hay, lo más bajo de la nube. Devuelve (puntos de pie, {"R", "z0", "fiable",
+    "por", "apoyo"}), o (None, motivo)."""
     import open3d as o3d
     P = np.asarray(puntos, float); arriba = -np.mean([np.asarray(c["R"], float)[1] for c in camaras], axis=0); arriba /= np.linalg.norm(arriba)
+    ejes = np.array([np.asarray(c["R"], float)[0] for c in camaras]); _, sv, vt = np.linalg.svd(ejes); giran = sv[1] > 0.2 * sv[0]
+    vert = vt[2] * np.sign(vt[2] @ arriba) if giran else None
     pc = o3d.geometry.PointCloud(); pc.points = o3d.utility.Vector3dVector(P); tam = float(np.linalg.norm(np.percentile(P, 98, axis=0) - np.percentile(P, 2, axis=0)))
-    pc = pc.voxel_down_sample(tam / 200); n0 = len(pc.points); mejor = None
+    pc = pc.voxel_down_sample(tam / 200); n0 = len(pc.points); mejor = None; o3d.utility.random.seed(0)
     for _ in range(planos):
         if len(pc.points) < 200: break
         (a, b, c, d), dentro = pc.segment_plane(tam / 300, 3, 800); n = np.array([a, b, c]); k = np.linalg.norm(n); n, d = n / k, d / k
         if n @ arriba < 0: n, d = -n, -d
-        ang = float(np.degrees(np.arccos(np.clip(n @ arriba, -1, 1))))
-        if ang < 40 and (mejor is None or len(dentro) > mejor[2]): mejor = (n, d, len(dentro), ang)
+        if giran: vale = np.degrees(np.arccos(np.clip(n @ vert, -1, 1))) < 6
+        else: vale = np.degrees(np.arccos(np.clip(n @ arriba, -1, 1))) < 60 and np.degrees(np.arcsin(min(1.0, np.abs(ejes @ n).mean()))) < 8
+        if vale and (mejor is None or len(dentro) > mejor[2]): mejor = (n, d, len(dentro))
         pc = pc.select_by_index(dentro, invert=True)
-    if mejor is None: return None, "no se ve ningún plano grande que pueda ser el suelo"
-    n, d, cuantos, ang = mejor; x = np.cross(n, [1.0, 0, 0]); x = x if np.linalg.norm(x) > 0.1 else np.cross(n, [0, 1.0, 0]); x /= np.linalg.norm(x); R = np.vstack([x, np.cross(n, x), n])
-    return P @ R.T + [0, 0, d], dict(R=R, z0=float(d), inclinacion_camaras=ang, apoyo=cuantos / n0)
+    if mejor is None and not giran: return None, "las cámaras casi no giran y no se ve ningún plano grande que pueda ser el suelo"
+    n, d, cuantos = mejor if mejor else (vert, -float(np.percentile(P @ vert, 3)), 0)
+    x = np.cross(n, [1.0, 0, 0]); x = x if np.linalg.norm(x) > 0.1 else np.cross(n, [0, 1.0, 0]); x /= np.linalg.norm(x); R = np.vstack([x, np.cross(n, x), n])
+    por = ("las cámaras y un plano del terreno" if mejor else "las cámaras") if giran else "un plano del terreno"
+    return P @ R.T + [0, 0, d], dict(R=R, z0=float(d), fiable=bool(giran), por=por, apoyo=cuantos / n0)
 
 
 def medir(P, minimo=0.05):
@@ -162,3 +171,40 @@ def escala(pares, error_malla=0.02):
     if not cuadran: lo, hi = I[base]
     e = (lo + hi) / 2; por = {k: dict(en_metros=pares[k][0] * e, tablero=pares[k][1], cuadra=I[k][0] <= e <= I[k][1]) for k in I}
     return dict(escala=e, escala_min=lo, escala_max=hi, cuadran=cuadran, discrepan=[k for k, v in por.items() if not v["cuadra"]], medidas=por)
+
+
+# ---------------------------------------------------------------- el edificio y no lo que lo rodea; cortes para los planos
+
+def donde_miran(camaras):
+    """El punto del espacio al que apuntan las cámaras: el más cercano a todos sus ejes de mira. Quien graba un edificio lo tiene
+    en el centro del encuadre, así que ese punto cae en él."""
+    A = np.zeros((3, 3)); b = np.zeros(3)
+    for c in camaras:
+        R = np.asarray(c["R"], float); d = R[2]; o = -R.T @ np.asarray(c["t"], float); M = np.eye(3) - np.outer(d, d); A += M; b += M @ o
+    return np.linalg.lstsq(A, b, rcond=None)[0]
+
+
+def sujeto(P, foco, minimo=0.08, celda=None):
+    """De una nube de pie, lo que es el edificio: en planta, la mancha de puntos que levantan del suelo y que está unida al sitio
+    al que miran las cámaras (foco, ya en las coordenadas de pie). Árboles y otros cuerpos separados quedan fuera. Devuelve la
+    selección (un booleano por punto) o None si en el foco no hay nada que levante del suelo."""
+    z = P[:, 2]; alto = float(np.percentile(z, 99.8)); s = z > minimo * alto
+    if s.sum() < 100: return None
+    lo = P[s, :2].min(0); celda = celda or float(np.linalg.norm(np.percentile(P[s, :2], 98, axis=0) - np.percentile(P[s, :2], 2, axis=0))) / 250
+    ij = ((P[:, :2] - lo) / celda).astype(int); n = ij[s].max(0) + 1; G = np.zeros((n[1], n[0]), np.uint8); G[ij[s, 1], ij[s, 0]] = 1
+    G = cv2.morphologyEx(G, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)); k, lab = cv2.connectedComponents(G, connectivity=8)
+    f = ((np.asarray(foco, float)[:2] - lo) / celda).astype(int); ys, xs = np.nonzero(lab); cerca = np.argmin((xs - f[0]) ** 2 + (ys - f[1]) ** 2)
+    if np.hypot(xs[cerca] - f[0], ys[cerca] - f[1]) * celda > 0.25 * float(np.linalg.norm(n * celda)): return None
+    dentro = (ij[:, 0] >= 0) & (ij[:, 1] >= 0) & (ij[:, 0] < n[0]) & (ij[:, 1] < n[1]); sel = np.zeros(len(P), bool)
+    sel[dentro] = lab[ij[dentro, 1], ij[dentro, 0]] == lab[ys[cerca], xs[cerca]]; return sel
+
+
+def corte(V, T, normal, punto):
+    """Corta una malla con un plano. Devuelve los segmentos del corte (n×2×3). Con el plano horizontal sale la planta a esa altura;
+    con uno vertical, la sección."""
+    n = np.asarray(normal, float); n /= np.linalg.norm(n); d = (np.asarray(V, float) - np.asarray(punto, float)) @ n; D = d[T]; seg = []
+    for a, b, c in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):                 # el vértice a queda solo a un lado del plano
+        s = (np.sign(D[:, a]) != np.sign(D[:, b])) & (np.sign(D[:, a]) != np.sign(D[:, c])) & (np.sign(D[:, b]) == np.sign(D[:, c])) & (D[:, a] != 0)
+        t = T[s]; da, db, dc = D[s, a], D[s, b], D[s, c]; Va, Vb, Vc = V[t[:, a]], V[t[:, b]], V[t[:, c]]
+        seg.append(np.stack([Va + (Vb - Va) * (da / (da - db))[:, None], Va + (Vc - Va) * (da / (da - dc))[:, None]], axis=1))
+    return np.vstack(seg) if seg else np.zeros((0, 2, 3))

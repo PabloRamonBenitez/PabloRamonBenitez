@@ -205,3 +205,47 @@ def fotogramas_de(video):
         ok, f = c.read()
         if not ok: break
         yield f
+
+
+def preparar(imagenes, lista_de_tomas, salida, nombre, cada=9, margen=3, util=None, tapar=()):
+    """Guarda en disco los fotogramas de cada toma, listos para colocar cámaras: una carpeta por toma (así cada toma lleva SU
+    cámara: el zoom cambia de una toma a otra, no dentro de una), uno de cada `cada` fotogramas, dejando `margen` fotogramas en
+    cada extremo (junto a un corte suele haber fundidos). util: (x0, y0, x1, y1), la parte del fotograma que es imagen de verdad;
+    se recorta SOLO eso, sin descentrar más de lo necesario. tapar: rectángulos (x0, y0, x1, y1), ya en la imagen recortada, con
+    rótulos o botones fijos: se guardan como máscara y no se buscan puntos en ellos. Devuelve {carpeta de la toma: nº de fotos}."""
+    import numpy as np, cv2
+    S = pathlib.Path(salida); (S / "img").mkdir(parents=True, exist_ok=True); (S / "mask").mkdir(exist_ok=True); cuenta = {}; M = None
+    for i, f in enumerate(imagenes):
+        for k, t in enumerate(lista_de_tomas):
+            a, b = t["primero"] + margen, t["ultimo"] - margen
+            if a <= i <= b and (i - a) % cada == 0:
+                if util: f = f[util[1]:util[3], util[0]:util[2]]
+                if M is None:
+                    M = np.full(f.shape[:2], 255, np.uint8)
+                    for (x0, y0, x1, y1) in tapar: M[y0:y1, x0:x1] = 0
+                c = f"{nombre}_{k}"; (S / "img" / c).mkdir(exist_ok=True); (S / "mask" / c).mkdir(exist_ok=True); n = f"{c}/f{i:05d}.jpg"
+                cv2.imwrite(str(S / "img" / n), f, [cv2.IMWRITE_JPEG_QUALITY, 97]); cv2.imwrite(str(S / "mask" / (n + ".png")), M); cuenta[c] = cuenta.get(c, 0) + 1
+    return cuenta
+
+
+def colocar(carpeta, max_puntos=6000, lado_max=1500):
+    """Coloca en el espacio las cámaras de las fotos preparadas con preparar() (carpeta/img/<toma>/..., carpeta/mask/...): una
+    cámara por toma, puntos solo fuera de lo tapado, y cada foto casada con todas las demás (también las de otras tomas: es lo que
+    permite que tomas distintas acaben en el mismo trozo). Devuelve los trozos que salen, de mayor a menor: dict(carpeta del
+    modelo, fotos, puntos, error en píxeles, fotos por toma, focal de cada toma). Tarda: minutos para un centenar de fotos."""
+    import pycolmap
+    D = pathlib.Path(carpeta); db = D / "base.db"; sal = D / "sparse"
+    if db.exists(): db.unlink()
+    shutil.rmtree(sal, ignore_errors=True); sal.mkdir()
+    eo = pycolmap.FeatureExtractionOptions(); eo.sift.max_num_features = max_puntos; eo.sift.peak_threshold = 0.004; eo.max_image_size = lado_max
+    ro = pycolmap.ImageReaderOptions(); ro.camera_model = "SIMPLE_RADIAL"
+    if (D / "mask").exists(): ro.mask_path = str(D / "mask")
+    pycolmap.extract_features(db, D / "img", camera_mode=pycolmap.CameraMode.PER_FOLDER, reader_options=ro, extraction_options=eo)
+    mo = pycolmap.FeatureMatchingOptions(); mo.guided_matching = True; pycolmap.match_exhaustive(db, matching_options=mo)
+    po = pycolmap.IncrementalPipelineOptions(); po.multiple_models = True; po.min_model_size = 5; R = pycolmap.incremental_mapping(db, D / "img", sal, options=po); out = []
+    for k, r in R.items():
+        por, foc = {}, {}
+        for im in r.images.values():
+            if im.has_pose: g = im.name.split("/")[0]; por[g] = por.get(g, 0) + 1; foc[g] = round(float(r.cameras[im.camera_id].params[0]))
+        out.append(dict(modelo=str(sal / str(k)), fotos=r.num_reg_images(), puntos=r.num_points3D(), error_px=round(r.compute_mean_reprojection_error(), 2), tomas=por, focales=foc))
+    return sorted(out, key=lambda m: -m["fotos"])

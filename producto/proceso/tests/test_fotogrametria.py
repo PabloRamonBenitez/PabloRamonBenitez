@@ -56,3 +56,13 @@ def test_tomas_de_un_video():
     assert t[0]["repetidos"] < 0.1 and 0.35 < t[1]["repetidos"] < 0.6
     rot = [f.copy() for f in fr]; [cv2.rectangle(f, (0, 0), (399, 40), (255, 255, 255), -1) for f in rot]      # un rótulo fijo no cambia los cortes
     assert [(x["primero"], x["ultimo"]) for x in F.tomas(rot, zona=(0, 50, 400, 300))] == [(0, 19), (20, 49), (55, 79)]
+
+
+def test_preparar_las_fotos_de_cada_toma(tmp_path):
+    import numpy as np, cv2, os
+    from proceso import fotogrametria as F
+    fr = [np.full((120, 200, 3), i, np.uint8) for i in range(60)]; tomas = [dict(primero=0, ultimo=29), dict(primero=30, ultimo=59)]
+    c = F.preparar(fr, tomas, tmp_path, "v", cada=5, margen=3, util=(20, 10, 180, 110), tapar=[(0, 0, 160, 15)])
+    assert c == {"v_0": 5, "v_1": 5} and sorted(os.listdir(tmp_path / "img" / "v_0"))[0] == "f00003.jpg"
+    im = cv2.imread(str(tmp_path / "img" / "v_1" / "f00033.jpg")); m = cv2.imread(str(tmp_path / "mask" / "v_1" / "f00033.jpg.png"), 0)
+    assert im.shape == (100, 160, 3) and abs(int(im[50, 50, 0]) - 33) <= 1 and m.shape == (100, 160) and m[5, 5] == 0 and m[50, 50] == 255

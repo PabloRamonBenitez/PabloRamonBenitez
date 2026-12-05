@@ -294,3 +294,13 @@ def test_coincide_aguanta_otra_exposicion():
 
 def test_camaras_en_paralelo_no_apuntan_a_ningun_sitio():
     cams = [camara((x, -12.0, 3.0), hacia=(x, 0, 3.0)) for x in np.linspace(-3, 3, 6)]; assert forma.donde_miran(cams) is None and forma.sujeto(np.zeros((10, 3)), None) is None
+
+
+def test_puntos_fuera_de_la_foto_o_demasiado_cerca_no_revientan_la_busqueda(escena):
+    """Encontrado con el vídeo real: unos pocos puntos conocidos muy cerca de la cámara pedían buscar distancias enormes (37 GB de
+    memoria). Los que caen fuera de la foto no cuentan; y si dentro de ella hay de todo, de muy cerca a muy lejos, el par no se mide."""
+    cams, imgs = escena; k = conocidos(); c0 = -cams[0]["R"].T @ cams[0]["t"]
+    al_lado = c0 + (np.random.default_rng(3).normal(size=(200, 3)) * 0.02) @ cams[0]["R"] + cams[0]["R"][0] * 0.3     # a un lado de la cámara, fuera de la foto
+    m = forma.profundidad(cams[0], cams[1], imgs[0], imgs[1], np.vstack([k, al_lado])); assert m is not None and m["validos"] > 0.5 and m["control"] < 0.01
+    d = np.c_[np.random.default_rng(4).uniform(-0.1, 0.1, (60, 2)), np.full(60, 0.6)]; pegados = c0 + d @ cams[0]["R"]          # dentro de la foto, a 0,6 de la cámara
+    assert forma.profundidad(cams[0], cams[1], imgs[0], imgs[1], np.vstack([k, pegados])) is None

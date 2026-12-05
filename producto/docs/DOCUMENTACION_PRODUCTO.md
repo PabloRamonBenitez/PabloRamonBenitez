@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Versión** | 1.7 — 05/12/2026 (la 1.0 es del 04/12/2026; de la 1.1 a la 1.6, del 05/12) |
+| **Versión** | 1.8 — 05/12/2026 (la 1.0 es del 04/12/2026; de la 1.1 a la 1.7, del 05/12). La 1.8 añade el motor de forma y su enlace con el tablero (8.1, 9.3 y 16) |
 | **Qué es este documento** | La referencia única del producto: qué es, para quién, cómo funciona, qué exige, qué hay construido y en qué orden se sigue |
 | **Qué cambia en la 1.7** | Situar una pieza respecto a otra en una sola foto (recta y plano desde una referencia conocida) y el reparto de trabajo entre el agente que señala y el algoritmo que mide, comprueba y aprende de él. Apartados 8, 11, 14, 15 y 17 |
 | **Qué cambió en la 1.6** | La selección de la fuente para cada dato (fallo señalado por Pablo: no se eligió el alzado acotado que ya se tenía). Apartados 8.1, 14, 15 y 17 |
@@ -183,6 +183,9 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 | De las fuentes al tablero | Lleva al tablero lo que haya en la carpeta del proyecto | `proceso/al_tablero.py` | Funciona con los tres edificios |
 | **Tablero** | Piezas × ejes, mecanismos, reglas en cascada (igualdades y límites por un lado), minas, épocas, relaciones comprobadas o desmentidas, lo que falta | `proceso/tablero.py` | Capa 1 hecha; capa 2 (celdas) sin empezar |
 | Planos y volumen | Planta, alzado, sección y malla desde el tablero | `proceso/planos_tablero.py` | Funciona; tres formas; sin giros ni cortes elegidos |
+| **Motor de forma** | La superficie real de un vídeo o de fotos seguidas: cortar en tomas, preparar cada toma con la máscara de lo que no es imagen, colocar las cámaras (una por toma, cada foto casada con todas), profundidad entre fotos vecinas confirmada por otros pares, malla; ponerla de pie, separar el edificio y medirlo; crecer toma a toma comprobando cada paso | `proceso/fotogrametria.py`, `proceso/forma.py` | Funciona de punta a punta con un vídeo inventado y con el vídeo real del segundo edificio (resultado en `ESTADO_Y_ROADMAP.md` 2c). No mide piezas por separado; no saca todavía planos de la malla |
+| Enlace tablero ↔ forma | El tablero le da a la forma lo que sabe (alto del conjunto, largo y ancho en planta); la forma toma la escala de lo mejor conocido, contrasta lo demás y mete en el tablero lo que corresponde a una variable, apoyado en esa referencia; lo que no cuadra y las tomas apartadas llegan a las jugadas | `proceso/levantar_forma.py` | Funciona; probado con edificio inventado (cierra un alto que solo daba un alzado); en el segundo edificio no contrasta todavía porque sus cotas son supuestos |
+| Tallar con siluetas | Volumen por siluetas, celda a celda (capa 2) | `proceso/tallar.py` | Camino secundario, sin uso: con siluetas reales se comía el edificio |
 | Siguiente jugada | De lo que falta a una petición: leer una fuente que ya hay, buscar, o decidir. Para cada dato elige la fuente que lo da antes y mejor: primero un dibujo acotado (solo para los ejes que enseña), después lo de la época del proyecto, después la vista más directa; una fuente solo está «leída» para lo que ya dio; no se pide buscar fuera mientras quede dentro algo sin leer | `proceso/jugadas.py` | Genera las peticiones y las junta en frases. Exige que TODAS las fuentes del proyecto estén en una sola lista: en el tercer edificio no lo estaban |
 | Ciclo | Memoria de lo leído, diario, preguntas | `proceso/ciclo.py` | Versión mínima anterior al tablero; sin unir a él |
 | Formas | Reconoce y construye formas matemáticas | `representador/formas.py` | Funciona; sin unir al registro de formas de los planos |
@@ -256,6 +259,9 @@ nadie**.
   entre la cámara y la silueta.
 - No obliga a elegir de antemano la forma de cada pieza.
 - Necesita las cámaras situadas y más cálculo. Va después de la capa 1.
+- Lo que hoy cumple ese papel es el **motor de forma** (`proceso/forma.py`): no divide en celdas, sino que levanta la superficie de un vídeo,
+  y su enlace con el tablero (`proceso/levantar_forma.py`) le pone escala y la contrasta. El tallado por celdas (`proceso/tallar.py`) queda
+  como camino secundario.
 
 ### 9.4 Lo que sale del tablero
 
@@ -596,6 +602,7 @@ no depende de situar cámaras. Estado de cada paso:
 | 6 | Simulador y cámaras; después, capa 2 | Sin empezar. El abatimiento cubre parte de lo que se esperaba de este paso |
 | 7 | Lector automático de fotos (incluye encontrar solo los puntos que hoy se señalan a mano) | Sin empezar |
 | 8 | Prueba a ciegas con los tres edificios reservados | Al final |
+| 9 | Motor de forma dentro del sistema, unido al tablero en los dos sentidos | **Hecho** (05/12). Falta: planos desde la malla, medir piezas dentro de la forma y enseñarla en la pantalla (orden en `ESTADO_Y_ROADMAP.md` 2c) |
 
 ---
 

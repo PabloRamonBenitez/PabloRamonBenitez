@@ -2529,6 +2529,24 @@
    "hechos": [],
    "nota": "venía del expediente antiguo",
    "clasificada": "deducido de lo que se midió en ella; sin revisar"
+  },
+  {
+   "id": "video_dron_aportado",
+   "autor": "vídeo de dron aportado por Pablo (grabación de pantalla)",
+   "fuente": "aportada",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "recorrido",
+   "partes": [
+    "plaza",
+    "plataforma",
+    "sala_sur",
+    "sala_norte"
+   ],
+   "hechos": [],
+   "nota": "seis grabaciones de pantalla de un vídeo de dron, 1080 × 2400, unos 98 s en total; con rótulos y botones de la aplicación encima. Los archivos no están en el repositorio.",
+   "clasificada": "por Claude, 05/12/2026"
   }
  ]
 }

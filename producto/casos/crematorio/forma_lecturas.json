@@ -1,0 +1,237 @@
+{
+ "formato": 1,
+ "fuente": "video_dron_aportado",
+ "medido": {
+  "fuente": "video_dron_aportado",
+  "tomas": {
+   "dentro": [
+    "9808_2",
+    "9802_4"
+   ],
+   "apartadas": {
+    "9808_0": "colocada, pero su superficie no coincide con la ya levantada (solo el 38 % donde solapan)",
+    "9807_0": "colocada, pero su superficie no coincide con la ya levantada (solo el 40 % donde solapan)",
+    "9808_3": "no se puede colocar respecto a lo ya levantado",
+    "9802_0": "no se puede colocar respecto a lo ya levantado",
+    "9802_5": "no se puede colocar respecto a lo ya levantado",
+    "9802_2": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+    "9804_1": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+    "9804_2": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+    "9808_1": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+    "9804_2 (2.º trozo)": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+    "9807_0 (2.º trozo)": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+    "9808_0 (2.º trozo)": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+    "9808_1 (2.º trozo)": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+    "9802_3": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+    "9804_3": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+    "9807_0 (3.º trozo)": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+    "9808_0 (3.º trozo)": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+    "9808_1 (3.º trozo)": "ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)"
+   }
+  },
+  "diario": [
+   "9802_2: sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "9802_4: sola da 1706906 puntos",
+   "9804_1: sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "9804_2: sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "9807_0: sola da 2602758 puntos",
+   "9808_0: sola da 3599342 puntos",
+   "9808_1: sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "9808_2: sola da 4059017 puntos",
+   "9802_0: sola da 777543 puntos",
+   "9802_5: sola da 189698 puntos",
+   "9804_2 (2.º trozo): sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "9808_3: sola da 1463047 puntos",
+   "9807_0 (2.º trozo): sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "9808_0 (2.º trozo): sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "9808_1 (2.º trozo): sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "9802_3: sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "9804_3: sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "9807_0 (3.º trozo): sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "9808_0 (3.º trozo): sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "9808_1 (3.º trozo): sola no da superficie (ningún mapa pasa el control); se reintentará apoyada en lo ya levantado",
+   "núcleo 9808_2: de pie por las cámaras; SIN CONTRASTAR: el tablero no sabe todavía ninguna medida que la forma pueda medir",
+   "9802_4: entra (solapa el 100 %, coincide el 95 %, dibujo el 93 %); el edificio tiene ya 5765923 puntos; de pie por las cámaras; SIN CONTRASTAR: el tablero no sabe todavía ninguna medida que la forma pueda medir",
+   "9808_0: apartada: colocada, pero su superficie no coincide con la ya levantada (solo el 38 % donde solapan)",
+   "9807_0: apartada: colocada, pero su superficie no coincide con la ya levantada (solo el 40 % donde solapan)",
+   "9808_3: apartada: no se puede colocar respecto a lo ya levantado",
+   "9802_0: apartada: no se puede colocar respecto a lo ya levantado",
+   "9802_5: apartada: no se puede colocar respecto a lo ya levantado",
+   "9802_2: apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+   "9804_1: apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+   "9804_2: apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+   "9808_1: apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+   "9804_2 (2.º trozo): apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+   "9807_0 (2.º trozo): apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+   "9808_0 (2.º trozo): apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+   "9808_1 (2.º trozo): apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+   "9802_3: apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+   "9804_3: apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+   "9807_0 (3.º trozo): apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+   "9808_0 (3.º trozo): apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)",
+   "9808_1 (3.º trozo): apartada: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)"
+  ],
+  "trozos": [
+   {
+    "fotos": 83,
+    "tomas": {
+     "9808_1": 5,
+     "9808_0": 16,
+     "9807_0": 11,
+     "9808_2": 21,
+     "9802_4": 8,
+     "9802_2": 10,
+     "9804_2": 7,
+     "9804_1": 5
+    }
+   },
+   {
+    "fotos": 26,
+    "tomas": {
+     "9804_2": 7,
+     "9808_3": 7,
+     "9802_0": 6,
+     "9802_5": 6
+    }
+   },
+   {
+    "fotos": 19,
+    "tomas": {
+     "9808_0": 10,
+     "9807_0": 4,
+     "9808_1": 5
+    }
+   },
+   {
+    "fotos": 15,
+    "tomas": {
+     "9802_3": 15
+    }
+   },
+   {
+    "fotos": 14,
+    "tomas": {
+     "9804_3": 14
+    }
+   },
+   {
+    "fotos": 10,
+    "tomas": {
+     "9808_0": 4,
+     "9807_0": 4,
+     "9808_1": 2
+    }
+   }
+  ],
+  "en_unidades": {
+   "alto": 0.669318,
+   "largo": 1.189224,
+   "ancho": 1.010414
+  },
+  "lados": {
+   "alto": "los dos",
+   "largo": "como mucho",
+   "ancho": "como mucho"
+  },
+  "vuelta_de_las_camaras": 48,
+  "puntos": 2543415,
+  "de_pie": {
+   "fiable": true,
+   "por": "las cámaras",
+   "suelo": "el más bajo de 2 planos horizontales",
+   "desnivel_camaras": 0.03
+  }
+ },
+ "medidas": [],
+ "no_entra": [
+  "nada: sin escala, ninguna medida de la forma puede pasar a metros"
+ ],
+ "avisos": [
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9808_0 no se ha usado: colocada, pero su superficie no coincide con la ya levantada (solo el 38 % donde solapan)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9807_0 no se ha usado: colocada, pero su superficie no coincide con la ya levantada (solo el 40 % donde solapan)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9808_3 no se ha usado: no se puede colocar respecto a lo ya levantado."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9802_0 no se ha usado: no se puede colocar respecto a lo ya levantado."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9802_5 no se ha usado: no se puede colocar respecto a lo ya levantado."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9802_2 no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9804_1 no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9804_2 no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9808_1 no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9804_2 (2.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9807_0 (2.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9808_0 (2.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9808_1 (2.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9802_3 no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9804_3 no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9807_0 (3.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9808_0 (3.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "toma_apartada",
+   "texto": "Del vídeo «video_dron_aportado», la toma 9808_1 (3.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+  },
+  {
+   "tipo": "sin_contrastar",
+   "texto": "La forma levantada con «video_dron_aportado» está sin contrastar: el tablero no sabe todavía ninguna medida que la forma pueda medir."
+  }
+ ],
+ "del_tablero": {},
+ "notas_del_tablero": [
+  "el tablero no sabe todavía la cota superior de Plaza (podio), Plataforma de las salas, Sala sur, Sala norte: no se sabe el alto del conjunto"
+ ],
+ "contraste": {
+  "estado": "sin_contrastar",
+  "comparaciones": [],
+  "motivo": "el tablero no sabe todavía ninguna medida que la forma pueda medir"
+ },
+ "resumen": "de pie por las cámaras; SIN CONTRASTAR: el tablero no sabe todavía ninguna medida que la forma pueda medir"
+}

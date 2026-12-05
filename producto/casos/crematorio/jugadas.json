@@ -815,5 +815,86 @@
    }
   ],
   "en_espera": []
+ },
+ "forma": {
+  "resumen": "de pie por las cámaras; SIN CONTRASTAR: el tablero no sabe todavía ninguna medida que la forma pueda medir",
+  "avisos": [
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9808_0 no se ha usado: colocada, pero su superficie no coincide con la ya levantada (solo el 38 % donde solapan)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9807_0 no se ha usado: colocada, pero su superficie no coincide con la ya levantada (solo el 40 % donde solapan)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9808_3 no se ha usado: no se puede colocar respecto a lo ya levantado."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9802_0 no se ha usado: no se puede colocar respecto a lo ya levantado."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9802_5 no se ha usado: no se puede colocar respecto a lo ya levantado."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9802_2 no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9804_1 no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9804_2 no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9808_1 no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9804_2 (2.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9807_0 (2.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9808_0 (2.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9808_1 (2.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9802_3 no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9804_3 no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9807_0 (3.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9808_0 (3.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "toma_apartada",
+    "texto": "Del vídeo «video_dron_aportado», la toma 9808_1 (3.º trozo) no se ha usado: ni sola ni apoyada en lo ya levantado da superficie (sus fotos no tienen pareja útil)."
+   },
+   {
+    "tipo": "sin_contrastar",
+    "texto": "La forma levantada con «video_dron_aportado» está sin contrastar: el tablero no sabe todavía ninguna medida que la forma pueda medir."
+   }
+  ]
  }
 }

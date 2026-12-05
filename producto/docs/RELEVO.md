@@ -38,65 +38,58 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 
 | Qué | Dónde |
 |---|---|
-| Referencia del producto (larga; el estado se repite y se desfasa: fíate antes del código) | `docs/DOCUMENTACION_PRODUCTO.md` |
+| **Diagrama de arquitectura: la referencia principal** | `docs/MAPA_PRODUCTO_05DIC.html` (imagen en `docs/ARQUITECTURA.png`). Se actualiza copiando el anterior; nunca se dibuja otro |
+| **Estado caja por caja y lo siguiente (la única lista de «lo siguiente»)** | `docs/ESTADO_Y_ROADMAP.md`, sección 2c |
+| Referencia del producto (larga; fíate antes del código) | `docs/DOCUMENTACION_PRODUCTO.md` |
 | Diario de todo lo hecho, punto a punto, con lo que falló | `docs/COLA_DE_TRABAJO.md` |
-| Primera auditoría (el tablero) y su estado | `docs/AUDITORIA_2026-12-05.md` |
-| Segunda auditoría (el motor de forma): **el camino a seguir** | `docs/AUDITORIA_2_2026-12-05.md` |
-| Diagrama de arquitectura con el estado de cada pieza | `docs/MAPA_PRODUCTO_05DIC.html` (el diagrama de siempre: se copia el anterior y se actualiza; imagen en `docs/ARQUITECTURA.png`) |
-| Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida]`; `--que-toca`; `--comprobar` |
-| Pruebas (232; tardan ~2 min) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
+| Auditorías: tablero (1.ª), motor de forma por dentro (2.ª), encaje con la arquitectura y código (3.ª), con el estado de cada hallazgo | `docs/AUDITORIA_2026-12-05.md`, `docs/AUDITORIA_2_2026-12-05.md`, `docs/AUDITORIA_3_2026-12-05.md` |
+| Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida] [--forma <carpeta de trabajo>] [--video <archivos>]`; `--que-toca`; `--comprobar` |
+| Pruebas (unas 250; tardan ~4 min, una de ellas coloca cámaras de verdad) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
 
 ## 4. La arquitectura, en una idea
 
-Hay **dos motores** y un reparto de trabajo.
+Hay **dos motores**, unidos por una flecha en los dos sentidos, y un reparto de trabajo.
 
 - **El tablero** (`proceso/tablero.py`): guarda lo que se sabe de cada pieza del edificio en cada eje, como rango con su fuente. Cierra un
   dato con dos fuentes de verdad independientes, marca lo que se contradice, trabaja de lo grande a lo pequeño (volumen → huecos →
   ventanas) y dice qué falta. De él salen planos y un volumen de piezas simples. Da **escala, verdad y planos**.
-- **El motor de forma** (`proceso/fotogrametria.py`, y lo que falta por traer): saca la **superficie real** de muchas fotos o de vídeo.
-  Da la forma, sin escala ni garantía.
+- **El motor de forma** (`proceso/fotogrametria.py`: vídeo → tomas → fotos → cámaras; `proceso/forma.py`: superficie, malla, de pie,
+  medir, crecer por pasos): saca la **superficie real** de un vídeo o de una serie de fotos seguidas. Da la forma, sin escala.
+- **La flecha** (`proceso/levantar_forma.py`): el tablero le da a la forma lo que sabe (alto del conjunto, largo y ancho en planta); la
+  forma toma la escala de lo mejor conocido, contrasta lo demás y, si algo corresponde a una variable, entra en el tablero como medida
+  con su fuente (el vídeo) y apoyada en la medida que le dio la escala. Si no cuadra, no entra nada y se pide resolver.
 - **Agente y algoritmo**: el algoritmo decide qué hace falta y lo pide como encargo concreto; un modelo que mira la foto (o una persona)
   solo clasifica o señala; el algoritmo afina, mide, comprueba y acepta o rechaza.
-
-El tablero pone en metros y comprueba lo que el motor de forma levanta. Hoy los dos existen y **no están unidos**.
 
 ## 5. Estado real, sin adornos
 
 **Funciona con material real:** tablero; planos y volumen simple desde el tablero; lector de planos acotados; medir un volumen en caja visto
 en esquina (una lectura buena); medir cuerpos redondos por su contorno (una lectura, cuadra con lo confirmado); clasificar fuentes con un
-modelo; selector de fuentes; la pasada (`--que-toca`); colocar cámaras de un vídeo.
+modelo; selector de fuentes; la pasada (`--que-toca`); del vídeo a las tomas y a las cámaras; superficie y malla de las tomas del vídeo.
+
+**Funciona con edificio inventado, de punta a punta:** el motor de forma dentro del comando del proyecto: un vídeo inventado de dos tomas
+→ cámaras → crecer por pasos comprobando contra el tablero → la forma cierra en el tablero un alto que solo daba un alzado.
 
 **Funciona solo con edificio inventado:** situar una pieza respecto a otra; alturas por sombra; el mismo punto en varias fotos; círculos
-planos como referencia; tallar con siluetas.
+planos como referencia; tallar con siluetas (camino secundario, sin uso).
 
-**Probado fuera del repositorio y pendiente de traer (lo más valioso que hay):** superficie densa en CPU desde vídeo. De un plano de 7 s
-salió una malla reconocible del segundo edificio en 9 minutos. Guiones en la carpeta de trabajo de la sesión, `auditoria2/`
-(`sfm_plano.py`, `sfm_todo.py`, `denso.py`, `poisson.py`, `planos.py`). **Esa carpeta es temporal: si ya no existe, hay que rehacerlo
-siguiendo `AUDITORIA_2_2026-12-05.md`, que describe cada paso.**
+**Con el vídeo real del segundo edificio:** Por el comando del proyecto, 6 trozos y 20 tomas. Entran 2: la toma lateral larga (núcleo) y otra que coincide con ella un 95 % (dibujo, 93 %). Las dos tomas a plomo se apartan (su superficie solo coincide un 38–40 % con la ya levantada); tres tomas de otros trozos no se pueden colocar respecto al núcleo (casi no tienen puntos en común con él); las otras trece no dan superficie ni apoyadas en las fotos aceptadas (vuelos de frente y giros sin desplazarse). La forma queda de pie con una vertical fiable, pero lo que entra solo da 48° de vuelta alrededor del edificio, así que su largo y su ancho solo valen como «como mucho». Y no se puede contrastar: el tablero no sabe la cota superior de ninguna pieza (todas son supuestos, porque la cota de la plaza lo es). Para contrastarla hacen falta cotas firmes de plaza y plataforma, o medir las piezas dentro de la forma (punto 3 de «lo siguiente»).
 
 **Ningún edificio está resuelto de punta a punta.**
 
 ## 6. Lo siguiente, por orden
 
-**Hecho ya (tarde del 05/12):** el punto 1 en su parte dura (`proceso/forma.py`: profundidad, fusión, malla) y la primera versión del
-punto 3 (`de_pie`, `medir`, `escala`), con pruebas y una pasada real. Después se añadió separar el edificio (`sujeto`), la vertical por las cámaras y los cortes de la malla (`corte`); ver `ESTADO_Y_ROADMAP.md` 2c. **Empieza por aquí:** (a) contrastar la escala con una segunda medida del tablero (hoy solo el alto); (b) cortar el vídeo en planos y
-colocar cámaras con una cámara por plano, dentro del repositorio (hoy `forma.desde_reconstruccion` lee una reconstrucción ya hecha);
-(c) juntar varios planos; (d) cortes de la malla para los planos. Los datos reales de la prueba están en la carpeta temporal
-`auditoria2/pl3` (si ya no existe, se rehacen desde el vídeo de Pablo).
+La lista buena, dicha con las cajas del diagrama, está en `ESTADO_Y_ROADMAP.md` sección 2c. Aquí, el detalle técnico de sus tres primeros puntos:
 
-El orden bueno, dicho con las cajas del diagrama, es el de `ESTADO_Y_ROADMAP.md` sección 2c. Lo de abajo es el detalle técnico de sus puntos 1, 2 y 5.
-
-1. **Traer el motor de forma al repositorio como piezas generales con pruebas** (edificio y cámaras inventados, imágenes sintéticas):
-   cortar un vídeo en planos; imagen entera con máscara de lo que no es imagen; una cámara por plano; casado seguido dentro del plano y
-   cruzado entre planos; profundidad densa entre fotogramas vecinos (rectificar, estéreo, fusión exigiendo acuerdo); malla.
-2. **Corregir lo que la segunda auditoría señaló** en `fotogrametria.py` (no contar dos veces la misma reconstrucción; unir por puntos
-   comunes del espacio, no por centros de cámara; vertical por el plano junto al edificio) y en `tallar.py` (zona común; votos
-   proporcionales). El tallado queda para cerrar huecos, con siluetas sacadas de la malla.
-3. **Unir los dos motores:** poner la malla de pie y en metros con una medida del tablero, y contrastarla con las demás (en el segundo
-   edificio: diámetro de la plaza 76 m, distancia entre salas ~27 m, alto de las salas 16–19 m). Si no cuadran, decirlo.
-4. **De la malla a los planos:** cortes horizontales y verticales de la malla, dibujados con el mismo criterio de trazo que el tablero.
-5. **Lo que queda de la primera auditoría:** convenciones en un solo sitio; un formato para los tres casos; partir la documentación.
-6. **Prueba a ciegas** con los tres edificios reservados (`casos/PRUEBA.md`), al final y con el código congelado.
+1. **De la malla a los planos** (caja PLANOS Y VOLUMEN): `forma.corte` ya corta la malla; falta elegir los cortes (planta a varias
+   alturas, secciones por los ejes del edificio), limpiar los trozos sueltos y dibujarlos con el mismo criterio de trazo que
+   `proceso/planos_tablero.py`, en metros con la escala que da `levantar_forma`. Prueba primero con la cúpula inventada de
+   `test_levantar_forma.py` (sus cortes se conocen: círculos).
+2. **La pantalla** (caja PANTALLA): enseñar la malla en metros (`levantar_forma.guardar_malla` ya la escribe) junto al volumen del tablero,
+   y lo que dice `forma_lecturas.json` (contraste, tomas apartadas). Y la lista de proyectos en su mínimo (etapa P).
+3. **Piezas dentro de la forma** (caja LECTORES, encargo al agente): que el agente señale cada pieza sobre la planta de la forma; con eso la
+   forma da medidas de cada pieza (no solo del conjunto) y el tablero puede contrastarlas una a una. Es lo que necesita el segundo
+   edificio, cuyas cotas son hoy solo supuestos.
 
 ## 7. Errores que ya se cometieron (para no repetirlos)
 

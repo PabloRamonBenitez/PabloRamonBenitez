@@ -20,7 +20,8 @@ def _sgbm(mind, nd, bs=5):
 
 def profundidad(A, B, imgA, imgB, puntos, mascaraA=None, mascaraB=None):
     """Mapa de profundidad de la foto A usando la B. puntos: puntos del espacio ya conocidos (los dispersos), que dan entre qué
-    distancias buscar y sirven de control. Devuelve None si las dos cámaras están demasiado juntas para medir nada, o si una avanza hacia la escena respecto a la otra.
+    distancias buscar y sirven de control. Devuelve None si las dos cámaras están demasiado juntas para medir nada, si una avanza hacia
+    la escena respecto a la otra, o si en la foto hay a la vez cosas tan cerca y tan lejos que habría que buscar en más de media foto.
     El mapa: z (profundidad en la foto A enderezada), ok (dónde vale), color, y `control`: error relativo mediano frente a `puntos`."""
     h, w = imgA.shape[:2]; sz = (w, h); dA_ = np.zeros(5) if A.get("dist") is None else np.asarray(A["dist"], float); dB_ = np.zeros(5) if B.get("dist") is None else np.asarray(B["dist"], float)
     Ri, ti, Rj, tj = [np.asarray(x, float) for x in (A["R"], A["t"], B["R"], B["t"])]; Rr = Rj @ Ri.T; tr = tj - Rr @ ti
@@ -32,10 +33,13 @@ def profundidad(A, B, imgA, imgB, puntos, mascaraA=None, mascaraB=None):
     vert = abs(P2[1, 3]) > abs(P2[0, 3])                          # las cámaras se separan en vertical: se gira todo un cuarto de vuelta
     if vert: IA, IB, MA, MB = [cv2.rotate(x, cv2.ROTATE_90_CLOCKWISE) for x in (IA, IB, MA, MB)]
     bf = P2[1, 3] if vert else -P2[0, 3]                           # focal × separación, con signo
-    Xc = (np.asarray(puntos, float) @ Ri.T + ti) @ R1.T; zs = Xc[:, 2]; zs = zs[zs > 0]
+    Xc = (np.asarray(puntos, float) @ Ri.T + ti) @ R1.T; zs = Xc[:, 2]; delante = zs > 1e-9; zz = np.where(delante, zs, 1.0)
+    u = Xc[:, 0] / zz * P1[0, 0] + P1[0, 2]; v = Xc[:, 1] / zz * P1[1, 1] + P1[1, 2]
+    zs = zs[delante & (u >= 0) & (u < w) & (v >= 0) & (v < h)]     # solo los puntos que caen dentro de la foto: los de fuera (muy cerca, a un lado) no dicen qué distancias hay que buscar
     if len(zs) < 10 or abs(bf) < 1e-9: return None
-    zlo, zhi = np.percentile(zs, [0.5, 99.5]); d0, d1 = abs(bf) / zhi, abs(bf) / zlo
+    zlo, zhi = np.percentile(zs, [1, 99]); d0, d1 = abs(bf) / zhi, abs(bf) / zlo
     if d1 < 4: return None                                         # menos de 4 píxeles de desplazamiento: no se puede medir
+    if d1 * 1.3 - d0 * 0.7 > 0.5 * (h if vert else w): return None # habría que buscar en más de media foto (de muy cerca a muy lejos a la vez): ese par no se puede medir
     cambia = bf < 0; L, Rg, ML, MR = (IB, IA, MB, MA) if cambia else (IA, IB, MA, MB)
     mind = int(np.floor(d0 * 0.7)) - 2; nd = int(np.ceil((d1 * 1.3 - d0 * 0.7) / 16) + 1) * 16; pad = max(0, mind + nd)
     gL, gR = [cv2.copyMakeBorder(cv2.cvtColor(x, cv2.COLOR_BGR2GRAY), 0, 0, pad, pad, cv2.BORDER_CONSTANT) for x in (L, Rg)]

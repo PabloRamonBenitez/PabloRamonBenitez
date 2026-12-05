@@ -97,7 +97,8 @@ dibujando otro) y se dice por qué. Si algo no cabe en el diagrama, es una seña
 
 | Caja o flecha | 04/12 | Hoy (05/12) | ¿En el camino? |
 |---|---|---|---|
-| Proyectos (barra de arriba, etapa P) | a medias | a medias: tres carpetas, un comando por proyecto; **sin lista ni versiones en pantalla** | **Parada.** Estaba marcada «va pronto» y no se tocó |
+| Proyectos (barra de arriba, etapa P) | a medias | a medias: tres carpetas, un comando por proyecto (que ya incluye la forma: `--forma`); **sin lista ni versiones en pantalla** | **Parada.** Estaba marcada «va pronto» y no se tocó |
+| Fuentes | hecho | hecho; **el vídeo es ya una clase de fuente** («recorrido»); el del segundo edificio está registrado (solo su ficha) | Sí |
 | Agente de búsqueda, pasos 1–3 | hecho | hecho, sin cambios | Sí |
 | Agente, paso 4 (¿es del edificio?) | a medias | a medias, sin cambios | Parada |
 | Agente, paso 5 (elegir) | a medias | **hecho**: elige la fuente que da cada dato antes y mejor | Sí |
@@ -106,65 +107,19 @@ dibujando otro) y se dice por qué. Si algo no cabe en el diagrama, es una seña
 | Medidor entrenado → **Lectores** (etapas B, C, D) | parado | el agente señala y el algoritmo mide. Con material real: plano acotado, caja en esquina, contorno redondo. Solo con edificio inventado: situar, sombras, mismo punto, círculos planos | Sí, pero **demasiado ancho**: seis lectores empezados, tres sin probar en real |
 | Planos y volumen (etapa H) | STL a mano | planta, sección y alzado y volumen de piezas simples salen solos del tablero | Sí |
 | Comprobador | hecho | hecho; la auditoría quitó cierres falsos (Salut: de 19 a 10 cerrados) | Sí |
-| Ciclo buscaminas → **La pasada** (etapas A, E) | no existía | **existe**: un comando dice qué toca, con qué fuente y encargo, o dónde se para | Sí |
-| **Motor de forma** (caja nueva) | — | vídeo → cámaras funciona; superficie y malla probadas fuera del repositorio | **Caja añadida** porque Pablo pidió el volumen fiel, no de piezas simples. Se construyó sin ponerla antes en el diagrama: ese fue el fallo |
-| Flecha tablero ↔ motor de forma | — | no existe | Es lo siguiente |
+| Ciclo buscaminas → **La pasada** (etapas A, E) | no existía | **existe**: un comando dice qué toca, con qué fuente y encargo, o dónde se para; también «levantar la forma con el vídeo» y si la forma no cuadra | Sí |
+| **Motor de forma** (caja nueva) | — | **en el sistema, con pruebas**: vídeo → tomas → fotos → cámaras → superficie por pasos, comprobando cada paso; lo lanza el comando del proyecto. Con el vídeo real: ver abajo | **Caja añadida** porque Pablo pidió el volumen fiel. Se construyó primero fuera del diagrama (ese fue el fallo) y ya está dentro |
+| Flecha tablero ↔ motor de forma | — | **existe en código, en los dos sentidos** (`proceso/levantar_forma.py`). Probada de punta a punta con edificio inventado: la forma cierra en el tablero un alto que solo daba un alzado. En el segundo edificio no puede contrastar todavía: sus cotas son solo supuestos | Sí |
 | Pantalla (etapa G) | a medias | planos del tablero, relaciones, encargos, niveles; **modelo 3D antiguo; un solo edificio; sin «¿es lo mismo?», minas ni diario** | **Casi parada** |
 
-**Actualización de la tarde del 05/12 (cajas «motor de forma» y su flecha con el tablero):** el motor de forma ya está en el repositorio,
-`proceso/forma.py`, con 11 pruebas sobre una escena inventada (esfera sobre suelo): profundidad entre dos fotos, fusión, malla que no
-inventa lo que no se vio, poner de pie, medir y escala con contraste. Probado con un plano real del vídeo del segundo edificio: 63
-fotogramas → 30 mapas de profundidad, todos con error de control del 0,5 %, 7,4 millones de puntos en 32 segundos; puesta de pie, la
-vertical queda a 6° de la que el auditor sacó a mano, y los alzados muestran el edificio reconocible. **Lo que falta en la flecha:**
-separar el edificio de su entorno (hoy largo y ancho miden toda la escena, árboles incluidos, y no sirven para contrastar); comprobar
-esos 6°; juntar varios planos del vídeo; y los planos desde la malla.
-
-**Segunda actualización del 05/12 (misma caja y misma flecha):** `proceso/forma.py` tiene ya 15 pruebas. Añadido: la vertical la fijan
-las cámaras cuando rodean el edificio (un terreno en cuesta ya no la tuerce; si casi no giran se avisa de que no es fiable);
-`donde_miran` y `sujeto` separan el edificio de lo que lo rodea; `corte` saca planta y sección de la malla. Con el plano real: vertical
-a 3,6° de la del auditor; edificio aislado de unos 34 × 32 m con la escala sacada del alto (16–19 m), coherente con los ~27 m entre
-salas del tablero pero **sin contrastar todavía con una segunda medida**; malla de 1,4 millones de triángulos; los cortes dan trozos del
-perfil de las conchas, **no un plano legible**: con un solo plano de 7 s solo se ve una cara. Falta: juntar todos los planos del vídeo,
-cortar vídeo y colocar cámaras dentro del repositorio, y limpiar los cortes para dibujarlos con el criterio de trazo del tablero.
-
-**Tercera actualización del 05/12 (misma caja):** 17 pruebas en `proceso/forma.py`. La pareja de cada foto se elige ahora por
-geometría (`parejas`): desplazada de lado, a distancia útil, mirando parecido; ya no por orden. Motivo, visto en el vídeo real: de cinco
-tomas reconstruidas juntas, dos son vuelos de frente hacia el edificio y una es un giro sin desplazarse, y ninguna de las tres puede
-medirse consigo misma. Con las cinco tomas: 29 fotos con pareja (error de control 0,3–0,5 %), 22 sin pareja, 7,1 millones de puntos;
-edificio aislado de 33 × 27 m (con una sola toma salían 34 × 32); en los cortes ya se leen los arcos de las conchas. **Sigue faltando:**
-las otras cuatro reconstrucciones del vídeo están sueltas (no comparten fotos con esta) y no se han unido; el corte del vídeo y la
-colocación de cámaras siguen fuera del repositorio; la escala solo viene del alto.
-
-**Cuarta actualización del 05/12 (misma caja): unir los trozos del vídeo. Hecho el método, NO conseguido con el material real.**
-Dos vías, las dos en el repositorio con pruebas sobre edificio inventado (20 pruebas en `forma.py`, 4 en fotogrametría):
-`forma.casar` (por la forma: las dos nubes de pie, se busca giro, tamaño y posición; avisa si es ambiguo o no fiable) y
-`fotogrametria.paso_por_puntos` + `puntos_comunes` (por los puntos del espacio que las fotos de un trozo y otro ven en común, tolerando
-un 40 % de emparejamientos falsos). Con las cinco reconstrucciones del vídeo real: por la forma, las dos intentadas salen «no fiable»
-(encaje 0,27 y 0,06) y el sistema se niega a unirlas, que es lo correcto; la causa está antes: una nube es una vista a plomo de toda
-la plaza, donde separar el edificio falla, y la otra casi no tiene edificio. Por puntos comunes: entre los diez pares de trozos solo
-hay 5 emparejamientos en total; las fotos de tomas distintas apenas se casaron entre sí (lados y zoom muy distintos, y solo se probó
-una de cada tres fotos). **Lo siguiente aquí:** casar las fotos entre tomas con más intención (todas con todas las de vista parecida,
-no una de cada tres) y repetir; y separar el edificio en vistas a plomo usando la altura, no solo la mancha en planta. `de_pie` acepta
-ya vistas a plomo de dron (avisando de que no es fiable).
-
-**Quinta actualización del 05/12: cambio de método en el motor de forma, a propuesta de Pablo.** Hasta aquí se levantaba todo de
-golpe y se comprobaba al final; los fallos salían tarde y lejos de su causa. Ahora es **descubrir un poco, comprobar, y otra vez**
-(`forma.crecer`): cada toma se levanta sola; la mejor es el núcleo y se contrasta con el tablero; las demás entran de una en una solo
-si se pueden colocar, si su superficie y su dibujo coinciden con lo ya levantado donde solapan (`forma.coincide`) y si el conjunto
-sigue cuadrando; lo apartado guarda su motivo y se reintenta cuando el núcleo crece; todo queda en un diario en palabras. Es la flecha
-tablero ↔ motor de forma usada en cada paso, igual que «la pasada» del tablero. Probado con tomas inventadas (entra lo bueno, se aparta
-una toma con un 5 % de error de tamaño y otra sin enlace). **Falta probarlo con el vídeo real**, que necesita cada toma reconstruida
-por separado y los enlaces entre tomas. También en el repositorio: `fotogrametria.tomas` corta un vídeo en tomas (en un clip real da
-los mismos cortes que el auditor sacó a mano).
-
-**Sexta actualización del 05/12: el crecimiento por pasos, con el vídeo real.** Casando todas las fotos con todas, la reconstrucción
-junta 83 fotos de 8 tomas en un solo trozo. `forma.crecer` sobre él: 4 tomas no dan superficie solas (vuelos de frente y un giro);
-el núcleo (la toma lateral larga) pasa la comprobación contra el tablero (31 × 27 m con el alto de las salas; cabe entre los 27 m que
-separan las salas y los 76 m de la plaza); una segunda toma entra (solapa el 100 %, coincide el 97 %) y el conjunto sigue cuadrando
-(31 × 28 m); **las dos tomas a plomo se apartan: su superficie solo coincide un 40 % con la ya levantada.** Es decir, la reconstrucción
-«de golpe» las había colocado mal y las habría fundido en silencio; el método por pasos lo detecta y dice cuál y por qué. Pendiente:
-recolocar las tomas apartadas contra el núcleo (no contra todo), dar pareja a las tomas de frente con fotos del núcleo, y una segunda
-medida del tablero para la escala.
+**El motor de forma, hoy (05/12, noche).** Del vídeo a la forma, dentro del sistema y por pasos: `fotogrametria.tomas` corta el vídeo
+(los mismos cortes que el auditor sacó a mano en 5 de 6 clips reales), `preparar` guarda cada toma con su máscara, `colocar` coloca las
+cámaras (una por toma), y `forma.crecer` levanta la superficie toma a toma: la mejor que, sola, cuadra con el tablero es el núcleo; las
+demás entran solo si coinciden con lo ya levantado (en posición y en dibujo) y el conjunto sigue cuadrando; lo apartado guarda su
+motivo. `levantar_forma` pone la forma de pie, separa el edificio, lo mide, toma la escala de lo que el tablero conoce mejor, contrasta
+lo demás y mete en el tablero lo que corresponde a una variable, apoyado en la medida que dio la escala. La tercera auditoría encontró
+14 fallos por dentro (5 graves: sitios donde se decía «fiable» sin serlo) y que todo esto era una isla; los dos bloques están corregidos
+(`AUDITORIA_3_2026-12-05.md`). Con el vídeo real: por el comando del proyecto, 6 trozos y 20 tomas. Entran 2: la toma lateral larga (núcleo) y otra que coincide con ella un 95 % (dibujo, 93 %). Las dos tomas a plomo se apartan (su superficie solo coincide un 38–40 % con la ya levantada); tres tomas de otros trozos no se pueden colocar respecto al núcleo (casi no tienen puntos en común con él); las otras trece no dan superficie ni apoyadas en las fotos aceptadas (vuelos de frente y giros sin desplazarse). La forma queda de pie con una vertical fiable, pero lo que entra solo da 48° de vuelta alrededor del edificio, así que su largo y su ancho solo valen como «como mucho». Y no se puede contrastar: el tablero no sabe la cota superior de ninguna pieza (todas son supuestos, porque la cota de la plaza lo es). Para contrastarla hacen falta cotas firmes de plaza y plataforma, o medir las piezas dentro de la forma (punto 3 de «lo siguiente»).
 
 **Los nueve pasos del usuario, hoy:** 1 nombre: sí, a mano · 2 el agente busca: a medias, igual que el 04/12 · 3 aceptas y añades: se sube, no
 hay aceptar/rechazar · 4 dividir en piezas: lo escribe quien prepara el caso, no sale solo · 5 medir y dibujar planos: **sí desde el tablero** ·
@@ -188,14 +143,17 @@ propio · F preparada, sin lanzar · G a medias · H hecha para piezas simples �
 4. **Se dejó de mantener el diagrama.** Del 4 al 5 de diciembre la documentación creció por su cuenta (dos auditorías, cola de 35 puntos,
    una guía de relevo) sin referirse a él. Ahí es donde se pierde el rumbo.
 
-**Lo siguiente, dicho con el diagrama** (sustituye a la sección 8):
+**Lo siguiente, dicho con el diagrama** (la única lista; sustituye a la sección 8 y a las listas de las auditorías y del relevo):
 
-1. Caja **Motor de forma**: traerla al repositorio con pruebas, para que pase de ámbar a verde.
-2. Flecha **tablero ↔ motor de forma**: la malla de pie y en metros, contrastada con las medidas del tablero. De ahí, **Planos y volumen** desde la malla.
-3. Caja **Pantalla**: enseñar la malla y el modelo nuevo; lista de proyectos (etapa P en su mínimo).
+1. Caja **Planos y volumen**: planos desde la malla, dibujados con el mismo criterio que los del tablero y en metros.
+2. Caja **Pantalla**: enseñar la malla y el volumen del tablero, y lo que dice la forma; lista de proyectos (etapa P en su mínimo).
+3. Caja **Lectores** dentro de la forma: el agente señala cada pieza en la planta de la forma → medidas por pieza, contrastables una a una
+   (lo que necesita el segundo edificio, cuyas cotas son hoy supuestos).
 4. Flecha **tablero → buscador** (etapa F): lanzarlo con lo que pide el tablero, cuando Pablo lo autorice.
-5. **Lectores**: probar con material real los tres que solo tienen edificio inventado, o retirarlos. Ninguno nuevo.
+5. **Lectores** que solo tienen edificio inventado: probarlos con material real o retirarlos. Ninguno nuevo.
 6. Recorrer **el circuito entero** con un edificio, y después la prueba a ciegas (etapa I).
+
+Hecho de esta lista anterior (05/12): «traer el motor de forma al repositorio con pruebas» y «la flecha tablero ↔ motor de forma».
 
 ## 3. La línea temporal del usuario (9 pasos) y dónde está cada uno
 
@@ -305,7 +263,7 @@ Orden: A → B → C → D → E → F; la G en paralelo desde la A (cada capaci
 - **El buscador** no recibe órdenes del tablero.
 - **Nada se ha probado con un edificio que no se haya mirado.**
 
-## 8. Lo siguiente
+## 8. Lo siguiente (histórico: sustituido por la sección 2c)
 
 0. **Etapa P (proyectos)**, al menos su mínimo: una carpeta de proyecto con fotos propias y volúmenes versionados, y la lista en la pantalla.
 1. **Etapa A**: guardar los elementos reales del edificio (`fisicos.json`) y la regla «mismo elemento en dos fuentes»; **margen propio de cada lectura** (píxeles, escala, objeto de escala).

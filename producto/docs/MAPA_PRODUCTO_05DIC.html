@@ -78,7 +78,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
   <text class="tb" x="36" y="26">PROYECTOS · un edificio = un proyecto</text>
   <text class="t" x="330" y="26">Hotel Salut  ·  Crematorio de Kyiv  ·  Instituto de Información  ·  + nuevo</text>
   <text class="ts" x="36" y="44">Cada proyecto guarda: fuentes (fotos, planos, vídeo) · lecturas y medidas · tablero · planos y volumen · diario</text>
-  <text class="tm" x="36" y="58">hoy: una carpeta y un comando por edificio (sin el motor de forma); fotos fuera del repositorio; sin lista de proyectos en pantalla</text>
+  <text class="tm" x="36" y="58">hoy: una carpeta y un comando por edificio (con la forma: --forma); fotos fuera del repositorio; sin lista de proyectos en pantalla</text>
   <line class="fl" x1="645" y1="64" x2="645" y2="238" marker-end="url(#fa)" marker-start="url(#fa)"/>
   <text class="ts" x="653" y="96">todo lo que sigue</text><text class="ts" x="653" y="110">pasa dentro de</text><text class="ts" x="653" y="124">un proyecto</text>
 
@@ -101,7 +101,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
   <text class="t" x="216" y="410">Commons · PastVu · Flickr</text><text class="ts" x="216" y="425">fotos con licencia, fecha y posición</text>
   <text class="t" x="216" y="450">Ortofoto (Esri, Bing) · SerpAPI</text><text class="ts" x="216" y="465">vista desde arriba con escala · web</text>
   <text class="t" x="216" y="490">Wikipedia · Prozorro · webs de geometría</text><text class="ts" x="216" y="505">textos, licitaciones, dibujos de formas</text>
-  <text class="t" x="216" y="530">Fotos, planos y vídeo que aportas tú</text><text class="ts" x="216" y="545">el vídeo aún no se registra como fuente</text>
+  <text class="t" x="216" y="530">Fotos, planos y vídeo que aportas tú</text><text class="ts" x="216" y="545">el vídeo ya es una fuente («recorrido»)</text>
   <line class="fl" x1="350" y1="320" x2="350" y2="272" marker-end="url(#fa)"/><text class="ts" x="358" y="312">responden</text>
 
   <rect class="bh" x="560" y="170" width="170" height="170" rx="4"/>
@@ -119,7 +119,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
   <rect class="bp" x="790" y="130" width="190" height="130" rx="4"/>
   <text class="tb" x="805" y="154">PLANOS Y VOLUMEN</text>
   <text class="ts" x="805" y="172">Planta, sección, alzado y</text><text class="ts" x="805" y="187">volumen de piezas simples,</text><text class="ts" x="805" y="202">desde el tablero: funciona.</text>
-  <text class="ts" x="805" y="217">Desde la malla: falta.</text><text class="ts" x="805" y="232">Ningún edificio resuelto</text><text class="ts" x="805" y="247">de punta a punta</text>
+  <text class="ts" x="805" y="217">Malla: cortes sí, planos no.</text><text class="ts" x="805" y="232">Ningún edificio resuelto</text><text class="ts" x="805" y="247">de punta a punta</text>
 
   <rect class="bh" x="790" y="275" width="190" height="84" rx="4"/>
   <text class="tb" x="805" y="299">COMPROBADOR</text><text class="ts" x="805" y="317">dos fuentes independientes</text>
@@ -127,14 +127,14 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 
   <rect class="bh" x="790" y="372" width="190" height="62" rx="4"/>
   <text class="tb" x="805" y="392">LA PASADA</text>
-  <text class="ts" x="805" y="408">buscaminas: qué toca y con</text><text class="ts" x="805" y="423" style="font-size:10.5px">qué fuente, o dónde se para</text>
+  <text class="ts" x="805" y="408">qué toca y con qué fuente;</text><text class="ts" x="805" y="423" style="font-size:10.5px">levantar la forma; dónde para</text>
 
   <rect class="bp" x="790" y="445" width="190" height="100" rx="4"/>
   <text class="tb" x="805" y="467">MOTOR DE FORMA</text>
-  <text class="ts" x="805" y="484">vídeo → cámaras: funciona</text><text class="ts" x="805" y="499">en el sistema, con pruebas;</text>
-  <text class="ts" x="805" y="514">lanza a mano, fuera del proyecto</text><text class="ts" x="805" y="529">vídeo real: 2 tomas de 8 unidas</text>
-  <path class="fld" d="M788 495 H700 V342" marker-end="url(#fa)" marker-start="url(#fa)"/>
-  <text class="ts" x="707" y="462" style="fill:var(--falta)">sin conexión</text><text class="ts" x="707" y="476" style="fill:var(--falta)">en el código</text>
+  <text class="ts" x="805" y="484">vídeo → tomas → cámaras: sí</text><text class="ts" x="805" y="499">superficie por pasos: sí</text>
+  <text class="ts" x="805" y="514">real: entran 2 de 20 tomas</text><text class="ts" x="805" y="529">real: sin contrastar (cotas)</text>
+  <path class="fl" d="M788 495 H700 V342" marker-end="url(#fa)" marker-start="url(#fa)"/>
+  <text class="ts" x="707" y="462">medidas ↔</text><text class="ts" x="707" y="476">contraste</text>
   <g transform="translate(0,110)">
   <rect class="bp" x="560" y="445" width="420" height="150" rx="4"/>
   <text class="tb" x="576" y="469">PANTALLA</text>
@@ -158,6 +158,6 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
   <path class="fl" d="M560 718 H85 V104" marker-end="url(#fa)" marker-start="url(#fa)"/><text class="ts" x="100" y="710">ves, mides y señalas</text>
   </g>
 </svg>
-</div><figcaption>Estado tras la tercera auditoría (tarde del 5 de diciembre). El <b>motor de forma</b> está en el repositorio con pruebas y, con el vídeo real, une 2 tomas de 8; pero <b>es una isla</b>: nada del sistema lo llama, las medidas del tablero con las que se comprobó se copiaron a mano y lo que mide no vuelve al tablero. La flecha roja a trazos es por tanto lo que falta de verdad: el vídeo como fuente del proyecto, tablero → motor y motor → tablero por código, y que <b>la pasada</b> sepa decir «toca levantar la forma». Los cortes de la malla existen como función; no hay todavía planos dibujados con ellos. Ningún edificio está resuelto de punta a punta.</figcaption></figure></section>
+</div><figcaption>Estado a la noche del 5 de diciembre. El <b>motor de forma</b> ya está dentro del sistema: el vídeo es una fuente, el comando del proyecto lo levanta por pasos, el tablero le da sus medidas por código y lo que mide vuelve al tablero contrastado y apoyado en la medida que le dio la escala (la flecha ya es continua). Con un edificio inventado, la forma cierra en el tablero un alto que solo daba un alzado. Con el vídeo real del segundo edificio entran 2 de 20 tomas y <b>no se puede contrastar</b>: el tablero solo tiene supuestos para sus cotas. Faltan los <b>planos desde la malla</b>, enseñar la malla en la <b>pantalla</b> y medir cada pieza dentro de la forma. Ningún edificio está resuelto de punta a punta.</figcaption></figure></section>
 </main>
 </body></html>

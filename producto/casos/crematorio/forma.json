@@ -1,0 +1,47 @@
+{
+ "formato": 1,
+ "fuente": "video_dron_aportado",
+ "nota": "Cómo preparar el vídeo para levantar la forma (proceso/levantar_forma.py). Medidas en píxeles del fotograma (1080 de ancho por 2400 de alto). util: la parte que es imagen; tapar: rótulos y botones fijos de la aplicación, ya en la imagen recortada; zona_cortes: dónde mirar para encontrar los cortes entre tomas.",
+ "util": [
+  0,
+  270,
+  1080,
+  2210
+ ],
+ "tapar": [
+  [
+   0,
+   0,
+   1080,
+   170
+  ],
+  [
+   930,
+   950,
+   1080,
+   1940
+  ],
+  [
+   130,
+   1390,
+   950,
+   1550
+  ],
+  [
+   0,
+   1670,
+   1080,
+   1940
+  ]
+ ],
+ "zona_cortes": [
+  0,
+  400,
+  900,
+  1480
+ ],
+ "cada": 9,
+ "margen": 3,
+ "escala_fotos": 0.5,
+ "suelo": null
+}

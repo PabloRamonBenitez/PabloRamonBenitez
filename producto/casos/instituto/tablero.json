@@ -475,6 +475,32 @@
    "epoca": "hoy"
   },
   {
+   "id": "google_earth:bloque_bajo.D:0",
+   "pieza": "bloque_bajo",
+   "variable": "D",
+   "valor": 11.44,
+   "margen": 0.7,
+   "fuente": "google_earth",
+   "metodo": "regla_de_google_earth",
+   "lector": "Pablo, con la regla de Google Maps (imagen de hoy)",
+   "mecanismo": "google_earth",
+   "epoca": "hoy",
+   "nota": "fondo del tramo que queda al sureste del disco (regla de Google Maps)"
+  },
+  {
+   "id": "google_earth:bloque_bajo.W:1",
+   "pieza": "bloque_bajo",
+   "variable": "W",
+   "valor": 102.57,
+   "margen": 1.5,
+   "fuente": "google_earth",
+   "metodo": "regla_de_google_earth",
+   "lector": "Pablo, con la regla de Google Maps (imagen de hoy)",
+   "mecanismo": "google_earth",
+   "epoca": "hoy",
+   "nota": "largo de punta a punta de lo que queda hoy, pasando sobre el disco"
+  },
+  {
    "id": "inst5.jpg:torre.H",
    "pieza": "torre",
    "variable": "H",

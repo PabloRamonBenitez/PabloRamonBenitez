@@ -1,0 +1,21 @@
+{
+ "formato": 1,
+ "quien": "Pablo, con la regla de Google Maps (imagen de hoy)",
+ "nota": "Medidas de Pablo en la vista desde arriba de Google Maps. Leídas así: 102,57 m, el largo de punta a punta de lo que queda hoy del bloque bajo, pasando sobre el disco (en 1971 eran 165,9 m: el bloque ha cambiado); 11,44 m, el fondo del tramo que queda al sureste del disco, en la sombra de la torre. Sin pasar al tablero todavía (no son una pieza suya): 13,41 m, el fondo total del tramo noroeste en su extremo, y 7,19 y 6,45 m, el ancho de la franja marrón pegada a la calle.",
+ "medidas": [
+  {
+   "pieza": "bloque_bajo",
+   "variable": "D",
+   "valor": 11.44,
+   "margen": 0.7,
+   "como": "fondo del tramo que queda al sureste del disco (regla de Google Maps)"
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "W",
+   "valor": 102.57,
+   "margen": 1.5,
+   "como": "largo de punta a punta de lo que queda hoy, pasando sobre el disco"
+  }
+ ]
+}

@@ -110,19 +110,22 @@
    "variable": "D",
    "eje": "Y",
    "estado": "acotada",
-   "min": 10.0,
-   "max": 13.0,
+   "min": 10.74,
+   "max": 12.14,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "convenio",
+    "google_earth",
     "satelite@bing"
    ],
    "fuentes": [
+    "google_earth",
     "huella_osm"
    ],
    "medidas": [
-    "huella_osm:bloque_bajo.D"
+    "huella_osm:bloque_bajo.D",
+    "google_earth:bloque_bajo.D:0"
    ],
    "discordantes": [],
    "deducida_de": [
@@ -206,15 +209,17 @@
    "variable": "yc",
    "eje": "Y",
    "estado": "acotada",
-   "min": 5.0,
-   "max": 6.5,
+   "min": 5.37,
+   "max": 6.07,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "convenio",
+    "google_earth",
     "satelite@bing"
    ],
    "fuentes": [
+    "google_earth",
     "huella_osm"
    ],
    "medidas": [],
@@ -255,7 +260,7 @@
    "estado": "niebla",
    "min": null,
    "max": null,
-   "al_menos": 10.0,
+   "al_menos": 10.74,
    "como_mucho": null,
    "mecanismos": [],
    "fuentes": [],
@@ -1406,6 +1411,21 @@
     106.1
    ],
    "texto": "Bloque bajo, ancho: en la época del proyecto, 165.88–165.92 m; en «hoy» (huella_osm), 102.10–106.10 m. Ha cambiado, o una de las dos fuentes falla"
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "W",
+   "epoca": "hoy",
+   "fuente": "google_earth",
+   "antes": [
+    165.88,
+    165.92
+   ],
+   "despues": [
+    101.07,
+    104.07
+   ],
+   "texto": "Bloque bajo, ancho: en la época del proyecto, 165.88–165.92 m; en «hoy» (google_earth), 101.07–104.07 m. Ha cambiado, o una de las dos fuentes falla"
   }
  ],
  "lecturas_discordantes": [],
@@ -1454,10 +1474,10 @@
     Infinity
    ],
    "despues": [
-    5.0,
-    6.5
+    5.37,
+    6.069999999999999
    ],
-   "texto": "Bloque bajo, centro en fondo: sale 5.00–6.50 m por «centro en fondo = borde + mitad del tamaño (Bloque bajo)»"
+   "texto": "Bloque bajo, centro en fondo: sale 5.37–6.07 m por «centro en fondo = borde + mitad del tamaño (Bloque bajo)»"
   },
   {
    "pieza": "torre",
@@ -1650,10 +1670,10 @@
     Infinity
    ],
    "despues": [
-    10.0,
+    10.74,
     Infinity
    ],
-   "texto": "Torre, posición en fondo: no baja de 10.00 m por «Torre está detrás de bloque bajo (posición en fondo)»"
+   "texto": "Torre, posición en fondo: no baja de 10.74 m por «Torre está detrás de bloque bajo (posición en fondo)»"
   }
  ],
  "jugadas": [
@@ -1709,7 +1729,7 @@
    ],
    "nivel": 2,
    "espera_a": null,
-   "texto": "Torre: no se sabe posición en fondo (solo que posición en fondo no baja de 10.0 m). Hace falta una vista desde arriba o una vista de lado."
+   "texto": "Torre: no se sabe posición en fondo (solo que posición en fondo no baja de 10.7 m). Hace falta una vista desde arriba o una vista de lado."
   },
   {
    "prioridad": 2.5,

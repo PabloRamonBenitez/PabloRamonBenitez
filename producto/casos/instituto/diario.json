@@ -73,12 +73,21 @@
    "frases": [
     "Nada nuevo: el tablero sigue igual."
    ]
+  },
+  {
+   "fecha": "2026-12-05T22:21:24",
+   "disparador": "llega: google_earth.json",
+   "frases": [
+    "Bloque bajo: fondo se estrecha de 3.00 a 1.40 m; centro en fondo se estrecha de 1.50 a 0.70 m.",
+    "Medidas nuevas: 2 de Pablo, con la regla de Google Maps (imagen de hoy)."
+   ]
   }
  ],
  "entradas": {
   "abatimientos.json": "8bb38ebc6bea",
   "cajas.json": "9d73ce463551",
   "fuentes.json": "5de0dc3c19c1",
+  "google_earth.json": "453c4239c9e2",
   "no_se_puede.json": "e4fef8075826",
   "plano_alzado_principal.json": "52b0bc48fac1",
   "planos.json": "3da5d308a352",

@@ -130,7 +130,8 @@ if __name__ == "__main__":
     carpeta = sys.argv[1]; lee = lambda n: json.load(open(os.path.join(carpeta, n), encoding="utf-8")) if os.path.exists(os.path.join(carpeta, n)) else None
     T = lee("tablero.json"); E = resolver(T).informe(); ed = lee("edificio.json") or {}
     P = peticiones(T, E, lee("fuentes.json"), nombres=[ed["nombre"]] if ed.get("nombre") else [])
-    json.dump(dict(formato=1, resumen=resumen(P), caras_para_abatir=caras_listas(E, T["piezas"]), peticiones=P, en_espera=en_espera(E)), open(os.path.join(carpeta, "jugadas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    from proceso.entre_fotos import orden_de_puntos
+    json.dump(dict(formato=1, resumen=resumen(P), caras_para_abatir=caras_listas(E, T["piezas"]), peticiones=P, en_espera=en_espera(E), orden_de_puntos=orden_de_puntos(E)), open(os.path.join(carpeta, "jugadas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(resumen(P), "| caras que ya sirven de referencia:", [f"{c['nombre']} ({c['cara']})" for c in caras_listas(E, T["piezas"])])
     for p in P[:8]: print(" ", p["tipo"].upper() + ":", p["texto"])
     for e in en_espera(E): print("  ESPERA:", e)

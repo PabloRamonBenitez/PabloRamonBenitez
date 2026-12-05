@@ -2,11 +2,12 @@
 
 | | |
 |---|---|
-| **Versión** | 1.3 — 05/12/2026 (la 1.0 es del 04/12/2026; la 1.1 y la 1.2, de la madrugada del 05/12) |
+| **Versión** | 1.4 — 05/12/2026 (la 1.0 es del 04/12/2026; de la 1.1 a la 1.3, del 05/12) |
 | **Qué es este documento** | La referencia única del producto: qué es, para quién, cómo funciona, qué exige, qué hay construido y en qué orden se sigue |
-| **Qué cambia en la 1.3** | Añade el estudio de «el mismo punto en varias fotos» (idea de Pablo del 05/12): componente, apartado 14, método, requisito F2A y riesgos |
+| **Qué cambia en la 1.4** | De lo grande a lo pequeño (criterio de Pablo del 05/12): niveles en el tablero, peticiones por nivel, orden de los puntos y ritmo de una cara. Apartados 9.2, 11, 14, 15 y 17 |
+| **Qué cambió en la 1.3** | Añade el estudio de «el mismo punto en varias fotos» (idea de Pablo del 05/12): componente, apartado 14, método, requisito F2A y riesgos |
 | **Qué cambió en la 1.2** | Lo construido en la segunda tanda de trabajo (05/12): la pantalla enseña el tablero; lo que las fotos dicen entre piezas entra como relación; el tablero admite límites por un solo lado y una regla de fuerza (lo débil no corrige a lo fuerte); una sola manera de situar cualquier pieza; alturas por sombra y por desplome. Cambian el resumen, el recorrido, los componentes, los apartados 9 a 17 |
-| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 164 pruebas automáticas, las 164 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
+| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 173 pruebas automáticas, las 173 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
 | **Decisiones de Pablo (04/12)** | Este documento es la referencia única · El tercer edificio de desarrollo es el de torre, bloque y sala en forma de disco; los tres reservados no cambian · Los proyectos en la pantalla van en el paso 5 |
 
 ---
@@ -216,6 +217,11 @@ nadie**.
   discrepa es una «lectura discordante», no una mina. Un supuesto que choca con medidas se descarta y se dice.
 - **Mecanismo:** lo que hace que dos medidas compartan error (el mismo plano, la misma vista de satélite, la misma foto con las mismas
   referencias). Dos medidas del mismo mecanismo cuentan como una. Para cerrar hacen falta dos mecanismos, y al menos uno de lo construido.
+- **De lo grande a lo pequeño (niveles):** como se dibuja un edificio. Cada pieza tiene un nivel —volumen fundamental, volúmenes
+  secundarios, huecos y salientes, ventanas, carpinterías— y un marco: la pieza dentro de la cual o respecto a la cual se sitúa. Un
+  nivel no se busca hasta que su marco está atado (lo que está en una cara espera a esa cara). Lo que está en una cara cabe dentro de
+  ella: es un límite, no una medida, y no cuenta como fuente. Cada nivel pide su precisión (metros en el volumen, 5 cm en una ventana,
+  2 cm en una carpintería) y su encuadre de foto (el edificio entero, la fachada, el detalle), y eso es lo que se le pide al buscador.
 - **Medida apoyada en otra:** la que se saca con ayuda de otra (una altura por sombra a partir de la altura de otra pieza, un ancho
   abatido sobre una cara de medidas conocidas) declara en qué se apoya, y junto a eso no cuenta como fuente independiente.
 - **Lo débil no corrige a lo fuerte:** un supuesto nunca estrecha un dato medido; lo que sale de medidas sustituye al supuesto, no se
@@ -316,6 +322,7 @@ Estado: **H** hecho · **P** parcial · **N** no existe.
 | F35 | Probar relaciones en vez de declararlas | P (se comprueban con medidas y definiciones; no se proponen solas) |
 | F46 | Llevar al tablero las relaciones entre piezas vistas en las fotos | H |
 | F47 | Que lo débil no corrija a lo fuerte, y que una medida apoyada en otra no cuente dos veces | H |
+| F48 | Trabajar de lo grande a lo pequeño: niveles, marco de cada pieza, peticiones y precisión por nivel | P (los niveles se declaran con las piezas; solo el tercer edificio los tiene) |
 | F36 | Decir qué queda libre y en qué eje | H |
 | F37 | Proponer la siguiente jugada con lado y altura | P (sin ejecutar) |
 | F38 | Tablero en celdas (capa 2) | N |
@@ -333,7 +340,7 @@ Estado: **H** hecho · **P** parcial · **N** no existe.
 | F52 | Enseñar lo que falta y preguntar, dibujado y sin códigos | P |
 | F53 | Enseñar el tablero, los planos y las peticiones | P (planos, contradicciones, relaciones y peticiones, sí; el modelo 3D aún no sale del tablero; un edificio publicado) |
 
-Resumen: **13 hechos, 24 parciales, 6 sin empezar**, de 43. En la versión 1.1 eran 11, 21 y 7, de 39; en la 1.0, 5, 17 y 14, de 36.
+Resumen: **13 hechos, 25 parciales, 6 sin empezar**, de 44. En la versión 1.1 eran 11, 21 y 7, de 39; en la 1.0, 5, 17 y 14, de 36.
 
 ---
 
@@ -346,7 +353,7 @@ Resumen: **13 hechos, 24 parciales, 6 sin empezar**, de 43. En la versión 1.1 e
 | C3 | Honestidad: lo dudoso se ve como dudoso | Revisión de planos y pantalla | Corregido el 05/12: la planta sin comprobar que se publicó el 04/12 ya no se enseña; la pantalla enseña los planos del tablero con su trazo. Queda: el modelo 3D de la pantalla es el anterior, y lo dice |
 | C4 | Funciona sin tarjeta gráfica y sin entrenar modelos | Entorno actual | Hecho, con dos salvedades: el filtro del buscador usa un modelo ya entrenado, y hay un modelo de fachadas entrenado aparte, hoy parado |
 | C5 | Licencias y privacidad | Fotos fuera del repositorio; sin claves en archivos | Hecho |
-| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 164 pruebas |
+| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 173 pruebas |
 | C7 | Coste conocido | Medir el gasto por edificio | Sin medir |
 
 ---
@@ -455,6 +462,13 @@ Resultados con una fachada inventada de 40 × 12 m y tres cámaras inventadas (f
 | Punto 10 m detrás de la fachada | se delata: se aparta decenas de píxeles de donde lo pone la relación del plano |
 | Ese punto, en metros, con la fachada conocida en dos fotos y 1 px de error al señalar | fondo con ±1 m si las dos fotos están bien separadas y en escorzo; ±4 m si una ve la fachada casi de frente |
 
+**Con qué puntos se empieza y cómo se sigue.** La tabla de arriba elige los puntos donde la foto tiene contraste: no sabe qué son.
+El orden bueno sale de los niveles del tablero (`orden_de_puntos`): primero, las cuatro esquinas de cada cara del volumen
+fundamental —pocas, visibles en casi todas las fotos, y las que fijan los planos—, que hay que señalar; con una cara atada, lo que
+está en ella se busca solo, dentro de su contorno y con su relación exacta; y así hacia abajo. Con la cara ya de frente, las ventanas
+iguales dejan de ser una confusión y son un dato: en la fachada inventada de ventanas idénticas, vista en escorzo, sale «una cada
+4,0 m, diez a lo ancho»; en la fachada sin repetición no sale nada.
+
 Conclusión: bastan dos puntos en los casos fáciles y cuatro del mismo plano en los difíciles; a partir de ahí el sistema encuentra
 los demás y no da ninguno falso, porque prefiere callar. **Límites:** son fotos inventadas (misma luz, sin árboles ni coches delante,
 fachada plana); con fotos reales de autores y fechas distintas no está probado. La búsqueda automática es para puntos de un plano;
@@ -487,7 +501,8 @@ referencias»): el tablero sabe que esa medida hereda el error de las esquinas d
 | Lector de planos | No se fía de lo que lee: escala, cadenas y niveles se comprueban entre sí | Plano inventado; un alzado real (8 cotas, cadena que suma, un nivel mal leído señalado) | Dos convenciones de marca; situar las piezas en el dibujo es manual |
 | Vistas desde arriba | Escala de la proyección del mapa; círculo con pista y aviso de fiabilidad; la huella del mapa no es fuente aparte si coincide con una vista | Imágenes inventadas; tercer edificio (una lectura buena, una mala descartada por su ajuste) | Rectángulos y alturas no se miden solos |
 | Alturas por sombra y desplome | Vectores paralelos y proporcionales a la altura; una referencia basta; dos se comprueban entre sí | Edificio y satélite inventados, con ruido al señalar | Ninguna lectura real; puntos a mano; suelo horizontal |
-| El mismo punto en varias fotos | Cada punto común estrecha dónde buscar el siguiente; la tercera foto confirma; lo que se parece a más de un sitio se rechaza | Fachada y tres cámaras inventadas (tabla del apartado 14) | Sin fotos reales; solo puntos de un plano; sin unir al tablero |
+| El mismo punto en varias fotos | Cada punto común estrecha dónde buscar el siguiente; la tercera foto confirma; lo que se parece a más de un sitio se rechaza | Fachada y tres cámaras inventadas (tabla del apartado 14) | Sin fotos reales; solo puntos de un plano; lo hallado aún no vuelve al tablero como medida |
+| De lo grande a lo pequeño | Niveles y marco de cada pieza; no se busca un nivel sin su marco atado; el orden de los puntos sale de ahí; el ritmo de una cara | Edificio inventado con los cinco niveles; tercer edificio (un volumen fundamental y dos secundarios) | Los niveles se declaran a mano con las piezas; el ritmo, solo con fachada inventada |
 | Geometría descriptiva | Apartado 14 | Cámara inventada; una fachada real | Puntos señalados a mano |
 | Mismo plano | Solo se mide por abatimiento lo que está en el plano de la cara; si no se sabe, es un supuesto | Inventado; tercer edificio | — |
 | Foto recortada | Tres direcciones de una caja dan el eje de la cámara; se detecta y se corrige | Cámara inventada | Sin probar con fotos reales |
@@ -527,6 +542,7 @@ no depende de situar cámaras. Estado de cada paso:
 |---|---|---|
 | Los puntos de las fotos se señalan a mano | No hay producto autónomo; el margen depende de quién señala | Paso 7. Primer avance: con 2 a 4 puntos señalados en tres fotos, el sistema encuentra los demás (fotos inventadas). Falta probarlo con fotos reales y que el usuario señale esos pocos en la pantalla |
 | El sistema se ajusta a tres edificios | No serviría para otros | Regla R2 y prueba a ciegas |
+| Los niveles y las piezas se declaran a mano | El orden de trabajo depende de quien los declara | Entran con la declaración de piezas; que el sistema divida el edificio solo sigue sin existir (recorrido, paso 4) |
 | Una pieza con la forma equivocada | El modelo cuadra con números y no se parece | El registro de formas tiene tres; unirlo al catálogo de formas |
 | Suponer que una cara es rectangular o que una foto no está recortada | Medidas falsas sin aviso | El recorte ya se detecta con verticales señaladas; la rectangularidad no se comprueba |
 | Sombra confundida con cubierta | Lecturas falsas desde arriba | El ajuste delata algunas; la sombra ya se puede usar como dato de altura, pero aún no hay ninguna lectura real |

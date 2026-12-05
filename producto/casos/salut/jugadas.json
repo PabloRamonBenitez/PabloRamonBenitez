@@ -791,5 +791,346 @@
    "texto": "Remate (fondo): el proyecto no tiene lista de imágenes. Hay que buscar una vista desde arriba, con el edificio entero, de lejos o desde arriba, donde se vea Remate."
   }
  ],
- "en_espera": []
+ "en_espera": [],
+ "orden_de_puntos": {
+  "pasos": [
+   {
+    "nivel": 1,
+    "pieza": "base",
+    "nombre": "Base (planta baja y alas)",
+    "cara": "frente",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Base (planta baja y alas): las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "base",
+    "nombre": "Base (planta baja y alas)",
+    "cara": "lado",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Base (planta baja y alas): las cuatro esquinas de el costado (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "base",
+    "nombre": "Base (planta baja y alas)",
+    "cara": "cubierta",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Base (planta baja y alas): las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "columna",
+    "nombre": "Columna",
+    "cara": "frente",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Columna: las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "columna",
+    "nombre": "Columna",
+    "cara": "lado",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Columna: las cuatro esquinas de el costado (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "columna",
+    "nombre": "Columna",
+    "cara": "cubierta",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Columna: las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "cuello",
+    "nombre": "Cuello",
+    "cara": "frente",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Cuello: las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "cuello",
+    "nombre": "Cuello",
+    "cara": "lado",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Cuello: las cuatro esquinas de el costado (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "cuello",
+    "nombre": "Cuello",
+    "cara": "cubierta",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Cuello: las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "barril",
+    "nombre": "Barril",
+    "cara": "frente",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Barril: las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "barril",
+    "nombre": "Barril",
+    "cara": "lado",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Barril: las cuatro esquinas de el costado (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "barril",
+    "nombre": "Barril",
+    "cara": "cubierta",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Barril: las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "tambor",
+    "nombre": "Tambor",
+    "cara": "frente",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Tambor: las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "tambor",
+    "nombre": "Tambor",
+    "cara": "lado",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Tambor: las cuatro esquinas de el costado (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "tambor",
+    "nombre": "Tambor",
+    "cara": "cubierta",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Tambor: las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "banda",
+    "nombre": "Banda acristalada",
+    "cara": "frente",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Banda acristalada: las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "banda",
+    "nombre": "Banda acristalada",
+    "cara": "lado",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Banda acristalada: las cuatro esquinas de el costado (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "banda",
+    "nombre": "Banda acristalada",
+    "cara": "cubierta",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Banda acristalada: las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "visera",
+    "nombre": "Visera",
+    "cara": "frente",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Visera: las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "visera",
+    "nombre": "Visera",
+    "cara": "lado",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Visera: las cuatro esquinas de el costado (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "visera",
+    "nombre": "Visera",
+    "cara": "cubierta",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Visera: las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "remate",
+    "nombre": "Remate",
+    "cara": "frente",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Remate: las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "remate",
+    "nombre": "Remate",
+    "cara": "lado",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Remate: las cuatro esquinas de el costado (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 1,
+    "pieza": "remate",
+    "nombre": "Remate",
+    "cara": "cubierta",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volumen fundamental · Remate: las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
+   }
+  ],
+  "en_espera": []
+ }
 }

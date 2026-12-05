@@ -92,3 +92,37 @@ def test_con_una_cara_conocida_en_dos_fotos_sale_en_metros_lo_que_esta_fuera_de_
 def test_una_cara_vista_de_frente_no_da_la_focal_y_se_dice():
     P = _camara((20, -45, 6), (20, 0, 6)); esq_m = [(0, 0), (ANCHO, 0), (ANCHO, ALTO), (0, ALTO)]
     Pc, motivo = camara_de_cara([_px(P, u, v) for u, v in esq_m], esq_m, TAM); assert Pc is None and "de frente" in motivo
+
+
+# ---------- de lo grande a lo pequeño: por dónde se empieza y cómo se sigue ----------
+from proceso.entre_fotos import orden_de_puntos, cara_de_frente, ritmo
+from proceso.tablero import resolver
+
+ESQ_M = [(0, 0), (ANCHO, 0), (ANCHO, ALTO), (0, ALTO)]
+
+
+def test_el_orden_de_los_puntos_sale_de_los_niveles_y_no_del_contraste():
+    P = [dict(id="bloque", nombre="Bloque", forma="prisma", nivel=1), dict(id="torre", nombre="Torre", forma="prisma", dentro_de="bloque"),
+         dict(id="ventana", nombre="Ventana tipo", forma="prisma", nivel=4, dentro_de="bloque", cara="frente")]
+    m = lambda k, v: dict(id=f"plano:bloque.{k}", pieza="bloque", variable=k, valor=v, margen=0.05, fuente="plano", metodo="medida")
+    O = orden_de_puntos(resolver(dict(piezas=P, medidas=[], reglas=[])).informe())
+    assert [x["pieza"] for x in O["pasos"]] == ["bloque"] * 3 and all(x["como"] == "señalar" for x in O["pasos"]) and len(O["en_espera"]) == 2   # primero, solo el volumen
+    O = orden_de_puntos(resolver(dict(piezas=P, medidas=[m("x", 0), m("W", 40), m("z", 0), m("zt", 12)], reglas=[])).informe())
+    v = next(x for x in O["pasos"] if x["pieza"] == "ventana"); assert v["como"] == "buscar" and v["cara"] == "frente" and "se buscan dentro de ella" in v["texto"]
+    assert [x["nivel"] for x in O["pasos"]] == sorted(x["nivel"] for x in O["pasos"]) and not O["en_espera"]
+
+
+def test_con_las_cuatro_esquinas_de_la_cara_se_busca_solo_dentro_de_ella():
+    fotos = _fotos(); esquinas = [_trio(u, v) for u, v in ESQ_M]; mitad = [_px(CAMS[0], u, v) for u, v in ((0, 0), (20, 0), (20, ALTO), (0, ALTO))]
+    R = crecer(fotos, esquinas, dentro=mitad)
+    nuevos = R["puntos"][4:]; assert len(nuevos) >= 15
+    for p1, _, _ in nuevos:
+        uv = np.linalg.solve(CAMS[0][:, [0, 2, 3]], np.array([p1[0], p1[1], 1.0])); assert uv[0] / uv[2] <= 20.5          # ninguno fuera de la media fachada pedida
+
+
+def test_con_la_cara_de_frente_las_ventanas_repetidas_son_un_ritmo():
+    foto = _fotos(repetida=True)[1]; cara = cara_de_frente(foto, [_px(CAMS[1], u, v) for u, v in ESQ_M], ANCHO, ALTO)
+    R = ritmo(cara); assert R["a_lo_ancho"] and abs(R["a_lo_ancho"]["cada_m"] - 4.0) <= 0.2 and R["a_lo_ancho"]["veces"] == 10       # diez ventanas, una cada 4 m
+    assert R["en_alto"] and abs(R["en_alto"]["cada_m"] - 4.0) <= 0.2
+    variada = cara_de_frente(_fotos()[1], [_px(CAMS[1], u, v) for u, v in ESQ_M], ANCHO, ALTO)
+    assert ritmo(variada)["a_lo_ancho"] is None                                                # donde no hay repetición, no se inventa

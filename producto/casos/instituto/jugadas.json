@@ -275,5 +275,52 @@
    "texto": "Torre (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
   }
  ],
- "en_espera": []
+ "en_espera": [],
+ "orden_de_puntos": {
+  "pasos": [
+   {
+    "nivel": 2,
+    "pieza": "torre",
+    "nombre": "Torre",
+    "cara": "frente",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volúmenes secundarios · Torre: las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 2,
+    "pieza": "torre",
+    "nombre": "Torre",
+    "cara": "lado",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volúmenes secundarios · Torre: las cuatro esquinas de el costado (hay que señalarlas en dos o tres fotos)"
+   },
+   {
+    "nivel": 2,
+    "pieza": "torre",
+    "nombre": "Torre",
+    "cara": "cubierta",
+    "como": "señalar",
+    "puntos": [
+     "abajo a la izquierda",
+     "abajo a la derecha",
+     "arriba a la derecha",
+     "arriba a la izquierda"
+    ],
+    "texto": "Volúmenes secundarios · Torre: las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
+   }
+  ],
+  "en_espera": []
+ }
 }

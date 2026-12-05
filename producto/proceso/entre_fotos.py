@@ -76,11 +76,14 @@ def buscar(A, B, pa, M, r, medio=12):
     return dict(punto=(float(x0 + cx + medio), float(y0 + cy + medio)), parecido=float(s), segundo=float(C2.max()))
 
 
-def crecer(fotos, semillas, max_radio=60.0, parecido_min=0.75, unico=0.08, max_candidatos=300, vueltas=6, vecinos=10):
-    """fotos: tres imágenes en gris. semillas: puntos ya casados en las tres, [(p1, p2, p3), …], al menos dos. Añade puntos de uno en uno,
+def crecer(fotos, semillas, max_radio=60.0, parecido_min=0.75, unico=0.08, max_candidatos=300, vueltas=6, vecinos=10, dentro=None):
+    """dentro: polígono en la primera foto (las esquinas de una cara ya atada); solo se buscan puntos dentro de él: los de ESA cara.
+    fotos: tres imágenes en gris. semillas: puntos ya casados en las tres, [(p1, p2, p3), …], al menos dos. Añade puntos de uno en uno,
     de cerca a lejos de los conocidos. Devuelve los puntos casados, el registro de cada intento y cuántos quedaron sin probar."""
     A, B, C = fotos; K = [tuple(tuple(map(float, p)) for p in s) for s in semillas]; registro = []
-    esq = cv2.goodFeaturesToTrack(A, max_candidatos, 0.01, 12); pend = [tuple(map(float, e.ravel())) for e in (esq if esq is not None else [])]
+    mascara = None
+    if dentro is not None: mascara = np.zeros(A.shape[:2], np.uint8); cv2.fillPoly(mascara, [np.round(np.array(dentro)).astype(np.int32)], 255)
+    esq = cv2.goodFeaturesToTrack(A, max_candidatos, 0.01, 12, mask=mascara); pend = [tuple(map(float, e.ravel())) for e in (esq if esq is not None else [])]
     for _ in range(vueltas):
         nuevos, luego = 0, []
         pend.sort(key=lambda c: min(math.dist(c, k[0]) for k in K))
@@ -156,3 +159,55 @@ def medir_fuera_del_plano(esq1, esq2, esquinas_m, tam1, tam2, p1, p2, error_px=1
             continue
         S.append(en_metros(P1, P2, g(p1), g(p2)))
     S = np.array(S); return dict(valor=S[0].round(2).tolist(), min=np.percentile(S, 5, 0).round(2).tolist(), max=np.percentile(S, 95, 0).round(2).tolist(), validas=len(S)), None
+
+
+# ---------- por dónde se empieza y cómo se sigue: de lo grande a lo pequeño ----------
+ESQUINAS = (("abajo a la izquierda", 0, 0), ("abajo a la derecha", 1, 0), ("arriba a la derecha", 1, 1), ("arriba a la izquierda", 0, 1))
+CARA_DICHA = {"frente": "la fachada de frente", "lado": "el costado", "cubierta": "la cubierta"}
+
+
+def orden_de_puntos(estado):
+    """Qué puntos hay que tener casados entre fotos, y en qué orden. Sale de los niveles del tablero, no de dónde hay contraste en la foto:
+    primero las cuatro esquinas de cada cara del volumen fundamental (son pocas, se ven en casi todas las fotos y fijan los planos); con
+    una cara atada, lo que está en ella (dentro de su contorno y con su relación exacta); y así hacia abajo. Lo que espera a su marco se
+    lista aparte. Cada entrada dice si hay que SEÑALAR el punto (no hay aún con qué buscarlo) o se puede BUSCAR solo."""
+    pasos, espera = [], []
+    for n in estado.get("niveles", []):
+        for p in n["piezas"]:
+            if p["espera_a"]: espera.append(dict(pieza=p["id"], nivel=n["nivel"], espera_a=p["espera_a"])); continue
+            en_cara = p.get("cara") if p.get("dentro_de") else None
+            caras = [en_cara] if en_cara else [c for c in ("frente", "lado", "cubierta") if c not in p["caras_atadas"]]
+            for c in caras:
+                como = "buscar" if en_cara else "señalar"          # dentro de una cara atada el sistema ya sabe dónde mirar; las esquinas de un volumen hay que darlas
+                donde = f"en {CARA_DICHA[c]} de su marco" if en_cara else f"de {CARA_DICHA[c]}"
+                pasos.append(dict(nivel=n["nivel"], pieza=p["id"], nombre=p["nombre"], cara=c, como=como, puntos=[e[0] for e in ESQUINAS],
+                                  texto=f"{n['nombre'].capitalize()} · {p['nombre']}: las cuatro esquinas {donde}" + (" (se buscan dentro de ella)" if en_cara else " (hay que señalarlas en dos o tres fotos)")))
+    return dict(pasos=sorted(pasos, key=lambda x: x["nivel"]), en_espera=espera)
+
+
+# ---------- con una cara atada: verla de frente y leer su ritmo ----------
+def cara_de_frente(foto, esquinas_px, ancho_m, alto_m, px_por_m=10.0):
+    """La cara abatida como imagen: cada píxel, un trozo igual de fachada. esquinas_px: abajo-izq, abajo-der, arriba-der, arriba-izq."""
+    w, h = int(round(ancho_m * px_por_m)), int(round(alto_m * px_por_m))
+    H = cv2.getPerspectiveTransform(np.array(esquinas_px, np.float32), np.array([[0, h], [w, h], [w, 0], [0, 0]], np.float32))
+    return cv2.warpPerspective(foto, H, (w, h))
+
+
+def _periodo(senal, px_por_m, minimo_m=0.6, claridad_min=0.45):
+    """Cada cuánto se repite una señal (autocorrelación). None si no se repite con claridad."""
+    s = np.asarray(senal, float) - np.mean(senal); n = len(s)
+    if n < 16 or s.std() < 1e-6: return None
+    ac = np.correlate(s, s, "full")[n - 1:] / (np.arange(n, 0, -1) * s.var())      # normalizada por los pares que entran en cada desfase
+    a, b = int(minimo_m * px_por_m), n // 2
+    if b <= a + 2: return None
+    k = a + int(np.argmax(ac[a:b])); picos = [i for i in range(a, b) if ac[i] >= ac[i - 1] and ac[i] >= ac[i + 1] and ac[i] >= 0.8 * ac[k]]
+    k = picos[0] if picos else k                                   # el primero de los picos altos: el periodo, no un múltiplo suyo
+    if ac[k] < claridad_min: return None
+    return dict(cada_m=round(k / px_por_m, 2), veces=int(round(n / k)), claridad=round(float(ac[k]), 2))
+
+
+def ritmo(cara, px_por_m=10.0):
+    """Con la cara ya de frente, las ventanas iguales dejan de ser una confusión y pasan a ser un dato: cuántas y cada cuánto, a lo ancho y
+    en alto. Devuelve None en la dirección en la que no hay repetición clara."""
+    g = cara.astype(float); gx = np.abs(np.diff(g, axis=1)).mean(axis=0); gz = np.abs(np.diff(g, axis=0)).mean(axis=1)
+    return dict(a_lo_ancho=_periodo(gx, px_por_m), en_alto=_periodo(gz, px_por_m))

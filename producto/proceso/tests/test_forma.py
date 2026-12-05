@@ -132,3 +132,33 @@ def test_una_toma_que_avanza_se_empareja_con_otra_toma():
     arc, _ = arco(5); frente = [dict(camara((6.0 - 0.15 * k, 0.4, 3.0 - 0.07 * k)), grupo="frente") for k in range(3)]; arc = [dict(c, grupo="arco") for c in arc]
     par = forma.parejas(frente + arc, conocidos()); assert all(p is not None and p >= 3 for p in par[:3]) and all(p is not None for p in par[3:])
     solos = forma.parejas(frente, conocidos()); assert solos == [None] * 3
+
+# ---- casar dos nubes que no comparten fotos
+def _edificio(n=120000, seed=5):
+    """Puntos sobre un edificio inventado y sin simetría: un bloque en L con una torre en una punta y una cubierta inclinada.
+    Devuelve los puntos y en qué cara está cada uno (2 = pared sur, 3 = pared norte)."""
+    rng = np.random.default_rng(seed); cajas = [((0, 0, 0), (6, 2, 3)), ((0, 2, 0), (2, 5, 2)), ((5, 0, 3), (6, 1, 7))]; P = []; K = []
+    for (a, b) in cajas:
+        a, b = np.array(a, float), np.array(b, float); q = a + rng.random((n // 3, 3)) * (b - a); cara = rng.integers(0, 5, len(q))      # 4 paredes y la cubierta
+        for k, (eje, val) in enumerate(((0, a[0]), (0, b[0]), (1, a[1]), (1, b[1]), (2, b[2]))): q[cara == k, eje] = val
+        P.append(q); K.append(cara)
+    P = np.vstack(P); P[(P[:, 1] > 2) & (P[:, 2] > 1.99), 2] -= 0.25 * (P[(P[:, 1] > 2) & (P[:, 2] > 1.99), 1] - 2); return P, np.concatenate(K)
+
+def test_casar_dos_vistas_desde_lados_opuestos():
+    """Una nube ve el edificio desde el sur (le faltan las paredes norte) y la otra desde el norte, con otro tamaño, giro y posición."""
+    E, cara = _edificio(); A = E[cara != 3]; g = np.radians(130); G = np.array([[np.cos(g), -np.sin(g), 0], [np.sin(g), np.cos(g), 0], [0, 0, 1]])
+    B = 2.3 * E[cara != 2] @ G.T + [40, -15, 0]; r = forma.casar(A, B); pasado = r["s"] * A @ r["R"].T + r["t"]; verdad = 2.3 * A @ G.T + [40, -15, 0]
+    assert r["fiable"] and abs(r["s"] - 2.3) < 0.05 and r["inclinacion"] < 2 and np.median(np.linalg.norm(pasado - verdad, axis=1)) < 0.03 * 2.3 * 7
+
+def test_casar_avisa_si_no_hay_por_donde_distinguir():
+    """Un cilindro (cualquier giro encaja), y dos trozos del edificio que solo comparten un tramo liso: en los dos casos hay que avisar."""
+    rng = np.random.default_rng(6); a = rng.random(60000) * 2 * np.pi; z = rng.random(60000) * 4; C = np.c_[3 * np.cos(a), 3 * np.sin(a), z]
+    r = forma.casar(C[:30000], C[30000:] * 1.5 + [5, 5, 0]); assert r["ambiguo"] and not r["fiable"]
+    E, _ = _edificio(); assert not forma.casar(E[E[:, 0] < 4.2], 2.3 * E[E[:, 0] > 1.8] + [40, -15, 0])["fiable"]
+
+def test_de_pie_con_vista_a_plomo():
+    """Dron mirando recto hacia abajo y desplazándose: el «arriba» de la foto es horizontal; el suelo se reconoce igual y se avisa."""
+    rng = np.random.default_rng(7); suelo = np.c_[rng.random((200000, 2)) * 10 - 5, np.zeros(200000)]; caja = np.c_[rng.random((30000, 2)) * 2 - 1, rng.random(30000) * 1.5]
+    cams = [camara((x, 0.01, 12.0), hacia=(x, 0, 0)) for x in np.linspace(-2, 2, 6)]; G, _ = cv2.Rodrigues(np.array([0.7, 0.2, -0.4]))
+    P, info = forma.de_pie(np.vstack([suelo, caja]) @ G.T, [dict(c, R=c["R"] @ G.T) for c in cams]); arriba = info["R"] @ G @ [0, 0, 1.0]
+    assert not info["fiable"] and arriba[2] > 0.999 and np.percentile(P[:, 2], 99.9) > 1.3

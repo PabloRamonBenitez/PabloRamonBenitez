@@ -150,22 +150,25 @@ def de_pie(puntos, camaras, planos=6):
     """Pone la nube de pie. Quien graba lleva la cámara nivelada, así que el eje horizontal de cada foto es horizontal de verdad:
       - si las cámaras giran lo bastante alrededor del edificio, entre todos esos ejes fijan la vertical; un plano grande del terreno
         solo la afina si coincide con ella (a menos de 6°). Un terreno en cuesta o un muro no la tuercen;
-      - si casi no giran, se toma el plano más poblado que contenga ese eje y mire hacia el «arriba» de las fotos, y se avisa
-        (`fiable` = False): en un terreno en cuesta puede salir inclinada.
+      - si casi no giran, se toma el plano más poblado que contenga ese eje, y se avisa (`fiable` = False): en un terreno en
+        cuesta sale inclinada, y una fachada fotografiada de frente no se distingue del suelo visto a plomo desde un dron.
     El suelo (z = 0) es el plano elegido o, si no lo hay, lo más bajo de la nube. Devuelve (puntos de pie, {"R", "z0", "fiable",
     "por", "apoyo"}), o (None, motivo)."""
     import open3d as o3d
     P = np.asarray(puntos, float); arriba = -np.mean([np.asarray(c["R"], float)[1] for c in camaras], axis=0); arriba /= np.linalg.norm(arriba)
     ejes = np.array([np.asarray(c["R"], float)[0] for c in camaras]); _, sv, vt = np.linalg.svd(ejes); giran = sv[1] > 0.2 * sv[0]
-    vert = vt[2] * np.sign(vt[2] @ arriba) if giran else None
+    centros = np.array([-np.asarray(c["R"], float).T @ np.asarray(c["t"], float) for c in camaras]); medio = np.median(P, axis=0)
+    def hacia_arriba(n):                                               # el sentido lo da el «arriba» de las fotos; si miran a plomo (dron cenital), el lado de las cámaras
+        return n * (np.sign(n @ arriba) if abs(n @ arriba) > 0.3 else np.sign(np.median((centros - medio) @ n)) or 1.0)
+    vert = hacia_arriba(vt[2]) if giran else None
     pc = o3d.geometry.PointCloud(); pc.points = o3d.utility.Vector3dVector(P); tam = float(np.linalg.norm(np.percentile(P, 98, axis=0) - np.percentile(P, 2, axis=0)))
     pc = pc.voxel_down_sample(tam / 200); n0 = len(pc.points); mejor = None; o3d.utility.random.seed(0)
     for _ in range(planos):
         if len(pc.points) < 200: break
         (a, b, c, d), dentro = pc.segment_plane(tam / 300, 3, 800); n = np.array([a, b, c]); k = np.linalg.norm(n); n, d = n / k, d / k
-        if n @ arriba < 0: n, d = -n, -d
+        if hacia_arriba(n) @ n < 0: n, d = -n, -d
         if giran: vale = np.degrees(np.arccos(np.clip(n @ vert, -1, 1))) < 6
-        else: vale = np.degrees(np.arccos(np.clip(n @ arriba, -1, 1))) < 60 and np.degrees(np.arcsin(min(1.0, np.abs(ejes @ n).mean()))) < 8
+        else: vale = np.degrees(np.arcsin(min(1.0, np.abs(ejes @ n).mean()))) < 10
         if vale and (mejor is None or len(dentro) > mejor[2]): mejor = (n, d, len(dentro))
         pc = pc.select_by_index(dentro, invert=True)
     if mejor is None and not giran: return None, "las cámaras casi no giran y no se ve ningún plano grande que pueda ser el suelo"
@@ -231,3 +234,42 @@ def corte(V, T, normal, punto):
         t = T[s]; da, db, dc = D[s, a], D[s, b], D[s, c]; Va, Vb, Vc = V[t[:, a]], V[t[:, b]], V[t[:, c]]
         seg.append(np.stack([Va + (Vb - Va) * (da / (da - db))[:, None], Va + (Vc - Va) * (da / (da - dc))[:, None]], axis=1))
     return np.vstack(seg) if seg else np.zeros((0, 2, 3))
+
+
+# ---------------------------------------------------------------- casar dos nubes del mismo edificio que no comparten fotos
+
+def casar(A, B, giros=36, holgura=0.03, encaje_min=0.75):
+    """Dos nubes del MISMO edificio, cada una ya de pie y con el suelo en z = 0 (de_pie) y sin su entorno (sujeto), pero con tamaño,
+    orientación y posición distintos. Al estar de pie solo quedan por hallar el giro alrededor de la vertical, el tamaño y el
+    desplazamiento. Se prueba cada giro, se afina acercando las dos nubes, y se mide el encaje: qué parte de cada nube queda
+    pegada a la otra (a menos de `holgura` del tamaño), en los dos sentidos. No se elige en silencio: si otro giro bien distinto encaja casi igual
+    (edificio simétrico) se devuelve `ambiguo` = True, y solo es `fiable` si además el encaje
+    pasa de `encaje_min`: dos nubes que apenas comparten un tramo liso encajan a medias en cualquier sitio y NO deben unirse. Devuelve {"s", "R", "t", "encaje", "segundo", "ambiguo", "fiable"} con
+    punto_en_B = s · R · punto_en_A + t."""
+    import open3d as o3d
+    A = np.asarray(A, float); B = np.asarray(B, float); alto = lambda P: float(np.percentile(P[:, 2], 99.8)); tam = lambda P: float(np.linalg.norm(np.percentile(P, 98, axis=0) - np.percentile(P, 2, axis=0)))
+    def nube(P, celda):
+        pc = o3d.geometry.PointCloud(); pc.points = o3d.utility.Vector3dVector(P); return pc.voxel_down_sample(celda)
+    tB = tam(B); pb = nube(B, tB / 60); pbf = nube(B, tB / 150); rig = o3d.pipelines.registration.TransformationEstimationPointToPoint(False); icp = o3d.pipelines.registration.registration_icp
+    cA = np.r_[np.median(A[:, :2], axis=0), 0]; cB = np.r_[np.median(B[:, :2], axis=0), 0]; res = []; base = {alto(B) / alto(A), tB / tam(A)}
+    def nota(pa, T, tol):                                              # encaje en los dos sentidos: así encoger una nube hasta un punto no puntúa
+        m = o3d.geometry.PointCloud(pa); m.transform(T); return float(np.sqrt((np.asarray(m.compute_point_cloud_distance(pb)) < tol).mean() * (np.asarray(pb.compute_point_cloud_distance(m)) < tol).mean()))
+    for s0 in sorted({b * f for b in base for f in (0.88, 1.0, 1.14)}):   # el tamaño se tantea (por el alto y por lo que ocupan); nunca se deja libre
+        pa = nube((A - cA) * s0, tB / 60)
+        for g in np.arange(giros) * 2 * np.pi / giros:
+            T = np.eye(4); T[:3, :3] = [[np.cos(g), -np.sin(g), 0], [np.sin(g), np.cos(g), 0], [0, 0, 1]]; T[:3, 3] = cB
+            r = icp(pa, pb, 3 * holgura * tB, T, rig, o3d.pipelines.registration.ICPConvergenceCriteria(max_iteration=20)); Tr = np.array(r.transformation)
+            if Tr[2, 2] < 0.97: continue                               # se ha tumbado: las dos nubes están de pie, no vale
+            res.append((nota(pa, Tr, 2 * holgura * tB), float(np.arctan2(Tr[1, 0], Tr[0, 0])), s0, Tr))
+    if not res: return None
+    res.sort(key=lambda r: -r[0]); f0, g0, s0, T0 = res[0]; mejor = (f0, s0, T0)
+    mejor = None
+    for f in np.linspace(0.92, 1.08, 9):                               # afinado del tamaño alrededor del mejor, con la holgura apretada
+        pa = nube((A - cA) * s0 * f, tB / 60); r = icp(pa, pb, 1.5 * holgura * tB, T0, rig, o3d.pipelines.registration.ICPConvergenceCriteria(max_iteration=40)); n = nota(pa, np.array(r.transformation), 0.5 * holgura * tB)
+        if mejor is None or n > mejor[0]: mejor = (n, s0 * f, np.array(r.transformation))
+    mejor = (nota(nube((A - cA) * mejor[1], tB / 60), mejor[2], holgura * tB), mejor[1], mejor[2])
+    encaje, s1, T = mejor
+    def dif(a, b): return abs((a - b + np.pi) % (2 * np.pi) - np.pi)
+    otros = [x[0] for x in res if dif(x[1], g0) > np.radians(25)]; segundo = max(otros) if otros else 0.0; R = T[:3, :3]
+    ambiguo = bool(segundo > 0.85 * f0)
+    return dict(s=float(s1), R=R, t=T[:3, 3] - s1 * R @ cA, encaje=float(encaje), primero=float(f0), segundo=float(segundo), ambiguo=ambiguo, fiable=bool(not ambiguo and encaje >= encaje_min), inclinacion=float(np.degrees(np.arccos(np.clip(R[2, 2], -1, 1)))))

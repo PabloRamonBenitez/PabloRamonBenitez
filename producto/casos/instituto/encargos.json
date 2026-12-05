@@ -7,18 +7,26 @@
    "referencia": "bloque_bajo",
    "foto": "aerea_epoca",
    "otras": [
-    "inst10",
-    "inst4"
+    "inst4",
+    "inst10"
    ],
    "falta": [
     "y"
+   ],
+   "ya_situada": [
+    "a lo ancho: alzado principal",
+    "en alto: alzado principal, hypeandhyper 2021, inst5.jpg"
+   ],
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [
+    "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
    ],
    "marcar": [
     "las dos caras de Bloque bajo que se ven en esquina, a grandes rasgos (cuatro esquinas cada una)",
     "el pie de su esquina de delante a la izquierda de Torre, o la esquina de su pie que se vea"
    ],
    "aviso": null,
-   "texto": "Para situar Torre respecto a Bloque bajo: en la foto «aerea_epoca», señalar las dos caras de Bloque bajo y el pie de una esquina de Torre."
+   "texto": "Torre: ya está situada a lo ancho: alzado principal; en alto: alzado principal, hypeandhyper 2021, inst5.jpg. Falta situarla en fondo. La fuente que mejor lo da es la vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto. No sirve para esto: dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección. Hay que señalar en ella las dos caras de Bloque bajo y el pie de una esquina de Torre."
   }
  ]
 }

@@ -65,13 +65,9 @@ def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
         if j["tipo"] == "relacion":
             out.append(dict(tipo="resolver", texto=j["texto"], accion="comprobar las medidas de las dos piezas o la lectura de las fotos: una de las dos cosas no es cierta")); continue
         eje, pieza = j["eje"], j["pieza"]; V = VISTAS[eje]
-        # Qué fuente da ESTE dato antes y mejor. Una fuente no está «ya leída» por haber dado otra cosa: solo si ya dio todo lo que aquí falta.
-        # Un dibujo solo sirve para los ejes que enseña. Orden: primero lo acotado (da el número escrito), después lo de la época del
-        # proyecto, después el tipo de vista más directo para ese eje, y a igualdad, la que enseña más piezas a la vez (trae su marco).
-        ejes_de = lambda im: im.get("ejes") or None; sirve = lambda im: ejes_de(im) is None or all(e in ejes_de(im) for e in ([eje] if eje != "XY" else ["X", "Y"]))
-        ya = [im for im in ims if im.get("vista") in V["vistas"] and _ve(im, pieza) and sirve(im) and not all((im["id"], pieza, k) in leido for k in j["variables"])]
-        epoca = estado.get("epoca_del_proyecto")
-        ya.sort(key=lambda im: (0 if im.get("acotado") else 1, 0 if epoca and str(im.get("epoca")) == str(epoca) else 1, V["vistas"].index(im["vista"]) if eje in ("X", "Y", "XY") else 0, -len(im.get("partes", []))))
+        # Qué fuente da ESTE dato antes y mejor: lo calcula proceso/seleccion.py (qué ejes enseña cada fuente y con qué finura)
+        from .seleccion import elegir
+        epoca = estado.get("epoca_del_proyecto"); elegidas, descartadas = elegir(fuentes, pieza, eje, j["variables"], leido, epoca); ya = [c["im"] for c in elegidas if c["im"].get("vista") in V["vistas"]]
         if j["tipo"] == "otra_epoca": ya = [im for im in ya if epoca and str(im.get("epoca")) == str(epoca)]       # antes de buscar fuera: ¿hay ya una fuente de la época del proyecto sin leer?
         if j["tipo"] == "otra_epoca" and not ya:                               # lo que hay es de otra época: hace falta una fuente de la del proyecto (fotos antiguas, planos, archivo)
             out.append(dict(tipo="buscar", pieza=pieza, eje=eje, estado="otra_epoca", falta=j["variables"], lado=V["lado"], texto=j["texto"],
@@ -94,6 +90,7 @@ def peticiones(tablero, estado, fuentes=None, nombres=(), idiomas=("es", "en")):
             elif descartado:
                 como, frase = "ninguna cara conocida está en su plano", f"No se puede abatir sobre {descartado[0]['nombre']}: {nombre[pieza]} no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
             else: como, frase = "solo proporciones", "Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+            p.update(porque=next(c["porque"] for c in elegidas if c["im"] is im), no_sirven=[d for d in descartadas if "no enseña nada" in d["motivo"]][:3])
             p.update(fuente=im["id"], vista="dibujo acotado" if im.get("acotado") else im["vista"], otras=[x["id"] for x in ya[1:4]], como=como,
                      texto=f"{nombre[pieza]} ({' y '.join(NOMBRE.get(k, k) for k in j['variables'])}): ya hay una imagen sin leer que lo enseña ({im['vista'].replace('_', ' ')}). {frase}")
         else:

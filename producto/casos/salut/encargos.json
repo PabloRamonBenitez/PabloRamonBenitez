@@ -1,4 +1,107 @@
 {
  "formato": 1,
- "encargos": []
+ "encargos": [
+  {
+   "id": "situar:columna",
+   "pieza": "columna",
+   "referencia": null,
+   "foto": null,
+   "falta": [
+    "x",
+    "y"
+   ],
+   "ya_situada": [],
+   "no_sirven": [],
+   "marcar": [],
+   "texto": "Columna: Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+  },
+  {
+   "id": "situar:cuello",
+   "pieza": "cuello",
+   "referencia": null,
+   "foto": null,
+   "falta": [
+    "x",
+    "y"
+   ],
+   "ya_situada": [
+    "en alto: F09, F14, F70"
+   ],
+   "no_sirven": [],
+   "marcar": [],
+   "texto": "Cuello: ya está situada en alto: F09, F14, F70. Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+  },
+  {
+   "id": "situar:barril",
+   "pieza": "barril",
+   "referencia": null,
+   "foto": null,
+   "falta": [
+    "x",
+    "y"
+   ],
+   "ya_situada": [
+    "en alto: F09, F14+F18"
+   ],
+   "no_sirven": [],
+   "marcar": [],
+   "texto": "Barril: ya está situada en alto: F09, F14+F18. Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+  },
+  {
+   "id": "situar:tambor",
+   "pieza": "tambor",
+   "referencia": null,
+   "foto": null,
+   "falta": [
+    "x",
+    "y"
+   ],
+   "ya_situada": [],
+   "no_sirven": [],
+   "marcar": [],
+   "texto": "Tambor: Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+  },
+  {
+   "id": "situar:banda",
+   "pieza": "banda",
+   "referencia": null,
+   "foto": null,
+   "falta": [
+    "x",
+    "y"
+   ],
+   "ya_situada": [],
+   "no_sirven": [],
+   "marcar": [],
+   "texto": "Banda acristalada: Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+  },
+  {
+   "id": "situar:visera",
+   "pieza": "visera",
+   "referencia": null,
+   "foto": null,
+   "falta": [
+    "x",
+    "y"
+   ],
+   "ya_situada": [],
+   "no_sirven": [],
+   "marcar": [],
+   "texto": "Visera: Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+  },
+  {
+   "id": "situar:remate",
+   "pieza": "remate",
+   "referencia": null,
+   "foto": null,
+   "falta": [
+    "x",
+    "y"
+   ],
+   "ya_situada": [],
+   "no_sirven": [],
+   "marcar": [],
+   "texto": "Remate: Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+  }
+ ]
 }

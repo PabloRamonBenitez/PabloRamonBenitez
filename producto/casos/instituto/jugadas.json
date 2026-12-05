@@ -63,11 +63,18 @@
    ],
    "lado": "de costado",
    "nivel": 1,
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [
+    {
+     "fuente": "alzado_principal",
+     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
+    }
+   ],
    "fuente": "aerea_epoca",
    "vista": "aerea_oblicua",
    "otras": [
-    "inst10",
-    "inst7"
+    "inst7",
+    "inst10"
    ],
    "como": "solo proporciones",
    "texto": "Bloque bajo (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
@@ -83,12 +90,14 @@
    ],
    "lado": "de frente",
    "nivel": 1,
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [],
    "fuente": "aerea_epoca",
    "vista": "aerea_oblicua",
    "otras": [
-    "inst10",
-    "inst7",
-    "inst4"
+    "inst4",
+    "inst3",
+    "inst7"
    ],
    "como": "abatiendo la fachada de frente de Torre, si Bloque bajo está en su mismo plano (no se sabe)",
    "texto": "Bloque bajo (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo la fachada de frente de Torre, si Bloque bajo está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
@@ -104,12 +113,14 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 1,
+   "porque": "dibujo acotado «alzado_principal»: enseña esa pieza en alto, con un margen esperable de centímetros, y es de la época del proyecto",
+   "no_sirven": [],
    "fuente": "alzado_principal",
    "vista": "dibujo acotado",
    "otras": [
-    "inst7",
     "inst10",
-    "aerea_epoca"
+    "inst",
+    "color_trasera"
    ],
    "como": "leyendo sus cotas y midiendo a escala sobre el dibujo",
    "texto": "Bloque bajo (cota de la base y alto): ya hay una imagen sin leer que lo enseña (dibujo). Es un dibujo acotado: se lee directamente, con sus cotas y su escala."
@@ -124,12 +135,19 @@
    ],
    "lado": "de costado",
    "nivel": 2,
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [
+    {
+     "fuente": "alzado_principal",
+     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
+    }
+   ],
    "fuente": "aerea_epoca",
    "vista": "aerea_oblicua",
    "otras": [
-    "inst10",
+    "inst4",
     "inst7",
-    "inst4"
+    "inst10"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Torre (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Torre no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -144,11 +162,18 @@
    ],
    "lado": "de costado",
    "nivel": 2,
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [
+    {
+     "fuente": "alzado_principal",
+     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
+    }
+   ],
    "fuente": "aerea_epoca",
    "vista": "aerea_oblicua",
    "otras": [
-    "inst10",
-    "inst7"
+    "inst7",
+    "inst10"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Sala en forma de disco (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -164,11 +189,13 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 2,
+   "porque": "dibujo acotado «alzado_principal»: enseña esa pieza en alto, con un margen esperable de centímetros, y es de la época del proyecto",
+   "no_sirven": [],
    "fuente": "alzado_principal",
    "vista": "dibujo acotado",
    "otras": [
-    "inst7",
     "inst10",
+    "inst7",
     "aerea_epoca"
    ],
    "como": "leyendo sus cotas y midiendo a escala sobre el dibujo",
@@ -185,12 +212,14 @@
    ],
    "lado": "de frente",
    "nivel": 2,
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [],
    "fuente": "aerea_epoca",
    "vista": "aerea_oblicua",
    "otras": [
-    "inst10",
-    "inst7",
-    "inst4"
+    "inst4",
+    "inst3",
+    "inst7"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Sala en forma de disco (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -205,12 +234,19 @@
    ],
    "lado": "de costado",
    "nivel": 2,
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [
+    {
+     "fuente": "alzado_principal",
+     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
+    }
+   ],
    "fuente": "aerea_epoca",
    "vista": "aerea_oblicua",
    "otras": [
-    "inst10",
-    "inst7",
-    "inst4"
+    "inst4",
+    "inst3",
+    "inst7"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Sala en forma de disco (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
@@ -226,12 +262,14 @@
    ],
    "lado": "de frente o de costado",
    "nivel": 2,
+   "porque": "dibujo acotado «alzado_principal»: enseña esa pieza en alto, con un margen esperable de centímetros, y es de la época del proyecto",
+   "no_sirven": [],
    "fuente": "alzado_principal",
    "vista": "dibujo acotado",
    "otras": [
-    "inst7",
     "inst10",
-    "aerea_epoca"
+    "inst",
+    "color_trasera"
    ],
    "como": "leyendo sus cotas y midiendo a escala sobre el dibujo",
    "texto": "Sala en forma de disco (cota de la base y alto): ya hay una imagen sin leer que lo enseña (dibujo). Es un dibujo acotado: se lee directamente, con sus cotas y su escala."
@@ -247,12 +285,14 @@
    ],
    "lado": "de frente",
    "nivel": 2,
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [],
    "fuente": "aerea_epoca",
    "vista": "aerea_oblicua",
    "otras": [
-    "inst10",
+    "inst4",
     "inst7",
-    "inst4"
+    "inst10"
    ],
    "como": "abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe)",
    "texto": "Torre (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se podría sacar abatiendo la fachada de frente de Bloque bajo, si Torre está en su mismo plano (no se sabe); mientras no se compruebe, lo medido será un supuesto."
@@ -267,12 +307,19 @@
    ],
    "lado": "de costado",
    "nivel": 2,
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [
+    {
+     "fuente": "alzado_principal",
+     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
+    }
+   ],
    "fuente": "aerea_epoca",
    "vista": "aerea_oblicua",
    "otras": [
-    "inst10",
+    "inst4",
     "inst7",
-    "inst4"
+    "inst10"
    ],
    "como": "ninguna cara conocida está en su plano",
    "texto": "Torre (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Torre no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."

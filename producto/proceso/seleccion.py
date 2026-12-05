@@ -1,0 +1,64 @@
+"""Qué fuente da cada dato: se calcula, no se elige a ojo. Un solo sitio para todo el sistema (peticiones, encargos, buscador).
+
+De cada fuente se sabe desde dónde mira, y de ahí sale QUÉ EJES enseña y con cuánta finura:
+  - un alzado de frente proyecta a lo largo del fondo: da el ancho y el alto, y del fondo no dice nada;
+  - una planta o una vista cenital da ancho y fondo, y nada del alto;
+  - un alzado lateral o una sección da fondo y alto;
+  - una foto en esquina o una aérea oblicua enseña los tres, cada uno peor que una vista que lo mire de frente.
+Y de su clase sale la finura esperable: un dibujo acotado da centímetros; uno a escala o una vista de satélite, decímetros; una foto, del
+orden del metro, peor cuanto más de canto vea ese eje.
+
+Para un dato (pieza y eje) se queda con las fuentes que enseñan la pieza y ese eje, descarta las que ya dieron justo ese dato, y las
+ordena por la finura esperable; a igualdad, la de la época del proyecto y la que enseña más piezas a la vez. De las descartadas dice
+por qué, para que quien lo lea no tenga que adivinarlo."""
+
+# cuánto enseña cada tipo de vista de cada eje (0 = nada, 1 = lo mira de frente). `lado` afina las fotos desde el suelo.
+ENSENA = {"cenital": dict(X=1.0, Y=1.0, Z=0.0), "aerea_oblicua": dict(X=0.7, Y=0.7, Z=0.6), "maqueta": dict(X=0.6, Y=0.6, Z=0.6), "interior": dict(X=0.0, Y=0.0, Z=0.0),
+          "suelo": dict(X=0.6, Y=0.35, Z=1.0), "suelo:frente": dict(X=1.0, Y=0.1, Z=1.0), "suelo:costado": dict(X=0.1, Y=1.0, Z=1.0), "suelo:esquina": dict(X=0.7, Y=0.7, Z=1.0),
+          "obra": dict(X=0.4, Y=0.4, Z=0.6), "detalle": dict(X=0.2, Y=0.2, Z=0.2)}
+FINURA = {"acotado": 0.05, "a_escala": 0.3, "foto": 1.0}            # metros, de orden de magnitud
+EJE_DICHO = {"X": "a lo ancho", "Y": "en fondo", "Z": "en alto", "XY": "en planta"}
+VISTA_DICHA = {"cenital": "vista desde arriba", "aerea_oblicua": "vista aérea en escorzo", "suelo": "foto desde el suelo", "maqueta": "maqueta", "dibujo": "dibujo", "obra": "foto de obra", "detalle": "foto de detalle", "interior": "foto de interior"}
+
+
+def ensena(im):
+    """Cuánto enseña la fuente de cada eje. Un dibujo, los ejes que declara (un alzado: X y Z); una foto, según desde dónde está tomada."""
+    if im.get("ejes"): return {e: (1.0 if e in im["ejes"] else 0.0) for e in "XYZ"}
+    v = im.get("vista"); return ENSENA.get(f"{v}:{im.get('lado')}", ENSENA.get(v, dict(X=0.3, Y=0.3, Z=0.3)))
+
+
+def finura(im, eje):
+    """Margen esperable, en metros, de lo que esta fuente da en ese eje. None si no lo enseña."""
+    s = ensena(im); k = min(s[e] for e in (("X", "Y") if eje == "XY" else (eje,)))
+    if k <= 0.05: return None
+    clase = "acotado" if im.get("acotado") else "a_escala" if im.get("vista") in ("cenital", "dibujo") or im.get("ejes") else "foto"
+    return FINURA[clase] / k
+
+
+def nombre_de(im): return ("dibujo acotado" if im.get("acotado") else VISTA_DICHA.get(im.get("vista"), im.get("vista") or "fuente")) + f" «{im['id']}»"
+
+
+def elegir(fuentes, pieza, eje, variables=(), leido=(), epoca=None):
+    """Devuelve (candidatas ordenadas, descartadas con su motivo). Cada candidata: dict(fuente, finura_m, porque)."""
+    ve = lambda im: any(pieza in parte.split("|") for parte in im.get("partes", [])); cand, fuera = [], []
+    for im in (fuentes or {}).get("imagenes", []):
+        if im.get("es_el_edificio") != "si": continue
+        f = finura(im, eje)
+        if not ve(im): fuera.append(dict(fuente=im["id"], motivo="no enseña esa pieza")); continue
+        if f is None: fuera.append(dict(fuente=im["id"], motivo=f"{nombre_de(im)} no enseña nada {EJE_DICHO[eje]}: mira justo en esa dirección")); continue
+        if variables and all((im["id"], pieza, k) in leido for k in variables): fuera.append(dict(fuente=im["id"], motivo="ya ha dado justo ese dato")); continue
+        propia = bool(epoca) and str(im.get("epoca")) == str(epoca)
+        cand.append(dict(fuente=im["id"], im=im, finura_m=round(f, 2), de_la_epoca=propia,
+                         porque=f"{nombre_de(im)}: enseña esa pieza {EJE_DICHO[eje]}, con un margen esperable de {'centímetros' if f < 0.15 else 'decímetros' if f < 0.8 else 'un metro o más'}"
+                                + (", y es de la época del proyecto" if propia else "")))
+    cand.sort(key=lambda c: (c["finura_m"], not c["de_la_epoca"], -len(c["im"].get("partes", []))))
+    return cand, fuera
+
+
+def ya_lo_da(estado, pieza):
+    """Qué se sabe ya de dónde está una pieza y gracias a qué fuente, en palabras: «a lo ancho y en alto: alzado principal»."""
+    por = {}
+    for v in estado["variables"]:
+        if v["pieza"] == pieza and v["variable"] in ("x", "y", "z") and v["estado"] in ("acotada", "cerrada"):
+            fu = ", ".join(sorted(f for f in v.get("fuentes", []) if f)) or "convenio"; por.setdefault(fu, []).append(EJE_DICHO[v["eje"]])
+    return [f"{' y '.join(ejes)}: {fu.replace('_', ' ')}" for fu, ejes in por.items()]

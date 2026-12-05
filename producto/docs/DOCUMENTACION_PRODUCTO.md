@@ -10,7 +10,7 @@
 | **Qué cambió en la 1.4** | De lo grande a lo pequeño (criterio de Pablo del 05/12): niveles en el tablero, peticiones por nivel, orden de los puntos y ritmo de una cara. Apartados 9.2, 11, 14, 15 y 17 |
 | **Qué cambió en la 1.3** | Añade el estudio de «el mismo punto en varias fotos» (idea de Pablo del 05/12): componente, apartado 14, método, requisito F2A y riesgos |
 | **Qué cambió en la 1.2** | Lo construido en la segunda tanda de trabajo (05/12): la pantalla enseña el tablero; lo que las fotos dicen entre piezas entra como relación; el tablero admite límites por un solo lado y una regla de fuerza (lo débil no corrige a lo fuerte); una sola manera de situar cualquier pieza; alturas por sombra y por desplome. Cambian el resumen, el recorrido, los componentes, los apartados 9 a 17 |
-| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 182 pruebas automáticas, las 182 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
+| **Cómo se ha comprobado** | Contra el repositorio el 05/12: 183 pruebas automáticas, las 183 pasan; los tres edificios de desarrollo vueltos a cargar con el mismo código. Lo que no está comprobado se dice |
 | **Decisiones de Pablo (04/12)** | Este documento es la referencia única · El tercer edificio de desarrollo es el de torre, bloque y sala en forma de disco; los tres reservados no cambian · Los proyectos en la pantalla van en el paso 5 |
 
 ---
@@ -171,6 +171,7 @@ Los pasos 4 a 9 son un ciclo que se repite con cada fuente nueva (R11).
 | El mismo punto en varias fotos | De pocos puntos señalados en tres fotos saca los demás: cada uno estrecha dónde buscar el siguiente y la tercera foto lo confirma; dice qué puntos no están en el plano; con una cara conocida en dos fotos da en metros lo que está fuera de ella | `proceso/entre_fotos.py` | Funciona con fotos inventadas; **sin probar con fotos reales**; sin unir todavía al tablero |
 | Volumen visto en esquina | En una foto real: afina contra los bordes lo señalado a grandes rasgos, saca las fugas de todas las líneas de cada cara, distingue perspectiva de dos y de tres puntos de fuga, da el alto y el fondo con margen, pone cada cara de frente y lee su ritmo; avisa si la lectura no es de fiar | `proceso/leer_cajas.py`, `proceso/abatir.py` | Funciona con caja inventada y **con dos fotos reales del tercer edificio** (una lectura buena, una marcada como no fiable); las dos caras se señalan a mano, a grandes rasgos |
 | Situar una pieza respecto a otra | De una pieza conocida vista en esquina sale la cámara; un punto de altura conocida de otra pieza (su pie en el suelo o en una cubierta) se sitúa cortando su recta con ese plano. Con una sola foto. Comprueba que las marcas encajen con las medidas de la referencia | `proceso/situar.py` | Funciona con edificio y cámaras inventados; **sin lectura real**; necesita una referencia con forma de caja |
+| Selector de fuentes | Calcula qué fuente da cada dato: de dónde mira cada fuente sale qué ejes enseña y con qué finura (un alzado no dice nada del fondo; un dibujo acotado da centímetros; una foto, un metro o más según lo de canto que vea ese eje). Ordena las que sirven y dice por qué no sirven las demás. Lo usan las peticiones y los encargos | `proceso/seleccion.py` | Funciona; desde dónde mira cada fuente lo declara quien la clasifica; la finura es de orden de magnitud |
 | Encargos y colaboración | El algoritmo pide al agente qué señalar y en qué foto; afina, mide, acepta o rechaza con motivo, y estima de sus respuestas cuánto se equivoca quien señala | `proceso/situar.py` (`encargos`, `colaboracion`) | Primera versión; solo para situar piezas; el error de quien señala se estima por proyecto |
 | Geometría descriptiva | Abatir una cara conocida y medir sobre ella; curvas planas; de una cara a la contigua; detectar y corregir un recorte | `proceso/abatir.py` | Funciona con cámara inventada; una prueba real; los puntos se señalan a mano |
 | Lector de fotos | Medidas y hechos de cada foto | — | **No existe como programa** |
@@ -361,7 +362,7 @@ Resumen: **13 hechos, 27 parciales, 6 sin empezar**, de 46. En la versión 1.1 e
 | C3 | Honestidad: lo dudoso se ve como dudoso | Revisión de planos y pantalla | Corregido el 05/12: la planta sin comprobar que se publicó el 04/12 ya no se enseña; la pantalla enseña los planos del tablero con su trazo. Queda: el modelo 3D de la pantalla es el anterior, y lo dice |
 | C4 | Funciona sin tarjeta gráfica y sin entrenar modelos | Entorno actual | Hecho, con dos salvedades: el filtro del buscador usa un modelo ya entrenado, y hay un modelo de fachadas entrenado aparte, hoy parado |
 | C5 | Licencias y privacidad | Fotos fuera del repositorio; sin claves en archivos | Hecho |
-| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 182 pruebas |
+| C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 183 pruebas |
 | C7 | Coste conocido | Medir el gasto por edificio | Sin medir |
 
 ---
@@ -485,6 +486,12 @@ una foto, y el punto no tiene que estar en ningún plano de la referencia. Con e
 error al señalar, desde una vista alta el fondo sale con pocos metros de margen y la verdad cae dentro 23 veces de 25 o más; **a ras
 de calle el margen es más de cuatro veces mayor** (la recta casi no corta el suelo), y por eso el algoritmo pide primero la vista
 alta. Si las dos caras señaladas no encajan con las medidas de la referencia, no mide nada y lo dice.
+
+**Qué fuente para qué dato.** Se calcula en un solo sitio (`proceso/seleccion.py`). Un alzado de frente da el ancho y el alto y nada
+del fondo; una planta o una vista cenital, ancho y fondo; una foto en esquina o aérea, los tres, cada uno peor. Cada encargo dice lo
+que ya está situado y por qué fuente, lo que falta, la fuente que mejor lo da y por qué no sirven las otras. En el tercer edificio:
+«la torre ya está situada a lo ancho y en alto por el alzado; falta el fondo; el alzado no sirve para eso porque mira justo en esa
+dirección; la que mejor lo da es la vista aérea de época».
 
 **El reparto entre el agente y el algoritmo.** El algoritmo decide qué hace falta (del tablero) y en qué foto (de la lista de
 fuentes), y lo pide como encargo concreto: «en esta foto, señala a grandes rasgos las dos caras de A y el pie de una esquina de B».

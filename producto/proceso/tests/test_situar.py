@@ -71,3 +71,17 @@ def test_el_algoritmo_pide_lo_que_falta_en_la_foto_que_sirve_y_aprende_de_quien_
     assert "las dos caras de Torre" in e["marcar"][0] and "Pabellón" in e["texto"] and not e["aviso"]
     sin = [m for m in REF if m["id"] != "plano:torre.D"]; e2 = encargos(dict(T, medidas=sin), resolver(dict(T, medidas=sin)).informe(), F)[0]; assert "antes hay que medir el fondo" in e2["aviso"]
     assert error_de_quien_senala([]) == 3.0 and abs(error_de_quien_senala([0.5, 1.0, 2.0, 2.0, 3.0, 1.0]) - 3.0) < 0.01 and error_de_quien_senala([0.1] * 8) == 1.0
+
+
+def test_la_fuente_se_calcula_por_lo_que_ensena_de_cada_eje_y_se_dice_por_que():
+    from proceso.seleccion import elegir, finura
+    alz = dict(id="alzado", es_el_edificio="si", vista="dibujo", acotado=True, ejes=["X", "Z"], partes=["torre", "pabellon"], epoca="1960")
+    aer = dict(id="aerea", es_el_edificio="si", vista="aerea_oblicua", partes=["torre", "pabellon"], epoca="1960"); fre = dict(id="de_frente", es_el_edificio="si", vista="suelo", lado="frente", partes=["pabellon"])
+    cos = dict(id="de_costado", es_el_edificio="si", vista="suelo", lado="costado", partes=["pabellon"]); F = dict(imagenes=[fre, aer, cos, alz])
+    assert finura(alz, "Y") is None and finura(alz, "X") == 0.05 and finura(cos, "Y") < finura(aer, "Y") < finura(fre, "Y")       # un alzado no dice nada del fondo; de costado se ve mejor que en escorzo
+    c, fuera = elegir(F, "pabellon", "X", epoca="1960"); assert [x["fuente"] for x in c][:2] == ["alzado", "de_frente"]
+    c, fuera = elegir(F, "pabellon", "Y", epoca="1960"); assert c[0]["fuente"] == "de_costado" and any(d["fuente"] == "alzado" and "no enseña nada en fondo" in d["motivo"] for d in fuera)
+    # el encargo dice lo que ya está situado y por qué fuente, lo que falta, y por qué no sirve el alzado
+    sit = REF + [_m("pabellon", "x", 62.0, f="alzado"), _m("pabellon", "z", 0.0, f="alzado")]; T = dict(piezas=PIEZAS, medidas=sit, reglas=[], epoca="1960")
+    e = next(x for x in encargos(T, resolver(T).informe(), F) if x["pieza"] == "pabellon")
+    assert e["falta"] == ["y"] and e["foto"] == "aerea" and "ya está situada a lo ancho y en alto: alzado" in e["texto"] and "Falta situarla en fondo" in e["texto"] and "no enseña nada en fondo" in e["texto"]

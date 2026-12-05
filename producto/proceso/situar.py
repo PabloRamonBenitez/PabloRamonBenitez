@@ -118,20 +118,33 @@ def encargos(tablero, estado, fuentes):
     V = {(v["pieza"], v["variable"]): v for v in estado["variables"]}; ok = lambda p, k: V.get((p, k), {}).get("estado") in ("acotada", "cerrada")
     piezas = [p for p in tablero["piezas"] if not p.get("solo")]; nombre = {p["id"]: p.get("nombre", p["id"]) for p in piezas}; marco = {p["id"]: p.get("dentro_de") for p in piezas}
     refs = [p["id"] for p in piezas if p.get("forma") in ("prisma", "caja") and all(ok(p["id"], k) for k in ("x", "W", "y", "z", "zt"))]
-    ims = [im for im in (fuentes or {}).get("imagenes", []) if im.get("es_el_edificio") == "si" and im.get("vista") in ("suelo", "aerea_oblicua")]; epoca = estado.get("epoca_del_proyecto"); out = []
+    from proceso.seleccion import elegir, ya_lo_da, EJE_DICHO
+    epoca = estado.get("epoca_del_proyecto"); out = []; eje_de = {"x": "X", "y": "Y"}
     for p in piezas:
         falta = [k for k in ("x", "y") if not ok(p["id"], k)]
         if not falta: continue
+        sabido = ya_lo_da(estado, p["id"]); eje = "XY" if len(falta) == 2 else eje_de[falta[0]]
+        cand, fuera = elegir(fuentes, p["id"], eje, epoca=epoca); no_sirven = [d["motivo"] for d in fuera if "no enseña nada" in d["motivo"]]
+        hecho = False
         for A in sorted([a for a in refs if a != p["id"]], key=lambda a: a != marco.get(p["id"])):          # su marco, antes que cualquier otra referencia
             ve = lambda im, q: any(q in parte.split("|") for parte in im.get("partes", []))
-            cand = sorted([im for im in ims if ve(im, A) and ve(im, p["id"])], key=lambda im: (0 if epoca and str(im.get("epoca")) == str(epoca) else 1, 0 if im["vista"] == "aerea_oblicua" else 1))
-            if not cand: continue
-            sin_fondo = not ok(A, "D")
-            out.append(dict(id=f"situar:{p['id']}:{A}", pieza=p["id"], referencia=A, foto=cand[0]["id"], otras=[im["id"] for im in cand[1:3]], falta=falta,
+            con_ref = [c for c in cand if ve(c["im"], A) and c["im"].get("vista") in ("suelo", "aerea_oblicua")]      # para situar por recta y plano hace falta ver también la referencia
+            if not con_ref: continue
+            c = con_ref[0]; sin_fondo = not ok(A, "D")
+            out.append(dict(id=f"situar:{p['id']}:{A}", pieza=p["id"], referencia=A, foto=c["fuente"], otras=[x["fuente"] for x in con_ref[1:3]], falta=falta, ya_situada=sabido, porque=c["porque"], no_sirven=no_sirven,
                             marcar=[f"las dos caras de {nombre[A]} que se ven en esquina, a grandes rasgos (cuatro esquinas cada una)", f"{DICHO['pie_delante_izq']} de {nombre[p['id']]}, o la esquina de su pie que se vea"],
                             aviso=f"antes hay que medir el fondo de {nombre[A]} (se puede en esta misma foto)" if sin_fondo else None,
-                            texto=f"Para situar {nombre[p['id']]} respecto a {nombre[A]}: en la foto «{cand[0]['id']}», señalar las dos caras de {nombre[A]} y el pie de una esquina de {nombre[p['id']]}."))
-            break
+                            texto=f"{nombre[p['id']]}: " + (f"ya está situada {'; '.join(sabido)}. " if sabido else "") + f"Falta situarla {' y '.join(EJE_DICHO[eje_de[k]] for k in falta)}. "
+                                  + f"La fuente que mejor lo da es la {c['porque']}. " + (f"No sirve{'n' if len(no_sirven) > 1 else ''} para esto: {'; '.join(no_sirven)}. " if no_sirven else "")
+                                  + f"Hay que señalar en ella las dos caras de {nombre[A]} y el pie de una esquina de {nombre[p['id']]}."))
+            hecho = True; break
+        if not hecho:
+            out.append(dict(id=f"situar:{p['id']}", pieza=p["id"], referencia=None, foto=None, falta=falta, ya_situada=sabido, no_sirven=no_sirven, marcar=[],
+                            texto=f"{nombre[p['id']]}: " + (f"ya está situada {'; '.join(sabido)}. " if sabido else "") + f"Falta situarla {' y '.join(EJE_DICHO[eje_de[k]] for k in falta)}. "
+                                  + ("El proyecto no tiene lista de fuentes: no se puede elegir ninguna." if not (fuentes or {}).get("imagenes")
+                                     else "Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método." if not [a for a in refs if a != p["id"]]
+                                     else "Ninguna fuente del proyecto la enseña junto a una pieza de referencia: hay que buscarla.")
+                                  + (f" La fuente que mejor enseña esa pieza es la {cand[0]['porque']}." if cand else "")))
     return out
 
 

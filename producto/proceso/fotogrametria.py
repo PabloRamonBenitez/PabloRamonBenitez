@@ -174,3 +174,34 @@ def puntos_comunes(base_de_datos, modelo_a, modelo_b):
         for u, v in m:
             if pa[int(u)].has_point3D() and pb[int(v)].has_point3D(): XA.append(modelo_a.points3D[pa[int(u)].point3D_id].xyz); XB.append(modelo_b.points3D[pb[int(v)].point3D_id].xyz)
     return np.array(XA).reshape(-1, 3), np.array(XB).reshape(-1, 3)
+
+
+# ---------- cortar un vídeo en tomas: cada toma es una cámara que se mueve sin saltos; entre toma y toma hay un corte ----------
+def tomas(imagenes, salto=6.0, minimo=8, zona=None):
+    """imagenes: los fotogramas en orden (cualquier iterable de imágenes BGR). Un corte es un cambio brusco entre dos fotogramas
+    seguidos, muy por encima de lo que venía cambiando alrededor (`salto` veces la mediana de los vecinos). zona: (x0, y0, x1, y1)
+    donde mirar, para dejar fuera rótulos o botones fijos. Devuelve [(primero, último)] de cada toma de al menos `minimo`
+    fotogramas, y la fracción de fotogramas repetidos de cada una (un vídeo regrabado de una pantalla repite muchos)."""
+    import numpy as np, cv2
+    d = []; ant = None
+    for f in imagenes:
+        if zona: f = f[zona[1]:zona[3], zona[0]:zona[2]]
+        g = cv2.resize(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (96, 96), interpolation=cv2.INTER_AREA).astype(float)
+        if ant is not None: d.append(float(np.abs(g - ant).mean()))
+        ant = g
+    d = np.array(d); n = len(d) + 1
+    cortes = [0] + [i + 1 for i in range(len(d)) if d[i] > 8 and d[i] > salto * max(np.median(np.r_[d[max(0, i - 8):i], d[i + 1:i + 9]]), 0.5)] + [n]
+    out = []
+    for a, b in zip(cortes[:-1], cortes[1:]):
+        if b - a >= minimo: out.append(dict(primero=a, ultimo=b - 1, repetidos=float((d[a:b - 1] < 0.15).mean()) if b - a > 1 else 0.0))
+    return out
+
+
+def fotogramas_de(video):
+    """Los fotogramas de un archivo de vídeo, uno a uno, de pie si el vídeo está grabado en vertical."""
+    import cv2
+    c = cv2.VideoCapture(video)
+    while True:
+        ok, f = c.read()
+        if not ok: break
+        yield f

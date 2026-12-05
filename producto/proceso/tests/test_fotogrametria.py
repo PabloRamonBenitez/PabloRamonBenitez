@@ -42,3 +42,17 @@ def test_paso_por_puntos_con_emparejamientos_falsos():
     r = F.paso_por_puntos(A, B); assert r["fiable"] and abs(r["s"] - 3.7) < 0.02 and 170 <= r["buenos"] <= 200 and np.allclose(r["R"], G, atol=0.01)
     r = F.paso_por_puntos(A[:8], rng.normal(size=(8, 3))); assert not r["fiable"]                                   # nada en común
     juntos = A[120:140] * 0.01; r = F.paso_por_puntos(np.vstack([juntos, A[:100]]), np.vstack([3.7 * juntos @ G.T + [10, -5, 2], B[:100]])); assert not r["fiable"]   # todo en un rincón
+
+
+def test_tomas_de_un_video():
+    """Tres tomas inventadas (una imagen que se desliza despacio), con un corte brusco entre ellas; la segunda repite fotogramas."""
+    import numpy as np, cv2
+    from proceso import fotogrametria as F
+    rng = np.random.default_rng(2); fr = []
+    for k, n in enumerate((20, 30, 5, 25)):
+        base = cv2.GaussianBlur((rng.random((300, 500, 3)) * 255).astype(np.uint8), (0, 0), 6); base = cv2.normalize(base, None, 0, 255, cv2.NORM_MINMAX)
+        for i in range(n): fr.append(base[:, (i // 2 if k == 1 else i) * 2:(i // 2 if k == 1 else i) * 2 + 400].copy())
+    t = F.tomas(fr); assert [(x["primero"], x["ultimo"]) for x in t] == [(0, 19), (20, 49), (55, 79)]          # la de 5 fotogramas es demasiado corta
+    assert t[0]["repetidos"] < 0.1 and 0.35 < t[1]["repetidos"] < 0.6
+    rot = [f.copy() for f in fr]; [cv2.rectangle(f, (0, 0), (399, 40), (255, 255, 255), -1) for f in rot]      # un rótulo fijo no cambia los cortes
+    assert [(x["primero"], x["ultimo"]) for x in F.tomas(rot, zona=(0, 50, 400, 300))] == [(0, 19), (20, 49), (55, 79)]

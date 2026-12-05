@@ -22,7 +22,7 @@ casos. 18 hallazgos. Aquí, cada uno con lo que se ha hecho. «Arreglado» quier
 | 15 | Cifras desfasadas y afirmaciones del documento que el código no cumplía | Documentación | Las afirmaciones falsas ya son ciertas (2 a 5); las cifras, corregidas en la tabla de edificios |
 | 16 | El documento es largo y repite el estado en seis sitios | Deuda | Pendiente |
 | 17 | Incoherencias en los datos del tercer edificio | Datos | Pendiente |
-| 18 | Los tres casos tienen tres formatos | Datos | Pendiente |
+| 18 | Los tres casos tienen tres formatos | Datos | **Arreglado en parte**: una sola lista de fuentes por proyecto (las del expediente antiguo entran solas, marcadas «sin revisar») y un comprobador de carpeta (`python -m proceso.proyecto casos/<x> --comprobar`) que dice lo que no cuadra. Falta corregir lo que el comprobador señala en cada caso |
 
 ## Lo que cambió en los edificios al arreglar el tablero
 

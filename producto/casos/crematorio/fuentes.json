@@ -1,11 +1,11 @@
 {
  "formato": 1,
  "partes": [
-  "plaza",
+  "centro",
   "plataforma",
-  "sala_sur",
+  "plaza",
   "sala_norte",
-  "centro"
+  "sala_sur"
  ],
  "lector": "curador (automático) + lectura visual de Claude, 04/12/2026",
  "imagenes": [
@@ -2438,6 +2438,97 @@
     }
    ],
    "nota": "vista de satélite"
+  },
+  {
+   "id": "F6aa35d",
+   "autor": "https://commons.wikimedia.org/wiki/File:Київський_крематорій_1.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Київський_крематорій_1.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+  },
+  {
+   "id": "Fa37b6c",
+   "autor": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_03.jpg (Kiyanka, CC BY-SA 4.0, 2013)",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_03.jpg (Kiyanka, CC BY-SA 4.0, 2013)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+  },
+  {
+   "id": "F0c6c71",
+   "autor": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_01.jpg (Kiyanka, CC BY-SA 4.0, 2013)",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_01.jpg (Kiyanka, CC BY-SA 4.0, 2013)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+  },
+  {
+   "id": "F33f8f2",
+   "autor": "https://commons.wikimedia.org/wiki/File:Київський_крематорій_5.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Київський_крематорій_5.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+  },
+  {
+   "id": "wikipedia_uk",
+   "autor": "https://uk.wikipedia.org/wiki/Київський_крематорій",
+   "fuente": "https://uk.wikipedia.org/wiki/Київський_крематорій",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+  },
+  {
+   "id": "istpravda",
+   "autor": "istpravda.com.ua (Muro de la Memoria)",
+   "fuente": "istpravda.com.ua (Muro de la Memoria)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "deducido de lo que se midió en ella; sin revisar"
+  },
+  {
+   "id": "prozorro_2026",
+   "autor": "https://prozorro.gov.ua/tender/UA-2026-11-12-007018-a (pliego de diseño)",
+   "fuente": "https://prozorro.gov.ua/tender/UA-2026-11-12-007018-a (pliego de diseño)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "deducido de lo que se midió en ella; sin revisar"
   }
  ]
 }

@@ -83,5 +83,7 @@ Encargo de Pablo: estudiar si los puntos se pueden encontrar comparando varias f
 
 | 20 | Desde dónde mira cada fuente (primero de lo que quedaba de la auditoría) | **Hecho** | Situar una pieza funciona ya con fotos tomadas desde delante y desde detrás, siempre que se diga cuál; un plano declara si es el alzado de delante o el trasero, y el trasero se lee al revés; el origen a lo ancho es un convenio declarado. 2 pruebas nuevas, 191 en total. Los tres edificios dan lo mismo que antes. El tercer edificio sigue esperando saber desde qué lado está tomada la foto aérea de época |
 
+| 21 | Los tres edificios por el mismo carril: una lista de fuentes y un comprobador de carpeta | **Hecho** | Las fuentes del expediente antiguo entran solas en la lista única, con lo que se puede deducir sin mirar la imagen (el tipo de vista; las piezas que enseña, de lo que se midió en ella), marcadas «sin revisar». El comprobador dice en palabras lo que no cuadra en cada carpeta. 2 pruebas nuevas, 193 en total. Primer edificio: de 40 «buscar» a 28 «leer» y 12 «buscar»; pero 41 de sus 47 fuentes no dicen qué piezas enseñan. Segundo: 7 fuentes sin clasificar, una parte («centro») que no es pieza, dos alturas que pueden salir negativas. Tercero: 3 fuentes que dan medidas y no están en la lista. Ninguno de los dos primeros dice de qué época es ni tiene niveles |
+
 Lo siguiente: situar la torre en fondo y conseguir una segunda foto buena de ella; después, lo mismo con el volumen fundamental de los otros dos edificios.
 

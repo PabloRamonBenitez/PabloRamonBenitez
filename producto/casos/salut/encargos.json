@@ -13,7 +13,7 @@
    "ya_situada": [],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Columna: Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+   "texto": "Columna: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la foto desde el suelo «F09»: enseña esa pieza en planta, con un margen esperable de un metro o más."
   },
   {
    "id": "situar:cuello",
@@ -29,7 +29,7 @@
    ],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Cuello: ya está situada en alto: F09, F14, F70. Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+   "texto": "Cuello: ya está situada en alto: F09, F14, F70. Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método."
   },
   {
    "id": "situar:barril",
@@ -45,7 +45,7 @@
    ],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Barril: ya está situada en alto: F09, F14+F18. Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+   "texto": "Barril: ya está situada en alto: F09, F14+F18. Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la foto desde el suelo «F09»: enseña esa pieza en planta, con un margen esperable de un metro o más."
   },
   {
    "id": "situar:tambor",
@@ -59,7 +59,7 @@
    "ya_situada": [],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Tambor: Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+   "texto": "Tambor: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la foto desde el suelo «F09»: enseña esa pieza en planta, con un margen esperable de un metro o más."
   },
   {
    "id": "situar:banda",
@@ -73,7 +73,7 @@
    "ya_situada": [],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Banda acristalada: Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+   "texto": "Banda acristalada: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la foto desde el suelo «F09»: enseña esa pieza en planta, con un margen esperable de un metro o más."
   },
   {
    "id": "situar:visera",
@@ -87,7 +87,7 @@
    "ya_situada": [],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Visera: Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+   "texto": "Visera: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la foto desde el suelo «F09»: enseña esa pieza en planta, con un margen esperable de un metro o más."
   },
   {
    "id": "situar:remate",
@@ -101,7 +101,7 @@
    "ya_situada": [],
    "no_sirven": [],
    "marcar": [],
-   "texto": "Remate: Falta situarla a lo ancho y en fondo. El proyecto no tiene lista de fuentes: no se puede elegir ninguna."
+   "texto": "Remate: Falta situarla a lo ancho y en fondo. Todavía no hay ninguna pieza en forma de caja, de posición y medidas conocidas, que sirva de referencia para situar por este método. La fuente que mejor enseña esa pieza es la foto desde el suelo «F09»: enseña esa pieza en planta, con un margen esperable de un metro o más."
   }
  ]
 }

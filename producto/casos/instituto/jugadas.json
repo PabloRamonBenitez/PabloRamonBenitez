@@ -50,7 +50,7 @@
  "peticiones": [
   {
    "tipo": "resolver",
-   "texto": "Se contradicen: Banda entre plantas, cota de la base: alzado_principal dice 6.10–6.70 m; aerea_bn_aportada_por_pablo dice 3.50–6.07 m",
+   "texto": "Se contradicen: Banda entre plantas, cota de la base: alzado_principal dice 6.10–6.70 m; aerea_bn_aportada_por_pablo dice 3.50–6.07 m. Una es un dibujo del proyecto y la otra enseña lo construido: puede que se construyera distinto de como se dibujó, o que falle una de las dos lecturas",
    "accion": "decidir cuál de las fuentes vale, o conseguir una tercera que desempate"
   },
   {
@@ -462,66 +462,5 @@
   }
  ],
  "en_espera": [],
- "orden_de_puntos": {
-  "pasos": [
-   {
-    "nivel": 2,
-    "pieza": "torre",
-    "nombre": "Torre",
-    "cara": "lado",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volúmenes secundarios · Torre: las cuatro esquinas del costado (hay que señalarlas en dos o tres fotos)"
-   },
-   {
-    "nivel": 2,
-    "pieza": "torre",
-    "nombre": "Torre",
-    "cara": "cubierta",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volúmenes secundarios · Torre: las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
-   },
-   {
-    "nivel": 3,
-    "pieza": "entrada",
-    "nombre": "Entrada principal",
-    "cara": "frente",
-    "como": "buscar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Huecos y salientes · Entrada principal: las cuatro esquinas en la fachada de frente de su marco (se buscan dentro de ella)"
-   },
-   {
-    "nivel": 3,
-    "pieza": "banda_entre_plantas",
-    "nombre": "Banda entre plantas",
-    "cara": "frente",
-    "como": "buscar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Huecos y salientes · Banda entre plantas: las cuatro esquinas en la fachada de frente de su marco (se buscan dentro de ella)"
-   }
-  ],
-  "en_espera": []
- },
  "forma": null
 }

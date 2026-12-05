@@ -49,7 +49,8 @@
     "semiancho": 1.0,
     "H": 1.5,
     "razon_trasera": 0.1
-   }
+   },
+   "girada": 150.0
   },
   {
    "id": "sala_norte",
@@ -69,7 +70,8 @@
    "tolerancias": {
     "z": 0.5,
     "razon_trasera": 0.1
-   }
+   },
+   "girada": 150.0
   }
  ],
  "medidas": [

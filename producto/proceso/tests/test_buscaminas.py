@@ -69,3 +69,16 @@ def test_una_pieza_redonda_no_se_situa_por_una_esquina():
     caseta = [d for d in D if d.get("pieza") == "caseta" and set(d.get("falta", [])) & {"x", "y"}]
     assert caseta and all(d.get("herramienta") == "situar" and d["referencia"] == "bloque" for d in caseta)  # una caja sí
     paso = next(p for p in por_pieza(D, c) if p["pieza"] == "disco"); assert not paso.get("herramienta") and "redonda" in paso["texto"]
+
+
+def test_de_una_pieza_girada_no_se_pide_su_huella_en_los_ejes_del_tablero():
+    """El tablero no gira piezas: de una sala girada 150° no se pide su ancho ni su fondo en los ejes del tablero (no son los suyos), sí
+    sus medidas propias (su largo)."""
+    T = dict(formato=1, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="sala", nombre="Sala", forma="tronco_arcos", girada=150.0, variables={"largo": {"eje": "XY"}})],
+             medidas=_bien("bloque", x=0, W=60, y=0, D=14, z=0, zt=8), reglas=[])
+    F = dict(imagenes=[_im("orto", "cenital", ["bloque", "sala"])])
+    D, c, E = _decide(T, F)
+    huella = [d for d in D if d.get("pieza") == "sala" and set(d.get("falta", [])) <= {"x", "W", "y", "D"}]
+    assert huella and all(d["tipo"] == "girada" and "150°" in d["texto"] for d in huella)
+    assert not [p for p in peticiones(T, E, F) if p.get("pieza") == "sala" and set(p.get("falta", [])) <= {"x", "W", "y", "D"}]
+    largo = next(d for d in D if d.get("pieza") == "sala" and "largo" in d.get("falta", [])); assert largo["herramienta"] == "vista_arriba" and largo["fuente"] == "orto"

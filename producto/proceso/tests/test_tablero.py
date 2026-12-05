@@ -283,3 +283,15 @@ def test_una_contradiccion_dice_lo_que_dice_cada_fuente():
     m = lambda f, lo, hi: dict(id=f"{f}:banda.z", pieza="banda", variable="z", min=lo, max=hi, valor=(lo + hi) / 2, fuente=f, metodo="medida")
     I = resolver(dict(formato=1, piezas=[dict(id="banda", nombre="Banda", forma="prisma")], medidas=[m("alzado", 6.1, 6.7), m("foto", 3.5, 6.07)], reglas=[])).informe()
     t = I["minas"][0]["texto"]; assert ("6.10–6.70" in t and "3.50–6.07" in t and "3.50–6.70" not in t), t
+
+
+def test_una_contradiccion_entre_el_dibujo_del_proyecto_y_lo_construido_lo_dice():
+    """Auditoría 4, punto 3.2: si un plano del proyecto y una foto de lo construido no coinciden, puede que se construyera distinto de
+    como se dibujó. Sigue siendo una contradicción (se anota, no se corrige), pero el texto lo dice."""
+    M = [dict(id="alzado:b.zt", pieza="b", variable="zt", valor=8.0, margen=0.1, fuente="alzado", metodo="cota_escrita", mecanismo="proyecto:plano@alzado"),
+         dict(id="foto:b.zt", pieza="b", variable="zt", valor=6.0, margen=0.2, fuente="foto", metodo="abatimiento", mecanismo="abatimiento@foto")]
+    E = resolver(dict(formato=1, piezas=[dict(id="b", nombre="Bloque", forma="prisma")], medidas=M, reglas=[])).informe()
+    m = next(m for m in E["minas"] if m.get("variable") == "zt"); assert m["proyecto_frente_a_obra"] and "dibujo del proyecto" in m["texto"]
+    M[1]["mecanismo"] = "proyecto:plano@seccion"                                                          # dos dibujos del proyecto que no coinciden: no es eso
+    E = resolver(dict(formato=1, piezas=[dict(id="b", nombre="Bloque", forma="prisma")], medidas=M, reglas=[])).informe()
+    m = next(m for m in E["minas"] if m.get("variable") == "zt"); assert not m["proyecto_frente_a_obra"] and "dibujo del proyecto" not in m["texto"]

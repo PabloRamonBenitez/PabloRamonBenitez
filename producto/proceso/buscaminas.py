@@ -20,7 +20,9 @@ Y tres reglas para no pedir lo que no hace falta:
     la cara; lo que entra o sale de ella es un detalle de más adelante;
   · lo que sale de otra variable de la misma pieza (el ancho de una pieza redonda sale de su radio) no se pide por separado;
   · la segunda fuente que cierra un dato tiene que ser independiente: no vale volver a leer una fuente que ya lo da, ni una de otra
-    época si ya se sabe que entre las dos épocas ese dato cambió."""
+    época si ya se sabe que entre las dos épocas ese dato cambió;
+  · de una pieza girada respecto a los ejes del tablero (que no gira piezas) no se pide su ancho ni su fondo en esos ejes, que no son
+    los suyos: se sitúa por su centro y se mide por sus medidas propias (largo, mitad del ancho)."""
 from .tablero import NOMBRE, DEFINE
 
 VISTAS = {"X": dict(vistas=["cenital", "aerea_oblicua", "suelo", "maqueta", "dibujo"], lado="de frente", bandas=["top_down", "elevated_oblique", "street"]),
@@ -39,7 +41,7 @@ EJE_DE = {"x": "X", "W": "X", "xc": "X", "y": "Y", "D": "Y", "yc": "Y", "z": "Z"
 REDONDAS = ("cilindro", "revolucion")
 CAJAS = (None, "prisma", "caja")
 ATRAVIESA = {"frente": "Y", "lado": "X"}                              # el eje que atraviesa cada cara (la cubierta, el Z, sí se pide: lo que hay encima tiene alto)
-NO_SE_PIDE = ("espera", "en_su_cara", "sale_de")                    # decisiones que no son una petición
+NO_SE_PIDE = ("espera", "en_su_cara", "sale_de", "girada")          # decisiones que no son una petición
 
 
 class Contexto:
@@ -49,6 +51,7 @@ class Contexto:
         self.T, self.E, self.F = tablero, estado, fuentes or {}; self.nombres, self.idiomas = list(nombres), idiomas
         self.V = {(v["pieza"], v["variable"]): v for v in estado["variables"]}
         self.piezas = {p["id"]: p for p in tablero["piezas"] if not p.get("solo")}; self.nombre = {p["id"]: p.get("nombre", p["id"]) for p in tablero["piezas"]}
+        self.girada = {p["id"]: p["girada"] for p in tablero["piezas"] if p.get("girada")}
         self.formas = {p["id"]: p.get("forma") for p in tablero["piezas"]}; self.en_cara = {p["id"]: (p.get("dentro_de"), p.get("cara")) for p in tablero["piezas"] if p.get("dentro_de")}
         self.caras = caras_listas(estado, tablero["piezas"]); self.epoca = estado.get("epoca_del_proyecto")
         self.genera = {}                                                # pieza → {variable que genera: variables que salen de ella}
@@ -159,6 +162,8 @@ def decidir(c, j):
     marco, cara = c.en_cara.get(pieza, (None, None))
     if ATRAVIESA.get(cara) == eje:
         return dict(base, tipo="en_su_cara", texto=f"{nom}: está en {CARA_DICHA[cara]} de {c.nombre.get(marco, marco)}, así que su posición {'en fondo' if eje == 'Y' else 'a lo ancho'} es la de esa cara; lo que entra o sale de ella es un detalle para más adelante.")
+    if pieza in c.girada and set(j["variables"]) <= {"x", "W", "y", "D"}:
+        return dict(base, tipo="girada", texto=f"{nom}: está girada respecto a los ejes del tablero ({c.girada[pieza]:g}°), así que su ancho y su fondo en esos ejes no son los suyos: se sitúa por su centro y se mide por sus propias medidas.")
     madre = next((g for g, hijas in c.genera.get(pieza, {}).items() if g not in j["variables"] and set(j["variables"]) <= hijas and (pieza, g) in c.huecos), None)
     if madre: return dict(base, tipo="sale_de", de=madre, texto=f"{nom}: {' y '.join(NOMBRE.get(k, k) for k in j['variables'])} sale de su {NOMBRE.get(madre, madre)}; se sabrá al saber eso.")
     mira = "X" if eje == "XY" and "radio" in j["variables"] else eje                # el radio de una pieza redonda se ve igual desde cualquier lado: como un ancho
@@ -207,7 +212,7 @@ def por_pieza(decisiones, contexto):
         if d.get("pieza"): por.setdefault(d["pieza"], []).append(d)
     orden = {"niebla": 0, "supuesta": 1, "otra_epoca": 2, "acotada": 3}; pasos = []
     for i, ds in por.items():
-        nom = c.nombre[i]; ds = sorted([d for d in ds if d["tipo"] not in ("en_su_cara", "sale_de")], key=lambda d: orden.get(d.get("estado"), 9))
+        nom = c.nombre[i]; ds = sorted([d for d in ds if d["tipo"] not in ("en_su_cara", "sale_de", "girada")], key=lambda d: orden.get(d.get("estado"), 9))
         if not ds: continue
         falta_t = [k for d in ds for k in d["falta"] if k in ("W", "D", "H")]; falta_p = [k for d in ds for k in d["falta"] if k in ("x", "y", "z")]
         info = dict(pieza=i, nivel=ds[0].get("nivel", 1), urgencia=orden.get(ds[0].get("estado"), 9), falta_tamano=sorted(set(falta_t)), falta_posicion=sorted(set(falta_p)), datos=len(ds))

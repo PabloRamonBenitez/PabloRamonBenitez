@@ -1,7 +1,7 @@
 {
  "formato": 1,
  "resumen": {
-  "leer": 21,
+  "leer": 17,
   "buscar": 0,
   "resolver": 0
  },
@@ -79,43 +79,6 @@
   },
   {
    "pieza": "sala_norte",
-   "eje": "Y",
-   "estado": "supuesta",
-   "falta": [
-    "y",
-    "D"
-   ],
-   "lado": "de costado",
-   "nivel": 1,
-   "tipo": "leer",
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
-   ],
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros",
-   "no_sirven": [
-    {
-     "fuente": "6a14ea2611fdd6",
-     "motivo": "foto de interior «6a14ea2611fdd6» no enseña nada en fondo: mira justo en esa dirección"
-    },
-    {
-     "fuente": "492c54eefb0fae",
-     "motivo": "foto de interior «492c54eefb0fae» no enseña nada en fondo: mira justo en esa dirección"
-    },
-    {
-     "fuente": "459280d5c7385e",
-     "motivo": "foto de interior «459280d5c7385e» no enseña nada en fondo: mira justo en esa dirección"
-    }
-   ],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Sala norte (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
-  },
-  {
-   "pieza": "sala_norte",
    "eje": "Z",
    "estado": "supuesta",
    "falta": [
@@ -187,43 +150,6 @@
    "herramienta": "vista_arriba",
    "como": "midiendo sobre ella con su escala",
    "texto": "Sala sur (largo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
-  },
-  {
-   "pieza": "sala_sur",
-   "eje": "Y",
-   "estado": "supuesta",
-   "falta": [
-    "y",
-    "D"
-   ],
-   "lado": "de costado",
-   "nivel": 1,
-   "tipo": "leer",
-   "fuente": "ortofoto",
-   "vista": "cenital",
-   "otras": [
-    "ortofoto_bing",
-    "15ddceeb9607b6",
-    "a37b6c82662557"
-   ],
-   "porque": "vista desde arriba «ortofoto»: enseña esa pieza en fondo, con un margen esperable de decímetros",
-   "no_sirven": [
-    {
-     "fuente": "6a14ea2611fdd6",
-     "motivo": "foto de interior «6a14ea2611fdd6» no enseña nada en fondo: mira justo en esa dirección"
-    },
-    {
-     "fuente": "492c54eefb0fae",
-     "motivo": "foto de interior «492c54eefb0fae» no enseña nada en fondo: mira justo en esa dirección"
-    },
-    {
-     "fuente": "459280d5c7385e",
-     "motivo": "foto de interior «459280d5c7385e» no enseña nada en fondo: mira justo en esa dirección"
-    }
-   ],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Sala sur (posición en fondo y fondo): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
    "pieza": "sala_sur",
@@ -416,43 +342,6 @@
   },
   {
    "pieza": "sala_norte",
-   "eje": "X",
-   "estado": "acotada",
-   "falta": [
-    "x",
-    "W"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "tipo": "leer",
-   "fuente": "ortofoto_bing",
-   "vista": "cenital",
-   "otras": [
-    "15ddceeb9607b6",
-    "a37b6c82662557",
-    "1909899375c199"
-   ],
-   "porque": "vista desde arriba «ortofoto_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [
-    {
-     "fuente": "6a14ea2611fdd6",
-     "motivo": "foto de interior «6a14ea2611fdd6» no enseña nada a lo ancho: mira justo en esa dirección"
-    },
-    {
-     "fuente": "492c54eefb0fae",
-     "motivo": "foto de interior «492c54eefb0fae» no enseña nada a lo ancho: mira justo en esa dirección"
-    },
-    {
-     "fuente": "459280d5c7385e",
-     "motivo": "foto de interior «459280d5c7385e» no enseña nada a lo ancho: mira justo en esa dirección"
-    }
-   ],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Sala norte (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
-  },
-  {
-   "pieza": "sala_norte",
    "eje": "XY",
    "estado": "acotada",
    "falta": [
@@ -524,43 +413,6 @@
    "como": "solo proporciones",
    "causa": "es una pieza redonda o de otra forma, y medir en una foto solo está hecho para cajas",
    "texto": "Sala norte (alto y cuánto baja hacia atrás): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
-  },
-  {
-   "pieza": "sala_sur",
-   "eje": "X",
-   "estado": "acotada",
-   "falta": [
-    "x",
-    "W"
-   ],
-   "lado": "de frente",
-   "nivel": 1,
-   "tipo": "leer",
-   "fuente": "ortofoto_bing",
-   "vista": "cenital",
-   "otras": [
-    "15ddceeb9607b6",
-    "a37b6c82662557",
-    "1909899375c199"
-   ],
-   "porque": "vista desde arriba «ortofoto_bing»: enseña esa pieza a lo ancho, con un margen esperable de decímetros",
-   "no_sirven": [
-    {
-     "fuente": "6a14ea2611fdd6",
-     "motivo": "foto de interior «6a14ea2611fdd6» no enseña nada a lo ancho: mira justo en esa dirección"
-    },
-    {
-     "fuente": "492c54eefb0fae",
-     "motivo": "foto de interior «492c54eefb0fae» no enseña nada a lo ancho: mira justo en esa dirección"
-    },
-    {
-     "fuente": "459280d5c7385e",
-     "motivo": "foto de interior «459280d5c7385e» no enseña nada a lo ancho: mira justo en esa dirección"
-    }
-   ],
-   "herramienta": "vista_arriba",
-   "como": "midiendo sobre ella con su escala",
-   "texto": "Sala sur (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (cenital). Se puede medir sobre ella con su escala."
   },
   {
    "pieza": "sala_sur",
@@ -686,165 +538,6 @@
   }
  ],
  "en_espera": [],
- "orden_de_puntos": {
-  "pasos": [
-   {
-    "nivel": 1,
-    "pieza": "plaza",
-    "nombre": "Plaza (podio)",
-    "cara": "frente",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volumen fundamental · Plaza (podio): las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
-   },
-   {
-    "nivel": 1,
-    "pieza": "plaza",
-    "nombre": "Plaza (podio)",
-    "cara": "lado",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volumen fundamental · Plaza (podio): las cuatro esquinas del costado (hay que señalarlas en dos o tres fotos)"
-   },
-   {
-    "nivel": 1,
-    "pieza": "plataforma",
-    "nombre": "Plataforma de las salas",
-    "cara": "frente",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volumen fundamental · Plataforma de las salas: las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
-   },
-   {
-    "nivel": 1,
-    "pieza": "plataforma",
-    "nombre": "Plataforma de las salas",
-    "cara": "lado",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volumen fundamental · Plataforma de las salas: las cuatro esquinas del costado (hay que señalarlas en dos o tres fotos)"
-   },
-   {
-    "nivel": 1,
-    "pieza": "plataforma",
-    "nombre": "Plataforma de las salas",
-    "cara": "cubierta",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volumen fundamental · Plataforma de las salas: las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
-   },
-   {
-    "nivel": 1,
-    "pieza": "sala_sur",
-    "nombre": "Sala sur",
-    "cara": "frente",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volumen fundamental · Sala sur: las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
-   },
-   {
-    "nivel": 1,
-    "pieza": "sala_sur",
-    "nombre": "Sala sur",
-    "cara": "lado",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volumen fundamental · Sala sur: las cuatro esquinas del costado (hay que señalarlas en dos o tres fotos)"
-   },
-   {
-    "nivel": 1,
-    "pieza": "sala_sur",
-    "nombre": "Sala sur",
-    "cara": "cubierta",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volumen fundamental · Sala sur: las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
-   },
-   {
-    "nivel": 1,
-    "pieza": "sala_norte",
-    "nombre": "Sala norte",
-    "cara": "frente",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volumen fundamental · Sala norte: las cuatro esquinas de la fachada de frente (hay que señalarlas en dos o tres fotos)"
-   },
-   {
-    "nivel": 1,
-    "pieza": "sala_norte",
-    "nombre": "Sala norte",
-    "cara": "lado",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volumen fundamental · Sala norte: las cuatro esquinas del costado (hay que señalarlas en dos o tres fotos)"
-   },
-   {
-    "nivel": 1,
-    "pieza": "sala_norte",
-    "nombre": "Sala norte",
-    "cara": "cubierta",
-    "como": "señalar",
-    "puntos": [
-     "abajo a la izquierda",
-     "abajo a la derecha",
-     "arriba a la derecha",
-     "arriba a la izquierda"
-    ],
-    "texto": "Volumen fundamental · Sala norte: las cuatro esquinas de la cubierta (hay que señalarlas en dos o tres fotos)"
-   }
-  ],
-  "en_espera": []
- },
  "forma": {
   "resumen": "de pie por las cámaras; SIN CONTRASTAR: el tablero no sabe todavía ninguna medida que la forma pueda medir",
   "avisos": [

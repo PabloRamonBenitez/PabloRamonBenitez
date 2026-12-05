@@ -81,7 +81,10 @@ def desde_expediente(carpeta):
             if var not in con:
                 M.append(dict(id=f"modelo>{p['id']}.{var}", pieza=p["id"], variable=var, valor=float(val), margen=max(0.5, 0.03 * abs(float(val))), fuente=None,
                               metodo="valor_del_modelo_sin_fuente", lector="expediente", supuesto=True))
-        P.append(dict(id=p["id"], nombre=p.get("nombre") or p["id"].replace("_", " ").capitalize(), forma=p["tipo"], variables=propias, tolerancias=tols))
+        q = dict(id=p["id"], nombre=p.get("nombre") or p["id"].replace("_", " ").capitalize(), forma=p["tipo"], variables=propias, tolerancias=tols)
+        az = p.get("azimut")
+        if isinstance(az, (int, float)) and min(float(az) % 90, 90 - float(az) % 90) > 1.0: q["girada"] = round(float(az), 1)        # el tablero no gira piezas: se dice, para no pedir su huella en sus ejes
+        P.append(q)
     R = []
     for (cid, div), usos in usa.items():                           # la misma cota en dos piezas: apoyo (base de una = coronación de otra) o igualdad
         for (pa, va, _), (pb, vb, _) in combinations(usos, 2):

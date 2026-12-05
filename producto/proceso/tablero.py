@@ -215,9 +215,12 @@ class Tablero:
                 self.discordancias.append(dict(pieza=k[0], variable=k[1], medidas=[m.get("id") for m in fuera],
                                                texto=f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: {len(v['mecanismos'])} fuentes coinciden en {glo:.2f}–{ghi:.2f} m; se aparta la lectura de {', '.join(str(m.get('fuente')) for m in fuera)}"))
             elif fuera:
-                self.minas.append(dict(pieza=k[0], variable=k[1], tipo="medidas", dentro=[m.get("id") for m in g], fuera=[m.get("id") for m in fuera],
+                de_proyecto = lambda ms: all(str(m.get("mecanismo") or "").startswith("proyecto:") for m in ms)    # un dibujo del proyecto frente a una fuente de lo construido
+                obra = de_proyecto(g) != de_proyecto(fuera)
+                self.minas.append(dict(pieza=k[0], variable=k[1], tipo="medidas", dentro=[m.get("id") for m in g], fuera=[m.get("id") for m in fuera], proyecto_frente_a_obra=obra,
                                        texto=f"{self.nombre[k[0]]}, {NOMBRE.get(k[1], k[1])}: {', '.join(sorted({str(m.get('fuente')) for m in g}))} dice{'n' if len({m.get('fuente') for m in g}) > 1 else ''} {glo:.2f}–{ghi:.2f} m; "
-                                            + "; ".join(f"{m.get('fuente')} dice {_rango(m)[0]:.2f}–{_rango(m)[1]:.2f} m" for m in fuera)))
+                                            + "; ".join(f"{m.get('fuente')} dice {_rango(m)[0]:.2f}–{_rango(m)[1]:.2f} m" for m in fuera)
+                                            + (". Una es un dibujo del proyecto y la otra enseña lo construido: puede que se construyera distinto de como se dibujó, o que falle una de las dos lecturas" if obra else "")))
 
     # ---------- propagación en cascada ----------
     def _despejar(self, ec, objetivo):

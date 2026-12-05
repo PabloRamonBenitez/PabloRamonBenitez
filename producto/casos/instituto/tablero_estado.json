@@ -1174,7 +1174,8 @@
    "fuera": [
     "aerea_bn_aportada_por_pablo:banda_entre_plantas.z"
    ],
-   "texto": "Banda entre plantas, cota de la base: alzado_principal dice 6.10–6.70 m; aerea_bn_aportada_por_pablo dice 3.50–6.07 m"
+   "proyecto_frente_a_obra": true,
+   "texto": "Banda entre plantas, cota de la base: alzado_principal dice 6.10–6.70 m; aerea_bn_aportada_por_pablo dice 3.50–6.07 m. Una es un dibujo del proyecto y la otra enseña lo construido: puede que se construyera distinto de como se dibujó, o que falle una de las dos lecturas"
   }
  ],
  "relaciones": [
@@ -1642,7 +1643,7 @@
   {
    "prioridad": 0,
    "tipo": "mina",
-   "texto": "Se contradicen: Banda entre plantas, cota de la base: alzado_principal dice 6.10–6.70 m; aerea_bn_aportada_por_pablo dice 3.50–6.07 m"
+   "texto": "Se contradicen: Banda entre plantas, cota de la base: alzado_principal dice 6.10–6.70 m; aerea_bn_aportada_por_pablo dice 3.50–6.07 m. Una es un dibujo del proyecto y la otra enseña lo construido: puede que se construyera distinto de como se dibujó, o que falle una de las dos lecturas"
   },
   {
    "prioridad": 0.5,

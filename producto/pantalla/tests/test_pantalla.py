@@ -46,3 +46,19 @@ def test_empaqueta_fotos_solo_de_evidencias_conocidas(tmp_path):
     d = json.load(open(tmp_path / "out" / "datos.json", encoding="utf-8"))
     assert d["fotos"] == {"Alamy": "fotos/ALAMY.png", "F01": "fotos/F01.webp"} and r["fotos"] == 2
     assert (tmp_path / "out" / "modelo.stl").stat().st_size > 1_000_000 and (tmp_path / "out" / "index.html").exists()
+
+
+def test_la_pantalla_lleva_lo_que_toca_y_los_encargos_dicen_que_senalar_y_donde_contestar(tmp_path):
+    """La pantalla enseña la misma pasada del buscaminas que el comando del proyecto, y cada encargo con lo que hay que señalar y el
+    archivo donde se contesta (o donde decir que no se puede)."""
+    import json
+    from proceso.proyecto import ejecutar, que_toca
+    from pantalla.empaquetar import pasada_para_pantalla, tablero_para_pantalla
+    m = lambda p, k, v, f: dict(id=f"{f}:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.03, fuente=f, metodo="medida")
+    P = [dict(id="bloque", nombre="Bloque", forma="prisma", nivel=1), dict(id="ventana", nombre="Ventana", forma="prisma", nivel=3, dentro_de="bloque", cara="frente")]
+    json.dump(dict(formato=1, piezas=P, medidas_declaradas=[m("bloque", k, v, f) for k, v in dict(x=0, W=60, y=0, D=14, z=0, zt=8).items() for f in ("plano", "satelite")], reglas=[]), open(tmp_path / "tablero_base.json", "w"))
+    json.dump(dict(formato=1, partes=["bloque", "ventana"], imagenes=[dict(id="foto_7", es_el_edificio="si", vista="suelo", lado="esquina", partes=["bloque", "ventana"])]), open(tmp_path / "fuentes.json", "w"))
+    c = str(tmp_path); ejecutar(c)
+    A = pasada_para_pantalla(c); assert [a["texto"] for a in A] == [q["texto"] for q in que_toca(c)] and any(a["tipo"] == "toca" for a in A)
+    out = tmp_path / "salida"; out.mkdir(); T = tablero_para_pantalla(c, str(out))
+    assert T["pasada"] == A and any("Hay que señalar" in e and "abatimientos.json" in e and "no_se_puede.json" in e for e in T["encargos"])

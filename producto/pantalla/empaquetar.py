@@ -136,6 +136,15 @@ def _vista_en_palabras(r):
     return dict(estado=r["estado"], texto=f"{t}: {cola}.")
 
 
+def pasada_para_pantalla(carpeta_caso):
+    """Lo que toca ahora en cada pieza, en palabras: la misma pasada del buscaminas que da `python -m proceso.proyecto <caso> --que-toca`.
+    Cada paso: toca (con qué herramienta y fuente), se para (y por qué) o espera (a que se ate su marco)."""
+    from proceso.proyecto import que_toca
+    try: Q = que_toca(carpeta_caso)
+    except Exception as e: return [dict(tipo="aviso", texto=f"No se ha podido calcular lo que toca: {e}")]
+    return [dict(tipo="toca" if q.get("herramienta") else "espera" if q.get("espera_a") else "parado" if q.get("falta") else "dato", texto=q["texto"]) for q in Q]
+
+
 def tablero_para_pantalla(carpeta_caso, salida):
     """Lo que el tablero del proyecto sabe y no sabe, para enseñarlo: los planos sacados de él (imagen), lo que se contradice, lo que ha
     cambiado entre épocas, lo que no se puede dibujar y las peticiones, todo en palabras corrientes. Vale para cualquier proyecto con tablero.json."""
@@ -153,7 +162,10 @@ def tablero_para_pantalla(carpeta_caso, salida):
                 minas=[m["texto"] for m in E["minas"]], cambios=[c["texto"] for c in E["cambios_entre_epocas"]], discordantes=[x["texto"] for x in E["lecturas_discordantes"]],
                 descartados=[x["texto"] for x in E["supuestos_descartados"]], avisos=P["avisos"] + T.get("notas_de_alturas", []), vistas=[_vista_en_palabras(r) for r in E.get("relaciones_vistas", [])],
                 no_entran=T.get("hechos_que_no_entran", []),
-                encargos=[e["texto"] + (f" Aviso: {e['aviso']}." if e.get("aviso") else "") for e in (lee("encargos.json") or {}).get("encargos", [])],
+                encargos=[e["texto"] + (f" Aviso: {e['aviso']}." if e.get("aviso") else "") + (f" Hay que señalar: {'; '.join(e['marcar'])}." if e.get("marcar") else "")
+                          + (f" Se contesta en {e['responde_en']}" + (", o en no_se_puede.json si ahí no se puede." if e.get("si_no_se_puede") else ".") if e.get("responde_en") else "")
+                          for e in (lee("encargos.json") or {}).get("encargos", [])],
+                pasada=pasada_para_pantalla(carpeta_caso),
                 colaboracion=(lee("situar_lecturas.json") or {}).get("colaboracion"),
                 niveles=[dict(nombre=n["nombre"], piezas=len(n["piezas"]), atadas=n["atadas"], abierto=n["abierto"]) for n in E.get("niveles", [])] if len(E.get("niveles", [])) > 1 else [], espera=en_espera(E),
                 no_se_puede=[dict(vista=v, nombre=x["nombre"], falta=x["falta"]) for v, D in P["vistas"].items() for x in D["no_se_puede"]],

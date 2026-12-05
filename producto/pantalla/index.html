@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Mesa del edificio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@600;700&display=swap">
@@ -119,7 +120,7 @@ h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spa
     <div class="proc">
       <div><h3 class="h3">Necesita de ti</h3><div id="pregs"></div></div>
       <div><h3 class="h3">Última vuelta <span id="dfecha" class="sv"></span></h3><ul id="dfrases" class="dl"></ul></div>
-      <div><h3 class="h3">Lo siguiente que hará</h3><p id="dsig" class="msg" style="margin:0"></p></div>
+      <div><h3 class="h3">Lo que toca ahora</h3><div id="dsig" class="msg" style="margin:0"></div></div>
     </div>
   </section>
   <section class="panel" id="pfuentes" aria-label="Las fotos que se usan" hidden>
@@ -216,7 +217,7 @@ async function cargar() {
     : `${D.zonas.length} zonas · ${D.columnas.length} fotos · ${tot} celdas contrastadas el ${D.fecha_base}; ${cad} caducadas porque cambió alguna medida desde entonces.`;
   const r = $("resumen"); if (!D.sin_matriz) r.replaceChildren(...ESTADOS.filter(s => D.resumen[s] != null).map(s => el("span", { class: "ch s-" + s, text: `${s} ${D.resumen[s]}` })));
   pintarFaltan(); pintarProceso(); pintarFuentes(); pintarTablero(); pintarPlanta();
-  pintarZonas(); const z0 = D.zonas.find(z => D.celdasPorZona[z.id]) || D.zonas[0]; elegirZona(z0.id);
+  pintarZonas(); const z0 = D.zonas.find(z => D.celdasPorZona[z.id]) || D.zonas[0]; if (z0) elegirZona(z0.id);          // un proyecto sin zonas todavía también se enseña
   iniciar3D(); conectarDb();
 }
 
@@ -400,12 +401,22 @@ function pintarPlanta() {
   if (P.coincide != null && P.coincide < 0.8) { const h = document.querySelector("#modelo h2"); h.textContent = "Modelo (no válido: no sale aún de los planos)"; h.style.color = "var(--no)"; }
 }
 function pintarProceso() {
-  const D = S.D.diario || [], Q = S.D.preguntas || []; if (!D.length && !Q.length) return; $("pproceso").hidden = false;
-  const u = D[D.length - 1]; $("dfrases").replaceChildren(...(u ? u.frases : []).map(f => el("li", { text: f })));
+  const D = S.D.diario || [], Q = S.D.preguntas || [], A = (S.D.tablero && S.D.tablero.pasada) || []; if (!D.length && !Q.length && !A.length) return; $("pproceso").hidden = false;
+  const nada = v => v && v.frases && v.frases.length === 1 && v.frases[0].startsWith("Nada nuevo");
+  const ult = D[D.length - 1], u = nada(ult) ? ([...D].reverse().find(v => !nada(v)) || ult) : ult;          // la última vuelta en la que cambió algo
+  $("dfrases").replaceChildren(...(u ? u.frases : []).map(f => el("li", { text: f })),
+    ...(u && u.disparador && u.disparador !== "proyecto" ? [el("li", { class: "sv", text: "La lanzó: " + u.disparador.replace("llega: ", "llegó ") + "." })] : []),
+    ...(ult && ult !== u ? [el("li", { class: "sv", text: `Después, nada nuevo (última mirada: ${ult.fecha.replace("T", " ")}).` })] : []));
   $("dfecha").textContent = u ? "· " + u.fecha.replace("T", " ") : "";
-  $("dsig").textContent = u && u.siguiente ? `${u.siguiente.que}: ${u.siguiente.detalle}` : "Nada pendiente.";
+  if (A.length) {                                                       // lo que toca ahora: la pasada del buscaminas
+    const pre = { toca: "Toca", parado: "Se para", espera: "Espera", dato: "", aviso: "Aviso" };
+    $("dsig").replaceChildren(el("ul", { class: "dl" }, A.slice(0, 12).map(a => el("li", { class: a.tipo === "parado" ? "e-abierto" : a.tipo === "toca" ? "e-hecho" : "", text: (pre[a.tipo] ? pre[a.tipo] + ": " : "") + a.texto }))));
+  } else $("dsig").textContent = ult && ult.siguiente ? `${ult.siguiente.que}: ${ult.siguiente.detalle}` : "Nada pendiente.";
   const P = $("pregs"); P.replaceChildren();
-  if (!Q.length) P.append(el("p", { class: "msg", style: "margin:0", text: "Ahora mismo, nada. Sigue trabajando con lo que tiene." }));
+  const E = (S.D.tablero && S.D.tablero.encargos) || [];             // los encargos esperan a alguien que mire las imágenes y conteste
+  if (!Q.length && E.length) P.append(el("p", { class: "msg", style: "margin:0 0 6px", text: `${E.length} encargo${E.length > 1 ? "s esperan" : " espera"} a alguien que mire las imágenes y conteste:` }),
+    el("ul", { class: "dl" }, E.slice(0, 5).map(t => el("li", { text: t }))));
+  else if (!Q.length) P.append(el("p", { class: "msg", style: "margin:0", text: "Ahora mismo, nada. Sigue trabajando con lo que tiene." }));
   Q.forEach(q => { const r = S.resp[q.id];
     P.append(el("div", { class: "preg" }, el("div", { text: q.texto }), r ? el("div", { class: "hecho", text: `Respondido: ${r}. Se aplica en la siguiente vuelta.` })
       : el("div", { class: "bts" }, ...[["Sí", "si"], ["No", "no"], ["No sé", "no_se"]].map(([t, v]) => el("button", { text: t, onclick: () => responderPregunta(q, v) }))))); });

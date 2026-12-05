@@ -363,7 +363,7 @@ Resumen: **13 hechos, 27 parciales, 6 sin empezar**, de 46. En la versión 1.1 e
 | C4 | Funciona sin tarjeta gráfica y sin entrenar modelos | Entorno actual | Hecho, con dos salvedades: el filtro del buscador usa un modelo ya entrenado, y hay un modelo de fachadas entrenado aparte, hoy parado |
 | C5 | Licencias y privacidad | Fotos fuera del repositorio; sin claves en archivos | Hecho |
 | C6 | Repetible | Cada pieza tiene su prueba con un edificio inventado | 183 pruebas |
-| C7 | Coste conocido | Medir el gasto por edificio | Sin medir |
+| C7 | Coste conocido | Medir el gasto por edificio | Una sola medida: un modelo respondiendo a un encargo sobre una foto gastó unos 70.000 tokens y 20 s. Falta por edificio entero |
 
 ---
 

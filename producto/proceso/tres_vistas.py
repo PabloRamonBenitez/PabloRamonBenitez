@@ -247,14 +247,15 @@ def construir(doc):
     Una pieza {"copia_de": id, "marco": planta, "espejo": true} es otra igual dibujada con otro frente (dos salas iguales).
     Devuelve {"piezas": {id: sólido}, "huecos": {id: sólido}, "total": sólido}."""
     import manifold3d as m3
-    L = lugar(doc); locales, P, Hu = {}, {}, {}
+    L = lugar(doc); locales, P, Hu, modos = {}, {}, {}, {}
     for p in doc["piezas"]:
+        modos[p["id"]] = p.get("modo") or modos.get(p.get("copia_de"), "interseccion")
         if p.get("copia_de"):
             if p["copia_de"] not in locales: raise ValueError(f"{p['id']}: «{p['copia_de']}» tiene que ir antes en la lista de piezas")
             m = locales[p["copia_de"]]; m = m.mirror((1, 0, 0)) if p.get("espejo") else m
         else: m = solido_de_pieza(doc, p)
         locales[p["id"]] = m; m = m.transform(paso_de_marco(doc, marco_de_pieza(doc, p), L))
-        (Hu if p.get("modo") == "hueco" else P)[p["id"]] = m
+        (Hu if modos[p["id"]] == "hueco" else P)[p["id"]] = m
     if not P: raise ValueError("no hay ninguna pieza que no sea un hueco")
     if Hu:
         quita = m3.Manifold.batch_boolean(list(Hu.values()), m3.OpType.Add); P = {i: m - quita for i, m in P.items()}
@@ -299,7 +300,9 @@ def medidas(doc, S):
     out = dict(piezas={p["id"]: dict(nombre=p.get("nombre", p["id"]), **una(S["piezas"][p["id"]])) for p in doc["piezas"] if p["id"] in S["piezas"] and not S["piezas"][p["id"]].is_empty()},
                total=una(S["total"]), comprobaciones=[])
     for c in doc.get("comprobaciones", []):
-        e = extension(S["total"], c["eje"], c["en"]); aqui = None if e is None else round(e[1] - e[0], 2)
+        import manifold3d as m3
+        sol = m3.Manifold.batch_boolean([S["piezas"][i] for i in c["piezas"]], m3.OpType.Add) if c.get("piezas") else S["total"]      # "piezas": medir solo esas
+        e = extension(sol, c["eje"], c["en"]); aqui = None if e is None else round(e[1] - e[0], 2)
         out["comprobaciones"].append(dict(nombre=c["nombre"], aqui=aqui, otra=c.get("otra"), de=c.get("de", ""), diferencia=None if aqui is None or c.get("otra") is None else round(aqui - c["otra"], 2)))
     return out
 
@@ -443,7 +446,9 @@ def leer_proyecto(carpeta):
     if pedidas:
         S = construir(doc); fotos = [str(v["fuente"]) for v in doc["vistas"].values() if v.get("tipo") != "planta" and v.get("fuente")]; mec = "tres_vistas@" + "+".join(fotos)
         for q in pedidas:
-            e = extension(S["total"], q["eje"], q["en"])
+            import manifold3d as m3
+            sol = m3.Manifold.batch_boolean([S["piezas"][i] for i in q["piezas"]], m3.OpType.Add) if q.get("piezas") else S["total"]
+            e = extension(sol, q["eje"], q["en"])
             if e is None: continue
             valor = round(e[1] - e[0], 2); mg = float(q.get("margen", 0.05 * valor))
             M.append(dict(id=f"tres_vistas:{q['pieza']}.{q['variable']}", pieza=q["pieza"], variable=q["variable"], valor=valor, min=round(valor - mg, 2), max=round(valor + mg, 2), fuente=fotos[0] if fotos else None,

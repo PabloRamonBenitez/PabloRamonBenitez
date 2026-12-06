@@ -186,6 +186,13 @@
    "frases": [
     "Medidas nuevas: 1 de tres_vistas."
    ]
+  },
+  {
+   "fecha": "2026-12-06T21:19:46",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
   }
  ],
  "entradas": {
@@ -202,7 +209,7 @@
   "objetos.json": "b1fdca7ab409",
   "representacion.json": "479e121c89a3",
   "seleccion.json": "10d547aec91d",
-  "tres_vistas.json": "c12d8c4dadfe",
+  "tres_vistas.json": "9e6c641e817c",
   "vistas_arriba.json": "e7bdf61ef265"
  }
 }

@@ -366,7 +366,7 @@ def lamina(doc, S, salida, titulo=None):
     W = (ancho + 2 * m) + 2 * (fondo + 2 * m); H = (alto + 2 * m) + (fondo + 2 * m); k = 0.19; pie = 0.5     # k: pulgadas por metro
     fig = plt.figure(figsize=(W * k, H * k + pie)); ejes = {}; fy = (H * k) / (H * k + pie); y0 = pie / (H * k + pie)
     cajas = {"frontal": (0, fondo + 2 * m, ancho + 2 * m, alto + 2 * m, lo[0], lo[2]), "lateral": (ancho + 2 * m, fondo + 2 * m, fondo + 2 * m, alto + 2 * m, lo[1], lo[2]), "planta": (0, 0, ancho + 2 * m, fondo + 2 * m, lo[0], lo[1])}
-    # la sección por el eje: lo cortado, relleno y con línea gruesa; lo que se ve detrás, con línea fina (las normas del Salut)
+    # la sección por el eje: lo cortado, relleno y con línea gruesa; lo que se ve detrás, con línea fina (las normas de representación de los planos)
     x_s = (doc.get("seccion") or {}).get("en", 0.0)
     ax = fig.add_axes([(ancho + 2 * m + fondo + 2 * m) / W, y0 + (fondo + 2 * m) / H * fy, (fondo + 2 * m) / W, (alto + 2 * m) / H * fy])
     ax.set_xlim(lo[1] - m, hi[1] + m); ax.set_ylim(lo[2] - m, hi[2] + m); ax.set_aspect("equal"); ax.axis("off"); ejes["seccion"] = ax

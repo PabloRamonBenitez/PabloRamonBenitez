@@ -220,7 +220,7 @@ como arquitecto para sacar un volumen».
 | **Lectores** | Nuevo lector de alzados (`proceso/alzado.py`), el método de Pablo: en una foto casi de frente o de lado, dos pies (su medida en planta es la escala) y lo más alto; comprueba que la foto está de frente y lo que no lo está entra en el margen; la escala sale solo de fuentes que no dan ya el dato | 3 pruebas con fotos fabricadas (de frente, girada, lateral). Con fotos reales, **todavía nada en el tablero**: en el Crematorio el alto depende de qué borde del arco son los 21 m de la planta, y los altos medidos desde arriba (furgoneta) parecen salir de más (`COLA_DE_TRABAJO.md`, punto 62). Lo decide una medida de Google Earth en 3D, pedida |
 | **Buscaminas** | Propone el alzado solo, cuando hay foto de frente o de lado y una medida de planta para la escala: Crematorio, alto de las salas y cuánto bajan hacia atrás; Salut, altos de los cilindros. Google Earth: cada medida pedida dice cómo tomarla, y una medida que sirve a varias piezas se pide una vez | Encargos de los tres edificios |
 | **Planos y volumen** | El 3D sale pieza a pieza (`proceso/modelo3d.py`), cada una con su estado y sus medidas en palabras; las salas del Crematorio, como conchas giradas (antes, cajas rectas) | 5 pruebas |
-| **Pantalla** | Qué le queda a cada edificio (`proceso/que_le_queda.py`); el visor nuevo (`pantalla/visor.py`: 3D, planta, alzado y sección con corte, medir, ficha de cada pieza, qué le queda, medidas de Google Earth); recoger lo que Pablo escribe en él (`pantalla/recoger.py`) | Prueba en el navegador (`pantalla/prueba_visor.js`): el diámetro de la plataforma del Crematorio, medido en planta, da 45,88 m (el tablero, 45,3–46,45); publicado privado |
+| **Pantalla** | Qué le queda a cada edificio (`proceso/que_le_queda.py`). El visor es **el del Salut**, incorporado tal cual (`pantalla/visor_stl.html`, `pantalla/empaquetar_stl.py`); el que se hizo esa noche se retiró el 06/12 porque el bueno ya existía | Prueba en el navegador (`pantalla/prueba_visor_stl.js`): los cuatro modelos cargan con su unidad y malla cerrada; publicado |
 | **Tablero** (diseño, sin tocar) | `docs/DISENO_PIEZAS_GIRADAS.md`: el giro como variable y un catálogo de plantas, para decidir con Pablo | — |
 
 **Qué le queda al producto** para ir de «digo un nombre» a «planos y 3D medibles», sin adornos:
@@ -233,7 +233,7 @@ como arquitecto para sacar un volumen».
 4. **«Digo un nombre» de punta a punta:** las piezas existen (búsqueda en Wikimedia, clasificación, buscaminas, encargos, vuelta que se
    lanza sola, 3D y planos), pero no hay un comando que las encadene desde un nombre, y la búsqueda de pago está apagada.
 5. **El vídeo** saca una superficie sin escala que no se puede contrastar hasta que las alturas se sepan.
-6. **Pantalla:** el visor enseña y recoge medidas; señalar sobre la imagen desde la pantalla y la lista de proyectos, sin hacer.
+6. **Pantalla:** el visor STL enseña el volumen, lo corta y lo mide; señalar sobre la imagen desde la pantalla y la lista de proyectos, sin hacer.
 
 ## 3. La línea temporal del usuario (9 pasos) y dónde está cada uno
 

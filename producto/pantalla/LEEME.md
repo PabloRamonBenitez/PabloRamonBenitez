@@ -48,18 +48,26 @@ Prueba de «Faltan fotos», subida y escala con objetos: `THREE_DIR=... PAGE_URL
 
 Publicadas: Salut https://claude.ai/artifact/CkzSVcigf7BRKSNiiMt7FZ · crematorio https://claude.ai/artifact/VcE3kif96fviqM9PMfb8X1
 
-**El visor** (pantalla nueva, los tres edificios): https://claude.ai/artifact/GnGzMGbqNaVDVfRFpCcpDE (privado; base de datos «medidas» para lo que escribe Pablo).
+## El visor STL (`visor_stl.html`)
 
-## Visor de edificios (`visor.html`)
-
-Una sola pantalla para varios edificios con tablero: el 3D sacado de las medidas (cada pieza del color de lo bien que se conoce), la planta, el alzado y la sección con un corte que se mueve, medir con dos toques (cada punto se engancha a la esquina más cercana), la ficha de cada pieza (sus medidas, su margen y de dónde sale cada una), lo que le queda al edificio y las medidas que solo se pueden tomar a mano en Google Earth.
+Es el visor del proyecto del Salut (`maqueta_salut/visor_stl/`), incorporado al producto **tal cual**: mismo aspecto, mismo corte por
+altura, mismo medir con dos clics, los mismos datos (triángulos, medida X × Y × Z, volumen, malla cerrada), arrastrar un .stl y separar
+las dos partes de una maqueta desmontable. Lo único que cambia es que la lista de modelos, sus partes y su unidad (mm para las maquetas,
+m para los edificios) vienen de los datos, para que sirva con cualquier edificio.
 
 ```
-python -m pantalla.visor SALIDA casos/salut casos/crematorio casos/instituto
+python -m pantalla.empaquetar_stl SALIDA --tablero casos/crematorio --tablero casos/instituto \
+    --stl salut_desmontable "Hotel Salut · maqueta 1:300 desmontable" mm "Nota" A_base_ENVIO.stl B_tambor_ENVIO.stl --partes "A base,B tambor"
 ```
 
-Escribe en `SALIDA` (fuera del repositorio) `datos.json`, un `.stl` por edificio y `visor.html`. Cada edificio junta las piezas de `proceso/modelo3d.py` con lo que le queda de `proceso/que_le_queda.py`. Se abre el primero de la lista (después, el último que se miró). Al publicarlo como artefacto, `datos.json` va al lado de la página y se declaran las capacidades `db` y `downloads`.
+`--tablero` empaqueta el volumen que sale del tablero de ese edificio, pieza a pieza (`proceso/modelo3d.py`), en metros; `--stl`, uno o
+varios STL ya hechos. Escribe un `.json` por modelo (los STL en base64, como en el visor original), `modelos.json` (la lista del
+desplegable) y copia la página. Prueba en el navegador (three.js 0.160 en local): `THREE160=…/package node pantalla/prueba_visor_stl.js SALIDA CAPTURAS PUERTO`
+con `python3 -m http.server PUERTO --directory SALIDA` en marcha.
 
-Las medidas que se apuntan van a la colección `medidas` de la base de datos del artefacto: `{edificio, paso, pieza, variable, factor, medido, margen_medido, nota, tipo: "medida" | "no_se_puede", motivo, creada}`. Al tablero va `factor × medido`, con `margen_medido` de margen. Al recogerlas se les pone el campo `recogida`: la pantalla las enseña como recogidas y ya no deja borrarlas.
+Publicado (privado): https://claude.ai/artifact/GnGzMGbqNaVDVfRFpCcpDE — con la maqueta del Salut (las mismas dos partes y la pieza
+completa del visor original) y los volúmenes del tablero del Crematorio y del Instituto. El visor original del Salut sigue en
+https://claude.ai/artifact/C97kmvKCnWSYm8vxeEPyYk.
 
-Prueba en el navegador (three.js local, base de datos y descargas simuladas; escribe `SALIDA/test.html`): `python3 -m http.server 8766 --directory SALIDA &` y `THREE_DIR=$PWD/package/ node pantalla/prueba_visor.js SALIDA DIR_CAPTURAS`.
+El visor que se hizo la noche del 5 al 6 de diciembre (`visor.html`, con planos en ortogonal y fichas) se retiró el 06/12: Pablo prefiere
+este, que ya existía. Queda en el historial de git (commit `fdecd98`).

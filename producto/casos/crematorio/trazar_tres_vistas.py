@@ -71,6 +71,13 @@ caja_arco = [lat(6.6, 0), lat(6.6, ALTO), lat(15.0, ALTO), lat(15.0, 0)]
 pie_corte = [round(452.4 - (suelo - 567) * (452.4 - 467.6) / (567 - 527.9) * -1, 1), round(suelo, 1)]
 pie_corte = [round(452.4 + (suelo - 567) * (452.4 - 467.6) / (567 - 527.9), 1), round(suelo, 1)]
 perfil_vela = [lat(PIE, 0), list(cima)] + cumbrera + corte_atras + [pie_corte]
+# la vela es un CONO: de la punta de atrás (donde acaba la cumbrera recta) al arco y a su huella en el suelo, todo son rectas. Lo dicen
+# tres vistas: en la planta, su borde va recto de la esquina del pie a la punta; en el lateral, la cumbrera es recta; en el vídeo de dron,
+# el borde que baja de la punta hacia el centro es recto (el trazo rojo de Pablo, 06/12). Antes era un barrido que pasaba de media elipse
+# a triángulo: ese paso de una forma a otra doblaba las rectas, y en el dron la arista recta salía curva.
+punta_atras = [0.0, round(FONDO, 2), round(z(449), 2)]                  # planta: la punta (Y = FONDO); lateral: el final de la cumbrera
+plano_arco = [lat(PIE, 0), list(cima)]                                  # el plano del arco visto de canto (el borde de delante de la banda)
+Y_PIE_ATRAS = Y(pie_corte[0])
 guia_vela = [lat(7.0, 0), lat(7.0, ALTO), list(cima)] + cumbrera + corte_atras + [pie_corte]
 # ---------- planta ----------
 ANCHO_CUERPO = 10.5                                         # medio ancho del cuerpo, de costado a costado 21 m (Pablo midió 21,1 m en Google Earth)
@@ -114,13 +121,18 @@ T = {
  "banda_arco": dict(vista="lateral", puntos=r1(banda_arco), nota="el arco inclinado visto de canto: del pie a la cima; un metro de grueso"),
  "caja_arco": dict(construido=True, vista="lateral", puntos=r1(caja_arco), nota="CONSTRUIDO: la caja en la que se mueve el arco"),
  "perfil_vela": dict(vista="lateral", puntos=r1(perfil_vela), nota="la vela de lado: plano inclinado del arco, cima, cumbrera hasta la punta y borde de atrás"),
+ "plano_arco": dict(vista="lateral", puntos=r1(plano_arco), nota="el plano inclinado del arco visto de canto: del pie a la cima (la base de la vela está en él)"),
+ "huella_vela": dict(vista="planta", puntos=r1(px("planta", [[-A_ARCO, round(PIE, 2)], [A_ARCO, round(PIE, 2)], [0.0, round(Y_PIE_ATRAS, 2)]])),
+                     nota="la huella de la vela en el suelo: los dos pies del arco y el punto de atrás donde llega al suelo (lateral, pie del corte de atrás)"),
  "guia_vela": dict(construido=True, vista="lateral", puntos=r1(guia_vela), nota="lo mismo, con la altura de la cima mantenida por delante: es la altura que tendría la sección entera antes de cortarla con el plano inclinado"),
 }
 doc = dict(nombre="Las dos salas y la plataforma", nota="La otra sala es una copia de la primera girada sobre su eje (las fotos dicen que son iguales; su sitio sale de la captura). Las aletas y la capilla pequeña del centro todavía no están: lo que había de ellas no casaba con el vídeo y se quitó. La plataforma, con la grada de seis escalones que baja hacia el centro (radios leídos en la captura; el alto de cada escalón, 0,16 m, supuesto; la plataforma va de -1,3 a 0 para que quepa la grada). Faltan los vidrios, los nervios y la plaza.", vistas=V, trazos=T,
   piezas=[
     dict(id="cuerpo", tablero="sala_sur", nombre="Cuerpo delantero", modo="barrido", eje="fondo", seccion="boca", guias=["planta_cuerpo", "perfil_cuerpo"], recortes=["corte_cuerpo"]),
     dict(id="arco", tablero="sala_sur", nombre="Arco inclinado", modo="barrido", eje="fondo", seccion="arco_forma", guias=["planta_arco", "caja_arco"], recortes=["banda_arco"]),
-    dict(id="vela", tablero="sala_sur", nombre="Vela de atrás", modo="barrido", eje="fondo", seccion=[{"en": round(Y_CIMA, 2), "trazo": "arco_forma"}, {"en": FONDO, "trazo": "triangulo"}], guias=["planta_vela", "guia_vela"], recortes=["perfil_vela"]),
+    dict(id="vela", tablero="sala_sur", nombre="Vela de atrás", modo="cono", vertice=punta_atras,
+         vertice_de="planta: la punta de la vela (Y = FONDO); lateral: donde acaba la cumbrera recta",
+         bases=[{"frontal": "arco_forma", "lateral": "plano_arco"}, {"planta": "huella_vela", "z": 0.0}], recortes=["perfil_vela"]),
     dict(id="porton", tablero_hueco="sala_sur", nombre="Portón", modo="hueco", trazo="puerta_vidrio", desde=-1.0, hasta=1.2, marco="planta"),
     dict(id="cuerpo_n", tablero="sala_norte", nombre="Otra sala: cuerpo delantero", copia_de="cuerpo", marco="planta_norte"),
     dict(id="arco_n", tablero="sala_norte", nombre="Otra sala: arco inclinado", copia_de="arco", marco="planta_norte"),

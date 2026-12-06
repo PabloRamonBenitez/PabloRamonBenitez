@@ -213,12 +213,12 @@
    "comprobaciones": [
     {
      "que": "ancho",
-     "tres_vistas": 24.48,
+     "tres_vistas": 23.0,
      "tablero": [
       20.75,
       22.1
      ],
-     "cuadra": false
+     "cuadra": true
     },
     {
      "que": "fondo",
@@ -231,7 +231,7 @@
     },
     {
      "que": "alto",
-     "tres_vistas": 18.49,
+     "tres_vistas": 18.5,
      "tablero": [
       18.91,
       19.29
@@ -244,9 +244,9 @@
   },
   {
    "id": "sala_sur",
-   "nivel_de_detalle": 4,
-   "nivel_dicho": "ventanas y puertas",
-   "siguiente_nivel": "carpinterías",
+   "nivel_de_detalle": 3,
+   "nivel_dicho": "huecos y salientes",
+   "siguiente_nivel": "ventanas y puertas",
    "forma": "tronco_arcos",
    "dentro_de": null,
    "cara": null,
@@ -311,12 +311,12 @@
    "comprobaciones": [
     {
      "que": "ancho",
-     "tres_vistas": 24.43,
+     "tres_vistas": 22.99,
      "tablero": [
       20.75,
       22.1
      ],
-     "cuadra": false
+     "cuadra": true
     },
     {
      "que": "fondo",
@@ -329,7 +329,7 @@
     },
     {
      "que": "alto",
-     "tres_vistas": 18.49,
+     "tres_vistas": 18.5,
      "tablero": [
       18.91,
       19.29
@@ -343,6 +343,66 @@
  ],
  "sin_tablero": [],
  "aviso": null,
+ "formas_inventadas": [
+  {
+   "pieza": "cuerpo",
+   "trazos": [
+    "perfil_cuerpo"
+   ],
+   "notas": {
+    "perfil_cuerpo": "el cuerpo delantero de lado: borde de la boca y línea de arriba, vistos; el fondo y el suelo, CONSTRUIDOS (el suelo no se ve en el plano del eje: sale de la altura de la boca)"
+   },
+   "que_hacer": "leer ese borde de una foto que lo vea de frente o de perfil, o situar la cámara de una foto que lo vea y abatirlo sobre su plano"
+  },
+  {
+   "pieza": "arco",
+   "trazos": [
+    "arco_forma",
+    "caja_arco",
+    "planta_arco"
+   ],
+   "notas": {
+    "arco_forma": "CONSTRUIDO: media elipse con el ancho que da la planta y el alto que da el lateral. En la foto de frente el arco inclinado queda tapado por arriba; su forma sale de la U que dibuja en la planta",
+    "caja_arco": "CONSTRUIDO: la caja en la que se mueve el arco",
+    "planta_arco": "CONSTRUIDO: la franja de planta que ocupa el arco inclinado, con el ancho de la banda blanca"
+   },
+   "que_hacer": "leer ese borde de una foto que lo vea de frente o de perfil, o situar la cámara de una foto que lo vea y abatirlo sobre su plano"
+  },
+  {
+   "pieza": "vela",
+   "trazos": [
+    "arco_forma"
+   ],
+   "notas": {
+    "arco_forma": "CONSTRUIDO: media elipse con el ancho que da la planta y el alto que da el lateral. En la foto de frente el arco inclinado queda tapado por arriba; su forma sale de la U que dibuja en la planta"
+   },
+   "que_hacer": "leer ese borde de una foto que lo vea de frente o de perfil, o situar la cámara de una foto que lo vea y abatirlo sobre su plano"
+  }
+ ],
+ "bordes": [
+  {
+   "foto": "dron_v02_1",
+   "borde": "rojo",
+   "de": "Pablo, 06/12",
+   "camara": "cámara A OJO (la de la comparación que marcó Pablo): las circunferencias de este fotograma solo se ven por un lado y no fijan la focal; las rectas sí se pueden comparar (una recta sale recta en cualquier cámara)",
+   "foto_dice": "recta de 168 px",
+   "volumen_dice": "curva de 5 px (se sale un 8 % hacia la derecha) + curva de 6 px (se sale un 14 % hacia la izquierda) + recta de 80 px · esquina de 56°",
+   "diferencias": [
+    "el volumen solo tiene esa arista en el 53 % del largo del borde de la foto (en el resto, el volumen no llega o va por otro sitio)"
+   ]
+  },
+  {
+   "foto": "dron_v02_1",
+   "borde": "azul",
+   "de": "Pablo, 06/12",
+   "camara": "cámara A OJO (la de la comparación que marcó Pablo): las circunferencias de este fotograma solo se ven por un lado y no fijan la focal; las rectas sí se pueden comparar (una recta sale recta en cualquier cámara)",
+   "foto_dice": "curva de 197 px (se sale un 10 % hacia la derecha) + curva de 21 px (se sale un 11 % hacia la derecha) · esquina de 52°",
+   "volumen_dice": "sin arista al lado",
+   "diferencias": [
+    "el volumen no tiene ninguna arista a menos de 18 px de este borde en buena parte de su largo (10 % cubierto)"
+   ]
+  }
+ ],
  "resumen": {
   "piezas": 4,
   "trazadas": 3,
@@ -350,6 +410,6 @@
   "detalles": 0,
   "sin_vista": 0,
   "comprobaciones": 8,
-  "no_cuadran": 2
+  "no_cuadran": 0
  }
 }

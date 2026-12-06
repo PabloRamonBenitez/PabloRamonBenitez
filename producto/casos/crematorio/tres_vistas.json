@@ -2336,6 +2336,38 @@
    ],
    "nota": "la vela de lado: plano inclinado del arco, cima, cumbrera hasta la punta y borde de atrás"
   },
+  "plano_arco": {
+   "vista": "lateral",
+   "puntos": [
+    [
+     272.7,
+     575.8
+    ],
+    [
+     358.0,
+     271.5
+    ]
+   ],
+   "nota": "el plano inclinado del arco visto de canto: del pie a la cima (la base de la vela está en él)"
+  },
+  "huella_vela": {
+   "vista": "planta",
+   "puntos": [
+    [
+     301.7,
+     632.3
+    ],
+    [
+     638.8,
+     993.7
+    ],
+    [
+     638.6,
+     656.1
+    ]
+   ],
+   "nota": "la huella de la vela en el suelo: los dos pies del arco y el punto de atrás donde llega al suelo (lateral, pie del corte de atrás)"
+  },
   "guia_vela": {
    "construido": true,
    "vista": "lateral",
@@ -2439,21 +2471,22 @@
    "id": "vela",
    "tablero": "sala_sur",
    "nombre": "Vela de atrás",
-   "modo": "barrido",
-   "eje": "fondo",
-   "seccion": [
+   "modo": "cono",
+   "vertice": [
+    0.0,
+    20.2,
+    7.71
+   ],
+   "vertice_de": "planta: la punta de la vela (Y = FONDO); lateral: donde acaba la cumbrera recta",
+   "bases": [
     {
-     "en": 12.58,
-     "trazo": "arco_forma"
+     "frontal": "arco_forma",
+     "lateral": "plano_arco"
     },
     {
-     "en": 20.2,
-     "trazo": "triangulo"
+     "planta": "huella_vela",
+     "z": 0.0
     }
-   ],
-   "guias": [
-    "planta_vela",
-    "guia_vela"
    ],
    "recortes": [
     "perfil_vela"

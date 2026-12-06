@@ -22,14 +22,17 @@ Tiene que servir para cualquier edificio: no queremos un edificio, queremos un m
 
 ## 1. Primero, léelo todo, entero, sin saltarte nada
 
-1. La conversación entera: `/root/.claude/projects/-home-user-PabloRamonBenitez/e5d033a3-6a61-5fe8-ba4a-e47557d7ab1c.jsonl`.
-   Mis mensajes están en los eventos de usuario y también en `attachment.queued_command.prompt`. Hay mensajes repetidos por reinicios.
-   Dentro están también las conversaciones de la semana del Salut que te pasé el 1 de diciembre. Si hay más transcripciones en
-   `/root/.claude/projects/`, léelas también. En los mensajes hay claves y tokens que pegué: no los copies nunca a ningún sitio.
-2. Los documentos: `producto/docs/AUDITORIA_5_2026-12-06.md`, `RELEVO.md`, `MAPA_PRODUCTO_06DIC.html`, `ESTADO_Y_ROADMAP.md`,
+1. La conversación entera de esta sesión: `/root/.claude/projects/-home-user-PabloRamonBenitez/e5d033a3-6a61-5fe8-ba4a-e47557d7ab1c.jsonl`.
+   Ocupa 208 MB: no se lee en bruto. Saca con un programa todos mis mensajes (eventos de usuario y `attachment.queued_command.prompt`;
+   hay repetidos por reinicios) y tus respuestas de texto, y léelos enteros; las salidas de herramientas no hacen falta.
+   En los mensajes hay claves y tokens que pegué: no los copies nunca a ningún sitio.
+2. Lo que te subí, en `/root/.claude/uploads/e5d033a3-6a61-5fe8-ba4a-e47557d7ab1c/`: `662e9e62-conversacion_completa.md` (la
+   conversación de la semana del Salut, entera), `0a53afb4-edificio_3d_dataset_agent_spec.md` (la especificación del agente) y
+   `68b8b262-archiscan-plan-flow.zip`. Los vídeos no hace falta verlos.
+3. Los documentos: `producto/docs/AUDITORIA_5_2026-12-06.md`, `RELEVO.md`, `MAPA_PRODUCTO_06DIC.html`, `ESTADO_Y_ROADMAP.md`,
    `COLA_DE_TRABAJO.md`, y los LEEME de cada carpeta y de cada caso.
-3. Todo el código de `producto/`, archivo por archivo, con sus pruebas. No por encima: entero.
-4. `maqueta_salut/` (solo lectura): sus programas y documentos. Ahí está lo que ya se hizo a mano (alzados desde fotos, fotos
+4. Todo el código de `producto/`, archivo por archivo, con sus pruebas. No por encima: entero.
+5. `maqueta_salut/` (solo lectura): sus programas y documentos. Ahí está lo que ya se hizo a mano (alzados desde fotos, fotos
    superpuestas al modelo, normas de representación, el visor). Antes de construir algo, mira si ya existe ahí o en mi galería de
    artefactos.
 

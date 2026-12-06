@@ -249,6 +249,25 @@ Lo siguiente, por orden: (1) los detalles del pabellón por referencia (portón,
 camino; (3) que el buscador elija solo «la foto más de frente» y «la más de lado» de cada pieza; (4) el Instituto, que tiene un alzado
 acotado.
 
+### 2f. Tarde del 6 de diciembre: el producto, alrededor de las tres vistas
+
+Con el permiso de Pablo («cambia el código para tener un producto mejor»):
+
+- **Tres vistas → volumen** tiene ya todo lo que pidió Pablo: abatimiento (un rectángulo de fachada visto en perspectiva, con su ancho,
+  se lleva a verdadera magnitud y su alto sale de la perspectiva), huecos (el portón), extrusión («un alzado y unas medidas → volumen»),
+  varias piezas situadas en el mismo lugar (cada una con su frente, sobre la misma vista de arriba), copias (dos salas iguales), sección
+  por el eje con lo cortado grueso y relleno, y órdenes simples: `volumen`, `vista` (foto → alzado, foto → lateral, arriba → planta),
+  `extruir` y `contorno` (propone el contorno para trazar).
+- **Crematorio**: las dos salas y la plataforma. La segunda sala es la primera girada y puesta en su sitio: cae encima de su vela y de su
+  cubierta en la captura de Google Earth. 46,9 × 46,9 × 18,8 m. Plataforma: radio 23,5 m trazado; el tablero, 22,9.
+- **Instituto**: del alzado acotado del proyecto y los fondos de Google Earth. Torre 65,7 m (tablero 66,3), disco 14,9 m de alto
+  (tablero 14,6–14,9). Fondo del bloque 11,44 m frente a 13,41 m en su extremo noroeste: el bloque no tiene el mismo fondo en todo su largo.
+- **Retirado** lo que no servía al método (unas 700 líneas) y **congelado** el vídeo, la pantalla antigua, situar por una caja y las sombras.
+- El visor publicado enseña los dos edificios sacados de tres vistas y las dos maquetas del Salut.
+
+Lo que falta, en orden: las aletas del Crematorio y su plaza; el retranqueo de la planta baja del Instituto y dónde está su torre en planta;
+el Salut por el mismo método, comparado con la maqueta; que el buscador elija solo la foto más de frente y la más de lado de cada pieza.
+
 ## 3. La línea temporal del usuario (9 pasos) y dónde está cada uno
 
 La del mapa del 01/12, con su estado hoy:

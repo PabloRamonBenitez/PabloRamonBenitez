@@ -228,3 +228,15 @@ Lo que falta en este pabellón: portón, vidrios y nervios (detalles por referen
 entre el arco y la punta es supuesta (de arco a dos caras planas): ninguna foto la enseña en sección.
 
 Para cerrar la altura haría falta una sola medida de Pablo en Google Earth: la altura de la cima del arco inclinado sobre la plaza.
+
+## Tarde del 6 de diciembre: el encargo de dejar el producto listo
+
+Hecho: leídos enteros los 230 mensajes de Pablo; tres vistas ampliadas (abatimiento, huecos, extrusión, piezas situadas, copias, sección,
+órdenes simples); Crematorio con las dos salas y la plataforma; Instituto desde su alzado acotado; retirado y congelado lo de la auditoría;
+visor republicado; diagrama y estado al día. Las 286 pruebas pasan.
+
+Sin hacer: la lectura completa de la conversación del Salut y de la carpeta del Salut por los ayudantes se cortó por el límite de uso;
+el Salut por tres vistas; las aletas del Crematorio; el retranqueo del Instituto; la elección automática de la foto más de frente y más de lado.
+
+Medidas de Google Earth que cerrarían cosas: la altura de la cima de una sala del Crematorio sobre la plaza; el ancho y el fondo de la
+torre del Instituto y dónde está respecto a la fachada del bloque; la altura de las aletas del Crematorio.

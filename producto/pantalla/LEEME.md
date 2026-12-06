@@ -48,6 +48,8 @@ Prueba de «Faltan fotos», subida y escala con objetos: `THREE_DIR=... PAGE_URL
 
 Publicadas: Salut https://claude.ai/artifact/CkzSVcigf7BRKSNiiMt7FZ · crematorio https://claude.ai/artifact/VcE3kif96fviqM9PMfb8X1
 
+**El visor** (pantalla nueva, los tres edificios): https://claude.ai/artifact/GnGzMGbqNaVDVfRFpCcpDE (privado; base de datos «medidas» para lo que escribe Pablo).
+
 ## Visor de edificios (`visor.html`)
 
 Una sola pantalla para varios edificios con tablero: el 3D sacado de las medidas (cada pieza del color de lo bien que se conoce), la planta, el alzado y la sección con un corte que se mueve, medir con dos toques (cada punto se engancha a la esquina más cercana), la ficha de cada pieza (sus medidas, su margen y de dónde sale cada una), lo que le queda al edificio y las medidas que solo se pueden tomar a mano en Google Earth.

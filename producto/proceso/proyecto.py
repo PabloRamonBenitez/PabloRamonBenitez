@@ -118,7 +118,8 @@ def aplicar_no_se_puede(carpeta):
         if not im or r.get("pieza") not in piezas or not str(r.get("motivo") or "").strip(): mal.append(dict(r, rechazo="fuente o pieza que no existe, o sin motivo")); continue
         n = dict(pieza=r["pieza"], variables=list(r.get("variables") or []), motivo=r["motivo"].strip(), quien=C.get("quien") or "quien la miró")
         if r.get("herramienta"): n["herramienta"] = r["herramienta"]   # no se puede con esa herramienta; con otra, quizá sí
-        if n not in im.setdefault("no_sirve", []): im["no_sirve"].append(n); ok.append(r)        # en el diario, solo lo que entra ahora
+        clave = lambda x: (x.get("pieza"), x.get("herramienta"), x.get("motivo"), tuple(x.get("variables") or []))      # quién lo firma no la hace otra
+        if not any(clave(x) == clave(n) for x in im.setdefault("no_sirve", [])): im["no_sirve"].append(n); ok.append(r)        # en el diario, solo lo que entra ahora
     json.dump(F, open(os.path.join(carpeta, "fuentes.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     C["aplicada"] = dict(huella=huella, fecha=datetime.datetime.now().isoformat(timespec="seconds"), aceptadas=len(C["respuestas"]) - len(mal), rechazadas=mal)
     json.dump(C, open(os.path.join(carpeta, "no_se_puede.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

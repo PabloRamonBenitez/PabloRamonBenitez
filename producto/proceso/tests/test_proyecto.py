@@ -202,3 +202,16 @@ def test_google_earth_pide_cada_medida_como_la_toma_quien_mide():
     P = pasos_google_earth(T, "sala", ["z", "semiancho", "largo"])
     assert [(x["pieza"], x["variable"], x["factor"]) for x in P] == [("podio", "H", 1.0), ("sala", "semiancho", 0.5), ("sala", "largo", 1.0)]
     assert "de ahí arranca Sala" in P[0]["como"] and P[0]["id"] == "podio.H"
+
+
+def test_una_respuesta_no_se_puede_no_se_repite_aunque_cambie_quien_la_firma(tmp_path):
+    from proceso.proyecto import aplicar_no_se_puede
+    json.dump(dict(formato=1, piezas=[dict(id="nave", nombre="Nave", forma="prisma")]), open(tmp_path / "tablero.json", "w"))
+    json.dump(dict(formato=1, partes=["nave"], imagenes=[dict(id="f1", vista="suelo")]), open(tmp_path / "fuentes.json", "w"))
+    r = [dict(fuente="f1", pieza="nave", variables=["H"], herramienta="leer_alzado", motivo="no se ven los pies")]
+    json.dump(dict(formato=1, quien="uno", respuestas=r), open(tmp_path / "no_se_puede.json", "w"))
+    assert aplicar_no_se_puede(str(tmp_path))
+    N = json.load(open(tmp_path / "no_se_puede.json")); N["quien"] = "otro"; N["respuestas"].append(dict(r[0], fuente="f1", pieza="nave", motivo="otra cosa"))
+    json.dump(N, open(tmp_path / "no_se_puede.json", "w")); aplicar_no_se_puede(str(tmp_path))
+    ns = json.load(open(tmp_path / "fuentes.json"))["imagenes"][0]["no_sirve"]
+    assert [x["motivo"] for x in ns] == ["no se ven los pies", "otra cosa"]

@@ -275,6 +275,24 @@
      "motivo": "la persona está lejos del borde de la plaza, a otra distancia de la cámara: su escala no vale para él",
      "quien": "Claude, mirando la ortofoto (05/12, noche)",
      "herramienta": "objeto_de_escala"
+    },
+    {
+     "pieza": "plaza",
+     "variables": [
+      "H"
+     ],
+     "motivo": "la plaza no cabe entera en la foto (la cortan el seto y el borde de la imagen): no se ven los extremos de su ancho, y su borde está mucho más cerca de la cámara que el resto",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [
+      "H"
+     ],
+     "motivo": "el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto: no se ven los extremos de su diámetro",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
     }
    ]
   },
@@ -337,7 +355,29 @@
    "hechos": [],
    "nota": "portón de frente",
    "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
-   "lado": "frente"
+   "lado": "frente",
+   "no_sirve": [
+    {
+     "pieza": "sala_norte",
+     "variables": [
+      "H",
+      "razon_trasera"
+     ],
+     "motivo": "la foto es casi un alzado exacto (el arco sale simétrico y las verticales paralelas), pero no se sabe a qué borde del arco corresponden los 21 m de la planta: si es el borde de dentro de la banda oscura, el alto sale 18,3 m; si es el de fuera de la concha, 14,1 m; si es el contorno entero, 12,1 m. Hasta saberlo no se lee (lo decide medir el alto del arco en Google Earth en 3D)",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    },
+    {
+     "pieza": "sala_sur",
+     "variables": [
+      "H",
+      "razon_trasera"
+     ],
+     "motivo": "la foto es casi un alzado exacto (el arco sale simétrico y las verticales paralelas), pero no se sabe a qué borde del arco corresponden los 21 m de la planta: si es el borde de dentro de la banda oscura, el alto sale 18,3 m; si es el de fuera de la concha, 14,1 m; si es el contorno entero, 12,1 m. Hasta saberlo no se lee (lo decide medir el alto del arco en Google Earth en 3D)",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    }
+   ]
   },
   {
    "id": "fd18bc6cfcef6a",
@@ -518,7 +558,38 @@
    ],
    "nota": "las dos salas desde atrás",
    "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
-   "lado": "detras"
+   "lado": "detras",
+   "no_sirve": [
+    {
+     "pieza": "sala_norte",
+     "variables": [
+      "H",
+      "razon_trasera"
+     ],
+     "motivo": "en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    },
+    {
+     "pieza": "sala_sur",
+     "variables": [
+      "H",
+      "razon_trasera"
+     ],
+     "motivo": "en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [
+      "H"
+     ],
+     "motivo": "la plataforma solo asoma como un bordillo bajo las salas: no se ven los extremos de su diámetro, que harían de escala",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    }
+   ]
   },
   {
    "id": "8709420c3e4f1c",
@@ -870,6 +941,24 @@
      "motivo": "la furgoneta y las personas están delante de la sala, lejos de las gradas de la plataforma y del borde de la plaza, a otra distancia de la cámara: su escala no vale para ellos",
      "quien": "Claude, mirando la ortofoto (05/12, noche)",
      "herramienta": "objeto_de_escala"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [
+      "H"
+     ],
+     "motivo": "de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda): no se ven los dos extremos de su diámetro",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    },
+    {
+     "pieza": "plaza",
+     "variables": [
+      "H"
+     ],
+     "motivo": "el borde de la plaza lo cortan los coches y el seto, y no cabe entera en la foto: no se ven los extremos de su ancho",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
     }
    ]
   },

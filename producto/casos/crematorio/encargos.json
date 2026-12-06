@@ -2,173 +2,185 @@
  "formato": 1,
  "encargos": [
   {
-   "id": "leer_alzado:sala_norte",
-   "herramienta": "leer_alzado",
+   "id": "medir_en_google_earth:sala_norte",
+   "herramienta": "medir_en_google_earth",
    "pieza": "sala_norte",
-   "foto": "33f8f281859b4e",
-   "referencia": null,
-   "texto": "Sala norte: medir alto y cuánto baja hacia atrás leyendo la foto «33f8f281859b4e» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto). Es la segunda fuente, independiente, que hace falta para cerrarlo.",
-   "responde_en": "alzados.json",
+   "foto": null,
+   "texto": "Sala norte: medir en Google Earth el alto de Plaza (podio) y la altura de lo más alto de Sala norte sobre el terreno.",
+   "responde_en": "google_earth.json",
    "marcar": [
-    "los dos pies de Sala norte, sobre su línea de suelo: los extremos de su ancho de lado a lado, que la planta ya da y hace de escala",
-    "lo más alto de Sala norte en ese mismo plano (la cima del arco, si es un arco)",
-    "si se ven, dos verticales (marcos, juntas, aristas) y dos horizontales (la línea del suelo, un dintel): sirven para comprobar que la foto está de frente",
-    "todo lo señalado tiene que estar en el mismo plano que la escala; lo que esté más cerca o más lejos sale a otra escala"
+    "el alto de Plaza (podio): en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo al lado de Sala norte (de ahí arranca Sala norte)",
+    "la altura de lo más alto de Sala norte sobre el terreno: en 3D, con la regla: un punto en el terreno junto al edificio y otro en lo más alto de Sala norte, justo encima"
+   ],
+   "pasos": [
+    {
+     "variable": "H",
+     "pieza": "plaza",
+     "pide": "el alto de Plaza (podio)",
+     "como": "en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo al lado de Sala norte (de ahí arranca Sala norte)",
+     "factor": 1.0,
+     "id": "plaza.H"
+    },
+    {
+     "variable": "zt",
+     "pide": "la altura de lo más alto de Sala norte sobre el terreno",
+     "como": "en 3D, con la regla: un punto en el terreno junto al edificio y otro en lo más alto de Sala norte, justo encima",
+     "factor": 1.0,
+     "pieza": "sala_norte",
+     "id": "sala_norte.zt"
+    }
    ],
    "respuesta": {
-    "foto": "33f8f281859b4e",
-    "pieza": "sala_norte",
-    "vista": "frente | costado | detras",
-    "tamano": "[ancho, alto] de la foto en píxeles",
-    "escala": {
-     "variable": "semiancho",
-     "factor": 2
-    },
-    "base": "[[x, y], [x, y]]",
-    "puntos": "[{variable: H, punto: [x, y]}]",
-    "simetrica": "true si es un arco simétrico",
-    "verticales": "[[x0, y0, x1, y1], …]",
-    "horizontales": "[[x0, y0, x1, y1], …]"
+    "quien": "quién ha medido",
+    "medidas": "[{pieza y variable de cada paso, valor: metros (lo medido × factor del paso), margen: metros (lo que dudas), como: en una frase}]"
    },
    "si_no_se_puede": {
     "responde_en": "no_se_puede.json",
     "respuesta": {
-     "fuente": "33f8f281859b4e",
+     "fuente": "google_earth",
      "pieza": "sala_norte",
      "variables": [
       "H",
-      "razon_trasera"
+      "zt"
      ],
-     "herramienta": "leer_alzado",
      "motivo": "por qué no se puede, en una frase"
     }
    }
   },
   {
-   "id": "leer_alzado:sala_sur",
-   "herramienta": "leer_alzado",
+   "id": "medir_en_google_earth:sala_sur",
+   "herramienta": "medir_en_google_earth",
    "pieza": "sala_sur",
-   "foto": "33f8f281859b4e",
-   "referencia": null,
-   "texto": "Sala sur: medir alto y cuánto baja hacia atrás leyendo la foto «33f8f281859b4e» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto). Es la segunda fuente, independiente, que hace falta para cerrarlo.",
-   "responde_en": "alzados.json",
+   "foto": null,
+   "texto": "Sala sur: medir en Google Earth el alto de Plaza (podio) y la altura de lo más alto de Sala sur sobre el terreno.",
+   "responde_en": "google_earth.json",
    "marcar": [
-    "los dos pies de Sala sur, sobre su línea de suelo: los extremos de su ancho de lado a lado, que la planta ya da y hace de escala",
-    "lo más alto de Sala sur en ese mismo plano (la cima del arco, si es un arco)",
-    "si se ven, dos verticales (marcos, juntas, aristas) y dos horizontales (la línea del suelo, un dintel): sirven para comprobar que la foto está de frente",
-    "todo lo señalado tiene que estar en el mismo plano que la escala; lo que esté más cerca o más lejos sale a otra escala"
+    "el alto de Plaza (podio): en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo al lado de Sala sur (de ahí arranca Sala sur)",
+    "la altura de lo más alto de Sala sur sobre el terreno: en 3D, con la regla: un punto en el terreno junto al edificio y otro en lo más alto de Sala sur, justo encima"
+   ],
+   "pasos": [
+    {
+     "variable": "H",
+     "pieza": "plaza",
+     "pide": "el alto de Plaza (podio)",
+     "como": "en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo al lado de Sala sur (de ahí arranca Sala sur)",
+     "factor": 1.0,
+     "id": "plaza.H"
+    },
+    {
+     "variable": "zt",
+     "pide": "la altura de lo más alto de Sala sur sobre el terreno",
+     "como": "en 3D, con la regla: un punto en el terreno junto al edificio y otro en lo más alto de Sala sur, justo encima",
+     "factor": 1.0,
+     "pieza": "sala_sur",
+     "id": "sala_sur.zt"
+    }
    ],
    "respuesta": {
-    "foto": "33f8f281859b4e",
-    "pieza": "sala_sur",
-    "vista": "frente | costado | detras",
-    "tamano": "[ancho, alto] de la foto en píxeles",
-    "escala": {
-     "variable": "semiancho",
-     "factor": 2
-    },
-    "base": "[[x, y], [x, y]]",
-    "puntos": "[{variable: H, punto: [x, y]}]",
-    "simetrica": "true si es un arco simétrico",
-    "verticales": "[[x0, y0, x1, y1], …]",
-    "horizontales": "[[x0, y0, x1, y1], …]"
+    "quien": "quién ha medido",
+    "medidas": "[{pieza y variable de cada paso, valor: metros (lo medido × factor del paso), margen: metros (lo que dudas), como: en una frase}]"
    },
    "si_no_se_puede": {
     "responde_en": "no_se_puede.json",
     "respuesta": {
-     "fuente": "33f8f281859b4e",
+     "fuente": "google_earth",
      "pieza": "sala_sur",
      "variables": [
       "H",
-      "razon_trasera"
+      "zt"
      ],
-     "herramienta": "leer_alzado",
      "motivo": "por qué no se puede, en una frase"
     }
    }
   },
   {
-   "id": "leer_alzado:plataforma",
-   "herramienta": "leer_alzado",
+   "id": "medir_en_google_earth:plataforma",
+   "herramienta": "medir_en_google_earth",
    "pieza": "plataforma",
-   "foto": "33f8f281859b4e",
-   "referencia": null,
-   "texto": "Plataforma de las salas: medir alto leyendo la foto «33f8f281859b4e» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto).",
-   "responde_en": "alzados.json",
+   "foto": null,
+   "texto": "Plataforma de las salas: medir en Google Earth el alto de Plaza (podio) y el alto de Plataforma de las salas.",
+   "responde_en": "google_earth.json",
    "marcar": [
-    "los dos pies de Plataforma de las salas, sobre su línea de suelo: los extremos de su diámetro, que la planta ya da y hace de escala",
-    "lo más alto de Plataforma de las salas en ese mismo plano (la cima del arco, si es un arco): al ser redonda, los pies y lo alto se toman en sus bordes izquierdo y derecho, no en el centro",
-    "si se ven, dos verticales (marcos, juntas, aristas) y dos horizontales (la línea del suelo, un dintel): sirven para comprobar que la foto está de frente",
-    "todo lo señalado tiene que estar en el mismo plano que la escala; lo que esté más cerca o más lejos sale a otra escala"
+    "el alto de Plaza (podio): en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo al lado de Plataforma de las salas (de ahí arranca Plataforma de las salas)",
+    "el alto de Plataforma de las salas: en 3D, con la regla: un punto al pie de Plataforma de las salas y otro en su borde de arriba, justo encima; la distancia es el alto"
+   ],
+   "pasos": [
+    {
+     "variable": "H",
+     "pieza": "plaza",
+     "pide": "el alto de Plaza (podio)",
+     "como": "en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo al lado de Plataforma de las salas (de ahí arranca Plataforma de las salas)",
+     "factor": 1.0,
+     "id": "plaza.H"
+    },
+    {
+     "variable": "H",
+     "pide": "el alto de Plataforma de las salas",
+     "como": "en 3D, con la regla: un punto al pie de Plataforma de las salas y otro en su borde de arriba, justo encima; la distancia es el alto",
+     "factor": 1.0,
+     "pieza": "plataforma",
+     "id": "plataforma.H"
+    }
    ],
    "respuesta": {
-    "foto": "33f8f281859b4e",
-    "pieza": "plataforma",
-    "vista": "frente | costado | detras",
-    "tamano": "[ancho, alto] de la foto en píxeles",
-    "escala": {
-     "variable": "W",
-     "factor": 1
-    },
-    "base": "[[x, y], [x, y]]",
-    "puntos": "[{variable: H, punto: [x, y]}]",
-    "simetrica": "true si es un arco simétrico",
-    "verticales": "[[x0, y0, x1, y1], …]",
-    "horizontales": "[[x0, y0, x1, y1], …]"
+    "quien": "quién ha medido",
+    "medidas": "[{pieza y variable de cada paso, valor: metros (lo medido × factor del paso), margen: metros (lo que dudas), como: en una frase}]"
    },
    "si_no_se_puede": {
     "responde_en": "no_se_puede.json",
     "respuesta": {
-     "fuente": "33f8f281859b4e",
+     "fuente": "google_earth",
      "pieza": "plataforma",
      "variables": [
-      "z",
+      "H",
       "H"
      ],
-     "herramienta": "leer_alzado",
      "motivo": "por qué no se puede, en una frase"
     }
    }
   },
   {
-   "id": "leer_alzado:plaza",
-   "herramienta": "leer_alzado",
+   "id": "medir_en_google_earth:plaza",
+   "herramienta": "medir_en_google_earth",
    "pieza": "plaza",
-   "foto": "a37b6c82662557",
-   "referencia": null,
-   "texto": "Plaza (podio): medir alto leyendo la foto «a37b6c82662557» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto).",
-   "responde_en": "alzados.json",
+   "foto": null,
+   "texto": "Plaza (podio): medir en Google Earth a qué altura empieza Plaza (podio) y el alto de Plaza (podio).",
+   "responde_en": "google_earth.json",
    "marcar": [
-    "los dos pies de Plaza (podio), sobre su línea de suelo: los extremos de su diámetro, que la planta ya da y hace de escala",
-    "lo más alto de Plaza (podio) en ese mismo plano (la cima del arco, si es un arco): al ser redonda, los pies y lo alto se toman en sus bordes izquierdo y derecho, no en el centro",
-    "si se ven, dos verticales (marcos, juntas, aristas) y dos horizontales (la línea del suelo, un dintel): sirven para comprobar que la foto está de frente",
-    "todo lo señalado tiene que estar en el mismo plano que la escala; lo que esté más cerca o más lejos sale a otra escala"
+    "a qué altura empieza Plaza (podio): la altura del pie de Plaza (podio) sobre el terreno de alrededor (0 si arranca del suelo)",
+    "el alto de Plaza (podio): en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo encima; la distancia es el alto"
+   ],
+   "pasos": [
+    {
+     "variable": "z",
+     "pide": "a qué altura empieza Plaza (podio)",
+     "como": "la altura del pie de Plaza (podio) sobre el terreno de alrededor (0 si arranca del suelo)",
+     "factor": 1.0,
+     "pieza": "plaza",
+     "id": "plaza.z"
+    },
+    {
+     "variable": "H",
+     "pide": "el alto de Plaza (podio)",
+     "como": "en 3D, con la regla: un punto al pie de Plaza (podio) y otro en su borde de arriba, justo encima; la distancia es el alto",
+     "factor": 1.0,
+     "pieza": "plaza",
+     "id": "plaza.H"
+    }
    ],
    "respuesta": {
-    "foto": "a37b6c82662557",
-    "pieza": "plaza",
-    "vista": "frente | costado | detras",
-    "tamano": "[ancho, alto] de la foto en píxeles",
-    "escala": {
-     "variable": "W",
-     "factor": 1
-    },
-    "base": "[[x, y], [x, y]]",
-    "puntos": "[{variable: H, punto: [x, y]}]",
-    "simetrica": "true si es un arco simétrico",
-    "verticales": "[[x0, y0, x1, y1], …]",
-    "horizontales": "[[x0, y0, x1, y1], …]"
+    "quien": "quién ha medido",
+    "medidas": "[{pieza y variable de cada paso, valor: metros (lo medido × factor del paso), margen: metros (lo que dudas), como: en una frase}]"
    },
    "si_no_se_puede": {
     "responde_en": "no_se_puede.json",
     "respuesta": {
-     "fuente": "a37b6c82662557",
+     "fuente": "google_earth",
      "pieza": "plaza",
      "variables": [
       "z",
       "H"
      ],
-     "herramienta": "leer_alzado",
      "motivo": "por qué no se puede, en una frase"
     }
    }

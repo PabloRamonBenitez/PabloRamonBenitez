@@ -158,6 +158,27 @@
    "frases": [
     "Nada nuevo: el tablero sigue igual."
    ]
+  },
+  {
+   "fecha": "2026-12-05T23:39:28",
+   "disparador": "proyecto",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada): sala_norte en «ortofoto» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda); sala_sur en «ortofoto» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda); sala_norte en «ortofoto_bing» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)); sala_sur en «ortofoto_bing» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)); y 20 más."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T23:40:05",
+   "disparador": "proyecto",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada): sala_norte en «6aa35df01b134b» (la foto es casi un alzado exacto (el arco sale simétrico y las verticales paralelas), pero no se sabe a qué borde del arco corresponden los 21 m de la planta: si es el borde de dentro de la banda oscura, el alto sale 18,3 m; si es el de fuera de la concha, 14,1 m; si es el contorno entero, 12,1 m. Hasta saberlo no se lee (lo decide medir el alto del arco en Google Earth en 3D)); sala_sur en «6aa35df01b134b» (la foto es casi un alzado exacto (el arco sale simétrico y las verticales paralelas), pero no se sabe a qué borde del arco corresponden los 21 m de la planta: si es el borde de dentro de la banda oscura, el alto sale 18,3 m; si es el de fuera de la concha, 14,1 m; si es el contorno entero, 12,1 m. Hasta saberlo no se lee (lo decide medir el alto del arco en Google Earth en 3D)); plataforma en «a37b6c82662557» (el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto: no se ven los extremos de su diámetro); plataforma en «1909899375c199» (de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda): no se ven los dos extremos de su diámetro); y 1 más."
+   ]
+  },
+  {
+   "fecha": "2026-12-06T06:59:24",
+   "disparador": "proyecto",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada): sala_norte en «33f8f281859b4e» (en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve); sala_sur en «33f8f281859b4e» (en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve); plataforma en «33f8f281859b4e» (la plataforma solo asoma como un bordillo bajo las salas: no se ven los extremos de su diámetro, que harían de escala); plaza en «a37b6c82662557» (la plaza no cabe entera en la foto (la cortan el seto y el borde de la imagen): no se ven los extremos de su ancho, y su borde está mucho más cerca de la cámara que el resto); y 5 más."
+   ]
   }
  ],
  "entradas": {
@@ -166,11 +187,11 @@
   "edificio.json": "d0a070133356",
   "evidencias.json": "655d82176ce9",
   "forma.json": "0ab8722e23cd",
-  "fuentes.json": "dde4913d7ced",
+  "fuentes.json": "77e6bed78830",
   "google_earth.json": "eee8a2ff1d65",
   "lecturas.json": "b69ec54f7c0a",
   "lecturas_proceso.json": "6b4b210fc071",
-  "no_se_puede.json": "89af87296540",
+  "no_se_puede.json": "7bfc0a8a9e10",
   "objetos.json": "b1fdca7ab409",
   "representacion.json": "479e121c89a3",
   "seleccion.json": "10d547aec91d",

@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "quien": "Claude, mirando la ortofoto (05/12, noche)",
+ "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
  "respuestas": [
   {
    "fuente": "ortofoto",
@@ -152,12 +152,97 @@
    "variables": [],
    "herramienta": "objeto_de_escala",
    "motivo": "la furgoneta y las personas están delante de la sala, lejos de las gradas de la plataforma y del borde de la plaza, a otra distancia de la cámara: su escala no vale para ellos"
+  },
+  {
+   "fuente": "33f8f281859b4e",
+   "pieza": "sala_norte",
+   "variables": [
+    "H",
+    "razon_trasera"
+   ],
+   "herramienta": "leer_alzado",
+   "motivo": "en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve"
+  },
+  {
+   "fuente": "33f8f281859b4e",
+   "pieza": "sala_sur",
+   "variables": [
+    "H",
+    "razon_trasera"
+   ],
+   "herramienta": "leer_alzado",
+   "motivo": "en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve"
+  },
+  {
+   "fuente": "33f8f281859b4e",
+   "pieza": "plataforma",
+   "variables": [
+    "H"
+   ],
+   "herramienta": "leer_alzado",
+   "motivo": "la plataforma solo asoma como un bordillo bajo las salas: no se ven los extremos de su diámetro, que harían de escala"
+  },
+  {
+   "fuente": "a37b6c82662557",
+   "pieza": "plaza",
+   "variables": [
+    "H"
+   ],
+   "herramienta": "leer_alzado",
+   "motivo": "la plaza no cabe entera en la foto (la cortan el seto y el borde de la imagen): no se ven los extremos de su ancho, y su borde está mucho más cerca de la cámara que el resto"
+  },
+  {
+   "fuente": "6aa35df01b134b",
+   "pieza": "sala_norte",
+   "variables": [
+    "H",
+    "razon_trasera"
+   ],
+   "herramienta": "leer_alzado",
+   "motivo": "la foto es casi un alzado exacto (el arco sale simétrico y las verticales paralelas), pero no se sabe a qué borde del arco corresponden los 21 m de la planta: si es el borde de dentro de la banda oscura, el alto sale 18,3 m; si es el de fuera de la concha, 14,1 m; si es el contorno entero, 12,1 m. Hasta saberlo no se lee (lo decide medir el alto del arco en Google Earth en 3D)"
+  },
+  {
+   "fuente": "6aa35df01b134b",
+   "pieza": "sala_sur",
+   "variables": [
+    "H",
+    "razon_trasera"
+   ],
+   "herramienta": "leer_alzado",
+   "motivo": "la foto es casi un alzado exacto (el arco sale simétrico y las verticales paralelas), pero no se sabe a qué borde del arco corresponden los 21 m de la planta: si es el borde de dentro de la banda oscura, el alto sale 18,3 m; si es el de fuera de la concha, 14,1 m; si es el contorno entero, 12,1 m. Hasta saberlo no se lee (lo decide medir el alto del arco en Google Earth en 3D)"
+  },
+  {
+   "fuente": "a37b6c82662557",
+   "pieza": "plataforma",
+   "variables": [
+    "H"
+   ],
+   "herramienta": "leer_alzado",
+   "motivo": "el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto: no se ven los extremos de su diámetro"
+  },
+  {
+   "fuente": "1909899375c199",
+   "pieza": "plataforma",
+   "variables": [
+    "H"
+   ],
+   "herramienta": "leer_alzado",
+   "motivo": "de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda): no se ven los dos extremos de su diámetro"
+  },
+  {
+   "fuente": "1909899375c199",
+   "pieza": "plaza",
+   "variables": [
+    "H"
+   ],
+   "herramienta": "leer_alzado",
+   "motivo": "el borde de la plaza lo cortan los coches y el seto, y no cabe entera en la foto: no se ven los extremos de su ancho"
   }
  ],
  "aplicada": {
-  "huella": "e39875c59287",
-  "fecha": "2026-12-05T22:10:47",
-  "aceptadas": 20,
+  "huella": "3f44ce205cc8",
+  "fecha": "2026-12-06T06:59:19",
+  "aceptadas": 29,
   "rechazadas": []
  }
 }

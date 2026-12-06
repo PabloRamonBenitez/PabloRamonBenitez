@@ -54,7 +54,7 @@ def modelo_de_tres_vistas(carpeta):
     from proceso import tres_vistas as tv
     doc = json.load(open(os.path.join(carpeta, "tres_vistas.json"), encoding="utf-8")); S = tv.construir(doc); M = tv.medidas(doc, S); t = M["total"]
     ed = json.load(open(os.path.join(carpeta, "edificio.json"), encoding="utf-8")) if os.path.exists(os.path.join(carpeta, "edificio.json")) else {}
-    partes = [dict(nombre=p.get("nombre", p["id"]), stl=_b64(tv.malla(S["piezas"][p["id"]]).export(file_type="stl"))) for p in doc["piezas"]]
+    partes = [dict(nombre=p.get("nombre", p["id"]), stl=_b64(tv.malla(S["piezas"][p["id"]]).export(file_type="stl"))) for p in doc["piezas"] if p["id"] in S["piezas"]]       # los huecos ya están quitados
     es = lambda x: f"{x:.1f}".replace(".", ",")
     nota = f"Sale de tres vistas: planta de cubiertas, alzado frontal y alzado lateral. Mide {es(t['ancho'])} m de ancho, {es(t['fondo'])} de fondo y {es(t['alto'])} de alto." + (" " + doc["nota"] if doc.get("nota") else "")
     return dict(nombre=" · ".join(x for x in (ed.get("nombre"), doc.get("nombre"), "de tres vistas") if x), unidad="m", nota=nota, partes=partes,

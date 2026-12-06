@@ -240,3 +240,22 @@ el Salut por tres vistas; las aletas del Crematorio; el retranqueo del Instituto
 
 Medidas de Google Earth que cerrarían cosas: la altura de la cima de una sala del Crematorio sobre la plaza; el ancho y el fondo de la
 torre del Instituto y dónde está respecto a la fachada del bloque; la altura de las aletas del Crematorio.
+
+### El Salut por el mismo método, comparado con la maqueta (primera prueba, solo la coronación)
+
+Una foto casi de frente desde la calle (F09) y una sola medida de planta: el diámetro de la visera, 24,35 m, que Pablo midió en el
+satélite. Medido en la foto con esa escala, frente al cuadro de cotas de la maqueta hecha a mano:
+
+| Qué | Por el método | Maqueta | Diferencia |
+|---|---|---|---|
+| Diámetro del tambor de ojos | 25,8 m | 27,1 m | −5 % |
+| Diámetro del remate | 9,4 m | 10,2 m | −8 % |
+| Alto de la banda acristalada | 2,56 m | 2,56 m | 0 % |
+| Canto de la visera | 1,92 m | 1,89 m | +2 % |
+| Alto del remate | 5,0 m | 7,6 m | se ve solo una parte |
+| Alto del tambor | 3,5 m | 5,6 m | se ve solo una parte |
+
+Lo que enseña: lo que se ve de frente y en el plano de la escala sale bien (alturas de la banda y la visera, al 2 %). Los anchos salen
+un 5–8 % cortos porque la visera, que da la escala, está desplazada hacia la cámara (lo mismo que se descubrió a mano en la semana del
+Salut). Y lo que tapa un vuelo visto desde abajo (la base del remate, la del tambor) no se puede leer en esa foto: hace falta el alzado
+lateral o una foto desde más lejos. Es la razón de las tres vistas y no de una.

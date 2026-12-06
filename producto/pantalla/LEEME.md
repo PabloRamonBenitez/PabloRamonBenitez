@@ -47,3 +47,17 @@ Imprime un JSON con lo comprobado (zonas, marcas guardadas, escala, medidas, vis
 Prueba de «Faltan fotos», subida y escala con objetos: `THREE_DIR=... PAGE_URL=... node pantalla/prueba_subida.js DIR_CAPTURAS` (almacén y base de datos simulados).
 
 Publicadas: Salut https://claude.ai/artifact/CkzSVcigf7BRKSNiiMt7FZ · crematorio https://claude.ai/artifact/VcE3kif96fviqM9PMfb8X1
+
+## Visor de edificios (`visor.html`)
+
+Una sola pantalla para varios edificios con tablero: el 3D sacado de las medidas (cada pieza del color de lo bien que se conoce), la planta, el alzado y la sección con un corte que se mueve, medir con dos toques (cada punto se engancha a la esquina más cercana), la ficha de cada pieza (sus medidas, su margen y de dónde sale cada una), lo que le queda al edificio y las medidas que solo se pueden tomar a mano en Google Earth.
+
+```
+python -m pantalla.visor SALIDA casos/salut casos/crematorio casos/instituto
+```
+
+Escribe en `SALIDA` (fuera del repositorio) `datos.json`, un `.stl` por edificio y `visor.html`. Cada edificio junta las piezas de `proceso/modelo3d.py` con lo que le queda de `proceso/que_le_queda.py`. Se abre el primero de la lista (después, el último que se miró). Al publicarlo como artefacto, `datos.json` va al lado de la página y se declaran las capacidades `db` y `downloads`.
+
+Las medidas que se apuntan van a la colección `medidas` de la base de datos del artefacto: `{edificio, paso, pieza, variable, factor, medido, margen_medido, nota, tipo: "medida" | "no_se_puede", motivo, creada}`. Al tablero va `factor × medido`, con `margen_medido` de margen. Al recogerlas se les pone el campo `recogida`: la pantalla las enseña como recogidas y ya no deja borrarlas.
+
+Prueba en el navegador (three.js local, base de datos y descargas simuladas; escribe `SALIDA/test.html`): `python3 -m http.server 8766 --directory SALIDA &` y `THREE_DIR=$PWD/package/ node pantalla/prueba_visor.js SALIDA DIR_CAPTURAS`.

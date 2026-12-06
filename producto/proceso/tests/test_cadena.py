@@ -61,3 +61,14 @@ def test_cadena_de_un_edificio_inventado(tmp_path):
     assert P["puerta"]["estado"] == "detalle por colocar" and "alzado de su pieza madre" in P["puerta"]["modo"]
     assert R["lugar"]["metodo"] == "captura de Google Earth con medidas" and R["sin_tablero"] == ["anexo"]
     assert os.path.exists(tmp_path / "cadena.json") and any("nave (trazada" in f for f in C.frases(R))
+
+
+def test_formas_inventadas_se_dicen_pieza_a_pieza():
+    from proceso.cadena import formas_inventadas
+    D3 = {"trazos": {"a": {"vista": "frontal", "puntos": [], "construido": True, "nota": "CONSTRUIDO: media elipse"},
+                     "b": {"vista": "lateral", "puntos": [], "nota": "visto en la foto"},
+                     "c": {"vista": "frontal", "puntos": [], "nota": "SUPUESTO por las fotos de detrás"}},
+          "piezas": [{"id": "vela", "modo": "cono", "bases": [{"frontal": "a", "lateral": "b"}]}, {"id": "arco", "modo": "barrido", "seccion": "c", "guias": ["b"]},
+                     {"id": "cuerpo", "modo": "interseccion", "recortes": ["b"]}]}
+    F = {f["pieza"]: f["trazos"] for f in formas_inventadas(D3)}
+    assert F == {"vela": ["a"], "arco": ["c"]}

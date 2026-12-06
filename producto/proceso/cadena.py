@@ -6,13 +6,16 @@ Junta las partes que ya existen y que hasta ahora trabajaban cada una por su lad
   - los alzados: un plano acotado, una foto casi de frente (proceso/alzado.py) o una fachada en perspectiva abatida (proceso/abatir.py);
   - tres vistas → volumen (proceso/tres_vistas.py), con el modo que pide la forma de la pieza;
   - el buscaminas (proceso/buscaminas.py) para lo que queda: detalles por referencia y segundas fuentes;
-  - las comprobaciones: cada medida del tablero que no se ha usado como escala se compara con el volumen.
+  - las comprobaciones: cada medida del tablero que no se ha usado como escala se compara con el volumen;
+  - las FORMAS INVENTADAS: las piezas que usan un trazo «construido» o «supuesto», que ninguna foto ha visto (se dicen para leerlas);
+  - los BORDES de las fotos con cámara (bordes_fotos.json): cada borde marcado se compara con la arista del volumen en esa cámara (recto
+    contra curvo, esquinas, separación; proceso/bordes.py), cada vez que se rehace la cadena y en todas las fotos, no solo en la que tocaba.
 
 Se trabaja de lo grande a lo pequeño: primero las piezas que no dependen de otra, luego las que van dentro o encima, y los huecos y
 detalles al final, sobre el alzado ya puesto. Las partes pueden ir solas, juntas o en cadena: si hay un plano acotado, manda; si no, la
 foto casi de frente con la escala de la planta; si no la hay, el abatimiento; si falta la vista de lado, la extrusión con el fondo medido.
 
-Lee: tablero.json y tablero_estado.json, fuentes.json, planos.json, google_earth.json, vistas_arriba.json y tres_vistas.json.
+Lee: tablero.json y tablero_estado.json, fuentes.json, planos.json, google_earth.json, vistas_arriba.json, tres_vistas.json y bordes_fotos.json.
 Escribe: cadena.json. Uso (desde producto/): python -m proceso.cadena casos/<edificio> [--detalle CARPETA_DE_FOTOS [--restar]]
   --detalle busca y ejecuta el siguiente nivel de detalle (ventanas y puertas sobre cada alzado con foto a mano)."""
 import json, os, sys
@@ -180,7 +183,10 @@ def cadena(carpeta):
                            falta=falta, siguiente=sig.get("texto") if isinstance(sig, dict) else None))
     D3 = _lee(carpeta, "tres_vistas.json") or {}
     sin_tablero = [p.get("nombre", p["id"]) for p in D3.get("piezas", []) if not p.get("tablero") and p.get("modo") != "hueco" and not p.get("copia_de")]
-    return dict(formato=1, lugar=lugar, piezas=piezas, sin_tablero=sin_tablero, aviso=aviso,
+    inventadas = formas_inventadas(D3)
+    try: bordes = revisar_bordes(carpeta, D3)
+    except Exception as e: bordes = []; aviso = (aviso + "; " if aviso else "") + f"no se han podido revisar los bordes de las fotos: {e}"
+    return dict(formato=1, lugar=lugar, piezas=piezas, sin_tablero=sin_tablero, aviso=aviso, formas_inventadas=inventadas, bordes=bordes,
                 resumen=dict(piezas=len(piezas), trazadas=sum(p["estado"] == "trazada" for p in piezas), por_trazar=sum(p["estado"] == "por trazar" for p in piezas),
                              detalles=sum(p["estado"] == "detalle por colocar" for p in piezas), sin_vista=sum(p["estado"] == "le falta una vista" for p in piezas),
                              comprobaciones=sum(len(p["comprobaciones"]) for p in piezas), no_cuadran=sum(not c["cuadra"] for p in piezas for c in p["comprobaciones"])))
@@ -224,6 +230,46 @@ def subir_detalle(carpeta, dir_fotos, restar=False):
     return hecho
 
 
+def formas_inventadas(D3):
+    """Las piezas que usan una forma que NO sale de ninguna foto: trazos marcados «construido» o con «SUPUESTO» en su nota (una media
+    elipse puesta a ojo, un triángulo supuesto). Una forma así nunca se dibuja encima de una foto (proceso/tres_vistas.superponer se la
+    salta), así que nada la compara con nada: aquí se dice, pieza a pieza, para que se lea de una foto que la vea."""
+    inventados = {n for n, t in (D3.get("trazos") or {}).items() if t.get("construido") or "SUPUESTO" in str(t.get("nota", ""))}
+    out = []
+    for p in D3.get("piezas", []):
+        usa = set(p.get("guias", [])) | set(p.get("recortes", [])) | {p.get("trazo")}
+        sec = p.get("seccion"); usa |= {sec} if isinstance(sec, str) else {x["trazo"] for x in sec or []}
+        for b in (p.get("bases") or ([p["base"]] if p.get("base") else [])):
+            if isinstance(b, dict): usa |= {v for k, v in b.items() if k != "z"}
+        n = sorted(x for x in usa & inventados if x)
+        if n: out.append(dict(pieza=p["id"], trazos=n, notas={x: D3["trazos"][x].get("nota", "") for x in n},
+                              que_hacer="leer ese borde de una foto que lo vea de frente o de perfil, o situar la cámara de una foto que lo vea y abatirlo sobre su plano"))
+    return out
+
+
+def revisar_bordes(carpeta, D3=None):
+    """Cada borde marcado en una foto que tiene cámara (bordes_fotos.json: un trazo de Pablo, uno del lector) contra las aristas del volumen
+    dibujado con ESA cámara: recto contra curvo, esquinas, separación. Así cada vez que se rehace la cadena se mira el volumen contra
+    todas las fotos que tienen bordes marcados, y no solo contra la que tocaba mirar."""
+    Cm = _lee(carpeta, "bordes_fotos.json"); D3 = D3 or _lee(carpeta, "tres_vistas.json")
+    if not Cm or not D3: return []
+    import numpy as np
+    from .tres_vistas import construir, malla
+    from . import comparar_foto as cf, camara as cm, bordes as bd
+    g = malla(construir(D3)["total"]); V, F = np.asarray(g.vertices), np.asarray(g.faces); out = []
+    for foto, c in Cm.items():
+        if not c.get("bordes"): continue
+        W, H = c["tamano"]
+        if c.get("P"): P = np.asarray(c["P"], float)
+        elif c.get("par"): P = cm.camara(cm.girar(c["par"], c["centro"], c.get("giro", 0.0)), W, H)
+        else: continue
+        res, _ = cf.comparar(V, F, P, W, H, {k: v["puntos"] for k, v in c["bordes"].items()}, buscar=c.get("buscar", 18))
+        for k, r in res.items():
+            out.append(dict(foto=foto, borde=k, de=c["bordes"][k].get("de"), camara=c.get("camara_dicha", ""), foto_dice=bd.describir(r["foto"]),
+                            volumen_dice=bd.describir(r["modelo"]) if r.get("modelo") else "sin arista al lado", diferencias=r["diferencias"]))
+    return out
+
+
 def frases(C):
     """La cadena en palabras, pieza a pieza."""
     r = C["resumen"]; out = [f"Planta de cubiertas del lugar: {C['lugar']['metodo']} ({C['lugar']['porque']}).",
@@ -237,6 +283,11 @@ def frases(C):
         for c in p["comprobaciones"]:
             out.append(f"    {c['que']}: tres vistas {c['tres_vistas']} m, tablero {c['tablero'][0]}–{c['tablero'][1]} m → {'cuadra' if c['cuadra'] else 'NO CUADRA'}")
         if p["siguiente"] and p["estado"] != "trazada": out.append(f"    lo siguiente: {p['siguiente']}")
+    for f in C.get("formas_inventadas", []):
+        out.append(f"Forma inventada en {f['pieza']}: " + ", ".join(f["trazos"]) + f" no sale de ninguna foto → {f['que_hacer']}.")
+    for b in C.get("bordes", []):
+        out.append(f"Borde «{b['borde']}» de {b['foto']}" + (f" (marcado por {b['de']})" if b.get("de") else "") + f": foto {b['foto_dice']}; volumen {b['volumen_dice']}. "
+                   + ("; ".join(b["diferencias"]) if b["diferencias"] else "Coinciden.") + (f" [{b['camara']}]" if b.get("camara") else ""))
     if C["sin_tablero"]: out.append("Piezas dibujadas que el tablero todavía no tiene: " + ", ".join(C["sin_tablero"]) + ".")
     if C.get("aviso"): out.append("Aviso: " + C["aviso"])
     return out

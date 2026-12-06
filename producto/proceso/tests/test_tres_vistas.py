@@ -149,3 +149,17 @@ def test_ordenes_simples(tmp_path):
     I = np.full((300, 400, 3), 200, np.uint8); cv2.rectangle(I, (120, 80), (280, 260), (40, 40, 40), -1); cv2.imwrite(str(tmp_path / "f.png"), I)
     C = np.array(tv.proponer_contorno(str(tmp_path / "f.png"), (100, 60, 300, 280)))
     assert abs(C[:, 0].min() - 120) <= 3 and abs(C[:, 0].max() - 280) <= 3 and abs(C[:, 1].min() - 80) <= 3 and abs(C[:, 1].max() - 260) <= 3
+
+
+def test_el_suelo_de_una_foto_por_dos_circunferencias():
+    # una foto aérea inventada de una plataforma con dos anillos (23,46 y 21 m): sin saber la cámara, salen los metros del suelo
+    from proceso.abatir import plano_por_circulos, a_plano
+    t = np.linspace(0, 2 * math.pi, 36, endpoint=False); ojo, mira = [-50.0, -40.0, 35.0], [0.0, 0.0, 0.0]
+    anillo = lambda r: foto_de(np.c_[r * np.cos(t), r * np.sin(t), np.zeros_like(t)], ojo, mira, 900.0, (1200, 800))
+    ruido = np.random.default_rng(1).normal(0, 0.5, (36, 2))
+    H, err = plano_por_circulos([anillo(23.46) + ruido, anillo(21.0)], [23.46, 21.0]); assert err < 0.15
+    P = foto_de(np.array([[5.0, 3.0, 0], [-8.0, 10.0, 0]]), ojo, mira, 900.0, (1200, 800)); Q = a_plano(H, P)
+    assert np.linalg.norm(Q[0] - Q[1]) == pytest.approx(math.dist([5, 3], [-8, 10]), abs=0.25)          # una distancia en el suelo, en metros
+    v = dict(tipo="planta", suelo=dict(circulos=[dict(puntos=anillo(23.46).tolist(), radio=23.46), dict(puntos=anillo(21.0).tolist(), radio=21.0)], vale=[100.0, 50.0]))
+    assert np.linalg.norm(tv.a_metros(v, P) - [100, 50], axis=1) == pytest.approx([math.hypot(5, 3), math.hypot(8, 10)], abs=0.15)
+    assert np.allclose(tv.a_pixeles(v, tv.a_metros(v, P)), P, atol=0.05)

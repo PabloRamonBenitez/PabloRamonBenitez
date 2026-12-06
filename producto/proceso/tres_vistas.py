@@ -35,7 +35,8 @@ Un trazo "simetrico" es media figura: se completa con su reflejo respecto del ej
 
 Más maneras de hacer una pieza: "extrusion" ({"trazo", "desde", "hasta"}: un contorno llevado entre dos medidas) y "hueco" (igual,
 pero se quita: un portón, una ventana). Una vista con "plano" ({"esquinas", "ancho", "alto"?}) está ABATIDA: un rectángulo del edificio
-visto en perspectiva se lleva a verdadera magnitud, y lo que haya en ese plano se mide en metros. Varias plantas sobre la misma imagen de
+visto en perspectiva se lleva a verdadera magnitud, y lo que haya en ese plano se mide en metros. Una vista con "suelo" mide el suelo de
+una foto en perspectiva por dos circunferencias concéntricas de radio conocido (los anillos de una plataforma): sin saber la cámara. Varias plantas sobre la misma imagen de
 arriba, cada una con su frente, sitúan varias piezas en el mismo lugar; {"copia_de", "marco", "espejo"} repite una pieza igual.
 
 volumen: escribe SALIDA/lamina.png (planta, alzados y sección, acotados, y el volumen), un .stl por pieza, total.stl y medidas.json; con
@@ -82,7 +83,20 @@ def abatimiento(v):
     M, _ = abatir(E, [[u0, v0], [u0 + W, v0], [u0 + W, v0 + H], [u0, v0 + H]]); return M, H, de
 
 
+def suelo_por_circulos(v):
+    """Una foto (o un fotograma de vídeo) que ve el suelo en perspectiva: dos circunferencias concéntricas del suelo de radio conocido
+    (los anillos de una plataforma, el borde de una plaza; los radios salen de la planta) dan los metros sobre el suelo sin saber nada
+    de la cámara (proceso/abatir.py: plano_por_circulos). "suelo": {"circulos": [{"puntos", "radio"}, {"puntos", "radio"}],
+    "eje": [p, q] (opcional), "vale": [u, v] (dónde cae el centro común en los ejes de la planta)}. Devuelve la matriz foto → metros."""
+    from proceso.abatir import plano_por_circulos
+    s = v["suelo"]; H, _ = plano_por_circulos([c["puntos"] for c in s["circulos"]], [c["radio"] for c in s["circulos"]], s.get("eje"))
+    u0, v0 = s.get("vale", [0.0, 0.0]); return np.array([[1, 0, u0], [0, 1, v0], [0, 0, 1.0]]) @ H
+
+
 def a_metros(v, puntos, tipo="frontal"):
+    if v.get("suelo"):
+        from proceso.abatir import a_plano
+        return a_plano(suelo_por_circulos(v), np.asarray(puntos, float).reshape(-1, 2))
     if v.get("plano"):
         from proceso.abatir import a_plano
         return a_plano(abatimiento(v)[0], np.asarray(puntos, float).reshape(-1, 2))
@@ -90,6 +104,9 @@ def a_metros(v, puntos, tipo="frontal"):
 
 
 def a_pixeles(v, uv, tipo="frontal"):
+    if v.get("suelo"):
+        from proceso.abatir import a_plano
+        return a_plano(np.linalg.inv(suelo_por_circulos(v)), np.asarray(uv, float).reshape(-1, 2))
     if v.get("plano"):
         from proceso.abatir import a_plano
         return a_plano(np.linalg.inv(abatimiento(v)[0]), np.asarray(uv, float).reshape(-1, 2))

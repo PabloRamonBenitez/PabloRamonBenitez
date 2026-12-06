@@ -414,3 +414,40 @@ def medir_caja_con_lineas(gris, frente_px, lado_px, ancho_m, margen_ancho_m=0.0,
     return dict(alto=dict(valor=H0, min=q(0, 2.5), max=q(0, 97.5)), fondo=dict(valor=D0, min=q(1, 2.5), max=q(1, 97.5)), fondo_por_alto=dict(valor=D0 / H0, min=float(np.percentile(R, 2.5)), max=float(np.percentile(R, 97.5))),
                 focal_px=f0, tipo="dos puntos de fuga (verticales paralelas)" if dos else "tres puntos de fuga",
                 eje_de_camara_px=[round(float(p0[0]), 1), round(float(p0[1]), 1)], fugas_px=[np.round(a1, 1).tolist(), np.round(a2, 1).tolist()], lineas=[len(s1), len(s2)], validas=len(S))
+
+
+# ---------- el suelo por sus circunferencias: un círculo de radio conocido da los metros en cualquier foto ----------
+def conica(puntos_px):
+    """La cónica (matriz 3×3 simétrica) que pasa por cinco o más puntos de una elipse de la foto, por mínimos cuadrados."""
+    P = np.asarray(puntos_px, float)
+    if len(P) < 5: raise ValueError("hacen falta al menos cinco puntos del borde para fijar la elipse")
+    s = np.abs(P).max(); x, y = P[:, 0] / s, P[:, 1] / s
+    A = np.c_[x * x, x * y, y * y, x, y, np.ones_like(x)]; _, _, vt = np.linalg.svd(A); a, b, c, d, e, f = vt[-1]
+    C = np.array([[a, b / 2, d / 2], [b / 2, c, e / 2], [d / 2, e / 2, f]]); N = np.diag([1 / s, 1 / s, 1.0])
+    return N.T @ C @ N
+
+
+def plano_por_circulos(bordes_px, radios_m, eje_px=None):
+    """La correspondencia foto → suelo en metros a partir de dos circunferencias CONCÉNTRICAS del suelo (los anillos de una plataforma,
+    los bordes de una plaza), de radios conocidos, vistas como elipses. No hace falta saber nada de la cámara.
+    El centro común de las dos circunferencias es el punto de la foto que tiene la misma polar respecto de las dos elipses; esa polar es
+    la recta del horizonte del suelo. Con ella se quita la perspectiva; lo que queda es una elipse, que se vuelve círculo; el radio
+    conocido da la escala. eje_px: dos puntos de la foto, en el suelo, que dan la dirección del primer eje (si no, una cualquiera).
+    Devuelve (matriz foto → metros con el origen en el centro común, error en metros del ajuste del segundo radio)."""
+    C1, C2 = conica(bordes_px[0]), conica(bordes_px[1]); r1, r2 = float(radios_m[0]), float(radios_m[1])
+    w, V = np.linalg.eig(np.linalg.solve(C2, C1)); w, V = np.real(w), np.real(V)
+    k = int(np.argmax([min(abs(w[i] - w[j]) for j in range(3) if j != i) for i in range(3)]))      # el autovalor distinto: el centro común
+    c = V[:, k]; l = C1 @ c; l = l / np.linalg.norm(l[:2])                                          # su polar: el horizonte del suelo
+    Ha = np.array([[1, 0, 0], [0, 1, 0], l / l[2] if abs(l[2]) > 1e-12 else l])                    # lleva el horizonte al infinito
+    def lleva(H, C): Hi = np.linalg.inv(H); return Hi.T @ C @ Hi
+    A1 = lleva(Ha, C1); A1 = A1 / A1[2, 2]
+    cc = np.linalg.solve(A1[:2, :2], -A1[:2, 2])                                                    # centro de la elipse ya sin perspectiva
+    T = np.array([[1, 0, -cc[0]], [0, 1, -cc[1]], [0, 0, 1]]); A1 = lleva(T @ Ha, C1); A1 = A1 / A1[2, 2]
+    M = -A1[:2, :2]                                                                                 # x' M x = 1 en el borde
+    if np.linalg.eigvalsh(M).min() <= 0: M = -M
+    ev, R = np.linalg.eigh(M); S = R @ np.diag(np.sqrt(np.abs(ev))) @ R.T * r1                     # la elipse pasa a círculo de radio r1
+    H = np.eye(3); H[:2, :2] = S; H = H @ T @ Ha
+    if eje_px is not None:
+        a, b = a_plano(H, eje_px); g = math.atan2(b[1] - a[1], b[0] - a[0]); G = np.array([[math.cos(-g), -math.sin(-g), 0], [math.sin(-g), math.cos(-g), 0], [0, 0, 1]]); H = G @ H
+    r2_visto = float(np.median(np.linalg.norm(a_plano(H, bordes_px[1]), axis=1)))
+    return H, abs(r2_visto - r2)

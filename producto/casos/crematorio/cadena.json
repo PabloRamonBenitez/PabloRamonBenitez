@@ -8,9 +8,9 @@
  "piezas": [
   {
    "id": "plataforma",
-   "nivel_de_detalle": 1,
-   "nivel_dicho": "volumen fundamental",
-   "siguiente_nivel": "volúmenes secundarios",
+   "nivel_de_detalle": 3,
+   "nivel_dicho": "huecos y salientes",
+   "siguiente_nivel": "ventanas y puertas",
    "forma": "cilindro",
    "dentro_de": null,
    "cara": null,
@@ -311,7 +311,7 @@
    "comprobaciones": [
     {
      "que": "ancho",
-     "tres_vistas": 24.48,
+     "tres_vistas": 24.43,
      "tablero": [
       20.75,
       22.1

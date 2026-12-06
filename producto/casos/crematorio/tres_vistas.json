@@ -1,6 +1,6 @@
 {
  "nombre": "Las dos salas y la plataforma",
- "nota": "La otra sala es una copia de la primera girada sobre su eje (las fotos dicen que son iguales; su sitio sale de la captura). Las aletas salen de dos vistas (desde arriba y casi a lo largo); falta su vista de lado y su capilla pequeña. La plataforma, con un grosor supuesto de 0,3 m. Faltan los vidrios, los nervios y la plaza.",
+ "nota": "La otra sala es una copia de la primera girada sobre su eje (las fotos dicen que son iguales; su sitio sale de la captura). Las aletas salen de dos vistas (desde arriba y casi a lo largo); falta su vista de lado y su capilla pequeña. La plataforma, con la grada de seis escalones que baja hacia el centro (radios leídos en la captura; el alto de cada escalón, 0,16 m, supuesto). Faltan los vidrios, los nervios y la plaza.",
  "vistas": {
   "planta": {
    "tipo": "planta",
@@ -1087,6 +1087,714 @@
    ],
    "nota": "las dos aletas vistas casi a lo largo de la pieza, desde el sur (foto 0c6c71222ef914)"
   },
+  "grada_1": {
+   "vista": "planta",
+   "puntos": [
+    [
+     649.1,
+     635.5
+    ],
+    [
+     1073.1,
+     481.2
+    ],
+    [
+     1085.0,
+     518.7
+    ],
+    [
+     1093.5,
+     557.1
+    ],
+    [
+     1098.6,
+     596.2
+    ],
+    [
+     1100.4,
+     635.5
+    ],
+    [
+     1098.6,
+     674.8
+    ],
+    [
+     1093.5,
+     713.9
+    ],
+    [
+     1085.0,
+     752.3
+    ],
+    [
+     1073.1,
+     789.8
+    ],
+    [
+     1058.1,
+     826.2
+    ],
+    [
+     1039.9,
+     861.1
+    ],
+    [
+     1018.7,
+     894.3
+    ],
+    [
+     994.8,
+     925.6
+    ],
+    [
+     968.2,
+     954.6
+    ],
+    [
+     939.2,
+     981.2
+    ],
+    [
+     907.9,
+     1005.1
+    ],
+    [
+     874.7,
+     1026.3
+    ],
+    [
+     839.8,
+     1044.5
+    ],
+    [
+     803.4,
+     1059.5
+    ],
+    [
+     765.9,
+     1071.4
+    ],
+    [
+     727.5,
+     1079.9
+    ],
+    [
+     688.4,
+     1085.0
+    ],
+    [
+     649.1,
+     1086.8
+    ],
+    [
+     609.8,
+     1085.0
+    ],
+    [
+     570.7,
+     1079.9
+    ],
+    [
+     532.3,
+     1071.4
+    ],
+    [
+     494.8,
+     1059.5
+    ]
+   ],
+   "nota": "escalón 1 de la grada que baja hacia el centro: anillo de 21.0 m de radio, leído en la captura de arriba (borde oscuro del escalón, en rayos desde el centro de la plataforma entre -20° y 110°)"
+  },
+  "grada_2": {
+   "vista": "planta",
+   "puntos": [
+    [
+     649.1,
+     635.5
+    ],
+    [
+     1038.8,
+     493.7
+    ],
+    [
+     1049.7,
+     528.2
+    ],
+    [
+     1057.5,
+     563.5
+    ],
+    [
+     1062.2,
+     599.4
+    ],
+    [
+     1063.8,
+     635.5
+    ],
+    [
+     1062.2,
+     671.6
+    ],
+    [
+     1057.5,
+     707.5
+    ],
+    [
+     1049.7,
+     742.8
+    ],
+    [
+     1038.8,
+     777.3
+    ],
+    [
+     1025.0,
+     810.8
+    ],
+    [
+     1008.3,
+     842.9
+    ],
+    [
+     988.8,
+     873.4
+    ],
+    [
+     966.8,
+     902.1
+    ],
+    [
+     942.4,
+     928.8
+    ],
+    [
+     915.7,
+     953.2
+    ],
+    [
+     887.0,
+     975.2
+    ],
+    [
+     856.5,
+     994.7
+    ],
+    [
+     824.4,
+     1011.4
+    ],
+    [
+     790.9,
+     1025.2
+    ],
+    [
+     756.4,
+     1036.1
+    ],
+    [
+     721.1,
+     1043.9
+    ],
+    [
+     685.2,
+     1048.6
+    ],
+    [
+     649.1,
+     1050.2
+    ],
+    [
+     613.0,
+     1048.6
+    ],
+    [
+     577.1,
+     1043.9
+    ],
+    [
+     541.8,
+     1036.1
+    ],
+    [
+     507.3,
+     1025.2
+    ]
+   ],
+   "nota": "escalón 2 de la grada que baja hacia el centro: anillo de 19.3 m de radio, leído en la captura de arriba (borde oscuro del escalón, en rayos desde el centro de la plataforma entre -20° y 110°)"
+  },
+  "grada_3": {
+   "vista": "planta",
+   "puntos": [
+    [
+     649.1,
+     635.5
+    ],
+    [
+     1002.5,
+     506.9
+    ],
+    [
+     1012.3,
+     538.2
+    ],
+    [
+     1019.4,
+     570.2
+    ],
+    [
+     1023.7,
+     602.7
+    ],
+    [
+     1025.1,
+     635.5
+    ],
+    [
+     1023.7,
+     668.3
+    ],
+    [
+     1019.4,
+     700.8
+    ],
+    [
+     1012.3,
+     732.8
+    ],
+    [
+     1002.5,
+     764.1
+    ],
+    [
+     989.9,
+     794.4
+    ],
+    [
+     974.8,
+     823.5
+    ],
+    [
+     957.1,
+     851.2
+    ],
+    [
+     937.2,
+     877.2
+    ],
+    [
+     915.0,
+     901.4
+    ],
+    [
+     890.8,
+     923.6
+    ],
+    [
+     864.8,
+     943.5
+    ],
+    [
+     837.1,
+     961.2
+    ],
+    [
+     808.0,
+     976.3
+    ],
+    [
+     777.7,
+     988.9
+    ],
+    [
+     746.4,
+     998.7
+    ],
+    [
+     714.4,
+     1005.8
+    ],
+    [
+     681.9,
+     1010.1
+    ],
+    [
+     649.1,
+     1011.5
+    ],
+    [
+     616.3,
+     1010.1
+    ],
+    [
+     583.8,
+     1005.8
+    ],
+    [
+     551.8,
+     998.7
+    ],
+    [
+     520.5,
+     988.9
+    ]
+   ],
+   "nota": "escalón 3 de la grada que baja hacia el centro: anillo de 17.5 m de radio, leído en la captura de arriba (borde oscuro del escalón, en rayos desde el centro de la plataforma entre -20° y 110°)"
+  },
+  "grada_4": {
+   "vista": "planta",
+   "puntos": [
+    [
+     649.1,
+     635.5
+    ],
+    [
+     970.2,
+     518.6
+    ],
+    [
+     979.1,
+     547.1
+    ],
+    [
+     985.6,
+     576.2
+    ],
+    [
+     989.5,
+     605.7
+    ],
+    [
+     990.8,
+     635.5
+    ],
+    [
+     989.5,
+     665.3
+    ],
+    [
+     985.6,
+     694.8
+    ],
+    [
+     979.1,
+     723.9
+    ],
+    [
+     970.2,
+     752.4
+    ],
+    [
+     958.8,
+     779.9
+    ],
+    [
+     945.0,
+     806.3
+    ],
+    [
+     929.0,
+     831.5
+    ],
+    [
+     910.8,
+     855.1
+    ],
+    [
+     890.7,
+     877.1
+    ],
+    [
+     868.7,
+     897.2
+    ],
+    [
+     845.1,
+     915.4
+    ],
+    [
+     819.9,
+     931.4
+    ],
+    [
+     793.5,
+     945.2
+    ],
+    [
+     766.0,
+     956.6
+    ],
+    [
+     737.5,
+     965.5
+    ],
+    [
+     708.4,
+     972.0
+    ],
+    [
+     678.9,
+     975.9
+    ],
+    [
+     649.1,
+     977.2
+    ],
+    [
+     619.3,
+     975.9
+    ],
+    [
+     589.8,
+     972.0
+    ],
+    [
+     560.7,
+     965.5
+    ],
+    [
+     532.2,
+     956.6
+    ]
+   ],
+   "nota": "escalón 4 de la grada que baja hacia el centro: anillo de 15.9 m de radio, leído en la captura de arriba (borde oscuro del escalón, en rayos desde el centro de la plataforma entre -20° y 110°)"
+  },
+  "grada_5": {
+   "vista": "planta",
+   "puntos": [
+    [
+     649.1,
+     635.5
+    ],
+    [
+     933.8,
+     531.9
+    ],
+    [
+     941.8,
+     557.1
+    ],
+    [
+     947.5,
+     582.9
+    ],
+    [
+     950.9,
+     609.1
+    ],
+    [
+     952.1,
+     635.5
+    ],
+    [
+     950.9,
+     661.9
+    ],
+    [
+     947.5,
+     688.1
+    ],
+    [
+     941.8,
+     713.9
+    ],
+    [
+     933.8,
+     739.1
+    ],
+    [
+     923.7,
+     763.5
+    ],
+    [
+     911.5,
+     787.0
+    ],
+    [
+     897.3,
+     809.3
+    ],
+    [
+     881.2,
+     830.3
+    ],
+    [
+     863.3,
+     849.7
+    ],
+    [
+     843.9,
+     867.6
+    ],
+    [
+     822.9,
+     883.7
+    ],
+    [
+     800.6,
+     897.9
+    ],
+    [
+     777.1,
+     910.1
+    ],
+    [
+     752.7,
+     920.2
+    ],
+    [
+     727.5,
+     928.2
+    ],
+    [
+     701.7,
+     933.9
+    ],
+    [
+     675.5,
+     937.3
+    ],
+    [
+     649.1,
+     938.5
+    ],
+    [
+     622.7,
+     937.3
+    ],
+    [
+     596.5,
+     933.9
+    ],
+    [
+     570.7,
+     928.2
+    ],
+    [
+     545.5,
+     920.2
+    ]
+   ],
+   "nota": "escalón 5 de la grada que baja hacia el centro: anillo de 14.1 m de radio, leído en la captura de arriba (borde oscuro del escalón, en rayos desde el centro de la plataforma entre -20° y 110°)"
+  },
+  "grada_6": {
+   "vista": "planta",
+   "puntos": [
+    [
+     649.1,
+     635.5
+    ],
+    [
+     893.4,
+     546.6
+    ],
+    [
+     900.2,
+     568.2
+    ],
+    [
+     905.2,
+     590.4
+    ],
+    [
+     908.1,
+     612.8
+    ],
+    [
+     909.1,
+     635.5
+    ],
+    [
+     908.1,
+     658.2
+    ],
+    [
+     905.2,
+     680.6
+    ],
+    [
+     900.2,
+     702.8
+    ],
+    [
+     893.4,
+     724.4
+    ],
+    [
+     884.7,
+     745.4
+    ],
+    [
+     874.3,
+     765.5
+    ],
+    [
+     862.1,
+     784.6
+    ],
+    [
+     848.3,
+     802.6
+    ],
+    [
+     833.0,
+     819.4
+    ],
+    [
+     816.2,
+     834.7
+    ],
+    [
+     798.2,
+     848.5
+    ],
+    [
+     779.1,
+     860.7
+    ],
+    [
+     759.0,
+     871.1
+    ],
+    [
+     738.0,
+     879.8
+    ],
+    [
+     716.4,
+     886.6
+    ],
+    [
+     694.2,
+     891.6
+    ],
+    [
+     671.8,
+     894.5
+    ],
+    [
+     649.1,
+     895.5
+    ],
+    [
+     626.4,
+     894.5
+    ],
+    [
+     604.0,
+     891.6
+    ],
+    [
+     581.8,
+     886.6
+    ],
+    [
+     560.2,
+     879.8
+    ]
+   ],
+   "nota": "escalón 6 de la grada que baja hacia el centro: anillo de 12.1 m de radio, leído en la captura de arriba (borde oscuro del escalón, en rayos desde el centro de la plataforma entre -20° y 110°)"
+  },
   "frente": {
    "vista": "planta",
    "puntos": [
@@ -1944,12 +2652,84 @@
    "nombre": "Plataforma",
    "modo": "extrusion",
    "trazo": "plataforma",
-   "desde": -0.3,
+   "desde": -1.3,
    "hasta": 0.0,
    "marco": "planta"
+  },
+  {
+   "id": "grada_1",
+   "tablero_hueco": "plataforma",
+   "nombre": "Escalón 1",
+   "modo": "hueco",
+   "trazo": "grada_1",
+   "desde": -0.16,
+   "hasta": 0.5,
+   "marco": "planta",
+   "alto_supuesto": true
+  },
+  {
+   "id": "grada_2",
+   "tablero_hueco": "plataforma",
+   "nombre": "Escalón 2",
+   "modo": "hueco",
+   "trazo": "grada_2",
+   "desde": -0.32,
+   "hasta": 0.5,
+   "marco": "planta",
+   "alto_supuesto": true
+  },
+  {
+   "id": "grada_3",
+   "tablero_hueco": "plataforma",
+   "nombre": "Escalón 3",
+   "modo": "hueco",
+   "trazo": "grada_3",
+   "desde": -0.48,
+   "hasta": 0.5,
+   "marco": "planta",
+   "alto_supuesto": true
+  },
+  {
+   "id": "grada_4",
+   "tablero_hueco": "plataforma",
+   "nombre": "Escalón 4",
+   "modo": "hueco",
+   "trazo": "grada_4",
+   "desde": -0.64,
+   "hasta": 0.5,
+   "marco": "planta",
+   "alto_supuesto": true
+  },
+  {
+   "id": "grada_5",
+   "tablero_hueco": "plataforma",
+   "nombre": "Escalón 5",
+   "modo": "hueco",
+   "trazo": "grada_5",
+   "desde": -0.8,
+   "hasta": 0.5,
+   "marco": "planta",
+   "alto_supuesto": true
+  },
+  {
+   "id": "grada_6",
+   "tablero_hueco": "plataforma",
+   "nombre": "Escalón 6",
+   "modo": "hueco",
+   "trazo": "grada_6",
+   "desde": -0.96,
+   "hasta": 0.5,
+   "marco": "planta",
+   "alto_supuesto": true
   }
  ],
  "lineas": [
+  "grada_1",
+  "grada_2",
+  "grada_3",
+  "grada_4",
+  "grada_5",
+  "grada_6",
   "otra_vela",
   "otra_cubierta",
   "boca",

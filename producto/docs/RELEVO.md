@@ -40,6 +40,8 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 
 ## 2b. La visión de conjunto (auditoría del 06/12)
 
+**Regla de Pablo (06/12): donde hay metros de Google Earth, la escala sale de ahí.** Personas, coches y furgonetas solo se usan cuando no hay ninguna medida en metros; no se usan para «comprobar» lo que ya tiene cota.
+
 `docs/AUDITORIA_5_2026-12-06.md`. Lo esencial: **el producto son dibujos de arquitecto (planta de cubiertas, alzado frontal, alzado
 lateral) y el volumen que sale de ellos**; el tablero es la contabilidad que va debajo. El método de Pablo: «con un alzado lateral, un
 alzado frontal y una planta de cubiertas, yo no necesito más como arquitecto para sacar un volumen», por piezas y de lo grande a lo

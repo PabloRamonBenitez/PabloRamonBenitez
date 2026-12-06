@@ -163,3 +163,23 @@ def test_el_suelo_de_una_foto_por_dos_circunferencias():
     v = dict(tipo="planta", suelo=dict(circulos=[dict(puntos=anillo(23.46).tolist(), radio=23.46), dict(puntos=anillo(21.0).tolist(), radio=21.0)], vale=[100.0, 50.0]))
     assert np.linalg.norm(tv.a_metros(v, P) - [100, 50], axis=1) == pytest.approx([math.hypot(5, 3), math.hypot(8, 10)], abs=0.15)
     assert np.allclose(tv.a_pixeles(v, tv.a_metros(v, P)), P, atol=0.05)
+
+
+def test_cono_da_aristas_rectas_y_su_base_sale_de_dos_vistas():
+    """Una concha: base = un arco en un plano inclinado (frontal + lateral de canto), vértice detrás. Lo que va del vértice al arco son
+    rectas: cualquier punto de la recta del vértice a un punto del arco está EN la superficie (un cubito centrado ahí queda medio dentro)."""
+    import math
+    from proceso import tres_vistas as tv
+    t = [i / 24 * math.pi for i in range(25)]
+    arco = [[6 * math.cos(a), 9 * math.sin(a)] for a in t]                                  # medio arco de 12 × 9 m, frontal
+    doc = {"vistas": {"frontal": {"tipo": "frontal", "en_metros": True}, "lateral": {"tipo": "lateral", "en_metros": True}},
+           "trazos": {"arco": {"vista": "frontal", "puntos": arco}, "plano": {"vista": "lateral", "puntos": [[2.0, 0.0], [4.0, 9.0]]}},
+           "piezas": [{"id": "vela", "modo": "cono", "vertice": [0.0, 14.0, 3.0], "base": {"frontal": "arco", "lateral": "plano"}}]}
+    B = tv.arista(doc, {"frontal": "arco", "lateral": "plano"})
+    assert abs(B[0, 1] - 2.0) < 1e-6 and abs(B[12, 1] - 4.0) < 1e-6                          # el arco está en el plano inclinado
+    m = tv.construir(doc)["piezas"]["vela"]; A = np.array([0.0, 14.0, 3.0])
+    import manifold3d as m3
+    for k in (3, 12, 20):                                                                   # puntos a lo largo de rectas vértice → arco
+        for r in (0.25, 0.5, 0.75):
+            p = A + r * (B[k] - A); cubo = m3.Manifold.cube([0.05, 0.05, 0.05], True).translate(p)
+            assert 0.3 * cubo.volume() < (cubo ^ m).volume() < 0.7 * cubo.volume()

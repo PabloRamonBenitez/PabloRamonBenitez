@@ -34,7 +34,10 @@ Formato (tres_vistas.json):
 Un trazo "simetrico" es media figura: se completa con su reflejo respecto del eje (primera coordenada igual a 0).
 
 Más maneras de hacer una pieza: "extrusion" ({"trazo", "desde", "hasta"}: un contorno llevado entre dos medidas) y "hueco" (igual,
-pero se quita: un portón, una ventana). Una vista con "plano" ({"esquinas", "ancho", "alto"?}) está ABATIDA: un rectángulo del edificio
+pero se quita: un portón, una ventana). "cono" ({"vertice", "base" o "bases"}): del vértice a cada base, todo rectas; cada base es un
+contorno cerrado en el espacio sacado de DOS vistas que comparten un eje ({"frontal": trazo, "lateral": trazo}: la forma en una y el
+plano en el que está, visto de canto, en la otra), o un contorno de la planta a una altura ({"planta": trazo, "z": 0}). Es la pieza para una concha con un borde curvo y otro recto: un barrido entre dos
+secciones distintas dobla las rectas (pasa poco a poco de una forma a otra) y en una foto la arista recta sale curva. Una vista con "plano" ({"esquinas", "ancho", "alto"?}) está ABATIDA: un rectángulo del edificio
 visto en perspectiva se lleva a verdadera magnitud, y lo que haya en ese plano se mide en metros. Una vista con "suelo" mide el suelo de
 una foto en perspectiva por dos circunferencias concéntricas de radio conocido (los anillos de una plataforma): sin saber la cámara. Varias plantas sobre la misma imagen de
 arriba, cada una con su frente, sitúan varias piezas en el mismo lugar; {"copia_de", "marco", "espejo"} repite una pieza igual.
@@ -143,6 +146,49 @@ def _solido(V, F):
     return m
 
 
+def arista(doc, vistas):
+    """Una ARISTA en el espacio sacada de dos vistas que comparten un eje (geometría descriptiva): {"frontal": trazo, "lateral": trazo}
+    → puntos (N, 3) en metros. El primer trazo da la forma; del segundo se toma, a la misma medida del eje común, la coordenada que le
+    falta al primero (el segundo tiene que ir siempre hacia el mismo lado en el eje común: una recta, un plano visto de canto)."""
+    (ta, na), (tb, nb) = list(vistas.items())[:2]; A, tipo_a = trazo(doc, na); B, tipo_b = trazo(doc, nb)
+    ea, eb = EJES[tipo_a], EJES[tipo_b]; comun = set(ea) & set(eb)
+    if tipo_a == tipo_b or len(comun) != 1: raise ValueError(f"una arista necesita dos vistas distintas que compartan un eje («{na}», «{nb}»)")
+    s = comun.pop(); m = next(e for e in eb if e != s)
+    bs, bm = B[:, eb.index(s)], B[:, eb.index(m)]; o = np.argsort(bs)
+    X = np.zeros((len(A), 3)); X[:, ea[0]], X[:, ea[1]] = A[:, 0], A[:, 1]; X[:, m] = np.interp(A[:, ea.index(s)], bs[o], bm[o]); return X
+
+
+def _punto(doc, v):
+    """Un punto en metros: [X, Y, Z], o {"vistas": {vista: trazo, otra: trazo}, "indice": i} (el punto i de la arista de esas dos vistas)."""
+    if isinstance(v, dict): return arista(doc, v["vistas"])[int(v.get("indice", -1))]
+    return np.asarray(v, float)
+
+
+def _base(doc, b):
+    """La base de un cono: {vista: trazo, otra: trazo} (dos vistas), {"planta": trazo, "z": metros} (un contorno del suelo o de una
+    altura fija) o una lista de puntos [X, Y, Z]."""
+    if isinstance(b, dict) and "z" in b:
+        U, t = trazo(doc, b["planta"])
+        if t != "planta": raise ValueError(f"«{b['planta']}»: una base a una altura fija se dibuja en la planta")
+        return np.c_[U, np.full(len(U), float(b["z"]))]
+    return arista(doc, b) if isinstance(b, dict) else np.asarray(b, float)
+
+
+def cono(vertice, base):
+    """El sólido entre un VÉRTICE y un contorno cerrado y plano (la base): todo lo que va del vértice al contorno son rectas, así que sus
+    aristas y su silueta, se mire desde donde se mire, son rectas que pasan por el vértice (y el propio contorno)."""
+    A = np.asarray(vertice, float); B = np.asarray(base, float)
+    if np.allclose(B[0], B[-1]): B = B[:-1]
+    c = B.mean(0); n = np.linalg.svd(B - c)[2][-1]
+    if n @ (c - A) < 0: n = -n                                               # la normal de la base, hacia fuera (lejos del vértice)
+    u = np.cross(n, [0, 0, 1.0] if abs(n[2]) < 0.9 else [1.0, 0, 0]); u /= np.linalg.norm(u); v = np.cross(n, u)
+    Q = np.c_[(B - c) @ u, (B - c) @ v]
+    if 0.5 * np.sum(Q[:, 0] * np.roll(Q[:, 1], -1) - np.roll(Q[:, 0], -1) * Q[:, 1]) < 0: B, Q = B[::-1], Q[::-1]
+    import manifold3d as m3
+    T = np.asarray(m3.triangulate([Q]), np.int64); n_ = len(B); i = np.arange(n_)
+    F = np.vstack([T, np.c_[np.full(n_, n_), (i + 1) % n_, i]]); return _solido(np.vstack([B, A]), F)
+
+
 def prisma(tipo, P, a=-LEJOS, b=LEJOS):
     """El contorno de una vista llevado de a a b a lo largo de la dirección desde la que se mira."""
     import manifold3d as m3
@@ -223,6 +269,9 @@ def solido_de_pieza(doc, pieza):
         m = barrido(S, guias[0], guias[1], eje, pieza.get("pasos", 64))
     elif modo in ("extrusion", "hueco"):
         U, t = trazo(doc, pieza["trazo"]); m = prisma(t, U, float(pieza["desde"]), float(pieza["hasta"]))
+    elif modo == "cono":
+        A = _punto(doc, pieza["vertice"]); bases = pieza.get("bases") or [pieza["base"]]
+        m = m3.Manifold.batch_boolean([cono(A, _base(doc, b)) for b in bases], m3.OpType.Add)
     elif modo == "interseccion":
         if len({t for _, t in (trazo(doc, r) for r in pieza.get("recortes", []))}) < 2: raise ValueError(f"{pieza['id']}: la intersección necesita contornos de dos vistas distintas, por lo menos")
         m, cortes = cortes[0], cortes[1:]

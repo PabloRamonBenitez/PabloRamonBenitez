@@ -142,6 +142,13 @@ Aquí, el detalle técnico de los puntos que dependen del vídeo:
 - **Preparar mal el material.** Recortar de más, una cámara por fotograma, mezclar planos. El material manda más que el algoritmo.
 - **Dar por cerrado lo que no lo estaba.** La primera auditoría bajó los datos cerrados del primer edificio de 19 a 10.
 - **Las auditorías independientes encuentran lo que el autor no ve.** Las dos lo hicieron. Encargar una tras cada bloque grande.
+- **Mirar dos imágenes una al lado de la otra y decir «se parecen».** No se ve que un borde es recto y el otro curvo. Hay que poner el
+  volumen en la cámara de la foto y leer los bordes uno a uno (proceso/bordes.py, proceso/comparar_foto.py). Una recta en el espacio
+  sale recta en cualquier foto: si en el volumen sale curva, el volumen está mal (AUDITORIA_5 §10).
+- **Inventar una forma y no decirlo en cada vuelta.** Un trazo «construido» no se dibuja sobre su foto y nada lo comprueba; la cadena
+  ahora lo dice pieza a pieza. Un barrido entre dos secciones distintas dobla las rectas: para una concha con un borde recto, `cono`.
+- **Retirar herramientas sin probar si hacían falta.** La cámara por circunferencia y la comparación de tramos con los bordes se
+  retiraron el 06/12 y eran justo lo que faltaba; la cámara está recuperada en proceso/camara.py.
 
 ## 8. Lo que Pablo tiene pendiente de decidir o aportar
 

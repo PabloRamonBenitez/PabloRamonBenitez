@@ -342,6 +342,20 @@ El roadmap v2 llegaba hasta «un segundo edificio». Lo que Pablo pidió despué
 
 **La siguiente jugada**, de barata a cara: usar lo ya leído → leer una fuente que se tiene → el buscador trae la foto que falta → pedírsela a Pablo, **dibujada**, solo si lo demás no da nada.
 
+
+### 2g. Madrugada del 7 de diciembre: ver bordes (recto o curvo) y comparar en la misma cámara
+
+Pablo marcó en un fotograma del dron un borde curvo (azul) y uno recto (rojo) de la vela; en el volumen el recto salía curvo. Diagnóstico
+completo en AUDITORIA_5 §10: fallaban tres partes distintas (construir, mirar, comparar). Lo nuevo:
+
+- `proceso/bordes.py`: lee un borde (recto, curvo y hacia dónde, esquinas) y los trazos pintados encima de una captura; compara un borde
+  de la foto con la arista del volumen que va a su lado.
+- `proceso/camara.py`: la cámara de una foto por circunferencias del suelo (recuperada) y abatir con cámara sobre cualquier plano.
+- `proceso/comparar_foto.py` y `vista3d.render`: el volumen en la cámara de la foto, con sus aristas, y la comparación borde a borde.
+- `tres_vistas`: pieza `cono` y `arista` de dos vistas. La vela del Crematorio es un cono (planta, lateral y dron dicen que su borde es recto).
+- La cadena de mando dice las formas inventadas y revisa los bordes de todas las fotos con cámara cada vez (`bordes_fotos.json`).
+- Pendiente: el arco de la vela (inventado); situar la cámara de un fotograma con más plataforma a la vista y abatir el arco.
+
 ### Roadmap actual (etapas A–I)
 
 Cada etapa termina con una prueba, no con una opinión.

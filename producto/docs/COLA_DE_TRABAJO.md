@@ -259,3 +259,15 @@ Lo que enseña: lo que se ve de frente y en el plano de la escala sale bien (alt
 un 5–8 % cortos porque la visera, que da la escala, está desplazada hacia la cámara (lo mismo que se descubrió a mano en la semana del
 Salut). Y lo que tapa un vuelo visto desde abajo (la base del remate, la del tambor) no se puede leer en esa foto: hace falta el alzado
 lateral o una foto desde más lejos. Es la razón de las tres vistas y no de una.
+
+## Madrugada del 7 de diciembre: bordes rectos y curvos (encargo de Pablo con su captura marcada en rojo y azul)
+
+| Punto | Estado | Resultado |
+|---|---|---|
+| Diagnóstico: por qué no se vio un borde recto contra uno curvo | **Hecho** | Tres partes distintas fallaban (construir, mirar, comparar): AUDITORIA_5 §10 |
+| Leer bordes (recto, curvo, esquinas) y los trazos pintados en una captura | **Hecho** | `proceso/bordes.py`, 4 pruebas. En el fotograma: rojo = recta de 144 px; azul = curva que se sale un 11 % |
+| Volumen en la cámara de la foto y comparación borde a borde | **Hecho** | `proceso/comparar_foto.py`, `vista3d.render`, `proceso/camara.py` (recuperada); 3 pruebas |
+| Que una recta no se doble al construir | **Hecho** | Pieza `cono` y `arista` de dos vistas en tres_vistas; la vela del Crematorio es un cono |
+| Que la cadena lo diga sola en cada vuelta | **Hecho** | Formas inventadas pieza a pieza y revisión de los bordes de todas las fotos con cámara |
+| Cámara del fotograma del dron | **No sale** | Los escalones solo se ven por un lado: la focal queda libre. Hace falta otro fotograma con más plataforma a la vista |
+| Arco de la vela leído de una foto | **Pendiente** | Sigue siendo una media elipse inventada; en el dron la punta real queda más alta |

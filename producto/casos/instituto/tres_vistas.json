@@ -1,6 +1,6 @@
 {
  "nombre": "Instituto de Información · alzado del proyecto y medidas",
- "nota": "Sale del alzado acotado del proyecto (1971) y de las medidas de fondo: el bloque tiene dos anchos, 13,41 m al noroeste y 11,44 m al sureste; dónde cambia es un supuesto. El bloque bajo de hoy es más corto (102,57 m según Pablo). El retranqueo de la planta baja se ve en las fotos, pero aún no está medido: no entra en el volumen.",
+ "nota": "Sale del alzado acotado del proyecto (1971) y de las medidas de fondo de Google Maps: el bloque tiene 13,41 m al noroeste y 11,44 m al sureste, y cambia donde empieza el disco; en el tejado, una franja de 7,19 a 6,45 m pegada a la calle. El bloque bajo de hoy es más corto (102,57 m según Pablo). El retranqueo de la planta baja se ve en las fotos, pero aún no está medido: no entra en el volumen.",
  "vistas": {
   "frontal": {
    "tipo": "frontal",
@@ -636,11 +636,11 @@
      11.44
     ],
     [
-     76.77,
+     87.16,
      11.44
     ],
     [
-     76.77,
+     87.16,
      13.41
     ],
     [
@@ -648,7 +648,21 @@
      13.41
     ]
    ],
-   "nota": "el bloque bajo en planta: 13,41 m de fondo al noroeste y 11,44 m al sureste (medidas de Pablo en Google Earth). Dónde cambia es un supuesto (el final del tercer tramo de cotas)"
+   "nota": "el bloque bajo en planta: 13,41 m de fondo al noroeste y 11,44 m al sureste (medidas de Pablo en Google Maps). Cambia donde empieza el disco, que es donde acaba el tejado claro en sus capturas"
+  },
+  "franja_calle": {
+   "vista": "planta",
+   "puntos": [
+    [
+     0,
+     7.19
+    ],
+    [
+     87.16,
+     6.45
+    ]
+   ],
+   "nota": "el borde de la franja marrón del tejado, pegada a la calle: 7,19 m de ancho en el extremo noroeste y 6,45 m junto al disco (medidas de Pablo). Se dibuja; su altura no se ve desde arriba"
   },
   "banda": {
    "vista": "frontal",
@@ -11167,6 +11181,7 @@
  "lineas": [
   "banda",
   "ventanas",
+  "franja_calle",
   "det_frontal_0",
   "det_frontal_1",
   "det_frontal_2",
@@ -11640,7 +11655,7 @@
  ],
  "notas_de_trabajo": [
   "La torre: 17 m de fondo (el tablero la tiene entre 15,4 y 18,5) y su frente, supuesto en línea con el del bloque.",
-  "Por medir: dónde cambia el fondo del bloque (de 13,41 a 11,44 m), el retranqueo de la planta baja (abatiendo una foto oblicua de la fachada) y dónde está la torre en planta (Google Earth)."
+  "Por medir: la altura de la franja del tejado pegada a la calle frente a la de atrás, el retranqueo de la planta baja (abatiendo una foto oblicua de la fachada) y dónde está la torre en planta (Google Earth)."
  ],
  "detalles": {
   "frontal": {

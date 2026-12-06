@@ -12,6 +12,12 @@ M = {"en_metros": True}
 def circulo(r, n=96): t = np.linspace(0, 2 * math.pi, n, endpoint=False); return np.c_[r * np.cos(t), r * np.sin(t)].tolist()
 
 
+def foto_de(X, ojo, mira, f, tam):
+    """Dónde cae cada punto (x, y, z; z hacia arriba) en una foto hecha desde `ojo` apuntando a `mira`, con focal f en píxeles."""
+    z = np.subtract(mira, ojo); z = z / np.linalg.norm(z); x = np.cross(z, [0, 0, 1.0]); x /= np.linalg.norm(x); y = np.cross(z, x)
+    C = (np.asarray(X, float) - ojo) @ np.c_[x, y, z]; return np.c_[f * C[:, 0] / C[:, 2] + tam[0] / 2, f * C[:, 1] / C[:, 2] + tam[1] / 2]
+
+
 def doc(trazos, piezas, **mas):
     return dict(nombre="prueba", vistas={"planta": dict(M), "frontal": dict(M), "lateral": dict(M)}, trazos=trazos, piezas=piezas, **mas)
 
@@ -107,3 +113,39 @@ def test_lamina_medidas_comprobaciones_y_lectura_para_el_tablero(tmp_path):
     assert json.load(open(tmp_path / "tres_vistas_lecturas.json"))["medidas"][0]["id"] == "tres_vistas:nave.H"
     assert tv.leer_proyecto(str(tmp_path / "salida")) == []                                # una carpeta sin tres vistas no escribe nada
     assert not os.path.exists(tmp_path / "salida" / "tres_vistas_lecturas.json")
+
+
+def test_abatimiento_de_una_fachada_en_perspectiva():
+    # una fachada de 10 × 6 m fotografiada en perspectiva (cámara centrada, sin recortar); con su ancho se saca el alto y cualquier punto
+    px = lambda P: foto_de(np.array(P, float), [-6.0, -18.0, 1.6], [5.0, 0.0, 3.0], 900.0, (1200, 800))
+    E = px([[0, 0, 0], [10, 0, 0], [10, 0, 6], [0, 0, 6]]).tolist(); hueco = px([[4, 0, 0], [6, 0, 0], [6, 0, 2.5], [4, 0, 2.5]]).tolist()
+    v = dict(tipo="frontal", tamano=[1200, 800], plano=dict(esquinas=E, ancho=10.0))
+    M, H, de = tv.abatimiento(v); assert H == pytest.approx(6.0, abs=0.05) and de == "sacado de la perspectiva"
+    assert np.allclose(tv.a_metros(v, hueco), [[4, 0], [6, 0], [6, 2.5], [4, 2.5]], atol=0.05)
+    assert np.allclose(tv.a_pixeles(v, [[4, 0], [6, 2.5]]), [hueco[0], hueco[2]], atol=0.5)
+
+
+def test_extrusion_hueco_y_copia_en_otro_marco():
+    # una planta de 4 × 3 extruida 5 m, con un hueco de puerta en la fachada; y otra igual, girada un cuarto de vuelta, al lado
+    planta = dict(tipo="planta", escala=dict(de=[0, 0], a=[10, 0], metros=1.0), eje=dict(de=[0, 0], a=[10, 0]), ancla=dict(punto=[0, 0], vale=[0, 0]))
+    otra = dict(tipo="planta", escala=dict(de=[0, 0], a=[10, 0], metros=1.0), eje=dict(de=[200, 0], a=[200, 10]), ancla=dict(punto=[200, 0], vale=[0, 0]))
+    d = dict(vistas={"planta": planta, "otra": otra, "frontal": dict(M)},
+             trazos={"p": dict(vista="planta", puntos=[[0, 0], [40, 0], [40, -30], [0, -30]]), "puerta": dict(vista="frontal", puntos=[[1.5, 0], [2.5, 0], [2.5, 2.2], [1.5, 2.2]])},
+             piezas=[dict(id="a", modo="extrusion", trazo="p", desde=0, hasta=5), dict(id="puerta", modo="hueco", trazo="puerta", desde=-0.1, hasta=0.4, marco="planta"),
+                     dict(id="b", copia_de="a", marco="otra")])
+    S = tv.construir(d); assert set(S["piezas"]) == {"a", "b"} and set(S["huecos"]) == {"puerta"}
+    assert S["piezas"]["a"].volume() == pytest.approx(60 - 1 * 2.2 * 0.4, rel=1e-6)
+    # en la imagen de arriba, hacia dentro es hacia arriba (y de la imagen hacia abajo es hacia fuera); la otra va 20 m más allá y girada
+    lo, hi = tv._caja(S["piezas"]["b"]); assert np.allclose(lo, [20, -4, 0], atol=1e-6) and np.allclose(hi, [23, 0, 5], atol=1e-6)
+    assert S["total"].volume() == pytest.approx(60 - 2.2 * 0.4 + 60, rel=1e-6)
+
+
+def test_ordenes_simples(tmp_path):
+    # foto → alzado: una vista sola dibujada en metros; alzado + medida → volumen; contorno propuesto sobre una foto inventada
+    import cv2
+    d = doc(RECT, [dict(id="caja", modo="interseccion", recortes=["p", "f", "l"])])
+    assert os.path.getsize(tv.dibujo_de_vista(d, "frontal", str(tmp_path / "frontal.png"))) > 1000
+    S = tv.construir(tv.extruir(d, "f", 0.0, 7.0)); assert S["total"].volume() == pytest.approx(4 * 2 * 7, rel=1e-6)
+    I = np.full((300, 400, 3), 200, np.uint8); cv2.rectangle(I, (120, 80), (280, 260), (40, 40, 40), -1); cv2.imwrite(str(tmp_path / "f.png"), I)
+    C = np.array(tv.proponer_contorno(str(tmp_path / "f.png"), (100, 60, 300, 280)))
+    assert abs(C[:, 0].min() - 120) <= 3 and abs(C[:, 0].max() - 280) <= 3 and abs(C[:, 1].min() - 80) <= 3 and abs(C[:, 1].max() - 260) <= 3

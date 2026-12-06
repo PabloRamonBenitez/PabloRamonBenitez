@@ -33,9 +33,14 @@ Formato (tres_vistas.json):
    "comprobaciones": [{"nombre", "eje": "X"|"Y"|"Z", "en": {"Y": 2.0, "Z": 1.0}, "otra": metros, "de": "quién lo dice"}]}
 Un trazo "simetrico" es media figura: se completa con su reflejo respecto del eje (primera coordenada igual a 0).
 
-Uso (desde producto/): python -m proceso.tres_vistas casos/<edificio>/tres_vistas.json SALIDA [--fotos CARPETA]
-  escribe SALIDA/lamina.png (las tres vistas acotadas), un .stl por pieza, total.stl y medidas.json; con --fotos, cada vista con el
-  volumen dibujado encima de su foto (sobre_<vista>.jpg), para comprobar a ojo. Las fotos no se guardan nunca en el repositorio."""
+Más maneras de hacer una pieza: "extrusion" ({"trazo", "desde", "hasta"}: un contorno llevado entre dos medidas) y "hueco" (igual,
+pero se quita: un portón, una ventana). Una vista con "plano" ({"esquinas", "ancho", "alto"?}) está ABATIDA: un rectángulo del edificio
+visto en perspectiva se lleva a verdadera magnitud, y lo que haya en ese plano se mide en metros. Varias plantas sobre la misma imagen de
+arriba, cada una con su frente, sitúan varias piezas en el mismo lugar; {"copia_de", "marco", "espejo"} repite una pieza igual.
+
+volumen: escribe SALIDA/lamina.png (planta, alzados y sección, acotados, y el volumen), un .stl por pieza, total.stl y medidas.json; con
+--fotos, cada vista con el volumen dibujado encima de su foto (sobre_<vista>.jpg). Las fotos no se guardan nunca en el repositorio.
+"""
 import json, math, os, sys
 import numpy as np
 
@@ -63,11 +68,30 @@ def _marco(v, tipo):
     return e["metros"] / largo, d, n, np.array(a["punto"], float), np.array(a["vale"], float)
 
 
+def abatimiento(v):
+    """La correspondencia foto → plano de una vista abatida: un rectángulo del edificio visto en perspectiva, con sus cuatro esquinas
+    señaladas (abajo-izq, abajo-der, arriba-der, arriba-izq) y su ancho en metros (de la planta, de Google Earth o de una cota).
+    Si no se da su alto, sale de la propia perspectiva (proceso/abatir.py: el rectángulo tiene ángulos rectos y la foto no está recortada).
+    Devuelve (matriz foto → metros, alto en metros, cómo se ha sacado el alto)."""
+    from proceso.abatir import abatir, proporcion_de_rectangulo
+    pl = v["plano"]; E = np.asarray(pl["esquinas"], float); W = float(pl["ancho"]); u0, v0 = pl.get("vale", [0.0, 0.0])
+    if pl.get("alto"): H, de = float(pl["alto"]), "dado"
+    else:
+        r, _ = proporcion_de_rectangulo(E, tuple(v.get("tamano") or (E[:, 0].max() * 2, E[:, 1].max() * 2))); H, de = W / r, "sacado de la perspectiva"
+    M, _ = abatir(E, [[u0, v0], [u0 + W, v0], [u0 + W, v0 + H], [u0, v0 + H]]); return M, H, de
+
+
 def a_metros(v, puntos, tipo="frontal"):
+    if v.get("plano"):
+        from proceso.abatir import a_plano
+        return a_plano(abatimiento(v)[0], np.asarray(puntos, float).reshape(-1, 2))
     s, d, n, p0, v0 = _marco(v, tipo); Q = np.asarray(puntos, float).reshape(-1, 2) - p0; return v0 + s * np.c_[Q @ d, Q @ n]
 
 
 def a_pixeles(v, uv, tipo="frontal"):
+    if v.get("plano"):
+        from proceso.abatir import a_plano
+        return a_plano(np.linalg.inv(abatimiento(v)[0]), np.asarray(uv, float).reshape(-1, 2))
     s, d, n, p0, v0 = _marco(v, tipo); W = (np.asarray(uv, float).reshape(-1, 2) - v0) / s; return p0 + W[:, :1] * d + W[:, 1:] * n
 
 
@@ -179,6 +203,8 @@ def solido_de_pieza(doc, pieza):
             tipo = next(t for t, (a, b) in EJES.items() if {a, b} == {e, k}); U = _de(doc, pieza["guias"], tipo)
             guias.append(U if EJES[tipo] == (e, k) else U[:, ::-1])
         m = barrido(S, guias[0], guias[1], eje, pieza.get("pasos", 64))
+    elif modo in ("extrusion", "hueco"):
+        U, t = trazo(doc, pieza["trazo"]); m = prisma(t, U, float(pieza["desde"]), float(pieza["hasta"]))
     elif modo == "interseccion":
         if len({t for _, t in (trazo(doc, r) for r in pieza.get("recortes", []))}) < 2: raise ValueError(f"{pieza['id']}: la intersección necesita contornos de dos vistas distintas, por lo menos")
         m, cortes = cortes[0], cortes[1:]
@@ -188,11 +214,51 @@ def solido_de_pieza(doc, pieza):
     return m
 
 
+# ---------- varias piezas en el mismo lugar ----------
+def lugar(doc):
+    """La planta que hace de lugar: la nombrada en "lugar" o la primera vista de planta. None si no hay ninguna."""
+    if doc.get("lugar"): return doc["lugar"]
+    return next((n for n, v in doc.get("vistas", {}).items() if v.get("tipo", n) == "planta"), None)
+
+
+def marco_de_vista(doc, nombre):
+    v = doc["vistas"][nombre]; return nombre if v.get("tipo", nombre) == "planta" else v.get("marco") or lugar(doc)
+
+
+def marco_de_pieza(doc, pieza):
+    """En qué ejes está dibujada una pieza: los de la planta que la dibuja (cada pieza tiene su frente), o los del lugar."""
+    if pieza.get("marco"): return pieza["marco"]
+    nombres = list(pieza.get("guias", [])) + list(pieza.get("recortes", [])) + [pieza.get("trazo")] + ([pieza["seccion"]] if isinstance(pieza.get("seccion"), str) else [x["trazo"] for x in pieza.get("seccion") or []])
+    for n in nombres:
+        if n in doc.get("trazos", {}): return marco_de_vista(doc, doc["trazos"][n]["vista"])
+    return lugar(doc)
+
+
+def paso_de_marco(doc, de, a):
+    """La matriz 3×4 que lleva lo dibujado en los ejes de la planta `de` a los ejes de la planta `a` (las dos sobre la misma imagen de arriba)."""
+    M = np.eye(4)[:3]
+    if not de or not a or de == a: return M
+    vd, va = doc["vistas"][de], doc["vistas"][a]; P = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]])
+    Q = a_metros(va, a_pixeles(vd, P, "planta"), "planta"); M[:2, :2] = np.c_[Q[1] - Q[0], Q[2] - Q[0]]; M[:2, 3] = Q[0]; return M
+
+
 def construir(doc):
-    """Los sólidos de todas las piezas y su unión. Devuelve {"piezas": {id: sólido}, "total": sólido}."""
+    """Los sólidos de todas las piezas, cada una en su sitio del lugar, y su unión sin los huecos.
+    Una pieza {"copia_de": id, "marco": planta, "espejo": true} es otra igual dibujada con otro frente (dos salas iguales).
+    Devuelve {"piezas": {id: sólido}, "huecos": {id: sólido}, "total": sólido}."""
     import manifold3d as m3
-    P = {p["id"]: solido_de_pieza(doc, p) for p in doc["piezas"]}
-    return dict(piezas=P, total=m3.Manifold.batch_boolean(list(P.values()), m3.OpType.Add))
+    L = lugar(doc); locales, P, Hu = {}, {}, {}
+    for p in doc["piezas"]:
+        if p.get("copia_de"):
+            if p["copia_de"] not in locales: raise ValueError(f"{p['id']}: «{p['copia_de']}» tiene que ir antes en la lista de piezas")
+            m = locales[p["copia_de"]]; m = m.mirror((1, 0, 0)) if p.get("espejo") else m
+        else: m = solido_de_pieza(doc, p)
+        locales[p["id"]] = m; m = m.transform(paso_de_marco(doc, marco_de_pieza(doc, p), L))
+        (Hu if p.get("modo") == "hueco" else P)[p["id"]] = m
+    if not P: raise ValueError("no hay ninguna pieza que no sea un hueco")
+    if Hu:
+        quita = m3.Manifold.batch_boolean(list(Hu.values()), m3.OpType.Add); P = {i: m - quita for i, m in P.items()}
+    return dict(piezas=P, huecos=Hu, total=m3.Manifold.batch_boolean(list(P.values()), m3.OpType.Add))
 
 
 def _cerrada(F):
@@ -230,7 +296,8 @@ def extension(m, eje, en, grosor=0.05):
 def medidas(doc, S):
     """De cada pieza y del conjunto: ancho, fondo, alto y volumen. Y cada comprobación: lo que sale aquí frente a lo que dice otra fuente."""
     def una(m): a, b = _caja(m); return dict(ancho=round(float(b[0] - a[0]), 2), fondo=round(float(b[1] - a[1]), 2), alto=round(float(b[2] - a[2]), 2), desde=[round(float(x), 2) for x in a], hasta=[round(float(x), 2) for x in b], volumen=round(float(m.volume()), 1))
-    out = dict(piezas={p["id"]: dict(nombre=p.get("nombre", p["id"]), **una(S["piezas"][p["id"]])) for p in doc["piezas"]}, total=una(S["total"]), comprobaciones=[])
+    out = dict(piezas={p["id"]: dict(nombre=p.get("nombre", p["id"]), **una(S["piezas"][p["id"]])) for p in doc["piezas"] if p["id"] in S["piezas"] and not S["piezas"][p["id"]].is_empty()},
+               total=una(S["total"]), comprobaciones=[])
     for c in doc.get("comprobaciones", []):
         e = extension(S["total"], c["eje"], c["en"]); aqui = None if e is None else round(e[1] - e[0], 2)
         out["comprobaciones"].append(dict(nombre=c["nombre"], aqui=aqui, otra=c.get("otra"), de=c.get("de", ""), diferencia=None if aqui is None or c.get("otra") is None else round(aqui - c["otra"], 2)))
@@ -264,6 +331,12 @@ def silueta(m, tipo, vista=None):
     return [p for p in (np.asarray(q) for q in c.to_polygons()) if area(p) > 0.02]
 
 
+def seccion(m, en=0.0):
+    """El corte del sólido por el plano vertical X = en (por el eje, si es 0), visto desde el costado: polígonos en (fondo Y, alto Z)."""
+    c = m.transform(np.array([[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, -en]], float)).slice(0.0)
+    return [np.asarray(q) for q in c.to_polygons() if len(q) >= 3]
+
+
 def _cota(ax, p, q, texto, fuera, color="#555"):
     """Una cota entre dos puntos, desplazada `fuera` (en metros) en perpendicular."""
     p, q = np.array(p, float), np.array(q, float); d = q - p; n = np.array([-d[1], d[0]]) / max(np.linalg.norm(d), 1e-9); a, b = p + n * fuera, q + n * fuera; lado = 1.0 if fuera >= 0 else -1.0
@@ -290,24 +363,34 @@ def lamina(doc, S, salida, titulo=None):
     con las cotas generales, la altura de cada pieza y las cotas que pida el documento; al lado, el volumen y las comprobaciones."""
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     lo, hi = _caja(S["total"]); m = 4.5; ancho, fondo, alto = hi - lo; M = medidas(doc, S)
-    W = (ancho + 2 * m) + (fondo + 2 * m); H = (alto + 2 * m) + (fondo + 2 * m); k = 0.19; pie = 0.5         # k: pulgadas por metro
+    W = (ancho + 2 * m) + 2 * (fondo + 2 * m); H = (alto + 2 * m) + (fondo + 2 * m); k = 0.19; pie = 0.5     # k: pulgadas por metro
     fig = plt.figure(figsize=(W * k, H * k + pie)); ejes = {}; fy = (H * k) / (H * k + pie); y0 = pie / (H * k + pie)
     cajas = {"frontal": (0, fondo + 2 * m, ancho + 2 * m, alto + 2 * m, lo[0], lo[2]), "lateral": (ancho + 2 * m, fondo + 2 * m, fondo + 2 * m, alto + 2 * m, lo[1], lo[2]), "planta": (0, 0, ancho + 2 * m, fondo + 2 * m, lo[0], lo[1])}
+    # la sección por el eje: lo cortado, relleno y con línea gruesa; lo que se ve detrás, con línea fina (las normas del Salut)
+    x_s = (doc.get("seccion") or {}).get("en", 0.0)
+    ax = fig.add_axes([(ancho + 2 * m + fondo + 2 * m) / W, y0 + (fondo + 2 * m) / H * fy, (fondo + 2 * m) / W, (alto + 2 * m) / H * fy])
+    ax.set_xlim(lo[1] - m, hi[1] + m); ax.set_ylim(lo[2] - m, hi[2] + m); ax.set_aspect("equal"); ax.axis("off"); ejes["seccion"] = ax
+    for c in silueta(S["total"], "lateral"): ax.plot(*np.vstack([c, c[:1]]).T, color="#555", lw=0.5)
+    for c in seccion(S["total"], x_s): ax.fill(*c.T, facecolor="#d9d9d9", edgecolor="k", lw=1.8)
+    ax.plot([lo[1] - m * 0.6, hi[1] + m * 0.6], [0, 0], color="k", lw=0.9)
+    ax.text(lo[1] - m * 0.85, hi[2] + m * 0.7, ("SECCIÓN POR EL EJE" if not x_s else f"SECCIÓN POR X = {x_s:.2f}"), fontsize=8.5, fontweight="bold", va="center")
     for tipo, (x, y, w, h, a0, b0) in cajas.items():
         ax = fig.add_axes([x / W, y0 + y / H * fy, w / W, h / H * fy]); ax.set_xlim(a0 - m, a0 - m + w); ax.set_ylim(b0 - m, b0 - m + h); ax.set_aspect("equal"); ax.axis("off"); ejes[tipo] = ax
-        for p in doc["piezas"]:
-            for c in silueta(S["piezas"][p["id"]], tipo): ax.plot(*np.vstack([c, c[:1]]).T, color="#333", lw=0.7)
+        for sol in S["piezas"].values():
+            for c in silueta(sol, tipo): ax.plot(*np.vstack([c, c[:1]]).T, color="#333", lw=0.7)
         for c in silueta(S["total"], tipo): ax.plot(*np.vstack([c, c[:1]]).T, color="k", lw=1.6)
         for nombre in doc.get("lineas", []):
-            U, t = trazo(doc, nombre)
-            if t == tipo: ax.plot(*U.T, color="#333", lw=0.5)
+            U, t = trazo(doc, nombre); mv = marco_de_vista(doc, doc["trazos"][nombre]["vista"])
+            if t != tipo or (mv != lugar(doc) and t != "planta"): continue          # una línea de un alzado con otro frente no se ve de frente aquí
+            A = paso_de_marco(doc, mv, lugar(doc)); U = U @ A[:2, :2].T + A[:2, 3] if t == "planta" else U
+            ax.plot(*U.T, color="#333", lw=0.5)
         if tipo != "planta": ax.plot([a0 - m * 0.6, a0 + w - m * 1.4], [0, 0], color="k", lw=0.9)
         ax.text(a0 - m * 0.85, b0 - m + h - m * 0.3, NOMBRE_VISTA[tipo].upper(), fontsize=8.5, fontweight="bold", va="center")
     f, l, p = ejes["frontal"], ejes["lateral"], ejes["planta"]
     _cota(f, (lo[0], 0), (hi[0], 0), f"{ancho:.2f}", -2.8); _cota(l, (lo[1], 0), (hi[1], 0), f"{fondo:.2f}", -1.6)
     _cota(p, (lo[0], lo[1]), (hi[0], lo[1]), f"{ancho:.2f}", -2.8); _cota(p, (hi[0], lo[1]), (hi[0], hi[1]), f"{fondo:.2f}", -1.8)
     vistos = []
-    for pz in sorted(doc["piezas"], key=lambda q: -_caja(S["piezas"][q["id"]])[1][2]):                    # la altura de cada pieza, en el lateral; la mayor, también en el frontal
+    for pz in sorted((q for q in doc["piezas"] if q["id"] in S["piezas"]), key=lambda q: -_caja(S["piezas"][q["id"]])[1][2]):                    # la altura de cada pieza, en el lateral; la mayor, también en el frontal
         a, b = _caja(S["piezas"][pz["id"]])
         if any(abs(b[2] - v) < 0.3 for v in vistos): continue
         vistos.append(b[2]); _cota(l, (hi[1], 0), (hi[1], b[2]), f"{b[2]:.2f}", -(1.4 + 1.3 * (len(vistos) - 1)))
@@ -315,7 +398,7 @@ def lamina(doc, S, salida, titulo=None):
         if len(vistos) == 1: _cota(f, (lo[0], 0), (lo[0], b[2]), f"{b[2]:.2f}", 1.6)
     _cotas_pedidas(doc, ejes)
     # el volumen, visto desde delante y desde detrás, y las comprobaciones
-    x, y, w, h = ancho + 2 * m, 0, fondo + 2 * m, fondo + 2 * m; g = malla(S["total"])
+    x, y, w, h = ancho + 2 * m, 0, 2 * (fondo + 2 * m), fondo + 2 * m; g = malla(S["total"])
     for n, (giro, rotulo) in enumerate(((-58, "desde delante"), (128, "desde detrás"))):
         v3 = fig.add_axes([(x + w * (0.01 + 0.5 * n)) / W, y0 + (y + h * 0.36) / H * fy, w * 0.5 / W, h * 0.54 / H * fy], projection="3d")
         v3.plot_trisurf(g.vertices[:, 0], g.vertices[:, 1], g.vertices[:, 2], triangles=g.faces, color=(0.86, 0.86, 0.84), linewidth=0, antialiased=False, shade=True)
@@ -325,7 +408,7 @@ def lamina(doc, S, salida, titulo=None):
     lineas = [f"{q['nombre']}: {q['ancho']:.2f} × {q['fondo']:.2f} × {q['alto']:.2f} m (ancho × fondo × alto)" for q in M["piezas"].values()]
     if M["comprobaciones"]: lineas += ["", "Comprobaciones con otras fuentes:"] + [f"· {c['nombre']}: aquí {c['aqui']:.2f} m; {c['de']}: {c['otra']:.2f} m" for c in M["comprobaciones"] if c["aqui"] is not None and c["otra"] is not None]
     import textwrap
-    fig.text(x / W + 0.012, y0 + (y + h * 0.33) / H * fy, "\n".join(sum((textwrap.wrap(t, 84, subsequent_indent="   ") or [""] for t in lineas), [])), fontsize=6.4, va="top", linespacing=1.45, color="#222")
+    fig.text(x / W + 0.012, y0 + (y + h * 0.33) / H * fy, "\n".join(sum((textwrap.wrap(t, 150, subsequent_indent="   ") or [""] for t in lineas), [])), fontsize=6.4, va="top", linespacing=1.45, color="#222")
     fig.text(0.012, 0.012, (titulo or doc.get("nombre", "")) + " · tres vistas y el volumen que sale de ellas · medidas en metros", fontsize=8)
     barra = fig.add_axes([0.56, 0.006, 12 / W, 0.02]); barra.set_xlim(-1, 11); barra.set_ylim(0, 1); barra.axis("off")
     for t in range(0, 10, 2): barra.add_patch(plt.Rectangle((t, 0.5), 1, 0.3, color="k")); barra.add_patch(plt.Rectangle((t + 1, 0.5), 1, 0.3, fill=False, lw=0.5))
@@ -339,11 +422,12 @@ def superponer(doc, S, vista, imagen, salida):
     la foto está más lejos que el plano de los trazos sale más pequeño que el dibujo)."""
     from PIL import Image, ImageDraw
     v = doc["vistas"][vista]; tipo = _tipo(doc, vista); im = Image.open(imagen).convert("RGB"); d = ImageDraw.Draw(im)
+    vuelta = paso_de_marco(doc, marco_de_vista(doc, vista), lugar(doc)); vuelta = np.linalg.inv(np.vstack([vuelta, [0, 0, 0, 1]]))[:3]      # del lugar a los ejes de esta vista
     def linea(U, color, grosor, cerrar=True):
         P = [tuple(x) for x in a_pixeles(v, U, tipo)]; d.line(P + P[:1] if cerrar else P, fill=color, width=grosor)
-    for p in doc["piezas"]:
-        for c in silueta(S["piezas"][p["id"]], tipo, v): linea(c, (60, 140, 255), 1)
-    for c in silueta(S["total"], tipo, v): linea(c, (255, 40, 40), 2)
+    for m in S["piezas"].values():
+        for c in silueta(m.transform(vuelta), tipo, v): linea(c, (60, 140, 255), 1)
+    for c in silueta(S["total"].transform(vuelta), tipo, v): linea(c, (255, 40, 40), 2)
     for nombre, t in doc.get("trazos", {}).items():
         if t["vista"] == vista and not t.get("construido"): linea(a_metros(v, t["puntos"], tipo), (255, 230, 0), 1, cerrar=False)
     im.save(salida, quality=90); return salida
@@ -369,20 +453,80 @@ def leer_proyecto(carpeta):
 
 
 def hacer(ruta, salida, fotos=None):
-    doc = json.load(open(ruta, encoding="utf-8")); S = construir(doc); os.makedirs(salida, exist_ok=True); M = medidas(doc, S)
-    lamina(doc, S, os.path.join(salida, "lamina.png"))
+    doc = json.load(open(ruta, encoding="utf-8")); S, M = _volumen(doc, salida, fotos); return doc, S, M
+
+
+def dibujo_de_vista(doc, vista, salida):
+    """Una sola vista en metros, como se dibujaría a mano sobre la foto (foto → alzado, foto → lateral, vista de arriba → planta): sus
+    trazos, el ancho y el alto de cada uno, y la escala de la que salen. Las líneas construidas, a trazos."""
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    v = doc["vistas"][vista]; tipo = _tipo(doc, vista); T = [(n, t) for n, t in doc.get("trazos", {}).items() if t["vista"] == vista]
+    if not T: raise ValueError(f"la vista «{vista}» no tiene trazos")
+    U = {n: trazo(doc, n)[0] for n, _ in T}; P = np.vstack(list(U.values())); lo, hi = P.min(0), P.max(0); m = 3.0; k = 0.25
+    fig = plt.figure(figsize=((hi[0] - lo[0] + 2 * m) * k, (hi[1] - lo[1] + 2 * m) * k + 0.6)); ax = fig.add_axes([0, 0.6 / ((hi[1] - lo[1] + 2 * m) * k + 0.6), 1, 1 - 0.6 / ((hi[1] - lo[1] + 2 * m) * k + 0.6)])
+    ax.set_xlim(lo[0] - m, hi[0] + m); ax.set_ylim(lo[1] - m, hi[1] + m); ax.set_aspect("equal"); ax.axis("off")
+    for n, t in T:
+        Q = U[n]; ax.plot(*Q.T, color="k", lw=0.6 if t.get("construido") else 1.2, ls=(0, (5, 3)) if t.get("construido") else "-")
+    _cota(ax, (lo[0], lo[1]), (hi[0], lo[1]), f"{hi[0] - lo[0]:.2f}", -1.6); _cota(ax, (hi[0], lo[1]), (hi[0], hi[1]), f"{hi[1] - lo[1]:.2f}", -1.6)
+    if tipo != "planta": ax.plot([lo[0] - m * 0.7, hi[0] + m * 0.7], [0, 0], color="k", lw=0.8)
+    if v.get("plano"): _, H, de = abatimiento(v); escala = f"abatida: {v['plano']['ancho']:.2f} m de ancho, alto {H:.2f} m ({de})"
+    elif v.get("en_metros"): escala = "dibujada en metros"
+    else: escala = f"escala: {v['escala']['metros']:.2f} m entre dos puntos" + (f" ({v['escala']['viene_de']})" if v["escala"].get("viene_de") else "")
+    fig.text(0.01, 0.01, f"{NOMBRE_VISTA.get(tipo, tipo)} · {doc.get('nombre', '')} · {escala} · medidas en metros", fontsize=7)
+    fig.savefig(salida, dpi=170, facecolor="white"); plt.close(fig); return salida
+
+
+def proponer_contorno(imagen, caja, puntos=60, pasadas=5):
+    """Un contorno propuesto para trazar, sin hacerlo todo a ojo: dentro de la caja (x0, y0, x1, y1) se separa la pieza de su fondo por
+    color (GrabCut) y se simplifica el borde. Es una propuesta: se mira sobre la foto y se corrige. Devuelve puntos en píxeles."""
+    import cv2
+    I = cv2.imread(imagen); x0, y0, x1, y1 = [int(round(c)) for c in caja]; M = np.zeros(I.shape[:2], np.uint8)
+    cv2.grabCut(I, M, (x0, y0, x1 - x0, y1 - y0), np.zeros((1, 65)), np.zeros((1, 65)), pasadas, cv2.GC_INIT_WITH_RECT)
+    F = np.isin(M, (cv2.GC_FGD, cv2.GC_PR_FGD)).astype(np.uint8); C, _ = cv2.findContours(F, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    if not C: raise ValueError("no se ha separado nada de su fondo dentro de esa caja")
+    c = max(C, key=cv2.contourArea); eps = 0.5
+    while True:
+        a = cv2.approxPolyDP(c, eps, True)
+        if len(a) <= puntos: return a.reshape(-1, 2).tolist()
+        eps *= 1.4
+
+
+def extruir(doc, nombre_trazo, desde, hasta):
+    """Un alzado (o una planta) y una medida → volumen: el contorno llevado de `desde` a `hasta` en la dirección desde la que se mira."""
+    d = dict(doc); d["piezas"] = [dict(id="extrusion", nombre=f"{nombre_trazo} extruido", modo="extrusion", trazo=nombre_trazo, desde=desde, hasta=hasta)]
+    d["comprobaciones"] = []; d["al_tablero"] = []; return d
+
+
+ORDENES = """Órdenes (desde producto/):
+  python -m proceso.tres_vistas volumen DOC.json SALIDA [--fotos CARPETA]   tres vistas → volumen: lámina, STL por pieza, medidas, comprobación sobre fotos
+  python -m proceso.tres_vistas vista DOC.json VISTA SALIDA.png            foto → alzado (o lateral, o planta acotada): una vista sola, en metros
+  python -m proceso.tres_vistas extruir DOC.json TRAZO DESDE HASTA SALIDA   un alzado y unas medidas → volumen
+  python -m proceso.tres_vistas contorno FOTO X0 Y0 X1 Y1                   propone el contorno de lo que hay dentro de la caja, para trazar"""
+
+
+def _volumen(doc, salida, fotos=None):
+    S = construir(doc); os.makedirs(salida, exist_ok=True); M = medidas(doc, S); lamina(doc, S, os.path.join(salida, "lamina.png"))
     for i, m in list(S["piezas"].items()) + [("total", S["total"])]: malla(m).export(os.path.join(salida, i + ".stl"))
     json.dump(M, open(os.path.join(salida, "medidas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for nombre, v in doc["vistas"].items() if fotos else []:
         f = os.path.join(fotos, v.get("archivo", ""))
         if v.get("archivo") and os.path.exists(f): superponer(doc, S, nombre, f, os.path.join(salida, f"sobre_{nombre}.jpg"))
-    return doc, S, M
+    return S, M
+
+
+def _resumen(doc, M):
+    t = M["total"]; print(f"{doc.get('nombre', '')}: {t['ancho']} de ancho × {t['fondo']} de fondo × {t['alto']} de alto (m) · {t['volumen']} m³")
+    for p in M["piezas"].values(): print(f"  {p['nombre']}: {p['ancho']} × {p['fondo']} × {p['alto']} m")
+    for c in M["comprobaciones"]: print(f"  {c['nombre']}: aquí {c['aqui']} m · {c['de']}: {c['otra']} m · diferencia {c['diferencia']} m")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3: sys.exit(__doc__)
-    fotos = sys.argv[sys.argv.index("--fotos") + 1] if "--fotos" in sys.argv else None
-    doc, S, M = hacer(sys.argv[1], sys.argv[2], fotos); t = M["total"]
-    print(f"{doc.get('nombre', '')}: {t['ancho']} de ancho × {t['fondo']} de fondo × {t['alto']} de alto (m) · {t['volumen']} m³")
-    for i, p in M["piezas"].items(): print(f"  {p['nombre']}: {p['ancho']} × {p['fondo']} × {p['alto']} m")
-    for c in M["comprobaciones"]: print(f"  {c['nombre']}: aquí {c['aqui']} m · {c['de']}: {c['otra']} m · diferencia {c['diferencia']} m")
+    a = [x for x in sys.argv[1:]]; fotos = a[a.index("--fotos") + 1] if "--fotos" in a else None
+    a = [x for i, x in enumerate(a) if x != "--fotos" and (i == 0 or a[i - 1] != "--fotos")]
+    if a and a[0].endswith(".json"): a = ["volumen"] + a                                          # como antes: DOC SALIDA
+    lee = lambda r: json.load(open(r, encoding="utf-8"))
+    if len(a) >= 3 and a[0] == "volumen": d = lee(a[1]); _resumen(d, _volumen(d, a[2], fotos)[1])
+    elif len(a) >= 4 and a[0] == "vista": print(dibujo_de_vista(lee(a[1]), a[2], a[3]))
+    elif len(a) >= 6 and a[0] == "extruir": d = extruir(lee(a[1]), a[2], float(a[3]), float(a[4])); _resumen(d, _volumen(d, a[5])[1])
+    elif len(a) >= 6 and a[0] == "contorno": print(json.dumps(proponer_contorno(a[1], [float(x) for x in a[2:6]])))
+    else: sys.exit(ORDENES)

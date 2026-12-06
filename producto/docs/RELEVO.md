@@ -46,7 +46,7 @@ alzado frontal y una planta de cubiertas, yo no necesito más como arquitecto pa
 pequeño; el abatimiento convierte una perspectiva en alzado; el buscaminas coloca después los detalles. Se trabaja como él pide: «darte
 una foto, pedirte un alzado… y pedirte un volumen».
 
-**Regla:** antes de hacer algo nuevo, mirar si ya existe en `maqueta_salut/` (140 programas: alzados desde foto, fotos superpuestas al
+**Regla:** antes de hacer algo nuevo, mirar si ya existe en `maqueta_salut/` (130 programas: alzados desde foto, fotos superpuestas al
 modelo, normas de representación) o en la galería de artefactos de Pablo. El visor ya existía y se rehízo peor.
 
 ## 3. Dónde está cada cosa

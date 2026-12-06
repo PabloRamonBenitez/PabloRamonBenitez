@@ -1,4 +1,6 @@
-"""Situar una pieza respecto a otra, en UNA foto, y el reparto de trabajo entre quien mira la foto (el agente) y el algoritmo.
+"""CONGELADO (06/12/2026, aprobado por Pablo): no se toca ni se enseña; sigue funcionando para no romper lo que lo usa. Ver docs/AUDITORIA_5_2026-12-06.md, punto 7.
+
+Situar una pieza respecto a otra, en UNA foto, y el reparto de trabajo entre quien mira la foto (el agente) y el algoritmo.
 
 EL MÉTODO (sirve para cualquier edificio). Si en la foto se ve en esquina una pieza de la que el tablero ya sabe medidas y posición
 (la referencia: dos de sus caras), de ella sale dónde estaba la cámara. Entonces cualquier punto de la foto es una recta en el espacio,

@@ -1,4 +1,6 @@
-"""La flecha entre el tablero y el motor de forma, en código y en los dos sentidos. Sirve para cualquier edificio.
+"""CONGELADO (06/12/2026, aprobado por Pablo): no se toca ni se enseña; sigue funcionando para no romper lo que lo usa. Ver docs/AUDITORIA_5_2026-12-06.md, punto 7.
+
+La flecha entre el tablero y el motor de forma, en código y en los dos sentidos. Sirve para cualquier edificio.
 
 Un vídeo (o una serie de fotos seguidas alrededor del edificio) es una FUENTE más del proyecto: figura en `fuentes.json` con
 `vista: "recorrido"`, y `forma.json` dice cómo prepararla (qué parte del fotograma es imagen, qué rótulos tapar, dónde mirar para

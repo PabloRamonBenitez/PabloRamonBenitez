@@ -1,4 +1,6 @@
-"""Prepara los datos de la pantalla a partir de un expediente: datos.json (zonas, matriz con su estado de HOY, medidas, cámaras), modelo.stl y
+"""CONGELADO (06/12/2026, aprobado por Pablo): no se toca ni se enseña; sigue funcionando para no romper lo que lo usa. Ver docs/AUDITORIA_5_2026-12-06.md, punto 7.
+
+Prepara los datos de la pantalla a partir de un expediente: datos.json (zonas, matriz con su estado de HOY, medidas, cámaras), modelo.stl y
 las fotos que existan. Las fotos son de terceros: se copian a una carpeta FUERA del repositorio, nunca al repositorio.
 Uso (desde producto/): python -m pantalla.empaquetar casos/<edificio> DIR_FOTOS DIR_SALIDA MODELO.stl|MODELO.npz
   DIR_FOTOS: carpeta con fotos llamadas <id de evidencia>.<ext>; se busca sin distinguir mayúsculas. DIR_SALIDA: carpeta fuera del repositorio."""

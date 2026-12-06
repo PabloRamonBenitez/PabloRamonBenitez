@@ -1,4 +1,6 @@
-"""Motor de forma: la SUPERFICIE real a partir de fotos seguidas cuyas cámaras ya están colocadas (proceso/fotogrametria.colocar).
+"""CONGELADO (06/12/2026, aprobado por Pablo): no se toca ni se enseña; sigue funcionando para no romper lo que lo usa. Ver docs/AUDITORIA_5_2026-12-06.md, punto 7.
+
+Motor de forma: la SUPERFICIE real a partir de fotos seguidas cuyas cámaras ya están colocadas (proceso/fotogrametria.colocar).
 No necesita tarjeta gráfica. Tres pasos, cada uno comprobado con una escena inventada de la que se conoce la superficie:
 
   1. profundidad(A, B, ...): de dos fotos vecinas, a qué distancia está cada píxel de la primera. Se enderezan las dos fotos para que

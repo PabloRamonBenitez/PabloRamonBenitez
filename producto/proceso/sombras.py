@@ -1,4 +1,6 @@
-"""La sombra como dato, y el desplome: alturas a partir de UNA vista tomada desde arriba y de lejos (satélite, avión alto).
+"""CONGELADO (06/12/2026, aprobado por Pablo): no se toca ni se enseña; sigue funcionando para no romper lo que lo usa. Ver docs/AUDITORIA_5_2026-12-06.md, punto 7.
+
+La sombra como dato, y el desplome: alturas a partir de UNA vista tomada desde arriba y de lejos (satélite, avión alto).
 
 En una vista así el sensor y el sol están tan lejos que, para toda la imagen:
   - un punto a altura Z sobre su pie se ve desplazado:        visto  = pie + Z · v      (v: lo que se inclina la vista)

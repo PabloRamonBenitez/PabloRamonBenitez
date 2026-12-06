@@ -70,7 +70,7 @@ modelo, normas de representación) o en la galería de artefactos de Pablo. El v
 | **Qué le queda a un edificio** (números y, pieza a pieza, lo siguiente y quién puede conseguirlo) | `python -m proceso.que_le_queda casos/<x>` |
 | **El visor STL** (el del proyecto del Salut, incorporado tal cual; la lista de modelos y la unidad vienen de los datos) | `pantalla/visor_stl.html`; se empaqueta con `python -m pantalla.empaquetar_stl SALIDA --tablero casos/<x> … --stl …`. Publicado (privado): https://claude.ai/artifact/GnGzMGbqNaVDVfRFpCcpDE. **Antes de hacer algo nuevo, mirar si ya existe en `maqueta_salut/`** (el visor estaba ahí y se rehízo peor) |
 | Diseño por decidir: piezas giradas y plantas de polígono | `docs/DISENO_PIEZAS_GIRADAS.md` |
-| Aparcado: la cámara por trozos de arco | `experimentos/arcos/` |
+| Retirado el 06/12 (está en la historia de git): la cámara por círculos del suelo y por trozos de arco, el ciclo antiguo, la comparación de vistas antigua y la planta por hechos. Congelados: el motor de vídeo (`proceso/forma.py`, `proceso/levantar_forma.py`), la pantalla antigua (`pantalla/empaquetar.py`), situar por una caja (`proceso/situar.py`) y las sombras (`proceso/sombras.py`) | — |
 | Contestar un encargo | En el archivo que dice el propio encargo (`responde_en`), con la forma de `respuesta`; si ahí no se puede, en `no_se_puede.json` con el motivo. Las imágenes, fuera del repositorio |
 | Pruebas (287; tardan unos 3 min, una de ellas coloca cámaras de verdad) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
 

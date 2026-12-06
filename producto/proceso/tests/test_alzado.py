@@ -4,10 +4,26 @@ no se lee. Y de un alzado lateral sale cuánto baja la pieza hacia atrás."""
 import json, math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
-from proceso.situar_foto import camara, proyectar
 from proceso.alzado import medir_alzado, leer_proyecto
 
 W, H = 1024, 682
+
+
+# una cámara de verdad para fabricar fotos (la que tenía la cámara por círculos del suelo, ya retirada)
+def camara(par, W, H):
+    """Cámara a partir de (f, x, y, z, guiñada, cabeceo, alabeo): posición en metros y ángulos en grados. Devuelve P = K [R | −R c]."""
+    f, x, y, z, gui, cab, ala = par; g, c_, a = (math.radians(t) for t in (gui, cab, ala))
+    # mirando a lo largo de la guiñada (0 = hacia +y, el norte), inclinada «cabeceo» hacia abajo, girada «alabeo» sobre su eje
+    adelante = np.array([math.sin(g) * math.cos(c_), math.cos(g) * math.cos(c_), -math.sin(c_)])
+    derecha = np.array([math.cos(g), -math.sin(g), 0.0]); arriba = np.cross(derecha, adelante)
+    derecha, arriba = derecha * math.cos(a) + arriba * math.sin(a), -derecha * math.sin(a) + arriba * math.cos(a)
+    R = np.vstack([derecha, -arriba, adelante]); K = np.array([[f, 0, W / 2], [0, f, H / 2], [0, 0, 1]])
+    return K @ np.c_[R, -R @ np.array([x, y, z])]
+
+
+def proyectar(P, X):
+    X = np.c_[np.asarray(X, float), np.ones(len(X))]; u = (P @ X.T).T; return u[:, :2] / u[:, 2:3], u[:, 2]
+
 
 
 def _foto(par, X):

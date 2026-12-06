@@ -1,6 +1,6 @@
 {
- "nombre": "Las dos salas de despedida y la plataforma",
- "nota": "La otra sala es una copia de la primera girada sobre su eje (las fotos dicen que son iguales; su sitio sale de la captura). La plataforma, con un grosor supuesto de 0,3 m. Faltan las aletas sueltas, los vidrios y la plaza.",
+ "nombre": "Las dos salas, las aletas y la plataforma",
+ "nota": "La otra sala es una copia de la primera girada sobre su eje (las fotos dicen que son iguales; su sitio sale de la captura). Las aletas salen de dos vistas (desde arriba y casi a lo largo); falta su vista de lado y su capilla pequeña. La plataforma, con un grosor supuesto de 0,3 m. Faltan los vidrios, los nervios y la plaza.",
  "vistas": {
   "planta": {
    "tipo": "planta",
@@ -20,7 +20,8 @@
      990
     ],
     "metros": 27.55,
-    "viene_de": "medida de Pablo en Google Earth"
+    "viene_de": "medida de Pablo en Google Earth",
+    "mecanismo": "google_earth"
    },
    "eje": {
     "de": [
@@ -62,7 +63,8 @@
      990
     ],
     "metros": 27.55,
-    "viene_de": "medida de Pablo en Google Earth"
+    "viene_de": "medida de Pablo en Google Earth",
+    "mecanismo": "google_earth"
    },
    "eje": {
     "de": [
@@ -79,6 +81,49 @@
     "punto": [
      585.4,
      197.5
+    ],
+    "vale": [
+     0,
+     0
+    ]
+   }
+  },
+  "planta_aletas": {
+   "tipo": "planta",
+   "fuente": "captura de Google Earth hecha por Pablo, con su medida de 27,55 m (imagen del 28/9/2023)",
+   "archivo": "crem_ge_5.png",
+   "tamano": [
+    1346,
+    1240
+   ],
+   "escala": {
+    "de": [
+     985,
+     430
+    ],
+    "a": [
+     793,
+     990
+    ],
+    "metros": 27.55,
+    "viene_de": "medida de Pablo en Google Earth",
+    "mecanismo": "google_earth"
+   },
+   "eje": {
+    "de": [
+     785,
+     975
+    ],
+    "a": [
+     881.5,
+     1001.2
+    ],
+    "nota": "su eje va a lo largo de la pieza, desde su punta sur"
+   },
+   "ancla": {
+    "punto": [
+     785,
+     975
     ],
     "vale": [
      0,
@@ -173,6 +218,48 @@
      14.15
     ],
     "viene_de": "el punto más alto de la boca, que da el alzado frontal"
+   }
+  },
+  "frontal_aletas": {
+   "tipo": "frontal",
+   "fuente": "0c6c71222ef914",
+   "archivo": "0c6c71222ef914.jpg",
+   "tamano": [
+    1024,
+    768
+   ],
+   "marco": "planta_aletas",
+   "escala": {
+    "de": [
+     688,
+     603
+    ],
+    "a": [
+     848,
+     603
+    ],
+    "metros": 5.82,
+    "viene_de": "el ancho mayor de la pieza en la captura de arriba"
+   },
+   "eje": {
+    "de": [
+     768,
+     603
+    ],
+    "a": [
+     868,
+     603
+    ]
+   },
+   "ancla": {
+    "punto": [
+     768,
+     603
+    ],
+    "vale": [
+     0,
+     0
+    ]
    }
   }
  },
@@ -841,6 +928,146 @@
    ],
    "nota": "costado derecho tal como se ve en la planta (borde de fuera de la banda clara). Solo se dibuja"
   },
+  "aletas_planta": {
+   "vista": "planta_aletas",
+   "puntos": [
+    [
+     780,
+     975
+    ],
+    [
+     760,
+     880
+    ],
+    [
+     752,
+     800
+    ],
+    [
+     760,
+     720
+    ],
+    [
+     775,
+     640
+    ],
+    [
+     805,
+     570
+    ],
+    [
+     850,
+     505
+    ],
+    [
+     905,
+     455
+    ],
+    [
+     950,
+     425
+    ],
+    [
+     965,
+     440
+    ],
+    [
+     935,
+     500
+    ],
+    [
+     900,
+     560
+    ],
+    [
+     890,
+     650
+    ],
+    [
+     870,
+     740
+    ],
+    [
+     845,
+     800
+    ],
+    [
+     820,
+     860
+    ],
+    [
+     805,
+     920
+    ],
+    [
+     795,
+     970
+    ]
+   ],
+   "nota": "la pieza de las aletas vista desde arriba: entre la sombra de la vela y la curva oscura de su borde de fuera"
+  },
+  "aletas_frente": {
+   "vista": "frontal_aletas",
+   "puntos": [
+    [
+     688,
+     603
+    ],
+    [
+     848,
+     603
+    ],
+    [
+     835,
+     500
+    ],
+    [
+     820,
+     400
+    ],
+    [
+     806,
+     320
+    ],
+    [
+     790,
+     262
+    ],
+    [
+     778,
+     300
+    ],
+    [
+     765,
+     340
+    ],
+    [
+     756,
+     300
+    ],
+    [
+     748,
+     282
+    ],
+    [
+     735,
+     310
+    ],
+    [
+     715,
+     360
+    ],
+    [
+     700,
+     410
+    ],
+    [
+     690,
+     470
+    ]
+   ],
+   "nota": "las dos aletas vistas casi a lo largo de la pieza, desde el sur (foto 0c6c71222ef914)"
+  },
   "frente": {
    "vista": "planta",
    "puntos": [
@@ -1472,6 +1699,7 @@
  "piezas": [
   {
    "id": "cuerpo",
+   "tablero": "sala_sur",
    "nombre": "Cuerpo delantero",
    "modo": "barrido",
    "eje": "fondo",
@@ -1486,6 +1714,7 @@
   },
   {
    "id": "arco",
+   "tablero": "sala_sur",
    "nombre": "Arco inclinado",
    "modo": "barrido",
    "eje": "fondo",
@@ -1500,6 +1729,7 @@
   },
   {
    "id": "vela",
+   "tablero": "sala_sur",
    "nombre": "Vela de atrás",
    "modo": "barrido",
    "eje": "fondo",
@@ -1532,18 +1762,21 @@
   },
   {
    "id": "cuerpo_n",
+   "tablero": "sala_norte",
    "nombre": "Otra sala: cuerpo delantero",
    "copia_de": "cuerpo",
    "marco": "planta_norte"
   },
   {
    "id": "arco_n",
+   "tablero": "sala_norte",
    "nombre": "Otra sala: arco inclinado",
    "copia_de": "arco",
    "marco": "planta_norte"
   },
   {
    "id": "vela_n",
+   "tablero": "sala_norte",
    "nombre": "Otra sala: vela de atrás",
    "copia_de": "vela",
    "marco": "planta_norte"
@@ -1555,7 +1788,17 @@
    "marco": "planta_norte"
   },
   {
+   "id": "aletas",
+   "nombre": "Las aletas",
+   "modo": "interseccion",
+   "recortes": [
+    "aletas_planta",
+    "aletas_frente"
+   ]
+  },
+  {
    "id": "plataforma",
+   "tablero": "plataforma",
    "nombre": "Plataforma",
    "modo": "extrusion",
    "trazo": "plataforma",
@@ -1671,6 +1914,15 @@
   }
  ],
  "comprobaciones": [
+  {
+   "nombre": "Alto de la aleta más alta",
+   "piezas": [
+    "aletas"
+   ],
+   "eje": "Z",
+   "otra": 15.7,
+   "de": "la foto aérea 1909899375c199, comparada con el alto de la sala en la misma foto"
+  },
   {
    "nombre": "Ancho del cuerpo, de costado a costado",
    "piezas": [

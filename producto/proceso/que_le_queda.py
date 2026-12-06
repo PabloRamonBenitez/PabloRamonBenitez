@@ -23,7 +23,7 @@ def sin_codigos(texto, imagenes):
 
 def _quien(paso):
     if paso is None: return "nada"
-    if paso.get("tipo") == "espera": return "espera"
+    if paso.get("tipo") == "espera" or paso.get("espera_a"): return "espera"
     if paso.get("herramienta") and paso.get("herramienta") != "clasificar": return "yo"
     if paso.get("google_earth"): return "tu"
     falta = str(paso.get("falta") or "")

@@ -193,15 +193,22 @@
    "frases": [
     "Nada nuevo: el tablero sigue igual."
    ]
+  },
+  {
+   "fecha": "2026-12-06T21:40:57",
+   "disparador": "proyecto",
+   "frases": [
+    "Clasificación de Claude, mirando cada imagen (05/12, noche): 37 fuentes clasificadas."
+   ]
   }
  ],
  "entradas": {
-  "clasificacion.json": "f514435c9da2",
+  "clasificacion.json": "2bc2ddae6d88",
   "cotas.json": "107fbfed5be0",
   "edificio.json": "d0a070133356",
   "evidencias.json": "655d82176ce9",
   "forma.json": "0ab8722e23cd",
-  "fuentes.json": "77e6bed78830",
+  "fuentes.json": "f06841dad0c5",
   "google_earth.json": "eee8a2ff1d65",
   "lecturas.json": "b69ec54f7c0a",
   "lecturas_proceso.json": "6b4b210fc071",
@@ -209,7 +216,7 @@
   "objetos.json": "b1fdca7ab409",
   "representacion.json": "479e121c89a3",
   "seleccion.json": "10d547aec91d",
-  "tres_vistas.json": "9e6c641e817c",
+  "tres_vistas.json": "23c1ac3ba309",
   "vistas_arriba.json": "e7bdf61ef265"
  }
 }

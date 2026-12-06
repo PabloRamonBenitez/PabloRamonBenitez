@@ -29,9 +29,9 @@ T = {
 }
 doc = dict(nombre="Instituto de Información · alzado del proyecto y medidas", nota="Sale del alzado acotado del proyecto (1971) y de las medidas de fondo. El bloque bajo de hoy es más corto (102,57 m según Pablo). El retranqueo de la planta baja se ve en las fotos, pero aún no está medido: no entra en el volumen.",
   vistas=dict(frontal=frontal, planta=dict(tipo="planta", **M), lateral=dict(tipo="lateral", **M)), trazos=T,
-  piezas=[dict(id="bloque", nombre="Bloque bajo", modo="extrusion", trazo="bloque", desde=0.0, hasta=FONDO_BLOQUE),
-          dict(id="torre", nombre="Torre", modo="extrusion", trazo="torre", desde=0.0, hasta=17.0),
-          dict(id="disco", nombre="Disco", modo="barrido", eje="alto", seccion="disco", guias=["lente", "lente_lado"])],
+  piezas=[dict(id="bloque", tablero="bloque_bajo", nombre="Bloque bajo", modo="extrusion", trazo="bloque", desde=0.0, hasta=FONDO_BLOQUE),
+          dict(id="torre", tablero="torre", nombre="Torre", modo="extrusion", trazo="torre", desde=0.0, hasta=17.0),
+          dict(id="disco", tablero="platillo", nombre="Disco", modo="barrido", eje="alto", seccion="disco", guias=["lente", "lente_lado"])],
   lineas=["banda", "ventanas"],
   cotas=[dict(trazo="torre", que="ancho", fuera=-1.5, texto="torre"), dict(trazo="lente", que="ancho", fuera=1.2, texto="disco")],
   comprobaciones=[dict(nombre="Alto de la torre", piezas=["torre"], eje="Z", en={"X": X(440), "Y": 8.0}, otra=66.3, de="la torre en el tablero (de 66,0 a 66,7)"),

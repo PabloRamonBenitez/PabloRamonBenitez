@@ -10,13 +10,13 @@ import json, os, sys
 CON_LECTOR = {"tablero_base.json", "representacion.json", "cotas.json", "lecturas.json", "evidencias.json", "planos.json", "textos.json", "vistas_arriba.json", "vistas_arriba_lecturas.json",
               "abatimientos.json", "cajas.json", "cajas_lecturas.json", "situaciones.json", "situar_lecturas.json", "anillos.json", "anillos_lecturas.json", "alzados.json", "alzados_lecturas.json", "fuentes.json", "seleccion.json", "edificio.json",
               "tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "forma.json", "forma_lecturas.json", "diario.json",
-              "clasificacion.json", "no_se_puede.json", "lecturas_proceso.json", "objetos.json", "google_earth.json", "tres_vistas.json", "tres_vistas_lecturas.json"}                 # lecturas_proceso.json lo lee el expediente antiguo (expediente/formato.py) al construir el tablero
+              "clasificacion.json", "no_se_puede.json", "lecturas_proceso.json", "objetos.json", "google_earth.json", "tres_vistas.json", "tres_vistas_lecturas.json", "cadena.json"}                 # lecturas_proceso.json lo lee el expediente antiguo (expediente/formato.py) al construir el tablero
 RESPONDE_EN = {"situar": "situaciones.json", "abatir": "abatimientos.json", "leer_cajas": "cajas.json", "medir_anillos": "anillos.json",     # dónde deja el agente lo que
                "leer_plano": "planos.json", "vista_arriba": "vistas_arriba.json", "clasificar": "clasificacion.json",                       # señala o contesta, por herramienta
                "objeto_de_escala": "objetos.json", "medir_en_google_earth": "google_earth.json", "leer_alzado": "alzados.json"}
 ESQUINAS = "abajo a la izquierda, abajo a la derecha, arriba a la derecha, arriba a la izquierda"
 SALIDAS = {"tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "diario.json", "cajas_lecturas.json", "situar_lecturas.json",
-           "anillos_lecturas.json", "alzados_lecturas.json", "forma_lecturas.json", "tres_vistas_lecturas.json"}                # lo que escribe el propio comando: no cuenta como algo que llega
+           "anillos_lecturas.json", "alzados_lecturas.json", "forma_lecturas.json", "tres_vistas_lecturas.json", "cadena.json"}                # lo que escribe el propio comando: no cuenta como algo que llega
 
 
 def huellas(carpeta):
@@ -151,7 +151,7 @@ def comprobar(carpeta):
     if not T.get("epoca"): P.append("el proyecto no dice de qué época es el edificio que se quiere dibujar")
     if not any(p.get("nivel") or p.get("dentro_de") for p in T["piezas"]): P.append("las piezas no tienen niveles: no se puede trabajar de lo grande a lo pequeño")
     for m in T["medidas"]:
-        if (m["pieza"], m["variable"]) and m["pieza"] not in {p["id"] for p in T["piezas"]}: P.append(f"medida {m.get('id')} de una pieza que no existe")
+        if m["pieza"] not in {p["id"] for p in T["piezas"]}: P.append(f"medida {m.get('id')} de una pieza que no existe")
     E = _lee(carpeta, "tablero_estado.json") or {}; neg = [f"{v['pieza']}.{v['variable']}" for v in E.get("variables", []) if v["variable"] in ("W", "D", "H") and v["min"] is not None and v["min"] < -1e-6]
     if neg: P.append("tamaños que pueden salir negativos con lo que se sabe: " + ", ".join(neg))
     huerfanos = sorted(f for f in os.listdir(carpeta) if f.endswith(".json") and f not in CON_LECTOR and not f.startswith("plano_"))
@@ -350,7 +350,8 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=N
     antes_de_empezar = dict(estado=_lee(carpeta, "tablero_estado.json"), tablero=_lee(carpeta, "tablero.json"), forma=_lee(carpeta, "forma_lecturas.json"))
     from proceso import al_tablero, leer_cajas, situar, jugadas, planos_tablero, revolucion, levantar_forma, alzado, tres_vistas
     from proceso.tablero import resolver
-    tres_vistas.leer_proyecto(carpeta)                              # lo que dicen las tres vistas (planta, frontal y lateral) no depende del tablero: se lee una vez
+    try: tres_vistas.leer_proyecto(carpeta)                         # lo que dicen las tres vistas (planta, frontal y lateral) no depende del tablero: se lee una vez
+    except Exception as e: print(f"  las tres vistas no se han podido leer: {e}")
     if forma_trabajo:
         if videos or (os.path.isdir(os.path.join(forma_trabajo, "img")) and not os.path.exists(os.path.join(forma_trabajo, "forma_nube.npz"))): levantar_forma.levantar(carpeta, forma_trabajo, videos)
         levantar_forma.medir(carpeta, forma_trabajo)
@@ -370,6 +371,9 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=N
     P = planos_tablero.dibujables(T, E); escribe("planos_tablero.json", P)
     escribe("encargos.json", dict(formato=1, encargos=encargos(carpeta, T, E, lee("fuentes.json"))))
     diario(carpeta, antes_de_empezar, E, T, notas=[clasificada, no_se_puede], disparador=disparador)
+    from proceso import cadena
+    try: cadena.escribir(carpeta)                                   # la cadena de mando: qué método, con qué fuente y en qué orden, pieza a pieza
+    except Exception as e: print(f"  la cadena no se ha podido decidir: {e}")
     ed = lee("edificio.json") or {}; FL = lee("forma_lecturas.json"); J = jugadas.peticiones(T, E, lee("fuentes.json"), nombres=[ed["nombre"]] if ed.get("nombre") else []) + jugadas.de_la_forma(FL)
     escribe("jugadas.json", dict(formato=1, resumen=jugadas.resumen(J), caras_para_abatir=jugadas.caras_listas(E, T["piezas"]), peticiones=J, en_espera=jugadas.en_espera(E),
                                  forma=dict(resumen=FL.get("resumen"), avisos=FL.get("avisos", [])) if FL else None))

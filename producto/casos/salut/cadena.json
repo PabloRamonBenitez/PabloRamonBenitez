@@ -1,0 +1,452 @@
+{
+ "formato": 1,
+ "lugar": {
+  "fuente": "satélite",
+  "metodo": "vista cenital",
+  "porque": "se ve desde arriba; falta una medida en metros para la escala"
+ },
+ "piezas": [
+  {
+   "id": "banda",
+   "forma": "cilindro",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "satélite",
+      "metodo": "vista cenital",
+      "porque": "se ve desde arriba; falta una medida en metros para la escala"
+     },
+     "otras": [],
+     "para_comprobar": null
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "F09",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F09»: está hecha desde delante: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F02",
+      "F14",
+      "F70"
+     ],
+     "para_comprobar": "F02"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "F73",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F73»: está hecha desde el costado: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F01",
+      "Alamy",
+      "F23"
+     ],
+     "para_comprobar": "F01"
+    }
+   },
+   "modo": "barrido por la altura",
+   "porque_modo": "es redonda: la planta da la forma (un círculo) y el alzado, cuánto mide a cada altura",
+   "estado": "por trazar",
+   "trazada": null,
+   "comprobaciones": [],
+   "falta": [],
+   "siguiente": "Banda acristalada: medir alto leyendo la foto «F09» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto)."
+  },
+  {
+   "id": "barril",
+   "forma": "cilindro",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "satélite",
+      "metodo": "vista cenital",
+      "porque": "se ve desde arriba; falta una medida en metros para la escala"
+     },
+     "otras": [],
+     "para_comprobar": null
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "F09",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F09»: está hecha desde delante: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F02",
+      "F15",
+      "F14"
+     ],
+     "para_comprobar": "F02"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "F73",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F73»: está hecha desde el costado: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F72",
+      "F01",
+      "Alamy"
+     ],
+     "para_comprobar": "F72"
+    }
+   },
+   "modo": "barrido por la altura",
+   "porque_modo": "es redonda: la planta da la forma (un círculo) y el alzado, cuánto mide a cada altura",
+   "estado": "por trazar",
+   "trazada": null,
+   "comprobaciones": [],
+   "falta": [],
+   "siguiente": "Barril: medir su radio y sus cotas por su contorno en «F02», tomando Visera como referencia (hay que señalar el contorno de las dos). Es la segunda fuente, independiente, que hace falta para cerrarlo."
+  },
+  {
+   "id": "base",
+   "forma": "prisma",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "satélite",
+      "metodo": "vista cenital",
+      "porque": "se ve desde arriba; falta una medida en metros para la escala"
+     },
+     "otras": [],
+     "para_comprobar": null
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "F09",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F09»: está hecha desde delante: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F02",
+      "F15",
+      "F14"
+     ],
+     "para_comprobar": "F02"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "F73",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F73»: está hecha desde el costado: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F72",
+      "F01",
+      "F78"
+     ],
+     "para_comprobar": "F72"
+    }
+   },
+   "modo": "intersección de las tres vistas",
+   "porque_modo": "lo que las tres vistas permiten a la vez",
+   "estado": "por trazar",
+   "trazada": null,
+   "comprobaciones": [],
+   "falta": [],
+   "siguiente": "Base (planta baja y alas): falta ancho. La mejor fuente es «F09», pero no hay herramienta para medirlo ahí: no se sabe ninguna medida suya de la que partir (ni ancho ni alto). Se puede medir con una persona o un coche que salga a su lado en alguna foto, o en Google Earth."
+  },
+  {
+   "id": "columna",
+   "forma": "cilindro",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "satélite",
+      "metodo": "vista cenital",
+      "porque": "se ve desde arriba; falta una medida en metros para la escala"
+     },
+     "otras": [],
+     "para_comprobar": null
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "F09",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F09»: está hecha desde delante: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F02",
+      "F15",
+      "F14"
+     ],
+     "para_comprobar": "F02"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "F72",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F72»: está hecha desde el costado: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F01",
+      "F23"
+     ],
+     "para_comprobar": "F01"
+    }
+   },
+   "modo": "barrido por la altura",
+   "porque_modo": "es redonda: la planta da la forma (un círculo) y el alzado, cuánto mide a cada altura",
+   "estado": "por trazar",
+   "trazada": null,
+   "comprobaciones": [],
+   "falta": [],
+   "siguiente": "Columna: medir alto leyendo la foto «F09» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto)."
+  },
+  {
+   "id": "cuello",
+   "forma": "cilindro",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "satélite",
+      "metodo": "vista cenital",
+      "porque": "se ve desde arriba; falta una medida en metros para la escala"
+     },
+     "otras": [],
+     "para_comprobar": null
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "F09",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F09»: está hecha desde delante: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F02",
+      "F15",
+      "F14"
+     ],
+     "para_comprobar": "F02"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "F73",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F73»: está hecha desde el costado: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F72",
+      "F01",
+      "F78"
+     ],
+     "para_comprobar": "F72"
+    }
+   },
+   "modo": "barrido por la altura",
+   "porque_modo": "es redonda: la planta da la forma (un círculo) y el alzado, cuánto mide a cada altura",
+   "estado": "por trazar",
+   "trazada": null,
+   "comprobaciones": [],
+   "falta": [],
+   "siguiente": "Cuello: medir alto leyendo la foto «F02» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto). Es la segunda fuente, independiente, que hace falta para cerrarlo."
+  },
+  {
+   "id": "remate",
+   "forma": "cilindro",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "satélite",
+      "metodo": "vista cenital",
+      "porque": "se ve desde arriba; falta una medida en metros para la escala"
+     },
+     "otras": [],
+     "para_comprobar": null
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "F09",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F09»: está hecha desde delante: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F02",
+      "F14",
+      "F70"
+     ],
+     "para_comprobar": "F02"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "F73",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F73»: está hecha desde el costado: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F01",
+      "Alamy",
+      "F23"
+     ],
+     "para_comprobar": "F01"
+    }
+   },
+   "modo": "barrido por la altura",
+   "porque_modo": "es redonda: la planta da la forma (un círculo) y el alzado, cuánto mide a cada altura",
+   "estado": "por trazar",
+   "trazada": null,
+   "comprobaciones": [],
+   "falta": [],
+   "siguiente": "Remate: medir alto leyendo la foto «F09» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto)."
+  },
+  {
+   "id": "tambor",
+   "forma": "cilindro",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "satélite",
+      "metodo": "vista cenital",
+      "porque": "se ve desde arriba; falta una medida en metros para la escala"
+     },
+     "otras": [],
+     "para_comprobar": null
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "F09",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F09»: está hecha desde delante: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F02",
+      "F14",
+      "F70"
+     ],
+     "para_comprobar": "F02"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "F73",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F73»: está hecha desde el costado: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F01",
+      "Alamy",
+      "F23"
+     ],
+     "para_comprobar": "F01"
+    }
+   },
+   "modo": "barrido por la altura",
+   "porque_modo": "es redonda: la planta da la forma (un círculo) y el alzado, cuánto mide a cada altura",
+   "estado": "por trazar",
+   "trazada": null,
+   "comprobaciones": [],
+   "falta": [],
+   "siguiente": "Tambor: medir alto leyendo la foto «F09» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto)."
+  },
+  {
+   "id": "visera",
+   "forma": "cilindro",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "satélite",
+      "metodo": "vista cenital",
+      "porque": "se ve desde arriba; falta una medida en metros para la escala"
+     },
+     "otras": [],
+     "para_comprobar": null
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "F09",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F09»: está hecha desde delante: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F02",
+      "F14",
+      "F70"
+     ],
+     "para_comprobar": "F02"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "F73",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «F73»: está hecha desde el costado: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "F01",
+      "Alamy",
+      "F23"
+     ],
+     "para_comprobar": "F01"
+    }
+   },
+   "modo": "barrido por la altura",
+   "porque_modo": "es redonda: la planta da la forma (un círculo) y el alzado, cuánto mide a cada altura",
+   "estado": "por trazar",
+   "trazada": null,
+   "comprobaciones": [],
+   "falta": [],
+   "siguiente": "Visera: medir alto leyendo la foto «F09» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto)."
+  }
+ ],
+ "sin_tablero": [],
+ "aviso": null,
+ "resumen": {
+  "piezas": 8,
+  "trazadas": 0,
+  "por_trazar": 8,
+  "detalles": 0,
+  "sin_vista": 0,
+  "comprobaciones": 0,
+  "no_cuadran": 0
+ }
+}

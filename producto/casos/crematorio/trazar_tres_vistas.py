@@ -7,7 +7,7 @@ from proceso import tres_vistas as tv
 r1 = lambda P: [[round(float(x), 1), round(float(y), 1)] for x, y in P]
 # ---------- vistas ----------
 planta = dict(tipo="planta", fuente="captura de Google Earth hecha por Pablo, con su medida de 27,55 m (imagen del 28/9/2023)", archivo="crem_ge_5.png", tamano=[1346, 1240],
-              escala=dict(de=[985, 430], a=[793, 990], metros=27.55, viene_de="medida de Pablo en Google Earth"),
+              escala=dict(de=[985, 430], a=[793, 990], metros=27.55, viene_de="medida de Pablo en Google Earth", mecanismo="google_earth"),
               eje=dict(de=[236, 795], a=[472, 1048], nota="el frente recto de la sala: la línea roja de Pablo"), ancla=dict(punto=[354, 921.5], vale=[0, 0]))
 frente_m = math.dist([236, 795], [472, 1048]) * 27.55 / math.dist([985, 430], [793, 990])
 EJE_X, BASE_Y = 524.5, 618.5
@@ -29,7 +29,16 @@ planta_norte = dict(tipo="planta", fuente=planta["fuente"], archivo="crem_ge_5.p
                     eje=dict(de=[round(float(frente2[0]), 1), round(float(frente2[1]), 1)], a=[round(float(frente2[0] + 100 * d2[0]), 1), round(float(frente2[1] + 100 * d2[1]), 1)],
                              nota="la otra sala: su eje va de la punta común de las dos velas al centro de su cubierta, que se ve en la captura"),
                     ancla=dict(punto=[round(float(frente2[0]), 1), round(float(frente2[1]), 1)], vale=[0, 0]))
-V = dict(planta=planta, planta_norte=planta_norte, frontal=frontal, lateral=lateral)
+# la tercera pieza: la de las dos aletas, larga y estrecha, entre la vela de la primera sala y el borde de la plataforma (los 27,55 m de Pablo)
+na = _np.array([145.0, -535.0]); na /= _np.linalg.norm(na); da = _np.array([-na[1], na[0]])
+planta_aletas = dict(tipo="planta", fuente=planta["fuente"], archivo="crem_ge_5.png", tamano=[1346, 1240], escala=planta["escala"],
+                     eje=dict(de=[785, 975], a=[round(785 + 100 * float(da[0]), 1), round(975 + 100 * float(da[1]), 1)], nota="su eje va a lo largo de la pieza, desde su punta sur"),
+                     ancla=dict(punto=[785, 975], vale=[0, 0]))
+ANCHO_ALETAS = (885 - 760) * 27.55 / math.dist([985, 430], [793, 990])            # su ancho mayor en la captura
+frontal_aletas = dict(tipo="frontal", fuente="0c6c71222ef914", archivo="0c6c71222ef914.jpg", tamano=[1024, 768], marco="planta_aletas",
+                      escala=dict(de=[688, 603], a=[848, 603], metros=round(ANCHO_ALETAS, 2), viene_de="el ancho mayor de la pieza en la captura de arriba"),
+                      eje=dict(de=[768, 603], a=[868, 603]), ancla=dict(punto=[768, 603], vale=[0, 0]))
+V = dict(planta=planta, planta_norte=planta_norte, planta_aletas=planta_aletas, frontal=frontal, lateral=lateral, frontal_aletas=frontal_aletas)
 px = lambda vista, U: r1(tv.a_pixeles(V[vista], U, V[vista]["tipo"]))
 lat = lambda Y, Z: [round(151 + Y / s_l, 1), round(suelo - Z / s_l, 1)]
 
@@ -85,6 +94,10 @@ T = {
  "planta_arco": dict(construido=True, vista="planta", simetrico=True, puntos=r1(planta_arco), nota="CONSTRUIDO: la franja de planta que ocupa el arco inclinado, con el ancho de la banda blanca"),
  "u_arco": dict(vista="planta", puntos=r1(u_arco), nota="la banda blanca en U que se ve desde arriba (borde de fuera): es el arco inclinado visto en planta. Solo se dibuja, para compararlo con el arco del volumen"),
  "costado_visto": dict(vista="planta", puntos=r1(banda_costado), nota="costado derecho tal como se ve en la planta (borde de fuera de la banda clara). Solo se dibuja"),
+ "aletas_planta": dict(vista="planta_aletas", puntos=[[780, 975], [760, 880], [752, 800], [760, 720], [775, 640], [805, 570], [850, 505], [905, 455], [950, 425], [965, 440], [935, 500],
+                        [900, 560], [890, 650], [870, 740], [845, 800], [820, 860], [805, 920], [795, 970]], nota="la pieza de las aletas vista desde arriba: entre la sombra de la vela y la curva oscura de su borde de fuera"),
+ "aletas_frente": dict(vista="frontal_aletas", puntos=[[688, 603], [848, 603], [835, 500], [820, 400], [806, 320], [790, 262], [778, 300], [765, 340], [756, 300], [748, 282], [735, 310],
+                        [715, 360], [700, 410], [690, 470]], nota="las dos aletas vistas casi a lo largo de la pieza, desde el sur (foto 0c6c71222ef914)"),
  "frente": dict(vista="planta", puntos=[[236, 795], [472, 1048]], nota="el frente recto: la línea roja de Pablo"),
  "plataforma": dict(vista="planta", puntos=[[round(649.1 + 504.1 * math.cos(a), 1), round(635.5 + 504.1 * math.sin(a), 1)] for a in _np.linspace(0, 2 * math.pi, 72, endpoint=False)],
                     nota="borde de fuera de la plataforma redonda, ajustado a tres puntos del borde en la captura (centro 649, 635; radio 504 px)"),
@@ -97,17 +110,18 @@ T = {
  "perfil_vela": dict(vista="lateral", puntos=r1(perfil_vela), nota="la vela de lado: plano inclinado del arco, cima, cumbrera hasta la punta y borde de atrás"),
  "guia_vela": dict(construido=True, vista="lateral", puntos=r1(guia_vela), nota="lo mismo, con la altura de la cima mantenida por delante: es la altura que tendría la sección entera antes de cortarla con el plano inclinado"),
 }
-doc = dict(nombre="Las dos salas de despedida y la plataforma", nota="La otra sala es una copia de la primera girada sobre su eje (las fotos dicen que son iguales; su sitio sale de la captura). La plataforma, con un grosor supuesto de 0,3 m. Faltan las aletas sueltas, los vidrios y la plaza.", vistas=V, trazos=T,
+doc = dict(nombre="Las dos salas, las aletas y la plataforma", nota="La otra sala es una copia de la primera girada sobre su eje (las fotos dicen que son iguales; su sitio sale de la captura). Las aletas salen de dos vistas (desde arriba y casi a lo largo); falta su vista de lado y su capilla pequeña. La plataforma, con un grosor supuesto de 0,3 m. Faltan los vidrios, los nervios y la plaza.", vistas=V, trazos=T,
   piezas=[
-    dict(id="cuerpo", nombre="Cuerpo delantero", modo="barrido", eje="fondo", seccion="boca", guias=["planta_cuerpo", "perfil_cuerpo"], recortes=["corte_cuerpo"]),
-    dict(id="arco", nombre="Arco inclinado", modo="barrido", eje="fondo", seccion="arco_forma", guias=["planta_arco", "caja_arco"], recortes=["banda_arco"]),
-    dict(id="vela", nombre="Vela de atrás", modo="barrido", eje="fondo", seccion=[{"en": round(Y_CIMA, 2), "trazo": "arco_forma"}, {"en": FONDO, "trazo": "triangulo"}], guias=["planta_vela", "guia_vela"], recortes=["perfil_vela"]),
+    dict(id="cuerpo", tablero="sala_sur", nombre="Cuerpo delantero", modo="barrido", eje="fondo", seccion="boca", guias=["planta_cuerpo", "perfil_cuerpo"], recortes=["corte_cuerpo"]),
+    dict(id="arco", tablero="sala_sur", nombre="Arco inclinado", modo="barrido", eje="fondo", seccion="arco_forma", guias=["planta_arco", "caja_arco"], recortes=["banda_arco"]),
+    dict(id="vela", tablero="sala_sur", nombre="Vela de atrás", modo="barrido", eje="fondo", seccion=[{"en": round(Y_CIMA, 2), "trazo": "arco_forma"}, {"en": FONDO, "trazo": "triangulo"}], guias=["planta_vela", "guia_vela"], recortes=["perfil_vela"]),
     dict(id="porton", nombre="Portón", modo="hueco", trazo="puerta_vidrio", desde=-1.0, hasta=1.2, marco="planta"),
-    dict(id="cuerpo_n", nombre="Otra sala: cuerpo delantero", copia_de="cuerpo", marco="planta_norte"),
-    dict(id="arco_n", nombre="Otra sala: arco inclinado", copia_de="arco", marco="planta_norte"),
-    dict(id="vela_n", nombre="Otra sala: vela de atrás", copia_de="vela", marco="planta_norte"),
+    dict(id="cuerpo_n", tablero="sala_norte", nombre="Otra sala: cuerpo delantero", copia_de="cuerpo", marco="planta_norte"),
+    dict(id="arco_n", tablero="sala_norte", nombre="Otra sala: arco inclinado", copia_de="arco", marco="planta_norte"),
+    dict(id="vela_n", tablero="sala_norte", nombre="Otra sala: vela de atrás", copia_de="vela", marco="planta_norte"),
     dict(id="porton_n", nombre="Otra sala: portón", copia_de="porton", marco="planta_norte"),
-    dict(id="plataforma", nombre="Plataforma", modo="extrusion", trazo="plataforma", desde=-0.3, hasta=0.0, marco="planta")],
+    dict(id="aletas", nombre="Las aletas", modo="interseccion", recortes=["aletas_planta", "aletas_frente"]),
+    dict(id="plataforma", tablero="plataforma", nombre="Plataforma", modo="extrusion", trazo="plataforma", desde=-0.3, hasta=0.0, marco="planta")],
   lineas=["otra_vela", "otra_cubierta", "boca", "muro", "puerta_banda", "puerta_marco", "puerta_vidrio", "mastil", "u_arco", "costado_visto", "frente"],
   cotas=[
     dict(trazo="boca", que="ancho", fuera=-1.4, texto="boca"), dict(trazo="boca", que="alto", en=-round(frente_m / 2, 2), fuera=1.2, texto="boca"),
@@ -119,6 +133,7 @@ doc = dict(nombre="Las dos salas de despedida y la plataforma", nota="La otra sa
   al_tablero=[dict(pieza="sala_sur", variable="H", piezas=["arco", "vela"], eje="Z", en={"X": 0.0, "Y": round(Y_CIMA + 0.5, 2)}, margen=0.8, apoyada_en=["google_earth"],
                    nota="altura de la cima del arco inclinado sobre el pie de la fachada: la boca mide 14,15 m con la escala de la planta, y la foto de lado dice cuánto sube la cima por encima de la boca")],
   comprobaciones=[
+    dict(nombre="Alto de la aleta más alta", piezas=["aletas"], eje="Z", otra=15.7, de="la foto aérea 1909899375c199, comparada con el alto de la sala en la misma foto"),
     dict(nombre="Ancho del cuerpo, de costado a costado", piezas=["cuerpo"], eje="X", en={"Y": 4.0, "Z": 5.9}, otra=21.1, de="Pablo en Google Earth"),
     dict(nombre="Del frente a la punta de atrás", piezas=["cuerpo", "arco", "vela"], eje="Y", en={"X": 0.0, "Z": 7.6}, otra=21.22, de="Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente)")])
 json.dump(doc, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)

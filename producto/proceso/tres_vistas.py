@@ -77,7 +77,8 @@ def abatimiento(v):
     pl = v["plano"]; E = np.asarray(pl["esquinas"], float); W = float(pl["ancho"]); u0, v0 = pl.get("vale", [0.0, 0.0])
     if pl.get("alto"): H, de = float(pl["alto"]), "dado"
     else:
-        r, _ = proporcion_de_rectangulo(E, tuple(v.get("tamano") or (E[:, 0].max() * 2, E[:, 1].max() * 2))); H, de = W / r, "sacado de la perspectiva"
+        if not v.get("tamano"): raise ValueError("una vista abatida sin su alto necesita el tamaño de la foto (\"tamano\"): el alto sale de la perspectiva, que depende del centro de la imagen")
+        r, _ = proporcion_de_rectangulo(E, tuple(v["tamano"])); H, de = W / r, "sacado de la perspectiva"
     M, _ = abatir(E, [[u0, v0], [u0 + W, v0], [u0 + W, v0 + H], [u0, v0 + H]]); return M, H, de
 
 
@@ -302,7 +303,9 @@ def medidas(doc, S):
     for c in doc.get("comprobaciones", []):
         import manifold3d as m3
         sol = m3.Manifold.batch_boolean([S["piezas"][i] for i in c["piezas"]], m3.OpType.Add) if c.get("piezas") else S["total"]      # "piezas": medir solo esas
-        e = extension(sol, c["eje"], c["en"]); aqui = None if e is None else round(e[1] - e[0], 2)
+        if c.get("en"): e = extension(sol, c["eje"], c["en"])
+        else: a, b = _caja(sol); k = LETRA.index(c["eje"]); e = (float(a[k]), float(b[k]))            # sin "en": lo que mide entero a lo largo de ese eje
+        aqui = None if e is None else round(e[1] - e[0], 2)
         out["comprobaciones"].append(dict(nombre=c["nombre"], aqui=aqui, otra=c.get("otra"), de=c.get("de", ""), diferencia=None if aqui is None or c.get("otra") is None else round(aqui - c["otra"], 2)))
     return out
 
@@ -444,7 +447,8 @@ def leer_proyecto(carpeta):
     if not os.path.exists(ruta): return []
     doc = json.load(open(ruta, encoding="utf-8")); pedidas = doc.get("al_tablero", []); M = []
     if pedidas:
-        S = construir(doc); fotos = [str(v["fuente"]) for v in doc["vistas"].values() if v.get("tipo") != "planta" and v.get("fuente")]; mec = "tres_vistas@" + "+".join(fotos)
+        S = construir(doc); fotos = sorted({str(v["fuente"]) for v in doc["vistas"].values() if v.get("tipo") != "planta" and v.get("fuente")}); mec = "tres_vistas@" + "+".join(fotos)
+        apoyos = sorted({(v.get("escala") or {}).get("mecanismo") for v in doc["vistas"].values()} - {None})   # de qué medidas sale la escala de cada vista: no es independiente de ellas
         for q in pedidas:
             import manifold3d as m3
             sol = m3.Manifold.batch_boolean([S["piezas"][i] for i in q["piezas"]], m3.OpType.Add) if q.get("piezas") else S["total"]
@@ -452,7 +456,7 @@ def leer_proyecto(carpeta):
             if e is None: continue
             valor = round(e[1] - e[0], 2); mg = float(q.get("margen", 0.05 * valor))
             M.append(dict(id=f"tres_vistas:{q['pieza']}.{q['variable']}", pieza=q["pieza"], variable=q["variable"], valor=valor, min=round(valor - mg, 2), max=round(valor + mg, 2), fuente=fotos[0] if fotos else None,
-                          metodo="tres_vistas", lector="tres_vistas", mecanismo=mec, apoyada_en=q.get("apoyada_en", []), epoca=q.get("epoca"), nota=q.get("nota", "")))
+                          metodo="tres_vistas", lector="tres_vistas", mecanismo=mec, apoyada_en=sorted(set(q.get("apoyada_en", [])) | set(apoyos)), epoca=q.get("epoca"), nota=q.get("nota", "")))
     json.dump(dict(formato=1, medidas=M), open(os.path.join(carpeta, "tres_vistas_lecturas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return M
 

@@ -366,7 +366,7 @@ def lamina(doc, S, salida, titulo=None):
     con las cotas generales, la altura de cada pieza y las cotas que pida el documento; al lado, el volumen y las comprobaciones."""
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     lo, hi = _caja(S["total"]); m = 4.5; ancho, fondo, alto = hi - lo; M = medidas(doc, S)
-    W = (ancho + 2 * m) + 2 * (fondo + 2 * m); H = (alto + 2 * m) + (fondo + 2 * m); k = 0.19; pie = 0.5     # k: pulgadas por metro
+    W = (ancho + 2 * m) + 2 * (fondo + 2 * m); H = (alto + 2 * m) + (fondo + 2 * m); k = min(0.19, 36.0 / W); pie = 0.5     # k: pulgadas por metro (un edificio largo se dibuja más pequeño, para que los textos se lean)
     fig = plt.figure(figsize=(W * k, H * k + pie)); ejes = {}; fy = (H * k) / (H * k + pie); y0 = pie / (H * k + pie)
     cajas = {"frontal": (0, fondo + 2 * m, ancho + 2 * m, alto + 2 * m, lo[0], lo[2]), "lateral": (ancho + 2 * m, fondo + 2 * m, fondo + 2 * m, alto + 2 * m, lo[1], lo[2]), "planta": (0, 0, ancho + 2 * m, fondo + 2 * m, lo[0], lo[1])}
     # la sección por el eje: lo cortado, relleno y con línea gruesa; lo que se ve detrás, con línea fina (las normas de representación de los planos)

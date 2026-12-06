@@ -64,6 +64,7 @@
      "Bloque bajo"
     ],
     "vistas": {
+     "planta": null,
      "frontal": "plano_alzado_principal"
     }
    },
@@ -79,12 +80,12 @@
     },
     {
      "que": "fondo",
-     "tres_vistas": 11.44,
+     "tres_vistas": 13.41,
      "tablero": [
       10.74,
       12.14
      ],
-     "cuadra": true
+     "cuadra": false
     },
     {
      "que": "alto",
@@ -397,6 +398,6 @@
   "detalles": 2,
   "sin_vista": 0,
   "comprobaciones": 9,
-  "no_cuadran": 0
+  "no_cuadran": 1
  }
 }

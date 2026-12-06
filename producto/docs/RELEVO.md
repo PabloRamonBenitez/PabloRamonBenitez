@@ -40,6 +40,8 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 
 ## 2b. La visión de conjunto (auditoría del 06/12)
 
+**Aprobado por Pablo (06/12):** retirar y congelar lo que propone la auditoría (punto 7) y cambiar el código para mejorar el producto. Encargo completo: `docs/PROMPT_REVISION_COMPLETA.md`.
+
 **Regla de Pablo (06/12): donde hay metros de Google Earth, la escala sale de ahí.** Personas, coches y furgonetas solo se usan cuando no hay ninguna medida en metros; no se usan para «comprobar» lo que ya tiene cota.
 
 `docs/AUDITORIA_5_2026-12-06.md`. Lo esencial: **el producto son dibujos de arquitecto (planta de cubiertas, alzado frontal, alzado

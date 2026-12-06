@@ -1,5 +1,5 @@
 {
- "nombre": "Las dos salas, las aletas y la plataforma",
+ "nombre": "Las dos salas y la plataforma",
  "nota": "La otra sala es una copia de la primera girada sobre su eje (las fotos dicen que son iguales; su sitio sale de la captura). Las aletas salen de dos vistas (desde arriba y casi a lo largo); falta su vista de lado y su capilla pequeña. La plataforma, con un grosor supuesto de 0,3 m. Faltan los vidrios, los nervios y la plaza.",
  "vistas": {
   "planta": {
@@ -1939,15 +1939,6 @@
    "marco": "planta_norte"
   },
   {
-   "id": "aletas",
-   "nombre": "Las aletas",
-   "modo": "interseccion",
-   "recortes": [
-    "aletas_planta",
-    "aletas_frente"
-   ]
-  },
-  {
    "id": "plataforma",
    "tablero": "plataforma",
    "nombre": "Plataforma",
@@ -2070,15 +2061,6 @@
   }
  ],
  "comprobaciones": [
-  {
-   "nombre": "Alto de la aleta más alta",
-   "piezas": [
-    "aletas"
-   ],
-   "eje": "Z",
-   "otra": 15.7,
-   "de": "la foto aérea 1909899375c199, comparada con el alto de la sala en la misma foto"
-  },
   {
    "nombre": "Ancho del cuerpo, de costado a costado",
    "piezas": [

@@ -54,7 +54,7 @@ def test_crematorio_primera_pasada():
     from expediente.verificador import revisar
     cr = os.path.join(os.path.dirname(__file__), "..", "..", "casos", "crematorio")
     ex = cargar(cr); filas, cuenta = revisar(ex)
-    assert len(ex.cotas) == 13 and sum(1 for f in filas if f["estado"] == "OK") == 1
+    assert len(ex.cotas) == 13 and sum(1 for f in filas if f["estado"] == "OK") == 2        # el Muro (documentos) y la plataforma (cerrada por el ciclo con dos vistas aéreas)
     assert next(c for c in ex.cotas if c["id"] == "C04")["valor"] == 17.8                # medida con personas como escala
     m, piezas, cx = construir(cr)
     assert [p["tipo"] for p in piezas] == ["cilindro", "cilindro", "tronco_arcos", "tronco_arcos"] and cx.origen["sala_norte.a"][0] == "supuesto"

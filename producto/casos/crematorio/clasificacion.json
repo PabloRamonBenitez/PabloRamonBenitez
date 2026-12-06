@@ -1,0 +1,150 @@
+{
+ "formato": 1,
+ "quien": "Claude, mirando cada imagen (05/12, noche)",
+ "nota": "Las cuatro fotos del expediente antiguo son las mismas que trajo el buscador con otro nombre (misma_que): se clasifican igual que su gemela, que se revisa a la vez. Los tres documentos son textos.",
+ "respuestas": [
+  {
+   "id": "F0c6c71",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ],
+   "misma_que": "0c6c71222ef914"
+  },
+  {
+   "id": "0c6c71222ef914",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ]
+  },
+  {
+   "id": "F33f8f2",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "detras",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "plataforma"
+   ],
+   "misma_que": "33f8f281859b4e"
+  },
+  {
+   "id": "33f8f281859b4e",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "detras",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "plataforma"
+   ]
+  },
+  {
+   "id": "F6aa35d",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "misma_que": "6aa35df01b134b"
+  },
+  {
+   "id": "6aa35df01b134b",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte"
+   ]
+  },
+  {
+   "id": "Fa37b6c",
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma",
+    "plaza"
+   ],
+   "misma_que": "a37b6c82662557"
+  },
+  {
+   "id": "a37b6c82662557",
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma",
+    "plaza"
+   ]
+  },
+  {
+   "id": "wikipedia_uk",
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "istpravda",
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "prozorro_2026",
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "1909899375c199",
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma",
+    "plaza"
+   ],
+   "objetos": [
+    "furgoneta_techo_alto",
+    "persona_adulta"
+   ]
+  },
+  {
+   "id": "a37b6c82662557",
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma",
+    "plaza"
+   ],
+   "objetos": [
+    "persona_adulta"
+   ]
+  }
+ ],
+ "aplicada": {
+  "huella": "40544168325c",
+  "fecha": "2026-12-05T22:07:55",
+  "aceptadas": 13,
+  "rechazadas": [],
+  "discrepancias": []
+ }
+}

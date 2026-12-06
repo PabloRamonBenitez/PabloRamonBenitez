@@ -1,0 +1,187 @@
+{
+ "formato": 1,
+ "imagen": "7.webp",
+ "tamano_px": [
+  2000,
+  902
+ ],
+ "escala": {
+  "m_px": 0.08847,
+  "cotas_que_cuadran": 8,
+  "de": 8,
+  "dispersion": 0.002
+ },
+ "cotas": [
+  {
+   "valor_m": 22.371,
+   "unidad_supuesta": "mm",
+   "p0": [
+    61,
+    791
+   ],
+   "p1": [
+    314,
+    791
+   ],
+   "largo_px": 253,
+   "eje": "horizontal",
+   "m_px": 0.08842,
+   "desvio": -0.001,
+   "estado": "cuadra"
+  },
+  {
+   "valor_m": 26.976,
+   "unidad_supuesta": "mm",
+   "p0": [
+    314,
+    791
+   ],
+   "p1": [
+    619,
+    791
+   ],
+   "largo_px": 305,
+   "eje": "horizontal",
+   "m_px": 0.08845,
+   "desvio": -0.0,
+   "estado": "cuadra"
+  },
+  {
+   "valor_m": 27.423,
+   "unidad_supuesta": "mm",
+   "p0": [
+    619,
+    791
+   ],
+   "p1": [
+    928,
+    791
+   ],
+   "largo_px": 309,
+   "eje": "horizontal",
+   "m_px": 0.08875,
+   "desvio": 0.003,
+   "estado": "cuadra"
+  },
+  {
+   "valor_m": 10.393,
+   "unidad_supuesta": "mm",
+   "p0": [
+    928,
+    791
+   ],
+   "p1": [
+    1046,
+    791
+   ],
+   "largo_px": 118,
+   "eje": "horizontal",
+   "m_px": 0.08808,
+   "desvio": -0.004,
+   "estado": "cuadra"
+  },
+  {
+   "valor_m": 37.44,
+   "unidad_supuesta": "mm",
+   "p0": [
+    1046,
+    791
+   ],
+   "p1": [
+    1469,
+    791
+   ],
+   "largo_px": 423,
+   "eje": "horizontal",
+   "m_px": 0.08851,
+   "desvio": 0.0,
+   "estado": "cuadra"
+  },
+  {
+   "valor_m": 13.548,
+   "unidad_supuesta": "mm",
+   "p0": [
+    1469,
+    791
+   ],
+   "p1": [
+    1622,
+    791
+   ],
+   "largo_px": 153,
+   "eje": "horizontal",
+   "m_px": 0.08855,
+   "desvio": 0.001,
+   "estado": "cuadra"
+  },
+  {
+   "valor_m": 27.776,
+   "unidad_supuesta": "mm",
+   "p0": [
+    1622,
+    791
+   ],
+   "p1": [
+    1936,
+    791
+   ],
+   "largo_px": 314,
+   "eje": "horizontal",
+   "m_px": 0.08846,
+   "desvio": -0.0,
+   "estado": "cuadra"
+  },
+  {
+   "valor_m": 165.9,
+   "unidad_supuesta": "mm",
+   "p0": [
+    61,
+    817
+   ],
+   "p1": [
+    1936,
+    817
+   ],
+   "largo_px": 1875,
+   "eje": "horizontal",
+   "m_px": 0.08848,
+   "desvio": 0.0,
+   "estado": "cuadra"
+  }
+ ],
+ "cadenas": [
+  {
+   "total_m": 165.9,
+   "suma_m": 165.927,
+   "partes": 7,
+   "eje": "horizontal",
+   "estado": "suma"
+  }
+ ],
+ "niveles": [
+  {
+   "texto": "23.050",
+   "valor_m": 23.05,
+   "y": 500,
+   "x": 1958,
+   "estado": "cuadra"
+  },
+  {
+   "texto": "11,500",
+   "valor_m": 11.5,
+   "y": 632,
+   "x": 1961,
+   "estado": "cuadra"
+  },
+  {
+   "texto": "2.000",
+   "valor_m": 2.0,
+   "y": 754,
+   "x": 1958,
+   "estado": "no_cuadra",
+   "deberia_ser_m": 0.64
+  }
+ ],
+ "escala_vertical_por_niveles": 0.0875,
+ "misma_escala_en_los_dos_ejes": true
+}

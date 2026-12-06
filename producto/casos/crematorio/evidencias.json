@@ -53,6 +53,19 @@
    }
   },
   {
+   "id": "ortofoto_bing",
+   "tipo": "satelite",
+   "fuente": "Bing Maps aérea, zoom 19, 0,1903 m/px (otra toma, distinta de la de Esri; misma rejilla de teselas)",
+   "fecha": null,
+   "en_bruto": {
+    "m_px": 0.1903,
+    "origen_modelo_px": [
+     498,
+     752
+    ]
+   }
+  },
+  {
    "id": "Fa37b6c",
    "tipo": "foto",
    "fuente": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_03.jpg (Kiyanka, CC BY-SA 4.0, 2013)",

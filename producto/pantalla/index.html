@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Mesa del edificio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@600;700&display=swap">
@@ -74,7 +75,17 @@ h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spa
 .aviso{background:var(--cad-f);color:var(--tinta);border-left:3px solid var(--cad);padding:6px 10px;font-size:13px;margin:8px 0;border-radius:0 4px 4px 0}
 .vacio-pagina{padding:24px;text-align:center;color:var(--tinta2)}
 .s-·{background:var(--hueco);color:var(--tinta2)}
-#pestado{margin-bottom:12px} #iestado{width:100%;max-width:1100px;height:auto;display:block;margin:0 auto 10px;border-radius:4px;background:#fff}
+#pproceso{margin-bottom:12px} .proc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px} .proc>div{min-width:0}
+.h3{font:600 14px/1.3 var(--t);margin:0 0 6px} .dl{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.preg{border:1px solid var(--linea);border-left:4px solid var(--medida);border-radius:4px;padding:8px 10px;margin-bottom:8px;font-size:14px}
+.preg .bts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap} .preg .hecho{font:400 12px var(--m);color:var(--ok)}
+#pplanta{margin-bottom:12px} #pfuentes{margin-bottom:12px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:8px 0 12px}
+.fgrid figure{margin:0;background:var(--panel-2,transparent);border-radius:6px;overflow:hidden;border:1px solid rgba(127,127,127,.25)}
+.fgrid img{width:100%;height:120px;object-fit:cover;display:block} .fgrid figcaption{font-size:12px;line-height:1.35;padding:6px 8px}
+.hl{list-style:none;padding:0;margin:6px 0} .hl li{padding:3px 0 3px 18px;position:relative;font-size:14px}
+.hl li::before{content:"";position:absolute;left:2px;top:9px;width:10px;height:10px;border-radius:50%;background:currentColor}
+.e-cerrado,.e-aplicado,.e-coherente{color:var(--ok)} .e-abierto{color:var(--apr)} .e-mina,.e-falta{color:var(--no)} #pestado{margin-bottom:12px} #iestado{width:100%;max-width:1100px;height:auto;display:block;margin:0 auto 10px;border-radius:4px;background:#fff}
 .piezas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .pieza{border:1px solid var(--linea);border-left:6px solid var(--c);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .pieza .t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap} .pieza .t b{font:600 16px var(--d)} .pieza .t span{font-size:13px;color:var(--c);font-weight:600}
@@ -104,8 +115,36 @@ h1{font:700 20px/1.2 var(--d);margin:0} h2{font:600 12px/1.2 var(--m);letter-spa
     <div><h1 id="titulo">Mesa del edificio</h1><p id="sub">Cargando…</p></div>
     <div class="res" id="resumen" aria-label="Resumen de la matriz"></div>
   </div>
+  <section class="panel" id="pproceso" aria-label="Qué está haciendo el proceso" hidden>
+    <h2>Qué está haciendo</h2>
+    <div class="proc">
+      <div><h3 class="h3">Necesita de ti</h3><div id="pregs"></div></div>
+      <div><h3 class="h3">Última vuelta <span id="dfecha" class="sv"></span></h3><ul id="dfrases" class="dl"></ul></div>
+      <div><h3 class="h3">Lo que toca ahora</h3><div id="dsig" class="msg" style="margin:0"></div></div>
+    </div>
+  </section>
+  <section class="panel" id="pfuentes" aria-label="Las fotos que se usan" hidden>
+    <h2>0 · Las fotos: cuáles se usan y qué dicen juntas</h2>
+    <p class="msg" id="tfuentes" style="margin:0 0 4px"></p>
+    <div class="fgrid" id="gfuentes"></div>
+    <h3 class="h3">Lo que dicen varias fotos a la vez</h3><ul class="hl" id="hfuentes"></ul>
+    <details><summary>Qué parte está vista por cuántas fuentes</summary>
+      <img id="icobertura" alt="Tabla: cada parte del edificio, para la planta y para el alzado, con las fotos que la sostienen" style="width:100%;max-width:1150px;height:auto;display:block;margin:8px auto;background:#fff;border-radius:4px"></details>
+  </section>
+  <section class="panel" id="ptablero" aria-label="Planos del edificio según lo que se sabe" hidden>
+    <h2>1 · Planos del edificio, según lo que se sabe</h2>
+    <p class="msg" id="ttablero" style="margin:0 0 8px"></p>
+    <img id="itablero" alt="Planta, alzado y sección sacados de las medidas del proyecto; el trazo de cada línea indica lo segura que es" style="width:100%;max-width:1400px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:4px">
+    <div id="ltablero"></div>
+  </section>
+  <section class="panel" id="pplanta" aria-label="Planta de cubiertas" hidden>
+    <h2>1 · Planta de cubiertas</h2>
+    <p class="msg" id="tplanta" style="margin:0 0 8px"></p>
+    <img id="iplanta" alt="Planta de cubiertas dibujada sobre la vista de satélite y como plano" style="width:100%;max-width:1200px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:4px">
+    <h3 class="h3">Lo que la planta ha sacado de cruzar las fotos</h3><ul class="hl" id="dplanta"></ul>
+  </section>
   <section class="panel" id="pestado" aria-label="Qué está medido y qué no">
-    <h2>Qué está medido y qué no</h2>
+    <h2>Volumen: qué está medido y qué no</h2>
     <img id="iestado" alt="Planta y perspectiva del modelo, cada pieza pintada según lo medida que está" hidden>
     <div class="piezas" id="piezas"></div>
     <div class="fila"><button id="bSubirOtra">Subir una foto del edificio</button><span class="msg" id="msubir" style="margin:0"></span></div>
@@ -177,8 +216,8 @@ async function cargar() {
   $("sub").textContent = D.sin_matriz ? `Modelo en construcción · ${(D.piezas || []).length} piezas · ${Object.keys(D.fotos).length} fotos y vistas de satélite usadas para medir.`
     : `${D.zonas.length} zonas · ${D.columnas.length} fotos · ${tot} celdas contrastadas el ${D.fecha_base}; ${cad} caducadas porque cambió alguna medida desde entonces.`;
   const r = $("resumen"); if (!D.sin_matriz) r.replaceChildren(...ESTADOS.filter(s => D.resumen[s] != null).map(s => el("span", { class: "ch s-" + s, text: `${s} ${D.resumen[s]}` })));
-  pintarFaltan();
-  pintarZonas(); const z0 = D.zonas.find(z => D.celdasPorZona[z.id]) || D.zonas[0]; elegirZona(z0.id);
+  pintarFaltan(); pintarProceso(); pintarFuentes(); pintarTablero(); pintarPlanta();
+  pintarZonas(); const z0 = D.zonas.find(z => D.celdasPorZona[z.id]) || D.zonas[0]; if (z0) elegirZona(z0.id);          // un proyecto sin zonas todavía también se enseña
   iniciar3D(); conectarDb();
 }
 
@@ -309,6 +348,83 @@ function pintar() {
   [["esc", "var(--cad)"], ["med", "var(--medida)"]].forEach(([k, c]) => { if (S[k] && S[k].length) s.append(forma({ tipo: S[k].length === 2 ? "medida" : "punto", pts: S[k].length === 2 ? S[k] : [S[k][0], S[k][0]] }, c, 3)); });
 }
 function zoom(v) { $("cont").style.width = (v * 100) + "%"; }
+
+/* ------------------------------------------------------------------ el proceso: diario, siguiente jugada y preguntas */
+S.resp = {};
+function pintarFuentes() {
+  const F = S.D.fuentes; if (!F) return; $("pfuentes").hidden = false; $("icobertura").src = "cobertura.png";
+  $("tfuentes").textContent = `Se han revisado ${F.total} imágenes; ${F.del_edificio} son de este edificio. Estas ${F.elegidas.length} se han elegido para que cada parte se vea en al menos dos fuentes distintas, para la planta y para el alzado.` +
+    (F.errores_curador ? ` El filtro automático se equivocó en ${F.errores_curador}: por eso cada foto se lee también entera.` : "") + (F.huecos.length ? ` Falta: ${F.huecos.join("; ")}.` : " No falta ninguna vista.");
+  const corto = e => {
+    const h = e.nuevos_hechos || [], c = e.nuevas_casillas || [];
+    const partes = [...new Set(c.map(x => x[0].replace(/_/g, " ")))], usos = [...new Set(c.map(x => x[1]))];
+    let t = h.length ? "Ve que " + h[0] + (h.length > 1 ? ` (y ${h.length - 1} cosa${h.length > 2 ? "s" : ""} más)` : "") + "." : "";
+    if (partes.length) t += ` Aporta ${usos.map(u => u === "planta" ? "planta" : "alzado").join(" y ")} de ${partes.length > 3 ? partes.length + " partes" : partes.join(", ")}.`;
+    return t.trim() || e.motivo;
+  };
+  $("gfuentes").replaceChildren(...F.elegidas.map(e => el("figure", {}, el("img", { src: e.img, alt: e.motivo, loading: "lazy", title: e.motivo }), el("figcaption", { text: corto(e) }))));
+  const nombre = { cerrado: "seguro", abierto: "solo una fuente", mina: "se contradicen" };
+  $("hfuentes").replaceChildren(...F.hechos.map(h => el("li", { class: "e-" + h.estado, text: `${h.texto} — ${nombre[h.estado]} (${h.fuentes} fuente${h.fuentes === 1 ? "" : "s"}, ${h.fotos} fotos)` })));
+}
+function pintarTablero() {
+  const T = S.D.tablero; if (!T) return; $("ptablero").hidden = false; $("itablero").src = "planos_tablero.png";
+  const L = T.lineas, r = T.resumen || {};
+  $("ttablero").textContent = `Estos planos salen de las medidas del proyecto, no de un dibujo hecho a ojo. ${T.piezas} piezas. ` +
+    `De sus líneas, ${L.confirmadas} están confirmadas por dos fuentes independientes, ${L.una_fuente} dependen de una sola, ${L.supuestas} son supuestos` +
+    (L.otra_epoca ? ` y ${L.otra_epoca} solo se conocen por fuentes de otra época` : "") + `. ` + (r.niebla ? `Quedan ${r.niebla} datos de los que no se sabe nada. ` : "") +
+    (T.epoca ? `Época del proyecto: ${T.epoca}. ` : "") + `El modelo 3D de más abajo es el anterior: todavía no sale de estos planos.`;
+  const bloque = (titulo, items, clase) => items.length ? [el("h3", { class: "h3", text: titulo }), el("ul", { class: "hl" }, items.map(t => el("li", { class: clase, text: t })))] : [];
+  const falta = T.no_se_puede.map(x => `${x.nombre}, en ${x.vista === "seccion" ? "la sección" : x.vista === "planta" ? "la planta" : "el alzado"}: falta ${x.falta.join(" y ") || "la forma"}`);
+  $("ltablero").replaceChildren(
+    ...bloque("Fuentes que se contradicen", T.minas, "e-mina"),
+    ...bloque("Lo que las fotos dicen y las medidas no cumplen", (T.vistas || []).filter(v => v.estado === "desmentida").map(v => v.texto), "e-mina"),
+    ...bloque("Lo que las fotos dicen de unas piezas respecto a otras", (T.vistas || []).filter(v => v.estado !== "desmentida").map(v => v.texto), ""),
+    ...bloque("Ha cambiado desde la época del proyecto, o una fuente falla", T.cambios, "e-abierto"),
+    ...bloque("Lecturas que se apartan de las demás", T.discordantes, "e-abierto"),
+    ...bloque("Supuestos descartados porque chocaban con medidas", T.descartados, "e-abierto"),
+    ...bloque("No se puede dibujar todavía", falta, "e-falta"),
+    ...bloque("De lo grande a lo pequeño: por dónde va", (T.niveles || []).map(n => `${n.nombre[0].toUpperCase() + n.nombre.slice(1)}: ${n.atadas} de ${n.piezas} con alguna cara atada` + (n.abierto ? "" : " (todavía no toca)")), ""),
+    ...bloque("Lo siguiente que hace falta", T.peticiones.map(p => ({ leer: "Leer", buscar: "Buscar", resolver: "Decidir" }[p.tipo] || p.tipo) + ": " + p.texto), ""),
+    ...bloque("Lo que se pide a quien mira las fotos", T.encargos || [], ""),
+    ...bloque("Forma levantada con vídeo", T.forma ? [`${T.forma.resumen}. Entran ${T.forma.dentro} tomas del vídeo; ${T.forma.apartadas} se apartan, cada una con su motivo.`, ...T.forma.avisos] : [], T.forma && T.forma.avisos.some(a => a.includes("no cuadra")) ? "e-mina" : ""),
+    ...bloque("Todavía no toca buscarlo", T.espera || [], "e-abierto"),
+    ...bloque("Visto en las fotos, pero no ha entrado en las cuentas", T.no_entran || [], "e-abierto"),
+    ...bloque("Avisos", T.avisos, "e-abierto"));
+  const h = document.querySelector("#modelo h2"); if (h) { h.textContent = "Modelo anterior (todavía no sale de los planos de arriba)"; h.style.color = "var(--no)"; }
+}
+function pintarPlanta() {
+  const P = S.D.planta; if (!P) return; $("pplanta").hidden = false; $("iplanta").src = "planta.png";
+  $("tplanta").textContent = `El primer plano del edificio, antes que el volumen. ${P.automaticos} elementos los ha sacado el programa solo, ${P.trazados} están trazados leyendo la imagen (a corregir)` + (P.deducidos ? ` y ${P.deducidos} se han deducido cruzando varias fotos.` : ".") +
+    (P.sin_ver.length ? ` No se ve: ${P.sin_ver.join("; ")}.` : "") + (P.coincide != null ? ` El modelo 3D de abajo solo coincide un ${Math.round(P.coincide * 100)} % con esta planta: todavía no sale de los planos y no es válido.` : "");
+  const nombre = { aplicado: "aplicado", coherente: "encaja", abierto: "por comprobar", falta: "falta en la planta" };
+  $("dplanta").replaceChildren(...(P.deducciones || []).map(d => el("li", { class: "e-" + d.estado, text: `${nombre[d.estado] || d.estado}: ${d.texto}` })));
+  if (P.coincide != null && P.coincide < 0.8) { const h = document.querySelector("#modelo h2"); h.textContent = "Modelo (no válido: no sale aún de los planos)"; h.style.color = "var(--no)"; }
+}
+function pintarProceso() {
+  const D = S.D.diario || [], Q = S.D.preguntas || [], A = (S.D.tablero && S.D.tablero.pasada) || []; if (!D.length && !Q.length && !A.length) return; $("pproceso").hidden = false;
+  const nada = v => v && v.frases && v.frases.length === 1 && v.frases[0].startsWith("Nada nuevo");
+  const ult = D[D.length - 1], u = nada(ult) ? ([...D].reverse().find(v => !nada(v)) || ult) : ult;          // la última vuelta en la que cambió algo
+  $("dfrases").replaceChildren(...(u ? u.frases : []).map(f => el("li", { text: f })),
+    ...(u && u.disparador && u.disparador !== "proyecto" ? [el("li", { class: "sv", text: "La lanzó: " + u.disparador.replace("llega: ", "llegó ") + "." })] : []),
+    ...(ult && ult !== u ? [el("li", { class: "sv", text: `Después, nada nuevo (última mirada: ${ult.fecha.replace("T", " ")}).` })] : []));
+  $("dfecha").textContent = u ? "· " + u.fecha.replace("T", " ") : "";
+  if (A.length) {                                                       // lo que toca ahora: la pasada del buscaminas
+    const pre = { toca: "Toca", parado: "Se para", espera: "Espera", dato: "", aviso: "Aviso" };
+    $("dsig").replaceChildren(el("ul", { class: "dl" }, A.slice(0, 12).map(a => el("li", { class: a.tipo === "parado" ? "e-abierto" : a.tipo === "toca" ? "e-hecho" : "", text: (pre[a.tipo] ? pre[a.tipo] + ": " : "") + a.texto }))));
+  } else $("dsig").textContent = ult && ult.siguiente ? `${ult.siguiente.que}: ${ult.siguiente.detalle}` : "Nada pendiente.";
+  const P = $("pregs"); P.replaceChildren();
+  const E = (S.D.tablero && S.D.tablero.encargos) || [];             // los encargos esperan a alguien que mire las imágenes y conteste
+  if (!Q.length && E.length) P.append(el("p", { class: "msg", style: "margin:0 0 6px", text: `${E.length} encargo${E.length > 1 ? "s esperan" : " espera"} a alguien que mire las imágenes y conteste:` }),
+    el("ul", { class: "dl" }, E.slice(0, 5).map(t => el("li", { text: t }))));
+  else if (!Q.length) P.append(el("p", { class: "msg", style: "margin:0", text: "Ahora mismo, nada. Sigue trabajando con lo que tiene." }));
+  Q.forEach(q => { const r = S.resp[q.id];
+    P.append(el("div", { class: "preg" }, el("div", { text: q.texto }), r ? el("div", { class: "hecho", text: `Respondido: ${r}. Se aplica en la siguiente vuelta.` })
+      : el("div", { class: "bts" }, ...[["Sí", "si"], ["No", "no"], ["No sé", "no_se"]].map(([t, v]) => el("button", { text: t, onclick: () => responderPregunta(q, v) }))))); });
+}
+async function responderPregunta(q, v) {
+  S.resp[q.id] = v; pintarProceso();
+  if (S.db) { try { await S.db.collection("respuestas").add({ pregunta: q.id, respuesta: v, creada: Date.now() }); } catch (e) { delete S.resp[q.id]; pintarProceso(); } }
+}
 
 /* ------------------------------------------------------------------ fotos que faltan y fotos subidas a mano */
 S.subidas = []; S.para = null;

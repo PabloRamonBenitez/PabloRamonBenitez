@@ -1,0 +1,19 @@
+{
+ "formato": 1,
+ "lecturas": [
+  {
+   "id": "C12-P-ortofoto_bing",
+   "cota": "C12",
+   "valor": 22.375,
+   "margen": 1.98,
+   "evidencias": [
+    "ortofoto_bing"
+   ],
+   "etiqueta": "ortofoto_bing (leído por el proceso)",
+   "metodo": "anillo emparejado entre fuentes",
+   "base": "literal",
+   "origen": "proceso",
+   "fisico": "FIS2"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "formato": 1,
+ "epoca": "hoy",
+ "lecturas": [
+  {
+   "proveedor": "esri",
+   "pieza": "platillo",
+   "variable": "W",
+   "factor": 2,
+   "m_px": 0.19028,
+   "radio_m": 19.56,
+   "centro_m": [
+    9.06,
+    -3.11
+   ],
+   "contorno_visto": 0.66,
+   "ajuste_m": 0.47,
+   "desplazado_m": 11.3,
+   "fiable": false
+  },
+  {
+   "proveedor": "bing",
+   "pieza": "platillo",
+   "variable": "W",
+   "factor": 2,
+   "m_px": 0.19028,
+   "radio_m": 17.32,
+   "centro_m": [
+    0.02,
+    3.7
+   ],
+   "contorno_visto": 0.73,
+   "ajuste_m": 0.31,
+   "desplazado_m": 0.1,
+   "fiable": true
+  }
+ ]
+}

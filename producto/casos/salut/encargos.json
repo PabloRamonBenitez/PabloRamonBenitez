@@ -1,0 +1,327 @@
+{
+ "formato": 1,
+ "encargos": [
+  {
+   "id": "medir_anillos:barril:visera",
+   "herramienta": "medir_anillos",
+   "pieza": "barril",
+   "foto": "F02",
+   "referencia": "visera",
+   "texto": "Barril: medir su radio y sus cotas por su contorno en «F02», tomando Visera como referencia (hay que señalar el contorno de las dos). Es la segunda fuente, independiente, que hace falta para cerrarlo.",
+   "responde_en": "anillos.json",
+   "marcar": [
+    "de Visera (la referencia) y de Barril: los extremos izquierdo y derecho de su borde de abajo o del de arriba y, si se ve, su punto más cercano"
+   ],
+   "respuesta": {
+    "foto": "F02",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "conjunto": "[{pieza: visera o barril, borde: arriba | abajo, marcas: {izq: [x, y], der: [x, y], cerca?: [x, y]}}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F02",
+     "pieza": "barril",
+     "variables": [
+      "radio"
+     ],
+     "herramienta": "medir_anillos",
+     "motivo": "por qué no se puede, en una frase"
+    }
+   }
+  },
+  {
+   "id": "leer_alzado:cuello",
+   "herramienta": "leer_alzado",
+   "pieza": "cuello",
+   "foto": "F02",
+   "referencia": null,
+   "texto": "Cuello: medir alto leyendo la foto «F02» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto). Es la segunda fuente, independiente, que hace falta para cerrarlo.",
+   "responde_en": "alzados.json",
+   "marcar": [
+    "los dos pies de Cuello, sobre su línea de suelo: los extremos de su diámetro, que la planta ya da y hace de escala",
+    "lo más alto de Cuello en ese mismo plano (la cima del arco, si es un arco): al ser redonda, los pies y lo alto se toman en sus bordes izquierdo y derecho, no en el centro",
+    "si se ven, dos verticales (marcos, juntas, aristas) y dos horizontales (la línea del suelo, un dintel): sirven para comprobar que la foto está de frente",
+    "todo lo señalado tiene que estar en el mismo plano que la escala; lo que esté más cerca o más lejos sale a otra escala"
+   ],
+   "respuesta": {
+    "foto": "F02",
+    "pieza": "cuello",
+    "vista": "frente | costado | detras",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "escala": {
+     "variable": "W",
+     "factor": 1
+    },
+    "base": "[[x, y], [x, y]]",
+    "puntos": "[{variable: H, punto: [x, y]}]",
+    "simetrica": "true si es un arco simétrico",
+    "verticales": "[[x0, y0, x1, y1], …]",
+    "horizontales": "[[x0, y0, x1, y1], …]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F02",
+     "pieza": "cuello",
+     "variables": [
+      "H"
+     ],
+     "herramienta": "leer_alzado",
+     "motivo": "por qué no se puede, en una frase"
+    }
+   }
+  },
+  {
+   "id": "leer_alzado:columna",
+   "herramienta": "leer_alzado",
+   "pieza": "columna",
+   "foto": "F09",
+   "referencia": null,
+   "texto": "Columna: medir alto leyendo la foto «F09» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto).",
+   "responde_en": "alzados.json",
+   "marcar": [
+    "los dos pies de Columna, sobre su línea de suelo: los extremos de su diámetro, que la planta ya da y hace de escala",
+    "lo más alto de Columna en ese mismo plano (la cima del arco, si es un arco): al ser redonda, los pies y lo alto se toman en sus bordes izquierdo y derecho, no en el centro",
+    "si se ven, dos verticales (marcos, juntas, aristas) y dos horizontales (la línea del suelo, un dintel): sirven para comprobar que la foto está de frente",
+    "todo lo señalado tiene que estar en el mismo plano que la escala; lo que esté más cerca o más lejos sale a otra escala"
+   ],
+   "respuesta": {
+    "foto": "F09",
+    "pieza": "columna",
+    "vista": "frente | costado | detras",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "escala": {
+     "variable": "W",
+     "factor": 1
+    },
+    "base": "[[x, y], [x, y]]",
+    "puntos": "[{variable: H, punto: [x, y]}]",
+    "simetrica": "true si es un arco simétrico",
+    "verticales": "[[x0, y0, x1, y1], …]",
+    "horizontales": "[[x0, y0, x1, y1], …]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F09",
+     "pieza": "columna",
+     "variables": [
+      "z",
+      "H"
+     ],
+     "herramienta": "leer_alzado",
+     "motivo": "por qué no se puede, en una frase"
+    }
+   }
+  },
+  {
+   "id": "leer_alzado:remate",
+   "herramienta": "leer_alzado",
+   "pieza": "remate",
+   "foto": "F09",
+   "referencia": null,
+   "texto": "Remate: medir alto leyendo la foto «F09» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto).",
+   "responde_en": "alzados.json",
+   "marcar": [
+    "los dos pies de Remate, sobre su línea de suelo: los extremos de su diámetro, que la planta ya da y hace de escala",
+    "lo más alto de Remate en ese mismo plano (la cima del arco, si es un arco): al ser redonda, los pies y lo alto se toman en sus bordes izquierdo y derecho, no en el centro",
+    "si se ven, dos verticales (marcos, juntas, aristas) y dos horizontales (la línea del suelo, un dintel): sirven para comprobar que la foto está de frente",
+    "todo lo señalado tiene que estar en el mismo plano que la escala; lo que esté más cerca o más lejos sale a otra escala"
+   ],
+   "respuesta": {
+    "foto": "F09",
+    "pieza": "remate",
+    "vista": "frente | costado | detras",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "escala": {
+     "variable": "W",
+     "factor": 1
+    },
+    "base": "[[x, y], [x, y]]",
+    "puntos": "[{variable: H, punto: [x, y]}]",
+    "simetrica": "true si es un arco simétrico",
+    "verticales": "[[x0, y0, x1, y1], …]",
+    "horizontales": "[[x0, y0, x1, y1], …]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F09",
+     "pieza": "remate",
+     "variables": [
+      "z",
+      "H"
+     ],
+     "herramienta": "leer_alzado",
+     "motivo": "por qué no se puede, en una frase"
+    }
+   }
+  },
+  {
+   "id": "leer_alzado:tambor",
+   "herramienta": "leer_alzado",
+   "pieza": "tambor",
+   "foto": "F09",
+   "referencia": null,
+   "texto": "Tambor: medir alto leyendo la foto «F09» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto).",
+   "responde_en": "alzados.json",
+   "marcar": [
+    "los dos pies de Tambor, sobre su línea de suelo: los extremos de su diámetro, que la planta ya da y hace de escala",
+    "lo más alto de Tambor en ese mismo plano (la cima del arco, si es un arco): al ser redonda, los pies y lo alto se toman en sus bordes izquierdo y derecho, no en el centro",
+    "si se ven, dos verticales (marcos, juntas, aristas) y dos horizontales (la línea del suelo, un dintel): sirven para comprobar que la foto está de frente",
+    "todo lo señalado tiene que estar en el mismo plano que la escala; lo que esté más cerca o más lejos sale a otra escala"
+   ],
+   "respuesta": {
+    "foto": "F09",
+    "pieza": "tambor",
+    "vista": "frente | costado | detras",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "escala": {
+     "variable": "W",
+     "factor": 1
+    },
+    "base": "[[x, y], [x, y]]",
+    "puntos": "[{variable: H, punto: [x, y]}]",
+    "simetrica": "true si es un arco simétrico",
+    "verticales": "[[x0, y0, x1, y1], …]",
+    "horizontales": "[[x0, y0, x1, y1], …]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F09",
+     "pieza": "tambor",
+     "variables": [
+      "z",
+      "H"
+     ],
+     "herramienta": "leer_alzado",
+     "motivo": "por qué no se puede, en una frase"
+    }
+   }
+  },
+  {
+   "id": "leer_alzado:banda",
+   "herramienta": "leer_alzado",
+   "pieza": "banda",
+   "foto": "F09",
+   "referencia": null,
+   "texto": "Banda acristalada: medir alto leyendo la foto «F09» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto).",
+   "responde_en": "alzados.json",
+   "marcar": [
+    "los dos pies de Banda acristalada, sobre su línea de suelo: los extremos de su diámetro, que la planta ya da y hace de escala",
+    "lo más alto de Banda acristalada en ese mismo plano (la cima del arco, si es un arco): al ser redonda, los pies y lo alto se toman en sus bordes izquierdo y derecho, no en el centro",
+    "si se ven, dos verticales (marcos, juntas, aristas) y dos horizontales (la línea del suelo, un dintel): sirven para comprobar que la foto está de frente",
+    "todo lo señalado tiene que estar en el mismo plano que la escala; lo que esté más cerca o más lejos sale a otra escala"
+   ],
+   "respuesta": {
+    "foto": "F09",
+    "pieza": "banda",
+    "vista": "frente | costado | detras",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "escala": {
+     "variable": "W",
+     "factor": 1
+    },
+    "base": "[[x, y], [x, y]]",
+    "puntos": "[{variable: H, punto: [x, y]}]",
+    "simetrica": "true si es un arco simétrico",
+    "verticales": "[[x0, y0, x1, y1], …]",
+    "horizontales": "[[x0, y0, x1, y1], …]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F09",
+     "pieza": "banda",
+     "variables": [
+      "z",
+      "H"
+     ],
+     "herramienta": "leer_alzado",
+     "motivo": "por qué no se puede, en una frase"
+    }
+   }
+  },
+  {
+   "id": "medir_en_google_earth:base",
+   "herramienta": "medir_en_google_earth",
+   "pieza": "base",
+   "foto": null,
+   "texto": "Base (planta baja y alas): medir en Google Earth el ancho de Base (planta baja y alas).",
+   "responde_en": "google_earth.json",
+   "marcar": [
+    "el ancho de Base (planta baja y alas): desde arriba, con la regla: lo largo de su fachada principal, de esquina a esquina"
+   ],
+   "pasos": [
+    {
+     "variable": "W",
+     "pide": "el ancho de Base (planta baja y alas)",
+     "como": "desde arriba, con la regla: lo largo de su fachada principal, de esquina a esquina",
+     "factor": 1.0,
+     "pieza": "base",
+     "id": "base.W"
+    }
+   ],
+   "respuesta": {
+    "quien": "quién ha medido",
+    "medidas": "[{pieza y variable de cada paso, valor: metros (lo medido × factor del paso), margen: metros (lo que dudas), como: en una frase}]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "google_earth",
+     "pieza": "base",
+     "variables": [
+      "W"
+     ],
+     "motivo": "por qué no se puede, en una frase"
+    }
+   }
+  },
+  {
+   "id": "leer_alzado:visera",
+   "herramienta": "leer_alzado",
+   "pieza": "visera",
+   "foto": "F09",
+   "referencia": null,
+   "texto": "Visera: medir alto leyendo la foto «F09» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto).",
+   "responde_en": "alzados.json",
+   "marcar": [
+    "los dos pies de Visera, sobre su línea de suelo: los extremos de su diámetro, que la planta ya da y hace de escala",
+    "lo más alto de Visera en ese mismo plano (la cima del arco, si es un arco): al ser redonda, los pies y lo alto se toman en sus bordes izquierdo y derecho, no en el centro",
+    "si se ven, dos verticales (marcos, juntas, aristas) y dos horizontales (la línea del suelo, un dintel): sirven para comprobar que la foto está de frente",
+    "todo lo señalado tiene que estar en el mismo plano que la escala; lo que esté más cerca o más lejos sale a otra escala"
+   ],
+   "respuesta": {
+    "foto": "F09",
+    "pieza": "visera",
+    "vista": "frente | costado | detras",
+    "tamano": "[ancho, alto] de la foto en píxeles",
+    "escala": {
+     "variable": "W",
+     "factor": 1
+    },
+    "base": "[[x, y], [x, y]]",
+    "puntos": "[{variable: H, punto: [x, y]}]",
+    "simetrica": "true si es un arco simétrico",
+    "verticales": "[[x0, y0, x1, y1], …]",
+    "horizontales": "[[x0, y0, x1, y1], …]"
+   },
+   "si_no_se_puede": {
+    "responde_en": "no_se_puede.json",
+    "respuesta": {
+     "fuente": "F09",
+     "pieza": "visera",
+     "variables": [
+      "z",
+      "H"
+     ],
+     "herramienta": "leer_alzado",
+     "motivo": "por qué no se puede, en una frase"
+    }
+   }
+  }
+ ]
+}

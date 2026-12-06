@@ -5,7 +5,7 @@ import os, re
 RAIZ = os.path.join(os.path.dirname(__file__), "..", "..")
 GENERICO = ["expediente", "representador", "pantalla", "proceso"]
 NOMBRES = r"salut|салют|crematori|крематор|kyiv|kiev|київ|киев|podgorn|miletsk|alamy|torres blancas|narkomfin|ukrinte|casa de las flores"
-CASOS = ("salut", "crematorio")
+CASOS = ("salut", "crematorio", "instituto")
 
 
 def _archivos():

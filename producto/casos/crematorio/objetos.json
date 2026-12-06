@@ -1,0 +1,64 @@
+{
+ "formato": 1,
+ "nota": "Señalado por Claude el 05/12 por la noche contestando los encargos de la pasada. 1909899375c199: la sala de las gradas a la derecha (por eso, la sur); su base, donde la fachada toca el suelo (línea 604), y lo más alto del borde de la concha, en el plano de la fachada (línea 120,5: las salas son más altas delante y bajan hacia atrás). Escala: una furgoneta de techo alto (tipo Volkswagen Crafter o Mercedes Sprinter) y dos personas de pie, unos metros por delante de la fachada. Comprobación: medida con las personas, la furgoneta da 2,8 m, lo que mide ese modelo.",
+ "lecturas": [
+  {
+   "foto": "1909899375c199.jpg",
+   "pieza": "sala_sur",
+   "que": "H",
+   "pieza_px": [
+    [
+     200,
+     604
+    ],
+    [
+     200,
+     120.5
+    ]
+   ],
+   "profundidad": "delante",
+   "error_al_senalar_px": 2.0,
+   "objetos": [
+    {
+     "objeto": "furgoneta_techo_alto",
+     "px": [
+      [
+       380,
+       651.5
+      ],
+      [
+       380,
+       585.5
+      ]
+     ]
+    },
+    {
+     "objeto": "persona_adulta",
+     "px": [
+      [
+       295,
+       656.25
+      ],
+      [
+       295,
+       615.5
+      ]
+     ]
+    },
+    {
+     "objeto": "persona_adulta",
+     "px": [
+      [
+       350,
+       655.0
+      ],
+      [
+       350,
+       615.75
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

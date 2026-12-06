@@ -1,0 +1,165 @@
+<title>Mapa del producto (06/12)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una hoja de proyecto. Columna única de lectura; los dos dibujos (arquitectura y línea temporal) mandan. */
+:root{
+  --papel:#f3f5f4; --hoja:#ffffff; --tinta:#16211f; --tinta2:#55635f; --linea:#c9d2cf;
+  --hecho:#1f7a5c; --hecho-f:#dff1ea; --parcial:#a66a00; --parcial-f:#fbeed3; --falta:#b3372f; --falta-f:#f9e1de;
+  --agente:#1d4f8f; --agente-f:#e2ecf8;
+  --d:"Archivo","Helvetica Neue",Arial,sans-serif; --t:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif; --m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --papel:#101615; --hoja:#18201e; --tinta:#e8eeec; --tinta2:#a3b1ad; --linea:#33403c;
+  --hecho:#5fcfa6; --hecho-f:#143229; --parcial:#f0b955; --parcial-f:#3a2c0e; --falta:#f08a80; --falta-f:#3d1a17;
+  --agente:#8ab8f0; --agente-f:#16283f; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --papel:#101615; --hoja:#18201e; --tinta:#e8eeec; --tinta2:#a3b1ad; --linea:#33403c;
+  --hecho:#5fcfa6; --hecho-f:#143229; --parcial:#f0b955; --parcial-f:#3a2c0e; --falta:#f08a80; --falta-f:#3d1a17;
+  --agente:#8ab8f0; --agente-f:#16283f; color-scheme:dark }
+body{background:var(--papel);color:var(--tinta);font:16px/1.55 var(--t);padding-block:28px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1{font:700 clamp(28px,5vw,40px)/1.1 var(--d);margin:0;text-wrap:balance}
+h2{font:700 22px/1.2 var(--d);margin:0 0 4px;text-wrap:balance}
+h3{font:600 15px/1.3 var(--t);margin:0}
+p{margin:0;max-width:68ch}
+.sub{color:var(--tinta2)}
+section{display:flex;flex-direction:column;gap:14px}
+.hoja{background:var(--hoja);border:1px solid var(--linea);border-radius:6px;padding:18px}
+.scroll{overflow-x:auto}
+svg{display:block;max-width:100%;height:auto;min-width:860px;font-family:var(--t)}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--tinta2);font-size:14px;max-width:72ch}
+.chip{display:inline-block;font:500 12px/1 var(--m);padding:4px 7px;border-radius:3px;white-space:nowrap}
+.c-h{background:var(--hecho-f);color:var(--hecho)} .c-p{background:var(--parcial-f);color:var(--parcial)} .c-f{background:var(--falta-f);color:var(--falta)} .c-a{background:var(--agente-f);color:var(--agente)}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--tinta2);align-items:center}
+/* svg */
+.b{fill:var(--hoja);stroke:var(--tinta);stroke-width:1.3}
+.bh{fill:var(--hecho-f);stroke:var(--hecho);stroke-width:1.5}
+.bp{fill:var(--parcial-f);stroke:var(--parcial);stroke-width:1.5}
+.bf{fill:var(--falta-f);stroke:var(--falta);stroke-width:1.5;stroke-dasharray:6 4}
+.ba{fill:var(--agente-f);stroke:var(--agente);stroke-width:2}
+.t{fill:var(--tinta);font-size:13px} .tb{fill:var(--tinta);font-size:14px;font-weight:600} .ts{fill:var(--tinta2);font-size:11.5px}
+.tm{fill:var(--tinta2);font-size:11px;font-family:var(--m)}
+.fl{stroke:var(--tinta);stroke-width:1.4;fill:none} .fld{stroke:var(--tinta2);stroke-width:1.3;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--tinta)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:640px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font:600 12px/1.2 var(--m);letter-spacing:.04em;text-transform:uppercase;color:var(--tinta2)}
+td code,p code,li code{font:13px var(--m);background:var(--papel);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+/* línea temporal */
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--linea)}
+.tl li:last-child{border-bottom:0}
+.quien{font:600 12px/1.2 var(--m);letter-spacing:.03em;text-transform:uppercase;padding-top:3px}
+.q-tu{color:var(--tinta)} .q-ag{color:var(--agente)} .q-si{color:var(--tinta2)}
+.paso{display:flex;flex-direction:column;gap:6px;min-width:0}
+.paso p{font-size:15px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.dos > div{min-width:0;display:flex;flex-direction:column;gap:8px}
+ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:520px){ .tl li{grid-template-columns:1fr;gap:4px} }
+</style>
+
+<main>
+<header style="display:flex;flex-direction:column;gap:10px">
+  <h1>Arquitectura del producto · estado a 6 de diciembre</h1>
+  <p class="sub">El mismo diagrama de siempre con el estado real de cada caja a día de hoy. El centro es el <b>tablero</b>. El camino principal no necesita vídeo: el <b>buscaminas</b> decide qué toca en cada dato, encarga al agente lo que hay que señalar y lee la respuesta. El <b>motor de forma</b> se suma cuando hay vídeo. Las flechas a trazos son lo que aún no está conectado o se hace a mano.</p>
+  <div class="leyenda"><span class="chip c-h">hecho</span><span class="chip c-p">a medias</span><span class="chip c-f">no existe</span><span class="chip c-a">agente</span></div>
+</header>
+<section><figure class="hoja"><div class="scroll">
+<svg viewBox="0 0 1000 812" role="img" aria-label="Arquitectura a 6 de diciembre. Arriba, los proyectos: un edificio es un proyecto que guarda sus fotos, lecturas, medidas, volúmenes y versiones. Dentro de un proyecto: el usuario da un nombre; el agente de búsqueda consulta fuentes y deja evidencias en el expediente, que es el centro; los lectores, planos y volumen, el comprobador y el buscaminas leen y escriben el tablero; el buscaminas encarga al agente lo que hay que señalar y la respuesta vuelve a los lectores, a mano; el motor de forma saca la superficie real de un vídeo, cuando lo hay, y está unido al tablero en los dos sentidos; la pantalla enseña el modelo pintado por estado y devuelve lo que el usuario corrige.">
+  <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="pt"/></marker></defs>
+
+  <!-- barra de proyectos -->
+  <rect class="bp" x="20" y="6" width="960" height="58" rx="4"/>
+  <text class="tb" x="36" y="26">PROYECTOS · un edificio = un proyecto</text>
+  <text class="t" x="330" y="26">Hotel Salut  ·  Crematorio de Kyiv  ·  Instituto de Información  ·  + nuevo</text>
+  <text class="ts" x="36" y="44">Cada proyecto guarda: fuentes (fotos, planos, vídeo) · lecturas y medidas · tablero · planos y volumen · diario</text>
+  <text class="tm" x="36" y="58">hoy: una carpeta y un comando por edificio (con la forma: --forma); fotos fuera del repositorio; sin lista de proyectos en pantalla</text>
+  <line class="fl" x1="645" y1="64" x2="645" y2="238" marker-end="url(#fa)" marker-start="url(#fa)"/>
+  <text class="ts" x="653" y="96">todo lo que sigue</text><text class="ts" x="653" y="110">pasa dentro de</text><text class="ts" x="653" y="124">un proyecto</text>
+
+  <g transform="translate(0,70)">
+  <rect class="b" x="20" y="40" width="130" height="62" rx="4"/>
+  <text class="tb" x="85" y="66" text-anchor="middle">Tú</text><text class="ts" x="85" y="84" text-anchor="middle">nombre, fotos y vídeo</text>
+
+  <rect class="ba" x="200" y="20" width="300" height="250" rx="4"/>
+  <text class="tb" x="216" y="44">AGENTE DE BÚSQUEDA</text><text class="tm" x="216" y="60">producto/curador/</text>
+  <rect class="bh" x="216" y="72" width="268" height="30" rx="3"/><text class="t" x="228" y="92">1 · Identifica el edificio y su época</text>
+  <rect class="bh" x="216" y="108" width="268" height="30" rx="3"/><text class="t" x="228" y="128">2 · Recoge fotos, planos y textos</text>
+  <rect class="bh" x="216" y="144" width="268" height="30" rx="3"/><text class="t" x="228" y="164">3 · Filtra y clasifica (CLIP, DINOv2)</text>
+  <rect class="bp" x="216" y="180" width="268" height="30" rx="3"/><text class="t" x="228" y="200">4 · ¿Es del edificio? (sin medir)</text>
+  <rect class="bh" x="216" y="216" width="268" height="30" rx="3"/><text class="t" x="228" y="236">5 · Elige la fuente que da cada dato</text>
+  <text class="ts" x="216" y="262">El tablero ya dice qué pedir; nunca lanzado así</text>
+
+  <rect class="b" x="200" y="320" width="300" height="250" rx="4"/>
+  <text class="tb" x="216" y="344">FUENTES QUE CONSULTA</text>
+  <text class="t" x="216" y="370">Wikidata · Nominatim</text><text class="ts" x="216" y="385">quién es, dónde está, foto oficial</text>
+  <text class="t" x="216" y="410">Commons · PastVu · Flickr</text><text class="ts" x="216" y="425">fotos con licencia, fecha y posición</text>
+  <text class="t" x="216" y="450">Ortofoto (Esri, Bing) · SerpAPI</text><text class="ts" x="216" y="465">vista desde arriba con escala · web</text>
+  <text class="t" x="216" y="490">Wikipedia · Prozorro · webs de geometría</text><text class="ts" x="216" y="505">textos, licitaciones, dibujos de formas</text>
+  <text class="t" x="216" y="530">Google Earth · fotos y vídeo que aportas</text><text class="ts" x="216" y="545">Google Earth siempre existe: se mide ahí</text>
+  <line class="fl" x1="350" y1="320" x2="350" y2="272" marker-end="url(#fa)"/><text class="ts" x="358" y="312">responden</text>
+
+  <rect class="bh" x="560" y="170" width="170" height="170" rx="4"/>
+  <text class="tb" x="645" y="196" text-anchor="middle">TABLERO</text><text class="ts" x="645" y="214" text-anchor="middle">del proyecto · el centro</text>
+  <text class="t" x="645" y="240" text-anchor="middle">piezas × ejes</text>
+  <text class="t" x="645" y="260" text-anchor="middle">rangos con su fuente</text>
+  <text class="t" x="645" y="280" text-anchor="middle">dos fuentes para cerrar</text>
+  <text class="t" x="645" y="300" text-anchor="middle">de lo grande a lo pequeño</text>
+  <text class="t" x="645" y="320" text-anchor="middle">dice qué falta</text>
+
+  <rect class="bp" x="790" y="20" width="190" height="84" rx="4"/>
+  <text class="tb" x="805" y="42">LECTORES</text><text class="ts" x="805" y="59">agente señala, algoritmo mide</text>
+  <text class="ts" x="805" y="76">real: plano, caja, abatir, alzado,</text><text class="ts" x="805" y="92">contorno, personas y coches</text>
+
+  <rect class="bp" x="790" y="130" width="190" height="130" rx="4"/>
+  <text class="tb" x="805" y="154">PLANOS Y VOLUMEN</text>
+  <text class="ts" x="805" y="172">Planta, sección, alzado y 3D</text><text class="ts" x="805" y="187">por piezas, con su estado y</text><text class="ts" x="805" y="202">su giro, desde el tablero.</text>
+  <text class="ts" x="805" y="217">Malla: cortes sí, planos no.</text><text class="ts" x="805" y="232">Ningún edificio resuelto</text><text class="ts" x="805" y="247">de punta a punta</text>
+
+  <rect class="bh" x="790" y="275" width="190" height="84" rx="4"/>
+  <text class="tb" x="805" y="299">COMPROBADOR</text><text class="ts" x="805" y="317">dos fuentes independientes</text>
+  <text class="ts" x="805" y="333">minas, épocas, niveles</text><text class="ts" x="805" y="349">auditado · Salut: 10 cerrados</text>
+
+  <rect class="bh" x="790" y="372" width="190" height="62" rx="4"/>
+  <text class="tb" x="805" y="392">BUSCAMINAS</text>
+  <text class="ts" x="805" y="408">un solo cerebro: qué toca,</text><text class="ts" x="805" y="423" style="font-size:10.5px">encargos al agente, diario</text>
+
+  <rect class="bp" x="790" y="445" width="190" height="100" rx="4"/>
+  <text class="tb" x="805" y="467">MOTOR DE FORMA</text>
+  <text class="ts" x="805" y="484">solo si hay vídeo (opcional)</text><text class="ts" x="805" y="499">vídeo → superficie por pasos</text>
+  <text class="ts" x="805" y="514">real: entran 2 de 20 tomas</text><text class="ts" x="805" y="529">real: sin contrastar (cotas)</text>
+  <path class="fl" d="M788 495 H700 V342" marker-end="url(#fa)" marker-start="url(#fa)"/>
+  <text class="ts" x="707" y="462">medidas ↔</text><text class="ts" x="707" y="476">contraste</text>
+  <g transform="translate(0,110)">
+  <rect class="bp" x="560" y="445" width="420" height="150" rx="4"/>
+  <text class="tb" x="576" y="469">PANTALLA</text>
+  <text class="t" x="576" y="491">Planos del tablero y relaciones</text><text class="tm" x="880" y="491">existe</text>
+  <text class="t" x="576" y="511">Qué le queda, encargos, diario</text><text class="tm" x="880" y="511">existe</text>
+  <text class="t" x="576" y="531">Subir fotos, medir con objetos</text><text class="tm" x="880" y="531">existe</text>
+  <text class="t" x="576" y="551">Visor: 3D, planos con corte, medir</text><text class="tm" x="880" y="551">nuevo</text>
+  <text class="t" x="576" y="571">La malla del motor de forma</text><text class="tm" x="880" y="571">falta</text>
+  <text class="ts" x="576" y="587">Nuevo: tus medidas de Google Earth. Falta: señalar en la foto</text>
+
+  </g>
+  <line class="fl" x1="150" y1="71" x2="198" y2="71" marker-end="url(#fa)"/><text class="ts" x="174" y="62" text-anchor="middle">nombre</text>
+  <path class="fl" d="M500 200 H530 V240 H558" marker-end="url(#fa)"/><text class="ts" x="504" y="175" style="font-size:10.5px">evidencias</text>
+  <path class="fld" d="M560 300 H532 V255 H502" marker-end="url(#fa)"/><text class="ts" x="528" y="286" text-anchor="end">qué falta (sin lanzar)</text>
+  <path class="fl" d="M730 190 H760 V62 H788" marker-end="url(#fa)" marker-start="url(#fa)"/><text class="ts" x="700" y="120">fotos → lecturas</text>
+  <line class="fl" x1="730" y1="215" x2="788" y2="215" marker-end="url(#fa)" marker-start="url(#fa)"/>
+  <path class="fl" d="M730 310 H760 V317 H788" marker-end="url(#fa)" marker-start="url(#fa)"/>
+  <path class="fl" d="M788 402 H745 V338 H732" marker-end="url(#fa)" marker-start="url(#fa)"/>
+  <path class="fld" d="M980 398 H987 V52 H983" marker-end="url(#fa)"/>
+  <text class="ts" transform="translate(997,226) rotate(-90)" text-anchor="middle" style="font-size:10px">encargo → agente (a mano) → la vuelta se lanza sola</text>
+  <line class="fl" x1="645" y1="340" x2="645" y2="553" marker-end="url(#fa)" marker-start="url(#fa)"/>
+  <text class="ts" x="637" y="385" text-anchor="end">lo que ves</text><text class="ts" x="637" y="400" text-anchor="end">y lo que corriges</text>
+  <path class="fl" d="M560 718 H85 V104" marker-end="url(#fa)" marker-start="url(#fa)"/><text class="ts" x="100" y="710">ves, mides y señalas</text>
+  </g>
+</svg>
+</div><figcaption>Estado a la madrugada del 6 de diciembre (copia del diagrama del 5, con lo de esta noche). <b>El método de Pablo</b> (planta de cubiertas, alzado frontal y alzado lateral, que comparten medidas) es ya un lector: una foto casi de frente o de lado se lee como alzado con la escala de la planta, y el buscaminas lo propone solo. El 3D sale <b>pieza a pieza</b> del tablero, con su estado y su giro, y la <b>pantalla nueva</b> (el visor) lo enseña como planos, dice qué le queda a cada edificio y recoge las medidas de Google Earth. Lo de ayer sigue igual: <b>El camino principal es sin vídeo</b>, porque no siempre lo habrá. El <b>buscaminas</b> es un solo cerebro: para cada dato que falta decide la siguiente jugada, y de ahí salen lo que toca, las peticiones al buscador y los <b>encargos al agente</b>, cada uno con qué señalar y dónde contestar (o dónde decir que no se puede). Las respuestas se dan <b>a mano</b>; la vuelta <b>se lanza sola</b> cuando llegan y el diario dice qué la lanzó (flecha a trazos de la derecha). Con <b>respuestas reales</b> en el tercer edificio: el alzado entra y deshace una contradicción que venía de una lectura equivocada; una foto la rechaza el algoritmo con su motivo; cuatro «no se puede» llevan al buscaminas a la siguiente fuente. El <b>abatimiento</b> está dentro, en la caja de lectores. La <b>pantalla</b> enseña lo que toca, lo que espera respuesta y el diario. Con vídeo, el <b>motor de forma</b> se suma; en el segundo edificio aún no puede contrastar. Ningún edificio está resuelto de punta a punta.</figcaption></figure></section>
+</main>
+</body></html>

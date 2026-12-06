@@ -63,3 +63,12 @@ def test_verificacion_geometrica_rechaza_ajena(tmp_path):
     cands = [Candidata(id=n, source="t", source_url="", image_url="", local_path=p) for n, p in rutas.items()]
     r = V.verificar(cands, ["raiz"])
     assert r["misma"][0] and not r["ajena"][0]
+
+
+def test_consultas_del_tablero_por_turnos_sin_repetir_y_con_tope():
+    from curador.planificador import consultas_del_tablero
+    P = [dict(tipo="buscar", estado="acotada", para_el_buscador=dict(consultas=["a1", "a2", "a3"])),
+         dict(tipo="buscar", estado="niebla", para_el_buscador=dict(consultas=["n1", "n2", "a1"])),
+         dict(tipo="leer", estado="niebla"), dict(tipo="resolver")]
+    assert consultas_del_tablero(P) == ["n1", "a1", "n2", "a2", "a3"]                 # primero lo que no se sabe; una de cada, por turnos; sin repetir
+    assert consultas_del_tablero(P, max_consultas=2) == ["n1", "a1"] and consultas_del_tablero([]) == []

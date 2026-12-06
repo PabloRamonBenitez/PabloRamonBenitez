@@ -1,0 +1,889 @@
+{
+ "formato": 1,
+ "resumen": {
+  "leer": 36,
+  "buscar": 0,
+  "resolver": 0
+ },
+ "caras_para_abatir": [],
+ "peticiones": [
+  {
+   "pieza": "barril",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Barril (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "barril",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F72",
+    "F01",
+    "F23"
+   ],
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Barril (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "cuello",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Cuello (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "cuello",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F72",
+    "F01",
+    "F23"
+   ],
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Cuello (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "columna",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Columna (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "columna",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F72",
+   "vista": "suelo",
+   "otras": [
+    "F01",
+    "F23",
+    "F09"
+   ],
+   "porque": "foto desde el suelo «F72»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Columna (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "columna",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Columna (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
+  },
+  {
+   "pieza": "remate",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Remate (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "remate",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F01",
+    "F23",
+    "Alamy"
+   ],
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Remate (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "remate",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Remate (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
+  },
+  {
+   "pieza": "tambor",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Tambor (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "tambor",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F01",
+    "F23",
+    "Alamy"
+   ],
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Tambor (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "tambor",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Tambor (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
+  },
+  {
+   "pieza": "banda",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Banda acristalada (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "banda",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F01",
+    "F23",
+    "Alamy"
+   ],
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Banda acristalada (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "banda",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Banda acristalada (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
+  },
+  {
+   "pieza": "base",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "no se sabe ninguna medida suya de la que partir (ni ancho ni alto)",
+   "texto": "Base (planta baja y alas) (ancho): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "pieza": "base",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F72",
+    "F01",
+    "F23"
+   ],
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "no se sabe ninguna medida suya de la que partir (ni ancho ni alto)",
+   "texto": "Base (planta baja y alas) (fondo): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "pieza": "base",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "no se sabe ninguna medida suya de la que partir (ni ancho ni alto)",
+   "texto": "Base (planta baja y alas) (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Todavía no hay ninguna cara conocida con la que abatirla: por ahora solo daría proporciones."
+  },
+  {
+   "pieza": "visera",
+   "eje": "X",
+   "estado": "supuesta",
+   "falta": [
+    "x"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Visera (posición a lo ancho): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "visera",
+   "eje": "Y",
+   "estado": "supuesta",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F01",
+    "F23",
+    "Alamy"
+   ],
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Visera (posición en fondo): ya hay una imagen sin leer que lo enseña (suelo). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "visera",
+   "eje": "Z",
+   "estado": "supuesta",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Visera (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
+  },
+  {
+   "pieza": "barril",
+   "eje": "XY",
+   "estado": "acotada",
+   "falta": [
+    "radio"
+   ],
+   "lado": "desde arriba",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F02",
+   "vista": "suelo",
+   "otras": [
+    "F14",
+    "F70",
+    "F18"
+   ],
+   "porque": "foto desde el suelo «F02»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Barril (radio): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
+  },
+  {
+   "pieza": "barril",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F02",
+   "vista": "suelo",
+   "otras": [
+    "F14",
+    "F70",
+    "F73"
+   ],
+   "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Barril (alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
+  },
+  {
+   "pieza": "cuello",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F14",
+   "vista": "suelo",
+   "otras": [
+    "F70",
+    "F18",
+    "F71"
+   ],
+   "porque": "foto desde el suelo «F14»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (F01, F09), así que no sería una segunda fuente independiente",
+   "texto": "Cuello (ancho): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (F01, F09): no sería una segunda fuente independiente."
+  },
+  {
+   "pieza": "cuello",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F72",
+    "F23",
+    "F78"
+   ],
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (F01, F09), así que no sería una segunda fuente independiente",
+   "texto": "Cuello (fondo): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (F01, F09): no sería una segunda fuente independiente."
+  },
+  {
+   "pieza": "cuello",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F02",
+   "vista": "suelo",
+   "otras": [
+    "F73",
+    "F18",
+    "F71"
+   ],
+   "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "leer_alzado",
+   "escala_de": "W",
+   "vista_de": "frente",
+   "como": "leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto",
+   "texto": "Cuello (alto): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar leyendo la foto como un alzado: señalar sus dos pies (su diámetro, que la planta ya da, hace de escala) y lo más alto."
+  },
+  {
+   "pieza": "columna",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F02",
+   "vista": "suelo",
+   "otras": [
+    "F14",
+    "F70",
+    "F18"
+   ],
+   "porque": "foto desde el suelo «F02»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Columna (ancho): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
+  },
+  {
+   "pieza": "columna",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F01",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "F72",
+    "F23",
+    "F02"
+   ],
+   "porque": "vista aérea en escorzo «F01»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Columna (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
+  },
+  {
+   "pieza": "remate",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F02",
+   "vista": "suelo",
+   "otras": [
+    "F14",
+    "F70",
+    "F23"
+   ],
+   "porque": "foto desde el suelo «F02»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (F01, F09), así que no sería una segunda fuente independiente",
+   "texto": "Remate (ancho): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (F01, F09): no sería una segunda fuente independiente."
+  },
+  {
+   "pieza": "remate",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F73",
+   "vista": "suelo",
+   "otras": [
+    "F23",
+    "Alamy",
+    "F76"
+   ],
+   "porque": "foto desde el suelo «F73»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (F01, F09), así que no sería una segunda fuente independiente",
+   "texto": "Remate (fondo): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (F01, F09): no sería una segunda fuente independiente."
+  },
+  {
+   "pieza": "remate",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "zt"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F02",
+   "vista": "suelo",
+   "otras": [
+    "F14",
+    "F70",
+    "F73"
+   ],
+   "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Remate (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
+  },
+  {
+   "pieza": "tambor",
+   "eje": "XY",
+   "estado": "acotada",
+   "falta": [
+    "radio"
+   ],
+   "lado": "desde arriba",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F14",
+   "vista": "suelo",
+   "otras": [
+    "F70",
+    "F18",
+    "F71"
+   ],
+   "porque": "foto desde el suelo «F14»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (F01, F02, F09), así que no sería una segunda fuente independiente",
+   "texto": "Tambor (radio): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (F01, F02, F09): no sería una segunda fuente independiente."
+  },
+  {
+   "pieza": "tambor",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "zt"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F02",
+   "vista": "suelo",
+   "otras": [
+    "F14",
+    "F70",
+    "F73"
+   ],
+   "porque": "foto desde el suelo «F02»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "visera",
+   "como": "por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Tambor (cota superior): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Visera como referencia (hay que señalar el contorno de las dos)."
+  },
+  {
+   "pieza": "banda",
+   "eje": "XY",
+   "estado": "acotada",
+   "falta": [
+    "radio"
+   ],
+   "lado": "desde arriba",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F14",
+   "vista": "suelo",
+   "otras": [
+    "F70",
+    "F18",
+    "F71"
+   ],
+   "porque": "foto desde el suelo «F14»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (Alamy, F02, F09), así que no sería una segunda fuente independiente",
+   "texto": "Banda acristalada (radio): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (Alamy, F02, F09): no sería una segunda fuente independiente."
+  },
+  {
+   "pieza": "visera",
+   "eje": "XY",
+   "estado": "acotada",
+   "falta": [
+    "radio"
+   ],
+   "lado": "desde arriba",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "F09",
+   "vista": "suelo",
+   "otras": [
+    "F02",
+    "F14",
+    "F70"
+   ],
+   "porque": "foto desde el suelo «F09»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": "medir_anillos",
+   "referencia": "columna",
+   "como": "por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)",
+   "texto": "Visera (radio): ya hay una imagen sin leer que lo enseña (suelo). Se puede sacar por su contorno, tomando Columna como referencia (hay que señalar el contorno de las dos)."
+  }
+ ],
+ "en_espera": [],
+ "forma": null
+}

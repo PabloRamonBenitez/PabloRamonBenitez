@@ -1,0 +1,126 @@
+{
+ "formato": 1,
+ "quien": "Claude, por el tipo que tenían en el expediente antiguo (sin ver la imagen, que no está en esta sesión)",
+ "nota": "Solo lo que dice el tipo: lo que contó una persona es un texto; un mapa o un satélite, una vista desde arriba. Qué piezas enseñan las vistas desde arriba queda por mirar.",
+ "respuestas": [
+  {
+   "id": "satélite",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "satélite A–D + A–E",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "satélite D–C",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "Google",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "satélite PDF",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "satélite F61",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "satélite F60",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "sección AA del usuario",
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "usuario + fotos 25/11",
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "usuario",
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "Bing",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "usuario 28/11",
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "satélite F37",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "satélite F36",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "F35",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "F38",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "lado": null,
+   "partes": []
+  }
+ ],
+ "aplicada": {
+  "huella": "97465b3828e3",
+  "fecha": "2026-12-05T21:41:55",
+  "aceptadas": 16,
+  "rechazadas": [],
+  "discrepancias": []
+ }
+}

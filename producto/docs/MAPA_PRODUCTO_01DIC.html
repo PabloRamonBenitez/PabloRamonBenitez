@@ -1,0 +1,280 @@
+<title>Mapa del producto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una hoja de proyecto. Columna única de lectura; los dos dibujos (arquitectura y línea temporal) mandan. */
+:root{
+  --papel:#f3f5f4; --hoja:#ffffff; --tinta:#16211f; --tinta2:#55635f; --linea:#c9d2cf;
+  --hecho:#1f7a5c; --hecho-f:#dff1ea; --parcial:#a66a00; --parcial-f:#fbeed3; --falta:#b3372f; --falta-f:#f9e1de;
+  --agente:#1d4f8f; --agente-f:#e2ecf8;
+  --d:"Archivo","Helvetica Neue",Arial,sans-serif; --t:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif; --m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --papel:#101615; --hoja:#18201e; --tinta:#e8eeec; --tinta2:#a3b1ad; --linea:#33403c;
+  --hecho:#5fcfa6; --hecho-f:#143229; --parcial:#f0b955; --parcial-f:#3a2c0e; --falta:#f08a80; --falta-f:#3d1a17;
+  --agente:#8ab8f0; --agente-f:#16283f; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --papel:#101615; --hoja:#18201e; --tinta:#e8eeec; --tinta2:#a3b1ad; --linea:#33403c;
+  --hecho:#5fcfa6; --hecho-f:#143229; --parcial:#f0b955; --parcial-f:#3a2c0e; --falta:#f08a80; --falta-f:#3d1a17;
+  --agente:#8ab8f0; --agente-f:#16283f; color-scheme:dark }
+body{background:var(--papel);color:var(--tinta);font:16px/1.55 var(--t);padding-block:28px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1{font:700 clamp(28px,5vw,40px)/1.1 var(--d);margin:0;text-wrap:balance}
+h2{font:700 22px/1.2 var(--d);margin:0 0 4px;text-wrap:balance}
+h3{font:600 15px/1.3 var(--t);margin:0}
+p{margin:0;max-width:68ch}
+.sub{color:var(--tinta2)}
+section{display:flex;flex-direction:column;gap:14px}
+.hoja{background:var(--hoja);border:1px solid var(--linea);border-radius:6px;padding:18px}
+.scroll{overflow-x:auto}
+svg{display:block;max-width:100%;height:auto;min-width:860px;font-family:var(--t)}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--tinta2);font-size:14px;max-width:72ch}
+.chip{display:inline-block;font:500 12px/1 var(--m);padding:4px 7px;border-radius:3px;white-space:nowrap}
+.c-h{background:var(--hecho-f);color:var(--hecho)} .c-p{background:var(--parcial-f);color:var(--parcial)} .c-f{background:var(--falta-f);color:var(--falta)} .c-a{background:var(--agente-f);color:var(--agente)}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--tinta2);align-items:center}
+/* svg */
+.b{fill:var(--hoja);stroke:var(--tinta);stroke-width:1.3}
+.bh{fill:var(--hecho-f);stroke:var(--hecho);stroke-width:1.5}
+.bp{fill:var(--parcial-f);stroke:var(--parcial);stroke-width:1.5}
+.bf{fill:var(--falta-f);stroke:var(--falta);stroke-width:1.5;stroke-dasharray:6 4}
+.ba{fill:var(--agente-f);stroke:var(--agente);stroke-width:2}
+.t{fill:var(--tinta);font-size:13px} .tb{fill:var(--tinta);font-size:14px;font-weight:600} .ts{fill:var(--tinta2);font-size:11.5px}
+.tm{fill:var(--tinta2);font-size:11px;font-family:var(--m)}
+.fl{stroke:var(--tinta);stroke-width:1.4;fill:none} .fld{stroke:var(--tinta2);stroke-width:1.3;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--tinta)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:640px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font:600 12px/1.2 var(--m);letter-spacing:.04em;text-transform:uppercase;color:var(--tinta2)}
+td code,p code,li code{font:13px var(--m);background:var(--papel);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+/* línea temporal */
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--linea)}
+.tl li:last-child{border-bottom:0}
+.quien{font:600 12px/1.2 var(--m);letter-spacing:.03em;text-transform:uppercase;padding-top:3px}
+.q-tu{color:var(--tinta)} .q-ag{color:var(--agente)} .q-si{color:var(--tinta2)}
+.paso{display:flex;flex-direction:column;gap:6px;min-width:0}
+.paso p{font-size:15px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.dos > div{min-width:0;display:flex;flex-direction:column;gap:8px}
+ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:520px){ .tl li{grid-template-columns:1fr;gap:4px} }
+</style>
+
+<main>
+<header style="display:flex;flex-direction:column;gap:10px">
+  <h1>Mapa del producto</h1>
+  <p class="sub">De un nombre de edificio a un STL que se ve, se mide y se corrige. Estado real a 1 de diciembre de 2026.</p>
+  <div class="leyenda">
+    <span class="chip c-h">hecho</span><span class="chip c-p">a medias</span><span class="chip c-f">no existe</span><span class="chip c-a">agente</span>
+    <span>El color de cada caja dice su estado, comprobado ejecutándola.</span>
+  </div>
+</header>
+
+<section>
+  <h2>Arquitectura</h2>
+  <p>El agente es el de búsqueda: recibe el nombre y trae fotos, planos y medidas. Todo lo que encuentra y todo lo que se mide se guarda en el expediente del edificio. El resto de piezas leen de ahí.</p>
+  <figure class="hoja">
+    <div class="scroll">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="Arquitectura: el usuario da un nombre; el agente de búsqueda consulta fuentes externas y deja evidencias en el expediente; el medidor entrenado, el taller de planos y volumen y el comprobador leen y escriben el expediente; la pantalla enseña el STL junto a las fotos y devuelve las correcciones del usuario.">
+      <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="pt"/></marker></defs>
+
+      <!-- usuario -->
+      <rect class="b" x="20" y="40" width="130" height="62" rx="4"/>
+      <text class="tb" x="85" y="66" text-anchor="middle">Tú</text>
+      <text class="ts" x="85" y="84" text-anchor="middle">escribes el nombre</text>
+
+      <!-- agente de búsqueda -->
+      <rect class="ba" x="200" y="20" width="300" height="250" rx="4"/>
+      <text class="tb" x="216" y="44">AGENTE DE BÚSQUEDA</text>
+      <text class="tm" x="216" y="60">producto/curador/</text>
+      <rect class="bh" x="216" y="72" width="268" height="30" rx="3"/><text class="t" x="228" y="92">1 · Identifica el edificio y su época</text>
+      <rect class="bh" x="216" y="108" width="268" height="30" rx="3"/><text class="t" x="228" y="128">2 · Recoge fotos, planos y textos</text>
+      <rect class="bh" x="216" y="144" width="268" height="30" rx="3"/><text class="t" x="228" y="164">3 · Filtra y clasifica (CLIP, DINOv2)</text>
+      <rect class="bp" x="216" y="180" width="268" height="30" rx="3"/><text class="t" x="228" y="200">4 · Comprueba que cada foto es del edificio</text>
+      <rect class="bp" x="216" y="216" width="268" height="30" rx="3"/><text class="t" x="228" y="236">5 · Elige 30–50 por ángulos y fuentes</text>
+
+      <!-- fuentes -->
+      <rect class="b" x="200" y="320" width="300" height="250" rx="4"/>
+      <text class="tb" x="216" y="344">FUENTES QUE CONSULTA</text>
+      <text class="t" x="216" y="370">Wikidata · Nominatim</text><text class="ts" x="216" y="385">quién es, dónde está, foto oficial</text>
+      <text class="t" x="216" y="410">Wikimedia Commons · PastVu · Flickr</text><text class="ts" x="216" y="425">fotos con licencia, fecha y posición</text>
+      <text class="t" x="216" y="450">SerpAPI: imágenes, Lens, Yandex</text><text class="ts" x="216" y="465">web y búsqueda inversa · 25 por edificio</text>
+      <text class="t" x="216" y="490">Wikipedia · Prozorro · Europeana</text><text class="ts" x="216" y="505">textos, licitaciones y medidas</text>
+      <text class="t" x="216" y="530">Bandeja manual</text><text class="ts" x="216" y="545">fotos tuyas: Instagram, archivos, croquis</text>
+      <line class="fl" x1="350" y1="320" x2="350" y2="272" marker-end="url(#fa)"/>
+      <text class="ts" x="358" y="300">responden</text>
+
+      <!-- expediente -->
+      <rect class="bf" x="560" y="170" width="170" height="170" rx="4"/>
+      <text class="tb" x="645" y="196" text-anchor="middle">EXPEDIENTE</text>
+      <text class="ts" x="645" y="214" text-anchor="middle">del edificio</text>
+      <text class="t" x="645" y="240" text-anchor="middle">fotos y documentos</text>
+      <text class="t" x="645" y="260" text-anchor="middle">zonas × fotos (matriz)</text>
+      <text class="t" x="645" y="280" text-anchor="middle">medidas con su origen</text>
+      <text class="t" x="645" y="300" text-anchor="middle">tus órdenes y decisiones</text>
+      <text class="t" x="645" y="320" text-anchor="middle">modelo y salidas</text>
+
+      <!-- medidor -->
+      <rect class="bh" x="790" y="20" width="190" height="84" rx="4"/>
+      <text class="tb" x="805" y="44">MEDIDOR ENTRENADO</text>
+      <text class="ts" x="805" y="62">SegFormer-B0 · ventanas, paso</text>
+      <text class="tm" x="805" y="80">medir_fachada.py</text>
+      <text class="tm" x="805" y="95">Hugging Face: PabloRamon/…</text>
+
+      <!-- taller -->
+      <rect class="bf" x="790" y="150" width="190" height="96" rx="4"/>
+      <text class="tb" x="805" y="174">PLANOS Y VOLUMEN</text>
+      <text class="ts" x="805" y="192">medidas → planos → STL</text>
+      <text class="ts" x="805" y="208">Solo existe para el Salut,</text>
+      <text class="ts" x="805" y="223">hecho a mano</text>
+
+      <!-- comprobador -->
+      <rect class="bp" x="790" y="290" width="190" height="84" rx="4"/>
+      <text class="tb" x="805" y="314">COMPROBADOR</text>
+      <text class="ts" x="805" y="332">dos referencias por medida</text>
+      <text class="ts" x="805" y="348">errores corregidos no vuelven</text>
+      <text class="ts" x="805" y="364">Solo para el Salut</text>
+
+      <!-- pantalla -->
+      <rect class="bp" x="560" y="440" width="420" height="130" rx="4"/>
+      <text class="tb" x="576" y="464">PANTALLA</text>
+      <text class="t" x="576" y="490">Ver el STL y medir entre dos puntos</text><text class="tm" x="850" y="490">existe</text>
+      <text class="t" x="576" y="512">Foto y modelo lado a lado, por zonas</text><text class="tm" x="850" y="512">falta</text>
+      <text class="t" x="576" y="534">Marcar y dibujar sobre la foto</text><text class="tm" x="850" y="534">falta</text>
+      <text class="t" x="576" y="556">Dudas con opciones dibujadas</text><text class="tm" x="850" y="556">falta</text>
+
+      <!-- flechas -->
+      <line class="fl" x1="150" y1="71" x2="198" y2="71" marker-end="url(#fa)"/>
+      <text class="ts" x="174" y="62" text-anchor="middle">nombre</text>
+      <path class="fl" d="M500 200 H530 V240 H558" marker-end="url(#fa)"/>
+      <text class="ts" x="506" y="190">evidencias</text>
+      <path class="fld" d="M560 300 H530 V255 H502" marker-end="url(#fa)"/>
+      <text class="ts" x="418" y="290">qué zona no tiene foto</text>
+      <path class="fl" d="M730 200 H760 V62 H788" marker-end="url(#fa)" marker-start="url(#fa)"/>
+      <text class="ts" x="700" y="120">fotos → lecturas</text>
+      <line class="fl" x1="730" y1="225" x2="788" y2="225" marker-end="url(#fa)" marker-start="url(#fa)"/>
+      <path class="fl" d="M730 310 H760 V332 H788" marker-end="url(#fa)" marker-start="url(#fa)"/>
+      <line class="fl" x1="645" y1="340" x2="645" y2="438" marker-end="url(#fa)" marker-start="url(#fa)"/>
+      <text class="ts" x="653" y="385">lo que ves</text><text class="ts" x="653" y="400">y lo que corriges</text>
+      <path class="fl" d="M560 520 H85 V104" marker-end="url(#fa)" marker-start="url(#fa)"/>
+      <text class="ts" x="100" y="512">ves, mides y señalas</text>
+    </svg>
+    </div>
+    <figcaption>La línea a trazos es lo que cambia en el buscador: en lugar de buscar ángulos en abstracto, busca la zona del edificio que todavía no tiene foto. El expediente, en rojo, es la pieza central y todavía no está construida.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Cómo construye el usuario un modelo</h2>
+  <p>Es la semana del Hotel Salut, ordenada. A la izquierda, quién actúa en cada paso.</p>
+  <ol class="tl hoja">
+    <li><div class="quien q-tu">Tú</div><div class="paso"><div class="fila"><h3>1 · Escribes el nombre del edificio</h3></div><p>Y, si hace falta, qué versión: la construida, no el proyecto.</p></div></li>
+    <li><div class="quien q-ag">Agente</div><div class="paso"><div class="fila"><h3>2 · Busca y te enseña 30–50 fotos, planos y medidas</h3><span class="chip c-p">a medias</span></div><p>Cada una con su fuente, licencia y fecha. Funciona hoy; falta medir que ninguna sea de otro edificio.</p></div></li>
+    <li><div class="quien q-tu">Tú</div><div class="paso"><div class="fila"><h3>3 · Aceptas, rechazas y añades las tuyas</h3><span class="chip c-f">no existe</span></div><p>También fotos de Instagram o de archivo que el agente no puede descargar.</p></div></li>
+    <li><div class="quien q-si">Sistema</div><div class="paso"><div class="fila"><h3>4 · Propone «el juego» del edificio y lo divide en zonas</h3><span class="chip c-f">no existe</span></div><p>Por ejemplo: una L, se achaflana la esquina, se inserta el cilindro. Tú lo confirmas sobre un dibujo.</p></div></li>
+    <li><div class="quien q-si">Sistema</div><div class="paso"><div class="fila"><h3>5 · Mide en las fotos y dibuja plantas, secciones y alzados</h3><span class="chip c-p">a medias</span></div><p>El modelo entrenado mide ventanas y el paso entre plantas. El resto de medidas hoy se toman a mano.</p></div></li>
+    <li><div class="quien q-si">Sistema</div><div class="paso"><div class="fila"><h3>6 · Levanta el volumen y genera el STL</h3><span class="chip c-f">no existe</span></div><p>Solo con lo comprobado. Lo supuesto se queda en los planos, marcado.</p></div></li>
+    <li><div class="quien q-tu">Tú</div><div class="paso"><div class="fila"><h3>7 · Comparas el modelo con las fotos y señalas lo que no cuadra</h3><span class="chip c-f">no existe</span></div><p>Foto a un lado, modelo al otro desde el mismo punto. Marcas o dibujas encima. Las dudas te llegan con las opciones dibujadas.</p></div></li>
+    <li><div class="quien q-si">Sistema</div><div class="paso"><div class="fila"><h3>8 · Corrige, comprueba todo otra vez y te avisa una sola vez</h3><span class="chip c-p">a medias</span></div><p>Cada medida necesita dos referencias. Lo que ya corregiste no puede volver. Los pasos 7 y 8 se repiten hasta que la matriz de zonas y fotos está completa.</p></div></li>
+    <li><div class="quien q-tu">Tú</div><div class="paso"><div class="fila"><h3>9 · Mides y descargas</h3><span class="chip c-p">a medias</span></div><p>STL de detalle, para molde, desmontable o ligero, y los planos. Medir sobre un STL ya funciona.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>El algoritmo entrenado</h2>
+  <div class="hoja dos">
+    <div>
+      <h3>Dónde está</h3>
+      <ul class="l">
+        <li>En el repositorio: <code>producto/modelos/segformer_b0_cmp/</code> (15 MB).</li>
+        <li>En Hugging Face, público: <code>PabloRamon/segformer-b0-fachadas-cmp</code>.</li>
+        <li>Se usa con <code>python3 producto/medir_fachada.py foto.jpg --planta-m 3.1</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Qué hace y qué no</h3>
+      <ul class="l">
+        <li>De una foto de fachada saca ventanas, balcones, puertas y cornisas.</li>
+        <li>Acierta 0,462 de mIoU en las 60 fotos de prueba.</li>
+        <li>En el Salut mide bien el paso entre plantas. Contar plantas falla en fotos nuevas: 27 %.</li>
+        <li>Es el paso 5 de la línea temporal. Hoy cubre una de las 40 medidas del Salut.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Búsquedas y servicios externos</h2>
+  <div class="hoja scroll">
+  <table>
+    <thead><tr><th>Servicio</th><th>Para qué</th><th>Clave</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Wikidata</td><td>Identidad, año, foto oficial, arquitectos, archivos</td><td>No</td><td><span class="chip c-h">hecho</span></td></tr>
+      <tr><td>Nominatim (OpenStreetMap)</td><td>Posición y calles de alrededor</td><td>No</td><td><span class="chip c-h">hecho</span></td></tr>
+      <tr><td>Wikimedia Commons</td><td>Fotos con licencia y posición de cámara</td><td>No</td><td><span class="chip c-p">limita descargas</span></td></tr>
+      <tr><td>PastVu</td><td>Fotos históricas con fecha y dirección</td><td>No</td><td><span class="chip c-h">hecho</span></td></tr>
+      <tr><td>Flickr (canal público)</td><td>Fotos de aficionados</td><td>No</td><td><span class="chip c-h">hecho</span></td></tr>
+      <tr><td>SerpAPI</td><td>Imágenes web, Google Lens y Yandex inversa</td><td>Sí, tuya</td><td><span class="chip c-h">hecho</span></td></tr>
+      <tr><td>Wikipedia en varios idiomas</td><td>Medidas y datos en el texto</td><td>No</td><td><span class="chip c-h">hecho</span></td></tr>
+      <tr><td>Prozorro</td><td>Licitaciones de Ucrania con superficies y partidas</td><td>No</td><td><span class="chip c-h">solo Ucrania</span></td></tr>
+      <tr><td>Europeana, OpenAerialMap</td><td>Archivos y ortofotos</td><td>Opcional</td><td><span class="chip c-p">sin resultados útiles</span></td></tr>
+      <tr><td>Hugging Face</td><td>Aloja el modelo entrenado y descarga CLIP y DINOv2</td><td>Solo para subir</td><td><span class="chip c-h">hecho</span></td></tr>
+      <tr><td>Instagram, Facebook, Google Imágenes</td><td>No se descargan: solo enlaces y la bandeja manual</td><td>—</td><td><span class="chip c-a">por diseño</span></td></tr>
+      <tr><td>Satélite con escala</td><td>Planta y medidas absolutas</td><td>—</td><td><span class="chip c-f">no existe</span></td></tr>
+      <tr><td>Mapillary, Flickr con clave</td><td>Vistas de calle</td><td>De pago</td><td><span class="chip c-f">descartado</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sub">La SerpAPI gratuita da 250 búsquedas al mes; el agente gasta como mucho 25 por edificio. La planta y la escala salen hoy de medir tú en Google o Bing, como en el Salut.</p>
+</section>
+
+<section>
+  <h2>Qué modelo en cada paso</h2>
+  <p>Fable cuesta el doble que Opus, cuatro veces Sonnet y ochenta veces Haiku. Se empieza por el barato y se sube solo si la prueba falla dos veces. Las comprobaciones son código: no gastan.</p>
+  <div class="hoja scroll">
+  <table>
+    <thead><tr><th>Orden de creación</th><th>Crear con</th><th>Comprobar con</th><th>Subir a</th></tr></thead>
+    <tbody>
+      <tr><td>0 · Ordenar el repositorio</td><td>Sonnet</td><td>Las pruebas que ya hay</td><td>—</td></tr>
+      <tr><td>1 · Formato del expediente (diseño)</td><td>Opus</td><td>Tu revisión</td><td>Fable</td></tr>
+      <tr><td>1 · Expediente y comprobador (código)</td><td>Sonnet</td><td>Prueba: 39 de 40 con el Salut</td><td>Opus</td></tr>
+      <tr><td>2 · Matriz viva</td><td>Sonnet</td><td>Prueba: cambiar una medida pone sus celdas en «?»</td><td>Opus</td></tr>
+      <tr><td>3 · Pantalla</td><td>Sonnet</td><td>Captura y tu ojo</td><td>Opus</td></tr>
+      <tr><td>4 · Prueba de regresiones</td><td>Sonnet</td><td>Detecta 10 de 10 errores metidos a propósito</td><td>—</td></tr>
+      <tr><td>5 · Planos y volumen: torre del Salut</td><td>Opus</td><td>Número: coincidencia con el modelo verificado, más de 0,36</td><td>Fable</td></tr>
+      <tr><td>6 · Segundo edificio entero</td><td>Opus dirige; Haiku y Sonnet ejecutan</td><td>Recuento de medidas por estado; lámina de fotos a ojo</td><td>Fable</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="hoja scroll">
+  <table>
+    <thead><tr><th>Con el producto funcionando, por edificio</th><th>Modelo</th></tr></thead>
+    <tbody>
+      <tr><td>Escribir búsquedas, clasificar fotos, sacar medidas de textos</td><td>Haiku, en lote</td></tr>
+      <tr><td>¿La foto es del edificio?</td><td>Código; Sonnet solo para las dudosas</td></tr>
+      <tr><td>Medir ventanas y pasos</td><td>El modelo entrenado propio, sin coste por uso</td></tr>
+      <tr><td>Comparar foto con modelo y señalar diferencias</td><td>Sonnet; Opus si no basta</td></tr>
+      <tr><td>Escribir o cambiar el modelo 3D</td><td>Opus</td></tr>
+      <tr><td>Coherencia, dos referencias, regresiones</td><td>Código</td></tr>
+      <tr><td>Desatascar y replantear</td><td>Fable, pocas veces</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sub">Precios de la API por millón de tokens, entrada y salida, a 3 de noviembre de 2026: Haiku 0,10 $ y 0,50 $; Sonnet 2 $ y 10 $; Opus 4 $ y 20 $; Fable 8 $ y 40 $. El gasto real de cada paso aún no está medido.</p>
+</section>
+
+<section>
+  <h2>Qué falta, en orden</h2>
+  <div class="hoja">
+    <ul class="l">
+      <li><strong>El expediente</strong>, examinado con el Salut: tiene que dar las mismas 39 medidas confirmadas de 40.</li>
+      <li><strong>La pantalla</strong>: foto y modelo lado a lado por zonas, marcar sobre la foto.</li>
+      <li><strong>Planos y volumen</strong> para un edificio que no sea el Salut. Es el mayor riesgo: no está demostrado.</li>
+      <li><strong>El agente de búsqueda</strong>, guiado por las zonas sin foto y con cero fotos ajenas medido.</li>
+    </ul>
+  </div>
+</section>
+</main>

@@ -1,0 +1,1901 @@
+{
+ "formato": 1,
+ "resumen": {
+  "cerrada": 2,
+  "acotada": 42,
+  "niebla": 8
+ },
+ "libres": {
+  "niebla": {
+   "Y": 5
+  },
+  "atadas_por_regla": {
+   "Y": 1
+  }
+ },
+ "variables": [
+  {
+   "pieza": "bloque_bajo",
+   "variable": "x",
+   "eje": "X",
+   "estado": "cerrada",
+   "min": 0.0,
+   "max": 0.0,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio"
+   ],
+   "fuentes": [],
+   "medidas": [
+    "origen:bloque_bajo.x"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "cerrada",
+   "min": 0.0,
+   "max": 0.0,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio"
+   ],
+   "fuentes": [],
+   "medidas": [
+    "origen:bloque_bajo.y"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 0.618,
+   "max": 0.913,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:bloque_bajo.z"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 165.88,
+   "max": 165.92,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio",
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:bloque_bajo.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Bloque bajo)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": 10.74,
+   "max": 12.14,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio",
+    "google_earth",
+    "satelite@bing"
+   ],
+   "fuentes": [
+    "google_earth",
+    "huella_osm"
+   ],
+   "medidas": [
+    "huella_osm:bloque_bajo.D",
+    "google_earth:bloque_bajo.D:0"
+   ],
+   "discordantes": [],
+   "deducida_de": [
+    "centro en fondo = borde + mitad del tamaño (Bloque bajo)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": true
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 10.537,
+   "max": 10.932,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Bloque bajo)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 11.45,
+   "max": 11.55,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:bloque_bajo.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 82.94,
+   "max": 82.96,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio",
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Bloque bajo)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": 5.37,
+   "max": 6.07,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio",
+    "google_earth",
+    "satelite@bing"
+   ],
+   "fuentes": [
+    "google_earth",
+    "huella_osm"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro en fondo = borde + mitad del tamaño (Bloque bajo)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": true
+  },
+  {
+   "pieza": "torre",
+   "variable": "x",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 13.155,
+   "max": 13.563,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:torre.x"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "torre",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": 10.74,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "Torre está detrás de bloque bajo (posición en fondo)"
+   ],
+   "por_relacion_sin_comprobar": true,
+   "de_otra_epoca": true
+  },
+  {
+   "pieza": "torre",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 5.942,
+   "max": 13.206,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "caja@inst5.jpg",
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal",
+    "inst5"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Torre)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": true
+  },
+  {
+   "pieza": "torre",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 39.908,
+   "max": 40.423,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:torre.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "torre",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": 15.42,
+   "max": 18.51,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "caja@inst10.jpg",
+    "caja@inst5.jpg"
+   ],
+   "fuentes": [
+    "inst10",
+    "inst5"
+   ],
+   "medidas": [
+    "inst5.jpg:torre.D",
+    "inst10.jpg:torre.D"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "torre",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 53.46,
+   "max": 60.07,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "caja@inst5.jpg"
+   ],
+   "fuentes": [
+    "inst5"
+   ],
+   "medidas": [
+    "inst5.jpg:torre.H"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": true
+  },
+  {
+   "pieza": "torre",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 66.012,
+   "max": 66.666,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:torre.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "torre",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 33.109,
+   "max": 33.774,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Torre)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "torre",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "platillo",
+   "variable": "x",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 86.703,
+   "max": 87.406,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:platillo.x"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "platillo",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": -10.73,
+   "max": -7.71,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal",
+    "satelite@bing"
+   ],
+   "fuentes": [
+    "alzado_principal",
+    "huella_osm"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro en fondo = borde + mitad del tamaño (Sala en forma de disco)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": true
+  },
+  {
+   "pieza": "platillo",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 8.227,
+   "max": 8.438,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:platillo.z"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "platillo",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 37.42,
+   "max": 37.46,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:platillo.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "platillo",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": 37.42,
+   "max": 37.46,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "Sala en forma de disco y Sala en forma de disco tienen igual ancho"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "platillo",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 14.562,
+   "max": 14.873,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Sala en forma de disco)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "platillo",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 23.0,
+   "max": 23.1,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:platillo.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "platillo",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 105.413,
+   "max": 106.136,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Sala en forma de disco)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "platillo",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": 8.0,
+   "max": 11.0,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "satelite@bing"
+   ],
+   "fuentes": [
+    "huella_osm"
+   ],
+   "medidas": [
+    "huella_osm:platillo.yc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": true
+  },
+  {
+   "pieza": "entrada",
+   "variable": "x",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 33.992,
+   "max": 34.483,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:entrada.x"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 2.122,
+   "max": 2.401,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:entrada.z"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 11.036,
+   "max": 11.435,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:entrada.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 2.464,
+   "max": 2.991,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Entrada principal)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 4.865,
+   "max": 5.113,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:entrada.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 39.511,
+   "max": 40.201,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "abatimiento@aerea_bn_aportada_por_pablo:bloque_bajo.frente",
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "aerea_bn_aportada_por_pablo",
+    "alzado_principal"
+   ],
+   "medidas": [
+    "aerea_bn_aportada_por_pablo:entrada.xc"
+   ],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Entrada principal)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "entrada",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "x",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 0.0,
+   "max": 0.04,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:banda_entre_plantas.x"
+   ],
+   "discordantes": [],
+   "deducida_de": [
+    "Banda entre plantas está dentro de Bloque bajo"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 5.396,
+   "max": 5.638,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "abatimiento@aerea_bn_aportada_por_pablo:bloque_bajo.frente",
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "aerea_bn_aportada_por_pablo",
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:banda_entre_plantas.z",
+    "aerea_bn_aportada_por_pablo:banda_entre_plantas.z"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 165.88,
+   "max": 165.92,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:banda_entre_plantas.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 1.438,
+   "max": 1.905,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "abatimiento@aerea_bn_aportada_por_pablo:bloque_bajo.frente",
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "aerea_bn_aportada_por_pablo",
+    "alzado_principal"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Banda entre plantas)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 7.077,
+   "max": 7.301,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "abatimiento@aerea_bn_aportada_por_pablo:bloque_bajo.frente",
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "aerea_bn_aportada_por_pablo",
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal:banda_entre_plantas.zt",
+    "aerea_bn_aportada_por_pablo:banda_entre_plantas.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 82.94,
+   "max": 83.0,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Banda entre plantas)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "niebla",
+   "min": null,
+   "max": null,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "alzado_principal_bloque_bajo_tramo1",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 22.351,
+   "max": 22.391,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_bajo_tramo1.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "alzado_principal_bloque_bajo_tramo2",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 26.956,
+   "max": 26.996,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_bajo_tramo2.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "alzado_principal_bloque_bajo_tramo3",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 27.403,
+   "max": 27.443,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_bajo_tramo3.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "alzado_principal_bloque_bajo_tramo4",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 10.373,
+   "max": 10.413,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_bajo_tramo4.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "alzado_principal_bloque_bajo_tramo5",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 37.42,
+   "max": 37.46,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_bajo_tramo5.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "alzado_principal_bloque_bajo_tramo6",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 13.528,
+   "max": 13.568,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_bajo_tramo6.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "alzado_principal_bloque_bajo_tramo7",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 27.756,
+   "max": 27.796,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "proyecto:plano@alzado_principal"
+   ],
+   "fuentes": [
+    "alzado_principal"
+   ],
+   "medidas": [
+    "alzado_principal_bloque_bajo_tramo7.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  }
+ ],
+ "minas": [],
+ "relaciones": [
+  {
+   "texto": "7 tramos suman el total",
+   "tipo": "cadena",
+   "estado": "segura",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Sala en forma de disco apoya sobre Bloque bajo",
+   "tipo": "apoya_sobre",
+   "estado": "desmentida",
+   "detalle": "las medidas dan una diferencia de -3.32 a -3.01 m",
+   "grupo": "Platillo apoya sobre bloque bajo"
+  },
+  {
+   "texto": "Platillo sobresale de bloque bajo por los dos lados en fondo (por delante)",
+   "tipo": "lineal",
+   "estado": "comprobada",
+   "detalle": null,
+   "grupo": "Platillo sobresale de bloque bajo por los dos lados en fondo"
+  },
+  {
+   "texto": "Platillo sobresale de bloque bajo por los dos lados en fondo (por detrás)",
+   "tipo": "lineal",
+   "estado": "comprobada",
+   "detalle": null,
+   "grupo": "Platillo sobresale de bloque bajo por los dos lados en fondo"
+  },
+  {
+   "texto": "Torre está detrás de bloque bajo (posición en fondo)",
+   "tipo": "lineal",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": "Torre está detrás de bloque bajo"
+  },
+  {
+   "texto": "Sala en forma de disco y Sala en forma de disco tienen igual ancho",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null,
+   "grupo": null
+  }
+ ],
+ "relaciones_vistas": [
+  {
+   "texto": "Platillo apoya sobre bloque bajo",
+   "respaldo": {
+    "fuentes": 4,
+    "fotos": 7
+   },
+   "estado": "desmentida",
+   "comprobada_en": [],
+   "desmentida_en": [
+    "la base de una es la cota superior de la otra"
+   ],
+   "sin_comprobar_en": [],
+   "detalle": "la base de una es la cota superior de la otra: las medidas dan una diferencia de -3.32 a -3.01 m"
+  },
+  {
+   "texto": "Platillo sobresale de bloque bajo por los dos lados en fondo",
+   "respaldo": {
+    "fuentes": 3,
+    "fotos": 6
+   },
+   "estado": "comprobada",
+   "comprobada_en": [
+    "por delante",
+    "por detrás"
+   ],
+   "desmentida_en": [],
+   "sin_comprobar_en": [],
+   "detalle": null
+  },
+  {
+   "texto": "Torre está detrás de bloque bajo",
+   "respaldo": {
+    "fuentes": 3,
+    "fotos": 5
+   },
+   "estado": "sin_comprobar",
+   "comprobada_en": [],
+   "desmentida_en": [],
+   "sin_comprobar_en": [
+    "posición en fondo"
+   ],
+   "detalle": null
+  }
+ ],
+ "niveles": [
+  {
+   "nivel": 1,
+   "nombre": "volumen fundamental",
+   "piezas": [
+    {
+     "id": "bloque_bajo",
+     "nombre": "Bloque bajo",
+     "caras_atadas": [
+      "frente",
+      "lado",
+      "cubierta"
+     ],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    }
+   ],
+   "atadas": 1,
+   "abierto": true
+  },
+  {
+   "nivel": 2,
+   "nombre": "volúmenes secundarios",
+   "piezas": [
+    {
+     "id": "torre",
+     "nombre": "Torre",
+     "caras_atadas": [
+      "frente"
+     ],
+     "espera_a": null,
+     "dentro_de": "bloque_bajo",
+     "cara": null
+    },
+    {
+     "id": "platillo",
+     "nombre": "Sala en forma de disco",
+     "caras_atadas": [
+      "frente",
+      "lado",
+      "cubierta"
+     ],
+     "espera_a": null,
+     "dentro_de": "bloque_bajo",
+     "cara": null
+    }
+   ],
+   "atadas": 2,
+   "abierto": true
+  },
+  {
+   "nivel": 3,
+   "nombre": "huecos y salientes",
+   "piezas": [
+    {
+     "id": "entrada",
+     "nombre": "Entrada principal",
+     "caras_atadas": [
+      "frente"
+     ],
+     "espera_a": null,
+     "dentro_de": "bloque_bajo",
+     "cara": "frente"
+    },
+    {
+     "id": "banda_entre_plantas",
+     "nombre": "Banda entre plantas",
+     "caras_atadas": [
+      "frente"
+     ],
+     "espera_a": null,
+     "dentro_de": "bloque_bajo",
+     "cara": "frente"
+    }
+   ],
+   "atadas": 2,
+   "abierto": true
+  }
+ ],
+ "epoca_del_proyecto": "1971",
+ "cambios_entre_epocas": [
+  {
+   "pieza": "platillo",
+   "variable": "W",
+   "epoca": "hoy",
+   "fuente": "satelite_bing",
+   "antes": [
+    37.42,
+    37.46
+   ],
+   "despues": [
+    33.26,
+    36.02
+   ],
+   "texto": "Sala en forma de disco, ancho: en la época del proyecto, 37.42–37.46 m; en «hoy» (satelite_bing), 33.26–36.02 m. Ha cambiado, o una de las dos fuentes falla"
+  },
+  {
+   "pieza": "platillo",
+   "variable": "W",
+   "epoca": "hoy",
+   "fuente": "huella_osm",
+   "antes": [
+    37.42,
+    37.46
+   ],
+   "despues": [
+    33.22,
+    35.22
+   ],
+   "texto": "Sala en forma de disco, ancho: en la época del proyecto, 37.42–37.46 m; en «hoy» (huella_osm), 33.22–35.22 m. Ha cambiado, o una de las dos fuentes falla"
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "W",
+   "epoca": "hoy",
+   "fuente": "huella_osm",
+   "antes": [
+    165.88,
+    165.92
+   ],
+   "despues": [
+    102.1,
+    106.1
+   ],
+   "texto": "Bloque bajo, ancho: en la época del proyecto, 165.88–165.92 m; en «hoy» (huella_osm), 102.10–106.10 m. Ha cambiado, o una de las dos fuentes falla"
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "W",
+   "epoca": "hoy",
+   "fuente": "google_earth",
+   "antes": [
+    165.88,
+    165.92
+   ],
+   "despues": [
+    101.07,
+    104.07
+   ],
+   "texto": "Bloque bajo, ancho: en la época del proyecto, 165.88–165.92 m; en «hoy» (google_earth), 101.07–104.07 m. Ha cambiado, o una de las dos fuentes falla"
+  }
+ ],
+ "lecturas_discordantes": [],
+ "supuestos_descartados": [
+  {
+   "pieza": "bloque_bajo",
+   "variable": "H",
+   "texto": "Bloque bajo, alto: el supuesto de 5.20–8.40 m no cuadra con las medidas y se descarta"
+  }
+ ],
+ "cascada": [
+  {
+   "pieza": "bloque_bajo",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Bloque bajo)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    10.536529999999999,
+    10.931809999999999
+   ],
+   "texto": "Bloque bajo, alto: sale 10.54–10.93 m por «cota superior = base + alto (Bloque bajo)»"
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "xc",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Bloque bajo)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    82.94,
+    82.96000000000001
+   ],
+   "texto": "Bloque bajo, centro a lo ancho: sale 82.94–82.96 m por «centro a lo ancho = borde + mitad del tamaño (Bloque bajo)»"
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "yc",
+   "regla": "centro en fondo = borde + mitad del tamaño (Bloque bajo)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    5.37,
+    6.069999999999999
+   ],
+   "texto": "Bloque bajo, centro en fondo: sale 5.37–6.07 m por «centro en fondo = borde + mitad del tamaño (Bloque bajo)»"
+  },
+  {
+   "pieza": "torre",
+   "variable": "z",
+   "regla": "cota superior = base + alto (Torre)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    5.941530000000007,
+    13.205710000000003
+   ],
+   "texto": "Torre, cota de la base: sale 5.94–13.21 m por «cota superior = base + alto (Torre)»"
+  },
+  {
+   "pieza": "torre",
+   "variable": "xc",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Torre)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    33.10936668,
+    33.77395332
+   ],
+   "texto": "Torre, centro a lo ancho: sale 33.11–33.77 m por «centro a lo ancho = borde + mitad del tamaño (Torre)»"
+  },
+  {
+   "pieza": "platillo",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Sala en forma de disco)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    14.561530000000001,
+    14.87339
+   ],
+   "texto": "Sala en forma de disco, alto: sale 14.56–14.87 m por «cota superior = base + alto (Sala en forma de disco)»"
+  },
+  {
+   "pieza": "platillo",
+   "variable": "xc",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Sala en forma de disco)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    105.41343103999999,
+    106.13552896
+   ],
+   "texto": "Sala en forma de disco, centro a lo ancho: sale 105.41–106.14 m por «centro a lo ancho = borde + mitad del tamaño (Sala en forma de disco)»"
+  },
+  {
+   "pieza": "entrada",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Entrada principal)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    2.4637800000000007,
+    2.9912899999999985
+   ],
+   "texto": "Entrada principal, alto: sale 2.46–2.99 m por «cota superior = base + alto (Entrada principal)»"
+  },
+  {
+   "pieza": "entrada",
+   "variable": "xc",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Entrada principal)",
+   "antes": [
+    33.62517651778556,
+    51.93582687324365
+   ],
+   "despues": [
+    39.51061353,
+    40.200856470000005
+   ],
+   "texto": "Entrada principal, centro a lo ancho: se estrecha a 39.51–40.20 m por «centro a lo ancho = borde + mitad del tamaño (Entrada principal)»"
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Banda entre plantas)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    1.4380300000000004,
+    1.9053999999999993
+   ],
+   "texto": "Banda entre plantas, alto: sale 1.44–1.91 m por «cota superior = base + alto (Banda entre plantas)»"
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "xc",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Banda entre plantas)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    82.76306,
+    83.13694000000001
+   ],
+   "texto": "Banda entre plantas, centro a lo ancho: sale 82.76–83.14 m por «centro a lo ancho = borde + mitad del tamaño (Banda entre plantas)»"
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "x",
+   "regla": "Banda entre plantas está dentro de Bloque bajo",
+   "antes": [
+    -0.17694,
+    0.17694
+   ],
+   "despues": [
+    0.0,
+    0.17694
+   ],
+   "texto": "Banda entre plantas, posición a lo ancho: se estrecha a 0.00–0.18 m por «Banda entre plantas está dentro de Bloque bajo»"
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "x",
+   "regla": "Banda entre plantas está dentro de Bloque bajo",
+   "antes": [
+    0.0,
+    0.17694
+   ],
+   "despues": [
+    0.0,
+    0.040000000000020464
+   ],
+   "texto": "Banda entre plantas, posición a lo ancho: se estrecha a 0.00–0.04 m por «Banda entre plantas está dentro de Bloque bajo»"
+  },
+  {
+   "pieza": "platillo",
+   "variable": "D",
+   "regla": "Sala en forma de disco y Sala en forma de disco tienen igual ancho",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    37.419999999999995,
+    37.46
+   ],
+   "texto": "Sala en forma de disco, fondo: sale 37.42–37.46 m por «Sala en forma de disco y Sala en forma de disco tienen igual ancho»"
+  },
+  {
+   "pieza": "platillo",
+   "variable": "y",
+   "regla": "centro en fondo = borde + mitad del tamaño (Sala en forma de disco)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -10.73,
+    -7.709999999999997
+   ],
+   "texto": "Sala en forma de disco, posición en fondo: sale -10.73–-7.71 m por «centro en fondo = borde + mitad del tamaño (Sala en forma de disco)»"
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "variable": "xc",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Banda entre plantas)",
+   "antes": [
+    82.76306,
+    83.13694000000001
+   ],
+   "despues": [
+    82.94,
+    83.00000000000003
+   ],
+   "texto": "Banda entre plantas, centro a lo ancho: se estrecha a 82.94–83.00 m por «centro a lo ancho = borde + mitad del tamaño (Banda entre plantas)»"
+  },
+  {
+   "pieza": "torre",
+   "variable": "y",
+   "regla": "Torre está detrás de bloque bajo (posición en fondo)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    10.74,
+    Infinity
+   ],
+   "texto": "Torre, posición en fondo: no baja de 10.74 m por «Torre está detrás de bloque bajo (posición en fondo)»"
+  }
+ ],
+ "jugadas": [
+  {
+   "prioridad": 0.5,
+   "tipo": "relacion",
+   "texto": "No cuadra: «Platillo apoya sobre bloque bajo» (lo dicen 4 fuentes), pero la base de una es la cota superior de la otra: las medidas dan una diferencia de -3.32 a -3.01 m"
+  },
+  {
+   "prioridad": 2.5,
+   "tipo": "otra_epoca",
+   "pieza": "bloque_bajo",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Bloque bajo: fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "bloque_bajo",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Bloque bajo: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "bloque_bajo",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Bloque bajo: cota de la base y alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "torre",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Torre: no se sabe posición en fondo (solo que posición en fondo no baja de 10.7 m). Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2.5,
+   "tipo": "otra_epoca",
+   "pieza": "platillo",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Sala en forma de disco: posición en fondo: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2.5,
+   "tipo": "otra_epoca",
+   "pieza": "torre",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Torre: cota de la base y alto: solo se conoce por fuentes de otra época; hace falta una de la época del proyecto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "platillo",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Sala en forma de disco: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "platillo",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Sala en forma de disco: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "platillo",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Sala en forma de disco: cota de la base y alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "torre",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Torre: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "torre",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 2,
+   "espera_a": null,
+   "texto": "Torre: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "banda_entre_plantas",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "nivel": 3,
+   "espera_a": null,
+   "texto": "Banda entre plantas: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 1,
+   "tipo": "niebla",
+   "pieza": "entrada",
+   "eje": "Y",
+   "variables": [
+    "y",
+    "D"
+   ],
+   "nivel": 3,
+   "espera_a": null,
+   "texto": "Entrada principal: no se sabe posición en fondo ni fondo. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "banda_entre_plantas",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "nivel": 3,
+   "espera_a": null,
+   "texto": "Banda entre plantas: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "banda_entre_plantas",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 3,
+   "espera_a": null,
+   "texto": "Banda entre plantas: cota de la base y alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "entrada",
+   "eje": "X",
+   "variables": [
+    "x",
+    "W"
+   ],
+   "nivel": 3,
+   "espera_a": null,
+   "texto": "Entrada principal: posición a lo ancho y ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "entrada",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 3,
+   "espera_a": null,
+   "texto": "Entrada principal: cota de la base y alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  }
+ ]
+}

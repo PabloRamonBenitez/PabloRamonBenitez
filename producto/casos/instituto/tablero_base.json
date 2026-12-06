@@ -1,0 +1,55 @@
+{
+ "formato": 1,
+ "nota": "Piezas declaradas leyendo las fuentes (04/12/2026). Sin reglas entre ellas: ninguna está comprobada todavía. Los nombres de las piezas son los mismos que en fuentes.json: un solo vocabulario por proyecto. El fondo se mide desde el plano de la fachada de la calle (convenio). Época del proyecto: el edificio tal como se entregó en 1971. Niveles (05/12/2026): el bloque bajo se toma como volumen fundamental (es el que ata la calle y sobre el que se sitúan los otros dos); la torre y la sala son volúmenes secundarios. Huecos y salientes (05/12/2026): la entrada principal y la banda entre plantas, en la fachada de la calle del bloque bajo; sus medidas del alzado son las que se leyeron al comprobar el abatimiento de la foto aérea.",
+ "piezas": [
+  {
+   "id": "bloque_bajo",
+   "nombre": "Bloque bajo",
+   "forma": "prisma",
+   "nivel": 1
+  },
+  {
+   "id": "torre",
+   "nombre": "Torre",
+   "forma": "prisma",
+   "dentro_de": "bloque_bajo"
+  },
+  {
+   "id": "platillo",
+   "nombre": "Sala en forma de disco",
+   "forma": "revolucion",
+   "dentro_de": "bloque_bajo"
+  },
+  {
+   "id": "entrada",
+   "nombre": "Entrada principal",
+   "forma": "prisma",
+   "nivel": 3,
+   "dentro_de": "bloque_bajo",
+   "cara": "frente"
+  },
+  {
+   "id": "banda_entre_plantas",
+   "nombre": "Banda entre plantas",
+   "forma": "prisma",
+   "nivel": 3,
+   "dentro_de": "bloque_bajo",
+   "cara": "frente"
+  }
+ ],
+ "reglas": [],
+ "medidas_declaradas": [
+  {
+   "id": "origen:bloque_bajo.y",
+   "pieza": "bloque_bajo",
+   "variable": "y",
+   "valor": 0.0,
+   "margen": 0.0,
+   "fuente": null,
+   "metodo": "origen_de_coordenadas",
+   "lector": "convenio",
+   "convenio": true
+  }
+ ],
+ "epoca": "1971"
+}

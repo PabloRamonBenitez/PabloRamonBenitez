@@ -1,0 +1,77 @@
+{
+ "formato": 1,
+ "nota": "Lecturas que ya estaban señaladas en la ortofoto dentro del expediente anterior (evidencias.json) y que el tablero tenía como supuestos sin fuente. Solo los centros de las dos salas: sus anchos no se pasan porque las salas están giradas respecto a los ejes y lo señalado es la caja que las envuelve.",
+ "lecturas_declaradas": [
+  {
+   "pieza": "sala_sur",
+   "variable": "xc",
+   "valor": 0.0,
+   "margen": 0.57,
+   "fuente": "ortofoto",
+   "metodo": "centro_senalado_en_vista_de_satelite",
+   "lector": "lectura del expediente anterior",
+   "nota": "centro señalado en la ortofoto (centro_sala_sur), en píxeles, con su escala de 0.1903 m/px"
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "yc",
+   "valor": 0.0,
+   "margen": 0.57,
+   "fuente": "ortofoto",
+   "metodo": "centro_senalado_en_vista_de_satelite",
+   "lector": "lectura del expediente anterior",
+   "nota": "centro señalado en la ortofoto (centro_sala_sur), en píxeles, con su escala de 0.1903 m/px"
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "xc",
+   "valor": 7.23,
+   "margen": 0.57,
+   "fuente": "ortofoto",
+   "metodo": "centro_senalado_en_vista_de_satelite",
+   "lector": "lectura del expediente anterior",
+   "nota": "centro señalado en la ortofoto (centro_sala_norte), en píxeles, con su escala de 0.1903 m/px"
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "yc",
+   "valor": 25.88,
+   "margen": 0.57,
+   "fuente": "ortofoto",
+   "metodo": "centro_senalado_en_vista_de_satelite",
+   "lector": "lectura del expediente anterior",
+   "nota": "centro señalado en la ortofoto (centro_sala_norte), en píxeles, con su escala de 0.1903 m/px"
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "xc",
+   "valor": 10.17,
+   "margen": 1.79,
+   "fuente": "ortofoto",
+   "metodo": "circulo_ajustado_en_vista_de_satelite",
+   "lector": "lectura señalada en la vista desde arriba",
+   "nota": "contestando el encargo de la pasada (05/12, noche): cuatro puntos del borde de la plataforma en la ortofoto, en píxeles (620, 613), (667, 700), (650, 777) y (600, 810), con su escala de 0,1903 m/px y el origen en el centro de la sala sur. Solo se ve la mitad derecha del círculo (el resto lo tapan las salas): el centro se ajusta con el radio que da el tablero (22,0–23,2 m) y con el que sale libre (21,4 m); el margen recoge todo eso y 3 píxeles de error al señalar. Señalado por Claude."
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "yc",
+   "valor": 8.57,
+   "margen": 0.72,
+   "fuente": "ortofoto",
+   "metodo": "circulo_ajustado_en_vista_de_satelite",
+   "lector": "lectura señalada en la vista desde arriba",
+   "nota": "contestando el encargo de la pasada (05/12, noche): cuatro puntos del borde de la plataforma en la ortofoto, en píxeles (620, 613), (667, 700), (650, 777) y (600, 810), con su escala de 0,1903 m/px y el origen en el centro de la sala sur. Solo se ve la mitad derecha del círculo (el resto lo tapan las salas): el centro se ajusta con el radio que da el tablero (22,0–23,2 m) y con el que sale libre (21,4 m); el margen recoge todo eso y 3 píxeles de error al señalar. Señalado por Claude."
+  },
+  {
+   "pieza": "plaza",
+   "variable": "W",
+   "valor": 78.49,
+   "margen": 4.0,
+   "fuente": "ortofoto_bing",
+   "metodo": "circulo_ajustado_en_vista_de_satelite",
+   "lector": "lectura señalada en la vista desde arriba",
+   "depende_de": "bing",
+   "nota": "contestando el encargo de la pasada (05/12, noche): cinco puntos del borde de la plaza en la vista de Bing, en píxeles (350, 747), (400, 880), (520, 920), (760, 760) y (707, 593), con su escala de 0,1903 m/px; el círculo que mejor pasa por ellos tiene 39,2 m de radio, pero los puntos se apartan de él hasta 10 píxeles (1,9 m): la plaza no es un círculo perfecto en la imagen. Por eso el margen es de 2 m en el radio. Señalado por Claude."
+  }
+ ]
+}

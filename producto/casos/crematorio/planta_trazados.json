@@ -1,0 +1,467 @@
+{
+ "formato": 1,
+ "evidencia": "ortofoto",
+ "nota": "Contornos trazados por Claude leyendo la vista de satélite de Esri (04/12/2026). A corregir por Pablo en la pantalla.",
+ "trazados": [
+  {
+   "id": "sala_sur",
+   "nombre": "Cubierta de la sala sur",
+   "tipo": "cubierta",
+   "cerrado": true,
+   "px": [
+    [
+     450.0,
+     708.3
+    ],
+    [
+     461.7,
+     703.3
+    ],
+    [
+     555.0,
+     701.7
+    ],
+    [
+     560.0,
+     705.0
+    ],
+    [
+     560.0,
+     805.0
+    ],
+    [
+     541.7,
+     805.0
+    ],
+    [
+     495.0,
+     802.3
+    ],
+    [
+     470.0,
+     788.3
+    ],
+    [
+     453.3,
+     765.0
+    ],
+    [
+     448.3,
+     738.3
+    ]
+   ]
+  },
+  {
+   "id": "sala_sur_arista",
+   "nombre": "Arista de la cubierta sur",
+   "tipo": "arista",
+   "cerrado": false,
+   "px": [
+    [
+     495.0,
+     708.3
+    ],
+    [
+     521.7,
+     731.7
+    ],
+    [
+     538.3,
+     761.7
+    ],
+    [
+     543.3,
+     791.7
+    ]
+   ]
+  },
+  {
+   "id": "sala_norte_casquete",
+   "nombre": "Casquete de la sala norte",
+   "tipo": "cubierta",
+   "cerrado": true,
+   "px": [
+    [
+     583.7,
+     612.3
+    ],
+    [
+     583.0,
+     616.8
+    ],
+    [
+     580.9,
+     621.2
+    ],
+    [
+     577.5,
+     625.3
+    ],
+    [
+     572.9,
+     629.0
+    ],
+    [
+     567.2,
+     632.3
+    ],
+    [
+     560.7,
+     634.8
+    ],
+    [
+     553.4,
+     636.8
+    ],
+    [
+     545.7,
+     637.9
+    ],
+    [
+     537.7,
+     638.3
+    ],
+    [
+     529.7,
+     637.9
+    ],
+    [
+     521.9,
+     636.8
+    ],
+    [
+     514.7,
+     634.8
+    ],
+    [
+     508.1,
+     632.3
+    ],
+    [
+     502.4,
+     629.0
+    ],
+    [
+     497.8,
+     625.3
+    ],
+    [
+     494.4,
+     621.2
+    ],
+    [
+     492.4,
+     616.8
+    ],
+    [
+     491.7,
+     612.3
+    ],
+    [
+     492.4,
+     607.8
+    ],
+    [
+     494.4,
+     603.4
+    ],
+    [
+     497.8,
+     599.3
+    ],
+    [
+     502.4,
+     595.6
+    ],
+    [
+     508.1,
+     592.4
+    ],
+    [
+     514.7,
+     589.8
+    ],
+    [
+     521.9,
+     587.9
+    ],
+    [
+     529.7,
+     586.7
+    ],
+    [
+     537.7,
+     586.3
+    ],
+    [
+     545.7,
+     586.7
+    ],
+    [
+     553.4,
+     587.9
+    ],
+    [
+     560.7,
+     589.8
+    ],
+    [
+     567.2,
+     592.4
+    ],
+    [
+     572.9,
+     595.6
+    ],
+    [
+     577.5,
+     599.3
+    ],
+    [
+     580.9,
+     603.4
+    ],
+    [
+     583.0,
+     607.8
+    ]
+   ]
+  },
+  {
+   "id": "sala_norte_contorno",
+   "nombre": "Sala norte: contorno bajo la sombra",
+   "tipo": "sin_ver",
+   "cerrado": true,
+   "px": [
+    [
+     600.0,
+     613.3
+    ],
+    [
+     599.1,
+     620.6
+    ],
+    [
+     596.3,
+     627.6
+    ],
+    [
+     591.7,
+     634.2
+    ],
+    [
+     585.6,
+     640.1
+    ],
+    [
+     578.0,
+     645.3
+    ],
+    [
+     569.2,
+     649.4
+    ],
+    [
+     559.4,
+     652.5
+    ],
+    [
+     549.0,
+     654.4
+    ],
+    [
+     538.3,
+     655.0
+    ],
+    [
+     527.6,
+     654.4
+    ],
+    [
+     517.2,
+     652.5
+    ],
+    [
+     507.5,
+     649.4
+    ],
+    [
+     498.7,
+     645.3
+    ],
+    [
+     491.1,
+     640.1
+    ],
+    [
+     484.9,
+     634.2
+    ],
+    [
+     480.4,
+     627.6
+    ],
+    [
+     477.6,
+     620.6
+    ],
+    [
+     476.7,
+     613.3
+    ],
+    [
+     477.6,
+     606.1
+    ],
+    [
+     480.4,
+     599.1
+    ],
+    [
+     484.9,
+     592.5
+    ],
+    [
+     491.1,
+     586.6
+    ],
+    [
+     498.7,
+     581.4
+    ],
+    [
+     507.5,
+     577.2
+    ],
+    [
+     517.2,
+     574.2
+    ],
+    [
+     527.6,
+     572.3
+    ],
+    [
+     538.3,
+     571.7
+    ],
+    [
+     549.0,
+     572.3
+    ],
+    [
+     559.4,
+     574.2
+    ],
+    [
+     569.2,
+     577.2
+    ],
+    [
+     578.0,
+     581.4
+    ],
+    [
+     585.6,
+     586.6
+    ],
+    [
+     591.7,
+     592.5
+    ],
+    [
+     596.3,
+     599.1
+    ],
+    [
+     599.1,
+     606.1
+    ]
+   ]
+  },
+  {
+   "id": "muro_sur",
+   "nombre": "Muro o aleta fina hacia el sur",
+   "tipo": "muro",
+   "cerrado": false,
+   "px": [
+    [
+     560.0,
+     700.0
+    ],
+    [
+     560.7,
+     815.0
+    ]
+   ]
+  },
+  {
+   "id": "muro_oeste",
+   "nombre": "Muro al oeste",
+   "tipo": "muro",
+   "cerrado": false,
+   "px": [
+    [
+     395.0,
+     661.0
+    ],
+    [
+     445.0,
+     665.7
+    ]
+   ]
+  },
+  {
+   "id": "aleta_pequena",
+   "nombre": "Aleta pequeña",
+   "tipo": "cubierta",
+   "cerrado": true,
+   "px": [
+    [
+     568.3,
+     751.7
+    ],
+    [
+     581.7,
+     753.3
+    ],
+    [
+     576.7,
+     783.3
+    ]
+   ]
+  }
+ ],
+ "nombres": {
+  "clara1": [
+   "Aleta blanca",
+   "cubierta"
+  ]
+ },
+ "descartar": [
+  "clara2",
+  "sombra2",
+  "sombra3"
+ ],
+ "zona_m": [
+  -22,
+  -16,
+  40,
+  50
+ ],
+ "partes": {
+  "sala_sur": "sala_sur",
+  "sala_sur_arista": "sala_sur",
+  "sala_norte_casquete": "sala_norte",
+  "sala_norte_contorno": "sala_norte",
+  "clara1": "centro",
+  "aleta_pequena": "sala_sur",
+  "anillo1": "plataforma",
+  "anillo2": "plataforma",
+  "anillo3": "plataforma",
+  "anillo4": "plataforma",
+  "muro_sur": "plataforma",
+  "muro_oeste": "plaza"
+ },
+ "nota_partes": "A qué parte del edificio pertenece cada elemento (lectura de Claude, 04/12/2026): la Aleta blanca es el elemento central entre las salas que se ve en 7 fuentes."
+}

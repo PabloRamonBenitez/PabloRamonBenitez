@@ -10,13 +10,13 @@ import json, os, sys
 CON_LECTOR = {"tablero_base.json", "representacion.json", "cotas.json", "lecturas.json", "evidencias.json", "planos.json", "textos.json", "vistas_arriba.json", "vistas_arriba_lecturas.json",
               "abatimientos.json", "cajas.json", "cajas_lecturas.json", "situaciones.json", "situar_lecturas.json", "anillos.json", "anillos_lecturas.json", "alzados.json", "alzados_lecturas.json", "fuentes.json", "seleccion.json", "edificio.json",
               "tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "forma.json", "forma_lecturas.json", "diario.json",
-              "clasificacion.json", "no_se_puede.json", "lecturas_proceso.json", "objetos.json", "google_earth.json"}                 # lecturas_proceso.json lo lee el expediente antiguo (expediente/formato.py) al construir el tablero
+              "clasificacion.json", "no_se_puede.json", "lecturas_proceso.json", "objetos.json", "google_earth.json", "tres_vistas.json", "tres_vistas_lecturas.json"}                 # lecturas_proceso.json lo lee el expediente antiguo (expediente/formato.py) al construir el tablero
 RESPONDE_EN = {"situar": "situaciones.json", "abatir": "abatimientos.json", "leer_cajas": "cajas.json", "medir_anillos": "anillos.json",     # dónde deja el agente lo que
                "leer_plano": "planos.json", "vista_arriba": "vistas_arriba.json", "clasificar": "clasificacion.json",                       # señala o contesta, por herramienta
                "objeto_de_escala": "objetos.json", "medir_en_google_earth": "google_earth.json", "leer_alzado": "alzados.json"}
 ESQUINAS = "abajo a la izquierda, abajo a la derecha, arriba a la derecha, arriba a la izquierda"
 SALIDAS = {"tablero.json", "tablero_estado.json", "planos_tablero.json", "jugadas.json", "encargos.json", "diario.json", "cajas_lecturas.json", "situar_lecturas.json",
-           "anillos_lecturas.json", "alzados_lecturas.json", "forma_lecturas.json"}                # lo que escribe el propio comando: no cuenta como algo que llega
+           "anillos_lecturas.json", "alzados_lecturas.json", "forma_lecturas.json", "tres_vistas_lecturas.json"}                # lo que escribe el propio comando: no cuenta como algo que llega
 
 
 def huellas(carpeta):
@@ -348,8 +348,9 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=N
     levanta la forma (lo caro); con la nube, se mide. Haya o no carpeta de trabajo, lo medido se contrasta en cada vuelta con el tablero."""
     unificar_fuentes(carpeta); clasificada = aplicar_clasificacion(carpeta); no_se_puede = aplicar_no_se_puede(carpeta)
     antes_de_empezar = dict(estado=_lee(carpeta, "tablero_estado.json"), tablero=_lee(carpeta, "tablero.json"), forma=_lee(carpeta, "forma_lecturas.json"))
-    from proceso import al_tablero, leer_cajas, situar, jugadas, planos_tablero, revolucion, levantar_forma, alzado
+    from proceso import al_tablero, leer_cajas, situar, jugadas, planos_tablero, revolucion, levantar_forma, alzado, tres_vistas
     from proceso.tablero import resolver
+    tres_vistas.leer_proyecto(carpeta)                              # lo que dicen las tres vistas (planta, frontal y lateral) no depende del tablero: se lee una vez
     if forma_trabajo:
         if videos or (os.path.isdir(os.path.join(forma_trabajo, "img")) and not os.path.exists(os.path.join(forma_trabajo, "forma_nube.npz"))): levantar_forma.levantar(carpeta, forma_trabajo, videos)
         levantar_forma.medir(carpeta, forma_trabajo)

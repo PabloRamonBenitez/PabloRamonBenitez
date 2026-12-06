@@ -615,20 +615,23 @@
    "eje": "Z",
    "estado": "acotada",
    "min": 18.91,
-   "max": 19.34,
+   "max": 19.29,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@Fa37b6c",
-    "objeto@1909899375c199"
+    "objeto@1909899375c199",
+    "tres_vistas@6aa35df01b134b+7fd6101bd77b2e"
    ],
    "fuentes": [
     "1909899375c199",
+    "6aa35df01b134b",
     "Fa37b6c"
    ],
    "medidas": [
     "C04-L1>sala_sur.H",
-    "1909899375c199:sala_sur.H:objetos"
+    "1909899375c199:sala_sur.H:objetos",
+    "tres_vistas:sala_sur.H"
    ],
    "discordantes": [],
    "deducida_de": [],
@@ -641,15 +644,17 @@
    "eje": "Z",
    "estado": "supuesta",
    "min": 18.41,
-   "max": 21.84,
+   "max": 21.79,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@Fa37b6c",
-    "objeto@1909899375c199"
+    "objeto@1909899375c199",
+    "tres_vistas@6aa35df01b134b+7fd6101bd77b2e"
    ],
    "fuentes": [
     "1909899375c199",
+    "6aa35df01b134b",
     "Fa37b6c"
    ],
    "medidas": [],
@@ -903,15 +908,17 @@
    "eje": "Z",
    "estado": "acotada",
    "min": 18.91,
-   "max": 19.34,
+   "max": 19.29,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@Fa37b6c",
-    "objeto@1909899375c199"
+    "objeto@1909899375c199",
+    "tres_vistas@6aa35df01b134b+7fd6101bd77b2e"
    ],
    "fuentes": [
     "1909899375c199",
+    "6aa35df01b134b",
     "Fa37b6c"
    ],
    "medidas": [],
@@ -928,15 +935,17 @@
    "eje": "Z",
    "estado": "supuesta",
    "min": 18.41,
-   "max": 21.84,
+   "max": 21.79,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@Fa37b6c",
-    "objeto@1909899375c199"
+    "objeto@1909899375c199",
+    "tres_vistas@6aa35df01b134b+7fd6101bd77b2e"
    ],
    "fuentes": [
     "1909899375c199",
+    "6aa35df01b134b",
     "Fa37b6c"
    ],
    "medidas": [],
@@ -1666,9 +1675,9 @@
    ],
    "despues": [
     18.91,
-    19.34
+    19.29
    ],
-   "texto": "Sala norte, alto: sale 18.91–19.34 m por «Sala norte y Sala sur tienen igual alto»"
+   "texto": "Sala norte, alto: sale 18.91–19.29 m por «Sala norte y Sala sur tienen igual alto»"
   },
   {
    "pieza": "sala_norte",
@@ -1722,9 +1731,9 @@
    ],
    "despues": [
     18.41,
-    21.84
+    21.79
    ],
-   "texto": "Sala sur, cota superior: sale 18.41–21.84 m por «cota superior = base + alto (Sala sur)»"
+   "texto": "Sala sur, cota superior: sale 18.41–21.79 m por «cota superior = base + alto (Sala sur)»"
   },
   {
    "pieza": "sala_norte",
@@ -1736,9 +1745,9 @@
    ],
    "despues": [
     18.41,
-    21.84
+    21.79
    ],
-   "texto": "Sala norte, cota superior: sale 18.41–21.84 m por «cota superior = base + alto (Sala norte)»"
+   "texto": "Sala norte, cota superior: sale 18.41–21.79 m por «cota superior = base + alto (Sala norte)»"
   },
   {
    "pieza": "sala_norte",

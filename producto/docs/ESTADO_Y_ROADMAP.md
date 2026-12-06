@@ -235,6 +235,20 @@ como arquitecto para sacar un volumen».
 5. **El vídeo** saca una superficie sin escala que no se puede contrastar hasta que las alturas se sepan.
 6. **Pantalla:** el visor STL enseña el volumen, lo corta y lo mide; señalar sobre la imagen desde la pantalla y la lista de proyectos, sin hacer.
 
+### 2e. Mañana del 6 de diciembre: tres vistas → volumen
+
+La operación principal del producto ya existe (`proceso/tres_vistas.py`) y se ha probado con un pabellón del Crematorio: planta de
+cubiertas (captura de Google Earth de Pablo), alzado frontal (foto de frente) y alzado lateral (foto de lado, de lejos). Sale la lámina
+con las tres vistas acotadas, el volumen en STL por piezas y las comprobaciones con otras fuentes. Medidas: 24,5 × 20,2 × 18,5 m; coincide
+con las medidas de Pablo en el ancho (21,0 frente a 21,1) y queda a medio metro de las otras dos lecturas de altura.
+
+Cómo se trabaja ahora: una foto → un trazo → una vista; tres vistas → un volumen; el volumen, puesto encima de las fotos, para comprobar.
+El tablero sigue debajo: recibe lo que mide el volumen como una fuente más.
+
+Lo siguiente, por orden: (1) los detalles del pabellón por referencia (portón, vidrios); (2) las aletas y la otra sala, con el mismo
+camino; (3) que el buscador elija solo «la foto más de frente» y «la más de lado» de cada pieza; (4) el Instituto, que tiene un alzado
+acotado.
+
 ## 3. La línea temporal del usuario (9 pasos) y dónde está cada uno
 
 La del mapa del 01/12, con su estado hoy:

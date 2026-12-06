@@ -200,3 +200,31 @@ prohíben sacar modelos de sus mapas: de momento no.
 
 Lo siguiente: la lista única está en `ESTADO_Y_ROADMAP.md`, sección 2c.
 
+
+## Mañana del 6 de diciembre: el primer pabellón por tres vistas
+
+Hecho (punto 70 de la lista):
+
+- **`proceso/tres_vistas.py`**: la operación «tres vistas → volumen». Cada pieza se hace con trazos marcados sobre la vista de arriba, la
+  foto de frente y la de lado; cada vista pasa de píxeles a metros con una medida compartida. Dos maneras: intersección de contornos, o
+  barrido (una vista da la forma de la sección; las otras dos, cuánto mide en cada sitio). 8 pruebas con formas de volumen conocido.
+- **Un pabellón del Crematorio** (`casos/crematorio/tres_vistas.json`): cuerpo delantero, arco inclinado y vela de atrás.
+  Sale de 24,5 m de ancho, 20,2 de fondo y 18,5 de alto; la boca de la fachada, 16,1 × 14,15 m; el portón, 6,2 × 7,0 m.
+- **Comprobaciones**: ancho del cuerpo 21,0 m (Pablo en Google Earth: 21,1); fondo 20,2 m (Pablo: 21,22 desde el borde de fuera de la
+  franja del frente, en torno a un metro más adelante); altura 18,5 m (personas: 17,8; furgoneta: 20,2).
+- La altura entra en el tablero como tercera fuente de la altura de las salas: queda entre 18,9 y 19,3 m, todavía sin cerrar porque las
+  tres lecturas apenas se tocan. La de las tres vistas es la más fiable; la de la furgoneta, hecha desde arriba, tira hacia arriba.
+- El visor publicado enseña el pabellón el primero, con sus tres piezas.
+
+Lo que encontré por el camino, y corrige cosas dichas antes:
+
+- El frente recto de la planta (16,1 m) es la **boca** de la fachada, no el arco grande. Los 21,1 m de Pablo son el cuerpo de costado a costado.
+- Dije que la parte alta medía unos 16 m: estaba mal (tomé el muro por el borde de la boca). Son unos 18,5 m.
+- La foto de frente está hecha desde unos 39 m: el arco inclinado, que es más alto, queda justo tapado por la boca. Por eso una foto de
+  frente no basta para lo que hay detrás: eso lo dan la planta y el lateral.
+- Lo que se ve a los lados en la foto de frente, por fuera del pabellón, son la otra sala y las aletas sueltas.
+
+Lo que falta en este pabellón: portón, vidrios y nervios (detalles por referencia), las aletas sueltas y la otra sala. La forma de la vela
+entre el arco y la punta es supuesta (de arco a dos caras planas): ninguna foto la enseña en sección.
+
+Para cerrar la altura haría falta una sola medida de Pablo en Google Earth: la altura de la cima del arco inclinado sobre la plaza.

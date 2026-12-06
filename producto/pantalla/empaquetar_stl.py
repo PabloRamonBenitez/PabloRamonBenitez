@@ -6,10 +6,12 @@ Cada modelo es un .json con sus STL en base64 (el formato del visor original, co
   · una pieza      → {"nombre", "unidad", "nota", "stl"}
   · varias partes  → {"nombre", "unidad", "nota", "partes": [{"nombre", "stl"}]}   (con dos partes aparece «Separar las partes»)
 `unidad` es "mm" (maquetas) o "m" (edificios); un .json sin unidad se lee en milímetros, como en el visor original.
+`volumen` (opcional, en la unidad del modelo al cubo): el volumen del conjunto cuando las partes se solapan; si falta, el visor suma las partes.
 `modelos.json` es la lista del desplegable: [{"clave", "nombre", "archivo", "unidad", "nota"}].
 
 Uso (desde producto/):
-  python -m pantalla.empaquetar_stl SALIDA [--tablero casos/<edificio>]... [--stl CLAVE "Nombre" mm|m "Nota" a.stl [b.stl …] [--partes "A base,B tambor"]]...
+  python -m pantalla.empaquetar_stl SALIDA [--tres-vistas casos/<edificio>]... [--tablero casos/<edificio>]... [--stl CLAVE "Nombre" mm|m "Nota" a.stl [b.stl …] [--partes "A base,B tambor"]]...
+    --tres-vistas  el volumen sacado de planta, alzado frontal y alzado lateral (proceso/tres_vistas.py), pieza a pieza, en metros
     --tablero  el volumen que sale del tablero de ese edificio, pieza a pieza (proceso/modelo3d.py), en metros
     --stl      uno o varios STL ya hechos (las partes, en su sitio de montaje)
 Copia también visor_stl.html a SALIDA. Para verlo: python3 -m http.server --directory SALIDA y abrir visor_stl.html dentro de una página."""
@@ -47,6 +49,18 @@ def modelo_de_tablero(carpeta):
     return dict(nombre=f"{Q['edificio']} · volumen del tablero", unidad="m", nota=nota, partes=partes)
 
 
+def modelo_de_tres_vistas(carpeta):
+    """El volumen sacado de las tres vistas de un edificio (casos/<edificio>/tres_vistas.json): una parte por pieza, en metros."""
+    from proceso import tres_vistas as tv
+    doc = json.load(open(os.path.join(carpeta, "tres_vistas.json"), encoding="utf-8")); S = tv.construir(doc); M = tv.medidas(doc, S); t = M["total"]
+    ed = json.load(open(os.path.join(carpeta, "edificio.json"), encoding="utf-8")) if os.path.exists(os.path.join(carpeta, "edificio.json")) else {}
+    partes = [dict(nombre=p.get("nombre", p["id"]), stl=_b64(tv.malla(S["piezas"][p["id"]]).export(file_type="stl"))) for p in doc["piezas"]]
+    es = lambda x: f"{x:.1f}".replace(".", ",")
+    nota = f"Sale de tres vistas: planta de cubiertas, alzado frontal y alzado lateral. Mide {es(t['ancho'])} m de ancho, {es(t['fondo'])} de fondo y {es(t['alto'])} de alto." + (" " + doc["nota"] if doc.get("nota") else "")
+    return dict(nombre=" · ".join(x for x in (ed.get("nombre"), doc.get("nombre"), "de tres vistas") if x), unidad="m", nota=nota, partes=partes,
+                volumen=round(float(S["total"].volume()), 2))      # las piezas se solapan: el visor enseña el volumen del conjunto, no la suma
+
+
 def escribir(salida, modelos):
     """modelos: [(clave, modelo)]. Escribe <clave>.json, modelos.json y copia el visor. Devuelve la lista del desplegable."""
     os.makedirs(salida, exist_ok=True); lista = []
@@ -60,10 +74,12 @@ def escribir(salida, modelos):
 
 
 def _argumentos(args):
-    """[--tablero carpeta] y [--stl clave nombre unidad nota archivos… [--partes a,b]], en el orden en que se dan."""
+    """[--tres-vistas carpeta], [--tablero carpeta] y [--stl clave nombre unidad nota archivos… [--partes a,b]], en el orden en que se dan."""
     modelos, i = [], 0
     while i < len(args):
-        if args[i] == "--tablero":
+        if args[i] == "--tres-vistas":
+            carpeta = args[i + 1]; modelos.append((os.path.basename(os.path.normpath(carpeta)) + "_tres_vistas", modelo_de_tres_vistas(carpeta))); i += 2
+        elif args[i] == "--tablero":
             carpeta = args[i + 1]; modelos.append((os.path.basename(os.path.normpath(carpeta)), modelo_de_tablero(carpeta))); i += 2
         elif args[i] == "--stl":
             clave, nombre, unidad, nota = args[i + 1:i + 5]; j = i + 5; stls = []

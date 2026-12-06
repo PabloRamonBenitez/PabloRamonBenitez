@@ -1,0 +1,1253 @@
+{
+ "nombre": "Sala de despedida (un pabellón)",
+ "nota": "Solo el volumen grande: faltan el portón, los vidrios, las aletas sueltas y la otra sala.",
+ "vistas": {
+  "planta": {
+   "tipo": "planta",
+   "fuente": "captura de Google Earth hecha por Pablo, con su medida de 27,55 m (imagen del 28/9/2023)",
+   "archivo": "crem_ge_5.png",
+   "tamano": [
+    1346,
+    1240
+   ],
+   "escala": {
+    "de": [
+     985,
+     430
+    ],
+    "a": [
+     793,
+     990
+    ],
+    "metros": 27.55,
+    "viene_de": "medida de Pablo en Google Earth"
+   },
+   "eje": {
+    "de": [
+     236,
+     795
+    ],
+    "a": [
+     472,
+     1048
+    ],
+    "nota": "el frente recto de la sala: la línea roja de Pablo"
+   },
+   "ancla": {
+    "punto": [
+     354,
+     921.5
+    ],
+    "vale": [
+     0,
+     0
+    ]
+   }
+  },
+  "frontal": {
+   "tipo": "frontal",
+   "fuente": "6aa35df01b134b",
+   "archivo": "6aa35df01b134b.jpg",
+   "tamano": [
+    1024,
+    682
+   ],
+   "escala": {
+    "de": [
+     296.5,
+     450
+    ],
+    "a": [
+     752.5,
+     450
+    ],
+    "metros": 16.1,
+    "viene_de": "el ancho de la boca es el frente recto medido en la planta"
+   },
+   "eje": {
+    "de": [
+     524.5,
+     618.5
+    ],
+    "a": [
+     752.5,
+     618.5
+    ]
+   },
+   "ancla": {
+    "punto": [
+     524.5,
+     618.5
+    ],
+    "vale": [
+     0,
+     0
+    ]
+   },
+   "distancia": 39.0,
+   "ojo": [
+    -2.3,
+    0.5
+   ],
+   "nota_distancia": "la foto está hecha desde cerca: lo que queda detrás de la boca sale más pequeño (solo para dibujar el volumen encima de la foto)"
+  },
+  "lateral": {
+   "tipo": "lateral",
+   "fuente": "7fd6101bd77b2e",
+   "archivo": "7fd6101bd77b2e.jpg",
+   "tamano": [
+    1024,
+    768
+   ],
+   "escala": {
+    "de": [
+     151,
+     343
+    ],
+    "a": [
+     483.3,
+     343
+    ],
+    "metros": 20.2,
+    "viene_de": "el fondo, del frente a la punta de atrás, medido en la planta"
+   },
+   "eje": {
+    "de": [
+     151,
+     343
+    ],
+    "a": [
+     483.3,
+     343
+    ]
+   },
+   "ancla": {
+    "punto": [
+     151,
+     343
+    ],
+    "vale": [
+     0,
+     14.15
+    ],
+    "viene_de": "el punto más alto de la boca, que da el alzado frontal"
+   }
+  }
+ },
+ "trazos": {
+  "boca": {
+   "vista": "frontal",
+   "simetrico": true,
+   "puntos": [
+    [
+     739.0,
+     618.5
+    ],
+    [
+     742.5,
+     590.5
+    ],
+    [
+     746.5,
+     563.5
+    ],
+    [
+     749.0,
+     547.5
+    ],
+    [
+     752.5,
+     500.0
+    ],
+    [
+     752.5,
+     450.0
+    ],
+    [
+     749.0,
+     402.5
+    ],
+    [
+     746.0,
+     388.0
+    ],
+    [
+     741.0,
+     372.0
+    ],
+    [
+     734.0,
+     355.0
+    ],
+    [
+     727.5,
+     345.0
+    ],
+    [
+     718.3,
+     331.7
+    ],
+    [
+     710.0,
+     318.3
+    ],
+    [
+     700.0,
+     303.3
+    ],
+    [
+     690.0,
+     290.8
+    ],
+    [
+     680.0,
+     280.8
+    ],
+    [
+     660.0,
+     263.3
+    ],
+    [
+     640.0,
+     249.7
+    ],
+    [
+     620.0,
+     240.8
+    ],
+    [
+     600.0,
+     231.7
+    ],
+    [
+     590.0,
+     228.2
+    ],
+    [
+     570.0,
+     223.0
+    ],
+    [
+     550.0,
+     219.3
+    ],
+    [
+     524.5,
+     217.7
+    ]
+   ],
+   "nota": "borde de fuera de la boca (el labio de la concha delantera), la mitad derecha; de la base a la clave"
+  },
+  "muro": {
+   "vista": "frontal",
+   "simetrico": true,
+   "puntos": [
+    [
+     722.0,
+     542.5
+    ],
+    [
+     722.0,
+     500.0
+    ],
+    [
+     722.0,
+     450.0
+    ],
+    [
+     721.7,
+     405.0
+    ],
+    [
+     719.2,
+     393.3
+    ],
+    [
+     714.2,
+     375.0
+    ],
+    [
+     706.7,
+     355.0
+    ],
+    [
+     696.7,
+     336.7
+    ],
+    [
+     683.3,
+     316.7
+    ],
+    [
+     670.0,
+     301.7
+    ],
+    [
+     650.0,
+     283.3
+    ],
+    [
+     630.0,
+     270.8
+    ],
+    [
+     610.0,
+     261.7
+    ],
+    [
+     590.0,
+     255.0
+    ],
+    [
+     550.0,
+     244.5
+    ],
+    [
+     524.5,
+     243.0
+    ]
+   ],
+   "nota": "borde del muro de fachada, por dentro de la banda de vidrio"
+  },
+  "puerta_banda": {
+   "vista": "frontal",
+   "puntos": [
+    [
+     403.2,
+     542.3
+    ],
+    [
+     403.2,
+     512.7
+    ],
+    [
+     406.6,
+     483.2
+    ],
+    [
+     419.1,
+     455.9
+    ],
+    [
+     450.9,
+     419.5
+    ],
+    [
+     490.0,
+     396.5
+    ],
+    [
+     530.5,
+     388.9
+    ],
+    [
+     571.0,
+     396.5
+    ],
+    [
+     610.0,
+     421.8
+    ],
+    [
+     635.0,
+     455.9
+    ],
+    [
+     646.4,
+     483.2
+    ],
+    [
+     650.9,
+     512.7
+    ],
+    [
+     650.5,
+     544.5
+    ]
+   ],
+   "nota": "borde de fuera de la banda oscura que rodea el portón"
+  },
+  "puerta_marco": {
+   "vista": "frontal",
+   "puntos": [
+    [
+     440.7,
+     618.5
+    ],
+    [
+     437.7,
+     569.5
+    ],
+    [
+     437.7,
+     512.7
+    ],
+    [
+     444.0,
+     474.0
+    ],
+    [
+     460.0,
+     440.0
+    ],
+    [
+     487.3,
+     419.5
+    ],
+    [
+     530.5,
+     410.5
+    ],
+    [
+     579.7,
+     419.5
+    ],
+    [
+     607.0,
+     440.0
+    ],
+    [
+     623.0,
+     474.0
+    ],
+    [
+     629.3,
+     512.7
+    ],
+    [
+     626.0,
+     569.5
+    ],
+    [
+     619.0,
+     618.5
+    ]
+   ],
+   "nota": "marco claro del portón"
+  },
+  "puerta_vidrio": {
+   "vista": "frontal",
+   "puntos": [
+    [
+     453.2,
+     618.5
+    ],
+    [
+     446.4,
+     512.7
+    ],
+    [
+     452.0,
+     476.0
+    ],
+    [
+     468.0,
+     446.0
+    ],
+    [
+     492.0,
+     428.0
+    ],
+    [
+     530.5,
+     420.7
+    ],
+    [
+     571.0,
+     428.0
+    ],
+    [
+     595.0,
+     446.0
+    ],
+    [
+     615.0,
+     476.0
+    ],
+    [
+     621.4,
+     512.7
+    ],
+    [
+     610.0,
+     618.5
+    ]
+   ],
+   "nota": "hueco acristalado del portón"
+  },
+  "mastil": {
+   "vista": "frontal",
+   "puntos": [
+    [
+     524.0,
+     389.0
+    ],
+    [
+     524.0,
+     246.0
+    ],
+    [
+     537.0,
+     246.0
+    ],
+    [
+     537.0,
+     389.0
+    ]
+   ],
+   "nota": "nervio vertical del eje, de la clave del portón al borde del muro"
+  },
+  "arco_forma": {
+   "construido": true,
+   "vista": "frontal",
+   "simetrico": true,
+   "puntos": [
+    [
+     850.2,
+     618.5
+    ],
+    [
+     849.5,
+     584.2
+    ],
+    [
+     847.4,
+     550.1
+    ],
+    [
+     843.9,
+     516.3
+    ],
+    [
+     839.1,
+     482.9
+    ],
+    [
+     832.9,
+     450.1
+    ],
+    [
+     825.4,
+     418.0
+    ],
+    [
+     816.6,
+     386.8
+    ],
+    [
+     806.6,
+     356.6
+    ],
+    [
+     795.3,
+     327.4
+    ],
+    [
+     782.9,
+     299.6
+    ],
+    [
+     769.4,
+     273.1
+    ],
+    [
+     754.8,
+     248.1
+    ],
+    [
+     739.2,
+     224.6
+    ],
+    [
+     722.8,
+     202.9
+    ],
+    [
+     705.4,
+     182.9
+    ],
+    [
+     687.3,
+     164.8
+    ],
+    [
+     668.5,
+     148.6
+    ],
+    [
+     649.1,
+     134.5
+    ],
+    [
+     629.2,
+     122.4
+    ],
+    [
+     608.8,
+     112.5
+    ],
+    [
+     588.0,
+     104.7
+    ],
+    [
+     567.0,
+     99.1
+    ],
+    [
+     545.8,
+     95.7
+    ],
+    [
+     524.5,
+     94.6
+    ]
+   ],
+   "nota": "CONSTRUIDO: media elipse con el ancho que da la planta y el alto que da el lateral. En la foto de frente el arco inclinado queda tapado por arriba; su forma sale de la U que dibuja en la planta"
+  },
+  "triangulo": {
+   "construido": true,
+   "vista": "frontal",
+   "simetrico": true,
+   "puntos": [
+    [
+     850.2,
+     618.5
+    ],
+    [
+     524.5,
+     94.6
+    ]
+   ],
+   "nota": "SUPUESTO por las fotos de detrás: al final la vela son dos caras casi planas que se juntan en la cumbrera"
+  },
+  "planta_cuerpo": {
+   "vista": "planta",
+   "simetrico": true,
+   "puntos": [
+    [
+     472.0,
+     1048.0
+    ],
+    [
+     506.0,
+     1055.0
+    ],
+    [
+     535.0,
+     1050.0
+    ],
+    [
+     555.0,
+     1042.5
+    ],
+    [
+     701.2,
+     906.2
+    ],
+    [
+     547.3,
+     741.2
+    ]
+   ],
+   "nota": "mitad derecha: del extremo del frente por el costado; los tres últimos puntos son CONSTRUIDOS: el cuerpo sigue con el mismo ancho hasta el arco inclinado"
+  },
+  "planta_vela": {
+   "vista": "planta",
+   "simetrico": true,
+   "puntos": [
+    [
+     650.0,
+     1010.0
+    ],
+    [
+     658.0,
+     900.0
+    ],
+    [
+     665.0,
+     800.0
+    ],
+    [
+     672.0,
+     700.0
+    ],
+    [
+     680.0,
+     640.0
+    ],
+    [
+     671.4,
+     625.4
+    ]
+   ],
+   "nota": "mitad derecha de la vela de atrás: de la esquina de la aleta a la punta"
+  },
+  "planta_arco": {
+   "construido": true,
+   "vista": "planta",
+   "simetrico": true,
+   "puntos": [
+    [
+     626.3,
+     1005.5
+    ],
+    [
+     758.3,
+     882.3
+    ],
+    [
+     589.7,
+     701.6
+    ]
+   ],
+   "nota": "CONSTRUIDO: la franja de planta que ocupa el arco inclinado, con el ancho de la banda blanca"
+  },
+  "u_arco": {
+   "vista": "planta",
+   "puntos": [
+    [
+     628.0,
+     960.0
+    ],
+    [
+     628.0,
+     930.0
+    ],
+    [
+     620.0,
+     900.0
+    ],
+    [
+     605.0,
+     860.0
+    ],
+    [
+     585.0,
+     820.0
+    ],
+    [
+     560.0,
+     780.0
+    ],
+    [
+     530.0,
+     745.0
+    ],
+    [
+     500.0,
+     715.0
+    ],
+    [
+     460.0,
+     680.0
+    ],
+    [
+     420.0,
+     650.0
+    ],
+    [
+     380.0,
+     628.0
+    ],
+    [
+     340.0,
+     615.0
+    ],
+    [
+     300.0,
+     620.0
+    ],
+    [
+     270.0,
+     650.0
+    ],
+    [
+     250.0,
+     690.0
+    ],
+    [
+     235.0,
+     740.0
+    ]
+   ],
+   "nota": "la banda blanca en U que se ve desde arriba (borde de fuera): es el arco inclinado visto en planta. Solo se dibuja, para compararlo con el arco del volumen"
+  },
+  "costado_visto": {
+   "vista": "planta",
+   "puntos": [
+    [
+     540.0,
+     1048.0
+    ],
+    [
+     575.0,
+     1035.0
+    ],
+    [
+     600.0,
+     1015.0
+    ],
+    [
+     618.0,
+     990.0
+    ],
+    [
+     628.0,
+     960.0
+    ]
+   ],
+   "nota": "costado derecho tal como se ve en la planta (borde de fuera de la banda clara). Solo se dibuja"
+  },
+  "frente": {
+   "vista": "planta",
+   "puntos": [
+    [
+     236,
+     795
+    ],
+    [
+     472,
+     1048
+    ]
+   ],
+   "nota": "el frente recto: la línea roja de Pablo"
+  },
+  "perfil_cuerpo": {
+   "construido": true,
+   "vista": "lateral",
+   "puntos": [
+    [
+     151.0,
+     343.0
+    ],
+    [
+     171.0,
+     338.5
+    ],
+    [
+     231.0,
+     331.0
+    ],
+    [
+     292.0,
+     329.0
+    ],
+    [
+     304.0,
+     328.0
+    ],
+    [
+     353.3,
+     327.5
+    ],
+    [
+     353.3,
+     575.8
+    ],
+    [
+     151.0,
+     575.8
+    ]
+   ],
+   "nota": "el cuerpo delantero de lado: borde de la boca y línea de arriba, vistos; el fondo y el suelo, CONSTRUIDOS (el suelo no se ve en el plano del eje: sale de la altura de la boca)"
+  },
+  "corte_cuerpo": {
+   "vista": "lateral",
+   "puntos": [
+    [
+     151.0,
+     343.0
+    ],
+    [
+     171.0,
+     338.5
+    ],
+    [
+     231.0,
+     331.0
+    ],
+    [
+     292.0,
+     329.0
+    ],
+    [
+     304.0,
+     328.0
+    ],
+    [
+     342.2,
+     328.0
+    ],
+    [
+     272.7,
+     575.8
+    ],
+    [
+     151.0,
+     575.8
+    ]
+   ],
+   "nota": "lo mismo, cortado por el plano inclinado del arco"
+  },
+  "banda_arco": {
+   "vista": "lateral",
+   "puntos": [
+    [
+     272.7,
+     575.8
+    ],
+    [
+     358.0,
+     271.5
+    ],
+    [
+     374.5,
+     271.5
+    ],
+    [
+     289.2,
+     575.8
+    ]
+   ],
+   "nota": "el arco inclinado visto de canto: del pie a la cima; un metro de grueso"
+  },
+  "caja_arco": {
+   "construido": true,
+   "vista": "lateral",
+   "puntos": [
+    [
+     259.6,
+     575.8
+    ],
+    [
+     259.6,
+     271.5
+    ],
+    [
+     397.8,
+     271.5
+    ],
+    [
+     397.8,
+     575.8
+    ]
+   ],
+   "nota": "CONSTRUIDO: la caja en la que se mueve el arco"
+  },
+  "perfil_vela": {
+   "vista": "lateral",
+   "puntos": [
+    [
+     272.7,
+     575.8
+    ],
+    [
+     358.0,
+     271.5
+    ],
+    [
+     361.5,
+     271.8
+    ],
+    [
+     369.0,
+     274.8
+    ],
+    [
+     373.6,
+     282.4
+    ],
+    [
+     397.9,
+     315.8
+    ],
+    [
+     428.0,
+     356.7
+    ],
+    [
+     458.5,
+     397.6
+    ],
+    [
+     482.7,
+     437.0
+    ],
+    [
+     483.3,
+     449.0
+    ],
+    [
+     478.0,
+     482.4
+    ],
+    [
+     467.6,
+     527.9
+    ],
+    [
+     452.4,
+     567.0
+    ],
+    [
+     449.0,
+     575.8
+    ]
+   ],
+   "nota": "la vela de lado: plano inclinado del arco, cima, cumbrera hasta la punta y borde de atrás"
+  },
+  "guia_vela": {
+   "construido": true,
+   "vista": "lateral",
+   "puntos": [
+    [
+     266.2,
+     575.8
+    ],
+    [
+     266.2,
+     271.5
+    ],
+    [
+     358.0,
+     271.5
+    ],
+    [
+     361.5,
+     271.8
+    ],
+    [
+     369.0,
+     274.8
+    ],
+    [
+     373.6,
+     282.4
+    ],
+    [
+     397.9,
+     315.8
+    ],
+    [
+     428.0,
+     356.7
+    ],
+    [
+     458.5,
+     397.6
+    ],
+    [
+     482.7,
+     437.0
+    ],
+    [
+     483.3,
+     449.0
+    ],
+    [
+     478.0,
+     482.4
+    ],
+    [
+     467.6,
+     527.9
+    ],
+    [
+     452.4,
+     567.0
+    ],
+    [
+     449.0,
+     575.8
+    ]
+   ],
+   "nota": "lo mismo, con la altura de la cima mantenida por delante: es la altura que tendría la sección entera antes de cortarla con el plano inclinado"
+  }
+ },
+ "piezas": [
+  {
+   "id": "cuerpo",
+   "nombre": "Cuerpo delantero",
+   "modo": "barrido",
+   "eje": "fondo",
+   "seccion": "boca",
+   "guias": [
+    "planta_cuerpo",
+    "perfil_cuerpo"
+   ],
+   "recortes": [
+    "corte_cuerpo"
+   ]
+  },
+  {
+   "id": "arco",
+   "nombre": "Arco inclinado",
+   "modo": "barrido",
+   "eje": "fondo",
+   "seccion": "arco_forma",
+   "guias": [
+    "planta_arco",
+    "caja_arco"
+   ],
+   "recortes": [
+    "banda_arco"
+   ]
+  },
+  {
+   "id": "vela",
+   "nombre": "Vela de atrás",
+   "modo": "barrido",
+   "eje": "fondo",
+   "seccion": [
+    {
+     "en": 12.58,
+     "trazo": "arco_forma"
+    },
+    {
+     "en": 20.2,
+     "trazo": "triangulo"
+    }
+   ],
+   "guias": [
+    "planta_vela",
+    "guia_vela"
+   ],
+   "recortes": [
+    "perfil_vela"
+   ]
+  }
+ ],
+ "lineas": [
+  "boca",
+  "muro",
+  "puerta_banda",
+  "puerta_marco",
+  "puerta_vidrio",
+  "mastil",
+  "u_arco",
+  "costado_visto",
+  "frente"
+ ],
+ "cotas": [
+  {
+   "trazo": "boca",
+   "que": "ancho",
+   "fuera": -1.4,
+   "texto": "boca"
+  },
+  {
+   "trazo": "boca",
+   "que": "alto",
+   "en": -8.05,
+   "fuera": 1.2,
+   "texto": "boca"
+  },
+  {
+   "trazo": "puerta_vidrio",
+   "que": "ancho",
+   "en": 0.0,
+   "fuera": 1.0,
+   "texto": "portón"
+  },
+  {
+   "trazo": "puerta_vidrio",
+   "que": "alto",
+   "fuera": 0.9
+  },
+  {
+   "trazo": "frente",
+   "que": "ancho",
+   "en": 0.0,
+   "fuera": -1.4,
+   "texto": "frente"
+  },
+  {
+   "vista": "planta",
+   "de": [
+    -10.5,
+    4.0
+   ],
+   "a": [
+    10.5,
+    4.0
+   ],
+   "fuera": 0.0,
+   "texto": "cuerpo"
+  },
+  {
+   "vista": "planta",
+   "de": [
+    0,
+    0
+   ],
+   "a": [
+    0,
+    7.4
+   ],
+   "fuera": 11.4,
+   "texto": "al pie del arco"
+  },
+  {
+   "vista": "lateral",
+   "de": [
+    0,
+    16.6
+   ],
+   "a": [
+    12.58,
+    16.6
+   ],
+   "fuera": 3.0,
+   "texto": "a la cima"
+  }
+ ],
+ "al_tablero": [
+  {
+   "pieza": "sala_sur",
+   "variable": "H",
+   "eje": "Z",
+   "en": {
+    "X": 0.0,
+    "Y": 13.08
+   },
+   "margen": 0.8,
+   "apoyada_en": [
+    "google_earth"
+   ],
+   "nota": "altura de la cima del arco inclinado sobre el pie de la fachada: la boca mide 14,15 m con la escala de la planta, y la foto de lado dice cuánto sube la cima por encima de la boca"
+  }
+ ],
+ "comprobaciones": [
+  {
+   "nombre": "Ancho del cuerpo, de costado a costado",
+   "eje": "X",
+   "en": {
+    "Y": 4.0,
+    "Z": 5.9
+   },
+   "otra": 21.1,
+   "de": "Pablo en Google Earth"
+  },
+  {
+   "nombre": "Del frente a la punta de atrás",
+   "eje": "Y",
+   "en": {
+    "X": 0.0,
+    "Z": 7.6
+   },
+   "otra": 21.22,
+   "de": "Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente)"
+  },
+  {
+   "nombre": "Altura máxima",
+   "eje": "Z",
+   "en": {
+    "X": 0.0,
+    "Y": 13.08
+   },
+   "otra": 19.1,
+   "de": "personas y furgoneta en otras dos fotos (tablero: de 18,9 a 19,3)"
+  }
+ ]
+}

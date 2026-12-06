@@ -25,3 +25,14 @@ El catálogo de formas (`representador/formas.py`) ya tiene arcos de elipse, sup
 ## Intento fallido: situar la foto trasera con el anillo de la plataforma (04/12)
 
 Foto «Київський крематорій 5» (trasera, 2022). El borde de la plataforma (radio 22,6 m, leído en la vista de satélite) se sigue bien en la foto: 80 puntos, 0,8 px de residuo. Pero la foto no tiene ninguna vertical real (solo tangentes de las conchas), así que se probó con el horizonte y una cámara de mano a 1,3–1,7 m. Resultado: el ajuste queda a 3,3 px del borde (malo), pide una focal de 1.100 a 2.500 px cuando la foto es de gran angular, y la altura de las salas sale entre 9 y 18 m según el horizonte y la altura de cámara que se supongan. **No sirve como segunda referencia y no se ha apuntado como lectura.** Causa probable: la deformación del gran angular, que el modelo de cámara no contempla. Para que este camino funcione hace falta corregir la deformación de la lente o fotos con lente normal y verticales reales.
+
+## Un pabellón por tres vistas (06/12)
+
+`tres_vistas.json`: los trazos de una sala de despedida sobre la captura de Google Earth de Pablo (planta), la foto de frente
+`6aa35df01b134b` y la foto de lado `7fd6101bd77b2e`. Tres piezas: cuerpo delantero, arco inclinado y vela de atrás.
+
+    python -m proceso.tres_vistas casos/crematorio/tres_vistas.json SALIDA [--fotos CARPETA_CON_LAS_FOTOS]
+
+Escalas: la planta, con los 27,55 m de Pablo; el frontal, con el frente recto de la planta (16,1 m, la boca de la fachada); el lateral,
+con el fondo de la planta (20,2 m) y la altura de la boca que da el frontal (14,15 m). Los trazos marcados como construidos no se ven
+enteros en ninguna foto: son líneas de trabajo. Las fotos no están en el repositorio.

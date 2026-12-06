@@ -179,6 +179,13 @@
    "frases": [
     "No se puede, según Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada): sala_norte en «33f8f281859b4e» (en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve); sala_sur en «33f8f281859b4e» (en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve); plataforma en «33f8f281859b4e» (la plataforma solo asoma como un bordillo bajo las salas: no se ven los extremos de su diámetro, que harían de escala); plaza en «a37b6c82662557» (la plaza no cabe entera en la foto (la cortan el seto y el borde de la imagen): no se ven los extremos de su ancho, y su borde está mucho más cerca de la cámara que el resto); y 5 más."
    ]
+  },
+  {
+   "fecha": "2026-12-06T08:30:22",
+   "disparador": "proyecto",
+   "frases": [
+    "Medidas nuevas: 1 de tres_vistas."
+   ]
   }
  ],
  "entradas": {
@@ -195,6 +202,7 @@
   "objetos.json": "b1fdca7ab409",
   "representacion.json": "479e121c89a3",
   "seleccion.json": "10d547aec91d",
+  "tres_vistas.json": "c12d8c4dadfe",
   "vistas_arriba.json": "e7bdf61ef265"
  }
 }

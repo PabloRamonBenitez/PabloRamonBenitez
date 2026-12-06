@@ -60,7 +60,8 @@ python -m pantalla.empaquetar_stl SALIDA --tablero casos/crematorio --tablero ca
     --stl salut_desmontable "Hotel Salut · maqueta 1:300 desmontable" mm "Nota" A_base_ENVIO.stl B_tambor_ENVIO.stl --partes "A base,B tambor"
 ```
 
-`--tablero` empaqueta el volumen que sale del tablero de ese edificio, pieza a pieza (`proceso/modelo3d.py`), en metros; `--stl`, uno o
+`--tres-vistas casos/<edificio>` empaqueta el volumen sacado de planta, alzado frontal y alzado lateral (`proceso/tres_vistas.py`), con
+sus piezas; como las piezas se solapan, el modelo lleva el volumen del conjunto (`volumen`) y el visor enseña ese. `--tablero` empaqueta el volumen que sale del tablero de ese edificio, pieza a pieza (`proceso/modelo3d.py`), en metros; `--stl`, uno o
 varios STL ya hechos. Escribe un `.json` por modelo (los STL en base64, como en el visor original), `modelos.json` (la lista del
 desplegable) y copia la página. Prueba en el navegador (three.js 0.160 en local): `THREE160=…/package node pantalla/prueba_visor_stl.js SALIDA CAPTURAS PUERTO`
 con `python3 -m http.server PUERTO --directory SALIDA` en marcha.

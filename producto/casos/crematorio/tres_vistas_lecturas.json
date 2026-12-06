@@ -1,0 +1,22 @@
+{
+ "formato": 1,
+ "medidas": [
+  {
+   "id": "tres_vistas:sala_sur.H",
+   "pieza": "sala_sur",
+   "variable": "H",
+   "valor": 18.49,
+   "min": 17.69,
+   "max": 19.29,
+   "fuente": "6aa35df01b134b",
+   "metodo": "tres_vistas",
+   "lector": "tres_vistas",
+   "mecanismo": "tres_vistas@6aa35df01b134b+7fd6101bd77b2e",
+   "apoyada_en": [
+    "google_earth"
+   ],
+   "epoca": null,
+   "nota": "altura de la cima del arco inclinado sobre el pie de la fachada: la boca mide 14,15 m con la escala de la planta, y la foto de lado dice cuánto sube la cima por encima de la boca"
+  }
+ ]
+}

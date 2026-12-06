@@ -279,7 +279,7 @@ function datos() {                                     // las cifras del panel, 
   aplicaSep(); renderMeas();
 }
 
-function mostrar(gs, name, partes = [], u = 'mm') {
+function mostrar(gs, name, partes = [], u = 'mm', volumen = null) {
   unidad = UNIDADES[u] ? u : 'mm'; $('unidad').value = unidad;
   meshes.forEach(m => { scene.remove(m); m.geometry.dispose(); });
   if (grid) scene.remove(grid);
@@ -296,6 +296,7 @@ function mostrar(gs, name, partes = [], u = 'mm') {
     const ck = checkClosed(pos); if (ck.open || ck.nm) cerrada = false;
   });
   $('tri').textContent = tri.toLocaleString('es-ES');
+  if (volumen != null) vol = volumen;                  // partes que se solapan: el volumen del conjunto viene con el modelo
   ultimo = { sz: sz.clone(), vol };
   $('closed').textContent = cerrada ? (gs.length === 2 ? 'sí, las dos partes' : gs.length > 2 ? `sí, las ${gs.length} partes` : 'sí') : 'no';
   const d = size * 1.9;
@@ -330,7 +331,7 @@ async function cargaModelo(clave) {
     if (!r.ok) throw new Error(r.status);
     const j = await r.json();
     const lista = j.partes || [{ stl: j.stl }];
-    mostrar(lista.map(p => parse(b64(p.stl))), j.nombre || m.nombre, lista.map(p => p.nombre), j.unidad || m.unidad || 'mm');
+    mostrar(lista.map(p => parse(b64(p.stl))), j.nombre || m.nombre, lista.map(p => p.nombre), j.unidad || m.unidad || 'mm', j.volumen ?? null);
   } catch (err) {
     hint.innerHTML = 'No se pudo abrir el modelo. Arrastra aquí un .stl<small>o usa «Elegir archivo»</small>'; hint.hidden = false;
   }

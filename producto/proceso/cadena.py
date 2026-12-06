@@ -13,7 +13,8 @@ detalles al final, sobre el alzado ya puesto. Las partes pueden ir solas, juntas
 foto casi de frente con la escala de la planta; si no la hay, el abatimiento; si falta la vista de lado, la extrusión con el fondo medido.
 
 Lee: tablero.json y tablero_estado.json, fuentes.json, planos.json, google_earth.json, vistas_arriba.json y tres_vistas.json.
-Escribe: cadena.json. Uso (desde producto/): python -m proceso.cadena casos/<edificio>"""
+Escribe: cadena.json. Uso (desde producto/): python -m proceso.cadena casos/<edificio> [--detalle CARPETA_DE_FOTOS [--restar]]
+  --detalle busca y ejecuta el siguiente nivel de detalle (ventanas y puertas sobre cada alzado con foto a mano)."""
 import json, os, sys
 
 VISTAS = ("planta", "frontal", "lateral")
@@ -173,7 +174,8 @@ def cadena(carpeta):
         elif falta: estado = "le falta una vista"
         else: estado = "por trazar"
         sig = siguiente.get(i) or {}
-        piezas.append(dict(id=i, forma=p.get("forma"), dentro_de=p.get("dentro_de"), cara=p.get("cara"), vistas=vistas, modo=modo, porque_modo=porque_modo, estado=estado,
+        nd = nivel_de_detalle(D3 := (_lee(carpeta, "tres_vistas.json") or {}), i)
+        piezas.append(dict(id=i, nivel_de_detalle=nd, nivel_dicho=NIVELES[nd - 1] if nd else "sin volumen", siguiente_nivel=NIVELES[nd] if nd < len(NIVELES) else None, forma=p.get("forma"), dentro_de=p.get("dentro_de"), cara=p.get("cara"), vistas=vistas, modo=modo, porque_modo=porque_modo, estado=estado,
                            trazada=dict(piezas=tr["piezas"], vistas=tr["vistas"]) if tr else None, comprobaciones=comprobar(V.get(i, {}), tr),
                            falta=falta, siguiente=sig.get("texto") if isinstance(sig, dict) else None))
     D3 = _lee(carpeta, "tres_vistas.json") or {}
@@ -184,13 +186,51 @@ def cadena(carpeta):
                              comprobaciones=sum(len(p["comprobaciones"]) for p in piezas), no_cuadran=sum(not c["cuadra"] for p in piezas for c in p["comprobaciones"])))
 
 
+NIVELES = ("volumen fundamental", "volúmenes secundarios", "huecos y salientes", "ventanas y puertas", "carpinterías")
+
+
+def nivel_de_detalle(D, tablero_id):
+    """Hasta dónde ha llegado una pieza en el orden de Pablo (de lo grande a lo pequeño), mirando su documento de tres vistas."""
+    ps = [p for p in D.get("piezas", []) if p.get("tablero") == tablero_id]
+    if not ps: return 0
+    n = 1 + (len(ps) > 1)                                                                  # varias piezas: ya tiene secundarios
+    if any(p.get("tablero_hueco") == tablero_id for p in D.get("piezas", [])): n = max(n, 3)     # un hueco suyo (un portón) ya restado
+    ids = {p["id"] for p in ps}
+    if any(set(d.get("piezas", [])) & ids and d.get("huecos") for d in (D.get("detalles") or {}).values()): n = max(n, 4)
+    return n
+
+
+def subir_detalle(carpeta, dir_fotos, restar=False):
+    """Busca y ejecuta el siguiente nivel de detalle: para cada pieza trazada, en cada alzado suyo con foto (o plano) a mano y sin huecos
+    leídos todavía, lee ventanas y puertas (proceso/detalles.py) y las escribe en sus tres vistas. Devuelve lo que ha hecho."""
+    from . import detalles
+    ruta = os.path.join(carpeta, "tres_vistas.json"); D = _lee(carpeta, "tres_vistas.json"); hecho = []
+    if not D: return hecho
+    for nombre, v in list(D["vistas"].items()):
+        if v.get("tipo", nombre) not in ("frontal", "lateral") or v.get("detalle_de") or nombre in (D.get("detalles") or {}): continue
+        foto = os.path.join(dir_fotos, v.get("archivo", "")) if v.get("archivo") else None
+        if not foto or not os.path.exists(foto): hecho.append(dict(vista=nombre, hecho=False, motivo="la foto de esa vista no está a mano")); continue
+        piezas = [p for p in D["piezas"] if p.get("tablero") and any(D["trazos"].get(n, {}).get("vista") == nombre for n in list(p.get("recortes", [])) + [p.get("trazo")] + ([p["seccion"]] if isinstance(p.get("seccion"), str) else []))]
+        R = dict(huecos=[], plantas=0, filas_m=[], metodo=None)
+        for p in piezas or [None]:
+            r = detalles.detallar(D, nombre, foto, pieza=p["id"] if p else None)
+            R["huecos"] += r["huecos"]; R["metodo"] = r["metodo"]
+        unicos = []
+        for h in R["huecos"]:                                                   # el mismo hueco leído desde dos piezas que comparten la foto: una vez
+            if not any(abs(h["desde"][0] - u["desde"][0]) < 0.1 and abs(h["desde"][1] - u["desde"][1]) < 0.1 and abs(h["hasta"][0] - u["hasta"][0]) < 0.1 for u in unicos): unicos.append(h)
+        R["huecos"] = unicos; R["plantas"] = len({round(h["desde"][1], 0) for h in R["huecos"]})
+        n = detalles.escribir(D, nombre, R, restar=restar); D["detalles"][nombre]["piezas"] = [p["id"] for p in piezas]; hecho.append(dict(vista=nombre, hecho=True, huecos=n, metodo=R["metodo"], piezas=[p["id"] for p in piezas]))
+    json.dump(D, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return hecho
+
+
 def frases(C):
     """La cadena en palabras, pieza a pieza."""
     r = C["resumen"]; out = [f"Planta de cubiertas del lugar: {C['lugar']['metodo']} ({C['lugar']['porque']}).",
                              f"{r['piezas']} piezas: {r['trazadas']} trazadas, {r['por_trazar']} por trazar, {r['detalles']} detalles por colocar, {r['sin_vista']} a las que les falta una vista. "
                              f"{r['comprobaciones']} comprobaciones con el tablero, {r['no_cuadran']} no cuadran."]
     for p in C["piezas"]:
-        out.append(f"· {p['id']} ({p['estado']}): {p['modo']}.")
+        out.append(f"· {p['id']} ({p['estado']}; detalle: {p['nivel_dicho']}" + (f", lo siguiente: {p['siguiente_nivel']}" if p.get("siguiente_nivel") and p["nivel_de_detalle"] else "") + f"): {p['modo']}.")
         for v in VISTAS:
             e = p["vistas"][v]["elegida"]
             out.append(f"    {DICHO[v]}: " + (f"{e['metodo']}, con «{e['fuente']}»" + (f"; para comprobar, «{p['vistas'][v]['para_comprobar']}»" if p["vistas"][v]["para_comprobar"] else "") if e else "no hay ninguna fuente"))
@@ -209,4 +249,6 @@ def escribir(carpeta):
 if __name__ == "__main__":
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     if len(sys.argv) < 2: sys.exit(__doc__)
+    if "--detalle" in sys.argv:                                            # buscar y ejecutar el siguiente nivel de detalle con las fotos de esa carpeta
+        for h in subir_detalle(sys.argv[1], sys.argv[sys.argv.index("--detalle") + 1], restar="--restar" in sys.argv): print("  detalle:", h)
     print("\n".join(frases(escribir(sys.argv[1]))))

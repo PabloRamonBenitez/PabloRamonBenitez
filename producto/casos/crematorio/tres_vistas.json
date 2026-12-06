@@ -261,6 +261,25 @@
      0
     ]
    }
+  },
+  "det_frontal": {
+   "tipo": "frontal",
+   "en_metros": true,
+   "fuente": "6aa35df01b134b",
+   "detalle_de": "frontal"
+  },
+  "det_lateral": {
+   "tipo": "lateral",
+   "en_metros": true,
+   "fuente": "7fd6101bd77b2e",
+   "detalle_de": "lateral"
+  },
+  "det_frontal_aletas": {
+   "tipo": "frontal",
+   "en_metros": true,
+   "marco": "planta_aletas",
+   "fuente": "0c6c71222ef914",
+   "detalle_de": "frontal_aletas"
   }
  },
  "trazos": {
@@ -1694,6 +1713,136 @@
     ]
    ],
    "nota": "lo mismo, con la altura de la cima mantenida por delante: es la altura que tendría la sección entera antes de cortarla con el plano inclinado"
+  },
+  "det_frontal_0": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     -2.6,
+     0.9
+    ],
+    [
+     2.45,
+     0.9
+    ],
+    [
+     2.45,
+     6.4
+    ],
+    [
+     -2.6,
+     6.4
+    ],
+    [
+     -2.6,
+     0.9
+    ]
+   ],
+   "nota": "ventana leído por el medidor de fachadas"
+  },
+  "det_frontal_1": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     2.1,
+     2.55
+    ],
+    [
+     2.85,
+     2.55
+    ],
+    [
+     2.85,
+     4.1
+    ],
+    [
+     2.1,
+     4.1
+    ],
+    [
+     2.1,
+     2.55
+    ]
+   ],
+   "nota": "ventana leído por el medidor de fachadas"
+  },
+  "det_frontal_2": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     3.8,
+     2.75
+    ],
+    [
+     4.4,
+     2.75
+    ],
+    [
+     4.4,
+     4.6
+    ],
+    [
+     3.8,
+     4.6
+    ],
+    [
+     3.8,
+     2.75
+    ]
+   ],
+   "nota": "ventana leído por el medidor de fachadas"
+  },
+  "det_frontal_3": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     -4.25,
+     2.75
+    ],
+    [
+     -3.8,
+     2.75
+    ],
+    [
+     -3.8,
+     3.95
+    ],
+    [
+     -4.25,
+     3.95
+    ],
+    [
+     -4.25,
+     2.75
+    ]
+   ],
+   "nota": "ventana leído por el medidor de fachadas"
+  },
+  "det_frontal_aletas_0": {
+   "vista": "det_frontal_aletas",
+   "puntos": [
+    [
+     -2.56,
+     4.5
+    ],
+    [
+     -2.01,
+     4.5
+    ],
+    [
+     -2.01,
+     5.2
+    ],
+    [
+     -2.56,
+     5.2
+    ],
+    [
+     -2.56,
+     4.5
+    ]
+   ],
+   "nota": "ventana leído por el medidor de fachadas"
   }
  },
  "piezas": [
@@ -1753,6 +1902,7 @@
   },
   {
    "id": "porton",
+   "tablero_hueco": "sala_sur",
    "nombre": "Portón",
    "modo": "hueco",
    "trazo": "puerta_vidrio",
@@ -1783,6 +1933,7 @@
   },
   {
    "id": "porton_n",
+   "tablero_hueco": "sala_norte",
    "nombre": "Otra sala: portón",
    "copia_de": "porton",
    "marco": "planta_norte"
@@ -1818,7 +1969,12 @@
   "mastil",
   "u_arco",
   "costado_visto",
-  "frente"
+  "frente",
+  "det_frontal_0",
+  "det_frontal_1",
+  "det_frontal_2",
+  "det_frontal_3",
+  "det_frontal_aletas_0"
  ],
  "cotas": [
   {
@@ -1951,5 +2107,35 @@
    "otra": 21.22,
    "de": "Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente)"
   }
- ]
+ ],
+ "detalles": {
+  "frontal": {
+   "huecos": 4,
+   "plantas": 2,
+   "metodo": "medidor",
+   "profundidad": null,
+   "piezas": [
+    "cuerpo",
+    "arco"
+   ]
+  },
+  "lateral": {
+   "huecos": 0,
+   "plantas": 0,
+   "metodo": "medidor",
+   "profundidad": null,
+   "piezas": [
+    "cuerpo",
+    "arco",
+    "vela"
+   ]
+  },
+  "frontal_aletas": {
+   "huecos": 1,
+   "plantas": 1,
+   "metodo": "medidor",
+   "profundidad": null,
+   "piezas": []
+  }
+ }
 }

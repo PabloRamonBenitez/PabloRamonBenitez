@@ -60,4 +60,4 @@ def test_cadena_de_un_edificio_inventado(tmp_path):
     assert P["nave"]["comprobaciones"][0]["que"] == "ancho" and P["nave"]["comprobaciones"][0]["cuadra"]
     assert P["puerta"]["estado"] == "detalle por colocar" and "alzado de su pieza madre" in P["puerta"]["modo"]
     assert R["lugar"]["metodo"] == "captura de Google Earth con medidas" and R["sin_tablero"] == ["anexo"]
-    assert os.path.exists(tmp_path / "cadena.json") and any("nave (trazada)" in f for f in C.frases(R))
+    assert os.path.exists(tmp_path / "cadena.json") and any("nave (trazada" in f for f in C.frases(R))

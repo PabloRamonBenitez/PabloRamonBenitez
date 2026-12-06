@@ -8,6 +8,9 @@
  "piezas": [
   {
    "id": "bloque_bajo",
+   "nivel_de_detalle": 4,
+   "nivel_dicho": "ventanas y puertas",
+   "siguiente_nivel": "carpinterías",
    "forma": "prisma",
    "dentro_de": null,
    "cara": null,
@@ -98,6 +101,9 @@
   },
   {
    "id": "banda_entre_plantas",
+   "nivel_de_detalle": 0,
+   "nivel_dicho": "sin volumen",
+   "siguiente_nivel": "volumen fundamental",
    "forma": "prisma",
    "dentro_de": "bloque_bajo",
    "cara": "frente",
@@ -145,6 +151,9 @@
   },
   {
    "id": "entrada",
+   "nivel_de_detalle": 0,
+   "nivel_dicho": "sin volumen",
+   "siguiente_nivel": "volumen fundamental",
    "forma": "prisma",
    "dentro_de": "bloque_bajo",
    "cara": "frente",
@@ -192,6 +201,9 @@
   },
   {
    "id": "platillo",
+   "nivel_de_detalle": 1,
+   "nivel_dicho": "volumen fundamental",
+   "siguiente_nivel": "volúmenes secundarios",
    "forma": "revolucion",
    "dentro_de": "bloque_bajo",
    "cara": null,
@@ -284,6 +296,9 @@
   },
   {
    "id": "torre",
+   "nivel_de_detalle": 4,
+   "nivel_dicho": "ventanas y puertas",
+   "siguiente_nivel": "carpinterías",
    "forma": "prisma",
    "dentro_de": "bloque_bajo",
    "cara": null,

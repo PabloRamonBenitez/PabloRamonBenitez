@@ -8,6 +8,9 @@
  "piezas": [
   {
    "id": "plataforma",
+   "nivel_de_detalle": 1,
+   "nivel_dicho": "volumen fundamental",
+   "siguiente_nivel": "volúmenes secundarios",
    "forma": "cilindro",
    "dentro_de": null,
    "cara": null,
@@ -90,6 +93,9 @@
   },
   {
    "id": "plaza",
+   "nivel_de_detalle": 0,
+   "nivel_dicho": "sin volumen",
+   "siguiente_nivel": "volumen fundamental",
    "forma": "cilindro",
    "dentro_de": null,
    "cara": null,
@@ -144,6 +150,9 @@
   },
   {
    "id": "sala_norte",
+   "nivel_de_detalle": 3,
+   "nivel_dicho": "huecos y salientes",
+   "siguiente_nivel": "ventanas y puertas",
    "forma": "tronco_arcos",
    "dentro_de": null,
    "cara": null,
@@ -235,6 +244,9 @@
   },
   {
    "id": "sala_sur",
+   "nivel_de_detalle": 4,
+   "nivel_dicho": "ventanas y puertas",
+   "siguiente_nivel": "carpinterías",
    "forma": "tronco_arcos",
    "dentro_de": null,
    "cara": null,

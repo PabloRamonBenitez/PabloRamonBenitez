@@ -38,6 +38,17 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 - Rama `ccr-3578fcb9-cjje54`; otra sesión también sube a ella: `git pull --rebase` antes de subir. Un commit por punto, con las pruebas pasando.
 - `maqueta_salut/` es de solo lectura.
 
+## 2b. La visión de conjunto (auditoría del 06/12)
+
+`docs/AUDITORIA_5_2026-12-06.md`. Lo esencial: **el producto son dibujos de arquitecto (planta de cubiertas, alzado frontal, alzado
+lateral) y el volumen que sale de ellos**; el tablero es la contabilidad que va debajo. El método de Pablo: «con un alzado lateral, un
+alzado frontal y una planta de cubiertas, yo no necesito más como arquitecto para sacar un volumen», por piezas y de lo grande a lo
+pequeño; el abatimiento convierte una perspectiva en alzado; el buscaminas coloca después los detalles. Se trabaja como él pide: «darte
+una foto, pedirte un alzado… y pedirte un volumen».
+
+**Regla:** antes de hacer algo nuevo, mirar si ya existe en `maqueta_salut/` (140 programas: alzados desde foto, fotos superpuestas al
+modelo, normas de representación) o en la galería de artefactos de Pablo. El visor ya existía y se rehízo peor.
+
 ## 3. Dónde está cada cosa
 
 | Qué | Dónde |

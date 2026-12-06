@@ -50,7 +50,7 @@ Publicadas: Salut https://claude.ai/artifact/CkzSVcigf7BRKSNiiMt7FZ · crematori
 
 ## El visor STL (`visor_stl.html`)
 
-Es el visor del proyecto del Salut (`maqueta_salut/visor_stl/`), incorporado al producto **tal cual**: mismo aspecto, mismo corte por
+Es el visor del proyecto del Salut (publicado desde el 01/12; copia en `maqueta_salut/visor_stl/`), incorporado al producto **tal cual**: mismo aspecto, mismo corte por
 altura, mismo medir con dos clics, los mismos datos (triángulos, medida X × Y × Z, volumen, malla cerrada), arrastrar un .stl y separar
 las dos partes de una maqueta desmontable. Lo único que cambia es que la lista de modelos, sus partes y su unidad (mm para las maquetas,
 m para los edificios) vienen de los datos, para que sirva con cualquier edificio.

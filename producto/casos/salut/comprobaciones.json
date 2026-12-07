@@ -160,25 +160,85 @@
   {
    "comprobacion": "lo_que_se_ve",
    "correcciones": "C28 C13 X1",
-   "que": "el trazo «f02_visera_canto_izq» queda a 12.4 px de media (hasta 14) del borde del volumen que se ve desde esa cámara (se admiten 8.6)",
+   "que": "el trazo «f70_visera_canto_izq»: en la foto es curvo y en el volumen sale recto",
    "gravedad": "falla",
    "pieza": "visera",
-   "vista": "frontal_f02",
-   "numero": 12.4
+   "vista": "frontal"
   },
   {
    "comprobacion": "lo_que_se_ve",
    "correcciones": "C28 C13 X1",
-   "que": "el trazo «f14_visera_canto» queda a 7.1 px de media (hasta 10) del borde del volumen que se ve desde esa cámara (se admiten 4.9)",
+   "que": "el trazo «f70_visera_canto_der» tiene solo el 88 % de sus puntos dentro del margen (6.1 px; se pide el 90 %): queda a 4.1 px de media (hasta 6) del borde de «visera» del volumen que se ve desde esa cámara",
+   "gravedad": "falla",
+   "pieza": "visera",
+   "vista": "frontal",
+   "numero": 4.1
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f70_ojos_lado_izq» tiene solo el 82 % de sus puntos dentro del margen (6.1 px; se pide el 90 %): queda a 3.9 px de media (hasta 9) del borde de «ojos» del volumen que se ve desde esa cámara",
+   "gravedad": "falla",
+   "pieza": "ojos",
+   "vista": "frontal",
+   "numero": 3.9
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f02_visera_canto_izq» tiene solo el 0 % de sus puntos dentro del margen (8.6 px; se pide el 90 %): queda a 11.6 px de media (hasta 13) del borde de «visera» del volumen que se ve desde esa cámara",
+   "gravedad": "falla",
+   "pieza": "visera",
+   "vista": "frontal_f02",
+   "numero": 11.6
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f02_tinf_der» tiene solo el 0 % de sus puntos dentro del margen (8.6 px; se pide el 90 %): queda a 9.0 px de media (hasta 9) del borde de «tambor_bajo» del volumen que se ve desde esa cámara",
+   "gravedad": "falla",
+   "pieza": "tambor_bajo",
+   "vista": "frontal_f02",
+   "numero": 9.0
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f14_visera_canto» tiene solo el 33 % de sus puntos dentro del margen (8.4 px; se pide el 90 %): queda a 8.5 px de media (hasta 10) del borde de «visera» del volumen que se ve desde esa cámara",
    "gravedad": "falla",
    "pieza": "visera",
    "vista": "foto_f14",
-   "numero": 7.1
+   "numero": 8.5
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f14_tinf_izq» tiene solo el 0 % de sus puntos dentro del margen (3.0 px; se pide el 90 %): queda a 3.7 px de media (hasta 4) del borde de «tambor_bajo» del volumen que se ve desde esa cámara",
+   "gravedad": "falla",
+   "pieza": "tambor_bajo",
+   "vista": "foto_f14",
+   "numero": 3.7
   },
   {
    "comprobacion": "piezas_comparadas_con_fotos",
    "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
+   "que": "la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal, frontal_f02)",
+   "gravedad": "aviso",
+   "pieza": "fuste",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal, frontal_f02)",
+   "gravedad": "aviso",
+   "pieza": "ojos",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: 3 foto(s) con cámara la ven (frontal, frontal_f02, foto_f14) y en ninguna hay un borde suyo medido",
    "gravedad": "falla",
    "pieza": "vidrio",
    "vista": "frontal"
@@ -186,96 +246,64 @@
   {
    "comprobacion": "piezas_comparadas_con_fotos",
    "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella",
-   "gravedad": "falla",
-   "pieza": "vidrio",
-   "vista": "frontal_f02"
-  },
-  {
-   "comprobacion": "piezas_comparadas_con_fotos",
-   "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella",
-   "gravedad": "falla",
+   "que": "la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
    "pieza": "ala_izq",
    "vista": "frontal_f02"
   },
   {
    "comprobacion": "piezas_comparadas_con_fotos",
    "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella",
-   "gravedad": "falla",
+   "que": "la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
+   "pieza": "ala_izq",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
    "pieza": "caja_izq",
    "vista": "frontal_f02"
   },
   {
    "comprobacion": "piezas_comparadas_con_fotos",
    "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella",
-   "gravedad": "falla",
+   "que": "la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
+   "pieza": "caja_izq",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
    "pieza": "ala_der",
    "vista": "frontal_f02"
   },
   {
    "comprobacion": "piezas_comparadas_con_fotos",
    "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella",
-   "gravedad": "falla",
+   "que": "la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
+   "pieza": "ala_der",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
    "pieza": "bloque",
    "vista": "frontal_f02"
   },
   {
    "comprobacion": "piezas_comparadas_con_fotos",
    "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
-   "gravedad": "falla",
-   "pieza": "fuste",
-   "vista": "foto_f14"
-  },
-  {
-   "comprobacion": "piezas_comparadas_con_fotos",
-   "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
-   "gravedad": "falla",
-   "pieza": "ojos",
-   "vista": "foto_f14"
-  },
-  {
-   "comprobacion": "piezas_comparadas_con_fotos",
-   "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
-   "gravedad": "falla",
-   "pieza": "vidrio",
-   "vista": "foto_f14"
-  },
-  {
-   "comprobacion": "piezas_comparadas_con_fotos",
-   "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
-   "gravedad": "falla",
-   "pieza": "ala_izq",
-   "vista": "foto_f14"
-  },
-  {
-   "comprobacion": "piezas_comparadas_con_fotos",
-   "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
-   "gravedad": "falla",
-   "pieza": "caja_izq",
-   "vista": "foto_f14"
-  },
-  {
-   "comprobacion": "piezas_comparadas_con_fotos",
-   "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
-   "gravedad": "falla",
-   "pieza": "ala_der",
-   "vista": "foto_f14"
-  },
-  {
-   "comprobacion": "piezas_comparadas_con_fotos",
-   "correcciones": "C01 C28",
-   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
-   "gravedad": "falla",
+   "que": "la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
    "pieza": "bloque",
    "vista": "foto_f14"
   },
@@ -407,6 +435,7 @@
   "piezas_comparadas_con_fotos": 33,
   "comprobaciones_del_documento": 11,
   "misma_profundidad": 11,
+  "foto_deformada": 6,
   "trazos_en_el_borde": 63
  },
  "informe_del_proceso": [
@@ -611,7 +640,7 @@
   }
  ],
  "resumen": {
-  "fallan": 29,
-  "avisos": 23
+  "fallan": 22,
+  "avisos": 33
  }
 }

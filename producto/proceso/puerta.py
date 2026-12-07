@@ -27,18 +27,18 @@ def en_verde(carpeta):
     return True, "la puerta está en verde para este volumen"
 
 
-def pasar(carpeta):
+def pasar(carpeta, examen=True):
     """Todo lo de un edificio. Devuelve {"edificio", "huella", "examen" (o None), "comprobaciones", "se_puede_ensenar", "por_que",
-    "informe_del_proceso"} y lo deja en puerta.json (y las comprobaciones en comprobaciones.json)."""
-    from . import comprobaciones, examen
+    "informe_del_proceso"} y lo deja en puerta.json (y las comprobaciones en comprobaciones.json). examen=False: sin el examen (en el
+    camino, el examen es su propia etapa)."""
+    from . import comprobaciones
+    from . import examen as examen_mod
+    examen_, examen = examen, examen_mod
     R = dict(edificio=os.path.basename(carpeta.rstrip("/")), examen=None)
     R["huella"] = huella(carpeta) if os.path.exists(os.path.join(carpeta, "tres_vistas.json")) else None
     C = comprobaciones.todas(carpeta); R["comprobaciones"] = C; R["informe_del_proceso"] = C.get("informe_del_proceso", [])
     json.dump(C, open(os.path.join(carpeta, "comprobaciones.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    if os.path.exists(os.path.join(carpeta, "examen.json")) and R["huella"]:
-        VB, FB, nota = examen.respuesta(carpeta); VA, FA = examen.del_metodo(carpeta); E, _ = examen.examinar(VA, FA, VB, FB); E["respuesta"] = nota
-        json.dump(E, open(os.path.join(carpeta, "examen_resultado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1); R["examen"] = E
-        H, R["parar"] = examen.apuntar(carpeta, E)
+    if examen_ and R["huella"] and examen.hay_respuesta(carpeta): R["examen"], R["parar"] = examen.pasar(carpeta)
     por_que = [f"{h['comprobacion']}" + (f" · {h['pieza']}" if h.get("pieza") else "") + (f" · {h['vista']}" if h.get("vista") else "") + f": {h['que']}"
                for h in C["hallazgos"] if h["gravedad"] == "falla"]
     if R["huella"] is None: por_que.insert(0, "no hay volumen: falta tres_vistas.json")

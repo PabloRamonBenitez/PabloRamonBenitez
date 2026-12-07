@@ -73,17 +73,17 @@ modelo, normas de representación) o en la galería de artefactos de Pablo. El v
 | Referencia del producto (larga; fíate antes del código) | `docs/DOCUMENTACION_PRODUCTO.md` |
 | Diario de todo lo hecho, punto a punto, con lo que falló | `docs/historico/COLA_DE_TRABAJO.md` |
 | Auditorías: tablero (1.ª), motor de forma por dentro (2.ª), encaje con la arquitectura y código (3.ª), buscaminas sin vídeo y abatimientos (4.ª), con el estado de cada hallazgo | `docs/historico/AUDITORIA_2026-12-05.md`, `docs/historico/AUDITORIA_2_2026-12-05.md`, `docs/historico/AUDITORIA_3_2026-12-05.md`, `docs/historico/AUDITORIA_4_2026-12-05.md` |
-| **El cerebro del buscaminas** (qué toca para cada dato; de ahí salen la pasada, las peticiones y los encargos) | `proceso/buscaminas.py` |
+| **El cerebro del buscaminas** (qué toca para cada dato; de ahí salen la pasada, las peticiones y los encargos) | `legado/proceso_antiguo/buscaminas.py` |
 | Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida] [--forma <carpeta de trabajo>] [--video <archivos>]`; `--que-toca`; `--comprobar`; `--si-hay-cambios` (lanza la vuelta solo si ha llegado algo); `--vigilar [segundos]` (se queda mirando y la lanza cada vez que llega algo) |
 | **El suelo por sus circunferencias** (dos circunferencias concéntricas del suelo de radio conocido, vistas como elipses en una foto o un fotograma, dan los metros sobre el suelo sin saber nada de la cámara) | `proceso/abatir.py: plano_por_circulos`; en tres vistas, una vista con `"suelo": {"circulos": [...]}`. En el Crematorio, la plataforma: 23,46 m el borde de fuera y 21,0 m el de dentro de la banda clara (medidos en la captura de Google) |
 | **La cadena de mando** (qué fuente y qué método para cada vista de cada pieza, el modo de volumen, de lo grande a lo pequeño, y la comprobación con el tablero; se lanza en cada vuelta del proyecto) | `proceso/cadena.py` → `casos/<edificio>/cadena.json`; `python -m proceso.cadena casos/<edificio>` la cuenta en palabras |
 | **Tres vistas → volumen** (la operación principal; órdenes `volumen`, `vista`, `extruir`, `contorno`; abatimiento, huecos, piezas situadas, copias, sección. Casos: `casos/crematorio/` y `casos/instituto/`, cada uno con su `trazar_tres_vistas.py`; planta de cubiertas + alzado frontal + alzado lateral, por piezas) | `proceso/tres_vistas.py`; los trazos de cada edificio en `casos/<edificio>/tres_vistas.json`. Saca la lámina acotada, un STL por pieza, las comprobaciones con otras fuentes y, con `--fotos`, el volumen dibujado sobre cada foto. Lo que mide entra en el tablero por `tres_vistas_lecturas.json`. Al visor: `python -m pantalla.empaquetar_stl SALIDA --tres-vistas casos/<edificio>` |
-| **Leer una foto como un alzado** (el método de Pablo: planta + alzado frontal + alzado lateral, que comparten medidas) | `proceso/alzado.py`; encargo «leer_alzado», respuesta en `alzados.json`. El buscaminas lo propone solo cuando hay una foto de frente o de lado y la planta da la medida que hace de escala |
+| **Leer una foto como un alzado** (el método de Pablo: planta + alzado frontal + alzado lateral, que comparten medidas) | `legado/proceso_antiguo/alzado.py`; encargo «leer_alzado», respuesta en `alzados.json`. El buscaminas lo propone solo cuando hay una foto de frente o de lado y la planta da la medida que hace de escala |
 | **El 3D por piezas, con su estado** (el que enseña el visor; las piezas giradas, giradas) | `python -m proceso.modelo3d casos/<x> [SALIDA.stl]` |
 | **Qué le queda a un edificio** (números y, pieza a pieza, lo siguiente y quién puede conseguirlo) | `python -m proceso.que_le_queda casos/<x>` |
 | **El visor STL** (el del proyecto del Salut, incorporado tal cual; la lista de modelos y la unidad vienen de los datos) | `pantalla/visor_stl.html`; se empaqueta con `python -m pantalla.empaquetar_stl SALIDA --tablero casos/<x> … --stl …`. Publicado (privado): https://claude.ai/artifact/GnGzMGbqNaVDVfRFpCcpDE. **Antes de hacer algo nuevo, mirar si ya existe en `maqueta_salut/`** (el visor estaba ahí y se rehízo peor) |
 | Diseño por decidir: piezas giradas y plantas de polígono | `docs/historico/DISENO_PIEZAS_GIRADAS.md` |
-| Retirado el 06/12 (está en la historia de git): la cámara por círculos del suelo y por trozos de arco, el ciclo antiguo, la comparación de vistas antigua y la planta por hechos. Congelados: el motor de vídeo (`proceso/forma.py`, `proceso/levantar_forma.py`), la pantalla antigua (`pantalla/empaquetar.py`), situar por una caja (`proceso/situar.py`) y las sombras (`proceso/sombras.py`) | — |
+| Retirado el 06/12 (está en la historia de git): la cámara por círculos del suelo y por trozos de arco, el ciclo antiguo, la comparación de vistas antigua y la planta por hechos. Congelados: el motor de vídeo (`legado/proceso_antiguo/forma.py`, `legado/proceso_antiguo/levantar_forma.py`), la pantalla antigua (`pantalla/empaquetar.py`), situar por una caja (`legado/proceso_antiguo/situar.py`) y las sombras (`legado/proceso_antiguo/sombras.py`) | — |
 | Contestar un encargo | En el archivo que dice el propio encargo (`responde_en`), con la forma de `respuesta`; si ahí no se puede, en `no_se_puede.json` con el motivo. Las imágenes, fuera del repositorio |
 | Pruebas (287; tardan unos 3 min, una de ellas coloca cámaras de verdad) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
 
@@ -91,12 +91,12 @@ modelo, normas de representación) o en la galería de artefactos de Pablo. El v
 
 Hay **dos motores**, unidos por una flecha en los dos sentidos, y un reparto de trabajo.
 
-- **El tablero** (`proceso/tablero.py`): guarda lo que se sabe de cada pieza del edificio en cada eje, como rango con su fuente. Cierra un
+- **El tablero** (`legado/proceso_antiguo/tablero.py`): guarda lo que se sabe de cada pieza del edificio en cada eje, como rango con su fuente. Cierra un
   dato con dos fuentes de verdad independientes, marca lo que se contradice, trabaja de lo grande a lo pequeño (volumen → huecos →
   ventanas) y dice qué falta. De él salen planos y un volumen de piezas simples. Da **escala, verdad y planos**.
-- **El motor de forma** (`proceso/fotogrametria.py`: vídeo → tomas → fotos → cámaras; `proceso/forma.py`: superficie, malla, de pie,
+- **El motor de forma** (`legado/proceso_antiguo/fotogrametria.py`: vídeo → tomas → fotos → cámaras; `legado/proceso_antiguo/forma.py`: superficie, malla, de pie,
   medir, crecer por pasos): saca la **superficie real** de un vídeo o de una serie de fotos seguidas. Da la forma, sin escala.
-- **La flecha** (`proceso/levantar_forma.py`): el tablero le da a la forma lo que sabe (alto del conjunto, largo y ancho en planta); la
+- **La flecha** (`legado/proceso_antiguo/levantar_forma.py`): el tablero le da a la forma lo que sabe (alto del conjunto, largo y ancho en planta); la
   forma toma la escala de lo mejor conocido, contrasta lo demás y, si algo corresponde a una variable, entra en el tablero como medida
   con su fuente (el vídeo) y apoyada en la medida que le dio la escala. Si no cuadra, no entra nada y se pide resolver.
 - **Agente y algoritmo**: el algoritmo decide qué hace falta y lo pide como encargo concreto; un modelo que mira la foto (o una persona)
@@ -136,7 +136,7 @@ Aquí, el detalle técnico de los puntos que dependen del vídeo:
 
 1. **De la malla a los planos** (caja PLANOS Y VOLUMEN): `forma.corte` ya corta la malla; falta elegir los cortes (planta a varias
    alturas, secciones por los ejes del edificio), limpiar los trozos sueltos y dibujarlos con el mismo criterio de trazo que
-   `proceso/planos_tablero.py`, en metros con la escala que da `levantar_forma`. Prueba primero con la cúpula inventada de
+   `legado/proceso_antiguo/planos_tablero.py`, en metros con la escala que da `levantar_forma`. Prueba primero con la cúpula inventada de
    `test_levantar_forma.py` (sus cortes se conocen: círculos).
 2. **La pantalla** (caja PANTALLA): enseñar la malla en metros (`levantar_forma.guardar_malla` ya la escribe) junto al volumen del tablero,
    y lo que dice `forma_lecturas.json` (contraste, tomas apartadas). Y la lista de proyectos en su mínimo (etapa P).

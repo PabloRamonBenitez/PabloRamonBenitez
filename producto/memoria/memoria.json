@@ -221,6 +221,18 @@
     "proceso/comprobaciones.py",
     "proceso/tres_vistas.py"
    ]
+  },
+  {
+   "id": "D15",
+   "fecha": "2026-12-07",
+   "decision": "El examen es su propia etapa del camino (examinar): la puerta del camino no lo pasa (puerta.pasar(examen=False)); «python -m proceso.puerta» sigue pasándolo todo.",
+   "por_que": "Un dueño por archivo (A1.4): examen_resultado.json lo escribe solo la etapa examinar.",
+   "estado": "vigente",
+   "afecta": [
+    "proceso/puerta.py",
+    "proceso/examen.py",
+    "proceso/camino.py"
+   ]
   }
  ],
  "conocimiento": [
@@ -313,16 +325,16 @@
  "componentes": {
   "buscar": {
    "etapa": "buscar",
-   "que": "El agente busca fotos, planos y textos del edificio",
+   "que": "El agente como etapa del camino: repite una búsqueda guardada (sin red, sin pago) y deja busqueda.json, con una consulta por cada petición del método",
    "estado": "vivo",
-   "donde": "curador/",
+   "donde": "curador/para_el_metodo.py",
    "evaluacion": "curador/datos/crematorio_estado.json"
   },
   "clasificar": {
    "etapa": "clasificar",
-   "que": "De cada imagen: si es el edificio, desde qué lado y qué piezas se ven",
+   "que": "De cada imagen: si es el edificio (por la distancia y el título, con su prueba), tipo, vista, rumbo si trae la posición de la cámara (nunca adivinado) y para qué vista sirve → fuentes.json formato 2",
    "estado": "vivo",
-   "donde": "curador/"
+   "donde": "curador/para_el_metodo.py"
   },
   "leer": {
    "etapa": "leer",
@@ -452,6 +464,12 @@
    "estado": "vivo",
    "donde": "evaluaciones/",
    "evaluacion": "evaluaciones/algoritmo.json"
+  },
+  "camino": {
+   "que": "El camino: hace las ocho etapas en orden, con la huella de lo que lee y escribe cada una (camino.json); dice qué falta y qué se ha tocado a mano; «--estado» responde «¿dónde estamos?» sin cambiar nada",
+   "estado": "vivo",
+   "donde": "proceso/camino.py",
+   "evaluacion": "specs/pruebas/test_A1_camino.py"
   }
  },
  "aportes": [

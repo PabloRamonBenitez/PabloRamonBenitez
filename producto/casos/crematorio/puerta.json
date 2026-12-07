@@ -12,12 +12,12 @@
   "cobertura_de_fotos · sala_norte: comparada con 2 de las 30 fotos que la ven (7 %); tiene que ser con todas",
   "cobertura_de_fotos · sala_sur: comparada con 2 de las 30 fotos que la ven (7 %); tiene que ser con todas",
   "lo_que_se_ve: no ha mirado nada: hay 1 foto(s) con cámara (frontal) y ningún trazo marcado en ellas que comparar con el volumen",
-  "piezas_comparadas_con_fotos · cuerpo · frontal: ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
-  "piezas_comparadas_con_fotos · arco · frontal: ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
-  "piezas_comparadas_con_fotos · vela · frontal: ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
-  "piezas_comparadas_con_fotos · plataforma · frontal: ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
+  "piezas_comparadas_con_fotos · cuerpo · frontal: ningún borde de foto comparado: 1 foto(s) con cámara la ven (frontal) y en ninguna hay un borde suyo medido",
+  "piezas_comparadas_con_fotos · arco · frontal: ningún borde de foto comparado: 1 foto(s) con cámara la ven (frontal) y en ninguna hay un borde suyo medido",
+  "piezas_comparadas_con_fotos · vela · frontal: ningún borde de foto comparado: 1 foto(s) con cámara la ven (frontal) y en ninguna hay un borde suyo medido",
+  "piezas_comparadas_con_fotos · plataforma · frontal: ningún borde de foto comparado: 1 foto(s) con cámara la ven (frontal) y en ninguna hay un borde suyo medido",
   "comprobaciones_del_documento: «Del frente a la punta de atrás» se sale del margen: aquí 20.18 m y Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente) dice 21.22 m (-1.04 m; se admiten 0.42)",
-  "misma_profundidad · lateral: la foto «lateral» se usa como alzado sin decir desde dónde está hecha y construye piezas cuyo frente difiere 7.4 m: necesita cámara («distancia» y «ojo»), porque lo que está más cerca sale más grande"
+  "misma_profundidad · lateral: la foto «lateral» se usa como alzado sin decir desde dónde está hecha y construye piezas cuyo frente difiere 1.0 m: necesita cámara («distancia» y «ojo»), porque lo que está más cerca sale más grande"
  ],
  "examinados": {
   "alzados_devueltos": 6,
@@ -31,6 +31,7 @@
   "piezas_comparadas_con_fotos": 4,
   "comprobaciones_del_documento": 2,
   "misma_profundidad": 10,
+  "foto_deformada": 6,
   "trazos_en_el_borde": 33
  },
  "informe_del_proceso": 7

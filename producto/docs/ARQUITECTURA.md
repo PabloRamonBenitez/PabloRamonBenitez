@@ -8,6 +8,8 @@
 
 Las rutas son desde `producto/`, salvo `CLAUDE.md` y `maqueta_salut/`, que están en la raíz del repositorio.
 
+**Las etapas, tal como las declara `proceso/camino.py`** (qué escribe cada una): buscar (`busqueda.json`, `imagenes/`) → clasificar (`fuentes.json`) → leer (`lectura.json`) → medir (`tres_vistas.json`) → construir (`volumen/`) → comprobar (`comprobaciones.json`, `puerta.json`) → examinar (`examen_resultado.json`) → entregar (`entrega/`). Si cambian en el código, se copia aquí la línea que da `python -c "from proceso.camino import mapa; print(mapa())"` (una prueba lo vigila).
+
 ## 1. Qué es el producto
 
 **Un método, no un edificio.** Del nombre de un edificio y de sus fuentes sale su volumen en 3D (archivos STL), y un programa lo comprueba antes de que lo vea Pablo. Las fuentes son:
@@ -112,7 +114,7 @@ Lo usan todos; depende de `expediente/` y `representador/`, que son antiguos. De
 | `proceso/cadena.py` | Qué método usar para cada pieza, con qué fuente y en qué orden; escribe `cadena.json` |
 | `legado/proceso_antiguo/seleccion.py`, `legado/proceso_antiguo/fuentes.py` | Qué fuente da cada dato |
 | `legado/proceso_antiguo/que_le_queda.py` | Qué le queda a un edificio, con números |
-| `proceso/camino.py` | Las ocho etapas del camino (`ETAPAS`), con lo que lee y escribe cada una, y lo que ponen las personas (`ENTRADAS_DE_PERSONAS`). Hoy solo las declara: todavía no las hace (A1) |
+| `proceso/camino.py` | El camino (A1): declara las ocho etapas (`ETAPAS`) y las hace en orden (`python -m proceso.camino casos/<edificio> [--busqueda RUTA] [--desde E] [--hasta E]`), con la huella de lo que lee y escribe cada una en `camino.json`; se para y dice qué falta (de una persona: marcas, Google, encargo), y no entrega un archivo tocado a mano. `--estado` dice dónde está cada etapa sin cambiar nada (A5). Los tres edificios reales todavía entran por `construir`: les falta su `marcas.json` |
 | `proceso/memoria.py` | La memoria del proyecto: rehace `memoria/MEMORIA.md` y, con `--arranque`, enseña lo que hay que saber al empezar |
 
 **El bucle antiguo del tablero, en `legado/proceso_antiguo/` desde el 07/12 (A4, decisión D11).** Ya no manda; sus pruebas, en `legado/pruebas/`, se lanzan aparte (`python -m pytest legado`). La puerta no lo carga (E1); la cadena y el visor del tablero lo importan por su nombre nuevo. También están ahí `alzado.py`, `entre_fotos.py`, `seleccion.py` y `fuentes.py`, que el spec A4 cuenta como legado.
@@ -135,7 +137,7 @@ Lo usan todos; depende de `expediente/` y `representador/`, que son antiguos. De
 
 | Carpeta | Qué es | Estado | Cómo se conecta |
 |---|---|---|---|
-| `curador/` (16 módulos) | El agente que busca fotos, planos y textos. Hace cinco fases:<br>• sitúa el edificio (Wikidata, Nominatim);<br>• recoge de Commons, PastVu, Flickr y otras;<br>• filtra (borrosas, repetidas, CLIP);<br>• verifica por puntos;<br>• elige 30–50 fotos por sectores. | Desconectado (A2). Calidad, medida con 91 fotos del Crematorio: acierta el 87 % de las que da por buenas, encuentra el 71 % y acierta la vista en el 45 % | Su salida no la lee nadie. No es parte del camino |
+| `curador/` (17 módulos) | El agente que busca fotos, planos y textos. Hace cinco fases:<br>• sitúa el edificio (Wikidata, Nominatim);<br>• recoge de Commons, PastVu, Flickr y otras;<br>• filtra (borrosas, repetidas, CLIP);<br>• verifica por puntos;<br>• elige 30–50 fotos por sectores. | Desconectado (A2). Calidad, medida con 91 fotos del Crematorio: acierta el 87 % de las que da por buenas, encuentra el 71 % y acierta la vista en el 45 % | Su salida no la lee nadie. No es parte del camino |
 | `modelos/segformer_b0_cmp/` + `entrenamiento/` | El algoritmo entrenado: SegFormer B0 sobre 506 fachadas de CMP, que reconoce ventana, puerta, balcón, cornisa… Funciona sin red | Fuera del camino (A3). Coincidencia media 0,466 y ventana 0,59. Cuenta mal las plantas (3 en vez de 6 en una rejilla dibujada) y nunca dice «no puedo» | Solo lo usan `medir_fachada.py` y `proceso/detalles.py`; nada de lo que mide llega al volumen |
 | `pantalla/` | `pantalla/visor_stl.html`, el visor de Pablo, y `pantalla/empaquetar_stl.py`, vivos. `pantalla/empaquetar.py`, la pantalla antigua, está congelado | Vivo | Recibe el volumen de `tres_vistas.json`; no mira la puerta |
 | `expediente/` | El formato antiguo del edificio y las fuentes escritas a mano por edificio. También el expediente del Salut sacado de la maqueta sin escribir en ella, y el comprobador de dos referencias | Antiguo; las fuentes a mano siguen en uso | Lo importan `proceso/` y `representador/` |

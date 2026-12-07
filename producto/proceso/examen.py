@@ -33,6 +33,18 @@ def _malla(m):
     g = m.to_mesh(); return np.asarray(g.vert_properties, float)[:, :3], np.asarray(g.tri_verts, np.int64)
 
 
+def hay_respuesta(carpeta):
+    """Si el edificio tiene respuesta conocida (examen.json)."""
+    return os.path.exists(os.path.join(carpeta, "examen.json"))
+
+
+def pasar(carpeta):
+    """El examen entero de un edificio: lo deja en examen_resultado.json, lo apunta en el historial y dice si hay que parar. (resultado, parar)."""
+    VB, FB, nota = respuesta(carpeta); VA, FA = del_metodo(carpeta); E, _ = examinar(VA, FA, VB, FB); E["respuesta"] = nota
+    json.dump(E, open(os.path.join(carpeta, "examen_resultado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    H, parar = apuntar(carpeta, E); return E, parar
+
+
 def respuesta(carpeta):
     """La respuesta del examen en metros: (vértices, caras, nota). casos/<edificio>/examen.json: {"respuesta": ruta del STL (relativa a la
     carpeta del caso), "unidad": "mm"|"m", "escala": 300 (1:300) o 1, "nota"}."""

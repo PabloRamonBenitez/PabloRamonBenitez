@@ -3,7 +3,7 @@
 **Para qué.** «¿Dónde estamos?» lo ha preguntado Pablo 11 veces, y el diagrama «manda». Pero el diagrama y los documentos se escriben a mano y se quedan atrás:
 
 - el mapa del 06/12 pone el tablero en el centro y no tiene la puerta, ni el examen, ni las comprobaciones;
-- DOCUMENTACION_PRODUCTO.md cita archivos borrados (`proceso/ciclo.py`, `proceso/situar_foto.py`);
+- DOCUMENTACION_PRODUCTO.md cita archivos borrados (proceso/ciclo.py y proceso/situar_foto.py, ya borrados);
 - LEEME.md no nombra proceso/;
 - RELEVO.md dice que el camino principal es el buscaminas.
 

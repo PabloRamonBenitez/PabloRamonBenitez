@@ -31,6 +31,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - **D11 · 07/12/2026 · vigente.** El bucle antiguo del tablero y lo congelado (20 módulos de proceso/) van a legado/proceso_antiguo/, y sus pruebas a legado/pruebas/; las pruebas del camino no las corren (se lanzan con «python -m pytest legado»). *Por qué:* Spec A4: dos bucles vivos a la vez; la mitad del tiempo de las pruebas era del legado. *Se descartó:* Borrarlo: sigue funcionando y la cadena y el visor antiguo todavía lo usan. *Se queda:* Todo su código y sus pruebas, que siguen pasando. Lo que todavía lo llama (cadena.py, el visor del tablero) lo importa por su nombre nuevo. *Afecta a:* legado/proceso_antiguo, legado/pruebas, legado/__init__.py.
 - **D13 · 07/12/2026 · vigente.** Cada pieza tiene que compararse con un borde medido en al menos una foto con cámara que la ve; cada foto que la ve y no la mide es un aviso, no una falla. *Por qué:* Choque entre specs: E1.3 pedía un borde en cada foto que la ve, y en E8 el lector no marca el cuerpo bajo en F2 ni el tambor en F3 aunque se ven, y E8.1 pide la puerta en verde. La cobertura de todas las fotos la sigue pidiendo cobertura_de_fotos (C01). *Afecta a:* proceso/comprobaciones.py.
 - **D14 · 07/12/2026 · vigente.** Para el veredicto de una foto contra el volumen manda E5 (el 2 % del tramo desde el cero, igual en anillos_de_fotos y en lo_que_se_ve); el margen ensanchado por que la foto pueda estar estirada o recortada (E3) se calcula y se dice, pero no ablanda el veredicto. *Por qué:* Con el margen de E3, un error del 4 % en altura cabía y no fallaba (E5.4). *Afecta a:* proceso/comprobaciones.py, proceso/tres_vistas.py.
+- **D15 · 07/12/2026 · vigente.** El examen es su propia etapa del camino (examinar): la puerta del camino no lo pasa (puerta.pasar(examen=False)); «python -m proceso.puerta» sigue pasándolo todo. *Por qué:* Un dueño por archivo (A1.4): examen_resultado.json lo escribe solo la etapa examinar. *Afecta a:* proceso/puerta.py, proceso/examen.py, proceso/camino.py.
 
 ## Conocimiento: lo aprendido, y la prueba que lo vigila
 
@@ -56,8 +57,8 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 
 | Pieza | Qué es | Estado | Dónde | Calidad medida |
 |---|---|---|---|---|
-| etapa «buscar» | El agente busca fotos, planos y textos del edificio | vivo | `curador/` | `curador/datos/crematorio_estado.json` |
-| etapa «clasificar» | De cada imagen: si es el edificio, desde qué lado y qué piezas se ven | vivo | `curador/` | — |
+| etapa «buscar» | El agente como etapa del camino: repite una búsqueda guardada (sin red, sin pago) y deja busqueda.json, con una consulta por cada petición del método | vivo | `curador/para_el_metodo.py` | `curador/datos/crematorio_estado.json` |
+| etapa «clasificar» | De cada imagen: si es el edificio (por la distancia y el título, con su prueba), tipo, vista, rumbo si trae la posición de la cámara (nunca adivinado) y para qué vista sirve → fuentes.json formato 2 | vivo | `curador/para_el_metodo.py` | — |
 | etapa «leer» | El algoritmo entrenado propone forjados y filas (proceso/algoritmo.py, proponer_marcas) y el lector confirma | vivo | `proceso/algoritmo.py` | — |
 | etapa «medir» | De las marcas del lector a tres_vistas.json, sin cuentas a mano: escala de Google, cámaras por anillos, cotas por mediana entre fotos | vivo | `proceso/medir.py` | — |
 | etapa «construir» | Tres vistas → volumen por piezas | vivo | `proceso/tres_vistas.py` | — |
@@ -81,6 +82,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 | specs | Los 14 specs y sus pruebas: la definición de «hecho» | vivo | `specs/` | `specs/pruebas` |
 | volumen | Generador de volumen antiguo y el modelo verificado del Salut | legado | `volumen/` | — |
 | evaluaciones | Cómo se mide la calidad de las piezas vivas (hoy el algoritmo entrenado: CMP y rejillas dibujadas) | vivo | `evaluaciones/` | `evaluaciones/algoritmo.json` |
+| camino | El camino: hace las ocho etapas en orden, con la huella de lo que lee y escribe cada una (camino.json); dice qué falta y qué se ha tocado a mano; «--estado» responde «¿dónde estamos?» sin cambiar nada | vivo | `proceso/camino.py` | `specs/pruebas/test_A1_camino.py` |
 
 ## Aportes de Pablo, y dónde están a salvo
 

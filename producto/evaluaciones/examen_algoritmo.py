@@ -42,6 +42,7 @@ CMP_DIR = os.environ.get("CMP_DIR", "/tmp/claude-0/s/969827010732/scratchpad/cmp
 PASO_M = 3.0             # metros entre filas de ventanas, para dar la escala
 LADO = 512               # lado mayor de la entrada para ECP y TMBuD
 M_TMBUD = 0.03           # m/px que se da en los trozos de TMBuD (sin filas no hay paso del que sacarla)
+HUECO_ECP = [2, 6, 7]   # ventana, balcón, persiana: lo que en ECP es «ventana»
 LADO_NEG_MIN = 0.4       # el trozo sin huecos tiene que medir al menos esto del lado menor de la foto, y 160 px
 
 
@@ -186,7 +187,7 @@ def examen(fachadas, cmp_dir, carpeta_modelo=None, detalle=None, solo=None):
     os.environ["CMP_DIR"] = cmp_dir; import comun; comun.CMP = cmp_dir
     L = json.load(open(LISTA, encoding="utf-8")); m, sha = cargar_modelo(carpeta_modelo); t0 = time.time()
     NC = len(comun.CLASES); EDIF = np.zeros(256, np.int64); EDIF[D.EDIFICIO_CLASES] = 1
-    cm = dict(cmp_prueba=np.zeros((NC, NC), np.int64), ecp_hf=np.zeros((2, 2), np.int64), tmbud=np.zeros((4, 4), np.int64))
+    cm = dict(cmp_prueba=np.zeros((NC, NC), np.int64), ecp_hf=np.zeros((2, 2), np.int64), ecp_hueco=np.zeros((2, 2), np.int64), tmbud=np.zeros((4, 4), np.int64))
     contar, negativos, positivos_aplica, malas = [], [], [], []
     for k, it in enumerate(L["imagenes"]):
         if solo and it["conjunto"] not in solo: continue
@@ -202,6 +203,7 @@ def examen(fachadas, cmp_dir, carpeta_modelo=None, detalle=None, solo=None):
             p = segmentar(m, img, lado=LADO)
             if it["conjunto"] == "ecp_hf":
                 g = (lb == 2).astype(np.int64); q = (p == 2).astype(np.int64); cm["ecp_hf"] += np.bincount(g.ravel() * 2 + q.ravel(), minlength=4).reshape(2, 2)
+                q2 = np.isin(p, HUECO_ECP).astype(np.int64); cm["ecp_hueco"] += np.bincount(g.ravel() * 2 + q2.ravel(), minlength=4).reshape(2, 2)
             else:
                 gm = np.full(lb.shape, -1, np.int64); gm[lb == 0] = 0; gm[lb == D.EDIFICIO] = 1; gm[lb == 2] = 2; gm[lb == 3] = 3
                 pm = np.where(p == 2, 2, np.where(p == 3, 3, np.where(EDIF[p] == 1, 1, 0))); ok = gm >= 0
@@ -229,7 +231,10 @@ def examen(fachadas, cmp_dir, carpeta_modelo=None, detalle=None, solo=None):
         E["cmp_prueba"] = dict(fotos=L["por_conjunto"]["cmp_prueba"], miou=round(mi, 4), ventana=n("ventana"), puerta=n("puerta"), balcon=n("balcón"),
                                por_clase={c: round(float(x), 4) for c, x in zip(comun.CLASES, iou)})
     if cm["ecp_hf"].sum():
-        iou, mi = _iou(cm["ecp_hf"]); E["ecp_fotos_reales"] = dict(fotos=L["por_conjunto"]["ecp_hf"], miou=round(mi, 4), ventana=round(float(iou[1]), 4), clases="no ventana / ventana")
+        iou, mi = _iou(cm["ecp_hf"]); E["ecp_fotos_reales"] = dict(fotos=L["por_conjunto"]["ecp_hf"], miou=round(mi, 4), ventana=round(float(iou[1]), 4), clases="no ventana / ventana",
+                                     ventana_o_lo_que_la_tapa=round(float(_iou(cm["ecp_hueco"])[0][1]), 4),
+                                     nota="ECP marca entero el hueco aunque lo tape una barandilla, una persiana o sea un escaparate; CMP lo llama balcón, "
+                                          "persiana o local. «ventana_o_lo_que_la_tapa» cuenta como acierto ventana, persiana o balcón (secundaria)")
     if cm["tmbud"].sum():
         iou, mi = _iou(cm["tmbud"])
         E["tmbud_fotos_reales"] = dict(fotos=L["por_conjunto"]["tmbud"], miou=round(mi, 4), ventana=round(float(iou[2]), 4), puerta=round(float(iou[3]), 4),

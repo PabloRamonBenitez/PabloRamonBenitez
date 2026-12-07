@@ -405,5 +405,113 @@
    "cobertura": 1.0,
    "de": "contador antiguo de medir_fachada.py (entrenamiento/prueba_ciega_salut.json): 9 de 33 plantas, sin abstenerse nunca"
   }
+ },
+ "examen": {
+  "modelo_sha256": "cc44d82844632f0cca4b4eeb868f8c1f2466c526c1d4fb55e1dc59f229934746",
+  "modelo": "registrado",
+  "fecha": "2026-12-07",
+  "segundos": 1750,
+  "cmp_prueba": {
+   "fotos": 60,
+   "miou": 0.4619,
+   "ventana": 0.5954,
+   "puerta": 0.4599,
+   "balcon": 0.5406,
+   "por_clase": {
+    "fondo": 0.6872,
+    "fachada": 0.6051,
+    "ventana": 0.5954,
+    "puerta": 0.4599,
+    "comisa": 0.5142,
+    "antepecho": 0.4273,
+    "balcón": 0.5406,
+    "persiana": 0.2946,
+    "deco": 0.2399,
+    "moldura": 0.5649,
+    "pilar": 0.1385,
+    "local": 0.4751
+   }
+  },
+  "ecp_fotos_reales": {
+   "fotos": 104,
+   "miou": 0.5807,
+   "ventana": 0.3159,
+   "clases": "no ventana / ventana",
+   "ventana_o_lo_que_la_tapa": 0.4415,
+   "nota": "ECP marca entero el hueco aunque lo tape una barandilla, una persiana o sea un escaparate; CMP lo llama balcón, persiana o local. «ventana_o_lo_que_la_tapa» cuenta como acierto ventana, persiana o balcón (secundaria)"
+  },
+  "tmbud_fotos_reales": {
+   "fotos": 300,
+   "miou": 0.5313,
+   "ventana": 0.414,
+   "puerta": 0.2572,
+   "edificio": 0.6532,
+   "fondo": 0.8008,
+   "clases": "fondo / edificio / ventana / puerta",
+   "nota": "el edificio de TMBuD incluye el tejado, que el modelo llama fondo"
+  },
+  "contar": {
+   "nota": "plantas y ventanas: sobre todas las fachadas (no leer cuenta como fallo); escala: 3 m entre filas de la verdad",
+   "ecp": {
+    "fachadas": 104,
+    "aplica": 99,
+    "plantas_exactas": 0.288,
+    "plantas_mas_menos_1": 0.683,
+    "plantas_exactas_de_las_que_lee": 0.303,
+    "ventanas_exactas": 0.058,
+    "ventanas_mas_menos_1": 0.144,
+    "ventanas_error_medio": 0.223
+   },
+   "cmp_prueba": {
+    "fachadas": 59,
+    "aplica": 49,
+    "plantas_exactas": 0.288,
+    "plantas_mas_menos_1": 0.593,
+    "plantas_exactas_de_las_que_lee": 0.347,
+    "ventanas_exactas": 0.085,
+    "ventanas_mas_menos_1": 0.153,
+    "ventanas_error_medio": 0.296
+   },
+   "todas": {
+    "fachadas": 163,
+    "aplica": 148,
+    "plantas_exactas": 0.288,
+    "plantas_mas_menos_1": 0.65,
+    "plantas_exactas_de_las_que_lee": 0.318,
+    "ventanas_exactas": 0.067,
+    "ventanas_mas_menos_1": 0.147,
+    "ventanas_error_medio": 0.249
+   }
+  },
+  "decir_que_no": {
+   "debe_decir_no": 309,
+   "dice_no": 295,
+   "acierto_no": 0.955,
+   "por_conjunto": {
+    "cmp_prueba": {
+     "n": 14,
+     "dice_no": 11
+    },
+    "tmbud": {
+     "n": 295,
+     "dice_no": 284
+    }
+   },
+   "por_tipo": {
+    "menos de dos filas": {
+     "n": 1,
+     "dice_no": 0
+    },
+    "trozo sin huecos": {
+     "n": 308,
+     "dice_no": 295
+    }
+   },
+   "debe_aplicar": 163,
+   "aplica": 148,
+   "acierto_si": 0.908
+  },
+  "programa": "evaluaciones/examen_algoritmo.py",
+  "lista": "evaluaciones/examen_algoritmo_lista.json"
  }
 }

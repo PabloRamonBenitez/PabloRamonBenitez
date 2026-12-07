@@ -7,8 +7,16 @@ Fecha: 07/12/2026. El mismo contenido, para programas, está en `producto/proces
 
 ## Qué corre ya solo (07/12/2026)
 
-30 de las 74 comprobables tienen ya su comprobación en el programa (proceso/comprobaciones.py, proceso/examen.py y
-proceso/puerta.py); las veces que Pablo las dijo suman 197 de 431. Se pasan todas con `python -m proceso.puerta`.
+Las 82 correcciones tienen su comprobación o dicen por qué no se pueden convertir en una (lo vigila
+`test_M5_cada_correccion_de_pablo_tiene_su_comprobacion_o_dice_por_que_no`, en `specs/pruebas/test_M_memoria.py`):
+
+- **42 corren ya en la puerta** (`proceso/comprobaciones.py`, `proceso/examen.py` y `proceso/puerta.py`); las veces que Pablo las dijo suman 249 de 431. Tres son nuevas del 07/12: `alturas_libres` (C10), `fuentes_sin_fecha` (C57) y `archivo_entregado` (C80). Varias solo «en parte»: se dice qué falta.
+- **11 las vigila una prueba de los specs**, que casi siempre hoy falla a propósito, hasta que se implemente lo que pide; suman 57 veces.
+- **29 no se pueden convertir en comprobación**, cada una con su porqué (`no_convertible_porque`); suman 125 veces. Unas son forma de trabajar, de un solo edificio o de juicio; otras no se pueden hoy porque falta un dato en los archivos del edificio, y se dice cuál.
+
+Se pasan todas con `python -m proceso.puerta`.
+
+### En la puerta
 
 | N.º | Veces | Comprobación |
 |---|---|---|
@@ -16,32 +24,94 @@ proceso/puerta.py); las veces que Pablo las dijo suman 197 de 431. Se pasan toda
 | C02 | 14 | formas_inventadas, vistas_sin_escala |
 | C03 | 14 | peticiones_a_pablo (y el buscaminas ya no lo pide) |
 | C04 | 12 | partes_sin_volumen |
-| C07 | 11 | proceso/puerta.py |
+| C07 | 11 | proceso/puerta.py; test_E1_6_no_se_publica_sin_la_puerta_en_verde (spec E1, hoy falla hasta que se implemente) |
 | C09 | 10 | piezas_que_se_cruzan |
+| C10 | 9 | alturas_libres (lo que se puede ver sin saber el uso: entre 0,3 y 2,1 m libres bajo una cara horizontal; las pendientes y los petos necesitan un campo «uso» que no existe) |
 | C12 | 9 | escala_con_objetos, vistas_sin_escala (y al_tablero/buscaminas ya no usan personas con Google) |
 | C13 | 9 | alzados_devueltos (en parte) |
 | C14 | 9 | textos_para_pablo (y lo que se enseña ya dice los planos por su nombre) |
-| C15 | 9 | historial del examen: parar si en tres intentos no mejora |
+| C15 | 9 | historial del examen: parar si en tres intentos no mejora; test_E7_4_la_regla_de_los_tres_intentos y test_E7_2_un_intento_que_no_cambia_el_volumen_no_cuenta (spec E7, hoy falla hasta que se implemente) |
 | C18 | 8 | bordes_de_fotos, barrido_entre_formas |
 | C19 | 8 | bordes_a_ojo |
+| C20 | 8 | alzados_devueltos, en parte: un quiebro que ninguna vista pide falla si se aparta de lo trazado más de 0,30 m (o el 1,5 %); los más pequeños todavía no |
 | C21 | 8 | textos_para_pablo |
 | C22 | 8 | huecos_iguales |
+| C25 | 7 | cobertura_de_fotos y test_E1_3_pieza_sin_ningun_borde_comparado_falla (spec E1, hoy falla hasta que se implemente), en parte: cada pieza contra todas las fotos que la ven; la fracción de aristas emparejadas en cada foto todavía no |
 | C26 | 6 | angulos_por_defecto |
 | C28 | 6 | alzados_devueltos |
+| C29 | 6 | alzados_devueltos, en parte: si una vista corta una medida que otra vista da más grande, el volumen no llega a lo trazado y falla por encima de 0,30 m (o el 1,5 %) |
 | C34 | 5 | barrido_entre_formas |
+| C37 | 5 | vistas_sin_escala (cada vista dice de dónde sale su escala) y test_E4_3_un_fondo_mal_puesto_falla_con_su_numero (spec E4, hoy falla hasta que se implemente) |
+| C38 | 5 | fotos_independientes, en parte: lo que sale de un solo plano acotado queda en aviso hasta que otra fuente lo compruebe |
 | C39 | 5 | fuente_elegida |
 | C49 | 4 | bordes_de_fotos (esquinas) |
 | C50 | 3 | alzados_devueltos (en parte) |
 | C54 | 3 | cobertura_de_fotos, cerradas |
 | C55 | 3 | escalones_dudosos |
 | C56 | 3 | detalle_antes_que_cuerpo |
+| C57 | 3 | fuentes_sin_fecha |
+| C60 | 3 | anillos_de_fotos (si los anillos admiten dos cámaras, pide de qué lado está hecha la foto) y test_E2_6_sin_rumbo_no_se_pone_uno_por_defecto (spec E2, hoy falla hasta que se implemente) |
 | C61 | 3 | rotulos |
 | C62 | 2 | valores_sin_fuente |
 | C63 | 2 | cuerpos_sueltos y archivo_3d (que cierre) |
+| C65 | 2 | lo_que_se_ve (en una foto oblicua, cada trazo contra el borde que se ve desde su cámara) y test_E4_1_una_pieza_redonda_sin_camara_falla (spec E4, hoy falla hasta que se implemente); en planta, frontal y lateral no puede pasar: cada trazo solo da los dos ejes de su vista |
 | C67 | 2 | apoyo |
 | C69 | 2 | margen_por_defecto |
-| C77 | 1 | la cadena elige formas generales; nunca un barrido entre secciones distintas |
-| C82 | 1 | proceso/camara.py y proceso/bordes.py recuperados |
+| C74 | 2 | fotos_independientes y test_E6_3_una_foto_que_toma_el_cero_de_otra_no_la_comprueba (spec E6, hoy falla hasta que se implemente) |
+| C75 | 1 | alzados_devueltos (la silueta de cada pieza en cada vista, no una cota suelta); lo transparente no se modela macizo |
+| C77 | 1 | barrido_entre_formas y formas_inventadas: la cadena elige formas generales; nunca un barrido entre secciones distintas |
+| C78 | 1 | test_A2_2_descarta_el_otro_edificio_y_dice_por_que (spec A2, hoy falla hasta que se implemente); cobertura_de_fotos solo cuenta las fotos con es_el_edificio «si» |
+| C80 | 1 | archivo_entregado |
+
+### Con una prueba de los specs (casi todas hoy fallan a propósito)
+
+| N.º | Veces | Prueba |
+|---|---|---|
+| C05 | 12 | test_E8_1_con_datos_buenos_sale_el_edificio (spec E8, hoy falla hasta que se implemente) y test_A1_7_los_edificios_reales_pasan_por_el_mismo_camino (spec A1, hoy falla hasta que se implemente); además expediente/tests/test_generalidad.py: ningún nombre de edificio en el código general |
+| C06 | 11 | test_A3_4_lo_que_lee_entra_en_el_camino_y_la_puerta_lo_usa (spec A3, hoy falla hasta que se implemente), en parte: las plantas contadas en las fotos contra el volumen; balcones, lamas y huecos por fila todavía no |
+| C08 | 10 | test_M5_cada_correccion_de_pablo_tiene_su_comprobacion_o_dice_por_que_no (spec M: cada corrección tiene su comprobación y la puerta las pasa en cada vuelta) y test_E8_2_con_un_dato_estropeado_la_puerta_se_pone_en_rojo (spec E8, hoy falla hasta que se implemente) |
+| C17 | 9 | test_M5_cada_correccion_de_pablo_tiene_su_comprobacion_o_dice_por_que_no (la lista de correcciones con su comprobación o su porqué) y test_M2_5_cada_pregunta_a_pablo_tiene_respuesta_o_sigue_pendiente (spec M, hoy falla hasta que se implemente) |
+| C47 | 4 | test_A5_1_el_mapa_dice_lo_mismo_que_el_codigo (spec A5, hoy falla hasta que se implemente) |
+| C53 | 3 | test_E1_6_la_puerta_deja_su_resultado_con_la_huella y test_E1_6_no_se_publica_sin_la_puerta_en_verde (spec E1, hoy falla hasta que se implemente); test_A1_3_un_archivo_tocado_a_mano_no_se_entrega (spec A1, hoy falla hasta que se implemente) |
+| C64 | 2 | test_E3_1_un_estiramiento_escrito_a_mano_falla (spec E3, hoy falla hasta que se implemente) y test_E5_3_los_puntos_con_los_que_se_situa_la_camara_no_cuentan_como_prueba (spec E5, hoy falla hasta que se implemente) |
+| C66 | 2 | test_E4_2_con_el_fondo_de_cada_cosa_la_torre_mide_30_m (spec E4, hoy falla hasta que se implemente), en parte: cada medida a la profundidad de lo que se marca |
+| C72 | 2 | test_A1_2_de_punta_a_punta_sin_tocar_nada_a_mano (spec A1, hoy falla hasta que se implemente) y test_A3_4_lo_que_lee_entra_en_el_camino_y_la_puerta_lo_usa (spec A3, hoy falla hasta que se implemente) |
+| C79 | 1 | test_E8_1_con_datos_buenos_sale_el_edificio (spec E8, hoy falla hasta que se implemente): el edificio inventado sale solo de fotos, sin vídeo |
+| C81 | 1 | test_E3_3_un_recorte_va_al_margen (spec E3, hoy falla hasta que se implemente) |
+
+### No se pueden convertir en comprobación
+
+| N.º | Veces | Por qué |
+|---|---|---|
+| C11 | 9 | Hoy no se puede convertir: tres_vistas.json no dice qué pieza es un saliente o un retranqueo ni de qué vista sale su fondo; cuando lo diga, se compara con una medida de perfil. |
+| C16 | 9 | La lámina la dibuja un solo programa (tres_vistas.lamina), igual para todos los edificios, que ya usa solo líneas negras y grises; lo que falta (discontinuas, ocultar, rampas) es trabajo de ese programa, no un fallo de un edificio que se pueda comprobar. |
+| C23 | 7 | Hoy no se puede convertir: los huecos se trazan donde los ve la foto o el plano, y ningún archivo guarda los tramos de muro liso ni series repartidas por regla con que compararlos. |
+| C24 | 7 | Saber si algo ya existe antes de hacerlo pide criterio (si dos herramientas hacen lo mismo); es forma de trabajar, no un fallo del volumen. |
+| C27 | 6 | Hoy no se puede convertir con el camino vivo: tres_vistas.json no guarda las reglas «centrado» ni «apoya sobre» con su comprobación; solo las tiene el tablero antiguo, que la puerta no debe mezclar (E1). |
+| C30 | 6 | El producto no hace planos de lugar, así que no hay nada que comprobar. |
+| C31 | 6 | Qué es cada pieza del Salut es un hecho de un solo edificio y no sale de la geometría; lo general lo vigilan alturas_libres (que se pueda usar) y partes_sin_volumen (que esté lo que enseñan las fotos). |
+| C32 | 5 | Hoy no se puede convertir: las relaciones vistas (hechos «relacion» de fuentes.json) nombran partes en palabras que no se emparejan con las piezas del volumen. |
+| C33 | 5 | Hoy no se puede convertir: hace falta el estado de la vuelta anterior, que nadie guarda; cuando el camino (A1) guarde la huella de cada etapa, se podrá comparar. |
+| C35 | 5 | Plantear hipótesis y elegir entre ellas es trabajo del método, no un fallo que se vea en el volumen; hoy no hay ninguna mina que genere hipótesis solas que se pueda comprobar. |
+| C36 | 5 | Es forma de trabajar: no hay un diario de pasos del camino vivo que un programa pueda revisar; lo que sí corre es la puerta, que contrasta cada versión entera. |
+| C40 | 5 | El producto no divide el modelo en piezas para imprimir, así que no hay ningún plano de corte que comprobar. |
+| C41 | 4 | Es forma de trabajar (primero apuntar todas las diferencias y luego corregir); la puerta ya da todas las diferencias de una vez, pero el orden de trabajo no lo puede ver un programa. |
+| C42 | 4 | Las capturas marcadas por Pablo no están en el repositorio y asignar cada marca a una pieza y a una acción pide leerla con criterio. |
+| C43 | 4 | El producto solo hace volúmenes macizos y huecos como rectángulos, sin grosor de muro ni carpintería: no hay nada que comprobar. |
+| C44 | 4 | El producto no modela escaleras ni interiores: no hay nada que comprobar. |
+| C45 | 4 | Hoy no se puede convertir: ningún archivo distingue un croquis de Pablo de otra fuente; si una medida de croquis entra como supuesta, la pesa supuestos_que_pesan. |
+| C46 | 4 | Es una regla del agente buscador (A2), que hoy está desconectado del camino: no hay una búsqueda por edificio que comprobar hasta que A2 entregue fuentes.json. |
+| C48 | 4 | Es un hecho de un solo edificio; lo general lo vigilan formas_inventadas (lo que ninguna foto enseña) y fotos_independientes (lo que sale solo de un plano). |
+| C51 | 3 | La lámina de hoy (tres_vistas.lamina) dibuja una sola sección donde dice tres_vistas.json; elegir las secciones es trabajo de ese programa, no un fallo de un edificio que se pueda comprobar. |
+| C52 | 3 | La lámina la compone un solo programa con la misma escala para todas las vistas; es una prueba de ese programa, no una comprobación que dependa del edificio. |
+| C58 | 3 | Es una regla de la selección del agente buscador (A2), que hoy está desconectado: su selección no entra en el camino. |
+| C59 | 3 | Que la pantalla se entienda lo dice quien la usa; no lo puede decir un programa. |
+| C68 | 2 | Hoy no se puede convertir: nadie marca en las fotos las zonas de toldos, coches o árboles, y el algoritmo entrenado no tiene esas clases. |
+| C70 | 2 | Es una prueba de punta a punta (quitar una foto al edificio inventado y que salga el resto) que necesita el camino de A1; hoy no hay nada por edificio que comprobar. |
+| C71 | 2 | Hoy no se puede convertir: tres_vistas.json no dice qué pieza va pegada a la cara de otra redonda. |
+| C73 | 2 | Es una definición del producto, no un fallo medible. |
+| C76 | 1 | Los alzados de la lámina los dibuja un solo programa con líneas (siluetas), nunca como imagen del 3D; no depende del edificio. |
+| C82 | 1 | Es una regla para cuando se retira código: cada retirada se prueba con el examen y las comprobaciones antes y después (como test_A4_2_unir_las_camaras_no_cambia_ningun_pixel); no es un fallo del volumen. |
 
 ### Lo que encontró el examen y ninguna comprobación veía (X1–X4, 07/12/2026)
 
@@ -65,7 +135,7 @@ Además: en una foto hecha desde cerca, un trazo puede decir a qué fondo está 
 - **21 son de proceso** (cómo se trabaja con Pablo y con el programa).
 - **2 son solo de un edificio** (hechos del Salut que no se pueden convertir en regla; no se toca el edificio).
 - Por tipo: proceso (cómo se trabaja) 21, volumen 17, medidas 16, fuentes 13, representación (cómo se dibuja) 9, vistas (foto, alzados y volumen entre sí) 6.
-- **Ya hay algo hecho para 20**: 3 tienen ya una comprobación que las caza y corre en la puerta (C15, C18, C28); 17 la tienen solo en parte (en `proceso/comprobaciones.py`, el tablero, `expediente/`, o solo en `maqueta_salut/` o solo para el Salut). **Para las otras 54 comprobables no hay nada todavía**; cada entrada dice con qué datos y con qué umbral.
+- **Lo que ya está hecho**, al día, en «Qué corre ya solo»: 42 en la puerta, 11 con una prueba de los specs y 29 que dicen por qué no se pueden convertir.
 
 Las diez que más se repiten:
 

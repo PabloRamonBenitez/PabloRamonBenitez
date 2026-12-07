@@ -57,6 +57,15 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
 .chips:empty{display:none}
 .chip{min-height:26px;padding:0 8px;font:12px var(--m);border-radius:13px;border-color:var(--c);color:var(--c)}
 .chip[aria-pressed=true]{background:var(--c);color:#111417;border-color:var(--c)}
+.ficha{position:absolute;top:8px;left:8px;z-index:4;max-width:calc(100% - 16px);display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:4px;border-radius:10px;background:rgba(13,16,19,.88)}
+.ficha[hidden],.ficha [hidden]{display:none!important}
+.ficha .nom{font:600 12px var(--m);padding:0 6px 0 4px;color:var(--c)}
+.ficha button{min-height:32px;padding:0 6px}
+.ficha button svg{width:22px;height:22px}
+.ficha .num{display:flex;align-items:center;gap:4px;font:12px var(--m);color:var(--mut);padding-left:4px}
+.ficha .num svg{width:16px;height:16px}
+.ficha .num input{width:60px;min-height:32px;padding:3px 6px;font-size:14px}
+@media (pointer:coarse){.ficha button{min-height:40px;padding:0 9px}.ficha .num input{min-height:40px;width:66px}}
 .vtabs{display:flex;gap:4px;margin-left:auto;align-items:center;overflow-x:auto;max-width:100%;scrollbar-width:thin}
 .vtabs button{min-height:30px;padding:0 8px;font:12px var(--m);flex:none}
 .vtabs .mini{padding:0;height:34px;border-radius:4px;overflow:hidden;border-width:2px;background:#0b0e10}
@@ -127,6 +136,14 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
   <symbol id="i-recto" viewBox="0 0 24 24"><path d="M5 4v15h15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 13h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-perfil" viewBox="0 0 24 24"><path d="M3 20h18M5 20v-6l5-8 4 4 5-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-c-plana" viewBox="0 0 24 24"><path d="M4 20v-8h16v8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-c-una" viewBox="0 0 24 24"><path d="M4 20v-5l16-7v12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-c-dos" viewBox="0 0 24 24"><path d="M3 20v-7l9-8 9 8v7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-c-cuatro" viewBox="0 0 24 24"><path d="M3 20v-5l4-6h10l4 6v5zM7 9l-4 6M17 9l4 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-c-boveda" viewBox="0 0 24 24"><path d="M4 20v-6a8 7 0 0 1 16 0v6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-c-cono" viewBox="0 0 24 24"><path d="M4 20h16L12 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-c-cupula" viewBox="0 0 24 24"><path d="M4 20v-4a8 9 0 0 1 16 0v4zM12 7V3M10.5 3h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-girar" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-grande" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -162,7 +179,17 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
         <button data-t="foto" title="Cambiar la foto de arriba"><svg><use href="#i-foto"/></svg></button>
       </div>
     </div>
-    <div class="lienzo" id="lPlanta"><canvas></canvas><div class="colores" data-visor="planta" hidden></div><div class="vacio" id="vacioPlanta" hidden><svg><use href="#i-foto"/></svg>Arrastra la foto de Google Maps<button data-elegir="planta">Elegir foto</button></div><div class="pista"></div><div class="atrib" id="atrib"></div></div>
+    <div class="lienzo" id="lPlanta"><canvas></canvas><div class="colores" data-visor="planta" hidden></div>
+      <div class="ficha" id="ficha" aria-label="Cubierta de la pieza" hidden><b class="nom" id="fNom"></b>
+        <button data-c="plana" data-f="pc" title="Cubierta plana"><svg><use href="#i-c-plana"/></svg></button>
+        <button data-c="una" data-f="p" title="A una agua"><svg><use href="#i-c-una"/></svg></button>
+        <button data-c="dos" data-f="p" title="A dos aguas"><svg><use href="#i-c-dos"/></svg></button>
+        <button data-c="cuatro" data-f="p" title="A cuatro aguas"><svg><use href="#i-c-cuatro"/></svg></button>
+        <button data-c="boveda" data-f="p" title="Bóveda de cañón"><svg><use href="#i-c-boveda"/></svg></button>
+        <button data-c="cono" data-f="c" title="Cono"><svg><use href="#i-c-cono"/></svg></button>
+        <button data-c="cupula" data-f="c" title="Cúpula"><svg><use href="#i-c-cupula"/></svg></button>
+        <label class="num" id="fSube" title="Cuánto sube la cubierta sobre el alero" hidden><svg><use href="#i-altura"/></svg><input id="fR" type="text" inputmode="decimal" autocomplete="off" aria-label="Metros que sube la cubierta"><span>m</span></label>
+        <button id="fGirar" title="Girar la cubierta" hidden><svg><use href="#i-girar"/></svg></button></div><div class="vacio" id="vacioPlanta" hidden><svg><use href="#i-foto"/></svg>Arrastra la foto de Google Maps<button data-elegir="planta">Elegir foto</button></div><div class="pista"></div><div class="atrib" id="atrib"></div></div>
   </section>
   <div class="split" id="s1" data-o="v" title="Arrastra para cambiar el tamaño; doble clic, iguales"></div>
   <div class="split" id="s2" data-o="v" title="Arrastra para cambiar el tamaño; doble clic, iguales"></div>
@@ -369,7 +396,8 @@ function dibujarPlanta(V, g) {
     else if (k) p.pts.forEach((q, i) => { const r = p.pts[(i + 1) % p.pts.length]; const A = V.aP(q), B = V.aP(r); if (Math.hypot(A.x - B.x, A.y - B.y) <= 46) return;
       const M = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 }; const dx = M.x - C.x, dy = M.y - C.y, L = Math.hypot(dx, dy) || 1;
       rotulo(g, { x: M.x + dx / L * 16, y: M.y + dy / L * 16 }, fmt(dist(q, r) * k, 1), p.color, 11); });
-    rotulo(g, C, p.nombre + (p.h != null ? " · " + fmt(p.h, 1) + " m" : ""), "#fff", 13);
+    const sube = p.cub && p.cub.t !== "plana" && !tienePerfil(p) ? subidaDe(p, kPlanta()) : 0;
+    rotulo(g, C, p.nombre + (p.h != null ? " · " + fmt(p.h, 1) + (sube ? " + " + fmt(sube, 1) : "") + " m" : ""), "#fff", 13);
   });
   P.medidas.forEach(d => tramo(g, V, d.a, d.b, "#3ad1ff", metros(dist(d.a, d.b), k)));
   if (P.escala) tramo(g, V, P.escala.a, P.escala.b, "#ffb000", fmt(P.escala.m) + " m", 3);
@@ -396,7 +424,7 @@ function herramienta(visor, t) {
   if (visor === "alzado" && (t === "altura" || t === "perfil") && !pieza(S.sel) && E.planta.piezas.length) S.sel = E.planta.piezas[E.planta.piezas.length - 1].id;
   document.querySelectorAll(`.herr[data-visor=${visor}] button[data-t]`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
   document.querySelector(`.colores[data-visor=${visor}]`).hidden = !(t === "linea" || t === "trazo");
-  pista(visor); if (visor === "alzado") pintarChips(); V.pintar();
+  pista(visor); if (visor === "alzado") pintarChips(); V.pintar(); pintarFicha();
 }
 function pista(visor, txt) { const V = VIS()[visor], base = txt != null ? txt : PISTAS[visor][S.tool[visor]] || "";
   V.pista.textContent = base + (visor === "planta" && S.recto && (S.tool.planta === "pieza" || S.tool.planta === "linea") ? (base ? " · " : "") + "ángulo recto" : ""); }
@@ -529,7 +557,7 @@ function abrirSelector(tipo, ancla) { cerrarSelector(); const d = document.creat
 function fueraSelector(e) { const s = $("selector"); if (s && !s.contains(e.target)) cerrarSelector(); }
 function cerrarSelector() { const s = $("selector"); if (s) s.remove(); document.removeEventListener("pointerdown", fueraSelector, true); }
 const todasLasFotos = () => (S.conf[S.id] || []).map(src => ({ src, nombre: src.split("/").pop() })).concat(E.fotos);
-function pintarTodo() { VP.pintar(); VA.pintar(); VPe.pintar(); pintarVtabs("alzado"); pintarVtabs("persp"); }
+function pintarTodo() { VP.pintar(); VA.pintar(); VPe.pintar(); pintarVtabs("alzado"); pintarVtabs("persp"); pintarFicha(); }
 function ponerVista(tipo) { const C = VISTAS[tipo], a = C.lista()[S[C.idx]]; $(C.vacio).hidden = !!a; const V = VIS()[tipo];
   V.cargar(a ? urlDe(a.foto) : null).then(() => V.pintar()); pintarVtabs(tipo); pintarTira(); }
 function alaVista(tipo, f) { const C = VISTAS[tipo], L = C.lista(), u = urlDe(f); let i = L.findIndex(a => urlDe(a.foto) === u);
@@ -587,10 +615,11 @@ function construir3D(encuadrar) {
   const bases = basesDePiezas(hSup);
   E.planta.piezas.forEach(p => { if (p.pts.length < 3) return; const est = p.estado || "rojo"; cuenta[est === "choque" ? "ambar" : est]++;
     const perfs = []; E.alzados.forEach(a => (a.perfiles || []).forEach(f => { if (f.pieza === p.id) { const q = perfilDe(a, f); if (q) perfs.push(q); } }));
+    const delTecho = !perfs.length && !!p.cub && p.cub.t !== "plana"; if (delTecho) perfs.push(...cubiertaPerfiles(p, p.h || hSup, k));
     let geo = null; if (perfs.length) { try { geo = p.forma === "circulo" ? geoRevolucion(p, perfs[0], k, cx, cy) : geoPerfil(p, perfs, k, cx, cy); } catch (er) { geo = null; } }
     const conPerfil = !!geo; if (!geo) geo = new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map(v2)), { depth: p.h || hSup, bevelEnabled: false });
     const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: COL3[est], transparent: est === "rojo", opacity: est === "rojo" ? 0.45 : 1, depthWrite: est !== "rojo", side: conPerfil ? THREE.DoubleSide : THREE.FrontSide }));
-    m.position.z = 0.02 + (bases[p.id] || 0); m.userData = { pieza: p.id, estado: est, altura: p.h || hSup, base: bases[p.id] || 0, perfil: conPerfil }; T.g.add(m);
+    m.position.z = 0.02 + (bases[p.id] || 0); m.userData = { pieza: p.id, estado: est, altura: p.h || hSup, base: bases[p.id] || 0, perfil: conPerfil, cubierta: delTecho && conPerfil ? p.cub.t : null }; T.g.add(m);
     const ln = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20), new THREE.LineBasicMaterial({ color: est === "rojo" ? COL3.rojo : 0x0b0e10 })); ln.position.z = m.position.z; T.g.add(ln); });
   E.planta.dibujos.forEach(d => trazar(d.pts.map(q => v3(q, 0.15)), d.color));
   E.planta.medidas.forEach(d => trazar([v3(d.a, 0.2), v3(d.b, 0.2)], 0x3ad1ff));
@@ -682,6 +711,51 @@ function geoRevolucion(p, f, k, cx, cy) {
     const zb = h(R); pos.push(...Q(R, j, 0), ...Q(R, j + 1, 0), ...Q(R, j + 1, zb), ...Q(R, j, 0), ...Q(R, j + 1, zb), ...Q(R, j, zb));
     pos.push(...Q(0, j, 0), ...Q(R, j + 1, 0), ...Q(R, j, 0)); }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g; }
+/* ----------------------------------------------------------- cubiertas: la pieza lleva su tejado */
+/* Plana, a una agua, a dos aguas, a cuatro aguas o bóveda de cañón; si la pieza es redonda: plana, cono o cúpula. La cubierta es un perfil que se fabrica solo (el mismo
+   mecanismo de arriba): a dos aguas es un triángulo de través, a cuatro aguas son dos (manda el más bajo) y la cúpula es un perfil que gira. El alero es la altura de la
+   pieza; la cubierta sube sobre él los metros que se escriban (por defecto, 30° o, en bóvedas y cúpulas, medio círculo). Si la pieza ya tiene un perfil dibujado, manda el perfil. */
+const TECHOS = { plana: "plana", una: "a una agua", dos: "a dos aguas", cuatro: "a cuatro aguas", boveda: "bóveda de cañón", cono: "cono", cupula: "cúpula" };
+const PEND30 = Math.tan(Math.PI / 6);
+function ejesDe(p, girar) {
+  let mejor = -1, ux = 1, uy = 0; p.pts.forEach((a, i) => { const b = p.pts[(i + 1) % p.pts.length], l = Math.hypot(b.x - a.x, b.y - a.y); if (l > mejor) { mejor = l; ux = (b.x - a.x) / l; uy = (b.y - a.y) / l; } });
+  const o = p.pts[0], eje = (dx, dy) => { const s = p.pts.map(q => (q.x - o.x) * dx + (q.y - o.y) * dy); return { dx, dy, a0: Math.min(...s), a1: Math.max(...s) }; };
+  let A = eje(ux, uy), B = eje(-uy, ux);                                     /* A va por el lado más largo de la pieza; B, de través */
+  if (((B.a1 - B.a0) > (A.a1 - A.a0)) !== !!(girar & 1)) [A, B] = [B, A];   /* el caballete va por lo más largo; «girar» lo pasa a lo más corto */
+  return { o, A, B }; }
+function subidaDe(p, k) { const c = p.cub; if (!c || c.t === "plana") return 0; if (c.r > 0) return c.r;
+  if (p.forma === "circulo") { const R = dist(p.c, p.borde) * k; return c.t === "cupula" ? R : PEND30 * R; }
+  const e = ejesDe(p, c.g), w = (e.B.a1 - e.B.a0) * k, l = (e.A.a1 - e.A.a0) * k;
+  return c.t === "boveda" ? w / 2 : c.t === "una" ? PEND30 * w : c.t === "cuatro" ? PEND30 * Math.min(w, l) / 2 : PEND30 * w / 2; }
+function cubiertaPerfiles(p, h, k) { const c = p.cub; if (!c || c.t === "plana" || p.pts.length < 3 || !(k > 0)) return []; const r = subidaDe(p, k);
+  if (p.forma === "circulo") { const R = dist(p.c, p.borde), n = c.t === "cupula" ? 12 : 1, ts = [], zs = [];
+    for (let i = 0; i <= n; i++) { const f = i / n; ts.push(0.5 + f / 2); zs.push(h + (c.t === "cupula" ? r * Math.sqrt(Math.max(0, 1 - f * f)) : r * (1 - f))); }
+    return [{ PL: { x: p.c.x - R, y: p.c.y }, PR: { x: p.c.x + R, y: p.c.y }, ts, zs, zmax: h + r }]; }
+  const e = ejesDe(p, c.g), pt = (a, b) => ({ x: e.o.x + a * e.A.dx + b * e.B.dx, y: e.o.y + a * e.A.dy + b * e.B.dy });
+  const atraves = (ej, ts, zs) => { const E1 = ej === "B" ? e.B : e.A, E2 = ej === "B" ? e.A : e.B, m = (E2.a0 + E2.a1) / 2;
+    return { PL: ej === "B" ? pt(m, E1.a0) : pt(E1.a0, m), PR: ej === "B" ? pt(m, E1.a1) : pt(E1.a1, m), ts, zs, zmax: Math.max(...zs) }; };
+  const w = (e.B.a1 - e.B.a0) * k, l = (e.A.a1 - e.A.a0) * k;
+  if (c.t === "una") return [atraves("B", [0, 1], (c.g & 2) ? [h + r, h] : [h, h + r])];
+  if (c.t === "dos") return [atraves("B", [0, 0.5, 1], [h, h + r, h])];
+  if (c.t === "boveda") { const n = 16, ts = [], zs = []; for (let i = 0; i <= n; i++) { const f = i / n, x = 2 * f - 1; ts.push(f); zs.push(h + r * Math.sqrt(Math.max(0, 1 - x * x))); } return [atraves("B", ts, zs)]; }
+  if (c.t === "cuatro") { const s = r / (Math.min(w, l) / 2); return [atraves("B", [0, 0.5, 1], [h, h + s * w / 2, h]), atraves("A", [0, 0.5, 1], [h, h + s * l / 2, h])]; }
+  return []; }
+const tienePerfil = p => E.alzados.some(a => (a.perfiles || []).some(q => q.pieza === p.id && perfilDe(a, q)));   /* solo manda un perfil que se puede leer (con referencia y escala) */
+const kPlanta = () => mpx() || ed().m_px || 0.2;
+/* la ficha de la pieza elegida, arriba a la izquierda de la planta: su cubierta */
+function pintarFicha() { const f = $("ficha"), p = E && pieza(S.sel), t = S.tool.planta; if (!p || t === "linea" || t === "trazo") { f.hidden = true; return; } f.hidden = false;
+  const forma = p.forma === "circulo" ? "c" : "p", c = p.cub && p.cub.t || "plana", mando = tienePerfil(p);
+  $("fNom").textContent = p.nombre + (mando ? " · perfil del alzado" : ""); $("fNom").style.setProperty("--c", p.color);
+  f.querySelectorAll("button[data-c]").forEach(b => { b.hidden = mando || !b.dataset.f.includes(forma); b.setAttribute("aria-pressed", String(b.dataset.c === c)); });
+  $("fSube").hidden = mando || c === "plana"; $("fGirar").hidden = mando || !(c === "una" || c === "dos" || c === "boveda");
+  if (document.activeElement !== $("fR")) $("fR").value = fmt(subidaDe(p, kPlanta()), 1); }
+function ponerCubierta(tp) { const p = pieza(S.sel); if (!p || tienePerfil(p) || (p.cub && p.cub.t || "plana") === tp) return; antes(); if (tp === "plana") delete p.cub; else p.cub = { t: tp, r: null, g: 0 }; cambio(); }
+document.querySelectorAll("#ficha button[data-c]").forEach(b => b.onclick = () => ponerCubierta(b.dataset.c));
+$("fGirar").onclick = () => { const p = pieza(S.sel); if (!p || !p.cub) return; antes(); p.cub.g = ((p.cub.g || 0) + 1) % (p.cub.t === "una" ? 4 : 2); cambio(); };
+$("fR").addEventListener("change", () => { const p = pieza(S.sel); if (!p || !p.cub || p.cub.t === "plana") return;
+  const v = parseFloat($("fR").value.trim().replace(",", ".")), nuevo = v > 0 && v <= 80 ? Math.round(v * 100) / 100 : null; if (nuevo === (p.cub.r || null)) { pintarFicha(); return; }
+  antes(); p.cub.r = nuevo; cambio(); });
+$("fR").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
 function encuadrar3D() { if (!T.r) return; const b = new THREE.Box3(); const pz = T.g.children.filter(o => !o.userData.suelo);
   (pz.length ? pz : T.g.children).forEach(o => b.expandByObject(o)); if (b.isEmpty()) b.set(new THREE.Vector3(-50, -50, 0), new THREE.Vector3(50, 50, 10));
   const c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()); const r = Math.max(sz.x, sz.y, sz.z * 2, 20);
@@ -708,7 +782,7 @@ async function abrir(id) {
 async function aplicar(encuadrar) {
   recalcular(); const u = urlDe(E.planta.foto); $("vacioPlanta").hidden = !!u; $("atrib").textContent = E.planta.foto && E.planta.foto.src && ed().atribucion ? ed().atribucion : "";
   S.az = Math.min(S.az, Math.max(0, E.alzados.length - 1)); S.pz = Math.min(S.pz, Math.max(0, E.perspectivas.length - 1));
-  await VP.cargar(u); VP.pintar(); ponerVista("alzado"); ponerVista("persp"); pintarChips(); construir3D(encuadrar); ["planta", "alzado", "persp"].forEach(v => pista(v));
+  await VP.cargar(u); VP.pintar(); ponerVista("alzado"); ponerVista("persp"); pintarChips(); pintarFicha(); construir3D(encuadrar); ["planta", "alzado", "persp"].forEach(v => pista(v));
 }
 function nuevoEdificio() { const n = $("edif"); const f = document.createElement("form"); f.style.display = "flex"; f.style.gap = "6px";
   f.innerHTML = '<input type="text" maxlength="40" placeholder="Nombre" aria-label="Nombre del edificio" style="width:150px;font-family:var(--t)"><button type="submit">Crear</button>';
@@ -775,7 +849,8 @@ function zip(archivos) { const enc = new TextEncoder(), partes = [], central = [
   escribe(fin, [[0, 0x06054b50, 4], [4, 0, 2], [6, 0, 2], [8, archivos.length, 2], [10, archivos.length, 2], [12, tam, 4], [16, off, 4], [20, 0, 2]]);
   const todo = [...partes, ...central, new Uint8Array(fin.buffer)], out = new Uint8Array(todo.reduce((s, x) => s + x.length, 0)); let o = 0; todo.forEach(x => { out.set(x, o); o += x.length; }); return out; }
 async function descargar3D() { if (!downloads || !E || !T.r) return; construir3D();
-  const medidas = { edificio: E.nombre, metros_por_pixel_planta: mpx(), escala_supuesta: !mpx(), piezas: E.planta.piezas.map(p => ({ nombre: p.nombre, forma: p.forma || "poligono", altura: p.h, estado: p.estado, alturas_medidas: p.hs })) };
+  const medidas = { edificio: E.nombre, metros_por_pixel_planta: mpx(), escala_supuesta: !mpx(), piezas: E.planta.piezas.map(p => { const sube = p.cub && p.cub.t !== "plana" && !tienePerfil(p) ? Math.round(subidaDe(p, kPlanta()) * 100) / 100 : 0;
+      return { nombre: p.nombre, forma: p.forma || "poligono", altura: p.h, estado: p.estado, alturas_medidas: p.hs, cubierta: sube ? { tipo: TECHOS[p.cub.t], sube_m: sube, girada: !!(p.cub.g || 0) } : null }; }) };
   const datos = zip([{ nombre: S.id + ".stl", datos: stlBinario() }, { nombre: "medidas.json", datos: new TextEncoder().encode(JSON.stringify(medidas, null, 1)) }]);
   try { estado("va", "Descargando"); await downloads.save({ filename: S.id + "_3d.zip", data: datos }); estado("ok", "Descargado"); } catch (e) { estado(e && e.code === "declined" ? "ok" : "mal", e && e.code === "declined" ? "Guardado" : "No se descargó"); } }
 $("bDescargar").onclick = descargar3D;

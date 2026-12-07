@@ -220,8 +220,9 @@ const MOCK = `
   // ---- perfil desde el alzado: la pieza toma la forma del contorno (planta × alzado); con dos perfiles, la cara de arriba es la más baja; en una pieza redonda, el perfil gira
   const pg = await pagina({ width: 1440, height: 900 });
   const cvp = id => pg.locator('#' + id + ' canvas').boundingBox(), clicp = (R, fx, fy) => pg.mouse.click(R.x + R.width * fx, R.y + R.height * fy);
-  const volumen = id => pg.evaluate(id => { const m = window.__mesa.T.g.children.find(o => o.userData.pieza === id); if (!m) return null; const P = m.geometry.getAttribute('position'), g = i => [P.getX(i), P.getY(i), P.getZ(i)]; let v = 0;
-    for (let i = 0; i < P.count; i += 3) { const a = g(i), b = g(i + 1), c = g(i + 2); v += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6; } return { v, perfil: m.userData.perfil }; }, id);
+  const fvol = id => { const m = window.__mesa.T.g.children.find(o => o.userData.pieza === id); if (!m) return null; const P = m.geometry.getAttribute('position'), g = i => [P.getX(i), P.getY(i), P.getZ(i)]; let v = 0;
+    for (let i = 0; i < P.count; i += 3) { const a = g(i), b = g(i + 1), c = g(i + 2); v += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6; } return { v, perfil: m.userData.perfil, cubierta: m.userData.cubierta }; };
+  const volumen = id => pg.evaluate(fvol, id);
   const datos = () => pg.evaluate(() => { const E = window.__mesa.E, k = E.planta.escala.m / Math.hypot(E.planta.escala.a.x - E.planta.escala.b.x, E.planta.escala.a.y - E.planta.escala.b.y), d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) * k, p = E.planta.piezas[0];
     return { W: d(p.pts[0], p.pts[1]), D: d(p.pts[1], p.pts[2]), hs: p.hs, h: p.h, estado: p.estado, id: p.id }; });
   const Pp = await cvp('lPlanta'), Ap = await cvp('lAlzado');
@@ -261,6 +262,56 @@ const MOCK = `
     return { id: p.id, R: Math.hypot(p.borde.x - p.c.x, p.borde.y - p.c.y) * k, H: p.h }; });
   const vc = await volumen(cono.id), expc = 48 / 2 * cono.R * cono.R * Math.sin(2 * Math.PI / 48) * cono.H / 3;
   ok(vc && vc.perfil && Math.abs(vc.v - expc) / expc < 0.01, 'pieza redonda: el perfil la gira y sale un cono de ' + vc.v.toFixed(1) + ' m³ (esperado ' + expc.toFixed(1) + ')');
+  await pg.click('.herr[data-visor=planta] button[data-t=mover]'); await clicp(Pp, 0.475, 0.45);
+  ok(await pg.locator('#ficha').isVisible() && (await pg.locator('#fNom').textContent()).includes('perfil del alzado') && await pg.locator('#ficha button[data-c]:visible').count() === 0, 'una pieza con perfil dibujado no ofrece cubierta: manda el perfil');
+
+  // ---- cubiertas: la pieza lleva su tejado (plana, una agua, dos aguas, cuatro aguas, bóveda; cono y cúpula si es redonda)
+  const pc = await pagina({ width: 1440, height: 900 });
+  const Pc = await pc.locator('#lPlanta canvas').boundingBox(), clic = (fx, fy) => pc.mouse.click(Pc.x + Pc.width * fx, Pc.y + Pc.height * fy), volc = id => pc.evaluate(fvol, id);
+  const dat = () => pc.evaluate(() => { const E = window.__mesa.E, e = E.planta.escala, k = e.m / Math.hypot(e.a.x - e.b.x, e.a.y - e.b.y), d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) * k, p = E.planta.piezas[0];
+    return { wl: d(p.pts[0], p.pts[1]), wc: d(p.pts[1], p.pts[2]), id: p.id, cub: p.cub || null }; });
+  await pc.click('.herr[data-visor=planta] button[data-t=escala]'); await clic(0.30, 0.75); await clic(0.60, 0.75); await pc.waitForSelector('.flota input'); await pc.fill('.flota input', '57,1'); await pc.keyboard.press('Enter');
+  await pc.click('.herr[data-visor=planta] button[data-t=pieza]'); for (const [x, y] of [[0.40, 0.35], [0.55, 0.35], [0.55, 0.55], [0.40, 0.55], [0.40, 0.35]]) await clic(x, y); await pc.waitForTimeout(250);
+  const d0 = await dat(), hA = 6, tg30 = Math.tan(Math.PI / 6), wl = d0.wl, wc = d0.wc, base = wl * wc * hA;      // wl es el lado largo; wc, el corto; sin altura medida, la pieza sale con 6 m supuestos
+  const elegir = async c => { await pc.click('#ficha button[data-c=' + c + ']'); await pc.waitForTimeout(250); };
+  let vq = await volc(d0.id), rq, esp;
+  ok(await pc.locator('#ficha').isVisible() && await pc.locator('#ficha button[data-c]:visible').count() === 5, 'al elegir una pieza sale su ficha: plana, una agua, dos aguas, cuatro aguas y bóveda');
+  ok(Math.abs(vq.v - base) / base < 0.001 && !vq.cubierta, 'sin cubierta la pieza es un prisma: ' + vq.v.toFixed(1) + ' m³ (esperado ' + base.toFixed(1) + ')');
+  await elegir('dos'); vq = await volc(d0.id); rq = tg30 * wc / 2; esp = base + 0.5 * wc * rq * wl;
+  ok(vq.cubierta === 'dos' && Math.abs(vq.v - esp) / esp < 0.005, 'a dos aguas (30°, caballete por el lado largo): ' + vq.v.toFixed(1) + ' m³, esperado ' + esp.toFixed(1));
+  await pc.click('#fGirar'); await pc.waitForTimeout(250); vq = await volc(d0.id); rq = tg30 * wl / 2; esp = base + 0.5 * wl * rq * wc;
+  ok(Math.abs(vq.v - esp) / esp < 0.005, 'girada (caballete por el lado corto): ' + vq.v.toFixed(1) + ' m³, esperado ' + esp.toFixed(1));
+  await pc.click('#fGirar'); await pc.waitForTimeout(200);
+  await pc.fill('#fR', '3'); await pc.keyboard.press('Enter'); await pc.waitForTimeout(300); vq = await volc(d0.id); esp = base + 0.5 * wc * 3 * wl;
+  ok(Math.abs(vq.v - esp) / esp < 0.005 && (await dat()).cub.r === 3, 'la cubierta sube los metros que se escriben (3 m): ' + vq.v.toFixed(1) + ' m³, esperado ' + esp.toFixed(1));
+  await pc.click('#bDeshacer'); await pc.waitForTimeout(250); vq = await volc(d0.id); rq = tg30 * wc / 2; esp = base + 0.5 * wc * rq * wl;
+  ok(Math.abs(vq.v - esp) / esp < 0.005 && (await dat()).cub.r == null, 'deshacer devuelve la subida por defecto');
+  await pc.screenshot({ path: OUT + '/cubierta.png' });
+  await elegir('cuatro'); vq = await volc(d0.id); rq = tg30 * wc / 2; esp = base + rq * wc * (3 * wl - wc) / 6;
+  ok(vq.cubierta === 'cuatro' && Math.abs(vq.v - esp) / esp < 0.005, 'a cuatro aguas: ' + vq.v.toFixed(1) + ' m³, esperado ' + esp.toFixed(1) + ' (r·w·(3·l − w)/6 sobre el prisma)');
+  await elegir('una'); vq = await volc(d0.id); rq = tg30 * wc; esp = base + 0.5 * wc * rq * wl;
+  ok(Math.abs(vq.v - esp) / esp < 0.005, 'a una agua: ' + vq.v.toFixed(1) + ' m³, esperado ' + esp.toFixed(1));
+  await elegir('boveda'); vq = await volc(d0.id); rq = wc / 2; let trap = 0; const fq = x => Math.sqrt(Math.max(0, 1 - x * x)); for (let i = 0; i < 16; i++) trap += (fq(2 * i / 16 - 1) + fq(2 * (i + 1) / 16 - 1)) / 2 / 8; esp = base + wl * rq * (wc / 2) * trap;
+  ok(Math.abs(vq.v - esp) / esp < 0.005, 'bóveda de cañón (medio círculo): ' + vq.v.toFixed(1) + ' m³, esperado ' + esp.toFixed(1));
+  await elegir('plana'); vq = await volc(d0.id); ok(Math.abs(vq.v - base) / base < 0.001 && !vq.cubierta && (await dat()).cub === null, 'plana devuelve el prisma');
+  await pc.click('.herr[data-visor=planta] button[data-t=circulo]'); await clic(0.75, 0.30); await clic(0.85, 0.30); await pc.waitForTimeout(250);
+  ok(await pc.locator('#ficha button[data-c]:visible').count() === 3, 'una pieza redonda ofrece plana, cono y cúpula');
+  const dc = await pc.evaluate(() => { const E = window.__mesa.E, e = E.planta.escala, k = e.m / Math.hypot(e.a.x - e.b.x, e.a.y - e.b.y), p = E.planta.piezas.find(q => q.forma === 'circulo'); return { id: p.id, R: Math.hypot(p.borde.x - p.c.x, p.borde.y - p.c.y) * k }; });
+  const f48 = 48 / 2 * Math.sin(2 * Math.PI / 48);
+  await elegir('cono'); vq = await volc(dc.id); rq = tg30 * dc.R; esp = f48 * dc.R * dc.R * (hA + rq / 3);
+  ok(vq.cubierta === 'cono' && Math.abs(vq.v - esp) / esp < 0.01, 'cono (30°): ' + vq.v.toFixed(1) + ' m³, esperado ' + esp.toFixed(1));
+  await elegir('cupula'); vq = await volc(dc.id); rq = dc.R; let integ = 0; const nM = 12;
+  for (let i = 0; i < nM; i++) { const r0 = i / nM * dc.R, r1 = (i + 1) / nM * dc.R, z0 = rq * Math.sqrt(1 - (i / nM) ** 2), z1 = rq * Math.sqrt(Math.max(0, 1 - ((i + 1) / nM) ** 2)), pend = (z1 - z0) / (r1 - r0);
+    integ += z0 * (r1 * r1 - r0 * r0) / 2 + pend * ((r1 ** 3 - r0 ** 3) / 3 - r0 * (r1 * r1 - r0 * r0) / 2); }
+  esp = f48 * dc.R * dc.R * hA + 2 * f48 * integ;
+  ok(vq.cubierta === 'cupula' && Math.abs(vq.v - esp) / esp < 0.01, 'cúpula (medio círculo): ' + vq.v.toFixed(1) + ' m³, esperado ' + esp.toFixed(1));
+  await pc.screenshot({ path: OUT + '/cupula.png' });
+  await pc.waitForTimeout(1300); const gc = await pc.evaluate(() => window.__db['edificios/' + window.__mesa.S.id]);
+  ok(gc && gc.planta.piezas.some(p => p.cub && p.cub.t === 'cupula'), 'la cubierta se guarda en la base de datos');
+  await pc.click('#bDescargar'); await pc.waitForFunction(() => window.__descarga, null, { timeout: 5000 }).catch(() => {}); const dz = await pc.evaluate(() => window.__descarga);
+  ok(dz && dz.texto.includes('"tipo": "cúpula"') && dz.texto.includes('sube_m'), 'las medidas del .zip dicen la cubierta de cada pieza');
+  await pc.click('.herr[data-visor=planta] button[data-t=linea]'); ok(!(await pc.locator('#ficha').isVisible()), 'con Línea o Trazo la ficha se esconde y deja sitio a los colores');
+  await pc.click('.herr[data-visor=planta] button[data-t=mover]'); ok(await pc.locator('#ficha').isVisible(), 'con Mover vuelve la ficha de la pieza elegida');
 
   // ---- con el dedo (tableta): tocar, dibujar, acabar/cancelar, ángulo recto suelto; y al final arrastrar fotos y deslizar la tira
   const tab = await pagina({ width: 810, height: 1080 }, { hasTouch: true });
@@ -298,6 +349,12 @@ const MOCK = `
   await toca(La, 0.3, 0.2); await toca(La, 0.3, 0.5); await toca(La, 0.7, 0.4); await tab.locator('#lAlzado .acciones button:has-text("Acabar")').tap(); await tab.waitForTimeout(200);
   const libre = await tab.evaluate(([w, h]) => { const V = window.__mesa.VA, d = window.__mesa.E.alzados[0].dibujos.slice(-1)[0], esp = [[0.3, 0.2], [0.3, 0.5], [0.7, 0.4]].map(([fx, fy]) => V.aI(w * fx, h * fy)); return d.pts.map((q, i) => Math.hypot(q.x - esp[i].x, q.y - esp[i].y)); }, [La.width, La.height]);
   ok(libre.length === 3 && libre.every(x => x < 0.3), 'alzado: la línea queda donde se toca, sin atarla a 90° (errores ' + libre.map(x => x.toFixed(2)).join(', ') + ' px)');
+  await tab.locator('.herr[data-visor=planta] button[data-t=pieza]').tap(); const Lq = await tbb('lPlanta');
+  await toca(Lq, 0.45, 0.6); await toca(Lq, 0.7, 0.6); await toca(Lq, 0.7, 0.85); await toca(Lq, 0.45, 0.85); await tab.locator('#lPlanta .acciones button:has-text("Acabar")').tap(); await tab.waitForTimeout(250);
+  await tab.locator('#ficha button[data-c=dos]').tap(); await tab.waitForTimeout(250); await tab.locator('#fGirar').tap(); await tab.waitForTimeout(250);
+  te = await tab.evaluate(() => { const p = window.__mesa.E.planta.piezas[0]; return { t: p.cub && p.cub.t, g: p.cub && p.cub.g }; });
+  ok(te.t === 'dos' && te.g === 1, 'con el dedo: tocar los iconos de la ficha pone la cubierta y la gira');
+  const bf = await tab.locator('#ficha button[data-c=dos]').boundingBox(); ok(bf.height >= 38, 'con el dedo, los iconos de la ficha miden ' + Math.round(bf.height) + ' px de alto');
   // arrastres con el dedo (al final: tras ellos, el programa de pruebas pierde los «clic» siguientes)
   let f1 = await tab.locator('#tira .f >> nth=1').boundingBox(); const Lp = await tbb('lPersp'), cf1 = centro(f1);
   await dedo([cf1, [cf1[0] + 15, cf1[1] - 20], centro(Lp)]);

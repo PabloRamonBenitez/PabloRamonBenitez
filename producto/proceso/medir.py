@@ -48,8 +48,8 @@ def de_marcas(M):
     a_m = lambda P: np.c_[(np.asarray(P, float)[:, 0] - o[0]) * s, -(np.asarray(P, float)[:, 1] - o[1]) * s]
     a_px = lambda X: np.c_[o[0] + np.asarray(X, float)[:, 0] / s, o[1] - np.asarray(X, float)[:, 1] / s]
     vistas = {"planta": dict(tipo="planta", fuente=f"{sat['id']} (imagen de arriba)", archivo=f"{sat['id']}.png", tamano=sat.get("tamano"),
-                             escala=dict(de=[float(c_ref[0] - r_ref), float(c_ref[1])], a=[float(c_ref[0] + r_ref), float(c_ref[1])], metros=float(G[ref]["metros"]),
-                                         viene_de=f"google:{G[ref].get('id', ref)}", mecanismo="google_earth"),
+                             escala=dict(de=f"google:{G[ref].get('id', ref)}", puntos=[[float(c_ref[0] - r_ref), float(c_ref[1])], [float(c_ref[0] + r_ref), float(c_ref[1])]],
+                                         metros=float(G[ref]["metros"]), mecanismo="google_earth", nota=f"el diámetro de «{ref}» visto desde arriba"),
                              ancla=dict(punto=o.tolist(), vale=[0.0, 0.0]))}
     centro = {k: a_m([c])[0] for k, (c, r) in circ_px.items()}; radio_sat = {k: r * s for k, (c, r) in circ_px.items()}
     eje = centro[max(radio_sat, key=radio_sat.get)] if radio_sat else np.zeros(2)       # el eje: el del cuerpo redondo más grande visto desde arriba
@@ -73,6 +73,7 @@ def de_marcas(M):
             anillos.append(a)
         cam = dict(anillos=anillos, eje=[round(float(x), 3) for x in eje], z0=0.0,
                    escala_de=(im["escala_de"] if im.get("escala_de") else f"google:{G[ref].get('id', ref)}"))
+        cam["situada_con"] = [cam["escala_de"]] + (["vista:planta"] if any(a["radio_de"] == "satelite" for a in anillos) else [])   # con qué se sitúa (specs/E6)
         v = dict(tipo="foto", fuente=f"{im['id']} (foto)", archivo=f"{im['id']}.png", tamano=im["tamano"], camara=cam)
         R = anillos_de_foto(v)
         if R.get("ambigua"): cam["rumbo_aprox"] = R["ambigua"][0]; R = anillos_de_foto(v)

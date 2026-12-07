@@ -21,7 +21,9 @@ Las fotos
   lo_que_se_ve         C28 C13 X1   cada trazo de una foto con cámara contra el borde del volumen que se VE desde ella (lo tapado, tapado)
   fotos_independientes C54 X2       las medidas de una foto que da forma, comprobadas con otra hecha desde otro sitio y con su propia escala
   trazos_en_el_borde   C02 X3       un trazo que construye una pieza y llega al borde de la imagen: ese final no está medido
-  supuestos_que_pesan  C02 C62 X4   cuánto volumen cuelga de algo supuesto (más del 10 %: falla)
+  supuestos_que_pesan  C02 C62 X4   cuánto volumen cuelga de algo supuesto (más del 10 %: falla); cada supuesto declarado, en los dos extremos de su rango
+  supuestos_sin_declarar C02 X4     una clave con «supuest» en el nombre, o un supuesto usado, que no está declarado con su valor, rango y porqué (specs/E6)
+  esquema              E6           el documento de tres vistas en formato 2 cumple el esquema (proceso/esquema.py)
   anillos_de_fotos     C54 X2       una foto inclinada situada por anillos mide radios y cotas con su cámara: se comparan con las piezas
   plantas_de_las_fotos C06          el algoritmo entrenado cuenta plantas, paso y huecos en cada fachada enderezada: el volumen los tiene
   foto_deformada       C64          una foto con un estiramiento («aspecto») escrito a mano, sin una forma conocida en la foto que lo mida
@@ -63,8 +65,19 @@ CORRECCIONES = dict(alzados_devueltos="C28 C13 C50", barrido_entre_formas="C18 C
                     cerradas="C54", peticiones_a_pablo="C03", huecos_iguales="C22", detalle_antes_que_cuerpo="C56", piezas_que_se_cruzan="C09",
                     textos_para_pablo="C14 C21", fuente_elegida="C39", rotulos="C61", archivo_3d="C63",
                     lo_que_se_ve="C28 C13 X1", fotos_independientes="C54 X2", trazos_en_el_borde="C02 X3", supuestos_que_pesan="C02 C62 X4",
-                    anillos_de_fotos="C54 X2", piezas_comparadas_con_fotos="C01 C28", comprobaciones_del_documento="C54 X2", misma_profundidad="C13 C28 X5", alturas_libres="C10", archivo_entregado="C80", fuentes_sin_fecha="C57", plantas_de_las_fotos="C06", foto_deformada="C64")
+                    anillos_de_fotos="C54 X2", piezas_comparadas_con_fotos="C01 C28", comprobaciones_del_documento="C54 X2", misma_profundidad="C13 C28 X5", alturas_libres="C10", archivo_entregado="C80", fuentes_sin_fecha="C57", supuestos_sin_declarar="C02 X4", esquema="E6", plantas_de_las_fotos="C06", foto_deformada="C64")
 # X1…X4: errores que no encontró Pablo sino el examen (proceso/examen.py) y que ninguna comprobación veía (docs/CORRECCIONES_PABLO.md)
+
+
+def _leer_documento(carpeta):
+    """(el documento tal cual, el documento con cada supuesto en su valor), los dos con sus detalles (detalles.json). Si un supuesto
+    no se puede poner (sin declarar), el segundo es None."""
+    r = os.path.join(carpeta, "tres_vistas.json")
+    if not os.path.exists(r): return None, None
+    from .tres_vistas import leer, con_supuestos
+    crudo = leer(r, supuestos=False)
+    try: return crudo, con_supuestos(crudo)
+    except ValueError: return crudo, None
 
 
 def _hallazgo(comprobacion, que, gravedad="falla", **k): return dict(comprobacion=comprobacion, correcciones=CORRECCIONES.get(comprobacion, ""), que=que, gravedad=gravedad, **k)
@@ -388,6 +401,7 @@ def fotos_independientes(doc, carpeta=None):
     su propia escala (de Google Earth, del satélite, de un plano), no con la escala sacada de la primera. Una postal o un escaneo pueden
     estar deformados, y una foto sola no lo dice: todas las alturas de una sola foto pueden salir mal a la vez sin que nada falle (X2).
     Un plano acotado (planos.json) manda en sus cotas: sin otra fuente queda como aviso."""
+    from .esquema import depende_de
     V = doc.get("vistas") or {}; T = doc.get("trazos") or {}
     planos = {x.get("id") for x in ((_lee(carpeta, "planos.json") or {}).get("planos", []) if carpeta else [])} - {None}
     foto = {n: v for n, v in V.items() if (v.get("tipo", n) in ("frontal", "lateral") and not v.get("en_metros") and (v.get("escala") or v.get("plano") or v.get("suelo")))
@@ -402,8 +416,11 @@ def fotos_independientes(doc, carpeta=None):
         for b in sorted(set(foto) - {a}):
             vb = V[b]; ib = _ids_de_vista(vb); motivo = []
             cam = vb.get("camara") or {}
-            if (vb.get("escala") or {}).get("desde_vista") == a or _nombra((vb.get("escala") or {}).get("viene_de"), ia) or _nombra(cam.get("escala_de"), ia):
+            dep = depende_de(V, b).get(a)                                            # siguiendo la cadena de procedencias (specs/E6)
+            if dep == "escala" or _nombra((vb.get("escala") or {}).get("viene_de"), ia) or _nombra(cam.get("escala_de"), ia):
                 motivo.append(f"toma la escala de {', '.join(sorted(ia))}")
+            elif dep == "cero": motivo.append(f"toma el cero de {', '.join(sorted(ia))}")
+            elif dep == "camara": motivo.append(f"su cámara se sitúa con {', '.join(sorted(ia))}")
             if vb.get("mismo_sitio_que") == a or (_nombra(vb.get("fuente"), ia) and vb.get("distancia") and V[a].get("distancia")
                                                   and abs(float(vb["distancia"]) - float(V[a]["distancia"])) <= 0.05 * float(V[a]["distancia"])):
                 motivo.append("está hecha desde el mismo sitio")
@@ -475,8 +492,9 @@ def _m_por_px_de(v):
     f = v.get("fachada") or {}
     if f.get("m_por_px"): return float(f["m_por_px"])
     e = v.get("escala") or {}
-    if e.get("de") and e.get("a") and e.get("metros"):
-        d = float(np.hypot(*np.subtract(e["a"], e["de"]))); return float(e["metros"]) / d if d > 0 else None
+    if (e.get("puntos") or (isinstance(e.get("de"), list) and e.get("a"))) and e.get("metros"):
+        from .esquema import puntos_de_escala
+        p0, p1 = puntos_de_escala(e); d = float(np.hypot(*np.subtract(p1, p0))); return float(e["metros"]) / d if d > 0 else None
     return None
 
 
@@ -563,17 +581,62 @@ def trazos_en_el_borde(doc, margen=0.025):
 
 
 def supuestos_que_pesan(doc, S, umbral=0.10):
-    """Cuánto volumen cuelga de algo supuesto (una pieza con "fondo_supuesto"/"supuesto", o construida con un trazo supuesto). Más del
-    10 % del total: falla; lo supuesto tiene que salir de otra foto, del satélite o de una medida antes de enseñarlo (X4)."""
-    T = doc.get("trazos") or {}; total = S["total"].volume(); L = []
+    """Cuánto volumen cuelga de algo supuesto. Dos maneras:
+      - los supuestos declarados ("supuestos": {nombre: {valor, rango, por_que}}, usados con {"supuesto": nombre}, specs/E6): el
+        volumen se reconstruye en los dos extremos del rango de cada uno, y lo que cambia, sobre el total, es su peso;
+      - lo marcado a la antigua (una pieza con "fondo_supuesto"/"supuesto", o construida con un trazo supuesto): toda la pieza cuelga.
+    Más del 10 % del total: falla; lo supuesto tiene que salir de otra foto, del satélite o de una medida antes de enseñarlo (X4).
+    `doc` es el documento tal cual, con sus usos de supuestos sin poner (todas() se lo pasa así)."""
+    T = doc.get("trazos") or {}; total = S["total"].volume(); L = []; out = []
     for p in doc.get("piezas", []):
         if p["id"] not in S["piezas"]: continue
-        por = [k for k in ("fondo_supuesto", "supuesto") if p.get(k)] + [t for t in _construyen(p) if t in T and (T[t].get("supuesto") or "SUPUEST" in str(T[t].get("nota", "")).upper())]
+        por = [k for k in ("fondo_supuesto", "supuesto") if p.get(k) is True]
+        por += [t for t in _construyen(p) if t in T and (T[t].get("supuesto") is True or "SUPUEST" in str(T[t].get("nota", "")).upper())]
         if por: L.append((p["id"], S["piezas"][p["id"]].volume(), por))
-    if not L or total <= 0: return []
-    f = sum(v for _, v, _ in L) / total
-    que = f"el {f * 100:.0f} % del volumen cuelga de algo supuesto: " + "; ".join(f"«{i}» ({', '.join(por)}; {v:.0f} m³)" for i, v, por in sorted(L, key=lambda x: -x[1]))
-    return [_hallazgo("supuestos_que_pesan", que, numero=round(f, 3), gravedad="falla" if f > umbral else "aviso")]
+    if L and total > 0:
+        f = sum(v for _, v, _ in L) / total
+        que = f"el {f * 100:.0f} % del volumen cuelga de algo supuesto: " + "; ".join(f"«{i}» ({', '.join(por)}; {v:.0f} m³)" for i, v, por in sorted(L, key=lambda x: -x[1]))
+        out.append(_hallazgo("supuestos_que_pesan", que, numero=round(f, 3), gravedad="falla" if f > umbral else "aviso"))
+    D = doc.get("supuestos") or {}
+    if D and total > 0:
+        from .tres_vistas import construir, con_supuestos
+        from .esquema import usos_de_supuestos
+        usados = {n for parte in ("piezas", "trazos", "vistas") for n, _ in usos_de_supuestos(doc.get(parte))[0]}
+        extremos = {}
+        for n, s in D.items():
+            r = s.get("rango") if isinstance(s, dict) else None
+            if not (isinstance(r, list) and len(r) == 2): continue
+            if n not in usados:
+                out.append(_hallazgo("supuestos_que_pesan", f"el supuesto «{n}» está declarado y no se usa en ninguna parte: no pesa nada en el volumen", gravedad="aviso")); continue
+            V = [construir(con_supuestos(doc, {n: float(x)}))["total"].volume() for x in r]; extremos[n] = r
+            f = abs(V[1] - V[0]) / total
+            out.append(_hallazgo("supuestos_que_pesan", f"el supuesto «{n}» ({s.get('valor')}, entre {r[0]} y {r[1]}: {s.get('por_que', '')}) mueve el volumen "
+                                 f"de {min(V):.0f} a {max(V):.0f} m³: un {f * 100:.0f} % del total ({total:.0f} m³)", numero=round(f, 3), gravedad="falla" if f > umbral else "aviso"))
+        if len(extremos) > 1:
+            V = [construir(con_supuestos(doc, {n: float(r[i]) for n, r in extremos.items()}))["total"].volume() for i in (0, 1)]
+            f = abs(V[1] - V[0]) / total
+            out.append(_hallazgo("supuestos_que_pesan", f"los {len(extremos)} supuestos juntos ({', '.join(sorted(extremos))}), todos en su mínimo y todos en su máximo, "
+                                 f"mueven el volumen de {min(V):.0f} a {max(V):.0f} m³: un {f * 100:.0f} % del total", numero=round(f, 3), gravedad="falla" if f > umbral else "aviso"))
+    return out
+
+
+def supuestos_sin_declarar(doc):
+    """Un supuesto se declara con su valor, su rango y por qué ("supuestos"), y donde se usa va {"supuesto": nombre}. Una clave con
+    «supuest» en el nombre («alto_supuesto», «fondo_supuesto»…) o un uso de un supuesto que no está declarado: falla (specs/E6)."""
+    from .esquema import sin_declarar
+    return [_hallazgo("supuestos_sin_declarar", f"supuesto sin declarar: {que} en {donde} (se declara en «supuestos» con su valor, su rango y por qué)") for que, donde in sin_declarar(doc)]
+
+
+def esquema_del_documento(doc, carpeta):
+    """El documento de tres vistas en formato 2 cumple el esquema (proceso/esquema.py), tal como está en tres_vistas.json (sin sus
+    detalles, que van aparte). Uno del formato 1 (sin «formato» o con 1): aviso."""
+    from .esquema import validar, FORMATO
+    crudo = _lee(carpeta, "tres_vistas.json") if carpeta else None
+    doc = crudo if crudo is not None else doc
+    if doc.get("formato") in (None, 1):
+        return [_hallazgo("esquema", "el documento es del formato 1: sus escalas, ceros y cámaras no dicen de dónde salen con estructura (specs/E6)", gravedad="aviso")]
+    if doc.get("formato") != FORMATO: return [_hallazgo("esquema", f"«formato» {doc['formato']!r}: este programa lee el formato {FORMATO}")]
+    return [_hallazgo("esquema", e) for e in validar(doc, carpeta)]
 
 
 def partes_sin_volumen(carpeta, doc):
@@ -663,7 +726,7 @@ def vistas_sin_escala(doc):
                 out.append(_hallazgo("vistas_sin_escala", "la cámara de la foto sale de un radio conocido, pero no dice de dónde sale («escala_de»: Google Earth, satélite…)", vista=nombre, gravedad="aviso"))
         elif not (v.get("en_metros") or v.get("plano") or v.get("suelo") or v.get("escala")):
             out.append(_hallazgo("vistas_sin_escala", "la vista no tiene escala: lo que se mida en ella no tiene metros", vista=nombre))
-        elif v.get("escala") and not (v["escala"].get("viene_de") or v["escala"].get("mecanismo")):
+        elif v.get("escala") and not (v["escala"].get("viene_de") or v["escala"].get("mecanismo") or isinstance(v["escala"].get("de"), str)):
             out.append(_hallazgo("vistas_sin_escala", "la escala no dice de dónde sale (una medida de Google Earth, un plano acotado u otra vista)", vista=nombre, gravedad="aviso"))
         if not v.get("fuente") and not v.get("en_metros"):
             out.append(_hallazgo("vistas_sin_escala", "la vista no dice de qué foto o plano sale", vista=nombre, gravedad="aviso"))
@@ -899,7 +962,7 @@ def _corre(H, nombre, f, *a):
 
 def del_proceso(carpeta, doc=None, con_legado=False):
     """El informe del proceso: lo que dicen el tablero antiguo, la cadena y los bordes a ojo. No bloquea la puerta."""
-    doc = doc if doc is not None else _lee(carpeta, "tres_vistas.json"); H = []
+    doc = doc if doc is not None else _leer_documento(carpeta)[1]; H = []
     _corre(H, "bordes_a_ojo", bordes_a_ojo, carpeta); _corre(H, "escala_con_objetos", escala_con_objetos, carpeta)
     _corre(H, "valores_sin_fuente", valores_sin_fuente, carpeta); _corre(H, "margen_por_defecto", margen_por_defecto, carpeta)
     _corre(H, "cerradas", cerradas, carpeta)
@@ -913,7 +976,10 @@ def todas(carpeta, con_legado=False):
     """Todas las comprobaciones del volumen de un caso. Devuelve {"hallazgos": [...], "alzados": [lo medido por pieza y vista],
     "examinados": {comprobación: cuántas cosas ha mirado}, "informe_del_proceso": [lo del proceso antiguo, que no bloquea], "resumen"}.
     Una comprobación que se rompe no tapa a las demás, y es una falla."""
-    doc = _lee(carpeta, "tres_vistas.json"); H, A = [], []; _MIRADO.clear(); cache = {}
+    crudo, doc = _leer_documento(carpeta); H, A = [], []; _MIRADO.clear(); cache = {}
+    if doc is None and crudo is not None:                                                 # un supuesto que no se puede poner: lo dicen sus comprobaciones
+        _corre(H, "supuestos_sin_declarar", supuestos_sin_declarar, crudo); _corre(H, "esquema", esquema_del_documento, crudo, carpeta)
+        H.append(_hallazgo("cuerpos_sueltos", "el volumen no se puede construir: hay supuestos usados sin declarar"))
     if doc:
         try:
             h, A = alzados_devueltos(doc); _mira("alzados_devueltos", len(A))
@@ -938,7 +1004,7 @@ def todas(carpeta, con_legado=False):
             _corre(H, "piezas_que_se_cruzan", piezas_que_se_cruzan, S, doc); _mira("piezas_que_se_cruzan", n_piezas)
             _corre(H, "rotulos", rotulos, doc, S)
             _corre(H, "lo_que_se_ve", lo_que_se_ve, doc, S, cache); _corre(H, "piezas_comparadas_con_fotos", piezas_comparadas_con_fotos, doc, S, cache)
-            _corre(H, "supuestos_que_pesan", supuestos_que_pesan, doc, S); _corre(H, "comprobaciones_del_documento", comprobaciones_del_documento, doc, S)
+            _corre(H, "supuestos_que_pesan", supuestos_que_pesan, crudo, S); _corre(H, "comprobaciones_del_documento", comprobaciones_del_documento, doc, S)
             _corre(H, "misma_profundidad", misma_profundidad, doc, S)
             _corre(H, "anillos_de_fotos", anillos_de_fotos, doc, S)
             _corre(H, "plantas_de_las_fotos", plantas_de_las_fotos, carpeta, doc, S)
@@ -947,6 +1013,8 @@ def todas(carpeta, con_legado=False):
         _corre(H, "foto_deformada", foto_deformada, doc); _mira("foto_deformada", len(doc.get("vistas") or {}))
         _mira("trazos_en_el_borde", len(doc.get("trazos") or {}))
         _corre(H, "fuentes_sin_fecha", fuentes_sin_fecha, carpeta, doc)
+        _corre(H, "supuestos_sin_declarar", supuestos_sin_declarar, crudo); _mira("supuestos_sin_declarar", len(crudo.get("piezas") or []))
+        _corre(H, "esquema", esquema_del_documento, crudo, carpeta); _mira("esquema", 1)
     I = del_proceso(carpeta, doc, con_legado)
     return dict(hallazgos=H, alzados=A, examinados=dict(_MIRADO), informe_del_proceso=I,
                 resumen=dict(fallan=sum(h["gravedad"] == "falla" for h in H), avisos=sum(h["gravedad"] == "aviso" for h in H)))

@@ -1,29 +1,38 @@
-"""Genera casos/crematorio/tres_vistas.json: los trazos de un pabellón sobre la captura de arriba, la foto de frente y la de lado."""
-import json, math, sys
+"""Genera casos/crematorio/tres_vistas.json: los trazos de un pabellón sobre la captura de arriba, la foto de frente y la de lado.
+Escribe el formato 2 (proceso/esquema.py): cada escala dice de dónde sale (la medida de Google por su id en google_earth.json, u otra
+vista), el lateral dice de dónde toma su cero, cada pieza dice su parte y el alto de los escalones es un supuesto declarado con su rango.
+
+Uso (desde producto/): python casos/crematorio/trazar_tres_vistas.py [--salida RUTA]   (sin --salida, casos/crematorio/tres_vistas.json)"""
+import json, math, os, sys
 import numpy as np
-sys.path.insert(0, "/home/user/PabloRamonBenitez/producto")
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(AQUI, "..", ".."))
 from proceso import tres_vistas as tv
+
+GOOGLE = {m["id"]: m for m in json.load(open(os.path.join(AQUI, "google_earth.json"), encoding="utf-8"))["medidas"]}
+GE = GOOGLE["aleta_sureste"]["valor"]                       # la medida de Pablo en la captura de Google Earth: 27,55 m
 
 r1 = lambda P: [[round(float(x), 1), round(float(y), 1)] for x, y in P]
 # ---------- vistas ----------
 planta = dict(tipo="planta", fuente="captura de Google Earth hecha por Pablo, con su medida de 27,55 m (imagen del 28/9/2023)", archivo="crem_ge_5.png", tamano=[1346, 1240],
-              escala=dict(de=[985, 430], a=[793, 990], metros=27.55, viene_de="medida de Pablo en Google Earth", mecanismo="google_earth"),
+              escala=dict(de="google:aleta_sureste", puntos=[[985, 430], [793, 990]], metros=GE, nota="medida de Pablo en Google Earth", mecanismo="google_earth"),
               eje=dict(de=[236, 795], a=[472, 1048], nota="el frente recto de la sala: la línea roja de Pablo"), ancla=dict(punto=[354, 921.5], vale=[0, 0]))
-frente_m = math.dist([236, 795], [472, 1048]) * 27.55 / math.dist([985, 430], [793, 990])
+frente_m = math.dist([236, 795], [472, 1048]) * GE / math.dist([985, 430], [793, 990])
 EJE_X, BASE_Y = 524.5, 618.5
 frontal = dict(tipo="frontal", fuente="6aa35df01b134b", archivo="6aa35df01b134b.jpg", tamano=[1024, 682],
-               escala=dict(de=[EJE_X - 228, 450], a=[EJE_X + 228, 450], metros=round(frente_m, 2), viene_de="el ancho de la boca es el frente recto medido en la planta"),
+               escala=dict(de="vista:planta", puntos=[[EJE_X - 228, 450], [EJE_X + 228, 450]], metros=round(frente_m, 2), nota="el ancho de la boca es el frente recto medido en la planta"),
                eje=dict(de=[EJE_X, BASE_Y], a=[EJE_X + 228, BASE_Y]), ancla=dict(punto=[EJE_X, BASE_Y], vale=[0, 0]),
                distancia=39.0, ojo=[-2.3, 0.5], nota_distancia="la foto está hecha desde cerca: lo que queda detrás de la boca sale más pequeño (solo para dibujar el volumen encima de la foto)")
 s_f = frente_m / 456.0; alto_boca = 400.8 * s_f
 FONDO = 20.2                                                # del frente a la punta de atrás, en la planta
 lateral = dict(tipo="lateral", fuente="7fd6101bd77b2e", archivo="7fd6101bd77b2e.jpg", tamano=[1024, 768],
-               escala=dict(de=[151, 343], a=[483.3, 343], metros=FONDO, viene_de="el fondo, del frente a la punta de atrás, medido en la planta"),
-               eje=dict(de=[151, 343], a=[483.3, 343]), ancla=dict(punto=[151, 343], vale=[0, round(alto_boca, 2)], viene_de="el punto más alto de la boca, que da el alzado frontal"))
+               escala=dict(de="vista:planta", puntos=[[151, 343], [483.3, 343]], metros=FONDO, nota="el fondo, del frente a la punta de atrás, medido en la planta"),
+               eje=dict(de=[151, 343], a=[483.3, 343]), ancla=dict(punto=[151, 343], vale=[0, round(alto_boca, 2)]),
+               cero=dict(de="vista:frontal", nota="el punto más alto de la boca, que da el alzado frontal"))
 s_l = FONDO / 332.3; suelo = 343 + alto_boca / s_l
 import numpy as _np
 n2 = _np.array([80.0, 375.0]); n2 /= _np.linalg.norm(n2); d2 = _np.array([-n2[1], n2[0]]) * -1      # la otra sala: hacia dentro va de su frente a la punta común
-punta = _np.array([676.0, 622.0]); frente2 = punta - FONDO / (27.55 / math.dist([985, 430], [793, 990])) * n2
+punta = _np.array([676.0, 622.0]); frente2 = punta - FONDO / (GE / math.dist([985, 430], [793, 990])) * n2
 d2 = _np.array([n2[1], -n2[0]]) * -1 if False else _np.array([-n2[1], n2[0]])
 planta_norte = dict(tipo="planta", fuente=planta["fuente"], archivo="crem_ge_5.png", tamano=[1346, 1240], escala=planta["escala"],
                     eje=dict(de=[round(float(frente2[0]), 1), round(float(frente2[1]), 1)], a=[round(float(frente2[0] + 100 * d2[0]), 1), round(float(frente2[1] + 100 * d2[1]), 1)],
@@ -34,11 +43,11 @@ na = _np.array([145.0, -535.0]); na /= _np.linalg.norm(na); da = _np.array([-na[
 planta_aletas = dict(tipo="planta", fuente=planta["fuente"], archivo="crem_ge_5.png", tamano=[1346, 1240], escala=planta["escala"],
                      eje=dict(de=[785, 975], a=[round(785 + 100 * float(da[0]), 1), round(975 + 100 * float(da[1]), 1)], nota="su eje va a lo largo de la pieza, desde su punta sur"),
                      ancla=dict(punto=[785, 975], vale=[0, 0]))
-ANCHO_ALETAS = (885 - 760) * 27.55 / math.dist([985, 430], [793, 990])            # su ancho mayor en la captura
+ANCHO_ALETAS = (885 - 760) * GE / math.dist([985, 430], [793, 990])            # su ancho mayor en la captura
 frontal_aletas = dict(tipo="frontal", fuente="0c6c71222ef914", archivo="0c6c71222ef914.jpg", tamano=[1024, 768], marco="planta_aletas",
-                      escala=dict(de=[688, 603], a=[848, 603], metros=round(ANCHO_ALETAS, 2), viene_de="el ancho mayor de la pieza en la captura de arriba"),
+                      escala=dict(de="vista:planta_aletas", puntos=[[688, 603], [848, 603]], metros=round(ANCHO_ALETAS, 2), nota="el ancho mayor de la pieza en la captura de arriba"),
                       eje=dict(de=[768, 603], a=[868, 603]), ancla=dict(punto=[768, 603], vale=[0, 0]))
-ESCALA_PLANTA = 27.55 / math.dist([985, 430], [793, 990])
+ESCALA_PLANTA = GE / math.dist([985, 430], [793, 990])
 GRADAS = [21.0, 19.3, 17.5, 15.9, 14.1, 12.1]                                       # radios de los escalones que bajan hacia el centro (captura de Google)
 CONTRAHUELLA = 0.16                                                                 # alto de cada escalón: SUPUESTO (ninguna foto lo mide todavía)
 V = dict(planta=planta, planta_norte=planta_norte, planta_aletas=planta_aletas, frontal=frontal, lateral=lateral, frontal_aletas=frontal_aletas)
@@ -126,22 +135,24 @@ T = {
                      nota="la huella de la vela en el suelo: los dos pies del arco y el punto de atrás donde llega al suelo (lateral, pie del corte de atrás)"),
  "guia_vela": dict(construido=True, vista="lateral", puntos=r1(guia_vela), nota="lo mismo, con la altura de la cima mantenida por delante: es la altura que tendría la sección entera antes de cortarla con el plano inclinado"),
 }
-doc = dict(nombre="Las dos salas y la plataforma", nota="La vela es un cono: de la punta de atrás al arco, todo rectas, como la ven la planta, el lateral y el dron. El arco todavía es una forma inventada (media elipse): falta leerlo de una foto que lo vea. La otra sala es una copia de la primera girada sobre su eje (las fotos dicen que son iguales; su sitio sale de la captura). Las aletas y la capilla pequeña del centro todavía no están: lo que había de ellas no casaba con el vídeo y se quitó. La plataforma, con la grada de seis escalones que baja hacia el centro (radios leídos en la captura; el alto de cada escalón, 0,16 m, supuesto; la plataforma va de -1,3 a 0 para que quepa la grada). Faltan los vidrios, los nervios y la plaza.", vistas=V, trazos=T,
+doc = dict(formato=2, nombre="Las dos salas y la plataforma", nota="La vela es un cono: de la punta de atrás al arco, todo rectas, como la ven la planta, el lateral y el dron. El arco todavía es una forma inventada (media elipse): falta leerlo de una foto que lo vea. La otra sala es una copia de la primera girada sobre su eje (las fotos dicen que son iguales; su sitio sale de la captura). Las aletas y la capilla pequeña del centro todavía no están: lo que había de ellas no casaba con el vídeo y se quitó. La plataforma, con la grada de seis escalones que baja hacia el centro (radios leídos en la captura; el alto de cada escalón, 0,16 m, supuesto; la plataforma va de -1,3 a 0 para que quepa la grada). Faltan los vidrios, los nervios y la plaza.", vistas=V, trazos=T,
+  supuestos=dict(contrahuella=dict(valor=CONTRAHUELLA, rango=[0.15, 0.19],
+                                   por_que="el alto de cada escalón de la grada: ninguna foto lo mide todavía; el rango es el de una contrahuella bien hecha (Pablo, C44: entre 0,15 y 0,19 m)")),
   piezas=[
-    dict(id="cuerpo", tablero="sala_sur", nombre="Cuerpo delantero", modo="barrido", eje="fondo", seccion="boca", guias=["planta_cuerpo", "perfil_cuerpo"], recortes=["corte_cuerpo"]),
-    dict(id="arco", tablero="sala_sur", nombre="Arco inclinado", modo="barrido", eje="fondo", seccion="arco_forma", guias=["planta_arco", "caja_arco"], recortes=["banda_arco"]),
-    dict(id="vela", tablero="sala_sur", nombre="Vela de atrás", modo="cono", vertice=punta_atras,
+    dict(id="cuerpo", tablero="sala_sur", parte="sala_sur", nombre="Cuerpo delantero", modo="barrido", eje="fondo", seccion="boca", guias=["planta_cuerpo", "perfil_cuerpo"], recortes=["corte_cuerpo"]),
+    dict(id="arco", tablero="sala_sur", parte="sala_sur", nombre="Arco inclinado", modo="barrido", eje="fondo", seccion="arco_forma", guias=["planta_arco", "caja_arco"], recortes=["banda_arco"]),
+    dict(id="vela", tablero="sala_sur", parte="sala_sur", nombre="Vela de atrás", modo="cono", vertice=punta_atras,
          vertice_de="planta: la punta de la vela (Y = FONDO); lateral: donde acaba la cumbrera recta",
          bases=[{"frontal": "arco_forma", "lateral": "plano_arco"}, {"planta": "huella_vela", "z": 0.0}], recortes=["perfil_vela"], contornos=["planta_vela"]),
-    dict(id="porton", tablero_hueco="sala_sur", nombre="Portón", modo="hueco", trazo="puerta_vidrio", desde=-1.0, hasta=1.2, marco="planta"),
-    dict(id="cuerpo_n", tablero="sala_norte", nombre="Otra sala: cuerpo delantero", copia_de="cuerpo", marco="planta_norte"),
-    dict(id="arco_n", tablero="sala_norte", nombre="Otra sala: arco inclinado", copia_de="arco", marco="planta_norte"),
-    dict(id="vela_n", tablero="sala_norte", nombre="Otra sala: vela de atrás", copia_de="vela", marco="planta_norte"),
-    dict(id="porton_n", tablero_hueco="sala_norte", nombre="Otra sala: portón", copia_de="porton", marco="planta_norte"),
+    dict(id="porton", tablero_hueco="sala_sur", parte="sala_sur", nombre="Portón", modo="hueco", trazo="puerta_vidrio", desde=-1.0, hasta=1.2, marco="planta"),
+    dict(id="cuerpo_n", tablero="sala_norte", parte="sala_norte", nombre="Otra sala: cuerpo delantero", copia_de="cuerpo", marco="planta_norte"),
+    dict(id="arco_n", tablero="sala_norte", parte="sala_norte", nombre="Otra sala: arco inclinado", copia_de="arco", marco="planta_norte"),
+    dict(id="vela_n", tablero="sala_norte", parte="sala_norte", nombre="Otra sala: vela de atrás", copia_de="vela", marco="planta_norte"),
+    dict(id="porton_n", tablero_hueco="sala_norte", parte="sala_norte", nombre="Otra sala: portón", copia_de="porton", marco="planta_norte"),
     # Las aletas, retiradas del volumen el 06/12: con solo dos vistas (desde arriba y casi a lo largo) salían como un muro macizo, y en el
     # vídeo de dron son dos láminas finas y curvas y una concha pequeña en medio. Sus trazos se quedan para rehacerlas con más vistas.
-    dict(id="plataforma", tablero="plataforma", nombre="Plataforma", modo="extrusion", trazo="plataforma", desde=-1.3, hasta=0.0, marco="planta")]
-   + [dict(id=f"grada_{k}", tablero_hueco="plataforma", nombre=f"Escalón {k}", modo="hueco", trazo=f"grada_{k}", desde=round(-CONTRAHUELLA * k, 2), hasta=0.5, marco="planta", alto_supuesto=True)
+    dict(id="plataforma", tablero="plataforma", parte="plataforma", nombre="Plataforma", modo="extrusion", trazo="plataforma", desde=-1.3, hasta=0.0, marco="planta")]
+   + [dict(id=f"grada_{k}", tablero_hueco="plataforma", parte="plataforma", nombre=f"Escalón {k}", modo="hueco", trazo=f"grada_{k}", desde=dict(supuesto="contrahuella", por=-k), hasta=0.5, marco="planta")
       for k in range(1, len(GRADAS) + 1)],
   lineas=[f"grada_{k}" for k in range(1, len(GRADAS) + 1)] + ["otra_vela", "otra_cubierta", "boca", "muro", "puerta_banda", "puerta_marco", "puerta_vidrio", "mastil", "u_arco", "costado_visto", "frente"],
   cotas=[
@@ -156,5 +167,6 @@ doc = dict(nombre="Las dos salas y la plataforma", nota="La vela es un cono: de 
   comprobaciones=[
     dict(nombre="Ancho del cuerpo, de costado a costado", piezas=["cuerpo"], eje="X", en={"Y": 4.0, "Z": 5.9}, otra=21.1, de="Pablo en Google Earth"),
     dict(nombre="Del frente a la punta de atrás", piezas=["cuerpo", "arco", "vela"], eje="Y", en={"X": 0.0, "Z": 7.6}, otra=21.22, de="Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente)")])
-json.dump(doc, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+SALIDA = sys.argv[sys.argv.index("--salida") + 1] if "--salida" in sys.argv else os.path.join(AQUI, "tres_vistas.json")
+json.dump(doc, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"frente {frente_m:.2f} m · escala frontal {s_f:.4f} m/px · alto de la boca {alto_boca:.2f} · escala lateral {s_l:.4f} · suelo en y={suelo:.1f} · cima {ALTO:.2f} m a {Y_CIMA:.2f} de fondo · pendiente del arco {math.degrees(math.atan(pend)):.1f}° · techo {z_techo:.2f}")

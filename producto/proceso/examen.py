@@ -57,7 +57,8 @@ def respuesta(carpeta):
 def del_metodo(carpeta):
     """El volumen que saca el método: tres_vistas.json del caso, construido. (vértices, caras)."""
     from .tres_vistas import construir
-    doc = json.load(open(os.path.join(carpeta, "tres_vistas.json"), encoding="utf-8")); return _malla(construir(doc)["total"])
+    from .tres_vistas import leer
+    doc = leer(os.path.join(carpeta, "tres_vistas.json")); return _malla(construir(doc)["total"])
 
 
 # ---------- alinear ----------

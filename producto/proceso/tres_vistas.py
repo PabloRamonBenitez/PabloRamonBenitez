@@ -78,7 +78,7 @@ def _tipo(doc, vista): return doc["vistas"][vista].get("tipo", vista)
 def _marco(v, tipo):
     """Escala (m por píxel), los dos ejes de la vista en píxeles, y el punto de la imagen que vale `vale` en metros."""
     if v.get("en_metros"): return 1.0, np.array([1.0, 0.0]), np.array([0.0, 1.0]), np.zeros(2), np.zeros(2)
-    e = v["escala"]; largo = math.dist(e["de"], e["a"])
+    e = v["escala"]; p0, p1 = _puntos_de_escala(e); largo = math.dist(p0, p1)
     if largo <= 0 or e["metros"] <= 0: raise ValueError("la escala necesita dos puntos distintos y una medida mayor que cero")
     j = v.get("eje") or {"de": [0, 0], "a": [1, 0]}; d = np.subtract(j["a"], j["de"]).astype(float); d /= np.linalg.norm(d)
     n = np.array([d[1], -d[0]])                                             # un cuarto de vuelta a la izquierda en pantalla: «arriba» si d va a la derecha
@@ -88,6 +88,83 @@ def _marco(v, tipo):
     f = _fondo_numerico(e)
     if f and v.get("distancia"): s *= float(v["distancia"]) / (float(v["distancia"]) + f)     # la escala medida más cerca o más lejos que el plano de los trazos (E4)
     return s, d, n, np.array(a["punto"], float), np.array(a["vale"], float)
+
+
+def _puntos_de_escala(e):
+    """Los dos puntos de la imagen entre los que se midió la escala: «puntos» (formato 2, specs/E6) o «de» y «a» (formato 1)."""
+    if e.get("puntos"): return e["puntos"][0], e["puntos"][1]
+    return e["de"], e["a"]
+
+
+# ---------- supuestos declarados (specs/E6) ----------
+def _es_uso(x): return isinstance(x, dict) and isinstance(x.get("supuesto"), str) and set(x) <= {"supuesto", "por", "mas"}
+
+
+def tiene_supuestos(x):
+    """Si en algún sitio de x se usa un supuesto ({"supuesto": nombre})."""
+    if _es_uso(x): return True
+    if isinstance(x, dict): return any(tiene_supuestos(v) for v in x.values())
+    if isinstance(x, list): return any(tiene_supuestos(v) for v in x)
+    return False
+
+
+def valor_de_supuesto(doc, uso, valores=None):
+    """Lo que vale un uso de un supuesto: {"supuesto": nombre, "por"?: factor, "mas"?: número o otro uso} → valor × por + mas.
+    `valores` cambia el valor de algunos supuestos (sus extremos, en supuestos_que_pesan)."""
+    S = doc.get("supuestos") or {}; n = uso["supuesto"]
+    if n not in S: raise ValueError(f"supuesto sin declarar: «{n}» se usa y no está en «supuestos» (con su valor, su rango y por qué)")
+    v = float((valores or {}).get(n, S[n]["valor"]))
+    mas = uso.get("mas", 0.0); mas = valor_de_supuesto(doc, mas, valores) if _es_uso(mas) else float(mas)
+    return round(v * float(uso.get("por", 1.0)) + mas, 9)
+
+
+def con_supuestos(doc, valores=None):
+    """El documento con cada supuesto puesto en su valor (o en el que diga `valores`): una copia; el original no cambia. Sin
+    supuestos en uso, devuelve el mismo documento."""
+    if not valores and not tiene_supuestos({k: doc.get(k) for k in ("piezas", "trazos", "vistas")}): return doc
+    import copy
+
+    def poner(x):
+        if _es_uso(x): return valor_de_supuesto(doc, x, valores)
+        if isinstance(x, dict): return {k: poner(v) for k, v in x.items()}
+        if isinstance(x, list): return [poner(v) for v in x]
+        return x
+    out = copy.copy(doc)
+    for k in ("piezas", "trazos", "vistas"):
+        if k in doc: out[k] = poner(doc[k])
+    return out
+
+
+# ---------- los detalles, en su propio archivo (specs/E6) ----------
+def separar_detalles(doc, prefijo="det"):
+    """(el documento sin detalles, los detalles): las vistas de detalle («detalle_de»), los trazos, líneas y piezas que empiezan por
+    «det_» y "detalles". Los detalles van en detalles.json, al lado de tres_vistas.json."""
+    import copy
+    d = copy.deepcopy(doc); es = lambda n: str(n).startswith(prefijo + "_")
+    D = dict(formato=2, nota="Detalles (huecos leídos de una fachada) del documento de tres vistas de esta carpeta: van aparte para que regenerar tres_vistas.json no los pierda.",
+             vistas={n: v for n, v in d.get("vistas", {}).items() if v.get("detalle_de")}, trazos={n: t for n, t in d.get("trazos", {}).items() if es(n)},
+             lineas=[n for n in d.get("lineas", []) if es(n)], piezas=[p for p in d.get("piezas", []) if es(p.get("id"))], detalles=d.pop("detalles", {}))
+    d["vistas"] = {n: v for n, v in d.get("vistas", {}).items() if n not in D["vistas"]}
+    d["trazos"] = {n: t for n, t in d.get("trazos", {}).items() if n not in D["trazos"]}
+    if "lineas" in d: d["lineas"] = [n for n in d["lineas"] if not es(n)]
+    d["piezas"] = [p for p in d.get("piezas", []) if not es(p.get("id"))]
+    return d, D
+
+
+def con_detalles(doc, D):
+    """El documento con sus detalles (detalles.json) juntos, como si estuvieran dentro: una copia."""
+    if not D: return doc
+    d = dict(doc); d["vistas"] = {**doc.get("vistas", {}), **(D.get("vistas") or {})}; d["trazos"] = {**doc.get("trazos", {}), **(D.get("trazos") or {})}
+    d["lineas"] = list(doc.get("lineas", [])) + [n for n in D.get("lineas", []) if n not in doc.get("lineas", [])]
+    d["piezas"] = list(doc.get("piezas", [])) + list(D.get("piezas") or []); d["detalles"] = {**(doc.get("detalles") or {}), **(D.get("detalles") or {})}
+    return d
+
+
+def leer(ruta, supuestos=True):
+    """Un documento de tres vistas, con los detalles de su carpeta (detalles.json) y, si `supuestos`, con cada supuesto en su valor."""
+    doc = json.load(open(ruta, encoding="utf-8")); r = os.path.join(os.path.dirname(os.path.abspath(ruta)), "detalles.json")
+    if os.path.exists(r): doc = con_detalles(doc, json.load(open(r, encoding="utf-8")))
+    return con_supuestos(doc) if supuestos else doc
 
 
 def _fondo_numerico(x):
@@ -534,7 +611,8 @@ def paso_de_marco(doc, de, a):
 def construir(doc):
     """Los sólidos de todas las piezas, cada una en su sitio del lugar, y su unión sin los huecos.
     Una pieza {"copia_de": id, "marco": planta, "espejo": true} es otra igual dibujada con otro frente (dos salas iguales).
-    Devuelve {"piezas": {id: sólido}, "huecos": {id: sólido}, "total": sólido}."""
+    Devuelve {"piezas": {id: sólido}, "huecos": {id: sólido}, "total": sólido}. Los supuestos van en su valor (con_supuestos)."""
+    doc = con_supuestos(doc)
     resolver_fondos(doc)
     import manifold3d as m3
     L = lugar(doc); locales, P, Hu, modos = {}, {}, {}, {}
@@ -911,7 +989,7 @@ def leer_proyecto(carpeta):
     tres_vistas_lecturas.json. El mecanismo lleva las fotos de las vistas: es independiente de lo que se lea en otras fotos."""
     ruta = os.path.join(carpeta, "tres_vistas.json")
     if not os.path.exists(ruta): return []
-    doc = json.load(open(ruta, encoding="utf-8")); pedidas = doc.get("al_tablero", []); M = []
+    doc = leer(ruta); pedidas = doc.get("al_tablero", []); M = []
     if pedidas:
         S = construir(doc); fotos = sorted({str(v["fuente"]) for v in doc["vistas"].values() if v.get("tipo") != "planta" and v.get("fuente")}); mec = "tres_vistas@" + "+".join(fotos)
         apoyos = sorted({(v.get("escala") or {}).get("mecanismo") for v in doc["vistas"].values()} - {None})   # de qué medidas sale la escala de cada vista: no es independiente de ellas
@@ -928,7 +1006,7 @@ def leer_proyecto(carpeta):
 
 
 def hacer(ruta, salida, fotos=None):
-    doc = json.load(open(ruta, encoding="utf-8")); S, M = _volumen(doc, salida, fotos); return doc, S, M
+    doc = leer(ruta); S, M = _volumen(doc, salida, fotos); return doc, S, M
 
 
 def dibujo_de_vista(doc, vista, salida):
@@ -947,7 +1025,9 @@ def dibujo_de_vista(doc, vista, salida):
     if tipo != "planta": ax.plot([lo[0] - m * 0.7, hi[0] + m * 0.7], [0, 0], color="k", lw=0.8)
     if v.get("plano"): _, H, de = abatimiento(v); escala = f"abatida: {v['plano']['ancho']:.2f} m de ancho, alto {H:.2f} m ({de})"
     elif v.get("en_metros"): escala = "dibujada en metros"
-    else: escala = f"escala: {v['escala']['metros']:.2f} m entre dos puntos" + (f" ({v['escala']['viene_de']})" if v["escala"].get("viene_de") else "")
+    else:
+        de = v["escala"].get("nota") or v["escala"].get("viene_de") or (v["escala"]["de"] if isinstance(v["escala"].get("de"), str) else "")
+        escala = f"escala: {v['escala']['metros']:.2f} m entre dos puntos" + (f" ({de})" if de else "")
     fig.text(0.01, 0.01, f"{NOMBRE_VISTA.get(tipo, tipo)} · {doc.get('nombre', '')} · {escala} · medidas en metros", fontsize=7)
     fig.savefig(salida, dpi=170, facecolor="white"); plt.close(fig); return salida
 
@@ -1004,7 +1084,7 @@ if __name__ == "__main__":
     a = [x for x in sys.argv[1:]]; fotos = a[a.index("--fotos") + 1] if "--fotos" in a else None
     a = [x for i, x in enumerate(a) if x != "--fotos" and (i == 0 or a[i - 1] != "--fotos")]
     if a and a[0].endswith(".json"): a = ["volumen"] + a                                          # como antes: DOC SALIDA
-    lee = lambda r: json.load(open(r, encoding="utf-8"))
+    lee = leer
     if len(a) >= 3 and a[0] == "volumen": d = lee(a[1]); _resumen(d, _volumen(d, a[2], fotos)[1])
     elif len(a) >= 4 and a[0] == "vista": print(dibujo_de_vista(lee(a[1]), a[2], a[3]))
     elif len(a) >= 6 and a[0] == "extruir": d = extruir(lee(a[1]), a[2], float(a[3]), float(a[4])); _resumen(d, _volumen(d, a[5])[1])

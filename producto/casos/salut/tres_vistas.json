@@ -1,4 +1,5 @@
 {
+ "formato": 2,
  "nombre": "Hotel Salut (Kiev) · sacado de sus fuentes",
  "nota": "Torre de cuerpos redondos sobre un fuste, con la visera descentrada, sobre un cuerpo bajo de dos alas, y el bloque largo que sale hacia el noreste. Escala: la visera (24,35 m, Google Earth) y el satélite (0,19016 m/px). La foto de alzado (F70) no está inclinada; de la curvatura de sus anillos salen la línea del horizonte y la focal, y con la visera, la distancia de la cámara y la escala de cada plano. F02 lee los mismos bordes en otra foto, para comprobar.",
  "vistas": {
@@ -11,16 +12,19 @@
     1792
    ],
    "escala": {
-    "de": [
-     100,
-     1700
-    ],
-    "a": [
-     1100,
-     1700
+    "de": "satelite:salut_z19",
+    "puntos": [
+     [
+      100,
+      1700
+     ],
+     [
+      1100,
+      1700
+     ]
     ],
     "metros": 190.156,
-    "viene_de": "escala del satélite: 0,19016 m por píxel (salut_z19.json)",
+    "nota": "escala del satélite: 0,19016 m por píxel (salut_z19.json)",
     "mecanismo": "satelite"
    },
    "eje": {
@@ -55,16 +59,19 @@
     1792
    ],
    "escala": {
-    "de": [
-     100,
-     1700
-    ],
-    "a": [
-     1100,
-     1700
+    "de": "satelite:salut_z19",
+    "puntos": [
+     [
+      100,
+      1700
+     ],
+     [
+      1100,
+      1700
+     ]
     ],
     "metros": 190.156,
-    "viene_de": "escala del satélite: 0,19016 m por píxel (salut_z19.json)",
+    "nota": "escala del satélite: 0,19016 m por píxel (salut_z19.json)",
     "mecanismo": "satelite"
    },
    "eje": {
@@ -99,16 +106,19 @@
     1214
    ],
    "escala": {
-    "de": [
-     86.5,
-     170
-    ],
-    "a": [
-     682.0,
-     170
+    "de": "google:visera",
+    "puntos": [
+     [
+      86.5,
+      170
+     ],
+     [
+      682.0,
+      170
+     ]
     ],
     "metros": 25.364,
-    "viene_de": "los 24,35 m de la visera (Google Earth), de punta a punta, llevados al plano del eje: la visera está 4.97 m más cerca de la cámara que el eje y la cámara a 138.3 m del eje",
+    "nota": "los 24,35 m de la visera (Google Earth), de punta a punta, llevados al plano del eje: la visera está 4.97 m más cerca de la cámara que el eje y la cámara a 138.3 m del eje",
     "mecanismo": "google_earth"
    },
    "eje": {
@@ -150,16 +160,19 @@
    "marco": "planta_f02",
    "mismo_sitio_que": "frontal",
    "escala": {
-    "de": [
-     868.0,
-     600
-    ],
-    "a": [
-     1268.0,
-     600
+    "de": "google:visera",
+    "puntos": [
+     [
+      868.0,
+      600
+     ],
+     [
+      1268.0,
+      600
+     ]
     ],
     "metros": 21.064,
-    "viene_de": "su visera de punta a punta (x = 772 a 1253), 24,35 m de Google Earth, con su focal y su horizonte sacados de sus anillos",
+    "nota": "su visera de punta a punta (x = 772 a 1253), 24,35 m de Google Earth, con su focal y su horizonte sacados de sus anillos",
     "mecanismo": "google_earth"
    },
    "eje": {
@@ -201,17 +214,24 @@
     862
    ],
    "escala": {
-    "de": [
-     369.5,
-     143.0
-    ],
-    "a": [
-     715.5,
-     137.0
+    "de": "google:visera",
+    "puntos": [
+     [
+      369.5,
+      143.0
+     ],
+     [
+      715.5,
+      137.0
+     ]
     ],
     "metros": 24.35,
-    "viene_de": "la visera de punta a punta, 24,35 m de Google Earth: en esta foto la escala la lleva su cámara, ajustada a los anillos con ese radio",
+    "nota": "la visera de punta a punta, 24,35 m de Google Earth: en esta foto la escala la lleva su cámara, ajustada a los anillos con ese radio",
     "mecanismo": "google_earth"
+   },
+   "cero": {
+    "de": "vista:frontal",
+    "nota": "la cota del canto de abajo del tambor de abajo, que da el volumen sacado de F70"
    },
    "camara": {
     "anillos": [
@@ -351,6 +371,11 @@
     "z0": 0.0,
     "error_px": 1.5,
     "rumbo_aprox": 270.0,
+    "situada_con": [
+     "google:visera",
+     "vista:planta",
+     "vista:frontal"
+    ],
     "escala_de": "la visera: 24,35 m de Google Earth (su centro corrido, del satélite); el cero, la cota del canto de abajo del tambor de abajo en el volumen",
     "rumbo_de": "del corrimiento de la visera respecto de los anillos del eje; de los dos lados posibles, el de la plaza (la foto ve el frente)"
    }
@@ -4910,6 +4935,16 @@
    "nota": "F14: borde derecho del tambor alto"
   }
  },
+ "supuestos": {
+  "fondo_alas": {
+   "valor": 10.0,
+   "rango": [
+    7.0,
+    13.0
+   ],
+   "por_que": "en el satélite las tapa la torre, que se ve inclinada encima, y F01 no da una cámara con la que abatirlo con menos de ±3 m (notas de trabajo); vale para las dos alas y la caja alta"
+  }
+ },
  "piezas": [
   {
    "id": "fuste",
@@ -4991,8 +5026,10 @@
    "modo": "extrusion",
    "trazo": "ala_izq_frente",
    "desde": -5.0,
-   "hasta": 5.0,
-   "fondo_supuesto": true
+   "hasta": {
+    "supuesto": "fondo_alas",
+    "mas": -5.0
+   }
   },
   {
    "id": "caja_izq",
@@ -5001,8 +5038,10 @@
    "modo": "extrusion",
    "trazo": "caja_izq_frente",
    "desde": -2.0,
-   "hasta": 8.0,
-   "fondo_supuesto": true
+   "hasta": {
+    "supuesto": "fondo_alas",
+    "mas": -2.0
+   }
   },
   {
    "id": "ala_der",
@@ -5011,8 +5050,10 @@
    "modo": "extrusion",
    "trazo": "ala_der_frente",
    "desde": -5.0,
-   "hasta": 5.0,
-   "fondo_supuesto": true
+   "hasta": {
+    "supuesto": "fondo_alas",
+    "mas": -5.0
+   }
   },
   {
    "id": "bloque",

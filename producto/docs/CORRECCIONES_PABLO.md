@@ -3,10 +3,11 @@
 Fecha: 07/12/2026. El mismo contenido, para programas, está en `producto/proceso/correcciones.json` (un objeto por corrección, con los mismos identificadores).
 
 
+
 ## Qué corre ya solo (07/12/2026)
 
-24 de las 74 comprobables tienen ya su comprobación en el programa (proceso/comprobaciones.py, proceso/examen.py y
-proceso/puerta.py); las veces que Pablo las dijo suman 161 de 431. Se pasan todas con `python -m proceso.puerta`.
+29 de las 74 comprobables tienen ya su comprobación en el programa (proceso/comprobaciones.py, proceso/examen.py y
+proceso/puerta.py); las veces que Pablo las dijo suman 194 de 431. Se pasan todas con `python -m proceso.puerta`.
 
 | N.º | Veces | Comprobación |
 |---|---|---|
@@ -15,15 +16,19 @@ proceso/puerta.py); las veces que Pablo las dijo suman 161 de 431. Se pasan toda
 | C03 | 14 | peticiones_a_pablo (y el buscaminas ya no lo pide) |
 | C04 | 12 | partes_sin_volumen |
 | C07 | 11 | proceso/puerta.py |
+| C09 | 10 | piezas_que_se_cruzan |
 | C12 | 9 | escala_con_objetos, vistas_sin_escala (y al_tablero/buscaminas ya no usan personas con Google) |
 | C13 | 9 | alzados_devueltos (en parte) |
+| C14 | 9 | textos_para_pablo (y lo que se enseña ya dice los planos por su nombre) |
 | C15 | 9 | historial del examen: parar si en tres intentos no mejora |
 | C18 | 8 | bordes_de_fotos, barrido_entre_formas |
 | C19 | 8 | bordes_a_ojo |
+| C21 | 8 | textos_para_pablo |
 | C22 | 8 | huecos_iguales |
 | C26 | 6 | angulos_por_defecto |
 | C28 | 6 | alzados_devueltos |
 | C34 | 5 | barrido_entre_formas |
+| C39 | 5 | fuente_elegida |
 | C49 | 4 | bordes_de_fotos (esquinas) |
 | C50 | 3 | alzados_devueltos (en parte) |
 | C54 | 3 | cobertura_de_fotos, cerradas |
@@ -33,6 +38,7 @@ proceso/puerta.py); las veces que Pablo las dijo suman 161 de 431. Se pasan toda
 | C63 | 2 | cuerpos_sueltos |
 | C67 | 2 | apoyo |
 | C69 | 2 | margen_por_defecto |
+| C77 | 1 | la cadena elige formas generales; nunca un barrido entre secciones distintas |
 | C82 | 1 | proceso/camara.py y proceso/bordes.py recuperados |
 
 ## Resumen

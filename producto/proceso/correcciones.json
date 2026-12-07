@@ -114,7 +114,7 @@
   "comprobable": true,
   "como_comprobar": "Con las piezas de tres_vistas construidas: (1) volumen de la intersección de cada par de piezas que no estén declaradas una dentro de otra ≤ 1 % del volumen de la menor; (2) piezas que el tablero declara juntas (regla apoya_sobre, «juntas» de zonas.json): separación 0 ± 0,05 m; (3) la línea común en planta se dibuja en cada foto con cámara y se compara con la junta marcada (bordes.comparar_trazo): sin diferencias de recto o curvo y desvío medio ≤ 4 px; (4) rendijas entre piezas de menos de 0,20 m que ninguna fuente pide → aviso.",
   "solo_de_un_edificio": false,
-  "comprobacion_hecha": null
+  "comprobacion_hecha": "piezas_que_se_cruzan"
  },
  {
   "id": "C10",
@@ -179,7 +179,7 @@
   "comprobable": true,
   "como_comprobar": "Cada encargo o pregunta para Pablo (encargos.json, preguntas.json) tiene que llevar: imagen con marcas, al menos 2 opciones y, por opción, la consecuencia (qué pieza o medida cambia y cuánto). Se rechaza si falta algo, si el texto lleva nombres internos (identificadores con guion bajo, rutas de archivo, códigos de foto sin explicar) o si pasa de 3 frases. Las peticiones de fotos llevan la parte marcada en el plano y desde dónde haría falta mirarla.",
   "solo_de_un_edificio": false,
-  "comprobacion_hecha": null
+  "comprobacion_hecha": "textos_para_pablo (y lo que se enseña ya dice los planos por su nombre)"
  },
  {
   "id": "C15",
@@ -270,7 +270,7 @@
   "comprobable": true,
   "como_comprobar": "Un revisor de textos para informes, preguntas, pantalla y nombres de archivos entregados: falla si encuentra identificadores de código o rutas (salvo que se pidan), palabras de una lista de jerga (inglés técnico, siglas sin explicar), frases de más de 25 palabras, números sin unidad o instrucciones con más de una acción por línea. Los archivos entregados se nombran con palabras («Salut completo 1-300»), sin códigos internos.",
   "solo_de_un_edificio": false,
-  "comprobacion_hecha": null
+  "comprobacion_hecha": "textos_para_pablo"
  },
  {
   "id": "C22",
@@ -504,7 +504,7 @@
   "comprobable": true,
   "como_comprobar": "Ya existe: cadena.fuentes_para_vista ordena las fuentes y la cadena elige una y otra «para comprobar». Falta la comprobación: la medida de cada variable que usa el volumen viene de la primera fuente disponible de esa lista, o esa primera fuente también se ha leído; si hay un plano acotado de esa vista y la medida sale de una foto, aviso; si hay dos o más fuentes, la elegida y la de comprobar son distintas.",
   "solo_de_un_edificio": false,
-  "comprobacion_hecha": null
+  "comprobacion_hecha": "fuente_elegida"
  },
  {
   "id": "C40",
@@ -998,7 +998,7 @@
   "comprobable": true,
   "como_comprobar": "Para cada pieza curva: ajustar las formas de una biblioteca a sus trazos en las tres vistas (error medio en metros) y guardar el resultado; si la pieza está hecha a mano (trazos «construido» o barrido libre) y una forma de la biblioteca da menos error, aviso. Hoy cadena.modo_de_volumen todavía decide con la forma «concha»: la prueba de generalidad podría vigilar también nombres de formas de un solo edificio.",
   "solo_de_un_edificio": false,
-  "comprobacion_hecha": null
+  "comprobacion_hecha": "la cadena elige formas generales; nunca un barrido entre secciones distintas"
  },
  {
   "id": "C78",

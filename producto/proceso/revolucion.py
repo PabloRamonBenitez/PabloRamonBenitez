@@ -134,9 +134,6 @@ def camara_posible(q, tam, z0=0.0, limites=LIMITES):
     return "cámara imposible: " + "; ".join(no) if no else None
 
 
-_SUELTAS = ("cerca", "puntos")          # marcas que pueden estar en cualquier punto del arco visible
-
-
 def _marcas_de(a):
     """Las marcas de un anillo, por tipo: tangentes {"izq", "der"}, fijas {"lejos"} y sueltas (lista de puntos del arco: "cerca" y "puntos")."""
     m = a["marcas"]; tg = {k: np.asarray(m[k], float) for k in ("izq", "der") if m.get(k) is not None}

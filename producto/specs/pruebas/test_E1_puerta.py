@@ -143,14 +143,16 @@ def test_E1_6_la_puerta_deja_su_resultado_con_la_huella(tmp_path):
 
 
 # ---------- E1.7: la puerta solo depende de las comprobaciones del volumen ----------
-LEGADO = ["proceso.tablero", "proceso.buscaminas", "proceso.jugadas", "proceso.al_tablero", "proceso.proyecto", "proceso.que_le_queda",
+# El legado (el bucle del tablero, lo congelado) y lo que es de otras etapas del camino (el agente, curador/): nada de eso es de la puerta.
+NO_SON_DE_LA_PUERTA = ["proceso.tablero", "proceso.buscaminas", "proceso.jugadas", "proceso.al_tablero", "proceso.proyecto", "proceso.que_le_queda",
           "proceso.forma", "proceso.levantar_forma", "proceso.fotogrametria", "proceso.situar", "proceso.sombras", "proceso.seleccion",
           "proceso.fuentes", "proceso.alzado", "proceso.leer_cajas", "proceso.entre_fotos", "proceso.planos_tablero", "proceso.modelo3d",
           "representador", "expediente", "curador"]
 
 
 def test_E1_7_la_puerta_no_carga_el_legado(tmp_path):
-    """Escenario: se pasa la puerta a un caso con su tablero antiguo al lado. Se espera: no se carga ningún módulo del legado."""
+    """Escenario: se pasa la puerta a un caso con su tablero antiguo al lado. Se espera: no se carga ningún módulo del legado ni de
+    otras etapas (el agente es la etapa «buscar», no es legado, pero tampoco es de la puerta)."""
     d, _ = _caja_de_frente()
     carpeta = caso_temporal(tmp_path / "caso", d, tablero=dict(medidas=[dict(pieza="caja", variable="H", fuente=None, metodo="a_ojo")]))
     codigo = ("import json, sys; sys.path.insert(0, %r); from proceso import puerta; puerta.pasar(%r); "
@@ -158,8 +160,8 @@ def test_E1_7_la_puerta_no_carga_el_legado(tmp_path):
     r = subprocess.run([sys.executable, "-c", codigo], capture_output=True, text=True, cwd=PRODUCTO, timeout=600)
     assert r.returncode == 0, r.stderr[-2000:]
     cargados = json.loads(r.stdout.strip().splitlines()[-1])
-    malos = sorted({m for m in cargados for x in LEGADO if m == x or m.startswith(x + ".")})
-    assert not malos, f"la puerta carga módulos del legado: {', '.join(malos)}"
+    malos = sorted({m for m in cargados for x in NO_SON_DE_LA_PUERTA if m == x or m.startswith(x + ".")})
+    assert not malos, f"la puerta carga módulos que no son suyos: {', '.join(malos)}"
 
 
 def test_E1_7_lo_del_proceso_va_aparte_y_no_bloquea(tmp_path):

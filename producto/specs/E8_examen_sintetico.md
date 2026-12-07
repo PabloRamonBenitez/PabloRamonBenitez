@@ -35,7 +35,7 @@ Este es el examen del método sin lector: un edificio inventado con su verdad ex
 
 ## Qué tiene que pasar
 
-1. `proceso/lector.py`, `de_marcas(marcas)` → el documento de tres vistas. Desde ahí, solo con proceso/:
+1. `proceso/medir.py`, `de_marcas(marcas)` → el documento de tres vistas. Es la etapa «medir» del camino (A1). Desde ahí, solo con proceso/:
    - solape con la verdad de al menos el 90 %;
    - el alto de cada pieza a ±2 %;
    - la puerta en verde.

@@ -17,6 +17,16 @@ LUGAR = dict(lat=50.4300, lon=30.5400)
 ENTRADAS_DE_PERSONAS = {"encargo.json", "google_earth.json", "marcas.json"}
 
 
+def a_grados(x, y):
+    """Metros al este (x) y al norte (y) del edificio → latitud y longitud."""
+    import math
+    return (round(LUGAR["lat"] + y / 111320.0, 7), round(LUGAR["lon"] + x / (111320.0 * math.cos(math.radians(LUGAR["lat"]))), 7))
+
+
+GPS = {k: a_grados(*E8.camaras()[k].C[:2]) for k in ("F1", "F2")}
+RUMBOS = {"F1": 270.0, "F2": 315.0}                       # desde el edificio hacia la cámara (grados desde el este hacia el norte)
+
+
 def piezas_de_verdad():
     P = {k: ("cilindro", c, r, z0, z1) for k, (c, r, z0, z1) in E8.REDONDAS.items()}
     (x0, x1), (y0, y1), (z0, z1) = E8.CUERPO_BAJO["x"], E8.CUERPO_BAJO["y"], E8.CUERPO_BAJO["z"]
@@ -33,6 +43,8 @@ def preparar(carpeta, con_marcas=True):
     titulos = {"F1": "desde el sur", "F2": "desde el sureste", "F3": "vista aérea desde el suroeste"}
     resultados = [dict(id=k, url=f"https://ejemplo.invalid/{k.lower()}.png", titulo=f"{NOMBRE}, {t}", texto=f"Foto de {NOMBRE} {t}.",
                        archivo=f"imagenes/{k}.png", **LUGAR) for k, t in titulos.items()]
+    for r in resultados:                                   # F1 y F2 traen la posición de la cámara (GPS); F3 no
+        if r["id"] in GPS: r.update(cam_lat=GPS[r["id"]][0], cam_lon=GPS[r["id"]][1])
     resultados.append(dict(id="SAT", url="https://ejemplo.invalid/sat.png", titulo=f"Vista de satélite de {NOMBRE}", tipo="satelite",
                            archivo="imagenes/SAT.png", **LUGAR))
     resultados.append(dict(id="OTRO", url="https://ejemplo.invalid/otro.png", titulo="Otra torre, en otra ciudad", texto="Un edificio que no es este.",

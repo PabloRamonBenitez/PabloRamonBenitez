@@ -11,8 +11,8 @@ from escena import caso_temporal, solape
 
 
 def _construir(marcas, carpeta):
-    from proceso import lector, tres_vistas as tv
-    doc = lector.de_marcas(marcas)
+    from proceso import medir, tres_vistas as tv
+    doc = medir.de_marcas(marcas)                       # la etapa «medir» del camino (specs/A1)
     caso_temporal(carpeta, doc, google_earth=dict(medidas=marcas["google"]))
     return doc, tv.construir(doc)
 

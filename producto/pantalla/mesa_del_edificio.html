@@ -332,7 +332,7 @@ class Visor {
     S.activo = this.tipo; this.tactil = e.pointerType !== "mouse"; if (this.tipo !== "planta") { ponerDestino(this.tipo); quitarRecto(); } if (!this.img) return;
     this.cv.setPointerCapture(e.pointerId); const [X, Y] = this.xy(e); this.ptrs.set(e.pointerId, { X, Y, X0: X, Y0: Y, mov: false });
     if (this.ptrs.size === 2) { this.trazo = null; if (this.arr) { if (this.arr.movido) { S.hist.push(this.arr.foto); cambio(); } this.arr = null; } const [a, b] = [...this.ptrs.values()]; this.pinch = { d: Math.hypot(a.X - b.X, a.Y - b.Y), cx: (a.X + b.X) / 2, cy: (a.Y + b.Y) / 2 }; }
-    else if (S.tool[this.tipo] === "trazo" && e.button === 0) this.trazo = [this.aI(X, Y)];
+    else if ((S.tool[this.tipo] === "trazo" || (S.tool[this.tipo] === "perfil" && !this.tmp.length)) && e.button === 0) this.trazo = [this.aI(X, Y)];
     else if (S.tool[this.tipo] === "mover" && e.button === 0) { const q = puntoEditable(this, X, Y); if (q) this.arr = { q, foto: JSON.stringify(E), movido: false }; }
   }
   move(e) {
@@ -351,7 +351,9 @@ class Visor {
   up(e) {
     const p = this.ptrs.get(e.pointerId); this.ptrs.delete(e.pointerId); if (!this.ptrs.size) this.pinch = null;
     if (this.arr) { const a = this.arr; this.arr = null; if (a.movido) { S.hist.push(a.foto); if (S.hist.length > 60) S.hist.shift(); cambio(); return; } }
-    if (this.trazo) { const t = this.trazo; this.trazo = null; if (t.length > 2) guardarDibujo(this, "trazo", t); else this.pintar(); return; }
+    if (this.trazo) { const t = this.trazo; this.trazo = null;
+      if (S.tool[this.tipo] === "perfil") { const largo = Math.max(...t.map(q => dist(this.aP(q), this.aP(t[0])))); if (t.length > 3 && largo > (this.tactil ? 18 : 10)) { perfilAMano(this, t); return; } if (p) p.mov = false; }
+      else { if (t.length > 2) guardarDibujo(this, "trazo", t); else this.pintar(); return; } }
     if (p && !p.mov && !this.pinch && this.ptrs.size === 0) { const [X, Y] = this.xy(e); toque(this, this.aI(X, Y)); }
   }
   actualizarAcciones() { const t = S.tool[this.tipo], n = this.tmp.length; this.acc.hidden = n === 0;
@@ -368,7 +370,7 @@ class Visor {
     if (this.tmp.length) { const hv = this.hover ? ajustar(this, this.hover) : null;
       if (t === "circulo" && hv) { const C = this.aP(this.tmp[0]), R = dist(this.aP(hv), C); g.save(); g.setLineDash([6, 5]); g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.arc(C.x, C.y, R, 0, 7); g.stroke(); g.restore(); punto(g, C, col); }
       else { const pts = this.tmp.concat(hv ? [hv] : []); linea(g, pts.map(q => this.aP(q)), col, 2, t === "linea" ? [] : [6, 5]); this.tmp.forEach(q => punto(g, this.aP(q), col)); } }
-    if (this.trazo) linea(g, this.trazo.map(q => this.aP(q)), S.color, 2.5);
+    if (this.trazo) linea(g, this.trazo.map(q => this.aP(q)), colorTool(S.tool[this.tipo]), 2.5);
   }
 }
 const colorTool = t => t === "escala" || t === "ref" ? "#ffb000" : t === "medir" ? "#3ad1ff" : t === "linea" || t === "trazo" ? S.color : t === "altura" || t === "perfil" ? (pieza(S.sel) || {}).color || "#fff" : "#ffffff";
@@ -415,7 +417,7 @@ function dibujarAlzado(V, g, a) {
 
 /* ----------------------------------------------------------- herramientas */
 const PISTAS = { planta: { mover: "", escala: "Dos puntos y sus metros", medir: "Dos puntos", pieza: "Toca las esquinas; cierra en la primera", circulo: "Toca el centro y el borde", linea: "Toca los puntos y pulsa Acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
-  alzado: { mover: "", ref: "Dos puntos: una medida de la planta", altura: "Elige pieza; toca la base y arriba", perfil: "Elige pieza; toca su contorno de arriba y pulsa Acabar", medir: "Dos puntos", linea: "Toca los puntos y pulsa Acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
+  alzado: { mover: "", ref: "Dos puntos: una medida de la planta", altura: "Elige pieza; toca la base y arriba", perfil: "Elige pieza; toca su contorno de arriba y pulsa Acabar, o dibújalo a mano", medir: "Dos puntos", linea: "Toca los puntos y pulsa Acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
   persp: { mover: "", linea: "Toca los puntos y pulsa Acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" } };
 const VIS = () => ({ planta: VP, alzado: VA, persp: VPe });
 function herramienta(visor, t) {
@@ -433,6 +435,14 @@ function acabar(V) { const t = S.tool[V.tipo]; if (t === "linea") terminarLinea(
 function terminarPerfil(V) { const a = vistaDe("alzado"), p = pieza(S.sel); if (V.tmp.length < 2 || !a || !p) { V.tmp = []; V.pintar(); return; }
   antes(); a.perfiles = (a.perfiles || []).filter(f => f.pieza !== p.id);
   a.perfiles.push({ id: uid(), pieza: p.id, pts: V.tmp.map(q => ({ x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10 })) }); V.tmp = []; cambio(); }
+/* un perfil a mano alzada: el trazo se simplifica (Douglas–Peucker, en píxeles de la pantalla) y queda como un perfil de pocos puntos, que luego se arrastran */
+function simplificar(P, eps) { if (P.length < 3) return P.slice(); const a = P[0], b = P[P.length - 1], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy); let m = 0, k = 0;
+  for (let i = 1; i < P.length - 1; i++) { const d = L > 1e-9 ? Math.abs((P[i].x - a.x) * dy - (P[i].y - a.y) * dx) / L : Math.hypot(P[i].x - a.x, P[i].y - a.y); if (d > m) { m = d; k = i; } }
+  if (m <= eps) return [a, b]; return simplificar(P.slice(0, k + 1), eps).slice(0, -1).concat(simplificar(P.slice(k), eps)); }
+function perfilAMano(V, trazo) { const a = vistaDe("alzado"); if (!pieza(S.sel)) { pista("alzado", E.planta.piezas.length ? "Elige primero una pieza" : "Dibuja antes una pieza en planta"); V.pintar(); return; }
+  if (!a || !a.ref || !a.ref.plan) { pista("alzado", "Pon antes la referencia: un lado de la planta"); V.pintar(); return; }
+  let eps = (V.tactil ? 4 : 3) / V.v.s, P = simplificar(trazo, eps); while (P.length > 40) { eps *= 1.5; P = simplificar(trazo, eps); }
+  V.tmp = P; terminarPerfil(V); }
 function cancelarDibujo(V) { V.tmp = []; V.trazo = null; V.pintar(); }
 function terminarLinea(V) { if (V.tmp.length >= 2) guardarDibujo(V, "linea", V.tmp); else { V.tmp = []; V.pintar(); } }
 function toque(V, p) {

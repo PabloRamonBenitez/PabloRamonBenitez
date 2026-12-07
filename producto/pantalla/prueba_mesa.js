@@ -313,6 +313,26 @@ const MOCK = `
   await pc.click('.herr[data-visor=planta] button[data-t=linea]'); ok(!(await pc.locator('#ficha').isVisible()), 'con Línea o Trazo la ficha se esconde y deja sitio a los colores');
   await pc.click('.herr[data-visor=planta] button[data-t=mover]'); ok(await pc.locator('#ficha').isVisible(), 'con Mover vuelve la ficha de la pieza elegida');
 
+  // ---- perfil a mano alzada: un arco dibujado con el ratón se queda en pocos puntos y la pieza toma su forma
+  const pf = await pagina({ width: 1440, height: 900 });
+  const Pf = await pf.locator('#lPlanta canvas').boundingBox(), Af = await pf.locator('#lAlzado canvas').boundingBox(), clicf = (R, fx, fy) => pf.mouse.click(R.x + R.width * fx, R.y + R.height * fy);
+  await pf.click('.herr[data-visor=planta] button[data-t=escala]'); await clicf(Pf, 0.30, 0.75); await clicf(Pf, 0.60, 0.75); await pf.waitForSelector('.flota input'); await pf.fill('.flota input', '57,1'); await pf.keyboard.press('Enter');
+  await pf.click('.herr[data-visor=planta] button[data-t=pieza]'); for (const [x, y] of [[0.40, 0.35], [0.55, 0.35], [0.55, 0.55], [0.40, 0.55], [0.40, 0.35]]) await clicf(Pf, x, y);
+  await pf.click('#tira .f >> nth=0'); await pf.waitForFunction(() => window.__mesa.VA.img);
+  await pf.click('.herr[data-visor=alzado] button[data-t=ref]'); await clicf(Af, 0.3, 0.9); await clicf(Af, 0.7, 0.9); await pf.waitForSelector('.flota .op'); await pf.locator('.flota .op', { hasText: 'P1 lado 1' }).click();
+  await pf.click('.herr[data-visor=alzado] button[data-t=perfil]');
+  const px0 = Af.x + Af.width * 0.3, py0 = Af.y + Af.height * 0.9; await pf.mouse.move(px0, py0); await pf.mouse.down(); await pf.mouse.move(px0 + 3, py0 + 1); await pf.mouse.up();
+  ok(await pf.evaluate(() => window.__mesa.VA.tmp.length) === 1, 'con Perfil, un toque con un temblor de 3 px sigue siendo un toque (un punto)'); await pf.keyboard.press('Escape');
+  const cxA = Af.x + Af.width * 0.5, ybA = Af.y + Af.height * 0.9, RA = Af.width * 0.2;
+  await pf.mouse.move(cxA - RA, ybA); await pf.mouse.down(); for (let i = 0; i <= 60; i++) { const th = Math.PI - Math.PI * i / 60; await pf.mouse.move(cxA + RA * Math.cos(th), ybA - RA * Math.sin(th)); } await pf.mouse.up(); await pf.waitForTimeout(300);
+  const fa = await pf.evaluate(() => { const E = window.__mesa.E, a = E.alzados[0], p = E.planta.piezas[0], e = E.planta.escala, k = e.m / Math.hypot(e.a.x - e.b.x, e.a.y - e.b.y), d = (u, v) => Math.hypot(u.x - v.x, u.y - v.y) * k;
+    return { n: a.perfiles.length, pts: a.perfiles[0] ? a.perfiles[0].pts.length : 0, W: d(p.pts[0], p.pts[1]), D: d(p.pts[1], p.pts[2]), id: p.id, h: p.h }; });
+  const vf = await pf.evaluate(fvol, fa.id), espf = fa.D * Math.PI * fa.W * fa.W / 8;
+  ok(fa.n === 1 && fa.pts >= 4 && fa.pts <= 40, 'un arco dibujado a mano alzada se queda en ' + fa.pts + ' puntos');
+  ok(vf && vf.perfil && Math.abs(vf.v - espf) / espf < 0.06, 'la pieza toma la forma del arco: ' + vf.v.toFixed(1) + ' m³, esperado ' + espf.toFixed(1) + ' (bóveda de medio círculo, ±6 %)');
+  ok(Math.abs(fa.h - fa.W / 2) / (fa.W / 2) < 0.03, 'y su altura es la del arco: ' + fa.h + ' m (esperado ' + (fa.W / 2).toFixed(1) + ')');
+  await pf.screenshot({ path: OUT + '/arco.png' });
+
   // ---- con el dedo (tableta): tocar, dibujar, acabar/cancelar, ángulo recto suelto; y al final arrastrar fotos y deslizar la tira
   const tab = await pagina({ width: 810, height: 1080 }, { hasTouch: true });
   const cdp = await tab.context().newCDPSession(tab);

@@ -2,10 +2,17 @@
 
 Fuentes (ninguna imagen se copia al repositorio: aquí solo van nombres de archivo y coordenadas en píxeles):
   - satélite salut_z19.png (1792 × 1792) con su escala, 0,19016 m por píxel (salut_z19.json);
-  - fotos F70 (postal en color, de frente y de lejos: el alzado), F02 (otra foto de frente, para comprobar), F01 y F23 (desde
-    arriba: radios del fuste y del tambor de abajo, y fondo del cuerpo bajo);
+  - F70 (postal en color, 918 × 1214, de frente y de lejos): el alzado del que sale el volumen;
+  - F02 (foto en blanco y negro, 1794 × 1170, casi desde el mismo sitio): segunda lectura de los mismos bordes, para comprobar;
+  - F01 y F23 (desde arriba): grueso del fuste frente al tambor de abajo;
   - una medida de Google Earth de Pablo: la visera mide 24,35 m de diámetro.
 La escala sale de esa medida y del satélite; nunca de personas ni de tamaños supuestos.
+
+Cómo se lee F70. La cámara no está inclinada (sus verticales son paralelas: el punto de fuga está a 135 000 px). Los anillos de los pisos
+de balcones son elipses: cuanto más altos, más curvos, porque se ven desde abajo. La curvatura de cinco anillos crece en línea recta con la
+altura en la foto, b/a = (Y_HORIZONTE − y) / FOCAL, y de ahí salen la línea del horizonte y la focal (F02 da lo mismo: su focal, pasada a la
+escala de F70, sale 3 261 frente a 3 247). Con la visera (24,35 m) sale la distancia de la cámara. Cada borde se mide donde el cuerpo toca
+el cielo (sus dos extremos, que están casi en el plano de su eje) o donde corta el eje, y se pasa a metros con la distancia de su plano.
 
 Uso (desde producto/): python casos/salut/trazar_tres_vistas.py"""
 import json, math, os, sys
@@ -22,218 +29,352 @@ circulo = lambda c, r, n=96: [(c[0] + r * math.cos(a), c[1] + r * math.sin(a)) f
 # 1. Las dos medidas que dan la escala
 # =====================================================================================================================
 VISERA = 24.35                       # diámetro de la visera, Google Earth (Pablo)
+R_VIS = VISERA / 2
 M_PX = 0.19015645267558934           # metros por píxel del satélite (salut_z19.json)
 
 # =====================================================================================================================
-# 2. Satélite: lo que se ve desde arriba
-# =====================================================================================================================
-# Circunferencias ajustadas a los bordes de la imagen (saltos de brillo en rayos desde el centro):
-SAT_VISERA_C, SAT_VISERA_R = (743.4, 1154.5), 65.9      # borde de la visera (sale 25,06 m: algo más que los 24,35 de Google)
-SAT_TAMBOR_C, SAT_TAMBOR_R = (764.3, 1143.5), 25.3      # cubierta del tambor de arriba (sale 9,62 m de diámetro)
-# La foto de satélite no está tomada desde la vertical: lo alto sale corrido hacia el sureste. Se ve la fachada noroeste de la
-# torre, con las franjas de los pisos de balcones una al lado de otra: están a 8,5 px entre sí, más separadas hacia N38°O.
-# Cada piso mide 2,66 m (alzado F70, más abajo): lo alto se corre 8,5 / 2,66 = 3,2 px por metro de altura, hacia S38°E.
-CORRE = 3.2 * np.array([math.sin(math.radians(38)), math.cos(math.radians(38))])     # px por metro de altura (x a la derecha, y abajo)
-
-# =====================================================================================================================
-# 3. F70: el alzado (postal en color, 918 × 1214 px). La cámara no está inclinada (sus verticales son paralelas: el punto de fuga
-#    está a 135 000 px), así que un alzado sale de ella por proporción en cada plano vertical, sin enderezar nada.
+# 2. F70: la cámara
 # =====================================================================================================================
 F70 = dict(archivo="F70.webp", tamano=[918, 1214])
-X_EJE, Y_SUELO = 446.6, 1112.0       # eje de la torre (centro de las elipses de los anillos de balcones y del tambor de ojos) y pie
-                                     # del fuste entre las dos alas del cuerpo bajo
-# Los anillos de balcones son elipses: cuanto más altos, más curvos (se ven desde abajo). Ajustando cinco anillos, la curvatura
-# (b/a) crece en línea recta con la altura en la foto: b/a = (Y_HORIZONTE − y) / FOCAL. De ahí la altura de los ojos y la focal.
-Y_HORIZONTE, FOCAL = 1099.0, 3247.0
-X_PRINCIPAL = 459.0                  # centro de la imagen (SUPUESTO: la postal no está recortada de lado)
-# Visera vista de lado a lado (sus dos extremos, que están en el plano de su centro):
-VIS_IZQ, VIS_DER = 89.5, 682.0
-VIS_ARR, VIS_ABA = 153.5, 189.0      # canto de arriba y de abajo en los extremos (media de los dos lados)
-VIS_CENTRO = (VIS_IZQ + VIS_DER) / 2
-s_vis = VISERA / (VIS_DER - VIS_IZQ)                      # m/px en el plano de la visera
-
-# La visera está descentrada respecto del eje de la torre, y eso cambia el plano de la escala:
-#   - en F70 (y en F09, F02, F01, F73) el centro de la visera se ve corrido a un lado respecto del tambor de ojos, distinto en cada foto;
-#   - en el satélite, el centro de la cubierta del tambor de arriba (que va en el eje: en F70, F09 y F01 cae sobre el eje) y el de la
-#     visera están a 6,6 m de altura uno de otro; quitando lo que el satélite corre esa altura, la visera queda descentrada:
-DH_TAMBOR_VISERA = 6.57              # de la cara de arriba de la visera a la de arriba del tambor (F70, más abajo)
-e_px = np.subtract(SAT_VISERA_C, SAT_TAMBOR_C) + CORRE * DH_TAMBOR_VISERA
-e_m = e_px * M_PX                                         # (este, sur) en metros: hacia dónde está corrida la visera
-# En F70 el centro de la visera cae X_VIS metros a la izquierda del eje; eso fija hacia dónde mira la foto:
-X_CAMARA_PROV = (X_PRINCIPAL - X_EJE) * s_vis
-x_lat = X_CAMARA_PROV + (VIS_CENTRO - X_PRINCIPAL) * s_vis               # corrimiento lateral visto en F70 (m)
-R_e = math.hypot(*e_m); fi = math.atan2(-e_m[0], e_m[1])                  # e·(cos A, sin A) = R_e·sin(A − fi)
-A70 = fi + math.asin(x_lat / R_e)                                         # rumbo hacia el que mira F70 (desde el norte, horario)
-DER = np.array([math.cos(A70), math.sin(A70)])           # derecha de F70 en el satélite (x a la derecha, y abajo): eje X
-DENTRO = np.array([math.sin(A70), -math.cos(A70)])       # hacia dentro (lejos de la cámara de F70): eje Y
-Y_VIS = float(e_m @ DENTRO); X_VIS = float(e_m @ DER)     # centro de la visera en los ejes del edificio
-# La visera está |Y_VIS| m más cerca de la cámara que el eje: se ve más grande que lo que está en el plano del eje.
-#   escala en un plano a Y metros del eje (Y < 0: más cerca): s(Y) = (D + Y) / FOCAL, con D la distancia al eje.
-D_EJE = s_vis * FOCAL - Y_VIS                             # la visera está a D + Y_VIS = s_vis·FOCAL
-s_eje = D_EJE / FOCAL
-Z_OJO = (Y_SUELO - Y_HORIZONTE) * s_eje                   # altura de la cámara sobre el pie de la torre
-X_CAMARA = (X_PRINCIPAL - X_EJE) * s_eje
-def z_eje(y): return (Y_SUELO - y) * s_eje                # altura de un punto de F70 que está en el plano del eje
-def x_eje(x): return (x - X_EJE) * s_eje
-
-# --- medidas de F70 en el plano del eje (extremos de cada cuerpo: los puntos donde su contorno toca el cielo) ---
-Y_TAMBOR_ARR, Y_CUPULA = 33.0, 6.0                        # canto de arriba del tambor de arriba (en sus extremos) y lo más alto de la cúpula
-X_TAMBOR = (326.7, 563.3)                                 # tambor de arriba, de lado a lado
-X_OJOS, Y_OJOS_ARR = (131.5, 762.0), 273.0                # tambor de ojos de buey: de lado a lado; su canto de arriba en el extremo derecho (a la
-                                                          # izquierda lo tapa la visera)
-Y_BALC_ARR, Y_BALC_ABA = 384.0, 690.0                     # pisos de balcones: canto de arriba del último y de abajo del primero
-X_BALC_DER = 798.6                                        # borde de los forjados (entre aleta y aleta, lado derecho)
-X_ALETAS = (72.0, 825.0)                                  # punta de las aletas (las placas que separan balcones), a cada lado
-X_BLOQUES_IZQ, Y_BLOQUES_ABA = 113.0, 760.0               # planta de pavés de vidrio, debajo de los balcones: borde izquierdo y canto de abajo
-X_TINF_IZQ, Y_TINF_ABA = 241.4, 855.0                     # tambor de abajo: borde izquierdo (el derecho se confunde con una sombra) y canto de abajo
-
-R_TAMBOR = (X_TAMBOR[1] - X_TAMBOR[0]) / 2 * s_eje
-R_OJOS = (X_OJOS[1] - X_OJOS[0]) / 2 * s_eje
-R_BALC = (X_BALC_DER - X_EJE) * s_eje
-R_ALETA = ((X_ALETAS[1] - X_EJE) + (X_EJE - X_ALETAS[0])) / 2 * s_eje
-R_BLOQUES = (X_EJE - X_BLOQUES_IZQ) * s_eje
-R_TINF = (X_EJE - X_TINF_IZQ) * s_eje
-# El fuste no se ve entero en ninguna foto de frente (lo tapan las alas). Desde arriba (F01 y F23) mide 0,436 y 0,38 veces el ancho
-# del tambor de abajo: se toma la media.
-R_FUSTE = 0.41 * R_TINF
-# Alturas (m), todas desde el pie del fuste:
-Z_TINF = z_eje(Y_TINF_ABA); Z_BLOQUES = z_eje(Y_BLOQUES_ABA); Z_BALC = z_eje(Y_BALC_ABA); Z_BALC_ARR = z_eje(Y_BALC_ARR)
-Z_OJOS = z_eje(Y_OJOS_ARR); Z_TAMBOR = z_eje(Y_TAMBOR_ARR); Z_CUPULA = z_eje(Y_CUPULA)
-def z_vis(y): return Z_OJO + (Y_HORIZONTE - y) * s_vis    # altura de un punto que está en el plano de la visera
-Z_VIS_ABA, Z_VIS_ARR = z_vis(VIS_ABA), z_vis(VIS_ARR)
-# Banda de vidrio (el restaurante, entre el tambor de ojos y la visera): va con la visera (en F01 su centro se corre igual que el de
-# la visera). En F70 su extremo derecho está en x = 647,5 (en el plano de la visera):
-R_VIDRIO = (647.5 - VIS_CENTRO) * s_vis
-# Aletas: 16 alrededor (en F70, en la parte de delante, una cada 21-22°), una de ellas 5,6° a la derecha del frente; 0,4 m de grueso.
-N_ALETAS, FASE_ALETAS, GRUESO_ALETA = 16, 5.6, 0.4
+FOCAL, Y_HORIZONTE = 3247.0, 1099.5  # de la curvatura de los anillos de balcones (cinco anillos, 1,3 px de error medio; en F02, 0,4 px)
+X_PRINCIPAL = 459.0                  # SUPUESTO: centro de la imagen (la postal no está recortada de lado)
+X_EJE = 446.6                        # eje de la torre: centro de las elipses de los anillos (y del tambor alto y del de ojos)
+# Píxeles medidos en F70 (extremo izquierdo y derecho de cada cuerpo, y fila del canto donde toca el cielo):
+VIS_X = (86.5, 682.0)                # visera: sus dos puntas (silueta contra el cielo, filas 148-190)
+VIS_YE = 156.8                       # visera: fila de las puntas del canto de arriba (elipse ajustada a 74 puntos del canto, con centro y ancho fijos)
+VIS_CANTO_PX = 48.0                  # visera: alto del canto en el eje (filas 75-77 a 123-124, en x = 300 y 380-460)
+TAMBOR_X, TAMBOR_YE = (324.5, 563.0), 34.4     # tambor de arriba: extremos (filas 36-48) y canto de arriba (elipse, 8 puntos)
+OJOS_X, OJOS_YE = (129.0, 761.5), 269.8        # tambor de ojos de buey: extremos (filas 246-282) y canto de arriba (elipse, 14 puntos)
+VIDRIO_X = (216.0, 628.0)            # banda de vidrio del restaurante: primer y último cristal claro bajo la visera (imagen realzada)
+ALETAS_X = (74.0, 820.0)             # pisos de balcones: punta de las aletas a cada lado (silueta, filas 379-610)
+BALC_X_DER = 798.6                   # pisos de balcones: frente de los forjados entre aletas (lado derecho)
+BALC_YE = 376.0                      # pisos de balcones: arriba (esquina de la silueta a la derecha: 791→812 entre las filas 370 y 379)
+PAVES_YE = 757.0                     # planta de pavés: abajo (final de las aletas, en los dos lados)
+TINF_X = (241.4, 686.0)              # tambor de abajo: borde izquierdo (contra el ladrillo) y derecho (contra la sombra)
+TINF_Y_EJE = 846.0                   # tambor de abajo: canto de abajo donde corta el eje (su punto más cercano a la cámara)
+FUSTE_X_IZQ = 343.6                  # fuste: borde izquierdo, visible por encima del ala izquierda (filas 860-1000)
+Y_SUELO_FRENTE = 1115.0              # pie de la fachada del ala izquierda (columna de ladrillo y acera)
+Y_FRENTE = -5.0                      # SUPUESTO: plano de las fachadas del cuerpo bajo, 5 m por delante del eje
 
 # =====================================================================================================================
-# 4. El sitio: el pie del eje en el satélite y los ejes del edificio
+# 3. Satélite: lo que se ve desde arriba
+# =====================================================================================================================
+SAT_VISERA_C, SAT_VISERA_R = (743.4, 1154.5), 65.9      # borde de la visera (circunferencia ajustada: 25,06 m, algo más que los 24,35 de Google)
+SAT_TAMBOR_C, SAT_TAMBOR_R = (764.3, 1143.5), 25.3      # cubierta del tambor de arriba (9,62 m de diámetro)
+# La foto de satélite no está tomada desde la vertical: lo alto sale corrido hacia el sureste (se ve la fachada noroeste de la torre y la de
+# los rascacielos del norte). Las franjas de los pisos de balcones están a 8,5 px una de otra, más separadas hacia N38°O; cada piso mide
+# 2,63 m (F70): lo alto se corre 8,5 / 2,63 = 3,2 px por metro de altura, hacia S38°E.
+CORRE = 3.2 * np.array([math.sin(math.radians(38)), math.cos(math.radians(38))])     # px por metro de altura (x a la derecha, y abajo)
+# El bloque largo, visto desde arriba: su cubierta entre el borde noroeste y el sureste (perfiles de brillo cada 60 px a lo largo de él)
+BLOQUE_DIR, BLOQUE_N, BLOQUE_O = np.array([0.840, -0.542]), np.array([0.542, 0.840]), np.array([735.0, 1005.0])
+BLOQUE_TRAMOS = [(0, -41, 40), (345, -61, 9)]           # (a lo largo, borde noroeste, borde sureste) en px, al principio y al final
+
+# =====================================================================================================================
+# 4. Distancias, sitio de la visera y hacia dónde mira F70 (se resuelven juntos: se repite hasta que no cambian)
+# =====================================================================================================================
+a_vis = (VIS_X[1] - VIS_X[0]) / 2
+D_VIS = math.hypot(FOCAL * R_VIS / a_vis, R_VIS)          # distancia de la cámara al centro de la visera (sus puntas son tangentes)
+Z_TAMBOR = Z_VIS = 0.0; Y_VIS = -5.0
+for _ in range(6):
+    D_EJE = D_VIS - Y_VIS                                 # la visera está |Y_VIS| m más cerca de la cámara que el eje
+    X_CAMARA = (X_PRINCIPAL - X_EJE) * D_EJE / FOCAL
+    Z_OJO = (Y_SUELO_FRENTE - Y_HORIZONTE) * (D_EJE + Y_FRENTE) / FOCAL
+    def k_ext(R, Y=0.0):
+        d = D_EJE + Y; return (d * d - R * R) / (FOCAL * d)    # metros por píxel, en vertical, en las puntas de un cuerpo redondo de radio R
+    def radio(a_px, Y=0.0):
+        d = D_EJE + Y; return a_px * d / math.hypot(FOCAL, a_px)
+    def z_canto(ye, R, Y=0.0): return Z_OJO + (Y_HORIZONTE - ye) * k_ext(R, Y)
+    Z_VIS = z_canto(VIS_YE, R_VIS, Y_VIS); Z_TAMBOR = z_canto(TAMBOR_YE, radio((TAMBOR_X[1] - TAMBOR_X[0]) / 2))
+    # satélite: lo que hay de la visera al tambor, quitando lo que corre la altura que los separa
+    e_px = np.subtract(SAT_VISERA_C, SAT_TAMBOR_C) + CORRE * (Z_TAMBOR - Z_VIS)
+    e_m = e_px * M_PX                                     # (este, sur) en metros
+    X_VIS = X_CAMARA + ((VIS_X[0] + VIS_X[1]) / 2 - X_PRINCIPAL) * D_VIS / FOCAL
+    R_e = math.hypot(*e_m); fi = math.atan2(-e_m[0], e_m[1])
+    A70 = fi + math.asin(max(-1.0, min(1.0, X_VIS / R_e)))
+    DER = np.array([math.cos(A70), math.sin(A70)])        # la derecha de F70 en el satélite (x a la derecha, y abajo): eje X
+    DENTRO = np.array([math.sin(A70), -math.cos(A70)])    # hacia dentro de F70: eje Y
+    Y_VIS = float(e_m @ DENTRO)
+s_eje = D_EJE / FOCAL
+x_px = lambda X, Y=0.0: X_PRINCIPAL + (X - X_CAMARA) * FOCAL / (D_EJE + Y)
+X_de = lambda x, Y=0.0: X_CAMARA + (x - X_PRINCIPAL) * (D_EJE + Y) / FOCAL
+Z_de = lambda y, Y=0.0: Z_OJO + (Y_HORIZONTE - y) * (D_EJE + Y) / FOCAL
+
+# =====================================================================================================================
+# 5. Medidas de cada cuerpo (m)
+# =====================================================================================================================
+R_TAMBOR = radio((TAMBOR_X[1] - TAMBOR_X[0]) / 2)
+R_OJOS = radio((OJOS_X[1] - OJOS_X[0]) / 2)
+R_ALETA = radio((ALETAS_X[1] - ALETAS_X[0]) / 2)
+R_BALC = radio(BALC_X_DER - X_EJE)
+R_TINF = radio((TINF_X[1] - TINF_X[0]) / 2)
+X_TINF = X_de((TINF_X[0] + TINF_X[1]) / 2)                # el tambor de abajo no está centrado en el eje: su centro cae a la derecha (F02 dice lo mismo)
+R_FUSTE_F70 = radio(X_EJE - FUSTE_X_IZQ)
+R_FUSTE_ARRIBA = 0.43 * R_TINF                            # F01: 92 / 212,5 px; F23: 67,5 / 157,5 px (fuste frente al tambor de abajo)
+R_FUSTE = (R_FUSTE_F70 + R_FUSTE_ARRIBA) / 2
+Z_VIS_ABA = Z_VIS - VIS_CANTO_PX * (D_VIS - R_VIS) / FOCAL
+Z_OJOS = z_canto(OJOS_YE, R_OJOS)
+Z_BALC = z_canto(BALC_YE, R_ALETA)
+Z_PAVES = z_canto(PAVES_YE, R_ALETA)
+Z_TINF_ABA = Z_OJO + (Y_HORIZONTE - TINF_Y_EJE) * (D_EJE - R_TINF) / FOCAL   # en el eje, el canto está a R_TINF por delante de él
+# Banda de vidrio: entre el tambor de ojos y la visera. Está corrida hacia la izquierda, menos que la visera (su centro, en x = 422).
+X_VIDRIO = X_de((VIDRIO_X[0] + VIDRIO_X[1]) / 2, -2.0)
+R_VIDRIO = radio((VIDRIO_X[1] - VIDRIO_X[0]) / 2, -2.0)
+Y_VIDRIO = Y_VIS * X_VIDRIO / X_VIS                       # SUPUESTO: corrida en la misma dirección que la visera, en proporción
+# Aletas: 20 alrededor, una cada 18°. En F70 las del frente están a −31,6°, −13,7°, 5,6°, 23°, 39° y 54° (separación media 17-18°; F02 da
+# 17,4°), y con una a 5,6° a la derecha del frente las de los extremos caen en x = 74 y 817, donde la foto tiene la punta de las aletas
+# (con 16 aletas el extremo derecho caía en 811). 0,4 m de grueso (8-10 px en el frente).
+N_ALETAS, FASE_ALETAS, GRUESO_ALETA = 20, 5.6, 0.4
+
+# =====================================================================================================================
+# 6. El sitio: el pie del eje en el satélite y los ejes del edificio
 # =====================================================================================================================
 PIE = np.asarray(SAT_TAMBOR_C) - CORRE * Z_TAMBOR         # la cubierta del tambor está a Z_TAMBOR: su pie, corrido hacia atrás
-escala_sat = dict(de=[100, 1700], a=[1100, 1700], metros=round(1000 * M_PX, 3), viene_de="escala del satélite: 0,19016 m por píxel (salut_z19.json)")
-def planta_en(Y0):
-    """La captura de arriba con los ejes del edificio y el origen en el eje de la torre, Y0 metros hacia dentro (Y0 < 0: hacia la cámara de F70)."""
-    o = PIE + Y0 / M_PX * DENTRO
-    return dict(tipo="planta", fuente="satélite salut_z19 (0,19016 m/px)", archivo="../../sat/salut_z19.png", tamano=[1792, 1792], escala=escala_sat,
-                eje=dict(de=r1([o])[0], a=r1([o + 100 * DER])[0], nota=f"X: la derecha de la foto F70, rumbo {math.degrees(A70) + 90:.1f}° (F70 mira a {math.degrees(A70):.1f}°)"),
-                ancla=dict(punto=r1([o])[0], vale=[0, 0]))
-planta = planta_en(0.0)
-planta["ancla"]["nota"] = (f"el pie del eje: el centro de la cubierta del tambor de arriba ({SAT_TAMBOR_C[0]}, {SAT_TAMBOR_C[1]}) corrido hacia atrás lo que "
-                           f"el satélite corre {Z_TAMBOR:.2f} m de altura")
-Y_FRENTE = -5.0                                           # plano de las fachadas del cuerpo bajo (SUPUESTO, ver notas) y casi el de la visera
-planta_frente = planta_en(Y_FRENTE)
-planta_frente["nota"] = "la misma captura, con el origen 5 m hacia la cámara de F70: hace de marco del plano de la visera y de las fachadas del cuerpo bajo"
-
+escala_sat = dict(de=[100, 1700], a=[1100, 1700], metros=round(1000 * M_PX, 3), viene_de="escala del satélite: 0,19016 m por píxel (salut_z19.json)", mecanismo="satelite")
+planta = dict(tipo="planta", fuente="satélite salut_z19 (0,19016 m/px)", archivo="../../sat/salut_z19.png", tamano=[1792, 1792], escala=escala_sat,
+              eje=dict(de=r1([PIE])[0], a=r1([PIE + 100 * DER])[0], nota=f"X: la derecha de F70, rumbo {math.degrees(A70) + 90:.1f}° (F70 mira a {math.degrees(A70):.1f}°)"),
+              ancla=dict(punto=r1([PIE])[0], vale=[0, 0], nota=f"el pie del eje: el centro de la cubierta del tambor de arriba ({SAT_TAMBOR_C[0]}, {SAT_TAMBOR_C[1]}) corrido hacia "
+                                                              f"atrás lo que el satélite corre {Z_TAMBOR:.2f} m de altura"))
+# F70 en el plano del eje: escala, eje y ancla; con "distancia" y "ojo" el volumen se dibuja encima en perspectiva
+Y_SUELO_EJE = Y_HORIZONTE + Z_OJO * FOCAL / D_EJE
 frontal = dict(tipo="frontal", fuente="F70 (postal en color, de frente y de lejos)", **F70,
-               escala=dict(de=[VIS_IZQ, 170], a=[VIS_DER, 170], metros=round(VISERA * D_EJE / (D_EJE + Y_VIS), 3),
-                           viene_de=f"los 24,35 m de la visera (Google Earth) llevados al plano del eje: la visera está {-Y_VIS:.2f} m más cerca de la cámara que el eje y la "
-                                    f"cámara a {D_EJE:.1f} m, así que se ve {D_EJE / (D_EJE + Y_VIS) * 100 - 100:.1f} % más grande", mecanismo="google_earth"),
-               eje=dict(de=[X_EJE, Y_SUELO], a=[X_EJE + 100, Y_SUELO]), ancla=dict(punto=[X_EJE, Y_SUELO], vale=[0, 0], nota="pie del fuste, en el eje"),
+               escala=dict(de=[VIS_X[0], 170], a=[VIS_X[1], 170], metros=round((VIS_X[1] - VIS_X[0]) * s_eje, 3),
+                           viene_de=f"los 24,35 m de la visera (Google Earth), de punta a punta, llevados al plano del eje: la visera está {-Y_VIS:.2f} m más cerca de la "
+                                    f"cámara que el eje y la cámara a {D_EJE:.1f} m del eje", mecanismo="google_earth"),
+               eje=dict(de=[X_EJE, round(Y_SUELO_EJE, 2)], a=[X_EJE + 100, round(Y_SUELO_EJE, 2)]),
+               ancla=dict(punto=[X_EJE, round(Y_SUELO_EJE, 2)], vale=[0, 0], nota="el eje de la torre al nivel del suelo"),
                distancia=round(D_EJE, 2), ojo=[round(X_CAMARA, 3), round(Z_OJO, 3)],
-               nota_distancia="de la curvatura de los anillos de balcones: la cámara está a esa distancia del eje, con los ojos a esa altura y sin inclinar")
-d_fr = D_EJE + Y_FRENTE
-x_frente = lambda x: X_CAMARA + (x - X_PRINCIPAL) * d_fr / FOCAL
-y_suelo_frente = Y_HORIZONTE + Z_OJO * FOCAL / d_fr
-frontal_frente = dict(tipo="frontal", fuente="F70, en el plano que está 5 m más cerca de la cámara que el eje (el de la visera y las fachadas del cuerpo bajo)", **F70,
-                      marco="planta_frente",
-                      escala=dict(de=[VIS_IZQ, 170], a=[VIS_DER, 170], metros=round(VISERA * d_fr / (D_EJE + Y_VIS), 3),
-                                  viene_de="los 24,35 m de la visera llevados a ese plano (está 0,14 m detrás de él)", mecanismo="google_earth"),
-                      eje=dict(de=[round(X_PRINCIPAL - X_CAMARA * FOCAL / d_fr, 2), round(y_suelo_frente, 2)], a=[round(X_PRINCIPAL - X_CAMARA * FOCAL / d_fr, 2) + 100, round(y_suelo_frente, 2)]),
-                      ancla=dict(punto=[round(X_PRINCIPAL - X_CAMARA * FOCAL / d_fr, 2), round(y_suelo_frente, 2)], vale=[0, 0], nota="el eje y el suelo, vistos en ese plano"),
-                      distancia=round(d_fr, 2), ojo=[round(X_CAMARA, 3), round(Z_OJO, 3)])
-V = dict(planta=planta, planta_frente=planta_frente, frontal=frontal, frontal_frente=frontal_frente)
+               nota_distancia="de la curvatura de los anillos de balcones y del ancho de la visera: la cámara está a esa distancia del eje, sin inclinar")
+# F02, para comprobar: casi el mismo sitio. Sus anillos dan su focal y su horizonte; su distancia, de los mismos anillos (R/D), en la escala de F70.
+F02_FOCAL, F02_YH, F02_EJE = 2552.0, 1039.2, 1068.0
+F02_D = D_EJE * (357.4 / FOCAL) / (283.4 / F02_FOCAL)     # radio de los anillos / distancia: 0,1101 en F70 y 0,1111 en F02
+F02_ZO = z_canto(444.3, 15.2) - (F02_YH - 521.2) * (F02_D ** 2 - 15.2 ** 2) / (F02_FOCAL * F02_D)   # altura de su cámara: el anillo de arriba, a la altura que da F70
+f02_s = F02_D / F02_FOCAL
+F02_Y_SUELO = F02_YH + F02_ZO / f02_s
+frontal_f02 = dict(tipo="frontal", fuente="F02 (blanco y negro, casi desde el mismo sitio que F70): solo para comprobar, no da forma a ninguna pieza",
+                   archivo="F02.webp", tamano=[1794, 1170],
+                   escala=dict(de=[F02_EJE - 200, 600], a=[F02_EJE + 200, 600], metros=round(400 * f02_s, 3), viene_de="sus anillos de balcones frente a los de F70", mecanismo="google_earth"),
+                   eje=dict(de=[F02_EJE, round(F02_Y_SUELO, 2)], a=[F02_EJE + 100, round(F02_Y_SUELO, 2)]), ancla=dict(punto=[F02_EJE, round(F02_Y_SUELO, 2)], vale=[0, 0]),
+                   distancia=round(F02_D, 2), ojo=[0.0, round(F02_ZO, 3)])
+V = dict(planta=planta, frontal=frontal, frontal_f02=frontal_f02, lateral=dict(tipo="lateral", en_metros=True))
 px = lambda vista, U: r1(tv.a_pixeles(V[vista], np.asarray(U, float), V[vista]["tipo"]))
-def rect(x0, x1, y_arr, y_aba): return r1([(x0, y_aba), (x1, y_aba), (x1, y_arr), (x0, y_arr)])
+def rect_m(x0, x1, z0, z1): return px("frontal", [(x0, z0), (x1, z0), (x1, z1), (x0, z1)])
+def puntos_f02(texto): return [[float(a), float(b)] for a, b in (p.split(":") for p in texto.split())]
 
 # =====================================================================================================================
-# 5. Trazos
+# 7. Medidas de F02, para las comprobaciones (sus píxeles; su escala, la de sus anillos)
 # =====================================================================================================================
-x_simetrico = lambda x: 2 * X_EJE - x
-y_eje = lambda z: Y_SUELO - z / s_eje                     # de una altura al píxel de F70 en el plano del eje
-yv = lambda z: Y_HORIZONTE - (z - Z_OJO) / s_vis          # ídem en el plano de la visera
+def f02_radio(a): return a * F02_D / math.hypot(F02_FOCAL, a)
+def f02_z(ye, R): return F02_ZO + (F02_YH - ye) * (F02_D ** 2 - R * R) / (F02_FOCAL * F02_D)
+F02_R_OJOS = f02_radio((1321 - 815) / 2)
+F02_R_TAMBOR = f02_radio((1163 - 974) / 2)
+F02_R_ALETA = f02_radio((1370 - 775) / 2)
+F02_R_TINF = f02_radio((1254 - 899.4) / 2)
+F02_R_FUSTE = f02_radio(F02_EJE - 984.0)
+F02_PISO = (722.8 - 521.2) / 4 * (F02_D ** 2 - 15.2 ** 2) / (F02_FOCAL * F02_D)
+F70_PISO = (694.3 - 444.3) / 4 * k_ext(15.2)
+F02_Z_TINF_ABA = f02_z(858.0, F02_R_TINF)
+def f02_z_plano(y, Y): return F02_ZO + (F02_YH - y) * (F02_D + Y) / F02_FOCAL        # altura de un punto de F02 en un plano de frente, Y m detrás del eje
+F02_Z_ALA_IZQ = f02_z_plano(902.5, Y_FRENTE)              # F02: canto de arriba del ala izquierda (perfiles en x = 770-950)
+F02_Z_ALA_DER = f02_z_plano(892.0, Y_FRENTE)              # F02: canto de arriba del ala derecha (perfiles en x = 1120, 1180, 1240: filas 894, 892, 889)
+F02_Z_CAJA = f02_z_plano(844.0, Y_FRENTE + 3.0)           # F02: canto de arriba de la caja alta (848 a la izquierda, 840 a la derecha)
+F02_Z_BLOQUE = f02_z_plano(885.0, 1.5)                    # F02: canto de arriba del muro ciego (perfiles en x = 1450 y 1550; encima, la barandilla)
+
+# =====================================================================================================================
+# 8. Trazos
+# =====================================================================================================================
 estrella = []
 for k in range(N_ALETAS):
     t0 = math.radians(FASE_ALETAS + 360.0 * k / N_ALETAS); t1 = math.radians(FASE_ALETAS + 360.0 * (k + 1) / N_ALETAS)
     d = np.array([math.sin(t0), -math.cos(t0)]); n = np.array([math.cos(t0), math.sin(t0)]); g = GRUESO_ALETA / 2
     estrella += [R_BALC * d - g * n, R_ALETA * d - g * n, R_ALETA * d + g * n, R_BALC * d + g * n]
     for a in np.linspace(t0, t1, 7)[1:-1]: estrella.append(R_BALC * np.array([math.sin(a), -math.cos(a)]))
-C_VIS = (X_VIS, Y_VIS)
+C_VIS = (X_VIS, Y_VIS); C_VID = (X_VIDRIO, Y_VIDRIO)
+
+# bloque largo: cubierta vista desde arriba y su huella (la cubierta corrida hacia atrás lo que el satélite corre su altura)
+H_BLOQUE = Z_de(887.0, 1.5)                               # F70: canto de arriba del muro ciego que empieza a la derecha del ala derecha (es su fachada sureste);
+                                                          # encima hay una barandilla (fila 872-874), que no es volumen
+def bloque_px(t, s): return BLOQUE_O + t * BLOQUE_DIR + s * BLOQUE_N
+(t0, n0, s0), (t1, n1, s1) = BLOQUE_TRAMOS
+cubierta = [bloque_px(t0, n0), bloque_px(t1, n1), bloque_px(t1, s1), bloque_px(t0, s0)]
+huella = [p - CORRE * H_BLOQUE for p in cubierta]
+esq = (huella[3] - PIE) * M_PX; X_ESQ = float(esq @ DER); Y_ESQ = float(esq @ DENTRO)     # esquina sur del bloque, en los ejes del edificio
+X_MURO_F70 = X_de(735.0, Y_ESQ)                           # F70: donde empieza el muro ciego (x = 735)
+
+# Las franjas oscuras de la fachada noroeste en el satélite (un piso cada una), medidas por un rayo que sale de (712, 1110) hacia 230°
+# (perfil de brillo, mínimos): son una comprobación independiente del sitio del pie, de la inclinación, del radio y de las alturas de los pisos.
+FRANJAS_RAYO = dict(origen=[712.0, 1110.0], grados=230.0, px=[64.0, 70.5, 79.5, 88.0, 96.5, 105.5])
+def anillo_en_rayo(z, R):
+    """A cuántos px del origen corta el rayo el anillo de radio R a la altura z, visto como lo ve el satélite (corrido por la altura)."""
+    o = np.array(FRANJAS_RAYO["origen"]); u = np.array([math.cos(math.radians(FRANJAS_RAYO["grados"])), math.sin(math.radians(FRANJAS_RAYO["grados"]))])
+    c = PIE + CORRE * z - o; r = R / M_PX; b = u @ c; return float(b + math.sqrt(max(b * b - c @ c + r * r, 0.0)))
+ANILLOS_RAYO = [anillo_en_rayo(Z_PAVES + (Z_BALC - Z_PAVES) * k / 6.0, R_BALC) for k in range(7)]
+DIF_FRANJAS = [min(abs(f - a) for a in ANILLOS_RAYO) for f in FRANJAS_RAYO["px"]]
 
 T = {
- # --- satélite ---
- "visera_vista": dict(vista="planta", puntos=r1(circulo(SAT_VISERA_C, SAT_VISERA_R)), nota="satélite: borde de la visera tal como se ve (corrido hacia el sureste por su altura). Solo se dibuja"),
- "tambor_vista": dict(vista="planta", puntos=r1(circulo(SAT_TAMBOR_C, SAT_TAMBOR_R, 48)), nota="satélite: cubierta del tambor de arriba tal como se ve (corrida por su altura). Solo se dibuja"),
- "visera_planta": dict(construido=True, vista="planta", puntos=px("planta", circulo(C_VIS, VISERA / 2)),
+ # --- satélite: lo que se ve (corrido por la altura). Solo se dibuja ---
+ "visera_vista": dict(vista="planta", puntos=r1(circulo(SAT_VISERA_C, SAT_VISERA_R)), nota="satélite: borde de la visera tal como se ve (corrido hacia el sureste por su altura)"),
+ "tambor_vista": dict(vista="planta", puntos=r1(circulo(SAT_TAMBOR_C, SAT_TAMBOR_R, 48)), nota="satélite: cubierta del tambor de arriba tal como se ve (corrida por su altura)"),
+ "bloque_cubierta_vista": dict(vista="planta", puntos=r1(cubierta + cubierta[:1]),
+                               nota="satélite: cubierta del bloque largo tal como se ve, entre su borde noroeste y su borde sureste (perfiles de brillo cada 60 px)"),
+ # --- planta: lo que hay en el suelo (construido con el sitio que da el satélite y los radios que dan F70 y F02) ---
+ "visera_planta": dict(construido=True, vista="planta", puntos=px("planta", circulo(C_VIS, R_VIS)),
                        nota=f"CONSTRUIDO: la visera en planta, 24,35 m (Google Earth), con su centro donde la deja el satélite quitando lo que corre la altura: "
-                            f"{X_VIS:.2f} m a la izquierda y {-Y_VIS:.2f} m hacia la cámara de F70"),
- "vidrio_planta": dict(construido=True, vista="planta", puntos=px("planta", circulo(C_VIS, R_VIDRIO)), nota="CONSTRUIDO: la banda de vidrio, con el centro de la visera y el radio de F70"),
- "tambor_planta": dict(construido=True, vista="planta", puntos=px("planta", circulo((0, 0), R_TAMBOR, 48)), nota="CONSTRUIDO: tambor de arriba en el eje, con el diámetro de F70"),
+                            f"{-X_VIS:.2f} m a la izquierda (F70) y {-Y_VIS:.2f} m hacia la cámara de F70"),
+ "vidrio_planta": dict(construido=True, vista="planta", puntos=px("planta", circulo(C_VID, R_VIDRIO)),
+                       nota="CONSTRUIDO: la banda de vidrio: radio y corrimiento a la izquierda de F70; hacia la cámara, SUPUESTO en proporción al de la visera"),
+ "tambor_planta": dict(construido=True, vista="planta", puntos=px("planta", circulo((0, 0), R_TAMBOR, 48)), nota="CONSTRUIDO: tambor de arriba en el eje, diámetro de F70"),
  "ojos_planta": dict(construido=True, vista="planta", puntos=px("planta", circulo((0, 0), R_OJOS)), nota="CONSTRUIDO: tambor de ojos de buey en el eje, diámetro de F70"),
  "balcones_planta": dict(construido=True, vista="planta", puntos=px("planta", estrella),
-                         nota=f"CONSTRUIDO: pisos de balcones, el borde de los forjados (F70) y las {N_ALETAS} aletas que sobresalen (F70: hasta donde llegan a cada lado y cada cuántos grados)"),
- "bloques_planta": dict(construido=True, vista="planta", puntos=px("planta", circulo((0, 0), R_BLOQUES)), nota="CONSTRUIDO: planta de pavés bajo los balcones, radio de F70"),
- "tinf_planta": dict(construido=True, vista="planta", puntos=px("planta", circulo((0, 0), R_TINF)), nota="CONSTRUIDO: tambor de abajo en el eje, radio de F70 (borde izquierdo)"),
- "fuste_planta": dict(construido=True, vista="planta", puntos=px("planta", circulo((0, 0), R_FUSTE, 48)), nota="CONSTRUIDO: fuste en el eje, radio de F01 y F23 (en proporción al tambor de abajo)"),
- # --- F70, plano del eje ---
- "tambor_frente": dict(vista="frontal", puntos=rect(X_TAMBOR[0], X_TAMBOR[1], Y_TAMBOR_ARR, y_eje(Z_VIS_ARR)),
-                       nota="F70: tambor de arriba, de lado a lado y su canto de arriba; por abajo llega a la visera (lo de abajo lo tapa ella)"),
- "ojos_frente": dict(vista="frontal", puntos=rect(X_OJOS[0], X_OJOS[1], Y_OJOS_ARR, y_eje(Z_BALC_ARR)), nota="F70: tambor de ojos de buey, de lado a lado; arriba, su canto en el extremo derecho"),
- "balcones_frente": dict(vista="frontal", puntos=rect(X_ALETAS[0], X_ALETAS[1], Y_BALC_ARR, Y_BALC_ABA), nota="F70: pisos de balcones, de punta a punta de las aletas"),
- "bloques_frente": dict(vista="frontal", puntos=rect(X_BLOQUES_IZQ, x_simetrico(X_BLOQUES_IZQ), Y_BALC_ABA, Y_BLOQUES_ABA), nota="F70: planta de pavés bajo los balcones (borde izquierdo y su simétrico)"),
- "tinf_frente": dict(vista="frontal", puntos=rect(X_TINF_IZQ, x_simetrico(X_TINF_IZQ), Y_BLOQUES_ABA, Y_TINF_ABA), nota="F70: tambor de abajo (borde izquierdo y su simétrico; el derecho se confunde con una sombra)"),
- "fuste_frente": dict(construido=True, vista="frontal", puntos=rect(X_EJE - R_FUSTE / s_eje, X_EJE + R_FUSTE / s_eje, Y_TINF_ABA, Y_SUELO),
-                      nota="CONSTRUIDO: fuste, del suelo al tambor de abajo; su ancho no se ve en F70 (lo tapan las alas): sale de F01 y F23"),
- # --- F70, plano de la visera (5 m hacia la cámara) ---
- "visera_frente": dict(vista="frontal_frente", puntos=rect(VIS_IZQ, VIS_DER, VIS_ARR, VIS_ABA), nota="F70: la visera de punta a punta, canto de arriba y de abajo en los extremos"),
- "vidrio_frente": dict(vista="frontal_frente", puntos=rect(VIS_CENTRO - R_VIDRIO / s_vis, 647.5, VIS_ABA, yv(Z_OJOS)),
-                       nota="F70: banda de vidrio bajo la visera (extremo derecho medido; el izquierdo, simétrico respecto del centro de la visera), del tambor de ojos a la visera"),
+                         nota=f"CONSTRUIDO: pisos de balcones y planta de pavés: el frente de los forjados (F70) y las {N_ALETAS} aletas que sobresalen (F70: hasta dónde llegan a cada lado y cada cuántos grados)"),
+ "tinf_planta": dict(construido=True, vista="planta", puntos=px("planta", circulo((X_TINF, 0), R_TINF)),
+                     nota="CONSTRUIDO: tambor de abajo: diámetro y corrimiento a la derecha de F70 (sus dos bordes); hacia la cámara, SUPUESTO que nada"),
+ "fuste_planta": dict(construido=True, vista="planta", puntos=px("planta", circulo((0, 0), R_FUSTE, 48)),
+                      nota="CONSTRUIDO: fuste en el eje; radio, media de F70 (borde izquierdo sobre el ala) y de F01/F23 (0,43 veces el tambor de abajo)"),
+ "bloque_planta": dict(construido=True, vista="planta", puntos=r1(huella),
+                       nota=f"CONSTRUIDO: huella del bloque largo: su cubierta vista en el satélite, corrida hacia atrás lo que el satélite corre sus {H_BLOQUE:.1f} m de alto"),
+ # --- F70, plano del eje (rectángulos en metros pasados a sus píxeles: cada uno sale de los bordes que dice su nota) ---
+ "tambor_frente": dict(construido=True, vista="frontal", puntos=rect_m(-R_TAMBOR, R_TAMBOR, Z_VIS, Z_TAMBOR),
+                       nota=f"F70: tambor de arriba, de x = {TAMBOR_X[0]} a {TAMBOR_X[1]}; arriba, el canto de sus puntas (fila {TAMBOR_YE}); abajo, la cara de arriba de la visera"),
+ "visera_frente": dict(construido=True, vista="frontal", puntos=rect_m(X_VIS - R_VIS, X_VIS + R_VIS, Z_VIS_ABA, Z_VIS),
+                       nota=f"F70: la visera de punta a punta (x = {VIS_X[0]} a {VIS_X[1]}, en su plano); arriba, el canto de sus puntas (fila {VIS_YE}); su canto mide {VIS_CANTO_PX:.0f} px en el eje"),
+ "vidrio_frente": dict(construido=True, vista="frontal", puntos=rect_m(X_VIDRIO - R_VIDRIO, X_VIDRIO + R_VIDRIO, Z_OJOS, Z_VIS_ABA),
+                       nota=f"F70: banda de vidrio, del primer al último cristal claro (x = {VIDRIO_X[0]} a {VIDRIO_X[1]}), de la cubierta del tambor de ojos a la visera"),
+ "ojos_frente": dict(construido=True, vista="frontal", puntos=rect_m(-R_OJOS, R_OJOS, Z_BALC, Z_OJOS),
+                     nota=f"F70: tambor de ojos de buey, de x = {OJOS_X[0]} a {OJOS_X[1]}; arriba, el canto de sus puntas (fila {OJOS_YE}); abajo, la cubierta de los balcones"),
+ "balcones_frente": dict(construido=True, vista="frontal", puntos=rect_m(-R_ALETA, R_ALETA, Z_PAVES, Z_BALC),
+                         nota=f"F70: pisos de balcones y planta de pavés, de punta a punta de las aletas (x = {ALETAS_X[0]} a {ALETAS_X[1]}), de su final abajo (fila {PAVES_YE}) a la esquina de arriba (fila {BALC_YE})"),
+ "tinf_frente": dict(construido=True, vista="frontal", puntos=rect_m(X_TINF - R_TINF, X_TINF + R_TINF, Z_TINF_ABA, Z_PAVES),
+                     nota=f"F70: tambor de abajo, de x = {TINF_X[0]} a {TINF_X[1]}, de su canto de abajo en el eje (fila {TINF_Y_EJE}) al forjado de la planta de pavés"),
+ "fuste_frente": dict(construido=True, vista="frontal", puntos=rect_m(-R_FUSTE, R_FUSTE, 0.0, Z_TINF_ABA), nota="F70: fuste, del suelo al tambor de abajo (su borde izquierdo, en x = 343,6)"),
 }
+# --- bordes medidos tal cual en F70 y en F02. No dan forma: se dibujan encima de la foto (sobre_<vista>.jpg), donde el contorno de su pieza,
+#     visto con la cámara de esa foto, tiene que pasar por ellos. "pieza": la pieza cuyo contorno o arista es ese borde. ---
+BORDES = {
+ "f70_visera_canto_izq": ("frontal", "visera", "F70: canto de arriba de la visera, lado izquierdo, donde toca el cielo",
+                          "86:152 89:146 95:140 101:134 110:127 122:121 131:116 143:109 158:104 176:96 191:91 206:87 221:84 242:82 266:77 290:75 311:71"),
+ "f70_visera_canto_der": ("frontal", "visera", "F70: canto de arriba de la visera, lado derecho", "622:103 631:107 640:111 649:115 658:121 667:126 676:132 682:144"),
+ "f70_visera_punta_izq": ("frontal", "visera", "F70: punta izquierda de la visera (silueta vertical)", "86.5:150 86.5:200"),
+ "f70_visera_punta_der": ("frontal", "visera", "F70: punta derecha de la visera (silueta vertical)", "682:147 682:196"),
+ "f70_tambor_canto": ("frontal", "tambor_alto", "F70: canto de arriba del tambor alto, lado izquierdo (más arriba lo corta el borde de la postal)", "324:36 326:32 328:28 333:20 338:16 343:12 357:8"),
+ "f70_tambor_lado_izq": ("frontal", "tambor_alto", "F70: lado izquierdo del tambor alto", "324.5:36 324.5:62"),
+ "f70_tambor_lado_der": ("frontal", "tambor_alto", "F70: lado derecho del tambor alto (debajo empiezan las letras)", "563:36 563:50"),
+ "f70_ojos_canto_der": ("frontal", "ojos", "F70: canto de arriba del tambor de ojos, lado derecho, donde toca el cielo", "686:217 695:220 702:223 711:226 717:229 725:232 732:235 739:240 748:246 755:252"),
+ "f70_ojos_lado_der": ("frontal", "ojos", "F70: lado derecho del tambor de ojos (debajo, los ojos de buey sobresalen)", "761.5:262 761.5:282"),
+ "f70_ojos_lado_izq": ("frontal", "ojos", "F70: lado izquierdo del tambor de ojos", "128:250 128:282"),
+ "f70_aletas_izq": ("frontal", "balcones", "F70: punta de las aletas, lado izquierdo (silueta contra el cielo)", "74:390 74:530"),
+ "f70_aletas_der": ("frontal", "balcones", "F70: punta de las aletas, lado derecho (silueta contra el cielo)", "820:460 820:610"),
+ "f70_tinf_izq": ("frontal", "tambor_bajo", "F70: borde izquierdo del tambor de abajo (contra el ladrillo)", "241.4:770 241.4:840"),
+ "f70_tinf_der": ("frontal", "tambor_bajo", "F70: borde derecho del tambor de abajo (contra la sombra)", "686:770 686:840"),
+ "f70_tinf_canto": ("frontal", "tambor_bajo", "F70: canto de abajo del tambor de abajo (seguido con el brillo, cada 12 px)",
+                    "262:853 286:850 310:848 334:846 358:846 382:845 406:844 430:844 454:843 478:843 502:844 526:845 550:845 574:846 598:846 622:849 646:852 670:855"),
+ "f70_fuste_izq": ("frontal", "fuste", "F70: borde izquierdo del fuste, por encima del ala izquierda", "343.6:870 343.6:1000"),
+ "f70_ala_izq_canto": ("frontal", "ala_izq", "F70: canto de arriba del ala izquierda", "60:925.5 330:925.5"),
+ "f70_ala_der_canto": ("frontal", "ala_der", "F70: canto de arriba del ala derecha (perfiles en x = 520, 600 y 680: filas 904, 901 y 897)", "520:904 600:901 680:897"),
+ "f70_caja_canto": ("frontal", "caja_izq", "F70: canto de arriba de la caja alta del ala izquierda", "25:840 200:840"),
+ "f70_bloque_arranque": ("frontal", "bloque", "F70: arranque del muro ciego a la derecha del ala derecha (fachada del bloque largo)", "735:900 735:1030"),
+ "f70_bloque_canto": ("frontal", "bloque", "F70: canto de arriba del muro ciego (perfiles en x = 780 y 860)", "780:886 860:889"),
+ "f02_visera_canto_izq": ("frontal_f02", "visera", "F02: canto de arriba de la visera, lado izquierdo", "800:273 820:262 850:252 900:240 950:231 1000:228"),
+ "f02_visera_canto_der": ("frontal_f02", "visera", "F02: canto de arriba de la visera, lado derecho", "1200:243 1230:258 1245:268"),
+ "f02_visera_punta_izq": ("frontal_f02", "visera", "F02: punta izquierda de la visera", "772:300 772:318"),
+ "f02_visera_punta_der": ("frontal_f02", "visera", "F02: punta derecha de la visera", "1253:280 1253:322"),
+ "f02_tambor_canto": ("frontal_f02", "tambor_alto", "F02: canto de arriba del tambor alto, lado izquierdo", "980:186 989:174 998:170 1010:165 1022:164 1040:161"),
+ "f02_ojos_canto_der": ("frontal_f02", "ojos", "F02: canto de arriba del tambor de ojos, lado derecho", "1260:336 1277:342 1292:348 1303:354 1310:360 1315:366 1319:372"),
+ "f02_ojos_lado_der": ("frontal_f02", "ojos", "F02: lado derecho del tambor de ojos", "1321:378 1321:396"),
+ "f02_aletas_izq": ("frontal_f02", "balcones", "F02: punta de las aletas, lado izquierdo", "775:480 775:700"),
+ "f02_aletas_der": ("frontal_f02", "balcones", "F02: punta de las aletas, lado derecho", "1370:490 1370:700"),
+ "f02_tinf_izq": ("frontal_f02", "tambor_bajo", "F02: borde izquierdo del tambor de abajo", "899.4:780 899.4:840"),
+ "f02_tinf_der": ("frontal_f02", "tambor_bajo", "F02: borde derecho del tambor de abajo", "1254:780 1254:840"),
+ "f02_tinf_canto": ("frontal_f02", "tambor_bajo", "F02: canto de abajo del tambor de abajo (seguido con el brillo, cada 12 px)",
+                    "922:851 946:848 970:846 994:846 1018:846 1042:845 1066:845 1090:845 1114:846 1138:846 1162:847 1186:848 1210:850 1234:854"),
+ "f02_fuste_izq": ("frontal_f02", "fuste", "F02: borde izquierdo del fuste", "984:880 984:1050"),
+}
+for nombre, (vista, pieza, nota, texto) in BORDES.items(): T[nombre] = dict(vista=vista, pieza=pieza, puntos=puntos_f02(texto), nota=nota)
 
 # =====================================================================================================================
-# 6. Cuerpo bajo (en F70, plano de las fachadas a 5 m del eje hacia la cámara)
+# 9. Cuerpo bajo: las dos alas, en el plano de sus fachadas (Y_FRENTE), y el bloque largo
 # =====================================================================================================================
-# Ala izquierda (restaurante): fachada de x = 45 a 343, canto de arriba en y = 925,5. Encima, retranqueada, una caja más alta de x = 15 a 208
-# con el canto en y = 840. Ala derecha (hotel): de x = 486,7 a 731, canto de arriba en y = 895,6. El suelo, en y_suelo_frente.
-ys = y_suelo_frente
-T["ala_izq_frente"] = dict(vista="frontal_frente", puntos=rect(45.0, 343.0, 925.5, ys), nota="F70: ala izquierda (restaurante), de su esquina izquierda hasta el fuste, del suelo al canto de arriba")
-T["caja_izq_frente"] = dict(vista="frontal_frente", puntos=rect(15.0, 208.0, 840.0, ys), nota="F70: caja alta sobre el ala izquierda (de la esquina de ladrillo al canto de arriba)")
-T["ala_der_frente"] = dict(vista="frontal_frente", puntos=rect(486.7, 731.0, 895.6, ys), nota="F70: ala derecha (hotel), del fuste a su esquina derecha, del suelo al canto de arriba")
-FONDO_ALAS, FONDO_CAJA = 8.0, 8.0                         # SUPUESTO: fondo de las alas y de la caja (desde arriba, F01 y F23, se ven estrechas)
-RETRANQUEO_CAJA = 3.0                                     # SUPUESTO: la caja está detrás de la fachada (en F70 se ve la barandilla del ala por delante)
+def ala(x0, x1, y_arr, Y=Y_FRENTE): return (X_de(x0, Y), X_de(x1, Y), Z_de(y_arr, Y))
+ALA_IZQ = ala(45.0, 343.0, 925.5)                         # F70: ala izquierda (restaurante), de su esquina hasta el fuste, canto de arriba
+CAJA_IZQ = ala(15.0, 208.0, 840.0, Y_FRENTE + 3.0)        # F70: caja alta sobre el ala izquierda (retranqueada: se ve la barandilla del ala por delante)
+ALA_DER = ala(486.7, 731.0, 900.5)                        # F70: ala derecha (hotel), del fuste a su esquina, canto de arriba (media de tres perfiles; encima, el pasamanos)
+FONDO_ALAS = 10.0                                         # SUPUESTO: fondo de las alas (en el satélite las tapa la torre, que se ve inclinada encima)
+for nombre, (xa, xb, zt), Y0, nota in [("ala_izq_frente", ALA_IZQ, Y_FRENTE, "F70: ala izquierda (restaurante): x = 45 a 343, canto de arriba en la fila 925,5"),
+                                        ("caja_izq_frente", CAJA_IZQ, Y_FRENTE + 3.0, "F70: caja alta sobre el ala izquierda: x = 15 a 208, canto en la fila 840"),
+                                        ("ala_der_frente", ALA_DER, Y_FRENTE, "F70: ala derecha (hotel): x = 486,7 a 731, canto en la fila 900,5")]:
+    T[nombre] = dict(construido=True, vista="frontal", puntos=rect_m(xa, xb, 0.0, zt), nota=nota + f" (pasado a metros en el plano de su fachada, {-Y0:.0f} m por delante del eje)")
+T["bloque_frente"] = dict(construido=True, vista="frontal", puntos=rect_m(X_MURO_F70, 120.0, 0.0, H_BLOQUE),
+                          nota="F70: el bloque largo de frente: empieza donde arranca el muro ciego (x = 735) y su alto es el canto del muro (fila 887); por la derecha "
+                               "llega más allá de la foto (lo limita la planta). Corta la testa del bloque: por encima del ala derecha no asoma nada del bloque")
 
 doc = dict(
   nombre="Hotel Salut (Kiev) · sacado de sus fuentes",
-  nota=("Torre de cuerpos redondos sobre un fuste, con la visera descentrada, y un cuerpo bajo de dos alas. Escala: la visera (24,35 m, Google Earth) y el "
-        "satélite (0,19016 m/px). La foto de alzado (F70) no está inclinada; de la curvatura de sus anillos salen la distancia y la altura de la cámara, y con "
-        "ellas la escala de cada plano (lo que está más cerca de la cámara se ve más grande)."),
+  nota=("Torre de cuerpos redondos sobre un fuste, con la visera descentrada, sobre un cuerpo bajo de dos alas, y el bloque largo que sale hacia el noreste. "
+        "Escala: la visera (24,35 m, Google Earth) y el satélite (0,19016 m/px). La foto de alzado (F70) no está inclinada; de la curvatura de sus anillos salen la "
+        "línea del horizonte y la focal, y con la visera, la distancia de la cámara y la escala de cada plano. F02 lee los mismos bordes en otra foto, para comprobar."),
   vistas=V, trazos=T,
   piezas=[
     dict(id="fuste", nombre="Fuste", modo="interseccion", recortes=["fuste_planta", "fuste_frente"]),
     dict(id="tambor_bajo", nombre="Tambor de abajo", modo="interseccion", recortes=["tinf_planta", "tinf_frente"]),
-    dict(id="paves", nombre="Planta de pavés", modo="interseccion", recortes=["bloques_planta", "bloques_frente"]),
-    dict(id="balcones", nombre="Pisos de balcones con sus aletas", modo="interseccion", recortes=["balcones_planta", "balcones_frente"]),
+    dict(id="balcones", nombre="Pisos de balcones y planta de pavés, con sus aletas", modo="interseccion", recortes=["balcones_planta", "balcones_frente"]),
     dict(id="ojos", nombre="Tambor de ojos de buey", modo="interseccion", recortes=["ojos_planta", "ojos_frente"]),
     dict(id="vidrio", nombre="Banda de vidrio (restaurante)", modo="interseccion", recortes=["vidrio_planta", "vidrio_frente"]),
     dict(id="visera", nombre="Visera", modo="interseccion", recortes=["visera_planta", "visera_frente"]),
     dict(id="tambor_alto", nombre="Tambor de arriba", modo="interseccion", recortes=["tambor_planta", "tambor_frente"]),
-    dict(id="cupula", nombre="Cúpula del tambor de arriba", modo="cono", vertice=[0.0, 0.0, round(Z_CUPULA, 2)], base={"planta": "tambor_planta", "z": round(Z_TAMBOR, 2)}),
-    dict(id="ala_izq", nombre="Ala izquierda (restaurante)", modo="extrusion", trazo="ala_izq_frente", desde=0.0, hasta=FONDO_ALAS),
-    dict(id="caja_izq", nombre="Caja alta del ala izquierda", modo="extrusion", trazo="caja_izq_frente", desde=RETRANQUEO_CAJA, hasta=RETRANQUEO_CAJA + FONDO_CAJA),
-    dict(id="ala_der", nombre="Ala derecha (hotel)", modo="extrusion", trazo="ala_der_frente", desde=0.0, hasta=FONDO_ALAS),
+    dict(id="ala_izq", nombre="Ala izquierda (restaurante)", modo="extrusion", trazo="ala_izq_frente", desde=Y_FRENTE, hasta=Y_FRENTE + FONDO_ALAS, fondo_supuesto=True),
+    dict(id="caja_izq", nombre="Caja alta del ala izquierda", modo="extrusion", trazo="caja_izq_frente", desde=Y_FRENTE + 3.0, hasta=Y_FRENTE + 3.0 + FONDO_ALAS, fondo_supuesto=True),
+    dict(id="ala_der", nombre="Ala derecha (hotel)", modo="extrusion", trazo="ala_der_frente", desde=Y_FRENTE, hasta=Y_FRENTE + FONDO_ALAS, fondo_supuesto=True),
+    dict(id="bloque", nombre="Bloque largo", modo="interseccion", recortes=["bloque_planta", "bloque_frente"]),
   ],
+  lineas=["visera_vista", "tambor_vista", "bloque_cubierta_vista"],
   corre_satelite=dict(px_por_m=[round(float(c), 4) for c in CORRE], nota="cuánto corre el satélite lo alto: píxeles por metro de altura (x a la derecha, y abajo); "
                       "sirve para dibujar el volumen sobre la captura tal como la ve el satélite"),
   comprobaciones=[
-    dict(nombre="Diámetro de la visera: satélite frente a Google Earth", piezas=["visera"], eje="X", en={"Y": round(Y_VIS, 2), "Z": round((Z_VIS_ABA + Z_VIS_ARR) / 2, 2)},
-         otra=round(2 * SAT_VISERA_R * M_PX, 2), de="satélite (borde ajustado)"),
-    dict(nombre="Diámetro del tambor de arriba: F70 frente al satélite", piezas=["tambor_alto"], eje="X", en={"Y": 0.0, "Z": round(Z_TAMBOR - 1.0, 2)},
-         otra=round(2 * SAT_TAMBOR_R * M_PX, 2), de="satélite (cubierta del tambor)"),
+    dict(nombre="Visera, diámetro: Google Earth (volumen) / satélite", piezas=["visera"], eje="X",
+         en={"Y": round(Y_VIS, 2), "Z": round((Z_VIS + Z_VIS_ABA) / 2, 2)}, otra=round(2 * SAT_VISERA_R * M_PX, 2), de="satélite"),
+    dict(nombre="Tambor alto, diámetro: F70 / satélite", piezas=["tambor_alto"], eje="X", en={"Y": 0.0, "Z": round(Z_TAMBOR - 1.0, 2)},
+         otra=round(2 * SAT_TAMBOR_R * M_PX, 2), de="satélite"),
+    dict(nombre="Tambor de ojos, diámetro: F70 / F02", piezas=["ojos"], eje="X", en={"Y": 0.0, "Z": round(Z_OJOS - 1.0, 2)}, otra=round(2 * F02_R_OJOS, 2), de="F02"),
+    dict(nombre="Aletas, de punta a punta: F70 / F02", piezas=["balcones"], eje="X", otra=round(2 * F02_R_ALETA, 2), de="F02"),
+    dict(nombre="Tambor bajo, diámetro: F70 / F02", piezas=["tambor_bajo"], eje="X", en={"Y": 0.0, "Z": round(Z_PAVES - 1.0, 2)}, otra=round(2 * F02_R_TINF, 2), de="F02"),
+    dict(nombre="Balcones y pavés, alto (seis pisos en F02): F70 / F02", piezas=["balcones"], eje="Z", en={"X": 0.0, "Y": 0.0}, otra=round(6 * F02_PISO, 2), de="F02"),
+    dict(nombre="Fuste, diámetro: F70 y F01/F23 / F02", piezas=["fuste"], eje="X", en={"Y": 0.0, "Z": 5.0}, otra=round(2 * F02_R_FUSTE, 2), de="F02"),
+    dict(nombre="Del suelo al tambor bajo: F70 / F02", piezas=["fuste"], eje="Z", en={"X": 0.0, "Y": 0.0}, otra=round(F02_Z_TINF_ABA, 2), de="F02"),
+    dict(nombre="Ala izquierda, alto: F70 / F02", piezas=["ala_izq"], eje="Z", en={"X": -10.0, "Y": 0.0}, otra=round(F02_Z_ALA_IZQ, 2), de="F02"),
+    dict(nombre="Ala derecha, alto: F70 / F02", piezas=["ala_der"], eje="Z", en={"X": 8.0, "Y": 0.0}, otra=round(F02_Z_ALA_DER, 2), de="F02"),
+    dict(nombre="Bloque largo, alto: F70 / F02", piezas=["bloque"], eje="Z", en={"X": 19.7, "Y": 8.4}, otra=round(F02_Z_BLOQUE, 2), de="F02"),
+  ],
+  medidas_de_las_fuentes=dict(
+    cámara_F70=dict(distancia_al_eje=round(D_EJE, 2), altura=round(Z_OJO, 2), a_la_derecha_del_eje=round(X_CAMARA, 2), mira_a_grados=round(math.degrees(A70), 1)),
+    visera=dict(centro_X=round(X_VIS, 2), centro_Y=round(Y_VIS, 2), corrimiento_satelite_m=round(R_e, 2)),
+    piso_de_balcones=dict(F70=round(F70_PISO, 3), F02=round(F02_PISO, 3)),
+    tambor_alto_diametro=dict(F70=round(2 * R_TAMBOR, 2), F02=round(2 * F02_R_TAMBOR, 2), satelite=round(2 * SAT_TAMBOR_R * M_PX, 2)),
+    caja_alta_alto=dict(F70=round(CAJA_IZQ[2], 2), F02=round(F02_Z_CAJA, 2)),
+    fuste_radio=dict(F70=round(R_FUSTE_F70, 2), F01_F23=round(R_FUSTE_ARRIBA, 2), F02=round(F02_R_FUSTE, 2)),
+    arranque_bloque=dict(satelite=dict(X=round(X_ESQ, 2), Y=round(Y_ESQ, 2)), F70_x735=round(X_MURO_F70, 2)),
+    franjas_satelite=dict(vistas_px=FRANJAS_RAYO["px"], anillos_del_volumen_px=[round(a, 1) for a in ANILLOS_RAYO], diferencia_media_px=round(float(np.mean(DIF_FRANJAS)), 2),
+                          nota="cada franja oscura de la fachada noroeste frente al anillo más cercano del volumen (frente de forjado a la altura de cada nivel), por el mismo rayo")),
+  notas_de_trabajo=[
+    "SUPUESTO: el plano de las fachadas del cuerpo bajo, 5 m por delante del eje, y el fondo de las alas, 10 m (en el satélite las tapa la torre, que se ve inclinada encima). La caja alta, 3 m más atrás.",
+    "SUPUESTO: el centro de la imagen de F70 es el punto hacia el que mira la cámara (solo mueve la cámara 0,5 m de lado).",
+    "Solo de una fuente: el corrimiento de la visera hacia la cámara de F70 (−4,97 m) sale del satélite (centros de la visera y del tambor, quitando lo que corre la altura). F01 lo apoya: allí la visera se ve corrida hacia su cámara, que está unos 43° a la derecha de la de F70.",
+    "SUPUESTO: la banda de vidrio corrida hacia la cámara en proporción a la visera; el tambor de abajo, sin corrimiento hacia la cámara.",
+    "La banda de vidrio se ve solo por arriba (el borde del tambor de ojos tapa su parte de abajo); va de la cubierta del tambor de ojos a la visera.",
+    "Falta: la concha (la cubierta curva inclinada delante del bloque largo que se ve en F47, F01 y F23): no se ve de frente en F70 ni en F02 y en el satélite no se distingue su borde; no está en el volumen.",
+    "Falta: la torre de lamas junto a la torre (F73, F78) y la parte más alta del final del bloque largo (F73): sin sitio en planta ni alto medibles con estas fuentes.",
+    "El alto del bloque largo sale de F70 (canto del muro ciego, 9,78 m); F02 da 9,10 m. A la derecha del cuerpo bajo F02 da 0,5-0,7 m menos que F70; a la izquierda coinciden.",
+    "ALAMY.png trae cifras dibujadas encima (alturas de la visera, de la banda de vidrio y del tambor de ojos) que no salen de estas fuentes: no se han usado.",
   ],
 )
 json.dump(doc, open(os.path.join(AQUI, "tres_vistas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(f"F70 mira a {math.degrees(A70):.1f}° · visera corrida {X_VIS:.2f} m (X) y {Y_VIS:.2f} m (Y) · |e| {R_e:.2f} m hacia {math.degrees(math.atan2(e_m[0], -e_m[1])):.0f}°")
-print(f"cámara de F70 a {D_EJE:.1f} m del eje, ojos a {Z_OJO:.2f} m · escala en el eje {s_eje:.5f} m/px (visera {s_vis:.5f})")
-print(f"radios: fuste {R_FUSTE:.2f} · tambor bajo {R_TINF:.2f} · pavés {R_BLOQUES:.2f} · balcones {R_BALC:.2f} (aletas {R_ALETA:.2f}) · ojos {R_OJOS:.2f} · vidrio {R_VIDRIO:.2f} · visera {VISERA/2:.3f} · tambor {R_TAMBOR:.2f}")
-print(f"alturas: tambor bajo {Z_TINF:.2f} · pavés {Z_BLOQUES:.2f} · balcones {Z_BALC:.2f}-{Z_BALC_ARR:.2f} · ojos hasta {Z_OJOS:.2f} · visera {Z_VIS_ABA:.2f}-{Z_VIS_ARR:.2f} · tambor hasta {Z_TAMBOR:.2f} · cúpula {Z_CUPULA:.2f}")
+
+print(f"F70 mira a {math.degrees(A70):.1f}° · cámara a {D_EJE:.2f} m del eje (visera a {D_VIS:.2f}), {X_CAMARA:.2f} m a la derecha, ojos a {Z_OJO:.2f} m · escala en el eje {s_eje:.5f} m/px")
+print(f"visera: centro X {X_VIS:.2f}, Y {Y_VIS:.2f} (|e| satélite {R_e:.2f} m) · vidrio: centro X {X_VIDRIO:.2f}, Y {Y_VIDRIO:.2f}")
+print(f"radios: fuste {R_FUSTE:.2f} (F70 {R_FUSTE_F70:.2f}, F01/F23 {R_FUSTE_ARRIBA:.2f}, F02 {F02_R_FUSTE:.2f}) · tambor bajo {R_TINF:.2f} (F02 {F02_R_TINF:.2f}) · balcones {R_BALC:.2f}, aletas {R_ALETA:.2f} (F02 {F02_R_ALETA:.2f})")
+print(f"        ojos {R_OJOS:.2f} (F02 {F02_R_OJOS:.2f}) · vidrio {R_VIDRIO:.2f} · visera {R_VIS:.3f} · tambor {R_TAMBOR:.2f} (F02 {F02_R_TAMBOR:.2f}, satélite {SAT_TAMBOR_R * M_PX:.2f})")
+print(f"alturas: fuste 0-{Z_TINF_ABA:.2f} (F02 {F02_Z_TINF_ABA:.2f}) · tambor bajo {Z_TINF_ABA:.2f}-{Z_PAVES:.2f} · balcones y pavés {Z_PAVES:.2f}-{Z_BALC:.2f} · ojos {Z_BALC:.2f}-{Z_OJOS:.2f}")
+print(f"         vidrio {Z_OJOS:.2f}-{Z_VIS_ABA:.2f} · visera {Z_VIS_ABA:.2f}-{Z_VIS:.2f} · tambor {Z_VIS:.2f}-{Z_TAMBOR:.2f}")
+print(f"piso de balcones: F70 {F70_PISO:.3f} m, F02 {F02_PISO:.3f} m · F02: distancia {F02_D:.2f}, cámara a {F02_ZO:.2f} m")
+print("franjas del satélite: vistas " + ", ".join(f"{f:.1f}" for f in FRANJAS_RAYO["px"]) + " px · anillos del volumen " + ", ".join(f"{x:.1f}" for x in ANILLOS_RAYO) + f" px · diferencia media {np.mean(DIF_FRANJAS):.2f} px")
+print(f"alas: izq X {ALA_IZQ[0]:.2f}..{ALA_IZQ[1]:.2f} alto {ALA_IZQ[2]:.2f} · caja X {CAJA_IZQ[0]:.2f}..{CAJA_IZQ[1]:.2f} alto {CAJA_IZQ[2]:.2f} · der X {ALA_DER[0]:.2f}..{ALA_DER[1]:.2f} alto {ALA_DER[2]:.2f}")
+print(f"bloque: alto {H_BLOQUE:.2f} · esquina sur X {X_ESQ:.2f}, Y {Y_ESQ:.2f} · F70 dice que el muro empieza en X {X_MURO_F70:.2f}")
 print(f"pie del eje en el satélite: ({PIE[0]:.1f}, {PIE[1]:.1f})")

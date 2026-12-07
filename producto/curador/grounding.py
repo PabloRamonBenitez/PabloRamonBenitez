@@ -53,6 +53,11 @@ def resolve(name, city, target_epoch=None):
     if ex.get("building:levels"):
         try: b.levels = int(float(ex["building:levels"])); b.height_m = b.height_m or 3.0 * b.levels
         except ValueError: pass
+    if not b.wikidata_id:   # OSM no lo etiqueta: buscar por nombre y quedarse con el más cercano (< 2 km), como en el buscador
+        from . import fuentes as F
+        try: b.wikidata_id = F.wikidata_buscar(name, b.centroid_lat, b.centroid_lon)
+        except Exception: b.wikidata_id = None
+        if b.wikidata_id: b.warnings.append("Wikidata encontrado por nombre y coordenadas (OSM no lo tenía)")
     if b.wikidata_id:
         e = _wd(b.wikidata_id)
         b.names = {}

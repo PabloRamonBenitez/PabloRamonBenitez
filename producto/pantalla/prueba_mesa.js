@@ -1,0 +1,275 @@
+// Prueba de la Mesa del edificio (antes: python3 pantalla/preparar_prueba_mesa.py; después: node pantalla/prueba_mesa.js DIR_CAPTURAS). Ver LEEME.md.
+// Qué mira: cuatro visores, dibujar en todas las fotos, varias fotos por visor, escala, pieza, referencia, altura, 3D, guardar, colocar los visores.
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const H = path.join(__dirname, '_prueba_mesa');
+const SITE = H + '/site', OUT = process.argv[2] || (H + '/capturas');
+fs.mkdirSync(OUT, { recursive: true });
+const TIPOS = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
+const MOCK = `
+(() => {
+  window.__db = {}; const subs = {}, csubs = {};
+  const snap = p => { const d = window.__db[p]; return { id: p.split('/').pop(), exists: !!d, data: () => d ? JSON.parse(JSON.stringify(d)) : undefined, metadata: { fromCache: false, hasPendingWrites: false } }; };
+  const avisar = p => { (subs[p] || []).forEach(cb => setTimeout(() => cb(snap(p)), 0)); Object.keys(csubs).forEach(c => { if (p.startsWith(c + '/')) csubs[c].forEach(f => setTimeout(f, 0)); }); };
+  const db = {
+    doc(p) { return { id: p.split('/').pop(), path: p, get: async () => snap(p),
+      set: async d => { window.__db[p] = JSON.parse(JSON.stringify(d)); avisar(p); },
+      update: async d => { window.__db[p] = Object.assign(window.__db[p] || {}, JSON.parse(JSON.stringify(d))); avisar(p); },
+      delete: async () => { delete window.__db[p]; avisar(p); },
+      onSnapshot(cb) { (subs[p] = subs[p] || []).push(cb); setTimeout(() => cb(snap(p)), 0); return () => { subs[p] = subs[p].filter(x => x !== cb); }; } }; },
+    collection(c) { return { path: c, doc: id => db.doc(c + '/' + id),
+      onSnapshot(cb) { const f = () => cb({ docs: Object.keys(window.__db).filter(k => k.startsWith(c + '/') && k.split('/').length === c.split('/').length + 1).map(snap), size: 0, empty: false, docChanges: () => [], metadata: {} });
+        (csubs[c] = csubs[c] || []).push(f); setTimeout(f, 0); return () => {}; } }; } };
+  const assets = { upload: async b => ({ id: 'ab' + Math.random().toString(16).slice(2, 12).padEnd(30, '0'), url: '', sizeBytes: b.size, contentType: b.type }) };
+  const downloads = { save: async r => { window.__descarga = { filename: r.filename, n: r.data.length, cab: Array.from(r.data.slice(0, 4)), texto: new TextDecoder().decode(r.data), b64: btoa(Array.from(r.data, c => String.fromCharCode(c)).join('')) }; return { status: 'saved' }; } };
+  window.claude = { use: async n => n === 'db' ? db : n === 'assets' ? assets : n === 'downloads' ? downloads : null };
+})();`;
+
+(async () => {
+  const browser = await chromium.launch();
+  const errores = [];
+  async function pagina(vp, extra = {}) {
+    const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, ...extra });
+    const page = await ctx.newPage();
+    page.on('pageerror', e => errores.push('pageerror: ' + e.message));
+    page.on('console', m => { if (m.type() === 'error') errores.push('console: ' + m.text()); });
+    await page.addInitScript(MOCK);
+    await page.route('**/*', async route => {
+      const u = new URL(route.request().url());
+      if (u.hostname === 'fonts.googleapis.com') return route.fulfill({ status: 200, contentType: 'text/css', body: '' });
+      if (u.hostname === 'cdn.jsdelivr.net') return route.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(H + '/vendor/' + path.basename(u.pathname)) });
+      if (u.pathname.startsWith('/_blob/')) return route.fulfill({ status: 200, contentType: 'image/jpeg', body: fs.readFileSync(SITE + '/g/instituto/inst5.jpg') });
+      let f = SITE + decodeURIComponent(u.pathname); if (f.endsWith('/')) f += 'index.html';
+      if (!fs.existsSync(f)) return route.fulfill({ status: 404, body: 'no' });
+      route.fulfill({ status: 200, contentType: TIPOS[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) });
+    });
+    await page.goto('http://mesa.test/index.html');
+    await page.waitForFunction(() => window.__mesa && window.__mesa.VP.img, null, { timeout: 15000 });
+    await page.waitForTimeout(500);
+    return page;
+  }
+  const E = p => p.evaluate(() => JSON.parse(JSON.stringify(window.__mesa.E)));
+  const ok = (c, t) => { console.log((c ? 'OK   ' : 'FALLA') + ' ' + t); if (!c) process.exitCode = 1; };
+
+  const page = await pagina({ width: 1440, height: 900 });
+  const bb = id => page.locator('#' + id).boundingBox();
+  const lienzo = async id => page.locator('#' + id + ' canvas').boundingBox();
+  let P = await lienzo('lPlanta'), A = await lienzo('lAlzado'), Q = await lienzo('lPersp');
+  const en = (R, fx, fy) => page.mouse.click(R.x + R.width * fx, R.y + R.height * fy);
+  const arrastreEn = async (R, pts) => { await page.mouse.move(R.x + R.width * pts[0][0], R.y + R.height * pts[0][1]); await page.mouse.down();
+    for (const [fx, fy] of pts.slice(1)) await page.mouse.move(R.x + R.width * fx, R.y + R.height * fy, { steps: 4 }); await page.mouse.up(); };
+
+  // los cuatro visores, dos por dos
+  const [bP, bA, bQ, b3] = await Promise.all(['vPlanta', 'vAlzado', 'vPersp', 'v3D'].map(bb));
+  ok(Math.abs(bP.y - bA.y) < 2 && Math.abs(bQ.y - b3.y) < 2 && bQ.y > bP.y && Math.abs(bP.x - bQ.x) < 2, 'cuatro visores, dos por dos: planta y alzado arriba, perspectiva y 3D abajo');
+  // planta: escala, medida, pieza
+  await page.click('.herr[data-visor=planta] button[data-t=escala]'); await en(P, 0.30, 0.75); await en(P, 0.60, 0.75);
+  await page.waitForSelector('.flota input'); await page.fill('.flota input', '27,55'); await page.keyboard.press('Enter');
+  let e = await E(page); ok(e.planta.escala && Math.abs(e.planta.escala.m - 27.55) < 1e-9, 'escala 27,55 m (con coma)');
+  await page.click('.herr[data-visor=planta] button[data-t=pieza]');
+  for (const [x, y] of [[0.40, 0.35], [0.55, 0.35], [0.55, 0.55], [0.40, 0.55], [0.40, 0.35]]) await en(P, x, y);
+  e = await E(page); ok(e.planta.piezas.length === 1 && e.planta.piezas[0].pts.length === 4, 'pieza P1 de cuatro esquinas');
+  // dibujar en la planta: línea recta y trazo a mano, con color
+  await page.click('.herr[data-visor=planta] button[data-t=linea]');
+  ok(await page.locator('.colores[data-visor=planta]').isVisible(), 'al dibujar salen los colores');
+  await en(P, 0.15, 0.20); await en(P, 0.25, 0.30); await en(P, 0.35, 0.20); await page.keyboard.press('Enter');
+  e = await E(page); ok(e.planta.dibujos.length === 1 && e.planta.dibujos[0].tipo === 'linea' && e.planta.dibujos[0].pts.length === 3, 'línea de tres puntos en la planta');
+  await page.click('.colores[data-visor=planta] button >> nth=1');
+  await page.click('.herr[data-visor=planta] button[data-t=trazo]');
+  await arrastreEn(P, [[0.62, 0.20], [0.66, 0.26], [0.72, 0.22], [0.78, 0.30], [0.82, 0.24]]);
+  e = await E(page); const tr = e.planta.dibujos[1];
+  ok(e.planta.dibujos.length === 2 && tr.tipo === 'trazo' && tr.pts.length > 5 && tr.color === '#4d8dff', 'trazo a mano en azul: ' + (tr ? tr.pts.length : 0) + ' puntos');
+  await page.click('.herr[data-visor=planta] button[data-t=borrar]'); await en(P, 0.20, 0.25);
+  e = await E(page); ok(e.planta.dibujos.length === 1 && e.planta.dibujos[0].tipo === 'trazo', 'borrar la línea');
+  // el 3D sale aunque falten datos: la pieza sin altura, en rojo, y dice qué falta
+  let est3 = await page.evaluate(() => window.__mesa.T.g.children.filter(o => o.userData.pieza).map(o => o.userData.estado));
+  ok(est3.length === 1 && est3[0] === 'rojo', 'el 3D levanta P1 sin altura medida, en rojo (supuesta)');
+  ok((await page.locator('#p3d').textContent()).includes('altura de P1'), 'el 3D dice qué falta: «' + (await page.locator('#p3d').textContent()) + '»');
+  const lineas3 = await page.evaluate(() => window.__mesa.T.g.children.filter(o => o.type === 'Line').length);
+  ok(lineas3 >= 2, 'lo dibujado y la escala de la planta salen en el 3D: ' + lineas3 + ' líneas');
+  // alzado con varias fotos: tocar, arrastrar con el ratón y el «+»
+  await page.click('#tira .f >> nth=0'); await page.waitForFunction(() => window.__mesa.VA.img);
+  await page.click('#tira .f >> nth=1'); await page.waitForTimeout(300);
+  const t2 = await page.locator('#tira .f >> nth=2').boundingBox(); A = await lienzo('lAlzado');
+  await page.mouse.move(t2.x + t2.width / 2, t2.y + t2.height / 2); await page.mouse.down();
+  await page.mouse.move(t2.x + t2.width / 2, t2.y - 60, { steps: 4 }); await page.mouse.move(A.x + A.width / 2, A.y + A.height / 2, { steps: 8 });
+  ok(await page.locator('.fantasma').count() === 1 && await page.locator('#lAlzado.sobre').count() === 1, 'al arrastrar, la foto va con el ratón y el alzado se marca');
+  await page.mouse.up(); await page.waitForTimeout(300);
+  e = await E(page); ok(e.alzados.length === 3, 'arrastrar una tercera foto de la tira al alzado: ' + e.alzados.length + ' fotos');
+  await page.click('#vtabsAlzado button[title="Añadir fotos"]'); await page.waitForSelector('#selector');
+  await page.click('#selector .rejilla button >> nth=4'); await page.waitForTimeout(300);
+  e = await E(page); ok(e.alzados.length === 4 && await page.locator('#vtabsAlzado .mini').count() === 4 && !(await page.locator('#selector').count()), 'el «+» del alzado deja elegir otra foto: ' + e.alzados.length + ' fotos');
+  await page.click('#vtabsAlzado .mini >> nth=0'); await page.waitForTimeout(300);
+  ok(await page.evaluate(() => window.__mesa.S.az) === 0, 'se pasa de una foto a otra');
+  A = await lienzo('lAlzado');
+  await page.click('.herr[data-visor=alzado] button[data-t=ref]'); await en(A, 0.30, 0.80); await en(A, 0.70, 0.80);
+  await page.waitForSelector('.flota .op'); await page.locator('.flota .op', { hasText: 'P1 lado 1' }).click();
+  await page.click('.herr[data-visor=alzado] button[data-t=altura]'); await en(A, 0.50, 0.80); await en(A, 0.50, 0.60);
+  e = await E(page); ok(e.planta.piezas[0].h > 0 && e.planta.piezas[0].estado === 'ambar', 'altura de P1 desde el alzado: ' + e.planta.piezas[0].h + ' m, en ámbar (una medida)');
+  ok(e.alzados[0].ref.plan && e.alzados[0].ref.plan.pieza === e.planta.piezas[0].id, 'la referencia sabe en qué lado de la planta está');
+  await page.waitForFunction(() => window.__mesa.T.g.children.some(o => o.userData.alzado), null, { timeout: 8000 }).catch(() => {});
+  ok(await page.evaluate(() => window.__mesa.T.g.children.some(o => o.userData.alzado)), 'la foto del alzado se levanta en el 3D sobre su lado de la planta');
+  await page.evaluate(() => { const E = window.__mesa.E; E.alzados[1].ref = JSON.parse(JSON.stringify(E.alzados[0].ref)); E.alzados[1].alturas = [Object.assign(JSON.parse(JSON.stringify(E.alzados[0].alturas[0])), { id: 'x2' })]; window.__mesa.cambio(); });
+  e = await E(page); ok(e.planta.piezas[0].estado === 'verde', 'dos alzados que dan la misma altura: P1 en verde');
+  await page.click('.herr[data-visor=planta] button[data-t=pieza]');
+  for (const [x, y] of [[0.62, 0.45], [0.75, 0.45], [0.75, 0.6], [0.62, 0.6], [0.62, 0.45]]) await en(P, x, y);
+  ok((await page.locator('#p3d').textContent()).includes('altura de P2'), 'con una pieza nueva, el 3D pide su altura: «' + (await page.locator('#p3d').textContent()) + '»');
+  ok((await page.locator('#ley').textContent()).replace(/\s/g, '') === '101', 'leyenda del 3D: 1 verde, 0 ámbar, 1 rojo');
+  await page.click('.herr[data-visor=alzado] button[data-t=linea]'); await en(A, 0.2, 0.3); await en(A, 0.4, 0.3); await page.mouse.dblclick(A.x + A.width * 0.4, A.y + A.height * 0.3);
+  e = await E(page); ok(e.alzados[0].dibujos.length === 1, 'dibujar sobre la foto del alzado');
+  // perspectiva: tocar su hueco, tocar una foto de la tira, dibujar
+  await page.click('#vacioPersp', { position: { x: 30, y: 30 } }); await page.click('#tira .f >> nth=3');
+  await page.waitForFunction(() => window.__mesa.VPe.img, null, { timeout: 8000 });
+  e = await E(page); ok(e.perspectivas.length === 1 && e.alzados.length === 4, 'la foto va a la perspectiva');
+  Q = await lienzo('lPersp');
+  await page.click('.herr[data-visor=persp] button[data-t=linea]'); await en(Q, 0.2, 0.2); await en(Q, 0.5, 0.4); await en(Q, 0.7, 0.2); await page.mouse.dblclick(Q.x + Q.width * 0.7, Q.y + Q.height * 0.2);
+  await page.click('.herr[data-visor=persp] button[data-t=trazo]'); await arrastreEn(Q, [[0.2, 0.6], [0.3, 0.7], [0.45, 0.62], [0.6, 0.75]]);
+  e = await E(page); ok(e.perspectivas[0].dibujos.length === 2, 'dibujar en la perspectiva: línea y trazo');
+  // 3D hecho por el sistema
+  const n3 = await page.evaluate(() => window.__mesa.T.g.children.filter(o => o.userData.pieza).length); ok(n3 === 2, '3D con las dos piezas: ' + n3);
+  // guardar
+  await page.waitForTimeout(1600);
+  const g = await page.evaluate(() => window.__db['edificios/crematorio']);
+  ok(g && g.planta.dibujos.length === 1 && g.alzados.length === 4 && g.perspectivas[0].dibujos.length === 2 && g.planta.piezas[0].h > 0 && g.planta.piezas.length === 2, 'todo guardado: planta, cuatro alzados, perspectiva y dibujos');
+  ok(!JSON.stringify(g).match(/\[\s*\[/), 'sin listas dentro de listas');
+  ok(await page.locator('#estado').textContent() === 'Guardado', 'el indicador dice Guardado');
+  await page.screenshot({ path: OUT + '/cuadro.png' });
+  await page.click('#bDeshacer'); e = await E(page); ok(e.perspectivas[0].dibujos.length === 1, 'deshacer quita el último trazo');
+  await page.setInputFiles('#archivo', SITE + '/g/instituto/inst10.jpg'); await page.waitForFunction(() => window.__mesa.E.fotos.length === 1); ok(true, 'subir una foto a la tira');
+  await page.click('#edif button:has-text("Instituto")'); await page.waitForTimeout(700); e = await E(page); ok(e.planta.piezas.length === 0 && e.perspectivas.length === 0, 'el Instituto empieza vacío');
+  await page.click('#edif button:has-text("Crematorio")'); await page.waitForTimeout(900); e = await E(page); ok(e.planta.piezas.length === 2 && e.alzados.length === 4 && e.perspectivas.length === 1, 'al volver, el Crematorio sigue igual');
+
+  // colocar los visores
+  const arrastrar = async (sel, dx, dy) => { const s = await page.locator(sel).boundingBox(); const x = s.x + s.width / 2, y = s.y + s.height / 2;
+    await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx, y + dy, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(150); };
+  let a1 = await bb('vPlanta'), a2 = await bb('vAlzado'); await arrastrar('#s1', -150, 0); let c1 = await bb('vPlanta'), c2 = await bb('vAlzado');
+  ok(c1.width < a1.width - 100 && c2.width > a2.width + 100, `separación vertical: planta ${Math.round(a1.width)}→${Math.round(c1.width)} px`);
+  a1 = await bb('vPlanta'); await arrastrar('#s2', 0, 80); c1 = await bb('vPlanta'); ok(c1.height > a1.height + 50, `separación horizontal: planta ${Math.round(a1.height)}→${Math.round(c1.height)} px de alto`);
+  await page.click('#disp button[data-m=grande]'); await page.waitForTimeout(250);
+  const VV = await bb('visores'); let [gP, gA, gQ, g3] = await Promise.all(['vPlanta', 'vAlzado', 'vPersp', 'v3D'].map(bb));
+  ok(gP.width > VV.width * 0.55 && Math.abs(gA.x - gQ.x) < 2 && Math.abs(gQ.x - g3.x) < 2 && gA.y < gQ.y && gQ.y < g3.y, 'una grande y tres al lado');
+  await page.click('#v3D .mx'); await page.waitForTimeout(250); g3 = await bb('v3D'); ok(g3.width > VV.width * 0.55, 'el 3D pasa a ser el grande');
+  await page.click('#disp button[data-m=arriba]'); await page.waitForTimeout(250); [gP, gA, gQ, g3] = await Promise.all(['vPlanta', 'vAlzado', 'vPersp', 'v3D'].map(bb));
+  ok(g3.width > VV.width * 0.95 && Math.abs(gP.y - gA.y) < 2 && Math.abs(gA.y - gQ.y) < 2 && gP.y > g3.y, 'una grande arriba y tres debajo');
+  const h0 = g3.height; await arrastrar('#s1', 0, 90); g3 = await bb('v3D'); ok(g3.height > h0 + 60, 'arriba: arrastrar la hace más alta');
+  await page.click('#disp button[data-m=fila]'); await page.waitForTimeout(250); [gP, gA, gQ, g3] = await Promise.all(['vPlanta', 'vAlzado', 'vPersp', 'v3D'].map(bb));
+  ok(Math.abs(gP.y - g3.y) < 2 && gP.x < gA.x && gA.x < gQ.x && gQ.x < g3.x, 'cuatro en fila');
+  ok(await page.locator('#vPlanta .herr .tx >> nth=0').evaluate(x => getComputedStyle(x).display) === 'none', 'en un visor estrecho los botones quedan solo con dibujo');
+  await page.screenshot({ path: OUT + '/fila.png' });
+  await page.reload(); await page.waitForFunction(() => window.__mesa && window.__mesa.VP.img, null, { timeout: 15000 }); await page.waitForTimeout(300);
+  ok(await page.evaluate(() => window.__mesa.D.modo) === 'fila', 'al volver a abrir, sigue como lo dejaste');
+  for (const s of ['#s1', '#s2', '#s3']) await page.dblclick(s); await page.waitForTimeout(150);
+  const w = await Promise.all(['vPlanta', 'vAlzado', 'vPersp', 'v3D'].map(bb)); ok(Math.max(...w.map(x => x.width)) - Math.min(...w.map(x => x.width)) < 4, 'doble clic en las separaciones: iguales');
+
+
+  // editar y crear: encuadrar, arrastrar esquinas, imán, ángulo recto, piezas encima, círculo, descargar
+  await page.click('#disp button[data-m=cuadro]'); await page.waitForTimeout(300);
+  await page.click('.herr[data-visor=planta] button[data-t=mover]');
+  const enImg = async (x, y) => page.evaluate(([x, y]) => { const V = window.__mesa.VP, r = V.cv.getBoundingClientRect(), q = V.aP({ x, y }); return [r.left + q.x, r.top + q.y]; }, [x, y]);
+  const clicImg = async (x, y, dx = 0, dy = 0) => { const [X, Y] = await enImg(x, y); await page.mouse.click(X + dx, Y + dy); };
+  const sFit = await page.evaluate(() => window.__mesa.VP.v.s); P = await lienzo('lPlanta');
+  await page.mouse.move(P.x + P.width / 2, P.y + P.height / 2); await page.mouse.wheel(0, -400); await page.waitForTimeout(100);
+  const sZoom = await page.evaluate(() => window.__mesa.VP.v.s);
+  await page.mouse.dblclick(P.x + 12, P.y + 12); await page.waitForTimeout(100);
+  ok(sZoom > sFit * 1.2 && Math.abs(await page.evaluate(() => window.__mesa.VP.v.s) - sFit) < 1e-6, 'doble clic con Mover encuadra la planta');
+  // tras volver a abrir, el edificio está vacío (la base de datos de prueba se reinicia): escala y P1 otra vez
+  await page.click('.herr[data-visor=planta] button[data-t=escala]'); await clicImg(300, 800); await clicImg(600, 800);
+  await page.waitForSelector('.flota input'); await page.fill('.flota input', '57,1'); await page.keyboard.press('Enter');
+  await page.click('.herr[data-visor=planta] button[data-t=pieza]'); for (const [x, y] of [[400, 350], [550, 350], [550, 550], [400, 550], [400, 350]]) await clicImg(x, y);
+  await page.click('.herr[data-visor=planta] button[data-t=mover]');
+  let p1 = (await E(page)).planta.piezas[0]; const v0 = p1.pts[0]; const hist0 = await page.evaluate(() => window.__mesa.S.hist.length);
+  let [X0, Y0] = await enImg(v0.x, v0.y); await page.mouse.move(X0, Y0); await page.mouse.down(); await page.mouse.move(X0 + 40, Y0 + 5, { steps: 5 }); await page.mouse.up(); await page.waitForTimeout(200);
+  p1 = (await E(page)).planta.piezas[0];
+  ok(p1.pts[0].x > v0.x + 5 && await page.evaluate(() => window.__mesa.S.hist.length) === hist0 + 1, 'arrastrar una esquina de P1 la mueve (' + v0.x.toFixed(0) + '→' + p1.pts[0].x.toFixed(0) + ' px)');
+  await page.click('#bDeshacer'); p1 = (await E(page)).planta.piezas[0]; ok(Math.abs(p1.pts[0].x - v0.x) < 1e-6, 'deshacer devuelve la esquina a su sitio');
+  const v1 = p1.pts[1];
+  await page.click('.herr[data-visor=planta] button[data-t=pieza]');
+  await clicImg(v1.x, v1.y, 4, 3); await clicImg(v1.x, v1.y, 4, 70);
+  await page.click('#bRecto'); ok(await page.locator('#bRecto').getAttribute('aria-pressed') === 'true', 'botón de ángulo recto');
+  await clicImg(v1.x, v1.y, 70, 80); await clicImg(v1.x, v1.y, 72, -5); await clicImg(v1.x, v1.y, 2, 1);
+  await page.click('#bRecto');
+  e = await E(page); const pz = e.planta.piezas[e.planta.piezas.length - 1];
+  const dot = (() => { const [a, b, c] = pz.pts; const u = [b.x - a.x, b.y - a.y], w = [c.x - b.x, c.y - b.y]; return (u[0] * w[0] + u[1] * w[1]) / Math.hypot(...u) / Math.hypot(...w); })();
+  ok(pz.pts.length === 4 && pz.pts[0].x === v1.x && pz.pts[0].y === v1.y, 'imán: la pieza nueva empieza justo en la esquina de P1');
+  ok(Math.abs(dot) < 0.01, 'ángulo recto: el segundo lado sale a 90° del primero (coseno ' + dot.toFixed(4) + ')');
+  const cP1 = (() => { let x = 0, y = 0; p1.pts.forEach(q => { x += q.x; y += q.y; }); return { x: x / p1.pts.length, y: y / p1.pts.length }; })();
+  for (const [dx, dy] of [[-12, -10], [12, -10], [12, 10], [-12, 10], [-12, -10]]) await clicImg(cP1.x, cP1.y, dx, dy);
+  await page.waitForTimeout(200);
+  const encima = await page.evaluate(() => { const E = window.__mesa.E, n = E.planta.piezas[E.planta.piezas.length - 1].id, p1 = E.planta.piezas[0].id; const ms = window.__mesa.T.g.children.filter(o => o.userData.pieza);
+    const m = ms.find(o => o.userData.pieza === n), b = ms.find(o => o.userData.pieza === p1); return [m.userData.base, b.userData.base + b.userData.altura]; });
+  ok(encima[0] > 0 && Math.abs(encima[0] - encima[1]) < 0.01, 'una pieza dibujada dentro de P1 se pone encima en el 3D (base ' + encima[0].toFixed(2) + ' m)');
+  await page.click('.herr[data-visor=planta] button[data-t=circulo]');
+  await clicImg(cP1.x, cP1.y, -140, 90); await clicImg(cP1.x, cP1.y, -100, 90); await page.waitForTimeout(200);
+  e = await E(page); const ci = e.planta.piezas[e.planta.piezas.length - 1];
+  ok(ci.forma === 'circulo' && ci.pts.length === 48, 'pieza redonda: centro y borde (' + ci.nombre + ')');
+  await page.click('#vacioAlzado', { position: { x: 20, y: 20 } }); await page.click('#tira .f >> nth=0'); await page.waitForFunction(() => window.__mesa.VA.img, null, { timeout: 8000 });
+  A = await lienzo('lAlzado'); await page.click('.herr[data-visor=alzado] button[data-t=ref]'); await en(A, 0.3, 0.9); await en(A, 0.6, 0.9);
+  await page.waitForSelector('.flota .op'); ok(await page.locator('.flota .op', { hasText: ci.nombre + ' diámetro' }).count() === 1, 'la referencia del alzado ofrece el diámetro de la pieza redonda');
+  await page.keyboard.press('Escape');
+  ok(await page.locator('#bDescargar').isVisible(), 'botón para descargar el 3D');
+  await page.click('#bDescargar'); await page.waitForTimeout(400);
+  const dsc = await page.evaluate(() => window.__descarga);
+  ok(dsc && dsc.filename === 'crematorio_3d.zip' && dsc.cab[0] === 0x50 && dsc.cab[1] === 0x4b && dsc.texto.includes('crematorio.stl') && dsc.texto.includes('medidas.json'), 'descarga: un .zip con el STL y las medidas (' + (dsc ? dsc.n : 0) + ' bytes)');
+
+  if (dsc) fs.writeFileSync(OUT + '/descarga.zip', Buffer.from(dsc.b64, 'base64'));
+  const estrecha = await pagina({ width: 760, height: 850 });
+  ok(await estrecha.locator('#vPlanta').isVisible() && await estrecha.locator('#vAlzado').isVisible() && await estrecha.locator('#v3D').isVisible() && !(await estrecha.locator('.tabs').isVisible()), 'ventana estrecha (760 px, al lado del chat): se ven los cuatro visores');
+  await estrecha.screenshot({ path: OUT + '/estrecha.png' });
+
+
+  // ---- con el dedo (tableta): tocar, dibujar, acabar/cancelar, ángulo recto suelto; y al final arrastrar fotos y deslizar la tira
+  const tab = await pagina({ width: 810, height: 1080 }, { hasTouch: true });
+  const cdp = await tab.context().newCDPSession(tab);
+  const dedo = async (pts, pasos = 10) => { const t = (type, q) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: q[0], y: q[1], id: 1 }] });
+    await t('touchStart', pts[0]); for (let i = 1; i < pts.length; i++) for (let k = 1; k <= pasos; k++) await t('touchMove', [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k / pasos, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k / pasos]);
+    await t('touchEnd', pts[pts.length - 1]); await tab.waitForTimeout(250); };
+  const tbb = id => tab.locator('#' + id).boundingBox(), centro = b => [b.x + b.width / 2, b.y + b.height / 2];
+  ok(await tab.evaluate(() => document.getElementById('tira').scrollLeft) === 0 && await tab.locator('#tira .sub').isVisible(), 'la tira empieza con «Subir fotos» a la vista');
+  let f0 = await tab.locator('#tira .f >> nth=0').boundingBox(); await tab.touchscreen.tap(...centro(f0)); await tab.waitForTimeout(300);
+  ok(await tab.evaluate(() => window.__mesa.E.alzados.length) === 1, 'con el dedo: tocar una foto la manda al alzado');
+  const toca = async (R, fx, fy) => { await tab.touchscreen.tap(R.x + R.width * fx, R.y + R.height * fy); await tab.waitForTimeout(90); };
+  await tab.locator('.herr[data-visor=alzado] button[data-t=linea]').tap(); let La = await tbb('lAlzado');
+  await toca(La, 0.3, 0.3); await toca(La, 0.3, 0.6); await toca(La, 0.6, 0.7);
+  ok(await tab.locator('#lAlzado .acciones').isVisible(), 'con el dedo: al dibujar una línea salen «Acabar» y «Cancelar»');
+  await tab.locator('#lAlzado .acciones button:has-text("Acabar")').tap(); await tab.waitForTimeout(200);
+  let te = await tab.evaluate(() => window.__mesa.E.alzados[0].dibujos); ok(te.length === 1 && te[0].pts.length === 3, '«Acabar» cierra la línea de tres puntos');
+  await toca(La, 0.2, 0.2); await toca(La, 0.4, 0.2); await tab.locator('#lAlzado .acciones button:has-text("Cancelar")').tap(); await tab.waitForTimeout(150);
+  te = await tab.evaluate(() => ({ n: window.__mesa.E.alzados[0].dibujos.length, tmp: window.__mesa.VA.tmp.length })); ok(te.n === 1 && te.tmp === 0 && !(await tab.locator('#lAlzado .acciones').isVisible()), '«Cancelar» tira lo que llevaba y no guarda nada');
+  await tab.locator('.herr[data-visor=planta] button[data-t=linea]').tap(); await tab.locator('#bRecto').tap();
+  ok(await tab.locator('#bRecto').getAttribute('aria-pressed') === 'true', 'ángulo recto activado en la planta');
+  const Lpl = await tbb('lPlanta');
+  await toca(Lpl, 0.2, 0.2); await toca(Lpl, 0.2, 0.4); await toca(Lpl, 0.35, 0.55); await tab.locator('#lPlanta .acciones button:has-text("Acabar")').tap(); await tab.waitForTimeout(150);
+  await toca(Lpl, 0.5, 0.2); await toca(Lpl, 0.5, 0.4); await toca(Lpl, 0.62, 0.41); await tab.locator('#lPlanta .acciones button:has-text("Acabar")').tap(); await tab.waitForTimeout(150);
+  const dp = await tab.evaluate(() => window.__mesa.E.planta.dibujos.map(d => d.pts));
+  const tol = Math.abs(dp[1][2].y - dp[1][1].y);
+  const esperado = await tab.evaluate(([w, h]) => { const q = window.__mesa.VP.aI(w * 0.35, h * 0.55); return [q.x, q.y]; }, [Lpl.width, Lpl.height]);
+  ok(dp.length === 2 && Math.hypot(dp[0][2].x - esperado[0], dp[0][2].y - esperado[1]) < 0.3, 'ángulo recto activo: un punto a ~50° queda donde se toca, libre');
+  ok(tol < 0.2, 'ángulo recto activo: un punto a ~6° de recto se pega (diferencia de ' + tol.toFixed(2) + ' px)');
+  await tab.locator('.herr[data-visor=alzado] button[data-t=linea]').tap();
+  ok(await tab.locator('#bRecto').getAttribute('aria-pressed') === 'false', 'al pasar al alzado se suelta el ángulo recto');
+  await tab.locator('.herr[data-visor=planta] button[data-t=linea]').tap(); await tab.locator('#bRecto').tap(); await tab.locator('.herr[data-visor=alzado] button[data-t=linea]').tap();
+  await tab.locator('#bRecto').tap(); await toca(La, 0.1, 0.9); await tab.locator('#lAlzado .acciones button:has-text("Cancelar")').tap();
+  ok(await tab.locator('#bRecto').getAttribute('aria-pressed') === 'false', 'tocar el alzado con el ángulo recto activo lo suelta');
+  await toca(La, 0.3, 0.2); await toca(La, 0.3, 0.5); await toca(La, 0.7, 0.4); await tab.locator('#lAlzado .acciones button:has-text("Acabar")').tap(); await tab.waitForTimeout(200);
+  const libre = await tab.evaluate(([w, h]) => { const V = window.__mesa.VA, d = window.__mesa.E.alzados[0].dibujos.slice(-1)[0], esp = [[0.3, 0.2], [0.3, 0.5], [0.7, 0.4]].map(([fx, fy]) => V.aI(w * fx, h * fy)); return d.pts.map((q, i) => Math.hypot(q.x - esp[i].x, q.y - esp[i].y)); }, [La.width, La.height]);
+  ok(libre.length === 3 && libre.every(x => x < 0.3), 'alzado: la línea queda donde se toca, sin atarla a 90° (errores ' + libre.map(x => x.toFixed(2)).join(', ') + ' px)');
+  // arrastres con el dedo (al final: tras ellos, el programa de pruebas pierde los «clic» siguientes)
+  let f1 = await tab.locator('#tira .f >> nth=1').boundingBox(); const Lp = await tbb('lPersp'), cf1 = centro(f1);
+  await dedo([cf1, [cf1[0] + 15, cf1[1] - 20], centro(Lp)]);
+  te = await tab.evaluate(() => ({ p: window.__mesa.E.perspectivas.length, a: window.__mesa.E.alzados.length, fant: document.querySelectorAll('.fantasma').length }));
+  ok(te.p === 1 && te.a === 1 && te.fant === 0, 'con el dedo: arrastrar una foto de la tira a la Perspectiva vacía la pone ahí');
+  const s0 = await tab.evaluate(() => document.getElementById('tira').scrollLeft); const f2 = await tab.locator('#tira .f >> nth=2').boundingBox(), cf2 = centro(f2);
+  await dedo([cf2, [cf2[0] - 140, cf2[1] + 2]]);
+  te = await tab.evaluate(() => ({ s: document.getElementById('tira').scrollLeft, p: window.__mesa.E.perspectivas.length, a: window.__mesa.E.alzados.length }));
+  ok(te.s > s0 + 100 && te.p === 1 && te.a === 1, 'con el dedo: deslizar la tira de lado la desplaza sin mover ninguna foto (' + Math.round(s0) + '→' + Math.round(te.s) + ' px)');
+  await tab.screenshot({ path: OUT + '/tableta.png' });
+
+  const movil = await pagina({ width: 390, height: 844 });
+  ok(await movil.locator('.tabs button').count() === 4, 'móvil: cuatro pestañas');
+  await movil.click('.tabs button[data-v=vPersp]'); await movil.waitForTimeout(250); ok(await movil.locator('#vPersp').isVisible() && !(await movil.locator('#vPlanta').isVisible()), 'móvil: la pestaña Perspectiva enseña la perspectiva');
+  const ancho = await movil.evaluate(() => document.documentElement.scrollWidth); ok(ancho <= 390, 'sin scroll lateral en móvil: ' + ancho);
+  await movil.click('.tabs button[data-v=vPlanta]'); await movil.waitForTimeout(250); await movil.screenshot({ path: OUT + '/movil.png' });
+
+  console.log(errores.length ? 'ERRORES:\n' + errores.join('\n') : 'sin errores en la consola');
+  await browser.close();
+})();

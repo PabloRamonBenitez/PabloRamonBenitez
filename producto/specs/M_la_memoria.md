@@ -28,6 +28,9 @@
    - CLAUDE.md dice: tras un resumen, leer la memoria antes de hacer nada.
 5. **Lo que corrige Pablo no se pierde.** Cada corrección tiene la comprobación que la vigila o dice por qué no se puede convertir en comprobación.
 6. **Se escribe al momento, no al final.** Cada decisión, lección, aporte o respuesta de Pablo entra en la memoria en el mismo cambio que la aplica. Los encargos a otros agentes se escriben desde la memoria, y lo que encuentren vuelve a ella.
+7. **Un solo sitio para cada cosa.**
+   - En docs/ quedan solo los documentos vivos; los informes y mapas de días pasados van a docs/historico/.
+   - Nada se congela ni se archiva sin una decisión que diga por qué y qué se queda de ello.
 
 ## Cómo se comprueba (`specs/pruebas/test_M_memoria.py`)
 
@@ -40,11 +43,15 @@
 | M2.4 aportes a salvo | Cada aporte de Pablo en el repositorio (y existe) o fuera con huella; entre ellos el agente, archiscan y el Salut |
 | M2.5 preguntas | Cada una respondida o pendiente; la de la maqueta, apuntada |
 | M2.6 página al día | MEMORIA.md sale de memoria.json |
+| M2.7 documentos vivos | En docs/ solo los vivos que lista la memoria; lo demás, a docs/historico/ |
+| M2.8 lo congelado, con su decisión | Cada cosa en legado/ o archivo/ aparece en una decisión |
 | M3 nada efímero | Ningún archivo vivo cita carpetas que se borran (hoy 16) |
 | M4 arranque | Una sesión nueva enseña intención, decisiones y preguntas pendientes |
 | M5 correcciones | Las 82, cada una con su comprobación o su porqué (hoy 52 sin nada) |
 
-**Hoy:** fallan las 10.
+M2.3 pide además que esté lo aprendido en la semana del Salut (las generatrices, lo que tapa la visera, dos referencias por medida), sin las cifras de la maqueta, para que pueda leerlo un lector a ciegas.
+
+**Hoy:** fallan las 12.
 
 **Lo que necesita a Pablo:**
 - el visto bueno para llevar todo a la rama principal;

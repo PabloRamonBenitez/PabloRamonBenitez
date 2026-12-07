@@ -69,6 +69,9 @@ def test_M2_3_cada_decision_dice_por_que_y_cada_leccion_que_prueba_la_vigila():
     for c in M["conocimiento"]:
         assert c.get("leccion") and c.get("prueba"), f"lección sin prueba: {c}"
         assert any(p in pruebas or p in comprobaciones_ for p in re.split(r"[,\s]+", c["prueba"]) if p), f"la prueba de «{c['leccion'][:60]}» no existe: {c['prueba']}"
+    # lo aprendido en la semana del Salut (las generatrices, lo que tapa la visera, dos referencias por medida), sin las cifras de la
+    # maqueta, para que lo pueda leer un lector a ciegas
+    assert any("salut" in str(c.get("de_donde", "")).lower() for c in M["conocimiento"]), "no está lo aprendido en la semana del Salut"
 
 
 def test_M2_4_lo_que_ha_dado_pablo_esta_a_salvo_y_se_sabe_donde():
@@ -95,6 +98,28 @@ def test_M2_5_cada_pregunta_a_pablo_tiene_respuesta_o_sigue_pendiente():
         assert p.get("fecha") and p.get("pregunta") and p.get("estado") in ("respondida", "pendiente")
         if p["estado"] == "respondida": assert p.get("respuesta")
     assert any("maqueta" in p["pregunta"].lower() for p in M["preguntas"])
+
+
+def test_M2_7_en_docs_solo_quedan_los_documentos_vivos():
+    """Se espera: en docs/ solo están los documentos vivos que lista la memoria («documentos_vivos»); los informes y mapas de días
+    pasados van a docs/historico/. Hoy hay unos 24 documentos de estado, cuatro dicen ser «lo principal» y se contradicen."""
+    M = _memoria(); vivos = set(M.get("documentos_vivos") or [])
+    assert vivos, "la memoria no dice cuáles son los documentos vivos"
+    sueltos = sorted(f for f in os.listdir(os.path.join(PRODUCTO, "docs")) if os.path.isfile(os.path.join(PRODUCTO, "docs", f)) and f"docs/{f}" not in vivos)
+    assert not sueltos, f"documentos en docs/ que no son vivos (van a docs/historico/): {sueltos[:8]}"
+
+
+def test_M2_8_lo_congelado_o_archivado_tiene_su_decision():
+    """Se espera: cada cosa congelada o archivada (lo que hay en legado/ o archivo/) aparece en una decisión de la memoria que dice
+    por qué y qué se queda de ella. Hoy los cambios de rumbo dejan atrás piezas (el agente, el algoritmo, archiscan) sin decirlo."""
+    M = _memoria(); afectados = {a for d in M["decisiones"] for a in d.get("afecta", [])}
+    sin = []
+    for base in ("legado", "archivo"):
+        d = os.path.join(PRODUCTO, base)
+        if not os.path.isdir(d): continue
+        sin += [f"{base}/{x}" for x in sorted(os.listdir(d)) if not x.startswith(".") and not any(a.rstrip("/") in (f"{base}/{x}", x) for a in afectados)]
+    assert not sin, f"congelado o archivado sin decisión: {sin[:8]}"
+    assert any(d.get("afecta") for d in M["decisiones"]), "ninguna decisión dice a qué partes afecta"
 
 
 def test_M2_6_la_pagina_de_la_memoria_esta_al_dia():

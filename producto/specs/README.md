@@ -9,6 +9,13 @@ Cómo se trabaja desde el 07/12/2026, a petición de Pablo («escribe los specs 
 
 Las pruebas usan edificios inventados con su verdad exacta, dibujados con una cámara propia de las pruebas (`specs/pruebas/escena.py`). Nunca usan las funciones del programa para fabricar sus datos: si lo hicieran, un fallo de esas funciones se taparía a sí mismo.
 
+**En total: 14 specs y 118 pruebas, de las que hoy fallan 109.**
+- 5 de arquitectura (A1–A5): 37 pruebas, fallan 34.
+- 1 de memoria (M): 12 pruebas, fallan 12.
+- 8 del método (E1–E8): 69 pruebas, fallan 63.
+
+Las 9 que pasan vigilan que un arreglo no rompa lo que ya funciona.
+
 Para lanzarlas, desde `producto/`:
 - todas: `python -m pytest specs -q`;
 - sin las lentas: `python -m pytest specs -q -m "not lenta"`.
@@ -24,6 +31,14 @@ Lo que falla de base no es una pieza: es que las piezas no forman un programa. E
 | A3 | [El algoritmo entrenado, dentro del camino](A3_el_algoritmo.md) | Una entrada y una salida; cuenta bien lo que ve; dice «no aplica»; la puerta compara sus plantas con el volumen; un solo modelo registrado; calidad medida | 11 | 11 |
 | A4 | [Una sola manera de hacer cada cosa](A4_una_sola_manera.md) | Una cámara, un generador de volumen, el legado aparte | 6 | 3 |
 | A5 | [El mapa del producto, siempre al día](A5_el_mapa_al_dia.md) | El mapa sale del código; «¿dónde estamos?» de cada edificio; documentos sin citas rotas | 5 | 5 |
+
+## La memoria del proyecto
+
+Por qué se pierden una y otra vez la intención y el conocimiento: [`memoria/AUDITORIA_MEMORIA.md`](../memoria/AUDITORIA_MEMORIA.md).
+
+| | Spec | Lo esencial | Pruebas | Fallan hoy |
+|---|---|---|---|---|
+| M | [La memoria del proyecto](M_la_memoria.md) | Todo en la rama principal; una memoria escrita en seis partes (intención, decisiones, conocimiento, componentes, aportes, preguntas); nada en sitios que se borran; se enseña sola al empezar; cada corrección vigilada | 12 | 12 |
 
 ## El método (los ocho specs anteriores, dentro del camino)
 

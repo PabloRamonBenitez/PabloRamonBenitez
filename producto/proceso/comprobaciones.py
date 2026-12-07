@@ -252,6 +252,12 @@ def anillos_de_fotos(doc, S):
         c = v.get("camara") or {}
         if _tipo(doc, nombre) != "foto" or not c.get("anillos") or not v.get("tamano"): continue
         R = anillos_de_foto(v, margen=True); M = R.get("margen") or {}
+        if R.get("imposible"):
+            out.append(_hallazgo("anillos_de_fotos", f"los anillos marcados solo encajan con una cámara que no puede ser ({R['imposible']}): esta foto no mide nada; "
+                                 "hay que revisar las marcas, las cotas y el radio que se le dan", vista=nombre)); continue
+        if R.get("rumbo_sin_decir"):
+            out.append(_hallazgo("anillos_de_fotos", "rumbo sin decir: los anillos están todos en el eje y no dicen de qué lado está hecha la foto, y la vista no da su "
+                                 "\"rumbo\" (o \"rumbo_aprox\"); no se pone uno por defecto. Las cotas y los radios sí se comprueban", vista=nombre))
         if not M.get("aceptado", True) or R["error_px"] > max(3.0, 3 * float(c.get("error_px", 1.5))):
             out.append(_hallazgo("anillos_de_fotos", f"los anillos marcados no encajan con una cámara (se apartan {R['error_px']:.1f} px): esta foto no mide nada todavía", vista=nombre)); continue
         if R.get("ambigua"):

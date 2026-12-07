@@ -42,7 +42,7 @@ def _ejes_plano(pl):
 def fuentes_para_vista(fuentes, planos, pieza, vista, epoca=None):
     """Las fuentes que pueden dar una vista de una pieza, de la mejor a la peor, cada una con el método que pide y por qué.
     Un plano acotado manda; luego las fotos que miran esa vista de frente; luego las que la ven en escorzo (se abaten)."""
-    from .seleccion import finura, nombre_de
+    from legado.proceso_antiguo.seleccion import finura, nombre_de
     eje = set(EJES_DE[vista]); out = []
     for pl in (planos or {}).get("planos", []):
         if _ejes_plano(pl) == eje and (pieza in (pl.get("piezas") or {}) or not pl.get("piezas")):
@@ -152,9 +152,9 @@ def comprobar(var_tablero, trazada):
 def cadena(carpeta):
     """La decisión entera para un edificio. Devuelve un diccionario: el lugar, y por cada pieza (de lo grande a lo pequeño) sus tres
     vistas con la fuente y el método elegidos, el modo de volumen, si ya está trazada, lo que comprueba y lo siguiente que toca."""
-    from .tablero import resolver
+    from legado.proceso_antiguo.tablero import resolver
     T = _lee(carpeta, "tablero.json")
-    if not T: raise ValueError(f"{carpeta}: no hay tablero.json; ejecuta antes  python -m proceso.proyecto {carpeta}")
+    if not T: raise ValueError(f"{carpeta}: no hay tablero.json; ejecuta antes  python -m legado.proceso_antiguo.proyecto {carpeta}")
     E = _lee(carpeta, "tablero_estado.json") or resolver(T).informe(); F = _lee(carpeta, "fuentes.json") or {}; P = _lee(carpeta, "planos.json") or {}
     epoca = (T.get("epoca") or {}).get("valor") if isinstance(T.get("epoca"), dict) else T.get("epoca")
     V = {}
@@ -162,7 +162,7 @@ def cadena(carpeta):
     trazadas, aviso = _medidas_tres_vistas(carpeta)
     siguiente = {}
     try:
-        from .buscaminas import jugadas, por_pieza
+        from legado.proceso_antiguo.buscaminas import jugadas, por_pieza
         D, ctx = jugadas(T, E, F); siguiente = {x["pieza"]: x for x in por_pieza(D, ctx)}
     except Exception as e: aviso = (aviso + "; " if aviso else "") + f"el buscaminas no ha podido decidir: {e}"
     lugar = planta_de_lugar(carpeta, F); piezas = []

@@ -1,7 +1,7 @@
 """Clasificar, cruzar y seleccionar fuentes con un edificio inventado: dos alas y un patio."""
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
-from proceso.fuentes import cargar, seleccionar, hechos, autor, contraste_curador
+from legado.proceso_antiguo.fuentes import cargar, seleccionar, hechos, autor, contraste_curador
 
 SIM = {"tipo": "relacion", "rel": "simetria", "entre": ["ala_este", "ala_oeste"]}
 

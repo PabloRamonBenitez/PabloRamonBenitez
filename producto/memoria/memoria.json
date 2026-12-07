@@ -60,11 +60,11 @@
    "se_queda": "Su código sigue funcionando para no romper nada; las lecciones de las cámaras pasan a proceso/camara.py.",
    "estado": "vigente",
    "afecta": [
-    "proceso/forma.py",
-    "proceso/levantar_forma.py",
-    "proceso/situar.py",
-    "proceso/sombras.py",
-    "proceso/fotogrametria.py"
+    "legado/proceso_antiguo/forma.py",
+    "legado/proceso_antiguo/levantar_forma.py",
+    "legado/proceso_antiguo/situar.py",
+    "legado/proceso_antiguo/sombras.py",
+    "legado/proceso_antiguo/fotogrametria.py"
    ],
    "de": "Pablo dio el visto bueno el 06/12"
   },
@@ -77,11 +77,11 @@
    "se_queda": "Sus pruebas y los archivos que todavía lee la puerta, hasta que E1 y A4 los separen.",
    "estado": "vigente",
    "afecta": [
-    "proceso/tablero.py",
-    "proceso/buscaminas.py",
-    "proceso/jugadas.py",
-    "proceso/al_tablero.py",
-    "proceso/proyecto.py"
+    "legado/proceso_antiguo/tablero.py",
+    "legado/proceso_antiguo/buscaminas.py",
+    "legado/proceso_antiguo/jugadas.py",
+    "legado/proceso_antiguo/al_tablero.py",
+    "legado/proceso_antiguo/proyecto.py"
    ]
   },
   {
@@ -184,6 +184,20 @@
    "afecta": [
     "entrenamiento/",
     "modelos/registro.json"
+   ]
+  },
+  {
+   "id": "D11",
+   "fecha": "2026-12-07",
+   "decision": "El bucle antiguo del tablero y lo congelado (20 módulos de proceso/) van a legado/proceso_antiguo/, y sus pruebas a legado/pruebas/; las pruebas del camino no las corren (se lanzan con «python -m pytest legado»).",
+   "por_que": "Spec A4: dos bucles vivos a la vez; la mitad del tiempo de las pruebas era del legado.",
+   "descartado": "Borrarlo: sigue funcionando y la cadena y el visor antiguo todavía lo usan.",
+   "se_queda": "Todo su código y sus pruebas, que siguen pasando. Lo que todavía lo llama (cadena.py, el visor del tablero) lo importa por su nombre nuevo.",
+   "estado": "vigente",
+   "afecta": [
+    "legado/proceso_antiguo",
+    "legado/pruebas",
+    "legado/__init__.py"
    ]
   }
  ],
@@ -348,7 +362,7 @@
    "donde": "herramientas/"
   },
   "legado": {
-   "que": "Lo muerto o congelado, con su decisión",
+   "que": "Lo muerto o congelado, con su decisión: el bucle antiguo del tablero (proceso_antiguo/, D01, D02 y D11) y los experimentos (D08)",
    "estado": "archivado",
    "donde": "legado/"
   },

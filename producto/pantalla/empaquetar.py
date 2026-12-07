@@ -113,7 +113,7 @@ def fuentes_elegidas(carpeta_caso, dir_fuentes, salida):
     """La selección de fuentes (proceso/fuentes.py): copia las elegidas, dibuja la cobertura y devuelve el resumen para la pantalla."""
     rs = os.path.join(carpeta_caso, "seleccion.json")
     if not (dir_fuentes and os.path.exists(rs)): return None
-    from proceso.fuentes import cargar as cargar_fuentes, seleccionar, dibujar as dibujar_cobertura, frase
+    from legado.proceso_antiguo.fuentes import cargar as cargar_fuentes, seleccionar, dibujar as dibujar_cobertura, frase
     sel = seleccionar(cargar_fuentes(carpeta_caso)); os.makedirs(os.path.join(salida, "fuentes"), exist_ok=True); el = []
     for e in sel["elegidas"]:
         for ext in (".jpg", ".png", ".jpeg"):
@@ -139,9 +139,9 @@ def _vista_en_palabras(r):
 
 
 def pasada_para_pantalla(carpeta_caso):
-    """Lo que toca ahora en cada pieza, en palabras: la misma pasada del buscaminas que da `python -m proceso.proyecto <caso> --que-toca`.
+    """Lo que toca ahora en cada pieza, en palabras: la misma pasada del buscaminas que da `python -m legado.proceso_antiguo.proyecto <caso> --que-toca`.
     Cada paso: toca (con qué herramienta y fuente), se para (y por qué) o espera (a que se ate su marco)."""
-    from proceso.proyecto import que_toca
+    from legado.proceso_antiguo.proyecto import que_toca
     try: Q = que_toca(carpeta_caso)
     except Exception as e: return [dict(tipo="aviso", texto=f"No se ha podido calcular lo que toca: {e}")]
     return [dict(tipo="toca" if q.get("herramienta") else "espera" if q.get("espera_a") else "parado" if q.get("falta") else "dato", texto=q["texto"]) for q in Q]
@@ -152,9 +152,9 @@ def tablero_para_pantalla(carpeta_caso, salida):
     cambiado entre épocas, lo que no se puede dibujar y las peticiones, todo en palabras corrientes. Vale para cualquier proyecto con tablero.json."""
     rt = os.path.join(carpeta_caso, "tablero.json")
     if not os.path.exists(rt): return None
-    from proceso.tablero import resolver
-    from proceso.planos_tablero import dibujables, dibujar
-    from proceso.jugadas import peticiones, agrupar, en_espera
+    from legado.proceso_antiguo.tablero import resolver
+    from legado.proceso_antiguo.planos_tablero import dibujables, dibujar
+    from legado.proceso_antiguo.jugadas import peticiones, agrupar, en_espera
     T = json.load(open(rt, encoding="utf-8")); E = resolver(T).informe(); P = dibujables(T, E); dibujar(P, os.path.join(salida, "planos_tablero.png"))
     lee = lambda n: json.load(open(os.path.join(carpeta_caso, n), encoding="utf-8")) if os.path.exists(os.path.join(carpeta_caso, n)) else None
     J = peticiones(T, E, lee("fuentes.json"), nombres=[(lee("edificio.json") or {}).get("nombre")] if (lee("edificio.json") or {}).get("nombre") else [])

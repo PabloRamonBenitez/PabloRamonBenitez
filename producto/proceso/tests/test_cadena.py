@@ -43,7 +43,7 @@ def test_compara_con_el_tablero():
 
 
 def test_cadena_de_un_edificio_inventado(tmp_path):
-    from proceso.tablero import resolver
+    from legado.proceso_antiguo.tablero import resolver
     T = dict(formato=1, piezas=[dict(id="nave", forma="prisma", variables={"W": {"eje": "X"}}), dict(id="puerta", forma="prisma", dentro_de="nave", cara="frente")],
              medidas=[dict(id="m1", pieza="nave", variable="W", valor=10.0, margen=0.1, fuente="google_earth", metodo="regla", mecanismo="google_earth"),
                       dict(id="m2", pieza="nave", variable="W", valor=10.05, margen=0.1, fuente="plano", metodo="cota", mecanismo="plano")], reglas=[])

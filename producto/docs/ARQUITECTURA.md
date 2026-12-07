@@ -82,14 +82,14 @@ Lo usan todos; depende de `expediente/` y `representador/`, que son antiguos. De
 | Módulo | Qué hace |
 |---|---|
 | `proceso/tres_vistas.py` | Planta + alzado frontal + alzado lateral → volumen, pieza a pieza (barrido, intersección, extrusión, cono, hueco). Es la operación principal |
-| `proceso/alzado.py` | Leer una foto como un alzado |
+| `legado/proceso_antiguo/alzado.py` | Leer una foto como un alzado |
 | `proceso/abatir.py` | Geometría descriptiva: abatir una cara y medir sobre ella |
 | `proceso/planta_cubiertas.py` | Planta de cubiertas desde una vista de arriba |
 | `proceso/vista_arriba.py` | Mosaico de satélite con su escala, y la huella del mapa abierto |
 | `proceso/leer_plano.py` | Leer un plano acotado: cotas, niveles y escala |
 | `proceso/detalles.py` | Huecos, ventanas y puertas sobre un alzado. Es el único módulo de `proceso/` que usa el algoritmo entrenado |
 | `proceso/bordes.py` | Si un borde es recto o curvo, y dónde hay esquinas |
-| `proceso/entre_fotos.py` | El mismo punto en varias fotos |
+| `legado/proceso_antiguo/entre_fotos.py` | El mismo punto en varias fotos |
 
 **Cámaras de las fotos.** Sirven para poner el volumen donde lo ve una foto y comparar borde con borde. Hoy hay **seis maneras distintas** de describir una cámara; A4 pide una sola.
 
@@ -108,26 +108,26 @@ Lo usan todos; depende de `expediente/` y `representador/`, que son antiguos. De
 | `proceso/comprobaciones.py` | Las 28 comprobaciones, entre ellas:<br>• el volumen devuelve sus alzados;<br>• no se inventa superficie;<br>• formas inventadas;<br>• bordes de las fotos;<br>• escala con objetos;<br>• trazos en el borde de la foto;<br>• supuestos que pesan;<br>• fotos independientes;<br>• peticiones a Pablo… |
 | `proceso/examen.py` | El volumen del método contra una respuesta conocida, reducido a un número |
 | `proceso/cadena.py` | Qué método usar para cada pieza, con qué fuente y en qué orden; escribe `cadena.json` |
-| `proceso/seleccion.py`, `proceso/fuentes.py` | Qué fuente da cada dato |
-| `proceso/que_le_queda.py` | Qué le queda a un edificio, con números |
+| `legado/proceso_antiguo/seleccion.py`, `legado/proceso_antiguo/fuentes.py` | Qué fuente da cada dato |
+| `legado/proceso_antiguo/que_le_queda.py` | Qué le queda a un edificio, con números |
 | `proceso/camino.py` | Las ocho etapas del camino (`ETAPAS`), con lo que lee y escribe cada una, y lo que ponen las personas (`ENTRADAS_DE_PERSONAS`). Hoy solo las declara: todavía no las hace (A1) |
 | `proceso/memoria.py` | La memoria del proyecto: rehace `memoria/MEMORIA.md` y, con `--arranque`, enseña lo que hay que saber al empezar |
 
-**El bucle antiguo del tablero (legado, pero vivo).** Ya no manda, pero sus pruebas pasan, y la puerta y las comprobaciones leen sus archivos.
+**El bucle antiguo del tablero, en `legado/proceso_antiguo/` desde el 07/12 (A4, decisión D11).** Ya no manda; sus pruebas, en `legado/pruebas/`, se lanzan aparte (`python -m pytest legado`). La puerta no lo carga (E1); la cadena y el visor del tablero lo importan por su nombre nuevo. También están ahí `alzado.py`, `entre_fotos.py`, `seleccion.py` y `fuentes.py`, que el spec A4 cuenta como legado.
 
 | Módulo | Qué hace |
 |---|---|
-| `proceso/proyecto.py` | Un comando por proyecto, que lo encadena todo |
-| `proceso/al_tablero.py` | Lleva las fuentes al tablero |
-| `proceso/tablero.py` | Piezas × ejes, con rangos y fuentes |
-| `proceso/buscaminas.py` | La siguiente jugada para cada dato |
-| `proceso/jugadas.py` | De lo que falta a una petición |
-| `proceso/planos_tablero.py`, `proceso/modelo3d.py`, `proceso/tallar.py` | Planos, volumen y siluetas sacados del tablero |
-| `proceso/inventario_planta.py`, `proceso/leer_cajas.py` | Lecturas para el tablero |
+| `legado/proceso_antiguo/proyecto.py` | Un comando por proyecto, que lo encadena todo |
+| `legado/proceso_antiguo/al_tablero.py` | Lleva las fuentes al tablero |
+| `legado/proceso_antiguo/tablero.py` | Piezas × ejes, con rangos y fuentes |
+| `legado/proceso_antiguo/buscaminas.py` | La siguiente jugada para cada dato |
+| `legado/proceso_antiguo/jugadas.py` | De lo que falta a una petición |
+| `legado/proceso_antiguo/planos_tablero.py`, `legado/proceso_antiguo/modelo3d.py`, `legado/proceso_antiguo/tallar.py` | Planos, volumen y siluetas sacados del tablero |
+| `legado/proceso_antiguo/inventario_planta.py`, `legado/proceso_antiguo/leer_cajas.py` | Lecturas para el tablero |
 
-**Congelado el 06/12, con el visto bueno de Pablo.** No se toca ni se enseña; sigue funcionando para no romper nada.
-- `proceso/forma.py`, `proceso/levantar_forma.py`, `proceso/situar.py` y `proceso/sombras.py`.
-- `proceso/fotogrametria.py`: del vídeo a las cámaras, con COLMAP. Solo lo usan piezas congeladas, porque daba resultados falsos sin avisar.
+**Congelado el 06/12, con el visto bueno de Pablo (en `legado/proceso_antiguo/` desde el 07/12).** No se toca ni se enseña; sigue funcionando para no romper nada.
+- `legado/proceso_antiguo/forma.py`, `legado/proceso_antiguo/levantar_forma.py`, `legado/proceso_antiguo/situar.py` y `legado/proceso_antiguo/sombras.py`.
+- `legado/proceso_antiguo/fotogrametria.py`: del vídeo a las cámaras, con COLMAP. Solo lo usan piezas congeladas, porque daba resultados falsos sin avisar.
 
 ### El resto de carpetas
 
@@ -148,7 +148,7 @@ Lo usan todos; depende de `expediente/` y `representador/`, que son antiguos. De
 
 ## 4. Los datos de un edificio (`casos/<edificio>/`)
 
-Cada archivo debería tener un solo dueño. `comprobaciones.json` ya lo tiene (la puerta, desde el 07/12). Todavía no: `proceso/cadena.py` y `proceso/proyecto.py` escriben los dos `cadena.json` (A1.4).
+Cada archivo debería tener un solo dueño. `comprobaciones.json` ya lo tiene (la puerta, desde el 07/12). Todavía no: `proceso/cadena.py` y `legado/proceso_antiguo/proyecto.py` escriben los dos `cadena.json` (A1.4).
 
 | Para qué | Archivos | Quién los escribe |
 |---|---|---|
@@ -158,7 +158,7 @@ Cada archivo debería tener un solo dueño. `comprobaciones.json` ya lo tiene (l
 | Vistas de arriba y planos | `vistas_arriba.json` (+ `_lecturas`), `planta_cubiertas.json`, `planos.json`, `cotas.json` | `proceso/vista_arriba.py`, `proceso/planta_cubiertas.py`, lector |
 | Comprobar y examinar | `comprobaciones.json`, `cadena.json`, `examen.json` (dónde está la respuesta), `examen_resultado.json`, `examen_historial.json` | la puerta, `proceso/cadena.py`, `proceso/examen.py` |
 | Fuentes | `fuentes.json`, `clasificacion.json`, `textos.json` | `expediente/fuentes_<edificio>.py` y a mano |
-| El bucle antiguo | `tablero.json`, `tablero_estado.json`, `tablero_base.json`, `jugadas.json`, `encargos.json`, `forma.json`, `forma_lecturas.json`, `cajas.json`, `abatimientos.json`, `objetos.json`, `seleccion.json`, `diario.json`, `no_se_puede.json`, `planos_tablero.json`, `preguntas.json`, `evidencias.json`, `lecturas.json`, `magnitudes.json`… | `proceso/proyecto.py` y compañía |
+| El bucle antiguo | `tablero.json`, `tablero_estado.json`, `tablero_base.json`, `jugadas.json`, `encargos.json`, `forma.json`, `forma_lecturas.json`, `cajas.json`, `abatimientos.json`, `objetos.json`, `seleccion.json`, `diario.json`, `no_se_puede.json`, `planos_tablero.json`, `preguntas.json`, `evidencias.json`, `lecturas.json`, `magnitudes.json`… | `legado/proceso_antiguo/proyecto.py` y compañía |
 | Sin dueño (ningún programa los nombra) | `comparacion_vistas.json`, `fisicos.json`, `plano_alzado_principal.json`, `crematorio_v0.stl` | — |
 
 **Archivos caducados.** El `cadena.json` del Salut es del 06/12 a las 21:45, y su `tres_vistas.json` del 07/12 a las 05:08. La puerta los lee juntos sin darse cuenta (A1).

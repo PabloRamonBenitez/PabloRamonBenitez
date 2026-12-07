@@ -659,7 +659,7 @@ def cerradas(carpeta):
 def peticiones_a_pablo(carpeta, doc):
     """Pasos que le piden a Pablo una medida de Google Earth de una pieza que ya la tiene (en google_earth.json, o con su planta trazada
     sobre una captura suya de Google): se leen de ahí, no se le piden."""
-    from .proyecto import que_toca
+    from legado.proceso_antiguo.proyecto import que_toca
     G = _lee(carpeta, "google_earth.json") or {}; con_google = {m.get("pieza") for m in G.get("medidas", [])}
     if doc:
         plantas_google = {n for n, v in doc.get("vistas", {}).items() if v.get("tipo", n) == "planta" and str((v.get("escala") or {}).get("mecanismo")) == "google_earth"}
@@ -709,7 +709,7 @@ def piezas_que_se_cruzan(S, doc, umbral=0.01):
 def textos_para_pablo(carpeta):
     """Lo que se le enseña a Pablo (qué le queda a cada pieza) no lleva códigos de fotos, nombres internos con guiones bajos ni jerga."""
     import re
-    from .que_le_queda import que_le_queda
+    from legado.proceso_antiguo.que_le_queda import que_le_queda
     try: Q = que_le_queda(carpeta)
     except Exception: return []
     textos = []

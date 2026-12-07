@@ -2,7 +2,7 @@
 una con las verticales corregidas (dos puntos de fuga), como la fotografía de arquitectura, y otra mirando hacia arriba (tres)."""
 import numpy as np, cv2
 from proceso.abatir import medir_caja, camara_de_caja, ajustar_a_bordes, medir_caja_con_lineas, caras_por_fugas
-from proceso.leer_cajas import leer
+from legado.proceso_antiguo.leer_cajas import leer
 
 W, D, H = 40.0, 17.0, 55.0; TAM = (1000, 900)
 

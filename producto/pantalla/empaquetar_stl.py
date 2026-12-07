@@ -36,9 +36,9 @@ def modelo_de_stl(nombre, stls, unidad="mm", nota="", partes=None):
 def modelo_de_tablero(carpeta):
     """El volumen que sale del tablero de un edificio: una parte por pieza, en metros, con una nota que dice cuánto está confirmado."""
     import numpy as np, trimesh
-    from proceso.tablero import resolver
-    from proceso.modelo3d import piezas
-    from proceso.que_le_queda import que_le_queda
+    from legado.proceso_antiguo.tablero import resolver
+    from legado.proceso_antiguo.modelo3d import piezas
+    from legado.proceso_antiguo.que_le_queda import que_le_queda
     T = json.load(open(os.path.join(carpeta, "tablero.json"), encoding="utf-8")); M = piezas(T, resolver(T).informe(), carpeta); Q = que_le_queda(carpeta)
     partes = []
     for p in M["piezas"]:

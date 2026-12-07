@@ -4,7 +4,7 @@ import os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from proceso.abatir import abatir, a_plano, medir_en_cara, esquinas_de_cara, medidas_para_el_tablero
-from proceso.tablero import resolver
+from legado.proceso_antiguo.tablero import resolver
 
 
 def _camara(pos, mira, f=2600.0, c=(2000.0, 1500.0)):
@@ -94,7 +94,7 @@ def test_gana_la_curva_mas_simple_que_explica_los_puntos():
 
 def test_un_abatimiento_guardado_en_el_proyecto_entra_solo_en_el_tablero(tmp_path):
     import json
-    from proceso.al_tablero import construir
+    from legado.proceso_antiguo.al_tablero import construir
     M = []
     for var, val in dict(x=0, W=60, z=0, zt=8).items(): M.append(dict(_m("bloque", var, val, "plano", "cota_escrita")))
     json.dump(dict(piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="torre", nombre="Torre", forma="prisma")], reglas=[]), open(tmp_path / "tablero_base.json", "w"))
@@ -190,7 +190,7 @@ def test_una_pieza_declarada_en_la_cara_esta_en_su_plano_y_el_centro_se_mide():
 def test_solo_se_abate_sobre_una_cara_con_sus_cuatro_esquinas_medidas_no_supuestas():
     """Auditoría 4, punto 3.3: si el ancho del bloque es solo un supuesto, su fachada no sirve de referencia. Abatir sobre ella daría
     medidas firmes que no lo son (un ancho supuesto acabaría como dato acotado)."""
-    from proceso.jugadas import caras_listas
+    from legado.proceso_antiguo.jugadas import caras_listas
     m = lambda p, k, v, f, **x: dict(id=f"{f}:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.05, fuente=f, metodo="medida", **x)
     M = [m("bloque", k, v, f) for k, v in dict(x=0, y=0, D=14, z=0, zt=8).items() for f in ("plano", "satelite")] + [m("bloque", "W", 60, "nota", supuesto=True)]
     T = dict(formato=1, piezas=[dict(id="bloque", nombre="Bloque", forma="prisma"), dict(id="ventana", nombre="Ventana", forma="prisma", dentro_de="bloque", cara="frente")], medidas=M, reglas=[])

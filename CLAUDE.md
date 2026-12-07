@@ -19,7 +19,11 @@ método estoy corrigiendo un edificio; me estás haciendo perder el tiempo»). E
    tapar un fallo del programa.
 4. **Antes de pedirle algo a Pablo, se busca en lo que ya dio:** sus mensajes, sus capturas y sus medidas de Google Earth.
 5. **Si en tres intentos el número del examen no mejora, se para esa línea** y se le dice, en vez de seguir produciendo.
-6. Respuestas en español, cortas, con números y sin jerga. El resto de reglas que siguen en pie: `producto/docs/RELEVO.md`, apartado 2.
+6. **Al empezar y después de cada resumen de la conversación, se lee la memoria antes de hacer nada:** `producto/memoria/MEMORIA.md`
+   (sale de `producto/memoria/memoria.json`; el arranque del repositorio la enseña sola) y, si hay trabajo en curso,
+   `producto/memoria/PROGRESO.md`. Cada decisión, lección, aporte o respuesta de Pablo entra en `memoria.json` en el mismo cambio
+   que la aplica, y se rehace la página con `python -m proceso.memoria`.
+7. Respuestas en español, cortas, con números y sin jerga. El resto de reglas que siguen en pie: `producto/docs/RELEVO.md`, apartado 2.
 
 ## Cómo es el producto
 

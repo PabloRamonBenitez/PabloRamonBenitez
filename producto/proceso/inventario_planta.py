@@ -1,4 +1,4 @@
-"""Buscaminas, paso 2 (docs/SPEC_LECTURA_COMPLETA.md): inventario completo de una vista desde arriba (ortofoto, satélite).
+"""Buscaminas, paso 2 (docs/historico/SPEC_LECTURA_COMPLETA.md): inventario completo de una vista desde arriba (ortofoto, satélite).
 Lee la imagen entera dentro de la zona del edificio, sin saber qué medida se busca, y guarda en elementos.json:
 
   - arcos de circunferencia (centro, radio, amplitud) y FAMILIAS de arcos concéntricos (gradas, anillos, podios, cúpulas vistas desde arriba);

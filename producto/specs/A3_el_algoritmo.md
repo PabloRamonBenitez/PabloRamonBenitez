@@ -1,6 +1,6 @@
 # A3 · El algoritmo entrenado, dentro del camino
 
-**Para qué.** El encargo del 29/11 (`docs/MVP_IA.md`): las lecturas «cuántas plantas, cuántas ventanas, dónde acaba la visera, el paso entre forjados» las hacía una persona, «eso es lo que hay que automatizar». Pablo, después: «tenemos el algoritmo que habíamos entrenado, ¿no? ¿Dónde está esto?» (01/12) y «coger TODA la información de cada foto».
+**Para qué.** El encargo del 29/11 (`docs/historico/MVP_IA.md`): las lecturas «cuántas plantas, cuántas ventanas, dónde acaba la visera, el paso entre forjados» las hacía una persona, «eso es lo que hay que automatizar». Pablo, después: «tenemos el algoritmo que habíamos entrenado, ¿no? ¿Dónde está esto?» (01/12) y «coger TODA la información de cada foto».
 
 **Lo que hay hoy.**
 

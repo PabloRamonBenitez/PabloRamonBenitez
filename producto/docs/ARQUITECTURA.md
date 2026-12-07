@@ -73,7 +73,7 @@ En los specs el camino tiene ocho etapas, y hoy existen todas. El fallo es que e
 
 ## 3. Las piezas (carpetas de `producto/`)
 
-### `proceso/`: el método (36 módulos, unas 8.500 líneas)
+### `proceso/`: el método (38 módulos, unas 8.700 líneas)
 
 Lo usan todos; depende de `expediente/` y `representador/`, que son antiguos. Dentro conviven cinco grupos.
 
@@ -110,6 +110,8 @@ Lo usan todos; depende de `expediente/` y `representador/`, que son antiguos. De
 | `proceso/cadena.py` | Qué método usar para cada pieza, con qué fuente y en qué orden; escribe `cadena.json` |
 | `proceso/seleccion.py`, `proceso/fuentes.py` | Qué fuente da cada dato |
 | `proceso/que_le_queda.py` | Qué le queda a un edificio, con números |
+| `proceso/camino.py` | Las ocho etapas del camino (`ETAPAS`), con lo que lee y escribe cada una, y lo que ponen las personas (`ENTRADAS_DE_PERSONAS`). Hoy solo las declara: todavía no las hace (A1) |
+| `proceso/memoria.py` | La memoria del proyecto: rehace `memoria/MEMORIA.md` y, con `--arranque`, enseña lo que hay que saber al empezar |
 
 **El bucle antiguo del tablero (legado, pero vivo).** Ya no manda, pero sus pruebas pasan, y la puerta y las comprobaciones leen sus archivos.
 
@@ -136,12 +138,12 @@ Lo usan todos; depende de `expediente/` y `representador/`, que son antiguos. De
 | `pantalla/` | `pantalla/visor_stl.html`, el visor de Pablo, y `pantalla/empaquetar_stl.py`, vivos. `pantalla/empaquetar.py`, la pantalla antigua, está congelado | Vivo | Recibe el volumen de `tres_vistas.json`; no mira la puerta |
 | `expediente/` | El formato antiguo del edificio y las fuentes escritas a mano por edificio. También el expediente del Salut sacado de la maqueta sin escribir en ella, y el comprobador de dos referencias | Antiguo; las fuentes a mano siguen en uso | Lo importan `proceso/` y `representador/` |
 | `representador/`, `volumen/` | Generadores de volumen antiguos (del expediente; huella × altura) y el modelo verificado del Salut | Muertos (A4 pide archivarlos) | `proceso/` todavía importa `representador/` |
-| `experimentos/` | El buscador anterior, el render sintético del Salut, el triaje con CLIP, el contador por bandas y el asistente de dos clics | Muerto | Nada |
+| `legado/experimentos/` | El buscador anterior, el render sintético del Salut, el triaje con CLIP, el contador por bandas y el asistente de dos clics | Archivado el 07/12 (decisión D08 de la memoria) | Nada |
 | `herramientas/` | Un segundo visor (`herramientas/visor_stl.html`) y utilidades de render | Sobra (A4: un solo visor) | Nada |
 | `dosier/` | Fichas de texto de dos edificios | Antiguo | Nada |
 | `casos/` | Los datos de cada edificio (apartado 4) | Vivo | Lo leen y escriben casi todos |
 | `specs/` | Los 14 specs y sus 118 pruebas, de las que hoy fallan 109 a propósito | Para la revisión de Pablo | No toca el programa |
-| `memoria/` | La auditoría de la memoria, y `memoria/aportes/`: lo que ha dado Pablo y las huellas de lo que está en su Drive | Vivo | — |
+| `memoria/` | La memoria del proyecto (`memoria/memoria.json`, en seis partes: intención, decisiones, conocimiento, componentes, aportes y preguntas; la página `memoria/MEMORIA.md` sale de ella con `python -m proceso.memoria`), el trabajo en curso (`memoria/PROGRESO.md`), la auditoría, el encargo y `memoria/aportes/`: lo que ha dado Pablo y las huellas de lo que está en su Drive | Vivo | El arranque del repositorio (`.claude/settings.json`, «SessionStart») enseña la memoria al empezar cada sesión |
 | `docs/` | Documentos (apartado 9) | — | — |
 
 ## 4. Los datos de un edificio (`casos/<edificio>/`)
@@ -244,15 +246,15 @@ Siguen abiertas dos preguntas de Pablo: la altura de los pisos de la maqueta y c
 - `CLAUDE.md`: las reglas;
 - este documento: cómo es el producto;
 - `specs/README.md`: lo que se va a hacer;
+- `memoria/MEMORIA.md` (de `memoria/memoria.json`): intención, decisiones, conocimiento, componentes, aportes y preguntas;
 - `memoria/AUDITORIA_MEMORIA.md`;
 - `memoria/aportes/LEEME.md`: lo que ha dado Pablo y dónde está;
 - `docs/CORRECCIONES_PABLO.md`.
 
 **Desfasados: no fiarse.**
 - `docs/RELEVO.md`. Solo vale su apartado 2, las reglas de Pablo que siguen en pie. Su «el diagrama manda» apunta a un mapa del 05/12 que pone en el centro el tablero y el motor de forma, y los dos ya no mandan.
-- `docs/DOCUMENTACION_PRODUCTO.md`, `LEEME.md`, `docs/ESTADO_Y_ROADMAP.md` y `docs/COLA_DE_TRABAJO.md`.
-- Los cuatro `docs/MAPA_PRODUCTO_*.html` y `docs/ARQUITECTURA.png`.
-- Las cinco auditorías de los días 05 y 06/12.
+- `docs/DOCUMENTACION_PRODUCTO.md` y `LEEME.md`.
+- Todo `docs/historico/` (desde el 07/12, decisión D07): los mapas, las auditorías de los días 05 y 06/12, la hoja de ruta, la cola de trabajo y los informes de días pasados. En `docs/` solo quedan los documentos vivos que lista la memoria.
 
 Todo esto está copiado en el Drive de Pablo («Producto edificios 3D»), pero **manda el repositorio**.
 

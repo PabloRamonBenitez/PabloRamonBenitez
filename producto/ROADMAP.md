@@ -152,7 +152,7 @@ Sin GPU todo salvo el paso 8.
 | 7 | **Edificio a ciegas con medidas publicadas** | Error de las cotas principales frente a las publicadas |
 | 8 | Opcionales: planos A3/A4 generales, GPU, fabricación (presupuestos de impresión y moldes) | — |
 
-En paralelo desde el paso 1: arreglar la identidad de las fotos del buscador (`docs/ENCARGO_FABLE.md`) y probar el comparador foto-modelo (§6).
+En paralelo desde el paso 1: arreglar la identidad de las fotos del buscador (`docs/historico/ENCARGO_FABLE.md`) y probar el comparador foto-modelo (§6).
 
 **Riesgos:**
 - El representador con un agente solo está demostrado en el Salut, con semanas de ayuda de Pablo. Si en el paso 5 no supera al bloque extruido, el producto pasa a ser tablero más verificación, con el modelo escrito con ayuda de una persona.

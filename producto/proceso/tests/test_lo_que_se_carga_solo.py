@@ -55,3 +55,18 @@ def test_lo_que_se_carga_solo_no_lleva_el_numero_del_examen():
             if isinstance(s, (int, float)) and 0 < s < 1:
                 dichos += [f for f in _formas(s) if re.search(r"(?<![\d.,])" + re.escape(f) + r"(?![\d])", texto)]
     assert not dichos, f"lo que se carga solo dice el número del examen ({sorted(set(dichos))}), y lo leen los lectores a ciegas"
+
+
+def test_la_memoria_que_se_ensena_al_empezar_no_lleva_el_numero_del_examen():
+    """El arranque (.claude/settings.json → python -m proceso.memoria --arranque) y memoria/MEMORIA.md también llegan a cualquiera:
+    tampoco pueden decir el número del examen."""
+    import sys; sys.path.insert(0, os.path.join(RAIZ, "producto"))
+    from proceso import memoria
+    texto = memoria.arranque() + "\n" + open(os.path.join(RAIZ, "producto", "memoria", "MEMORIA.md"), encoding="utf-8").read(); dichos = []
+    for ruta in glob.glob(os.path.join(RAIZ, "producto", "casos", "*", "examen_*.json")):
+        d = json.load(open(ruta, encoding="utf-8"))
+        for e in (d if isinstance(d, list) else d.get("intentos", [d])):
+            s = e.get("solape") if isinstance(e, dict) else None
+            if isinstance(s, (int, float)) and 0 < s < 1:
+                dichos += [f for f in _formas(s) if re.search(r"(?<![\d.,])" + re.escape(f) + r"(?![\d])", texto)]
+    assert not dichos, f"la memoria que se enseña dice el número del examen ({sorted(set(dichos))})"

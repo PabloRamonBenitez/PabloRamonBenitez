@@ -1,4 +1,4 @@
-"""Clasificar, cruzar y seleccionar fuentes (docs/SPEC_FUSION_FUENTES.md, pasos A, B y D). Sirve para cualquier edificio.
+"""Clasificar, cruzar y seleccionar fuentes (docs/historico/SPEC_FUSION_FUENTES.md, pasos A, B y D). Sirve para cualquier edificio.
 
 Entrada: `<caso>/fuentes.json`, una fila por imagen candidata (fotos, vistas aéreas, maquetas, dibujos), con lo que dicen de ella dos
 lectores: el curador automático (campos `curador`) y una lectura visual completa (resto de campos). Las imágenes no se guardan en el

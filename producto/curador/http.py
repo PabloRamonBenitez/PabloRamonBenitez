@@ -2,7 +2,7 @@
 import hashlib, json, os, time, requests
 UA = "producto-curador/0.1 (investigacion patrimonial; buscador de documentacion de edificios)"
 S = requests.Session(); S.headers.update({"User-Agent": UA})
-CACHE = os.environ.get("CURADOR_CACHE", os.path.expanduser("~/.cache/curador"))
+CACHE = os.environ.get("CURADOR_CACHE") or os.path.join(os.getcwd(), "_cache_http")   # curar() la pone junto a su salida
 FALLOS = []
 
 

@@ -2,7 +2,7 @@
 
 > **Desfasado desde el 07/12/2026: no fiarse.** Cómo es el producto hoy, carpeta por carpeta, está en `docs/ARQUITECTURA.md`, que se carga solo en cada sesión.
 
-Producto: escribes el nombre de un edificio y obtienes un STL que se ve, se mide y se corrige. Plan y estado: `ROADMAP.md`. Definición y arquitectura: `docs/DEFINICION_PRODUCTO.md`. Punto de entrada para otra sesión: `LEEME_FABLE.md`.
+Producto: escribes el nombre de un edificio y obtienes un STL que se ve, se mide y se corrige. Plan y estado: `ROADMAP.md`. Definición y arquitectura: `docs/historico/DEFINICION_PRODUCTO.md`. Punto de entrada para otra sesión: `LEEME_FABLE.md`.
 
 | Carpeta o archivo | Qué es | Se mantiene |
 |---|---|---|

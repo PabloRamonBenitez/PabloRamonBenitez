@@ -1,7 +1,7 @@
 """El cerebro del buscaminas: para cada dato que falta, la siguiente jugada. Un solo sitio; de aquí salen la pasada (proceso/proyecto.py,
 `--que-toca`), las peticiones al buscador (proceso/jugadas.py, `jugadas.json`) y los encargos al agente (`encargos.json`).
 
-El ciclo entero, sin vídeo (docs/ESTADO_Y_ROADMAP.md, sección 2c):
+El ciclo entero, sin vídeo (docs/historico/ESTADO_Y_ROADMAP.md, sección 2c):
   fuentes → lectores (lo que se lee o se señala en ellas) → TABLERO (cruza rangos, propaga por reglas, marca contradicciones, dice qué
   falta: `Tablero.jugadas`) → AQUÍ: la siguiente jugada de cada hueco → encargo al agente o petición al buscador → respuesta en el archivo
   del proyecto que la lee → otra vuelta del comando del proyecto → diario de lo que cambió.

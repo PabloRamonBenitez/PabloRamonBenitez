@@ -17,9 +17,9 @@ El repositorio tiene tres zonas muy distintas. Antes de proponer nada, entiende 
 ## Lee, en este orden
 
 **A. Producto y plan**
-1. `producto/docs/DEFINICION_PRODUCTO.md`: producto, cinco piezas, estado real de cada una, dónde está el modelo entrenado.
-2. `producto/docs/MVP_IA.md`: la idea original de Pablo y el plan de IA.
-3. `producto/docs/INFORME.md`: todos los resultados de medición, también los negativos y lo que se descartó.
+1. `producto/docs/historico/DEFINICION_PRODUCTO.md`: producto, cinco piezas, estado real de cada una, dónde está el modelo entrenado.
+2. `producto/docs/historico/MVP_IA.md`: la idea original de Pablo y el plan de IA.
+3. `producto/docs/historico/INFORME.md`: todos los resultados de medición, también los negativos y lo que se descartó.
 4. `producto/TABLA_AUTO_VS_MANUAL.md`: qué hace hoy el sistema solo y qué hace una persona.
 
 **B. La referencia hecha a mano (Hotel Salut), en `maqueta_salut/`**
@@ -34,9 +34,9 @@ El repositorio tiene tres zonas muy distintas. Antes de proponer nada, entiende 
 11. `experimentos/`: lo probado y descartado o superado, conservado con sus resultados. `buscador_anterior/` (buscador por parecido), `triaje/`, `sintetico/` (resultado negativo), `asistente/` (interfaz de dos clics, rechazada por Pablo) y `bandas.py` (contador por bandas, rechazado). No se mantiene.
 
 **D. El buscador de fotos y documentación**
-12. `docs/ESPECIFICACION_AGENTE.md`: la investigación de Pablo, completa, más la versión 2 con el estado real de cada fase en el §0.
-13. `docs/INVESTIGACION_CONVERSACION.md`: conversación de Pablo con otro asistente sobre «building_curator». **El código de building_curator no está en el repositorio.**
-14. `curador/`: el buscador (identificación, fuentes, filtrado, verificación de identidad, selección por cobertura, exportación; incluye `fuentes.py` y `documentos.py`, que saca medidas de Wikipedia y de licitaciones). Se ejecuta desde `producto/` con `python -m curador "Nombre" "Ciudad" --salida DIR`. Pruebas en `curador/tests/`; `docs/ENCARGO_FABLE.md` es su detalle y `curador/datos/` las 658 candidatas del crematorio, sin imágenes.
+12. `docs/historico/ESPECIFICACION_AGENTE.md`: la investigación de Pablo, completa, más la versión 2 con el estado real de cada fase en el §0.
+13. `docs/historico/INVESTIGACION_CONVERSACION.md`: conversación de Pablo con otro asistente sobre «building_curator». **El código de building_curator no está en el repositorio.**
+14. `curador/`: el buscador (identificación, fuentes, filtrado, verificación de identidad, selección por cobertura, exportación; incluye `fuentes.py` y `documentos.py`, que saca medidas de Wikipedia y de licitaciones). Se ejecuta desde `producto/` con `python -m curador "Nombre" "Ciudad" --salida DIR`. Pruebas en `curador/tests/`; `docs/historico/ENCARGO_FABLE.md` es su detalle y `curador/datos/` las 658 candidatas del crematorio, sin imágenes.
 15. `experimentos/buscador_anterior/`: `RESULTADOS.md`, `resultados/` y `analisis/` (etiquetas a ojo `lab.json` y scripts de medición del método anterior; sirven de banco de pruebas).
 16. `dosier/`: dosieres con medidas y su fuente (crematorio de Kyiv, Hotel Salut).
 

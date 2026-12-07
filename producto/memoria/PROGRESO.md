@@ -1,0 +1,30 @@
+# Progreso del encargo del equipo (memoria/ENCARGO_EQUIPO.md)
+
+Se relee al empezar y después de cada resumen. Lo que no esté aquí o en `memoria/memoria.json` se pierde en el siguiente resumen.
+
+## Punto de partida (07/12/2026, antes de tocar nada)
+
+- **Pruebas del producto:** 320 (312 pasan y 8 se saltan) en 1 min 51 s, con las librerías instaladas. En un contenedor nuevo hay que instalar antes numpy, scipy, opencv-python-headless, shapely, trimesh, manifold3d, matplotlib, requests, imagehash, openpyxl, pymupdf, torch, transformers y open3d (este último pide libegl1 y libgl1).
+- **Pruebas de los specs:** 118; fallan 109 (lo que decía el README).
+- **La puerta:** ningún edificio se puede enseñar. Salut 11 fallos, Crematorio 13, Instituto 6 (de sus `comprobaciones.json`).
+- **El examen del Salut:** el número está en `casos/salut/examen_historial.json` (no se copia aquí: esto lo puede leer un lector a ciegas). Tres vueltas sin mejorar: línea parada (regla 5).
+
+## Orden y estado
+
+| Spec | Qué le da a Pablo | Estado | Pruebas antes → después |
+|---|---|---|---|
+| M (sin M1) | Una sesión nueva sabe lo que quiere y lo que se decidió, sin que lo repita | En curso: falta M5 (correcciones) | 0/12 → 10/12 (M1 espera a que Pablo una la petición #1) |
+| E1 | La puerta solo dice «se puede enseñar» si de verdad lo ha mirado todo | Siguiente | 4/17 → |
+| A4 | Una sola cámara y el legado aparte | Pendiente | 3/6 → |
+| E2 | La cámara por anillos, bien hecha | En curso (ayudante en copia aparte) | 1/10 → |
+| A3 | El algoritmo entrenado dentro del camino | En curso (ayudante en copia aparte) | 0/11 → |
+| E3, E4, E5 | El método mide bien | Pendiente | |
+| E6, E7 | Formatos y examen limpios | Pendiente | |
+| E8 | El programa solo, desde las marcas del lector | Pendiente | |
+| A1 | Un solo camino | Pendiente (ya declara sus etapas: `proceso/camino.py`) | |
+| A2 | El agente dentro del camino | Pendiente | |
+| A5 | El mapa sale del código | Pendiente | |
+
+## Diario
+
+- 07/12 · M: memoria.json en seis partes, MEMORIA.md que sale de ella (`python -m proceso.memoria`), arranque del repositorio (`.claude/settings.json`), CLAUDE.md regla 6 (leer la memoria tras un resumen), docs/ con solo los vivos (lo demás en docs/historico/), experimentos/ a legado/, y ningún archivo vivo cita carpetas que se borran (el agente guarda su caché junto a su salida).

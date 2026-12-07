@@ -6,10 +6,10 @@ Para quien continúe (otra sesión, otro modelo). Léelo entero antes de tocar n
 
 ## 0. El diagrama manda
 
-El **diagrama de arquitectura** (`docs/MAPA_PRODUCTO_05DIC.html`, imagen en `docs/ARQUITECTURA.png`) es la referencia principal. Antes de
+El **diagrama de arquitectura** (`docs/historico/MAPA_PRODUCTO_05DIC.html`, imagen en `docs/historico/ARQUITECTURA.png`) es la referencia principal. Antes de
 empezar cualquier trabajo, di en qué caja o flecha del diagrama está. Si no está en ninguna, para y pregunta a Pablo. Al acabar cada
 bloque, copia el diagrama con la fecha nueva y actualiza el color de las cajas; nunca dibujes otro distinto. El estado caja por caja y la
-auditoría de cuánto nos desviamos están en `docs/ESTADO_Y_ROADMAP.md`, sección 2c. **Salirse del diagrama es como se pierde el rumbo:**
+auditoría de cuánto nos desviamos están en `docs/historico/ESTADO_Y_ROADMAP.md`, sección 2c. **Salirse del diagrama es como se pierde el rumbo:**
 ya pasó (lectores de más, un motor de forma construido sin unir a nada, la pantalla y el buscador parados).
 
 ## 0a. Antes de enseñar nada: la puerta (desde el 07/12)
@@ -51,11 +51,11 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 
 ## 2b. La visión de conjunto (auditoría del 06/12)
 
-**Aprobado por Pablo (06/12):** retirar y congelar lo que propone la auditoría (punto 7) y cambiar el código para mejorar el producto. Encargo completo: `docs/PROMPT_REVISION_COMPLETA.md`.
+**Aprobado por Pablo (06/12):** retirar y congelar lo que propone la auditoría (punto 7) y cambiar el código para mejorar el producto. Encargo completo: `docs/historico/PROMPT_REVISION_COMPLETA.md`.
 
 **Regla de Pablo (06/12): donde hay metros de Google Earth, la escala sale de ahí.** Personas, coches y furgonetas solo se usan cuando no hay ninguna medida en metros; no se usan para «comprobar» lo que ya tiene cota.
 
-`docs/AUDITORIA_5_2026-12-06.md`. Lo esencial: **el producto son dibujos de arquitecto (planta de cubiertas, alzado frontal, alzado
+`docs/historico/AUDITORIA_5_2026-12-06.md`. Lo esencial: **el producto son dibujos de arquitecto (planta de cubiertas, alzado frontal, alzado
 lateral) y el volumen que sale de ellos**; el tablero es la contabilidad que va debajo. El método de Pablo: «con un alzado lateral, un
 alzado frontal y una planta de cubiertas, yo no necesito más como arquitecto para sacar un volumen», por piezas y de lo grande a lo
 pequeño; el abatimiento convierte una perspectiva en alzado; el buscaminas coloca después los detalles. Se trabaja como él pide: «darte
@@ -68,11 +68,11 @@ modelo, normas de representación) o en la galería de artefactos de Pablo. El v
 
 | Qué | Dónde |
 |---|---|
-| **Diagrama de arquitectura: la referencia principal** | `docs/MAPA_PRODUCTO_06DIC.html` (imagen en `docs/ARQUITECTURA.png`). Se actualiza copiando el anterior; nunca se dibuja otro |
-| **Estado caja por caja y lo siguiente (la única lista de «lo siguiente»)** | `docs/ESTADO_Y_ROADMAP.md`, sección 2c |
+| **Diagrama de arquitectura: la referencia principal** | `docs/historico/MAPA_PRODUCTO_06DIC.html` (imagen en `docs/historico/ARQUITECTURA.png`). Se actualiza copiando el anterior; nunca se dibuja otro |
+| **Estado caja por caja y lo siguiente (la única lista de «lo siguiente»)** | `docs/historico/ESTADO_Y_ROADMAP.md`, sección 2c |
 | Referencia del producto (larga; fíate antes del código) | `docs/DOCUMENTACION_PRODUCTO.md` |
-| Diario de todo lo hecho, punto a punto, con lo que falló | `docs/COLA_DE_TRABAJO.md` |
-| Auditorías: tablero (1.ª), motor de forma por dentro (2.ª), encaje con la arquitectura y código (3.ª), buscaminas sin vídeo y abatimientos (4.ª), con el estado de cada hallazgo | `docs/AUDITORIA_2026-12-05.md`, `docs/AUDITORIA_2_2026-12-05.md`, `docs/AUDITORIA_3_2026-12-05.md`, `docs/AUDITORIA_4_2026-12-05.md` |
+| Diario de todo lo hecho, punto a punto, con lo que falló | `docs/historico/COLA_DE_TRABAJO.md` |
+| Auditorías: tablero (1.ª), motor de forma por dentro (2.ª), encaje con la arquitectura y código (3.ª), buscaminas sin vídeo y abatimientos (4.ª), con el estado de cada hallazgo | `docs/historico/AUDITORIA_2026-12-05.md`, `docs/historico/AUDITORIA_2_2026-12-05.md`, `docs/historico/AUDITORIA_3_2026-12-05.md`, `docs/historico/AUDITORIA_4_2026-12-05.md` |
 | **El cerebro del buscaminas** (qué toca para cada dato; de ahí salen la pasada, las peticiones y los encargos) | `proceso/buscaminas.py` |
 | Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida] [--forma <carpeta de trabajo>] [--video <archivos>]`; `--que-toca`; `--comprobar`; `--si-hay-cambios` (lanza la vuelta solo si ha llegado algo); `--vigilar [segundos]` (se queda mirando y la lanza cada vez que llega algo) |
 | **El suelo por sus circunferencias** (dos circunferencias concéntricas del suelo de radio conocido, vistas como elipses en una foto o un fotograma, dan los metros sobre el suelo sin saber nada de la cámara) | `proceso/abatir.py: plano_por_circulos`; en tres vistas, una vista con `"suelo": {"circulos": [...]}`. En el Crematorio, la plataforma: 23,46 m el borde de fuera y 21,0 m el de dentro de la banda clara (medidos en la captura de Google) |
@@ -82,7 +82,7 @@ modelo, normas de representación) o en la galería de artefactos de Pablo. El v
 | **El 3D por piezas, con su estado** (el que enseña el visor; las piezas giradas, giradas) | `python -m proceso.modelo3d casos/<x> [SALIDA.stl]` |
 | **Qué le queda a un edificio** (números y, pieza a pieza, lo siguiente y quién puede conseguirlo) | `python -m proceso.que_le_queda casos/<x>` |
 | **El visor STL** (el del proyecto del Salut, incorporado tal cual; la lista de modelos y la unidad vienen de los datos) | `pantalla/visor_stl.html`; se empaqueta con `python -m pantalla.empaquetar_stl SALIDA --tablero casos/<x> … --stl …`. Publicado (privado): https://claude.ai/artifact/GnGzMGbqNaVDVfRFpCcpDE. **Antes de hacer algo nuevo, mirar si ya existe en `maqueta_salut/`** (el visor estaba ahí y se rehízo peor) |
-| Diseño por decidir: piezas giradas y plantas de polígono | `docs/DISENO_PIEZAS_GIRADAS.md` |
+| Diseño por decidir: piezas giradas y plantas de polígono | `docs/historico/DISENO_PIEZAS_GIRADAS.md` |
 | Retirado el 06/12 (está en la historia de git): la cámara por círculos del suelo y por trozos de arco, el ciclo antiguo, la comparación de vistas antigua y la planta por hechos. Congelados: el motor de vídeo (`proceso/forma.py`, `proceso/levantar_forma.py`), la pantalla antigua (`pantalla/empaquetar.py`), situar por una caja (`proceso/situar.py`) y las sombras (`proceso/sombras.py`) | — |
 | Contestar un encargo | En el archivo que dice el propio encargo (`responde_en`), con la forma de `respuesta`; si ahí no se puede, en `no_se_puede.json` con el motivo. Las imágenes, fuera del repositorio |
 | Pruebas (287; tardan unos 3 min, una de ellas coloca cámaras de verdad) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |

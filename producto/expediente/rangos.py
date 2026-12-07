@@ -1,4 +1,4 @@
-"""Paso 1 del buscaminas (docs/PROCESO_BUSCAMINAS.md, apartado 2): cada medida es un RANGO que se va cerrando, no un número.
+"""Paso 1 del buscaminas (docs/historico/PROCESO_BUSCAMINAS.md, apartado 2): cada medida es un RANGO que se va cerrando, no un número.
 
 - Cada lectura de una fuente es un rango: valor ± su margen (el suyo si lo trae; si no, la tolerancia de la medida).
 - El rango de la medida es la parte común de los rangos de sus lecturas (sin las «internas», que salen del propio modelo).

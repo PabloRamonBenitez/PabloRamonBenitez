@@ -14,6 +14,8 @@ El volumen y las vistas
   escalones_dudosos    C55          saltos de 5 a 30 cm entre superficies que se tocan (un escalón que nadie ha visto)
   angulos_por_defecto  C26          ángulos de 90° (o 45°, 60°) exactos en planta, que nadie ha medido
   vistas_sin_escala    C12 C02      una vista sin escala, sin decir de dónde sale su escala o sin decir de qué foto sale
+  alturas_libres       C10          bajo una losa o un vuelo, entre 0,3 y 2,1 m libres: ni macizo ni se puede pasar
+  archivo_entregado    C80          el STL que se entrega, leído otra vez, mide lo mismo que el sólido
 Las fotos
   bordes_de_fotos      C18 C49      cada borde marcado en una foto con cámara, contra la arista del volumen en esa cámara
   lo_que_se_ve         C28 C13 X1   cada trazo de una foto con cámara contra el borde del volumen que se VE desde ella (lo tapado, tapado)
@@ -24,6 +26,7 @@ Las fotos
   bordes_a_ojo         C19          comparaciones hechas con una cámara puesta a ojo, sin situar
   cobertura_de_fotos   C01 C54      cada pieza se compara con TODAS las fotos que la ven, no con una
   escala_con_objetos   C12          medidas sacadas de personas o coches habiendo medidas de Google Earth
+  fuentes_sin_fecha    C57          una vista sale de una foto o un plano que no dice de qué año es
 Las medidas
   valores_sin_fuente   C62          números del volumen que nadie ha medido
   margen_por_defecto   C69          medidas sin margen propio
@@ -57,7 +60,7 @@ CORRECCIONES = dict(alzados_devueltos="C28 C13 C50", barrido_entre_formas="C18 C
                     cerradas="C54", peticiones_a_pablo="C03", huecos_iguales="C22", detalle_antes_que_cuerpo="C56", piezas_que_se_cruzan="C09",
                     textos_para_pablo="C14 C21", fuente_elegida="C39", rotulos="C61", archivo_3d="C63",
                     lo_que_se_ve="C28 C13 X1", fotos_independientes="C54 X2", trazos_en_el_borde="C02 X3", supuestos_que_pesan="C02 C62 X4",
-                    anillos_de_fotos="C54 X2", piezas_comparadas_con_fotos="C01 C28", comprobaciones_del_documento="C54 X2")
+                    anillos_de_fotos="C54 X2", piezas_comparadas_con_fotos="C01 C28", comprobaciones_del_documento="C54 X2", alturas_libres="C10", archivo_entregado="C80", fuentes_sin_fecha="C57")
 # X1…X4: errores que no encontró Pablo sino el examen (proceso/examen.py) y que ninguna comprobación veía (docs/CORRECCIONES_PABLO.md)
 
 
@@ -636,6 +639,64 @@ def rotulos(doc, S):
     return out
 
 
+def alturas_libres(S, paso=0.25, de=0.3, a=2.1, minimo=2.0):
+    """Debajo de una cara horizontal que mira hacia abajo (la de debajo de una losa, un vuelo, una visera), el espacio libre hasta la
+    superficie de debajo (otra pieza o el suelo) no puede quedarse entre 0,3 y 2,1 m en más de 2 m²: no es macizo ni sirve para pasar
+    (un paso de 1,5 m bajo una losa, un bar de un metro). Aviso: algo está mal medido o mal interpretado, o lo tiene que ver una foto (C10)."""
+    import cv2
+    V, F = _malla_de(S["total"]); n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    arriba, abajo = F[n[:, 2] > 0.99], F[n[:, 2] < -0.99]
+    if not len(abajo): return []
+    lo = V[:, :2].min(0) - paso; k = np.ceil((V[:, :2].max(0) - lo) / paso).astype(int) + 2
+    if k[0] * k[1] > 3e7: return []
+    def capas(T):                                                        # cota → dónde está esa cara en planta
+        out = {}
+        for t in T:
+            z = round(float(V[t, 2].mean()) / 0.02) * 0.02; M = out.setdefault(z, np.zeros((k[1], k[0]), np.uint8))
+            cv2.fillConvexPoly(M, np.round((V[t, :2] - lo) / paso).astype(np.int32), 1)
+        return out
+    suelos = sorted(capas(arriba).items()); out = []
+    for zc, M in sorted(capas(abajo).items()):
+        if zc <= de: continue
+        debajo = np.zeros(M.shape, float)                                # la superficie más alta por debajo de esa cara (o el suelo, 0)
+        for zu, U in suelos:
+            if zu < zc - 0.01: debajo = np.where(U > 0, np.maximum(debajo, zu), debajo)
+        libre = zc - debajo; malo = ((M > 0) & (libre > de) & (libre < a)).astype(np.uint8)
+        malo = cv2.erode(malo, np.ones((3, 3), np.uint8))               # tiras de una celda (bordes que no casan) no cuentan
+        area = float(malo.sum()) * paso * paso
+        if area >= minimo:
+            ys, xs = np.nonzero(malo); c = [round(float(lo[0] + np.median(xs) * paso), 1), round(float(lo[1] + np.median(ys) * paso), 1)]; h = libre[malo > 0]
+            out.append(_hallazgo("alturas_libres", f"{area:.0f} m² bajo una cara a {zc:.2f} m con solo {h.min():.2f} a {h.max():.2f} m libres hasta lo de debajo (alrededor de {c}): "
+                                 "ni macizo ni se puede pasar", numero=round(float(h.min()), 2), gravedad="aviso"))
+    return out
+
+
+def archivo_entregado(S, tolerancia=0.03):
+    """Se mide el archivo 3D que se entrega, no el sólido del que sale: cada pieza y el total se guardan como STL igual que al entregarlos
+    (tres_vistas.malla), se vuelven a leer y su ancho, fondo y alto tienen que ser los del sólido a ±0,03 m (0,1 mm a 1:300) (C80)."""
+    import io, trimesh
+    from .tres_vistas import malla
+    out = []
+    for i, m in list(S["piezas"].items()) + [("total", S["total"])]:
+        if m.is_empty(): continue
+        g = trimesh.load(io.BytesIO(malla(m).export(file_type="stl")), file_type="stl"); b = np.array(m.bounding_box())
+        d = np.abs(g.bounds - b.reshape(2, 3)).max()
+        if d > tolerancia: out.append(_hallazgo("archivo_entregado", f"el archivo STL de «{i}» se aparta {d:.3f} m del sólido en su caja (se admiten {tolerancia:.2f})", pieza=i, numero=round(float(d), 3)))
+    return out
+
+
+def fuentes_sin_fecha(carpeta, doc):
+    """Cada foto o plano del que sale una vista dice de qué año es (fuentes.json, «año» o «epoca»): lo de otra época que la modelada no
+    puede dar forma ni cerrar nada, y sin año no se sabe (C57)."""
+    F = _lee(carpeta, "fuentes.json") or {}; im = {x.get("id"): x for x in F.get("imagenes", []) if x.get("id")}
+    if not im or not doc: return []
+    out = []
+    for nombre, v in (doc.get("vistas") or {}).items():
+        sin = sorted(i for i in _ids_de_vista(v) if i in im and im[i].get("es_el_edificio") != "no" and im[i].get("año") in (None, "") and not im[i].get("epoca"))
+        if sin: out.append(_hallazgo("fuentes_sin_fecha", f"sale de {', '.join(sin)}, que no dice de qué año es: si es de otra época que la modelada, no puede dar forma", vista=nombre, gravedad="aviso"))
+    return out
+
+
 # Las comprobaciones del proceso antiguo (el tablero, la cadena, los bordes a ojo): no miran el volumen, así que no bloquean la puerta;
 # van en un informe aparte (E1.7). Las que necesitan módulos del legado (el buscaminas, lo que le queda) solo corren si se piden.
 DEL_PROCESO = ("bordes_a_ojo", "escala_con_objetos", "valores_sin_fuente", "margen_por_defecto", "cerradas", "fuente_elegida")
@@ -691,8 +752,10 @@ def todas(carpeta, con_legado=False):
             _corre(H, "lo_que_se_ve", lo_que_se_ve, doc, S, cache); _corre(H, "piezas_comparadas_con_fotos", piezas_comparadas_con_fotos, doc, S, cache)
             _corre(H, "supuestos_que_pesan", supuestos_que_pesan, doc, S); _corre(H, "comprobaciones_del_documento", comprobaciones_del_documento, doc, S)
             _corre(H, "anillos_de_fotos", anillos_de_fotos, doc, S)
+            _corre(H, "alturas_libres", alturas_libres, S); _corre(H, "archivo_entregado", archivo_entregado, S)
         _corre(H, "fotos_independientes", fotos_independientes, doc, carpeta); _corre(H, "trazos_en_el_borde", trazos_en_el_borde, doc)
         _mira("trazos_en_el_borde", len(doc.get("trazos") or {}))
+        _corre(H, "fuentes_sin_fecha", fuentes_sin_fecha, carpeta, doc)
     I = del_proceso(carpeta, doc, con_legado)
     return dict(hallazgos=H, alzados=A, examinados=dict(_MIRADO), informe_del_proceso=I,
                 resumen=dict(fallan=sum(h["gravedad"] == "falla" for h in H), avisos=sum(h["gravedad"] == "aviso" for h in H)))

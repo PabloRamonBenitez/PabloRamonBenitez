@@ -13,7 +13,19 @@ Para lanzarlas, desde `producto/`:
 - todas: `python -m pytest specs -q`;
 - sin las lentas: `python -m pytest specs -q -m "not lenta"`.
 
-## Los ocho specs, en el orden propuesto
+## La arquitectura (lo primero)
+
+Lo que falla de base no es una pieza: es que las piezas no forman un programa. Entre pieza y pieza hay trabajo a mano, y ahí se pierde lo que cada una sabe. Estos specs piden un camino: el nombre del edificio entra y el archivo 3D sale.
+
+| | Spec | Lo esencial | Pruebas | Fallan hoy |
+|---|---|---|---|---|
+| A1 | [Un solo camino, de punta a punta](A1_un_solo_camino.md) | Ocho etapas con un dueño por archivo y la huella de lo que usó cada una; personas solo en dos sitios (Google y marcas); lo que falta se dice | 9 | 9 |
+| A2 | El agente busca y clasifica para el método | (en preparación) | | |
+| A3 | El algoritmo entrenado, dentro del camino | (en preparación) | | |
+| A4 | [Una sola manera de hacer cada cosa](A4_una_sola_manera.md) | Una cámara, un generador de volumen, el legado aparte | 6 | 3 |
+| A5 | [El mapa del producto, siempre al día](A5_el_mapa_al_dia.md) | El mapa sale del código; «¿dónde estamos?» de cada edificio; documentos sin citas rotas | 5 | 5 |
+
+## El método (los ocho specs anteriores, dentro del camino)
 
 | | Spec | Lo esencial | Pruebas | Fallan hoy |
 |---|---|---|---|---|

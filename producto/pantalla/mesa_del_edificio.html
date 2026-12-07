@@ -31,7 +31,7 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
 .estado.ok i{background:var(--ok)} .estado.mal i{background:var(--mal)} .estado.va i{background:var(--esc)}
 .tabs{display:none;gap:6px;padding-bottom:6px} .tabs button{flex:1;justify-content:center;padding:0 4px}
 .visores{flex:1;display:grid;min-height:0}
-@media (min-width:901px){
+@media (min-width:641px){
   .visores{grid-template-columns:var(--cols);grid-template-rows:var(--rows);grid-template-areas:var(--areas)}
   .visores>.vis,.visores>.split{grid-area:var(--area)}
 }
@@ -91,7 +91,7 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
 .tira .sub{flex:none;height:118px;width:118px;flex-direction:column;justify-content:center;border-style:dashed;color:var(--mut)}
 .tira .sub svg{width:26px;height:26px}
 .tira.sobre{outline:2px dashed var(--med)}
-@media (max-width:900px){
+@media (max-width:640px){
   body{overflow:auto;height:auto;min-height:100%}
   .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
   .top h1{grid-column:1;grid-row:1} .top .der{grid-column:2;grid-row:1} .edif{grid-column:1/-1;grid-row:2}
@@ -121,6 +121,9 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
   <symbol id="i-lado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3" width="12" height="18" rx="1"/><rect x="16" y="3" width="5.5" height="4.7" rx="1"/><rect x="16" y="9.65" width="5.5" height="4.7" rx="1"/><rect x="16" y="16.3" width="5.5" height="4.7" rx="1"/></g></symbol>
   <symbol id="i-arriba" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="11" rx="1"/><rect x="3" y="15.5" width="5" height="5.5" rx="1"/><rect x="9.5" y="15.5" width="5" height="5.5" rx="1"/><rect x="16" y="15.5" width="5" height="5.5" rx="1"/></g></symbol>
   <symbol id="i-fila" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="5" width="4.5" height="14" rx="1"/><rect x="7.2" y="5" width="4.5" height="14" rx="1"/><rect x="12.9" y="5" width="4.5" height="14" rx="1"/><rect x="18.6" y="5" width="4" height="14" rx="1"/></g></symbol>
+  <symbol id="i-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 12h8" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-recto" viewBox="0 0 24 24"><path d="M5 4v15h15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 13h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-grande" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -148,8 +151,10 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
         <button data-t="escala" aria-pressed="false" title="Escala: dos puntos y sus metros"><svg><use href="#i-escala"/></svg><span class="tx">Escala</span></button>
         <button data-t="medir" aria-pressed="false" title="Medir"><svg><use href="#i-medir"/></svg><span class="tx">Medir</span></button>
         <button data-t="pieza" aria-pressed="false" title="Pieza: su contorno en planta"><svg><use href="#i-pieza"/></svg><span class="tx">Pieza</span></button>
+        <button data-t="circulo" aria-pressed="false" title="Pieza redonda: centro y borde"><svg><use href="#i-circulo"/></svg><span class="tx">Círculo</span></button>
         <button data-t="linea" aria-pressed="false" title="Dibujar líneas rectas"><svg><use href="#i-linea"/></svg><span class="tx">Línea</span></button>
         <button data-t="trazo" aria-pressed="false" title="Dibujar a mano"><svg><use href="#i-trazo"/></svg><span class="tx">Trazo</span></button>
+        <button id="bRecto" aria-pressed="false" title="Ángulos rectos (o mantén Mayúsculas)"><svg><use href="#i-recto"/></svg></button>
         <button data-t="borrar" aria-pressed="false" title="Borrar"><svg><use href="#i-borrar"/></svg></button>
         <button data-t="foto" title="Cambiar la foto de arriba"><svg><use href="#i-foto"/></svg></button>
       </div>
@@ -190,7 +195,7 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
   </section>
 
   <section class="vis" id="v3D" aria-label="3D">
-    <div class="barra"><b>3D</b><button class="mx" data-main="v3D" title="Hacer grande"><svg><use href="#i-grande"/></svg></button><div class="herr"><button id="bEncuadrar" title="Encuadrar"><svg><use href="#i-encuadrar"/></svg></button></div><span class="ley" id="ley" title="Verde: dos medidas que coinciden · ámbar: una medida · rojo: supuesto"></span></div>
+    <div class="barra"><b>3D</b><button class="mx" data-main="v3D" title="Hacer grande"><svg><use href="#i-grande"/></svg></button><div class="herr"><button id="bEncuadrar" title="Encuadrar"><svg><use href="#i-encuadrar"/></svg></button><button id="bDescargar" title="Descargar el 3D (STL en un .zip)" hidden><svg><use href="#i-descargar"/></svg></button></div><span class="ley" id="ley" title="Verde: dos medidas que coinciden · ámbar: una medida · rojo: supuesto"></span></div>
     <div class="lienzo" id="l3D"><canvas id="c3d"></canvas><div class="pista" id="p3d"></div></div>
   </section>
 </main>
@@ -216,10 +221,10 @@ const VISTAS = { alzado: { lista: () => E.alzados, idx: "az", vacio: "vacioAlzad
 function ponerDestino(tipo) { S.destino = tipo; document.querySelectorAll(".vis").forEach(v => v.classList.toggle("destino", v.id === VISTAS[tipo].panel)); }
 
 /* ----------------------------------------------------------- estado */
-const S = { lista: [], id: null, sel: null, az: 0, pz: 0, hist: [], tool: { planta: "mover", alzado: "mover", persp: "mover" }, color: TINTAS[0], destino: "alzado", activo: "planta",
+const S = { lista: [], id: null, sel: null, az: 0, pz: 0, hist: [], tool: { planta: "mover", alzado: "mover", persp: "mover" }, color: TINTAS[0], destino: "alzado", activo: "planta", recto: false, shift: false,
   sucio: false, guardando: false, otra: false, conf: {} };
 let E = null;
-let db = null, assets = null, unsub = null, tGuardar = null;
+let db = null, assets = null, downloads = null, unsub = null, tGuardar = null;
 const vacio = ed => ({ nombre: ed.nombre, planta: { foto: ed.planta ? { src: ed.planta } : null, escala: null, medidas: [], piezas: [], dibujos: [] }, alzados: [], perspectivas: [], fotos: [] });
 function normal(d, ed) {
   const o = Object.assign(vacio(ed), d || {});
@@ -258,7 +263,7 @@ class Visor {
     c.addEventListener("pointerdown", e => this.down(e)); c.addEventListener("pointermove", e => this.move(e));
     c.addEventListener("pointerup", e => this.up(e)); c.addEventListener("pointercancel", e => { this.ptrs.delete(e.pointerId); this.pinch = null; this.trazo = null; this.pintar(); });
     c.addEventListener("wheel", e => { e.preventDefault(); const r = c.getBoundingClientRect(); this.zoom(Math.pow(1.0015, -e.deltaY), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-    c.addEventListener("dblclick", () => { const t = S.tool[this.tipo]; if (t === "linea") terminarLinea(this); else if (this.tipo === "planta" && t === "pieza") cerrarPieza(); });
+    c.addEventListener("dblclick", () => { const t = S.tool[this.tipo]; if (t === "linea") terminarLinea(this); else if (this.tipo === "planta" && t === "pieza") cerrarPieza(); else if (t === "mover") this.encuadrar(); });
     c.addEventListener("pointerleave", () => { this.hover = null; this.pintar(); });
   }
   cargar(url) {
@@ -276,8 +281,9 @@ class Visor {
   down(e) {
     S.activo = this.tipo; if (this.tipo !== "planta") ponerDestino(this.tipo); if (!this.img) return;
     this.cv.setPointerCapture(e.pointerId); const [X, Y] = this.xy(e); this.ptrs.set(e.pointerId, { X, Y, X0: X, Y0: Y, mov: false });
-    if (this.ptrs.size === 2) { this.trazo = null; const [a, b] = [...this.ptrs.values()]; this.pinch = { d: Math.hypot(a.X - b.X, a.Y - b.Y), cx: (a.X + b.X) / 2, cy: (a.Y + b.Y) / 2 }; }
+    if (this.ptrs.size === 2) { this.trazo = null; if (this.arr) { if (this.arr.movido) { S.hist.push(this.arr.foto); cambio(); } this.arr = null; } const [a, b] = [...this.ptrs.values()]; this.pinch = { d: Math.hypot(a.X - b.X, a.Y - b.Y), cx: (a.X + b.X) / 2, cy: (a.Y + b.Y) / 2 }; }
     else if (S.tool[this.tipo] === "trazo" && e.button === 0) this.trazo = [this.aI(X, Y)];
+    else if (S.tool[this.tipo] === "mover" && e.button === 0) { const q = puntoEditable(this, X, Y); if (q) this.arr = { q, foto: JSON.stringify(E), movido: false }; }
   }
   move(e) {
     const [X, Y] = this.xy(e); const p = this.ptrs.get(e.pointerId);
@@ -286,6 +292,7 @@ class Visor {
       p.X = X; p.Y = Y; const [a, b] = [...this.ptrs.values()]; const d = Math.hypot(a.X - b.X, a.Y - b.Y), cx = (a.X + b.X) / 2, cy = (a.Y + b.Y) / 2;
       this.v.x += cx - this.pinch.cx; this.v.y += cy - this.pinch.cy; this.zoom(d / this.pinch.d, cx, cy); this.pinch = { d, cx, cy }; a.mov = b.mov = true; return;
     }
+    if (this.arr && this.ptrs.size === 1) { moverPunto(this, this.arr, this.aI(X, Y)); p.X = X; p.Y = Y; p.mov = true; return; }
     if (this.trazo) { const q = this.aI(X, Y), u = this.trazo[this.trazo.length - 1]; if (dist(this.aP(q), this.aP(u)) > 2) { this.trazo.push(q); this.pintar(); } p.X = X; p.Y = Y; p.mov = true; return; }
     if (!p.mov && Math.hypot(X - p.X0, Y - p.Y0) > 6) p.mov = true;
     if (p.mov) { this.v.x += X - p.X; this.v.y += Y - p.Y; this.pintar(); }
@@ -293,6 +300,7 @@ class Visor {
   }
   up(e) {
     const p = this.ptrs.get(e.pointerId); this.ptrs.delete(e.pointerId); if (!this.ptrs.size) this.pinch = null;
+    if (this.arr) { const a = this.arr; this.arr = null; if (a.movido) { S.hist.push(a.foto); if (S.hist.length > 60) S.hist.shift(); cambio(); return; } }
     if (this.trazo) { const t = this.trazo; this.trazo = null; if (t.length > 2) guardarDibujo(this, "trazo", t); else this.pintar(); return; }
     if (p && !p.mov && !this.pinch && this.ptrs.size === 0) { const [X, Y] = this.xy(e); toque(this, this.aI(X, Y)); }
   }
@@ -304,7 +312,9 @@ class Visor {
     g.imageSmoothingQuality = "high"; g.drawImage(this.img, this.v.x, this.v.y, this.img.naturalWidth * this.v.s, this.img.naturalHeight * this.v.s);
     if (E) { const vista = vistaDe(this.tipo); if (vista) { if (this.tipo === "planta") dibujarPlanta(this, g); else if (this.tipo === "alzado") dibujarAlzado(this, g, vista); dibujarDibujos(this, g, vista.dibujos); } }
     const t = S.tool[this.tipo], col = colorTool(t);
-    if (this.tmp.length) { const pts = this.tmp.concat(this.hover ? [this.hover] : []); linea(g, pts.map(q => this.aP(q)), col, 2, t === "linea" ? [] : [6, 5]); this.tmp.forEach(q => punto(g, this.aP(q), col)); }
+    if (this.tmp.length) { const hv = this.hover ? ajustar(this, this.hover) : null;
+      if (t === "circulo" && hv) { const C = this.aP(this.tmp[0]), R = dist(this.aP(hv), C); g.save(); g.setLineDash([6, 5]); g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.arc(C.x, C.y, R, 0, 7); g.stroke(); g.restore(); punto(g, C, col); }
+      else { const pts = this.tmp.concat(hv ? [hv] : []); linea(g, pts.map(q => this.aP(q)), col, 2, t === "linea" ? [] : [6, 5]); this.tmp.forEach(q => punto(g, this.aP(q), col)); } }
     if (this.trazo) linea(g, this.trazo.map(q => this.aP(q)), S.color, 2.5);
   }
 }
@@ -327,9 +337,10 @@ function dibujarPlanta(V, g) {
   P.piezas.forEach(p => {
     const Q = p.pts.map(q => V.aP(q)); g.save(); g.beginPath(); Q.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.closePath();
     g.fillStyle = p.color + "40"; g.fill(); g.lineWidth = p.id === S.sel ? 4 : 2.5; g.strokeStyle = p.color; g.stroke(); g.restore();
-    Q.forEach(q => punto(g, q, p.color, 3));
-    const C = V.aP(centroide(p.pts));
-    if (k) p.pts.forEach((q, i) => { const r = p.pts[(i + 1) % p.pts.length]; const A = V.aP(q), B = V.aP(r); if (Math.hypot(A.x - B.x, A.y - B.y) <= 46) return;
+    (p.forma === "circulo" ? [V.aP(p.c), V.aP(p.borde)] : Q).forEach(q => punto(g, q, p.color, 3));
+    const C = V.aP(p.forma === "circulo" ? p.c : centroide(p.pts));
+    if (k && p.forma === "circulo") rotulo(g, { x: C.x, y: C.y + 16 }, "Ø " + fmt(2 * dist(p.c, p.borde) * k, 1), p.color, 11);
+    else if (k) p.pts.forEach((q, i) => { const r = p.pts[(i + 1) % p.pts.length]; const A = V.aP(q), B = V.aP(r); if (Math.hypot(A.x - B.x, A.y - B.y) <= 46) return;
       const M = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 }; const dx = M.x - C.x, dy = M.y - C.y, L = Math.hypot(dx, dy) || 1;
       rotulo(g, { x: M.x + dx / L * 16, y: M.y + dy / L * 16 }, fmt(dist(q, r) * k, 1), p.color, 11); });
     rotulo(g, C, p.nombre + (p.h != null ? " · " + fmt(p.h, 1) + " m" : ""), "#fff", 13);
@@ -346,7 +357,7 @@ function dibujarAlzado(V, g, a) {
 }
 
 /* ----------------------------------------------------------- herramientas */
-const PISTAS = { planta: { mover: "", escala: "Dos puntos y sus metros", medir: "Dos puntos", pieza: "Toca las esquinas; cierra en la primera", linea: "Toca los puntos; doble toque para acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
+const PISTAS = { planta: { mover: "", escala: "Dos puntos y sus metros", medir: "Dos puntos", pieza: "Toca las esquinas; cierra en la primera", circulo: "Toca el centro y el borde", linea: "Toca los puntos; doble toque para acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
   alzado: { mover: "", ref: "Dos puntos: una medida de la planta", altura: "Elige pieza; toca la base y arriba", medir: "Dos puntos", linea: "Toca los puntos; doble toque para acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
   persp: { mover: "", linea: "Toca los puntos; doble toque para acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" } };
 const VIS = () => ({ planta: VP, alzado: VA, persp: VPe });
@@ -362,15 +373,16 @@ function guardarDibujo(V, tipo, pts) { const vista = vistaDe(V.tipo); if (!vista
 function terminarLinea(V) { if (V.tmp.length >= 2) guardarDibujo(V, "linea", V.tmp); else { V.tmp = []; V.pintar(); } }
 function toque(V, p) {
   const t = S.tool[V.tipo];
-  if (t === "linea") { const u = V.tmp[V.tmp.length - 1]; if (u && dist(V.aP(p), V.aP(u)) < 10) { terminarLinea(V); return; } V.tmp.push(p); V.pintar(); return; }
+  if (t === "linea") { const u = V.tmp[V.tmp.length - 1]; if (u && dist(V.aP(p), V.aP(u)) < 10) { terminarLinea(V); return; } V.tmp.push(ajustar(V, p)); V.pintar(); return; }
   if (t === "borrar") { if (borrarDibujo(V, p)) return; if (V.tipo === "planta") borrarPlanta(V, p); else if (V.tipo === "alzado") borrarAlzado(V, p); return; }
   if (V.tipo === "planta") {
     const P = E.planta;
     if (t === "mover") { const hit = P.piezas.slice().reverse().find(q => dentro(p, q.pts)); S.sel = hit ? hit.id : null; pintarChips(); pintarTodo(); return; }
-    if (t === "escala" || t === "medir") { V.tmp.push(p); if (V.tmp.length === 2) { const [a, b] = V.tmp; V.tmp = [];
+    if (t === "escala" || t === "medir") { V.tmp.push(iman(V, p)); if (V.tmp.length === 2) { const [a, b] = V.tmp; V.tmp = [];
       if (t === "medir") { antes(); P.medidas.push({ id: uid(), a, b }); cambio(); }
       else pedirNumero(V, a, b, P.escala ? P.escala.m : null, m => { antes(); P.escala = { a, b, m }; cambio(); }); } V.pintar(); return; }
-    if (t === "pieza") { if (V.tmp.length >= 3 && dist(V.aP(p), V.aP(V.tmp[0])) < 14) { cerrarPieza(); return; } V.tmp.push(p); V.pintar(); return; }
+    if (t === "pieza") { if (V.tmp.length >= 3 && dist(V.aP(p), V.aP(V.tmp[0])) < 14) { cerrarPieza(); return; } V.tmp.push(ajustar(V, p)); V.pintar(); return; }
+    if (t === "circulo") { if (!V.tmp.length) { V.tmp.push(iman(V, p)); V.pintar(); return; } const c = V.tmp[0]; V.tmp = []; if (dist(V.aP(c), V.aP(p)) < 4) { V.pintar(); return; } crearCirculo(c, p); return; }
   } else if (V.tipo === "alzado") {
     const a = vistaDe("alzado"); if (!a) return;
     if (t === "altura" && !pieza(S.sel)) { pista("alzado", E.planta.piezas.length ? "Elige primero una pieza" : "Dibuja antes una pieza en planta"); return; }
@@ -414,7 +426,8 @@ function pedirNumero(V, a, b, inicial, listo) { const d = abrirFlota(V, a, b); c
 function pedirRef(V, a, b, listo) { const d = abrirFlota(V, a, b); const k = mpx(); const P = E.planta; const L = [];
   if (P.escala) L.push({ t: "Escala", m: P.escala.m, c: "#ffb000", plan: { a: P.escala.a, b: P.escala.b } });
   if (k) { P.medidas.forEach((m, i) => L.push({ t: "Medida " + (i + 1), m: dist(m.a, m.b) * k, c: "#3ad1ff", plan: { a: m.a, b: m.b } }));
-    P.piezas.forEach(p => p.pts.forEach((q, i) => { const r = p.pts[(i + 1) % p.pts.length]; L.push({ t: p.nombre + " lado " + (i + 1), m: dist(q, r) * k, c: p.color, plan: { a: q, b: r, pieza: p.id } }); })); }
+    P.piezas.forEach(p => { if (p.forma === "circulo") { const r = dist(p.c, p.borde); L.push({ t: p.nombre + " diámetro", m: 2 * r * k, c: p.color, plan: { a: { x: p.c.x - r, y: p.c.y }, b: { x: p.c.x + r, y: p.c.y }, pieza: p.id } }); return; }
+      p.pts.forEach((q, i) => { const r = p.pts[(i + 1) % p.pts.length]; L.push({ t: p.nombre + " lado " + (i + 1), m: dist(q, r) * k, c: p.color, plan: { a: q, b: r, pieza: p.id } }); }); }); }
   L.forEach(o => { const bt = document.createElement("button"); bt.className = "op"; bt.style.color = o.c; const s1 = document.createElement("span"); s1.textContent = o.t;
     const s2 = document.createElement("b"); s2.textContent = fmt(o.m) + " m"; bt.append(s1, s2); bt.onclick = () => { cerrarFlota(); listo(Math.round(o.m * 1000) / 1000, o.t, clon(o.plan)); }; d.append(bt); });
   campo(d, null, m => listo(m, "a mano")); }
@@ -475,7 +488,7 @@ function ponerVista(tipo) { const C = VISTAS[tipo], a = C.lista()[S[C.idx]]; $(C
 function alaVista(tipo, f) { const C = VISTAS[tipo], L = C.lista(), u = urlDe(f); let i = L.findIndex(a => urlDe(a.foto) === u);
   if (i < 0) { antes(); const foto = f.asset ? { asset: f.asset, nombre: f.nombre } : { src: f.src || null, local: f.local || null, nombre: f.nombre };
     L.push(tipo === "alzado" ? { id: uid(), foto, ref: null, medidas: [], alturas: [], dibujos: [] } : { id: uid(), foto, dibujos: [] }); i = L.length - 1; programarGuardado(); }
-  S[C.idx] = i; ponerDestino(tipo); ponerVista(tipo); if (matchMedia("(max-width:900px)").matches) verVisor(C.panel); }
+  S[C.idx] = i; ponerDestino(tipo); ponerVista(tipo); if (matchMedia("(max-width:640px)").matches) verVisor(C.panel); }
 
 /* ----------------------------------------------------------- fotos: subir y arrastrar */
 let destino = "tira";
@@ -505,7 +518,7 @@ function iniciar3D() {
   const c = $("c3d"); T.r = new THREE.WebGLRenderer({ canvas: c, antialias: true }); T.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); T.r.setClearColor(0x0b0e10); T.r.outputEncoding = THREE.sRGBEncoding;
   T.sc = new THREE.Scene(); T.cam = new THREE.PerspectiveCamera(40, 1, 0.5, 20000); T.cam.up.set(0, 0, 1); T.cam.position.set(120, -160, 120);
   T.sc.add(new THREE.HemisphereLight(0xffffff, 0x334455, 0.8)); const dl = new THREE.DirectionalLight(0xffffff, 0.75); dl.position.set(-150, -220, 300); T.sc.add(dl);
-  T.ctl = new THREE.OrbitControls(T.cam, c); T.ctl.addEventListener("change", render3D); T.g = new THREE.Group(); T.sc.add(T.g);
+  T.ctl = new THREE.OrbitControls(T.cam, c); T.ctl.addEventListener("change", render3D); T.g = new THREE.Group(); T.sc.add(T.g); c.addEventListener("dblclick", () => encuadrar3D());
   new ResizeObserver(() => { const el = $("l3D"); if (!el.clientWidth || !el.clientHeight) return; T.r.setSize(el.clientWidth, el.clientHeight, false); T.cam.aspect = el.clientWidth / el.clientHeight; T.cam.updateProjectionMatrix(); render3D(); }).observe($("l3D"));
   $("bEncuadrar").onclick = () => encuadrar3D();
 }
@@ -524,11 +537,12 @@ function construir3D(encuadrar) {
   if (img) { if (tex.url !== VP.url) { tex = { url: VP.url, t: new THREE.Texture(img) }; tex.t.needsUpdate = true; tex.t.encoding = THREE.sRGBEncoding; }
     const s = new THREE.Mesh(new THREE.PlaneGeometry(W * k, H * k), new THREE.MeshBasicMaterial({ map: tex.t })); s.userData.suelo = true; T.g.add(s); }
   const medidas = E.planta.piezas.flatMap(p => p.hs || []), hSup = medidas.length ? mediana(medidas) : 6, cuenta = { verde: 0, ambar: 0, rojo: 0 };
+  const bases = basesDePiezas(hSup);
   E.planta.piezas.forEach(p => { if (p.pts.length < 3) return; const est = p.estado || "rojo"; cuenta[est === "choque" ? "ambar" : est]++;
     const geo = new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map(v2)), { depth: p.h || hSup, bevelEnabled: false });
     const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: COL3[est], transparent: est === "rojo", opacity: est === "rojo" ? 0.45 : 1, depthWrite: est !== "rojo" }));
-    m.position.z = 0.02; m.userData = { pieza: p.id, estado: est, altura: p.h || hSup }; T.g.add(m);
-    const ln = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20), new THREE.LineBasicMaterial({ color: est === "rojo" ? COL3.rojo : 0x0b0e10 })); ln.position.z = 0.02; T.g.add(ln); });
+    m.position.z = 0.02 + (bases[p.id] || 0); m.userData = { pieza: p.id, estado: est, altura: p.h || hSup, base: bases[p.id] || 0 }; T.g.add(m);
+    const ln = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20), new THREE.LineBasicMaterial({ color: est === "rojo" ? COL3.rojo : 0x0b0e10 })); ln.position.z = m.position.z; T.g.add(ln); });
   E.planta.dibujos.forEach(d => trazar(d.pts.map(q => v3(q, 0.15)), d.color));
   E.planta.medidas.forEach(d => trazar([v3(d.a, 0.2), v3(d.b, 0.2)], 0x3ad1ff));
   if (E.planta.escala) trazar([v3(E.planta.escala.a, 0.2), v3(E.planta.escala.b, 0.2)], 0xffb000);
@@ -599,6 +613,63 @@ function nuevoEdificio() { const n = $("edif"); const f = document.createElement
 function verVisor(v) { $("visores").dataset.v = v; document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
   requestAnimationFrame(() => { if (v === "v3D") encuadrar3D(); else ({ vPlanta: VP, vAlzado: VA, vPersp: VPe })[v].encuadrar(); }); }
 
+/* ----------------------------------------------------------- editar: imán, ángulo recto, arrastrar puntos, piezas redondas, piezas encima de otras */
+$("bRecto").onclick = () => { S.recto = !S.recto; $("bRecto").setAttribute("aria-pressed", String(S.recto)); };
+function iman(V, p, excluir) { if (V.tipo !== "planta" || !E) return p; let mejor = null, dm = 10;
+  E.planta.piezas.forEach(pz => (pz.forma === "circulo" ? [pz.c] : pz.pts).forEach(q => { if (q === excluir) return; const d = dist(V.aP(q), V.aP(p)); if (d < dm) { dm = d; mejor = q; } }));
+  return mejor ? { x: mejor.x, y: mejor.y } : p; }
+function ajustar(V, p) { const t = S.tool[V.tipo]; let q = iman(V, p);
+  if ((S.recto || S.shift) && (t === "pieza" || t === "linea") && V.tmp.length >= 2 && q === p) { const a = V.tmp[V.tmp.length - 2], b = V.tmp[V.tmp.length - 1];
+    const L = Math.hypot(b.x - a.x, b.y - a.y) || 1, u = { x: (b.x - a.x) / L, y: (b.y - a.y) / L }, n = { x: -u.y, y: u.x }, w = { x: p.x - b.x, y: p.y - b.y };
+    const pu = w.x * u.x + w.y * u.y, pn = w.x * n.x + w.y * n.y; q = Math.abs(pu) > Math.abs(pn) ? { x: b.x + pu * u.x, y: b.y + pu * u.y } : { x: b.x + pn * n.x, y: b.y + pn * n.y }; }
+  return q; }
+function puntosDe(V) { const L = [], vista = E && vistaDe(V.tipo); if (!vista) return L;
+  if (V.tipo === "planta") { vista.piezas.forEach(pz => { if (pz.forma === "circulo") L.push({ q: pz.c, pz, rol: "centro" }, { q: pz.borde, pz, rol: "borde" }); else pz.pts.forEach(q => L.push({ q, pz })); });
+    vista.medidas.forEach(d => L.push({ q: d.a }, { q: d.b })); if (vista.escala) L.push({ q: vista.escala.a }, { q: vista.escala.b }); }
+  if (V.tipo === "alzado") { if (vista.ref) L.push({ q: vista.ref.a }, { q: vista.ref.b }); vista.alturas.forEach(h => L.push({ q: h.a }, { q: h.b })); vista.medidas.forEach(d => L.push({ q: d.a }, { q: d.b })); }
+  vista.dibujos.forEach(d => { if (d.tipo === "linea") d.pts.forEach(q => L.push({ q })); });
+  return L; }
+function puntoEditable(V, X, Y) { let m = null, dm = 11; puntosDe(V).forEach(o => { if (!o.q) return; const P = V.aP(o.q), d = Math.hypot(P.x - X, P.y - Y); if (d < dm) { dm = d; m = o; } }); return m; }
+function moverPunto(V, arr, p) { const o = arr.q; arr.movido = true;
+  if (o.pz && o.pz.forma === "circulo") { if (o.rol === "centro") { const dx = p.x - o.q.x, dy = p.y - o.q.y; o.pz.c.x += dx; o.pz.c.y += dy; o.pz.borde.x += dx; o.pz.borde.y += dy; } else { o.q.x = p.x; o.q.y = p.y; }
+    o.pz.pts = circulo(o.pz.c, dist(o.pz.c, o.pz.borde)); }
+  else { const q = o.pz ? iman(V, p, o.q) : p; o.q.x = q.x; o.q.y = q.y; }
+  recalcular(); V.pintar(); if (!T.cola) { T.cola = true; requestAnimationFrame(() => { T.cola = false; construir3D(); }); } }
+const circulo = (c, r, n = 48) => Array.from({ length: n }, (_, i) => ({ x: Math.round((c.x + r * Math.cos(i / n * 2 * Math.PI)) * 10) / 10, y: Math.round((c.y + r * Math.sin(i / n * 2 * Math.PI)) * 10) / 10 }));
+function crearCirculo(c, b) { antes(); const n = E.planta.piezas.length;
+  const p = { id: uid(), nombre: "P" + (Math.max(0, ...E.planta.piezas.map(q => +q.nombre.slice(1) || 0)) + 1), color: COLORES[n % COLORES.length], forma: "circulo", c: { x: c.x, y: c.y }, borde: { x: b.x, y: b.y }, pts: circulo(c, dist(c, b)), h: null };
+  E.planta.piezas.push(p); S.sel = p.id; pintarChips(); cambio(); }
+const area = P => { let s = 0; for (let i = 0, j = P.length - 1; i < P.length; j = i++) s += (P[j].x + P[i].x) * (P[j].y - P[i].y); return Math.abs(s / 2); };
+/* una pieza cuyo centro cae dentro de otra mayor se apoya encima de ella (la torre sobre el podio) */
+function basesDePiezas(hSup) { const L = E.planta.piezas.filter(p => p.pts.length >= 3).slice().sort((a, b) => area(b.pts) - area(a.pts)), base = {};
+  L.forEach((p, i) => { const c = p.forma === "circulo" ? p.c : centroide(p.pts); let soporte = null;
+    for (let j = 0; j < i; j++) if (area(L[j].pts) > area(p.pts) * 1.05 && dentro(c, L[j].pts)) soporte = L[j];
+    base[p.id] = soporte ? (base[soporte.id] || 0) + (soporte.h || hSup) : 0; }); return base; }
+
+/* ----------------------------------------------------------- descargar el 3D: STL (en metros, Z arriba) y las medidas, en un .zip */
+function stlBinario() { const tris = [];
+  T.g.children.filter(o => o.userData.pieza).forEach(m => { m.updateMatrixWorld(); const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry, P = g.getAttribute("position"), v = new THREE.Vector3();
+    for (let i = 0; i < P.count; i += 3) tris.push([0, 1, 2].map(k => v.fromBufferAttribute(P, i + k).clone().applyMatrix4(m.matrixWorld))); });
+  const buf = new ArrayBuffer(84 + tris.length * 50), dv = new DataView(buf); dv.setUint32(80, tris.length, true); let o = 84;
+  tris.forEach(([a, b, c]) => { const n = b.clone().sub(a).cross(c.clone().sub(a)).normalize(); [n, a, b, c].forEach(w => { dv.setFloat32(o, w.x, true); dv.setFloat32(o + 4, w.y, true); dv.setFloat32(o + 8, w.z, true); o += 12; }); dv.setUint16(o, 0, true); o += 2; });
+  return new Uint8Array(buf); }
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+const escribe = (dv, campos) => campos.forEach(([p, v, s]) => s === 4 ? dv.setUint32(p, v, true) : dv.setUint16(p, v, true));
+function zip(archivos) { const enc = new TextEncoder(), partes = [], central = []; let off = 0;
+  archivos.forEach(({ nombre, datos }) => { const n = enc.encode(nombre), crc = crc32(datos), h = new DataView(new ArrayBuffer(30)), c = new DataView(new ArrayBuffer(46));
+    escribe(h, [[0, 0x04034b50, 4], [4, 20, 2], [6, 0, 2], [8, 0, 2], [10, 0, 2], [12, 0x21, 2], [14, crc, 4], [18, datos.length, 4], [22, datos.length, 4], [26, n.length, 2], [28, 0, 2]]);
+    escribe(c, [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0, 2], [10, 0, 2], [12, 0, 2], [14, 0x21, 2], [16, crc, 4], [20, datos.length, 4], [24, datos.length, 4], [28, n.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, off, 4]]);
+    partes.push(new Uint8Array(h.buffer), n, datos); central.push(new Uint8Array(c.buffer), n); off += 30 + n.length + datos.length; });
+  const tam = central.reduce((s, x) => s + x.length, 0), fin = new DataView(new ArrayBuffer(22));
+  escribe(fin, [[0, 0x06054b50, 4], [4, 0, 2], [6, 0, 2], [8, archivos.length, 2], [10, archivos.length, 2], [12, tam, 4], [16, off, 4], [20, 0, 2]]);
+  const todo = [...partes, ...central, new Uint8Array(fin.buffer)], out = new Uint8Array(todo.reduce((s, x) => s + x.length, 0)); let o = 0; todo.forEach(x => { out.set(x, o); o += x.length; }); return out; }
+async function descargar3D() { if (!downloads || !E || !T.r) return; construir3D();
+  const medidas = { edificio: E.nombre, metros_por_pixel_planta: mpx(), escala_supuesta: !mpx(), piezas: E.planta.piezas.map(p => ({ nombre: p.nombre, forma: p.forma || "poligono", altura: p.h, estado: p.estado, alturas_medidas: p.hs })) };
+  const datos = zip([{ nombre: S.id + ".stl", datos: stlBinario() }, { nombre: "medidas.json", datos: new TextEncoder().encode(JSON.stringify(medidas, null, 1)) }]);
+  try { estado("va", "Descargando"); await downloads.save({ filename: S.id + "_3d.zip", data: datos }); estado("ok", "Descargado"); } catch (e) { estado(e && e.code === "declined" ? "ok" : "mal", e && e.code === "declined" ? "Guardado" : "No se descargó"); } }
+$("bDescargar").onclick = descargar3D;
+
 /* ----------------------------------------------------------- colocar los visores: dos por dos, una grande al lado o arriba, en fila; las separaciones se arrastran */
 const PANELES = ["vPlanta", "vAlzado", "vPersp", "v3D"];
 const TAM = { q: { c: [1, 1], r: [1, 1] }, g: { c: [1.9, 1], r: [1, 1, 1] }, a: { r: [1.7, 1], c: [1, 1, 1] }, f: { c: [1, 1, 1, 1] } };
@@ -646,7 +717,9 @@ document.querySelectorAll(".herr[data-visor]").forEach(h => h.querySelectorAll("
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => verVisor(b.dataset.v));
 zonaDeSoltar($("lPlanta"), "planta"); zonaDeSoltar($("lAlzado"), "alzado"); zonaDeSoltar($("lPersp"), "persp"); zonaDeSoltar($("tira"), "tira");
 $("bDeshacer").onclick = () => { if (!S.hist.length) return; E = JSON.parse(S.hist.pop()); aplicar(false); programarGuardado(); };
+document.addEventListener("keyup", e => { if (e.key === "Shift") { S.shift = false; [VP, VA, VPe].forEach(V => V.tmp.length && V.pintar()); } });
 document.addEventListener("keydown", e => {
+  if (e.key === "Shift") { S.shift = true; [VP, VA, VPe].forEach(V => V.tmp.length && V.pintar()); }
   if (e.target.tagName === "INPUT") return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); $("bDeshacer").click(); }
   else if (e.key === "Escape") { [VP, VA, VPe].forEach(V => { V.tmp = []; V.trazo = null; }); cerrarFlota(); cerrarSelector(); pintarTodo(); }
@@ -659,7 +732,7 @@ pintarColores(); aplicarDisposicion(); iniciar3D(); ponerDestino("alzado");
   if (!S.lista.length) S.lista = [{ id: "edificio", nombre: "Edificio" }];
   let primero = S.lista[0].id; try { const g = localStorage.getItem("mesa_edificio"); if (g && S.lista.some(x => x.id === g)) primero = g; } catch (e) {}
   estado("", "Sin guardar"); await abrir(primero);
-  try { const c = window.claude; if (c && c.use) { [db, assets] = await Promise.all([c.use("db"), c.use("assets")]); } } catch (e) { db = null; }
+  try { const c = window.claude; if (c && c.use) { [db, assets, downloads] = await Promise.all([c.use("db"), c.use("assets"), c.use("downloads")]); $("bDescargar").hidden = !downloads; } } catch (e) { db = null; }
   if (db) { estado("ok", "Guardado");
     db.collection("edificios").onSnapshot(s => { let n = false; s.docs.forEach(d => { if (!S.lista.some(x => x.id === d.id)) { const v = d.data() || {}; S.lista.push({ id: d.id, nombre: v.nombre || d.id }); n = true; } }); if (n) pintarEdificios(); }, () => {});
     abrir(S.id); }

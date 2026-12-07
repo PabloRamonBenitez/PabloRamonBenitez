@@ -1,5 +1,7 @@
 # Documentación del producto
 
+> **Desfasado desde el 07/12/2026: no fiarse.** Cómo es el producto hoy está en `docs/ARQUITECTURA.md`, que se carga solo en cada sesión.
+
 | | |
 |---|---|
 | **Versión** | 1.9 — 05/12/2026 (la 1.0 es del 04/12/2026; de la 1.1 a la 1.8, del 05/12). La 1.9 une el buscaminas en un solo cerebro, con encargos para cada herramienta, la clasificación contestada que entra sola, el abatimiento dentro del ciclo y el diario de cada pasada (8.1 y 13; cuarta auditoría en `AUDITORIA_4_2026-12-05.md`). La 1.8 añadió el motor de forma y su enlace con el tablero (8.1, 9.3 y 16) |

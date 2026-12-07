@@ -1,5 +1,7 @@
 # Estado y roadmap del producto (rehecho el 04/12/2026; sección 2c añadida el 05/12)
 
+> **Desfasado desde el 07/12/2026: no fiarse.** Cómo es el producto hoy está en `docs/ARQUITECTURA.md`, que se carga solo en cada sesión. Lo que se va a hacer está en los specs (`specs/README.md`).
+
 Este documento reúne, en un solo sitio, **lo que ya habíamos hablado** y dónde estamos. Se rehízo a partir de:
 
 - **La conversación completa** (21/11 al 04/12) y las palabras de Pablo en ella.

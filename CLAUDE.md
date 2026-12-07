@@ -20,3 +20,16 @@ método estoy corrigiendo un edificio; me estás haciendo perder el tiempo»). E
 4. **Antes de pedirle algo a Pablo, se busca en lo que ya dio:** sus mensajes, sus capturas y sus medidas de Google Earth.
 5. **Si en tres intentos el número del examen no mejora, se para esa línea** y se le dice, en vez de seguir produciendo.
 6. Respuestas en español, cortas, con números y sin jerga. El resto de reglas que siguen en pie: `producto/docs/RELEVO.md`, apartado 2.
+
+## Cómo es el producto
+
+Se carga solo, aquí debajo, al empezar cada sesión y después de cada resumen de la conversación. Explica:
+- las piezas;
+- qué lee y qué escribe cada una;
+- cómo se hablan entre ellas;
+- dónde se rompe hoy el camino;
+- qué documentos mandan.
+
+Manda sobre los documentos antiguos de `producto/docs/`: el diagrama, los mapas y RELEVO, salvo su apartado 2. Lo que Pablo ha dado, y dónde está a salvo, está en `producto/memoria/aportes/LEEME.md`.
+
+@producto/docs/ARQUITECTURA.md

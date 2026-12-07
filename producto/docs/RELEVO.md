@@ -1,5 +1,7 @@
 # Relevo: cómo seguir este trabajo
 
+> **Desfasado desde el 07/12/2026.** Cómo es el producto hoy está en `docs/ARQUITECTURA.md`, que se carga solo en cada sesión. De este documento solo sigue en pie el apartado 2, las reglas de Pablo. El «diagrama manda» del apartado 0 y los «dos motores» del apartado 4 ya no mandan: el motor de forma está congelado desde el 06/12 y el tablero es legado.
+
 Para quien continúe (otra sesión, otro modelo). Léelo entero antes de tocar nada. Fecha: 05/12/2026.
 
 ## 0. El diagrama manda

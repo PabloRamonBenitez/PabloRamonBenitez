@@ -33,6 +33,8 @@ Lo hace de una pasada, sin ajuste posterior.
    Pegas:
    - son grabaciones de pantalla, con rótulos y botones encima, que habría que tapar;
    - no hay pruebas con dron que digan cuánto se equivoca.
+
+   **El producto ya tuvo este camino, del vídeo a las cámaras.** Lo hacía `proceso/fotogrametria.py`, con COLMAP, y la superficie salía en `proceso/forma.py`. Se congeló el 06/12 porque daba resultados falsos sin avisar. LingBot sería otra manera de hacer esa primera mitad, y habría que medirlo antes de fiarse de él (E9).
 2. **Sus parientes para fotos sueltas** (VGGT y MASt3R, que el documento cita como la generación anterior). Sirven para lo que más veces ha pedido Pablo (17): situar todas las fotos de un edificio contra el volumen sin marcar puntos a mano (E9). También sirven al agente, para saber de qué lado está cada foto (A2).
 
 ## Dónde no

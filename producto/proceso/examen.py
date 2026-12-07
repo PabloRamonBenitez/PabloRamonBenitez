@@ -206,12 +206,12 @@ def frases(R):
     return out
 
 
-def dibujar(VA, FA, VB, FB, ruta):
-    """Planta y dos alzados con la respuesta en gris y el método encima en rojo (solo contornos), para ver dónde falla."""
+def dibujar(VA, FA, VB, FB, ruta, R=None):
+    """Planta y dos alzados con la respuesta en gris y el método encima en rojo (solo contornos), y, con el resultado R, la superficie de
+    la planta a cada altura de los dos (con los tramos que fallan sombreados): para ver dónde falla."""
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    from .tres_vistas import _contorno
     import cv2
-    fig, ax = plt.subplots(1, 3, figsize=(15, 5.6))
+    fig, ax = plt.subplots(1, 4 if R else 3, figsize=(20 if R else 15, 5.6))
     for a, (i, j, tit) in zip(ax, ((0, 1, "Planta"), (0, 2, "Alzado (X–Z)"), (1, 2, "Alzado (Y–Z)"))):
         for V, F, col, fill in ((VB, FB, "0.55", True), (VA, FA, "red", False)):
             P = V[:, [i, j]]; lo, hi = P.min(0) - 2, P.max(0) + 2; s = 0.1; n = np.ceil((hi - lo) / s).astype(int) + 1
@@ -223,6 +223,11 @@ def dibujar(VA, FA, VB, FB, ruta):
                 if fill: a.fill(q[:, 0], q[:, 1], color=col, alpha=0.45, lw=0)
                 else: a.plot(np.r_[q[:, 0], q[:1, 0]], np.r_[q[:, 1], q[:1, 1]], color=col, lw=1.2)
         a.set_aspect("equal"); a.set_title(tit); a.grid(alpha=0.3)
+    if R:
+        a = ax[3]; z = [h["z"] for h in R["por_alturas"]]
+        a.plot([h["respuesta"] for h in R["por_alturas"]], z, color="0.4", lw=2, label="respuesta"); a.plot([h["metodo"] for h in R["por_alturas"]], z, color="red", lw=1.5, label="método")
+        for f in R["tramos_que_fallan"]: a.axhspan(f["de"], f["a"], color="red", alpha=0.08)
+        a.set_xlabel("superficie de la planta (m²)"); a.set_ylabel("altura (m)"); a.set_title(f"Planta a cada altura · solape {R['solape'] * 100:.0f} %"); a.legend(); a.grid(alpha=0.3)
     fig.suptitle("Gris: la respuesta (maqueta a mano). Rojo: el método."); fig.tight_layout(); fig.savefig(ruta, dpi=110); plt.close(fig)
 
 
@@ -237,4 +242,4 @@ if __name__ == "__main__":
     H, parar = apuntar(carpeta, R)
     if parar: print(f"PARAR ESTA LÍNEA: en los tres últimos intentos el solape no ha mejorado (mejor anterior {max(h['solape'] for h in H[:-3]) * 100:.0f} %).")
     if "--salida" in a:
-        sal = a[a.index("--salida") + 1]; os.makedirs(sal, exist_ok=True); dibujar(VA2, FA, VB, FB, os.path.join(sal, "examen.png")); print(os.path.join(sal, "examen.png"))
+        sal = a[a.index("--salida") + 1]; os.makedirs(sal, exist_ok=True); dibujar(VA2, FA, VB, FB, os.path.join(sal, "examen.png"), R); print(os.path.join(sal, "examen.png"))

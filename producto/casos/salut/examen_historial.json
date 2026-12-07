@@ -1,12 +1,22 @@
 [
  {
   "fecha": "2026-12-07T02:53",
-  "version": "0de93bf+sin_commit",
+  "version": "0de93bf",
   "solape": 0.599,
   "distancia_media": 1.55,
   "alto_metodo": 45.94,
   "aprobado": false,
   "nota": "primera entrega del lector a ciegas (examinada antes del commit; mismo contenido)",
   "huella": "2ccbf969c9e2"
+ },
+ {
+  "fecha": "2026-12-07T03:27",
+  "version": "af42c74",
+  "solape": 0.599,
+  "distancia_media": 1.55,
+  "alto_metodo": 45.94,
+  "aprobado": false,
+  "huella": "25103c2c3f27",
+  "nota": "segunda vuelta del lector a ciegas: partes, vuelos y F02 con escala propia; el volumen no cambia (no pudo usar fotos desde otro sitio: la cámara del método no admitía inclinación)"
  }
 ]

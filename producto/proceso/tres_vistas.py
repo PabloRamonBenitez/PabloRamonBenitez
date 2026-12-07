@@ -49,6 +49,13 @@ se pasa a metros sin construirlo a mano; y el volumen se mira desde esa cámara 
 detrás y una visera el arranque de lo de encima, así que lo que se compara con la foto es lo que se ve (lo_que_ve_la_camara,
 trazos_contra_lo_que_se_ve: a cuántos píxeles queda cada trazo del borde del volumen que se ve).
 
+Una foto hecha desde cualquier sitio, inclinada o desde arriba, es una vista "tipo": "foto" con su "camara": la matriz "P", los
+parámetros "par" de proceso/camara.py, o "anillos" de un cuerpo redondo (proceso/revolucion.py: con un radio conocido —la escala, de
+Google Earth— y una cota conocida —el cero— la propia foto mide el radio y la cota de los demás anillos, con su margen; "eje" y "rumbo"
+la colocan en el lugar, y ajustar_rumbo busca el rumbo con lo que no es redondo). Sirve para comprobar con otra foto independiente
+(lo_que_se_ve, y cada anillo contra su pieza) y para construir: un trazo con "plano" ({"z": altura}, {"y": …} o {"x": …}) se abate a ese
+plano por su rayo y queda como un trazo de planta, de frontal o de lateral.
+
 volumen: escribe SALIDA/lamina.png (planta, alzados y sección, acotados, y el volumen), un .stl por pieza, total.stl y medidas.json (con
 "trazos_sobre_fotos": cada trazo de una foto con cámara frente al volumen); con --fotos, cada vista con el volumen dibujado encima de su
 foto (sobre_<vista>.jpg; en una foto con cámara, solo lo que se ve, y en morado los trazos que se separan). Las fotos no se guardan nunca en el repositorio.
@@ -134,12 +141,62 @@ def a_su_fondo(v, U, fondo):
     return o + (U - o) * ((D + f) / D)[:, None]
 
 
+# ---------- fotos hechas desde cualquier sitio (inclinadas, desde arriba): vistas «foto» con su cámara ----------
+_CAMARAS = {}
+
+
+def anillos_de_foto(v, margen=False):
+    """La cámara y los anillos de una vista «foto» situada por los anillos de un cuerpo redondo (proceso/revolucion.py, ajustar_conjunto):
+    "camara": {"anillos": [{"pieza", "borde": "arriba"|"abajo", "radio": metros o null, "cota": metros o null, "marcas": {"izq", "der",
+    "cerca"?, "lejos"?}}], "eje": [x, y] del eje en el lugar, "rumbo": hacia dónde está la cámara vista desde el eje (grados desde +X hacia +Y),
+    "z0": a qué altura del lugar está la cota 0 de los anillos, "escala_de": de dónde sale el radio conocido}. Hace falta al menos un radio
+    conocido (la escala, de Google Earth o del satélite) y una cota conocida (el cero); lo demás lo mide la propia foto, con su cámara
+    inclinada. Con margen=True, también el margen de cada radio y cota moviendo las marcas lo que se equivoca quien señala ("error_px")."""
+    c = v["camara"]; clave = json.dumps([c["anillos"], v["tamano"], margen, c.get("error_px")], sort_keys=True, default=str)
+    if clave not in _CAMARAS:
+        from .revolucion import ajustar_conjunto, medir_conjunto
+        A = [dict(radio=a.get("radio"), cota=a.get("cota"), marcas=a["marcas"]) for a in c["anillos"]]; R = ajustar_conjunto(A, tuple(v["tamano"]))
+        if margen: R["margen"] = medir_conjunto(A, tuple(v["tamano"]), error_px=float(c.get("error_px", 1.5)), n=40)
+        _CAMARAS[clave] = R
+    return _CAMARAS[clave]
+
+
+def camara_de_foto(v):
+    """La cámara (3 × 4, en los ejes del lugar) de una vista «foto». "camara": {"P": matriz 3 × 4} | {"par": [f, x, y, z, guiñada,
+    cabeceo, alabeo(, cx, cy)]} (proceso/camara.py) | {"anillos": …, "eje", "rumbo", "z0"} (anillos_de_foto)."""
+    c = v.get("camara") or {}; W, H = v["tamano"]
+    if c.get("P") is not None: return np.asarray(c["P"], float)
+    if c.get("par") is not None:
+        from .camara import camara
+        return camara(c["par"], W, H)
+    if c.get("anillos"):
+        from .revolucion import _K, _R
+        q = anillos_de_foto(v)["q"]; C = np.array([0.0, -abs(q[0]), q[1]]); R = _R(q[2], q[3], q[4]); Pe = _K(abs(q[5]), (W, H)) @ np.c_[R, -R @ C]
+        a = math.radians(270.0 - float(c.get("rumbo", 270.0))); Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1.0]])
+        e = np.array([*map(float, c.get("eje", [0.0, 0.0])), float(c.get("z0", 0.0))]); return Pe @ np.vstack([np.c_[Rz, -Rz @ e], [0, 0, 0, 1]])
+    raise ValueError("una vista «foto» necesita su cámara: \"P\", \"par\" o \"anillos\"")
+
+
+def _de_foto(doc, nombre, t, v):
+    """Un trazo de una vista «foto» llevado por su rayo al plano que dice ("plano": {"z": altura} → planta; {"y": fondo} → frontal;
+    {"x": ancho} → lateral): abatir con la cámara de la foto. Devuelve (puntos N×2, tipo de vista)."""
+    pl = t.get("plano") or {}; k = next((k for k in ("z", "y", "x") if k in pl), None)
+    if k is None: raise ValueError(f"«{nombre}» es de una foto con cámara: para construir con él hay que decir en qué plano está (\"plano\": {{\"z\": altura}}, {{\"y\": …}} o {{\"x\": …}})")
+    from .camara import al_plano
+    i = "xyz".index(k); punto = np.zeros(3); punto[i] = float(pl[k]); normal = np.zeros(3); normal[i] = 1.0
+    X = al_plano(camara_de_foto(v), np.asarray(t["puntos"], float), punto, normal)
+    return X[:, [j for j in range(3) if j != i]], {"z": "planta", "y": "frontal", "x": "lateral"}[k]
+
+
 def trazo(doc, nombre):
     """Un trazo en metros, en los ejes de su vista. Devuelve (puntos N×2, tipo de vista).
     Un trazo de una foto hecha desde cerca puede decir a qué "fondo" está (metros más lejos que el plano de los trazos; negativo, más
-    cerca): una fachada por delante del eje, la punta de una visera corrida hacia la cámara. Se pasa a metros en su plano, sin construirlo a mano."""
+    cerca): una fachada por delante del eje, la punta de una visera corrida hacia la cámara. Se pasa a metros en su plano, sin construirlo a mano.
+    Un trazo de una vista «foto» (con cámara inclinada) dice en qué "plano" está y se abate a él por su rayo."""
     if nombre not in doc.get("trazos", {}): raise ValueError(f"no existe el trazo «{nombre}»")
-    t = doc["trazos"][nombre]; v = doc["vistas"][t["vista"]]; tipo = _tipo(doc, t["vista"]); U = a_metros(v, t["puntos"], tipo)
+    t = doc["trazos"][nombre]; v = doc["vistas"][t["vista"]]; tipo = _tipo(doc, t["vista"])
+    if tipo == "foto": return _de_foto(doc, nombre, t, v)
+    U = a_metros(v, t["puntos"], tipo)
     if t.get("fondo") is not None:
         if not v.get("distancia"): raise ValueError(f"«{nombre}» dice a qué fondo está, pero su vista no dice desde dónde está hecha la foto (\"distancia\", \"ojo\")")
         U = a_su_fondo(v, U, t["fondo"])
@@ -430,6 +487,7 @@ def camara_de_vista(doc, vista):
     """La cámara (3 × 4) de una foto hecha desde cerca ("distancia" y "ojo"): lleva un punto del lugar, en metros, a sus píxeles con la
     perspectiva de la foto (la misma que usa silueta). None si la vista no dice desde dónde está hecha la foto."""
     v = doc["vistas"][vista]; tipo = _tipo(doc, vista)
+    if tipo == "foto": return camara_de_foto(v) if v.get("tamano") and v.get("camara") else None      # ya en los ejes del lugar
     if not v.get("distancia") or v.get("plano") or v.get("suelo") or v.get("en_metros"): return None
     s, d, n, p0, v0 = _marco(v, tipo); A = np.c_[d, n] / s; K = np.eye(3); K[:2, :2] = A; K[:2, 2] = p0 - A @ v0
     i, j = EJES[tipo]; k = MIRA[tipo]; sg = _sentido(v) if tipo == "frontal" else -_sentido(v); D = float(v["distancia"]); o = np.array(v.get("ojo", [0, 0]), float)
@@ -492,6 +550,19 @@ def trazos_contra_lo_que_se_ve(doc, S, vista, R=None):
         out.append(dict(trazo=nombre, pieza=t.get("pieza"), borde_de=cerca, media_px=round(float(dd.mean()), 1), p90_px=round(float(np.percentile(dd, 90)), 1),
                         max_px=round(float(dd.max()), 1), puntos=int(ok.sum())))
     return out
+
+
+def ajustar_rumbo(doc, S, vista, paso=5.0):
+    """Para una vista «foto» situada por anillos: desde qué lado se hizo la foto. Un cuerpo redondo es igual por todos lados; lo dice lo
+    que no es redondo (el cuerpo bajo). Prueba el rumbo cada `paso` grados y afina, buscando el que deja los trazos más cerca de lo que se
+    ve. Devuelve (rumbo en grados, distancia media en píxeles)."""
+    import copy
+    def coste(r):
+        d = copy.deepcopy(doc); d["vistas"][vista]["camara"]["rumbo"] = float(r); X = trazos_contra_lo_que_se_ve(d, S, vista)
+        return float(np.mean([x["media_px"] for x in X])) if X else float("inf")
+    C = [(coste(r), r) for r in np.arange(0, 360, paso)]; c0, r0 = min(C)
+    F = [(coste(r), r) for r in np.arange(r0 - paso, r0 + paso + 1e-9, paso / 5)]; c1, r1 = min(F + [(c0, r0)])
+    return float(r1 % 360), round(c1, 2)
 
 
 def seccion(m, en=0.0):
@@ -655,6 +726,7 @@ def dibujo_de_vista(doc, vista, salida):
     trazos, el ancho y el alto de cada uno, y la escala de la que salen. Las líneas construidas, a trazos."""
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     v = doc["vistas"][vista]; tipo = _tipo(doc, vista); T = [(n, t) for n, t in doc.get("trazos", {}).items() if t["vista"] == vista]
+    if tipo == "foto": raise ValueError(f"«{vista}» es una foto con su cámara: no se dibuja en metros, se mira sobre la foto (sobre_{vista}.jpg)")
     if not T: raise ValueError(f"la vista «{vista}» no tiene trazos")
     U = {n: trazo(doc, n)[0] for n, _ in T}; P = np.vstack(list(U.values())); lo, hi = P.min(0), P.max(0); m = 3.0; k = 0.25
     fig = plt.figure(figsize=((hi[0] - lo[0] + 2 * m) * k, (hi[1] - lo[1] + 2 * m) * k + 0.6)); ax = fig.add_axes([0, 0.6 / ((hi[1] - lo[1] + 2 * m) * k + 0.6), 1, 1 - 0.6 / ((hi[1] - lo[1] + 2 * m) * k + 0.6)])
@@ -701,6 +773,9 @@ ORDENES = """Órdenes (desde producto/):
 def _volumen(doc, salida, fotos=None):
     S = construir(doc); os.makedirs(salida, exist_ok=True); M = medidas(doc, S); lamina(doc, S, os.path.join(salida, "lamina.png"))
     M["trazos_sobre_fotos"] = {n: trazos_contra_lo_que_se_ve(doc, S, n) for n in doc["vistas"] if camara_de_vista(doc, n) is not None and doc["vistas"][n].get("tamano")}
+    M["anillos_de_fotos"] = {n: dict(error_px=R["error_px"], camara=R["camara"], anillos=[dict(pieza=a.get("pieza"), borde=a.get("borde"), radio=round(float(x["radio"]), 2), cota=round(float(x["cota"]), 2))
+                                                                                  for a, x in zip(v["camara"]["anillos"], R["anillos"])])
+                             for n, v in doc["vistas"].items() if _tipo(doc, n) == "foto" and (v.get("camara") or {}).get("anillos") for R in [anillos_de_foto(v)]}
     for i, m in list(S["piezas"].items()) + [("total", S["total"])]: malla(m).export(os.path.join(salida, i + ".stl"))
     json.dump(M, open(os.path.join(salida, "medidas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for nombre, v in doc["vistas"].items() if fotos else []:

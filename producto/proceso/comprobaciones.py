@@ -20,6 +20,7 @@ Las fotos
   fotos_independientes C54 X2       las medidas de una foto que da forma, comprobadas con otra hecha desde otro sitio y con su propia escala
   trazos_en_el_borde   C02 X3       un trazo que construye una pieza y llega al borde de la imagen: ese final no está medido
   supuestos_que_pesan  C02 C62 X4   cuánto volumen cuelga de algo supuesto (más del 10 %: falla)
+  anillos_de_fotos     C54 X2       una foto inclinada situada por anillos mide radios y cotas con su cámara: se comparan con las piezas
   bordes_a_ojo         C19          comparaciones hechas con una cámara puesta a ojo, sin situar
   cobertura_de_fotos   C01 C54      cada pieza se compara con TODAS las fotos que la ven, no con una
   escala_con_objetos   C12          medidas sacadas de personas o coches habiendo medidas de Google Earth
@@ -54,7 +55,8 @@ CORRECCIONES = dict(alzados_devueltos="C28 C13 C50", barrido_entre_formas="C18 C
                     bordes_a_ojo="C19", cobertura_de_fotos="C01 C54", escala_con_objetos="C12", valores_sin_fuente="C62", margen_por_defecto="C69",
                     cerradas="C54", peticiones_a_pablo="C03", huecos_iguales="C22", detalle_antes_que_cuerpo="C56", piezas_que_se_cruzan="C09",
                     textos_para_pablo="C14 C21", fuente_elegida="C39", rotulos="C61", archivo_3d="C63",
-                    lo_que_se_ve="C28 C13 X1", fotos_independientes="C54 X2", trazos_en_el_borde="C02 X3", supuestos_que_pesan="C02 C62 X4")
+                    lo_que_se_ve="C28 C13 X1", fotos_independientes="C54 X2", trazos_en_el_borde="C02 X3", supuestos_que_pesan="C02 C62 X4",
+                    anillos_de_fotos="C54 X2")
 # X1…X4: errores que no encontró Pablo sino el examen (proceso/examen.py) y que ninguna comprobación veía (docs/CORRECCIONES_PABLO.md)
 
 
@@ -92,11 +94,11 @@ def alzados_devueltos(doc, tolerancia=TOLERANCIA):
         por_vista = {}                                                           # (vista, grupo): los que construyen se cruzan; cada contorno va solo
         for n in _trazos_de_pieza(p):
             t = T.get(n)
-            if not t or t.get("construido") or n in lineas or len(t.get("puntos", [])) < 3: continue
+            if not t or t.get("construido") or n in lineas or len(t.get("puntos", [])) < 3 or _tipo(doc, t["vista"]) == "foto": continue   # una foto con cámara la mira lo_que_se_ve
             por_vista.setdefault((t["vista"], "construyen"), []).append(n)
         for n in p.get("contornos", []):
             t = T.get(n)
-            if t and len(t.get("puntos", [])) >= 3: por_vista[(t["vista"], n)] = [n]
+            if t and len(t.get("puntos", [])) >= 3 and _tipo(doc, t["vista"]) != "foto": por_vista[(t["vista"], n)] = [n]
         if not por_vista: continue
         try: solido = solido_de_pieza(doc, p)
         except Exception as e:
@@ -208,15 +210,19 @@ def fotos_independientes(doc, carpeta=None):
     Un plano acotado (planos.json) manda en sus cotas: sin otra fuente queda como aviso."""
     V = doc.get("vistas") or {}; T = doc.get("trazos") or {}
     planos = {x.get("id") for x in ((_lee(carpeta, "planos.json") or {}).get("planos", []) if carpeta else [])} - {None}
-    foto = {n: v for n, v in V.items() if v.get("tipo", n) in ("frontal", "lateral") and not v.get("en_metros") and (v.get("escala") or v.get("plano") or v.get("suelo"))}
+    foto = {n: v for n, v in V.items() if (v.get("tipo", n) in ("frontal", "lateral") and not v.get("en_metros") and (v.get("escala") or v.get("plano") or v.get("suelo")))
+            or (v.get("tipo") == "foto" and v.get("camara"))}
     dan_forma = {T[t]["vista"] for p in doc.get("piezas", []) for t in _construyen(p) if t in T} & set(foto)
-    comprueban = {T[t]["vista"] for t in T if T[t].get("pieza")} | {c.get("de") for c in doc.get("comprobaciones", [])}
+    comprueban = ({T[t]["vista"] for t in T if T[t].get("pieza")} | {c.get("de") for c in doc.get("comprobaciones", [])}
+                  | {n for n, v in V.items() if any(a.get("pieza") for a in (v.get("camara") or {}).get("anillos", []))})   # una foto que mide anillos de las piezas
     out = []
     for a in sorted(dan_forma):
         ia = _ids_de_vista(V[a]); buenas, malas = [], []
         for b in sorted(set(foto) - {a}):
             vb = V[b]; ib = _ids_de_vista(vb); motivo = []
-            if (vb.get("escala") or {}).get("desde_vista") == a or _nombra((vb.get("escala") or {}).get("viene_de"), ia): motivo.append(f"toma la escala de {', '.join(sorted(ia))}")
+            cam = vb.get("camara") or {}
+            if (vb.get("escala") or {}).get("desde_vista") == a or _nombra((vb.get("escala") or {}).get("viene_de"), ia) or _nombra(cam.get("escala_de"), ia):
+                motivo.append(f"toma la escala de {', '.join(sorted(ia))}")
             if vb.get("mismo_sitio_que") == a or (_nombra(vb.get("fuente"), ia) and vb.get("distancia") and V[a].get("distancia")
                                                   and abs(float(vb["distancia"]) - float(V[a]["distancia"])) <= 0.05 * float(V[a]["distancia"])):
                 motivo.append("está hecha desde el mismo sitio")
@@ -232,6 +238,39 @@ def fotos_independientes(doc, carpeta=None):
             out.append(_hallazgo("fotos_independientes", (f"las medidas de «{a}» salen de un solo plano acotado ({', '.join(sorted(ia & planos) or sorted(ia))}): manda en sus cotas, pero ninguna otra fuente lo comprueba"
                                   if es_plano else f"las medidas de «{a}» ({', '.join(sorted(ia))}) salen de una sola foto: ninguna otra foto, hecha desde otro sitio y con su propia escala, las comprueba")
                                  + (f" («{malas[0][0]}» no vale: {' y '.join(malas[0][1])})" if malas else ""), vista=a, gravedad="aviso" if es_plano else "falla"))
+    return out
+
+
+def anillos_de_fotos(doc, S):
+    """Una foto situada por los anillos de un cuerpo redondo (vista «foto» con "camara": {"anillos"}) mide con su propia cámara el radio
+    y la cota de cada anillo que no se le dio. Cada anillo que dice de qué pieza es y qué borde ("arriba" o "abajo") se compara con esa
+    pieza del volumen: si no cabe en el margen de la foto (y en 0,30 m o el 2 %), falla. Es la comprobación independiente de una foto
+    que da forma: otra foto, desde otro sitio, con su escala, que mide lo mismo (X2)."""
+    from .tres_vistas import anillos_de_foto, _tipo
+    out = []
+    for nombre, v in (doc.get("vistas") or {}).items():
+        c = v.get("camara") or {}
+        if _tipo(doc, nombre) != "foto" or not c.get("anillos") or not v.get("tamano"): continue
+        R = anillos_de_foto(v, margen=True); M = R.get("margen") or {}
+        if not M.get("aceptado", True) or R["error_px"] > max(3.0, 3 * float(c.get("error_px", 1.5))):
+            out.append(_hallazgo("anillos_de_fotos", f"los anillos marcados no encajan con una cámara (se apartan {R['error_px']:.1f} px): esta foto no mide nada todavía", vista=nombre)); continue
+        z0 = float(c.get("z0", 0.0)); ex, ey = map(float, c.get("eje", [0.0, 0.0]))
+        for k, (a, x) in enumerate(zip(c["anillos"], R["anillos"])):
+            i = a.get("pieza")
+            if not i or i not in S["piezas"] or S["piezas"][i].is_empty(): continue
+            b = np.array(S["piezas"][i].bounding_box()); arriba = a.get("borde", "arriba") == "arriba"; z = float(b[5] if arriba else b[2])
+            mg = (M.get("anillos") or [{}] * len(c["anillos"]))[k] if M.get("anillos") else {}
+            if a.get("cota") is None:
+                zf = float(x["cota"]) + z0; m = (mg.get("cota", {}).get("max", zf) - mg.get("cota", {}).get("min", zf)) / 2 if mg else 0.0
+                if abs(zf - z) > max(0.30, 1.5 * m, 0.02 * abs(z)):
+                    out.append(_hallazgo("anillos_de_fotos", f"el borde de {'arriba' if arriba else 'abajo'} de «{i}» está a {z:.2f} m en el volumen y la foto lo mide a {zf:.2f} m (±{m:.2f}): "
+                                         f"difieren {zf - z:+.2f} m", pieza=i, vista=nombre, numero=round(zf - z, 2)))
+            if a.get("radio") is None:
+                zc = z - 0.05 if arriba else z + 0.05; sec = S["piezas"][i].slice(zc); rv = float(np.sqrt(sec.area() / np.pi)) if sec.area() > 0 else 0.0
+                rf = float(x["radio"]); m = (mg.get("radio", {}).get("max", rf) - mg.get("radio", {}).get("min", rf)) / 2 if mg else 0.0
+                if rv and abs(rf - rv) > max(0.30, 1.5 * m, 0.02 * rv):
+                    out.append(_hallazgo("anillos_de_fotos", f"el radio de «{i}» (borde de {'arriba' if arriba else 'abajo'}) es {rv:.2f} m en el volumen y la foto lo mide en {rf:.2f} m (±{m:.2f})",
+                                         pieza=i, vista=nombre, numero=round(rf - rv, 2)))
     return out
 
 
@@ -539,6 +578,7 @@ def todas(carpeta):
         H += corre("fuente_elegida", fuente_elegida, carpeta, doc)
         if S is not None: H += corre("lo_que_se_ve", lo_que_se_ve, doc, S) + corre("supuestos_que_pesan", supuestos_que_pesan, doc, S)
         H += corre("fotos_independientes", fotos_independientes, doc, carpeta) + corre("trazos_en_el_borde", trazos_en_el_borde, doc)
+        if S is not None: H += corre("anillos_de_fotos", anillos_de_fotos, doc, S)
     H += corre("bordes_a_ojo", bordes_a_ojo, carpeta) + corre("escala_con_objetos", escala_con_objetos, carpeta) + corre("valores_sin_fuente", valores_sin_fuente, carpeta)
     H += corre("margen_por_defecto", margen_por_defecto, carpeta) + corre("cerradas", cerradas, carpeta) + corre("peticiones_a_pablo", peticiones_a_pablo, carpeta, doc)
     H += corre("textos_para_pablo", textos_para_pablo, carpeta)

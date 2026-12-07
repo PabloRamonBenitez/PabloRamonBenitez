@@ -225,3 +225,43 @@ def test_lo_tapado_se_tapa_al_comparar_con_la_foto():
     T = {x["trazo"]: x for x in tv.trazos_contra_lo_que_se_ve(d, S, "foto", R)}
     assert T["pie_visto"]["media_px"] < 3 and T["pie_visto"]["borde_de"] in ("remate", "visera")      # lo que se ve: el canto de la visera
     assert T["pie_entero"]["media_px"] > tv.tolerancia_px(d["vistas"]["foto"]["tamano"])             # el pie entero del remate no está donde lo ve la cámara
+
+
+def _foto_inclinada():
+    """Un fuste (radio 3, de 0 a 10 m) con un disco encima (radio 6, de 10 a 11 m), y una foto hecha desde abajo, inclinada hacia arriba,
+    a 40 m: la cámara sale de los anillos (el radio del disco, conocido; la cota del pie, cero) y la foto mide lo demás."""
+    from proceso.revolucion import _proyecta, punto_de_contorno
+    p = [40.0, 1.6, -0.2, 0.0, 0.0, 900.0]; tam = (800, 800); C = np.array([0.0, -40.0, 1.6])           # cabeceo negativo: mira hacia arriba
+    marca = lambda r, z, cual: _proyecta(p, tam, punto_de_contorno(C, r, z, cual))[0].tolist()
+    anillos = [dict(pieza="fuste", borde="abajo", radio=None, cota=0.0, marcas={k: marca(3, 0, k) for k in ("izq", "der", "cerca")}),
+               dict(pieza="disco", borde="abajo", radio=6.0, cota=None, marcas={k: marca(6, 10, k) for k in ("izq", "der", "cerca")}),
+               dict(pieza="disco", borde="arriba", radio=6.0, cota=None, marcas={k: marca(6, 11, k) for k in ("izq", "der", "cerca")})]
+    t = np.linspace(-0.6, 0.6, 9) - math.pi / 2; borde = [_proyecta(p, tam, [6 * math.cos(a), 6 * math.sin(a), 11.0])[0].tolist() for a in t]
+    vistas = {"planta": dict(M), "frontal": dict(M), "lateral": dict(M), "foto": dict(tipo="foto", fuente="F2 (prueba)", archivo="F2.jpg", tamano=list(tam),
+              camara=dict(anillos=anillos, eje=[0.0, 0.0], rumbo=270.0, z0=0.0, escala_de="el radio del disco, de Google Earth"))}
+    tr = {"fp": dict(vista="planta", puntos=circulo(3)), "ff": dict(vista="frontal", puntos=[[-3, 0], [3, 0], [3, 10], [-3, 10]]),
+          "dp": dict(vista="planta", puntos=circulo(6)), "df": dict(vista="frontal", puntos=[[-6, 10], [6, 10], [6, 11], [-6, 11]]),
+          "borde_disco": dict(vista="foto", puntos=borde, plano={"z": 11.0})}
+    return dict(nombre="prueba", vistas=vistas, trazos=tr, piezas=[dict(id="fuste", modo="interseccion", recortes=["fp", "ff"]), dict(id="disco", modo="interseccion", recortes=["dp", "df"])]), p, tam
+
+
+def test_foto_inclinada_situada_por_anillos_mide_y_abate():
+    d, p, tam = _foto_inclinada(); v = d["vistas"]["foto"]
+    R = tv.anillos_de_foto(v); assert R["error_px"] < 0.5
+    assert R["anillos"][0]["radio"] == pytest.approx(3.0, abs=0.05) and R["anillos"][1]["cota"] == pytest.approx(10.0, abs=0.05) and R["anillos"][2]["cota"] == pytest.approx(11.0, abs=0.05)
+    from proceso.revolucion import _proyecta
+    P = tv.camara_de_vista(d, "foto"); X = np.array([[2.0, -4.0, 7.0], [-5.0, 1.0, 10.5]]); x = (P @ np.c_[X, np.ones(2)].T).T; x = x[:, :2] / x[:, 2:]
+    assert np.allclose(x, [_proyecta(p, tam, q)[0] for q in X], atol=0.5)                  # la misma cámara que hizo la foto
+    U, tipo = tv.trazo(d, "borde_disco"); assert tipo == "planta" and np.allclose(np.linalg.norm(U, axis=1), 6.0, atol=0.05)   # abatido al plano de arriba del disco
+    S = tv.construir(dict(d, piezas=d["piezas"])); X = tv.trazos_contra_lo_que_se_ve(d, S, "foto"); assert X and X[0]["media_px"] < 2
+
+
+def test_anillos_de_una_foto_comprueban_las_piezas():
+    from proceso import comprobaciones as cp
+    d, _, _ = _foto_inclinada(); S = tv.construir(d); assert not cp.anillos_de_fotos(d, S)
+    d["trazos"]["df"]["puntos"] = [[-6, 9], [6, 9], [6, 10], [-6, 10]]; d["trazos"]["ff"]["puntos"] = [[-3, 0], [3, 0], [3, 9], [-3, 9]]   # el disco, un metro más bajo
+    H = cp.anillos_de_fotos(d, tv.construir(d)); assert H and all(h["pieza"] == "disco" for h in H) and any("+1.00" in h["que"] or "+0.9" in h["que"] or "+1.0" in h["que"] for h in H)
+    assert not [h for h in cp.fotos_independientes(dict(d, vistas=dict(d["vistas"], frontal=dict(tipo="frontal", fuente="F1", archivo="F1.jpg", tamano=[100, 100],
+                                                                                                   escala=dict(de=[0, 0], a=[10, 0], metros=1.0, viene_de="Google"))),
+                                                         trazos=dict(d["trazos"], ff=dict(vista="frontal", puntos=[[0, 100], [60, 100], [60, 0], [0, 0]]))))
+                if h["gravedad"] == "falla"]

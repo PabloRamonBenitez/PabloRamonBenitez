@@ -1,4 +1,5 @@
 {
+ "formato": 2,
  "nombre": "Las dos salas y la plataforma",
  "nota": "La vela es un cono: de la punta de atrás al arco, todo rectas, como la ven la planta, el lateral y el dron. El arco todavía es una forma inventada (media elipse): falta leerlo de una foto que lo vea. La otra sala es una copia de la primera girada sobre su eje (las fotos dicen que son iguales; su sitio sale de la captura). Las aletas y la capilla pequeña del centro todavía no están: lo que había de ellas no casaba con el vídeo y se quitó. La plataforma, con la grada de seis escalones que baja hacia el centro (radios leídos en la captura; el alto de cada escalón, 0,16 m, supuesto; la plataforma va de -1,3 a 0 para que quepa la grada). Faltan los vidrios, los nervios y la plaza.",
  "vistas": {
@@ -11,16 +12,19 @@
     1240
    ],
    "escala": {
-    "de": [
-     985,
-     430
-    ],
-    "a": [
-     793,
-     990
+    "de": "google:aleta_sureste",
+    "puntos": [
+     [
+      985,
+      430
+     ],
+     [
+      793,
+      990
+     ]
     ],
     "metros": 27.55,
-    "viene_de": "medida de Pablo en Google Earth",
+    "nota": "medida de Pablo en Google Earth",
     "mecanismo": "google_earth"
    },
    "eje": {
@@ -54,16 +58,19 @@
     1240
    ],
    "escala": {
-    "de": [
-     985,
-     430
-    ],
-    "a": [
-     793,
-     990
+    "de": "google:aleta_sureste",
+    "puntos": [
+     [
+      985,
+      430
+     ],
+     [
+      793,
+      990
+     ]
     ],
     "metros": 27.55,
-    "viene_de": "medida de Pablo en Google Earth",
+    "nota": "medida de Pablo en Google Earth",
     "mecanismo": "google_earth"
    },
    "eje": {
@@ -97,16 +104,19 @@
     1240
    ],
    "escala": {
-    "de": [
-     985,
-     430
-    ],
-    "a": [
-     793,
-     990
+    "de": "google:aleta_sureste",
+    "puntos": [
+     [
+      985,
+      430
+     ],
+     [
+      793,
+      990
+     ]
     ],
     "metros": 27.55,
-    "viene_de": "medida de Pablo en Google Earth",
+    "nota": "medida de Pablo en Google Earth",
     "mecanismo": "google_earth"
    },
    "eje": {
@@ -140,16 +150,19 @@
     682
    ],
    "escala": {
-    "de": [
-     296.5,
-     450
-    ],
-    "a": [
-     752.5,
-     450
+    "de": "vista:planta",
+    "puntos": [
+     [
+      296.5,
+      450
+     ],
+     [
+      752.5,
+      450
+     ]
     ],
     "metros": 16.1,
-    "viene_de": "el ancho de la boca es el frente recto medido en la planta"
+    "nota": "el ancho de la boca es el frente recto medido en la planta"
    },
    "eje": {
     "de": [
@@ -187,16 +200,19 @@
     768
    ],
    "escala": {
-    "de": [
-     151,
-     343
-    ],
-    "a": [
-     483.3,
-     343
+    "de": "vista:planta",
+    "puntos": [
+     [
+      151,
+      343
+     ],
+     [
+      483.3,
+      343
+     ]
     ],
     "metros": 20.2,
-    "viene_de": "el fondo, del frente a la punta de atrás, medido en la planta"
+    "nota": "el fondo, del frente a la punta de atrás, medido en la planta"
    },
    "eje": {
     "de": [
@@ -216,8 +232,11 @@
     "vale": [
      0,
      14.15
-    ],
-    "viene_de": "el punto más alto de la boca, que da el alzado frontal"
+    ]
+   },
+   "cero": {
+    "de": "vista:frontal",
+    "nota": "el punto más alto de la boca, que da el alzado frontal"
    }
   },
   "frontal_aletas": {
@@ -230,16 +249,19 @@
    ],
    "marco": "planta_aletas",
    "escala": {
-    "de": [
-     688,
-     603
-    ],
-    "a": [
-     848,
-     603
+    "de": "vista:planta_aletas",
+    "puntos": [
+     [
+      688,
+      603
+     ],
+     [
+      848,
+      603
+     ]
     ],
     "metros": 5.82,
-    "viene_de": "el ancho mayor de la pieza en la captura de arriba"
+    "nota": "el ancho mayor de la pieza en la captura de arriba"
    },
    "eje": {
     "de": [
@@ -2436,10 +2458,21 @@
    "nota": "lo mismo, con la altura de la cima mantenida por delante: es la altura que tendría la sección entera antes de cortarla con el plano inclinado"
   }
  },
+ "supuestos": {
+  "contrahuella": {
+   "valor": 0.16,
+   "rango": [
+    0.15,
+    0.19
+   ],
+   "por_que": "el alto de cada escalón de la grada: ninguna foto lo mide todavía; el rango es el de una contrahuella bien hecha (Pablo, C44: entre 0,15 y 0,19 m)"
+  }
+ },
  "piezas": [
   {
    "id": "cuerpo",
    "tablero": "sala_sur",
+   "parte": "sala_sur",
    "nombre": "Cuerpo delantero",
    "modo": "barrido",
    "eje": "fondo",
@@ -2455,6 +2488,7 @@
   {
    "id": "arco",
    "tablero": "sala_sur",
+   "parte": "sala_sur",
    "nombre": "Arco inclinado",
    "modo": "barrido",
    "eje": "fondo",
@@ -2470,6 +2504,7 @@
   {
    "id": "vela",
    "tablero": "sala_sur",
+   "parte": "sala_sur",
    "nombre": "Vela de atrás",
    "modo": "cono",
    "vertice": [
@@ -2498,6 +2533,7 @@
   {
    "id": "porton",
    "tablero_hueco": "sala_sur",
+   "parte": "sala_sur",
    "nombre": "Portón",
    "modo": "hueco",
    "trazo": "puerta_vidrio",
@@ -2508,6 +2544,7 @@
   {
    "id": "cuerpo_n",
    "tablero": "sala_norte",
+   "parte": "sala_norte",
    "nombre": "Otra sala: cuerpo delantero",
    "copia_de": "cuerpo",
    "marco": "planta_norte"
@@ -2515,6 +2552,7 @@
   {
    "id": "arco_n",
    "tablero": "sala_norte",
+   "parte": "sala_norte",
    "nombre": "Otra sala: arco inclinado",
    "copia_de": "arco",
    "marco": "planta_norte"
@@ -2522,6 +2560,7 @@
   {
    "id": "vela_n",
    "tablero": "sala_norte",
+   "parte": "sala_norte",
    "nombre": "Otra sala: vela de atrás",
    "copia_de": "vela",
    "marco": "planta_norte"
@@ -2529,6 +2568,7 @@
   {
    "id": "porton_n",
    "tablero_hueco": "sala_norte",
+   "parte": "sala_norte",
    "nombre": "Otra sala: portón",
    "copia_de": "porton",
    "marco": "planta_norte"
@@ -2536,6 +2576,7 @@
   {
    "id": "plataforma",
    "tablero": "plataforma",
+   "parte": "plataforma",
    "nombre": "Plataforma",
    "modo": "extrusion",
    "trazo": "plataforma",
@@ -2546,68 +2587,86 @@
   {
    "id": "grada_1",
    "tablero_hueco": "plataforma",
+   "parte": "plataforma",
    "nombre": "Escalón 1",
    "modo": "hueco",
    "trazo": "grada_1",
-   "desde": -0.16,
+   "desde": {
+    "supuesto": "contrahuella",
+    "por": -1
+   },
    "hasta": 0.5,
-   "marco": "planta",
-   "alto_supuesto": true
+   "marco": "planta"
   },
   {
    "id": "grada_2",
    "tablero_hueco": "plataforma",
+   "parte": "plataforma",
    "nombre": "Escalón 2",
    "modo": "hueco",
    "trazo": "grada_2",
-   "desde": -0.32,
+   "desde": {
+    "supuesto": "contrahuella",
+    "por": -2
+   },
    "hasta": 0.5,
-   "marco": "planta",
-   "alto_supuesto": true
+   "marco": "planta"
   },
   {
    "id": "grada_3",
    "tablero_hueco": "plataforma",
+   "parte": "plataforma",
    "nombre": "Escalón 3",
    "modo": "hueco",
    "trazo": "grada_3",
-   "desde": -0.48,
+   "desde": {
+    "supuesto": "contrahuella",
+    "por": -3
+   },
    "hasta": 0.5,
-   "marco": "planta",
-   "alto_supuesto": true
+   "marco": "planta"
   },
   {
    "id": "grada_4",
    "tablero_hueco": "plataforma",
+   "parte": "plataforma",
    "nombre": "Escalón 4",
    "modo": "hueco",
    "trazo": "grada_4",
-   "desde": -0.64,
+   "desde": {
+    "supuesto": "contrahuella",
+    "por": -4
+   },
    "hasta": 0.5,
-   "marco": "planta",
-   "alto_supuesto": true
+   "marco": "planta"
   },
   {
    "id": "grada_5",
    "tablero_hueco": "plataforma",
+   "parte": "plataforma",
    "nombre": "Escalón 5",
    "modo": "hueco",
    "trazo": "grada_5",
-   "desde": -0.8,
+   "desde": {
+    "supuesto": "contrahuella",
+    "por": -5
+   },
    "hasta": 0.5,
-   "marco": "planta",
-   "alto_supuesto": true
+   "marco": "planta"
   },
   {
    "id": "grada_6",
    "tablero_hueco": "plataforma",
+   "parte": "plataforma",
    "nombre": "Escalón 6",
    "modo": "hueco",
    "trazo": "grada_6",
-   "desde": -0.96,
+   "desde": {
+    "supuesto": "contrahuella",
+    "por": -6
+   },
    "hasta": 0.5,
-   "marco": "planta",
-   "alto_supuesto": true
+   "marco": "planta"
   }
  ],
  "lineas": [

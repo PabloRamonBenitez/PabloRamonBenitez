@@ -78,37 +78,6 @@
    "pieza": "bloque"
   },
   {
-   "comprobacion": "partes_sin_volumen",
-   "correcciones": "C04",
-   "que": "las fotos enseñan 8 parte(s) que no están en el volumen: banda, barril, base, columna, cuello, remate, tambor, visera",
-   "gravedad": "falla",
-   "numero": 8
-  },
-  {
-   "comprobacion": "apoyo",
-   "correcciones": "C67",
-   "que": "solo el 20 % de su base (a 10.70 m) apoya en lo de debajo; el resto queda en el aire",
-   "gravedad": "falla",
-   "pieza": "tambor_bajo",
-   "numero": 0.8
-  },
-  {
-   "comprobacion": "apoyo",
-   "correcciones": "C67",
-   "que": "solo el 40 % de su base (a 15.03 m) apoya en lo de debajo; el resto queda en el aire",
-   "gravedad": "falla",
-   "pieza": "balcones",
-   "numero": 0.6
-  },
-  {
-   "comprobacion": "apoyo",
-   "correcciones": "C67",
-   "que": "solo el 50 % de su base (a 37.23 m) apoya en lo de debajo; el resto queda en el aire",
-   "gravedad": "falla",
-   "pieza": "visera",
-   "numero": 0.5
-  },
-  {
    "comprobacion": "piezas_que_se_cruzan",
    "correcciones": "C09",
    "que": "«fuste» y «ala_der» se meten una en otra 126 m³ (21 % de la menor): su línea de encuentro tiene que salir de una foto",
@@ -127,11 +96,11 @@
   {
    "comprobacion": "lo_que_se_ve",
    "correcciones": "C28 C13 X1",
-   "que": "el trazo «f02_visera_punta_izq» queda a 9.0 px de media (hasta 9) del borde del volumen que se ve desde esa cámara (se admiten 8.6)",
+   "que": "el trazo «f02_visera_canto_izq» queda a 12.4 px de media (hasta 14) del borde del volumen que se ve desde esa cámara (se admiten 8.6)",
    "gravedad": "falla",
    "pieza": "visera",
    "vista": "frontal_f02",
-   "numero": 9.0
+   "numero": 12.4
   },
   {
    "comprobacion": "supuestos_que_pesan",
@@ -143,37 +112,30 @@
   {
    "comprobacion": "fotos_independientes",
    "correcciones": "C54 X2",
-   "que": "«frontal_f02» no comprueba a «frontal»: toma la escala de F70 y está hecha desde el mismo sitio",
+   "que": "«frontal_f02» no comprueba a «frontal»: está hecha desde el mismo sitio",
    "gravedad": "aviso",
    "vista": "frontal_f02"
   },
   {
    "comprobacion": "fotos_independientes",
    "correcciones": "C54 X2",
-   "que": "la escala de «frontal_f02» dice venir de «google_earth» pero sale de otra foto (F70)",
-   "gravedad": "falla",
-   "vista": "frontal_f02"
-  },
-  {
-   "comprobacion": "fotos_independientes",
-   "correcciones": "C54 X2",
-   "que": "las medidas de «frontal» (F70) salen de una sola foto: ninguna otra foto, hecha desde otro sitio y con su propia escala, las comprueba («frontal_f02» no vale: toma la escala de F70 y está hecha desde el mismo sitio)",
+   "que": "las medidas de «frontal» (F70) salen de una sola foto: ninguna otra foto, hecha desde otro sitio y con su propia escala, las comprueba («frontal_f02» no vale: está hecha desde el mismo sitio)",
    "gravedad": "falla",
    "vista": "frontal"
   },
   {
    "comprobacion": "trazos_en_el_borde",
    "correcciones": "C02 X3",
-   "que": "el trazo «caja_izq_frente» llega al borde izquierdo de la imagen (918×1214 px): la pieza puede seguir fuera y ese final no está medido",
-   "gravedad": "falla",
+   "que": "el trazo «caja_izq_frente» llega al borde izquierdo de la imagen (918×1214 px): la pieza puede seguir fuera y ese final no está medido; dice que ese final se ve: F70: la caja acaba en su esquina de ladrillo, que se ve entera entre x = 15 y 45 (a la izquierda ya no hay edificio, solo el borde blanco de la postal); F01, desde arriba, enseña ese mismo final de ladrillo del ala",
+   "gravedad": "aviso",
    "pieza": "caja_izq",
    "vista": "frontal"
   },
   {
    "comprobacion": "trazos_en_el_borde",
    "correcciones": "C02 X3",
-   "que": "el trazo «bloque_frente» llega al borde derecho de la imagen (918×1214 px): la pieza puede seguir fuera y ese final no está medido",
-   "gravedad": "falla",
+   "que": "el trazo «bloque_frente» llega al borde derecho de la imagen (918×1214 px): la pieza puede seguir fuera y ese final no está medido; dice que el final sale de: la planta del satélite (bloque_planta): el bloque sigue unos 65 m hacia el nordeste, fuera de la foto",
+   "gravedad": "aviso",
    "pieza": "bloque",
    "vista": "frontal"
   },
@@ -251,7 +213,7 @@
  ],
  "alzados": [],
  "resumen": {
-  "fallan": 18,
-  "avisos": 15
+  "fallan": 11,
+  "avisos": 17
  }
 }

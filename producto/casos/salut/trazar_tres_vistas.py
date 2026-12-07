@@ -144,18 +144,37 @@ frontal = dict(tipo="frontal", fuente="F70 (postal en color, de frente y de lejo
                ancla=dict(punto=[X_EJE, round(Y_SUELO_EJE, 2)], vale=[0, 0], nota="el eje de la torre al nivel del suelo"),
                distancia=round(D_EJE, 2), ojo=[round(X_CAMARA, 3), round(Z_OJO, 3)],
                nota_distancia="de la curvatura de los anillos de balcones y del ancho de la visera: la cámara está a esa distancia del eje, sin inclinar")
-# F02, para comprobar: casi el mismo sitio. Sus anillos dan su focal y su horizonte; su distancia, de los mismos anillos (R/D), en la escala de F70.
-F02_FOCAL, F02_YH, F02_EJE = 2552.0, 1039.2, 1068.0
-F02_D = D_EJE * (357.4 / FOCAL) / (283.4 / F02_FOCAL)     # radio de los anillos / distancia: 0,1101 en F70 y 0,1111 en F02
-F02_ZO = z_canto(444.3, 15.2) - (F02_YH - 521.2) * (F02_D ** 2 - 15.2 ** 2) / (F02_FOCAL * F02_D)   # altura de su cámara: el anillo de arriba, a la altura que da F70
+# F02, para comprobar. Está hecha casi desde el mismo sitio que F70 (unos 5° más a la izquierda), así que NO es una foto independiente
+# ("mismo_sitio_que"), pero tiene su propia cámara y su propia escala: su horizonte y su focal salen de sus anillos (cinco, 0,4 px de error
+# medio) y su distancia de su visera, de punta a punta (x = 772 a 1253), con los 24,35 m de Google Earth. Hacia dónde mira sale del
+# corrimiento de su visera, como en F70.
+F02_FOCAL, F02_YH, F02_EJE, F02_X0 = 2552.0, 1039.2, 1068.0, 897.0
+F02_VIS = (772.0, 1253.0)
+F02_Y_SUELO_FRENTE = 1062.0                               # pie del ala izquierda, junto al pretil de la fuente (±5 px)
+a02 = (F02_VIS[1] - F02_VIS[0]) / 2
+F02_D_VIS = math.hypot(F02_FOCAL * R_VIS / a02, R_VIS)
+Y_VIS02 = Y_VIS
+for _ in range(6):
+    F02_D = F02_D_VIS - Y_VIS02
+    X_CAM02 = (F02_X0 - F02_EJE) * F02_D / F02_FOCAL
+    X_VIS02 = X_CAM02 + ((F02_VIS[0] + F02_VIS[1]) / 2 - F02_X0) * F02_D_VIS / F02_FOCAL
+    A02 = fi + math.asin(max(-1.0, min(1.0, X_VIS02 / R_e)))
+    DER02 = np.array([math.cos(A02), math.sin(A02)]); DENTRO02 = np.array([math.sin(A02), -math.cos(A02)])
+    Y_VIS02 = float(e_m @ DENTRO02)
+F02_ZO = (F02_Y_SUELO_FRENTE - F02_YH) * (F02_D + Y_FRENTE) / F02_FOCAL
 f02_s = F02_D / F02_FOCAL
 F02_Y_SUELO = F02_YH + F02_ZO / f02_s
-frontal_f02 = dict(tipo="frontal", fuente="F02 (blanco y negro, casi desde el mismo sitio que F70): solo para comprobar, no da forma a ninguna pieza",
-                   archivo="F02.webp", tamano=[1794, 1170],
-                   escala=dict(de=[F02_EJE - 200, 600], a=[F02_EJE + 200, 600], metros=round(400 * f02_s, 3), viene_de="sus anillos de balcones frente a los de F70", mecanismo="google_earth"),
+planta_f02 = dict(tipo="planta", fuente="satélite salut_z19 (0,19016 m/px)", archivo="../../sat/salut_z19.png", tamano=[1792, 1792], escala=escala_sat,
+                  eje=dict(de=r1([PIE])[0], a=r1([PIE + 100 * DER02])[0], nota=f"X: la derecha de F02 (F02 mira a {math.degrees(A02):.1f}°)"),
+                  ancla=dict(punto=r1([PIE])[0], vale=[0, 0], nota="el pie del eje, como en la planta"))
+frontal_f02 = dict(tipo="frontal", fuente="F02 (blanco y negro), hecha casi desde el mismo sitio que la del alzado: solo comprueba, no da forma a ninguna pieza",
+                   archivo="F02.webp", tamano=[1794, 1170], marco="planta_f02", mismo_sitio_que="frontal",
+                   escala=dict(de=[F02_EJE - 200, 600], a=[F02_EJE + 200, 600], metros=round(400 * f02_s, 3),
+                               viene_de=f"su visera de punta a punta (x = {F02_VIS[0]:.0f} a {F02_VIS[1]:.0f}), 24,35 m de Google Earth, con su focal y su horizonte sacados de sus anillos",
+                               mecanismo="google_earth"),
                    eje=dict(de=[F02_EJE, round(F02_Y_SUELO, 2)], a=[F02_EJE + 100, round(F02_Y_SUELO, 2)]), ancla=dict(punto=[F02_EJE, round(F02_Y_SUELO, 2)], vale=[0, 0]),
-                   distancia=round(F02_D, 2), ojo=[0.0, round(F02_ZO, 3)])
-V = dict(planta=planta, frontal=frontal, frontal_f02=frontal_f02, lateral=dict(tipo="lateral", en_metros=True))
+                   distancia=round(F02_D, 2), ojo=[round(X_CAM02, 3), round(F02_ZO, 3)])
+V = dict(planta=planta, planta_f02=planta_f02, frontal=frontal, frontal_f02=frontal_f02, lateral=dict(tipo="lateral", en_metros=True))
 px = lambda vista, U: r1(tv.a_pixeles(V[vista], np.asarray(U, float), V[vista]["tipo"]))
 def rect_m(x0, x1, z0, z1): return px("frontal", [(x0, z0), (x1, z0), (x1, z1), (x0, z1)])
 def puntos_f02(texto): return [[float(a), float(b)] for a, b in (p.split(":") for p in texto.split())]
@@ -170,8 +189,8 @@ F02_R_TAMBOR = f02_radio((1163 - 974) / 2)
 F02_R_ALETA = f02_radio((1370 - 775) / 2)
 F02_R_TINF = f02_radio((1254 - 899.4) / 2)
 F02_R_FUSTE = f02_radio(F02_EJE - 984.0)
-F02_PISO = (722.8 - 521.2) / 4 * (F02_D ** 2 - 15.2 ** 2) / (F02_FOCAL * F02_D)
-F70_PISO = (694.3 - 444.3) / 4 * k_ext(15.2)
+F02_PISO = (722.8 - 521.2) / 4 * (F02_D ** 2 - R_BALC ** 2) / (F02_FOCAL * F02_D)
+F70_PISO = (694.3 - 444.3) / 4 * k_ext(R_BALC)
 F02_Z_TINF_ABA = f02_z(858.0, F02_R_TINF)
 def f02_z_plano(y, Y): return F02_ZO + (F02_YH - y) * (F02_D + Y) / F02_FOCAL        # altura de un punto de F02 en un plano de frente, Y m detrás del eje
 F02_Z_ALA_IZQ = f02_z_plano(902.5, Y_FRENTE)              # F02: canto de arriba del ala izquierda (perfiles en x = 770-950)
@@ -302,9 +321,12 @@ for nombre, (xa, xb, zt), Y0, nota in [("ala_izq_frente", ALA_IZQ, Y_FRENTE, "F7
                                         ("caja_izq_frente", CAJA_IZQ, Y_FRENTE + 3.0, "F70: caja alta sobre el ala izquierda: x = 15 a 208, canto en la fila 840"),
                                         ("ala_der_frente", ALA_DER, Y_FRENTE, "F70: ala derecha (hotel): x = 486,7 a 731, canto en la fila 900,5")]:
     T[nombre] = dict(construido=True, vista="frontal", puntos=rect_m(xa, xb, 0.0, zt), nota=nota + f" (pasado a metros en el plano de su fachada, {-Y0:.0f} m por delante del eje)")
+T["caja_izq_frente"]["final_visto"] = ("F70: la caja acaba en su esquina de ladrillo, que se ve entera entre x = 15 y 45 (a la izquierda ya no hay edificio, solo el borde blanco "
+                                       "de la postal); F01, desde arriba, enseña ese mismo final de ladrillo del ala")
 T["bloque_frente"] = dict(construido=True, vista="frontal", puntos=rect_m(X_MURO_F70, 120.0, 0.0, H_BLOQUE),
                           nota="F70: el bloque largo de frente: empieza donde arranca el muro ciego (x = 735) y su alto es el canto del muro (fila 887); por la derecha "
-                               "llega más allá de la foto (lo limita la planta). Corta la testa del bloque: por encima del ala derecha no asoma nada del bloque")
+                               "llega más allá de la foto (lo limita la planta). Corta la testa del bloque: por encima del ala derecha no asoma nada del bloque",
+                          sigue_fuera="la planta del satélite (bloque_planta): el bloque sigue unos 65 m hacia el nordeste, fuera de la foto")
 
 doc = dict(
   nombre="Hotel Salut (Kiev) · sacado de sus fuentes",
@@ -313,17 +335,20 @@ doc = dict(
         "línea del horizonte y la focal, y con la visera, la distancia de la cámara y la escala de cada plano. F02 lee los mismos bordes en otra foto, para comprobar."),
   vistas=V, trazos=T,
   piezas=[
-    dict(id="fuste", nombre="Fuste", modo="interseccion", recortes=["fuste_planta", "fuste_frente"]),
-    dict(id="tambor_bajo", nombre="Tambor de abajo", modo="interseccion", recortes=["tinf_planta", "tinf_frente"]),
-    dict(id="balcones", nombre="Pisos de balcones y planta de pavés, con sus aletas", modo="interseccion", recortes=["balcones_planta", "balcones_frente"]),
-    dict(id="ojos", nombre="Tambor de ojos de buey", modo="interseccion", recortes=["ojos_planta", "ojos_frente"]),
-    dict(id="vidrio", nombre="Banda de vidrio (restaurante)", modo="interseccion", recortes=["vidrio_planta", "vidrio_frente"]),
-    dict(id="visera", nombre="Visera", modo="interseccion", recortes=["visera_planta", "visera_frente"]),
-    dict(id="tambor_alto", nombre="Tambor de arriba", modo="interseccion", recortes=["tambor_planta", "tambor_frente"]),
-    dict(id="ala_izq", nombre="Ala izquierda (restaurante)", modo="extrusion", trazo="ala_izq_frente", desde=Y_FRENTE, hasta=Y_FRENTE + FONDO_ALAS, fondo_supuesto=True),
-    dict(id="caja_izq", nombre="Caja alta del ala izquierda", modo="extrusion", trazo="caja_izq_frente", desde=Y_FRENTE + 3.0, hasta=Y_FRENTE + 3.0 + FONDO_ALAS, fondo_supuesto=True),
-    dict(id="ala_der", nombre="Ala derecha (hotel)", modo="extrusion", trazo="ala_der_frente", desde=Y_FRENTE, hasta=Y_FRENTE + FONDO_ALAS, fondo_supuesto=True),
-    dict(id="bloque", nombre="Bloque largo", modo="interseccion", recortes=["bloque_planta", "bloque_frente"]),
+    dict(id="fuste", nombre="Fuste", parte="columna", modo="interseccion", recortes=["fuste_planta", "fuste_frente"]),
+    dict(id="tambor_bajo", nombre="Tambor de abajo", parte="cuello", modo="interseccion", recortes=["tinf_planta", "tinf_frente"],
+         vuelo="F70 y F02: el tambor de abajo vuela sobre el fuste por los dos lados (F70: tambor de x = 241 a 686; fuste desde x = 344); F18 lo enseña desde abajo"),
+    dict(id="balcones", nombre="Pisos de balcones y planta de pavés, con sus aletas", parte="barril", modo="interseccion", recortes=["balcones_planta", "balcones_frente"],
+         vuelo="F70 y F02: los balcones vuelan sobre el tambor de abajo (F70: aletas de x = 74 a 820; tambor de x = 241 a 686); F18 y F72 enseñan su cara de abajo con las ménsulas"),
+    dict(id="ojos", nombre="Tambor de ojos de buey", parte="tambor", modo="interseccion", recortes=["ojos_planta", "ojos_frente"]),
+    dict(id="vidrio", nombre="Banda de vidrio (restaurante)", parte="banda", modo="interseccion", recortes=["vidrio_planta", "vidrio_frente"]),
+    dict(id="visera", nombre="Visera", parte="visera", modo="interseccion", recortes=["visera_planta", "visera_frente"],
+         vuelo="F70, F02, F71 y F18: la visera vuela sobre la banda de vidrio todo alrededor (F70: visera de x = 86 a 682; banda de x = 216 a 628)"),
+    dict(id="tambor_alto", nombre="Tambor de arriba", parte="remate", modo="interseccion", recortes=["tambor_planta", "tambor_frente"]),
+    dict(id="ala_izq", nombre="Ala izquierda (restaurante)", parte="base", modo="extrusion", trazo="ala_izq_frente", desde=Y_FRENTE, hasta=Y_FRENTE + FONDO_ALAS, fondo_supuesto=True),
+    dict(id="caja_izq", nombre="Caja alta del ala izquierda", parte="base", modo="extrusion", trazo="caja_izq_frente", desde=Y_FRENTE + 3.0, hasta=Y_FRENTE + 3.0 + FONDO_ALAS, fondo_supuesto=True),
+    dict(id="ala_der", nombre="Ala derecha (hotel)", parte="base", modo="extrusion", trazo="ala_der_frente", desde=Y_FRENTE, hasta=Y_FRENTE + FONDO_ALAS, fondo_supuesto=True),
+    dict(id="bloque", nombre="Bloque largo", parte="base", modo="interseccion", recortes=["bloque_planta", "bloque_frente"]),
   ],
   lineas=["visera_vista", "tambor_vista", "bloque_cubierta_vista"],
   corre_satelite=dict(px_por_m=[round(float(c), 4) for c in CORRE], nota="cuánto corre el satélite lo alto: píxeles por metro de altura (x a la derecha, y abajo); "

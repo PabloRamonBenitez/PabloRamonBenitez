@@ -46,6 +46,50 @@
     "nota": "el pie del eje: el centro de la cubierta del tambor de arriba (764.3, 1143.5) corrido hacia atrás lo que el satélite corre 45.94 m de altura"
    }
   },
+  "planta_f02": {
+   "tipo": "planta",
+   "fuente": "satélite salut_z19 (0,19016 m/px)",
+   "archivo": "../../sat/salut_z19.png",
+   "tamano": [
+    1792,
+    1792
+   ],
+   "escala": {
+    "de": [
+     100,
+     1700
+    ],
+    "a": [
+     1100,
+     1700
+    ],
+    "metros": 190.156,
+    "viene_de": "escala del satélite: 0,19016 m por píxel (salut_z19.json)",
+    "mecanismo": "satelite"
+   },
+   "eje": {
+    "de": [
+     673.8,
+     1027.7
+    ],
+    "a": [
+     767.9,
+     993.8
+    ],
+    "nota": "X: la derecha de F02 (F02 mira a -19.8°)"
+   },
+   "ancla": {
+    "punto": [
+     673.8,
+     1027.7
+    ],
+    "vale": [
+     0,
+     0
+    ],
+    "nota": "el pie del eje, como en la planta"
+   }
+  },
   "frontal": {
    "tipo": "frontal",
    "fuente": "F70 (postal en color, de frente y de lejos)",
@@ -97,12 +141,14 @@
   },
   "frontal_f02": {
    "tipo": "frontal",
-   "fuente": "F02 (blanco y negro, casi desde el mismo sitio que F70): solo para comprobar, no da forma a ninguna pieza",
+   "fuente": "F02 (blanco y negro), hecha casi desde el mismo sitio que la del alzado: solo comprueba, no da forma a ninguna pieza",
    "archivo": "F02.webp",
    "tamano": [
     1794,
     1170
    ],
+   "marco": "planta_f02",
+   "mismo_sitio_que": "frontal",
    "escala": {
     "de": [
      868.0,
@@ -112,34 +158,34 @@
      1268.0,
      600
     ],
-    "metros": 21.486,
-    "viene_de": "sus anillos de balcones frente a los de F70",
+    "metros": 21.064,
+    "viene_de": "su visera de punta a punta (x = 772 a 1253), 24,35 m de Google Earth, con su focal y su horizonte sacados de sus anillos",
     "mecanismo": "google_earth"
    },
    "eje": {
     "de": [
      1068.0,
-     1052.68
+     1061.15
     ],
     "a": [
      1168.0,
-     1052.68
+     1061.15
     ]
    },
    "ancla": {
     "punto": [
      1068.0,
-     1052.68
+     1061.15
     ],
     "vale": [
      0,
      0
     ]
    },
-   "distancia": 137.08,
+   "distancia": 134.39,
    "ojo": [
-    0.0,
-    0.724
+    -9.005,
+    1.156
    ]
   },
   "lateral": {
@@ -4497,7 +4543,8 @@
      843.8
     ]
    ],
-   "nota": "F70: caja alta sobre el ala izquierda: x = 15 a 208, canto en la fila 840 (pasado a metros en el plano de su fachada, 2 m por delante del eje)"
+   "nota": "F70: caja alta sobre el ala izquierda: x = 15 a 208, canto en la fila 840 (pasado a metros en el plano de su fachada, 2 m por delante del eje)",
+   "final_visto": "F70: la caja acaba en su esquina de ladrillo, que se ve entera entre x = 15 y 45 (a la izquierda ya no hay edificio, solo el borde blanco de la postal); F01, desde arriba, enseña ese mismo final de ladrillo del ala"
   },
   "ala_der_frente": {
    "construido": true,
@@ -4543,13 +4590,15 @@
      884.7
     ]
    ],
-   "nota": "F70: el bloque largo de frente: empieza donde arranca el muro ciego (x = 735) y su alto es el canto del muro (fila 887); por la derecha llega más allá de la foto (lo limita la planta). Corta la testa del bloque: por encima del ala derecha no asoma nada del bloque"
+   "nota": "F70: el bloque largo de frente: empieza donde arranca el muro ciego (x = 735) y su alto es el canto del muro (fila 887); por la derecha llega más allá de la foto (lo limita la planta). Corta la testa del bloque: por encima del ala derecha no asoma nada del bloque",
+   "sigue_fuera": "la planta del satélite (bloque_planta): el bloque sigue unos 65 m hacia el nordeste, fuera de la foto"
   }
  },
  "piezas": [
   {
    "id": "fuste",
    "nombre": "Fuste",
+   "parte": "columna",
    "modo": "interseccion",
    "recortes": [
     "fuste_planta",
@@ -4559,24 +4608,29 @@
   {
    "id": "tambor_bajo",
    "nombre": "Tambor de abajo",
+   "parte": "cuello",
    "modo": "interseccion",
    "recortes": [
     "tinf_planta",
     "tinf_frente"
-   ]
+   ],
+   "vuelo": "F70 y F02: el tambor de abajo vuela sobre el fuste por los dos lados (F70: tambor de x = 241 a 686; fuste desde x = 344); F18 lo enseña desde abajo"
   },
   {
    "id": "balcones",
    "nombre": "Pisos de balcones y planta de pavés, con sus aletas",
+   "parte": "barril",
    "modo": "interseccion",
    "recortes": [
     "balcones_planta",
     "balcones_frente"
-   ]
+   ],
+   "vuelo": "F70 y F02: los balcones vuelan sobre el tambor de abajo (F70: aletas de x = 74 a 820; tambor de x = 241 a 686); F18 y F72 enseñan su cara de abajo con las ménsulas"
   },
   {
    "id": "ojos",
    "nombre": "Tambor de ojos de buey",
+   "parte": "tambor",
    "modo": "interseccion",
    "recortes": [
     "ojos_planta",
@@ -4586,6 +4640,7 @@
   {
    "id": "vidrio",
    "nombre": "Banda de vidrio (restaurante)",
+   "parte": "banda",
    "modo": "interseccion",
    "recortes": [
     "vidrio_planta",
@@ -4595,15 +4650,18 @@
   {
    "id": "visera",
    "nombre": "Visera",
+   "parte": "visera",
    "modo": "interseccion",
    "recortes": [
     "visera_planta",
     "visera_frente"
-   ]
+   ],
+   "vuelo": "F70, F02, F71 y F18: la visera vuela sobre la banda de vidrio todo alrededor (F70: visera de x = 86 a 682; banda de x = 216 a 628)"
   },
   {
    "id": "tambor_alto",
    "nombre": "Tambor de arriba",
+   "parte": "remate",
    "modo": "interseccion",
    "recortes": [
     "tambor_planta",
@@ -4613,6 +4671,7 @@
   {
    "id": "ala_izq",
    "nombre": "Ala izquierda (restaurante)",
+   "parte": "base",
    "modo": "extrusion",
    "trazo": "ala_izq_frente",
    "desde": -5.0,
@@ -4622,6 +4681,7 @@
   {
    "id": "caja_izq",
    "nombre": "Caja alta del ala izquierda",
+   "parte": "base",
    "modo": "extrusion",
    "trazo": "caja_izq_frente",
    "desde": -2.0,
@@ -4631,6 +4691,7 @@
   {
    "id": "ala_der",
    "nombre": "Ala derecha (hotel)",
+   "parte": "base",
    "modo": "extrusion",
    "trazo": "ala_der_frente",
    "desde": -5.0,
@@ -4640,6 +4701,7 @@
   {
    "id": "bloque",
    "nombre": "Bloque largo",
+   "parte": "base",
    "modo": "interseccion",
    "recortes": [
     "bloque_planta",
@@ -4696,7 +4758,7 @@
     "Y": 0.0,
     "Z": 34.64
    },
-   "otra": 27.05,
+   "otra": 26.52,
    "de": "F02"
   },
   {
@@ -4705,7 +4767,7 @@
     "balcones"
    ],
    "eje": "X",
-   "otra": 31.74,
+   "otra": 31.12,
    "de": "F02"
   },
   {
@@ -4718,7 +4780,7 @@
     "Y": 0.0,
     "Z": 14.03
    },
-   "otra": 19.0,
+   "otra": 18.63,
    "de": "F02"
   },
   {
@@ -4731,7 +4793,7 @@
     "X": 0.0,
     "Y": 0.0
    },
-   "otra": 16.04,
+   "otra": 15.73,
    "de": "F02"
   },
   {
@@ -4744,7 +4806,7 @@
     "Y": 0.0,
     "Z": 5.0
    },
-   "otra": 9.02,
+   "otra": 8.84,
    "de": "F02"
   },
   {
@@ -4757,7 +4819,7 @@
     "X": 0.0,
     "Y": 0.0
    },
-   "otra": 10.41,
+   "otra": 10.65,
    "de": "F02"
   },
   {
@@ -4770,7 +4832,7 @@
     "X": -10.0,
     "Y": 0.0
    },
-   "otra": 7.8,
+   "otra": 8.09,
    "de": "F02"
   },
   {
@@ -4783,7 +4845,7 @@
     "X": 8.0,
     "Y": 0.0
    },
-   "otra": 8.34,
+   "otra": 8.62,
    "de": "F02"
   },
   {
@@ -4796,7 +4858,7 @@
     "X": 19.7,
     "Y": 8.4
    },
-   "otra": 9.1,
+   "otra": 9.37,
    "de": "F02"
   }
  ],
@@ -4813,22 +4875,22 @@
    "corrimiento_satelite_m": 5.58
   },
   "piso_de_balcones": {
-   "F70": 2.63,
-   "F02": 2.674
+   "F70": 2.631,
+   "F02": 2.621
   },
   "tambor_alto_diametro": {
    "F70": 10.15,
-   "F02": 10.15,
+   "F02": 9.95,
    "satelite": 9.62
   },
   "caja_alta_alto": {
    "F70": 11.53,
-   "F02": 11.06
+   "F02": 11.28
   },
   "fuste_radio": {
    "F70": 4.38,
    "F01_F23": 4.06,
-   "F02": 4.51
+   "F02": 4.42
   },
   "arranque_bloque": {
    "satelite": {

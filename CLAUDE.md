@@ -14,6 +14,7 @@ método estoy corrigiendo un edificio; me estás haciendo perder el tiempo»). E
    - que cada borde marcado en una foto con cámara coincida con la arista del volumen (recto con recto, curvo con curvo);
    - las comprobaciones con el tablero.
    Lo que no pase se le dice con el número y el sitio. No se le pide que mire a ver.
+   La orden que lo pasa todo: desde producto/, `python -m proceso.puerta` (examen + comprobaciones de todos los edificios).
 3. **Si los datos están bien y el volumen sale mal, el fallo es del programa.** No se piden más fotos, fotogramas ni medidas para
    tapar un fallo del programa.
 4. **Antes de pedirle algo a Pablo, se busca en lo que ya dio:** sus mensajes, sus capturas y sus medidas de Google Earth.

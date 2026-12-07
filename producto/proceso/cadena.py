@@ -84,12 +84,19 @@ def planta_de_lugar(carpeta, fuentes):
 
 
 # ---------- 2. el modo de volumen de cada forma ----------
+# formas geométricas generales (Pablo, C77: formas conocidas, no piezas a medida de un edificio)
+REDONDAS = ("cilindro", "revolucion", "cono_recto", "esfera", "tambor", "disco")
+REGLADAS = ("cono", "reglada", "tronco_arcos", "concha")         # superficies hechas de rectas (lo de «concha» y «tronco de arcos» se lee como esto)
+
+
 def modo_de_volumen(forma, tiene_lateral):
-    """Cómo se saca el volumen según la forma de la pieza y las vistas que hay."""
-    if forma in ("cilindro", "revolucion"): return "barrido por la altura", "es redonda: la planta da la forma (un círculo) y el alzado, cuánto mide a cada altura"
-    if forma in ("tronco_arcos", "concha"):
-        if tiene_lateral: return "barrido a lo largo del fondo", "su sección cambia de delante a atrás: el frontal da la forma, la planta el ancho y el lateral la altura en cada sitio"
-        return "barrido a lo largo del fondo, con supuesto", "su sección cambia de delante a atrás, pero falta el lateral: la altura hacia atrás queda supuesta"
+    """Cómo se saca el volumen según la forma geométrica de la pieza y las vistas que hay. Formas generales: redonda (de revolución),
+    reglada (de rectas: un cono, una concha con un borde recto), caja o prisma. Un barrido que pasa de una sección a otra distinta no se
+    propone nunca: se inventa la superficie de en medio y dobla las rectas (C18, C34)."""
+    if forma in REDONDAS: return "barrido por la altura", "es redonda: la planta da la forma (un círculo) y el alzado, cuánto mide a cada altura"
+    if forma in REGLADAS:
+        if tiene_lateral: return "cono (del vértice a sus bordes, todo rectas)", "es una superficie de rectas: sus bordes salen de dos vistas cada uno (la forma en una, su plano de canto en otra) y entre ellos todo son rectas"
+        return "cono, con supuesto", "es una superficie de rectas, pero falta el lateral: el vértice queda supuesto en fondo y altura"
     if tiene_lateral: return "intersección de las tres vistas", "lo que las tres vistas permiten a la vez"
     return "extrusión del alzado", "un alzado y el fondo medido en la planta (un alzado y unas medidas → volumen)"
 

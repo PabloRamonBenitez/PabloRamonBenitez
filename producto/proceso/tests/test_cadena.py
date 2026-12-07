@@ -27,8 +27,9 @@ def test_elige_la_fuente_y_el_metodo_de_cada_vista():
 
 def test_modo_de_volumen_segun_la_forma():
     assert C.modo_de_volumen("cilindro", False)[0] == "barrido por la altura"
-    assert C.modo_de_volumen("tronco_arcos", True)[0] == "barrido a lo largo del fondo"
+    assert C.modo_de_volumen("tronco_arcos", True)[0].startswith("cono")                 # una superficie de rectas, no un barrido entre secciones (C77, C18)
     assert "supuesto" in C.modo_de_volumen("tronco_arcos", False)[0]
+    assert not any("barrido a lo largo" in C.modo_de_volumen(f, t)[0] for f in ("concha", "cono", "reglada") for t in (True, False))
     assert C.modo_de_volumen("prisma", False)[0] == "extrusión del alzado" and C.modo_de_volumen("prisma", True)[0] == "intersección de las tres vistas"
 
 

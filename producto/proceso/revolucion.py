@@ -16,17 +16,7 @@ Convenio: el eje del cuerpo se toma como origen (0, 0); la cámara se coloca en 
 import math
 import numpy as np
 from scipy.optimize import least_squares
-
-
-def _K(f, tam): return np.array([[f, 0, tam[0] / 2.0], [0, f, tam[1] / 2.0], [0, 0, 1.0]])
-
-
-def _R(cabeceo, balanceo, guinada):
-    """Cámara que mira hacia +y, con x de la imagen a la derecha e y de la imagen hacia abajo; después se cabecea, se gira y se ladea."""
-    base = np.array([[1.0, 0, 0], [0, 0, -1.0], [0, 1.0, 0]])
-    cx, sx, cy, sy, cz, sz = math.cos(cabeceo), math.sin(cabeceo), math.cos(guinada), math.sin(guinada), math.cos(balanceo), math.sin(balanceo)
-    Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]]); Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]); Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
-    return Rz @ Rx @ Ry @ base
+from .camara import _K, _R, _proyecta          # la cámara única (A4): sus piezas viven en proceso/camara.py
 
 
 def punto_de_contorno(C, r, z, cual):
@@ -38,10 +28,6 @@ def punto_de_contorno(C, r, z, cual):
     else:
         al = math.acos(min(1.0, r / max(d, r + 1e-9))); a = fi + al if cual == "der" else fi - al
     return np.array([r * math.cos(a), r * math.sin(a), z])
-
-
-def _proyecta(p, tam, X):
-    C = np.array([0.0, -abs(p[0]), p[1]]); R = _R(p[2], p[3], p[4]); x = _K(abs(p[5]), tam) @ (R @ (np.asarray(X, float) - C)); return x[:2] / x[2], C
 
 
 def ajustar_camara(marcas, tam, radio, z0, z1, desde=None):

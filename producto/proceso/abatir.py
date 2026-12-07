@@ -209,7 +209,7 @@ def punto_de_fuga(segmentos):
     return v[:2] / v[2]
 
 
-def centro_optico(v1, v2, v3):
+def punto_principal_por_fugas(v1, v2, v3):
     """El punto de la foto por donde pasaba el eje de la cámara: el ortocentro del triángulo de tres puntos de fuga de direcciones
     perpendiculares entre sí (ancho, fondo y vertical de una caja). Devuelve (punto, focal en px)."""
     v1, v2, v3 = (np.asarray(v, float) for v in (v1, v2, v3))
@@ -229,7 +229,7 @@ def proporcion_de_rectangulo(esquinas_px, tamano_imagen, centro=None):
     """Proporción lado1 / lado2 de un rectángulo visto en perspectiva, a partir de sus cuatro esquinas en la foto.
     Orden de las esquinas: A, B, C, D recorriendo el contorno; lado1 = AB (la arista conocida), lado2 = BC.
     Se apoya en que el rectángulo tiene ángulos rectos y en que la foto no está recortada ni deformada (el eje de la cámara pasa por el
-    centro de la imagen). Si la foto es un recorte, el resultado no vale salvo que se dé el `centro` verdadero (ver centro_optico).
+    centro de la imagen). Si la foto es un recorte, el resultado no vale salvo que se dé el `centro` verdadero (ver punto_principal_por_fugas).
     Devuelve (proporción, focal en px)."""
     W, H = tamano_imagen; cx, cy = (W / 2, H / 2) if centro is None else centro      # `centro`: el eje de la cámara, si se ha podido calcular
     A, B, C, D = [np.array([p[0] - cx, p[1] - cy, 1.0]) for p in esquinas_px]
@@ -250,7 +250,7 @@ def lado_por_charnela(esquinas_px, tamano_imagen, largo_conocido_m, margen_largo
     el eje de la cámara: se sabe si la foto está recortada y, si lo está, se corrige. Sin ellas se supone que no lo está, y se dice."""
     P = np.asarray(esquinas_px, float); rng = np.random.default_rng(semilla); info = dict(recorte="sin comprobar: faltan aristas verticales señaladas"); c0 = None
     def centro_de(Q, Vs):
-        v1 = punto_de_fuga([[Q[0], Q[1]], [Q[3], Q[2]]]); v2 = punto_de_fuga([[Q[1], Q[2]], [Q[0], Q[3]]]); return centro_optico(v1, v2, punto_de_fuga(Vs))[0]
+        v1 = punto_de_fuga([[Q[0], Q[1]], [Q[3], Q[2]]]); v2 = punto_de_fuga([[Q[1], Q[2]], [Q[0], Q[3]]]); return punto_principal_por_fugas(v1, v2, punto_de_fuga(Vs))[0]
     if verticales is not None and len(verticales) >= 2:
         V = np.asarray(verticales, float)
         try:
@@ -343,7 +343,7 @@ def camara_de_caja(frente_px, lado_px, tamano_imagen, paralelas_grados=0.6):
         d = (v2 - v1) / np.linalg.norm(v2 - v1); c = np.array([tamano_imagen[0] / 2.0, tamano_imagen[1] / 2.0]); p = v1 + ((c - v1) @ d) * d; f2 = -((v1 - p) @ (v2 - p))
         if f2 <= 0: raise ValueError("los dos puntos de fuga caen al mismo lado del centro: esas dos caras no pueden ser perpendiculares en una foto sin recortar")
         return dict(centro=p, focal=float(np.sqrt(f2)), tipo="dos puntos de fuga (verticales paralelas)", horizonte_y=float(p[1]))
-    p, f = centro_optico(v1, v2, punto_de_fuga(V)); return dict(centro=p, focal=f, tipo="tres puntos de fuga", horizonte_y=None)
+    p, f = punto_principal_por_fugas(v1, v2, punto_de_fuga(V)); return dict(centro=p, focal=f, tipo="tres puntos de fuga", horizonte_y=None)
 
 
 def medir_caja(frente_px, lado_px, tamano_imagen, ancho_m, margen_ancho_m=0.0, ruido_px=1.5, n=400, semilla=0, holgura_centro=0.05):
@@ -400,7 +400,7 @@ def medir_caja_con_lineas(gris, frente_px, lado_px, ancho_m, margen_ancho_m=0.0,
             yh = (v1[1] + v2[1]) / 2; v1, v2 = np.array([v1[0], yh]), np.array([v2[0], yh]); p = np.array([tam[0] / 2 + corr, yh]); f2 = -((v1 - p) @ (v2 - p))
             if f2 <= 0: raise ValueError
             f = math.sqrt(f2)
-        else: p, f = centro_optico(v1, v2, punto_de_fuga([V[i] for i in rng.integers(0, len(V), len(V))]) if corr else v3)
+        else: p, f = punto_principal_por_fugas(v1, v2, punto_de_fuga([V[i] for i in rng.integers(0, len(V), len(V))]) if corr else v3)
         H = W / _proporcion_con_camara(F, p, f); D = H / _proporcion_con_camara(_arista_comun(F, L)[0], p, f); return H, D, f, p, v1, v2
     H0, D0, f0, p0, a1, a2 = una(F0, L0, ancho_m, s1, s2, 0.0); S = []
     for _ in range(n):

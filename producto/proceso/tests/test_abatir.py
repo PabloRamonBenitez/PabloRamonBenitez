@@ -145,7 +145,7 @@ def test_no_mide_por_abatimiento_lo_que_no_esta_en_el_plano():
 
 
 # ---------- ¿está recortada la foto? ----------
-from proceso.abatir import punto_de_fuga, centro_optico, foto_recortada
+from proceso.abatir import punto_de_fuga, punto_principal_por_fugas, foto_recortada
 
 
 def _caja_vista(desplaza=(0, 0)):
@@ -157,7 +157,7 @@ def _caja_vista(desplaza=(0, 0)):
 
 def test_tres_direcciones_de_una_caja_dan_el_eje_de_la_camara():
     esq, vert = _caja_vista(); v1 = punto_de_fuga([[esq[0], esq[1]], [esq[3], esq[2]]]); v2 = punto_de_fuga([[esq[1], esq[2]], [esq[0], esq[3]]])
-    c, f = centro_optico(v1, v2, punto_de_fuga(vert)); assert np.abs(c - [2000, 1500]).max() < 0.5 and abs(f - 2600) < 1.0
+    c, f = punto_principal_por_fugas(v1, v2, punto_de_fuga(vert)); assert np.abs(c - [2000, 1500]).max() < 0.5 and abs(f - 2600) < 1.0
     assert foto_recortada(c, TAM)[0] is False
 
 

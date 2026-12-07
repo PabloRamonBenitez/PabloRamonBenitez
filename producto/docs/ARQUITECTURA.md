@@ -91,7 +91,7 @@ Lo usan todos; depende de `expediente/` y `representador/`, que son antiguos. De
 | `proceso/bordes.py` | Si un borde es recto o curvo, y dónde hay esquinas |
 | `legado/proceso_antiguo/entre_fotos.py` | El mismo punto en varias fotos |
 
-**Cámaras de las fotos.** Sirven para poner el volumen donde lo ve una foto y comparar borde con borde. Hoy hay **seis maneras distintas** de describir una cámara; A4 pide una sola.
+**Cámaras de las fotos.** Sirven para poner el volumen donde lo ve una foto y comparar borde con borde. Desde el 07/12 (A4) hay **una sola cámara**, `Camara` en `proceso/camara.py`, que se crea `desde_P`, `desde_parametros`, `desde_anillos` o `desde_distancia`; ningún otro módulo de `proceso/` define funciones de proyectar (las de los anillos viven también en `proceso/camara.py`). Unirlas no movió ningún píxel (las cámaras doradas de A4.2).
 
 | Módulo | Qué hace |
 |---|---|

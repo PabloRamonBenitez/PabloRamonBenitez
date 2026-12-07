@@ -118,3 +118,58 @@ def altura_desde_pixeles(P, px_pie, px_arriba, z_suelo=0.0):
     def r(h):
         u, _ = proyectar(P, [base + [0, 0, h[0]]]); return u[0] - np.asarray(px_arriba, float)
     s = least_squares(r, [10.0]); return float(s.x[0]), base, float(np.linalg.norm(s.fun))
+
+
+# ---------- la cámara única (A4): todas las maneras de describir una cámara llevan a la misma matriz P = K [R | −R c] ----------
+def _K(f, tam): return np.array([[f, 0, tam[0] / 2.0], [0, f, tam[1] / 2.0], [0, 0, 1.0]])
+
+
+def _R(cabeceo, balanceo, guinada):
+    """Cámara que mira hacia +y, con x de la imagen a la derecha e y de la imagen hacia abajo; después se cabecea, se gira y se ladea."""
+    base = np.array([[1.0, 0, 0], [0, 0, -1.0], [0, 1.0, 0]])
+    cx, sx, cy, sy, cz, sz = math.cos(cabeceo), math.sin(cabeceo), math.cos(guinada), math.sin(guinada), math.cos(balanceo), math.sin(balanceo)
+    Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]]); Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]); Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    return Rz @ Rx @ Ry @ base
+
+
+def _proyecta(p, tam, X):
+    C = np.array([0.0, -abs(p[0]), p[1]]); R = _R(p[2], p[3], p[4]); x = _K(abs(p[5]), tam) @ (R @ (np.asarray(X, float) - C)); return x[:2] / x[2], C
+
+
+class Camara:
+    """La única cámara del programa. Se crea:
+      - desde_P(P, tam): la matriz 3 × 4 que lleva un punto del lugar (metros) a sus píxeles;
+      - desde_parametros(par, W, H): (f, x, y, z, guiñada, cabeceo, alabeo[, cx, cy]) como en `camara`;
+      - desde_anillos(v): una vista «foto» situada por los anillos de un cuerpo redondo (proceso/revolucion.py);
+      - desde_distancia(doc, vista): una foto hecha desde cerca que dice «distancia» y «ojo» (proceso/tres_vistas.py).
+    Proyecta, da la profundidad y el centro óptico, y abate píxeles a un plano."""
+
+    def __init__(self, P, tam=None):
+        self.P = np.asarray(P, float).reshape(3, 4); self.tam = tuple(tam) if tam is not None else None
+
+    @classmethod
+    def desde_P(cls, P, tam=None): return cls(P, tam)
+
+    @classmethod
+    def desde_parametros(cls, par, W, H): return cls(camara(par, W, H), (W, H))
+
+    @classmethod
+    def desde_anillos(cls, v):
+        from .tres_vistas import camara_de_foto
+        return cls(camara_de_foto(v), v.get("tamano"))
+
+    @classmethod
+    def desde_distancia(cls, doc, vista):
+        from .tres_vistas import camara_de_vista
+        P = camara_de_vista(doc, vista)
+        if P is None: raise ValueError(f"la vista «{vista}» no dice desde dónde está hecha la foto")
+        return cls(P, doc["vistas"][vista].get("tamano"))
+
+    def proyecta(self, X): return proyectar(self.P, X)[0]
+
+    def profundidad(self, X): return proyectar(self.P, X)[1]
+
+    def centro(self):
+        M = self.P[:, :3]; return -np.linalg.solve(M, self.P[:, 3])
+
+    def al_plano(self, pixeles, punto, normal): return al_plano(self.P, pixeles, punto, normal)

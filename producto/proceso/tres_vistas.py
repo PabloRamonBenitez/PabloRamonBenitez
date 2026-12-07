@@ -305,7 +305,7 @@ def camara_de_foto(v):
         from .camara import camara
         return camara(c["par"], W, H)
     if c.get("anillos"):
-        from .revolucion import _K, _R
+        from .camara import _K, _R
         A = anillos_de_foto(v); q = A["q"]; C = np.array([0.0, -abs(q[0]), q[1]]); R = _R(q[2], q[3], q[4]); K = _K(abs(q[5]), (W, H))
         if A["aspecto"]["aplicado"]: K[1, 1] *= A["aspecto"]["valor"]                     # la foto está estirada: medido con una forma conocida
         Pe = K @ np.c_[R, -R @ C]

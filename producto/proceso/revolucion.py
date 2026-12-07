@@ -100,43 +100,70 @@ def medir_anillos(marcas_ref, tam, radio, z0, z1, anillos, error_px=1.5, n=120, 
 
 
 # ---------- varios anillos a la vez: también círculos planos (una plaza, una plataforma) ----------
-def ajustar_conjunto(anillos, tam, arranques=None):
+def _de_lado(C, c, r, z, cual):
+    """punto_de_contorno de un anillo cuyo centro está en c = (x, y), no en el eje."""
+    return punto_de_contorno(np.asarray(C, float) - [c[0], c[1], 0.0], r, z, cual) + [c[0], c[1], 0.0]
+
+
+def ajustar_conjunto(anillos, tam, arranques=None, giro=None):
     """La cámara y lo que falte de cada anillo, todo a la vez. Cada anillo: {"radio": valor o None, "cota": valor o None, "marcas": {"izq",
     "der", y si se ven "cerca" y "lejos"}}. Sirve para un cilindro (dos anillos del mismo radio) y para círculos planos que no tienen dos
     bordes: una plaza de radio conocido en el suelo y, sobre ella, una plataforma de la que se quiere la altura. Hace falta al menos un
-    radio conocido (da la escala) y una cota conocida (da el cero), y más puntos señalados que incógnitas. Devuelve dict(camara, anillos
-    con su radio y cota, error_px)."""
+    radio conocido (da la escala) y una cota conocida (da el cero), y más puntos señalados que incógnitas.
+    Un anillo que NO está en el eje (una visera corrida) lleva "centro": [dx, dy], cuánto está corrido su centro respecto del eje en los
+    ejes del lugar (del satélite, de la planta): entonces importa desde qué lado mira la cámara y ese giro (`giro`, en grados: lo que hay
+    que girar los ejes del lugar para que la cámara quede en −y) sale del ajuste si no se da. Con "centro": "libre", lo corrido lo mide la
+    foto. Devuelve dict(camara, anillos con su radio, cota y centro, giro, error_px, q)."""
     if not any(a.get("radio") is not None for a in anillos) or not any(a.get("cota") is not None for a in anillos): raise ValueError("hace falta al menos un radio conocido y una cota conocida")
     inc = [(i, k) for i, a in enumerate(anillos) for k in ("radio", "cota") if a.get(k) is None]; npts = sum(len(a["marcas"]) for a in anillos)
-    if 2 * npts < 6 + len(inc) + 1: raise ValueError("hay menos puntos señalados que incógnitas")
+    dados = [i for i, a in enumerate(anillos) if isinstance(a.get("centro"), (list, tuple)) and any(abs(float(x)) > 1e-9 for x in a["centro"])]
+    libres = [i for i, a in enumerate(anillos) if a.get("centro") == "libre"]; con_giro = bool(dados) and giro is None
+    n_inc = len(inc) + (1 if con_giro else 0) + 2 * len(libres)
+    if 2 * npts < 6 + n_inc + 1: raise ValueError("hay menos puntos señalados que incógnitas")
     def valores(u):
-        V = [dict(radio=a.get("radio"), cota=a.get("cota")) for a in anillos]
+        V = [dict(radio=a.get("radio"), cota=a.get("cota"), centro=[0.0, 0.0]) for a in anillos]
         for (i, k), x in zip(inc, u): V[i][k] = abs(x) if k == "radio" else x
-        return V
+        u = u[len(inc):]; g = math.radians(giro) if giro is not None else (u[0] if con_giro else 0.0); u = u[1:] if con_giro else u
+        c, s = math.cos(g), math.sin(g)
+        for i in dados: dx, dy = map(float, anillos[i]["centro"]); V[i]["centro"] = [c * dx - s * dy, s * dx + c * dy]   # en los ejes del ajuste
+        for j, i in enumerate(libres): V[i]["centro"] = [u[2 * j], u[2 * j + 1]]
+        return V, g
     def res(q):
-        p, V = q[:6], valores(q[6:]); C = np.array([0.0, -abs(p[0]), p[1]]); out = []
+        p = q[:6]; V, _ = valores(q[6:]); C = np.array([0.0, -abs(p[0]), p[1]]); out = []
         for a, v in zip(anillos, V):
-            for cual, m in a["marcas"].items(): out += list(_proyecta(p, tam, punto_de_contorno(C, v["radio"], v["cota"], cual))[0] - np.asarray(m, float))
+            for cual, m in a["marcas"].items(): out += list(_proyecta(p, tam, _de_lado(C, v["centro"], v["radio"], v["cota"], cual))[0] - np.asarray(m, float))
         return out
     rc = next(a for a in anillos if a.get("radio") is not None); zc = next(a["cota"] for a in anillos if a.get("cota") is not None)
     ancho = abs(rc["marcas"]["der"][0] - rc["marcas"]["izq"][0]); u0 = [(rc["radio"] if k == "radio" else zc) for _, k in inc]; mejor = None
+    giros = [k * math.pi / 4 for k in range(8)] if con_giro else [None]; todas = []
     for f0 in (0.7 * max(tam), 1.3 * max(tam), 2.5 * max(tam)):
         d0 = f0 * 2 * rc["radio"] / max(ancho, 1.0)
         for h0, cab in ((zc + 1.6, 0.1), (zc + 0.5 * d0, -0.45), (zc + d0, -0.8)):
-            q0 = list(arranques) if arranques is not None else [d0, h0, cab, 0.0, 0.0, f0] + u0
-            try: r = least_squares(res, q0, x_scale=[max(abs(q0[0]), 1), 10.0, 0.2, 0.05, 0.2, abs(q0[5])] + [5.0] * len(inc))
-            except ValueError: continue
-            e = float(np.sqrt(np.mean(np.square(r.fun)) * 2))
-            if mejor is None or e < mejor[0]: mejor = (e, r.x)
+            for g0 in giros:
+                q0 = list(arranques) if arranques is not None else [d0, h0, cab, 0.0, 0.0, f0] + u0 + ([g0] if con_giro else []) + [0.0] * (2 * len(libres))
+                try: r = least_squares(res, q0, x_scale=[max(abs(q0[0]), 1), 10.0, 0.2, 0.05, 0.2, abs(q0[5])] + [5.0] * len(inc) + ([0.5] if con_giro else []) + [2.0] * (2 * len(libres)))
+                except ValueError: continue
+                e = float(np.sqrt(np.mean(np.square(r.fun)) * 2)); todas.append((e, r.x))
+                if mejor is None or e < mejor[0]: mejor = (e, r.x)
+                if arranques is not None: break
             if arranques is not None: break
         if arranques is not None: break
     if mejor is None: raise ValueError("no se ha podido ajustar la cámara")
-    e, q = mejor; return dict(q=q.tolist(), error_px=round(e, 2), camara=dict(distancia=abs(q[0]), altura=q[1], focal=abs(q[5])), anillos=valores(q[6:]))
+    def una(e, q):
+        V, g = valores(q[6:]); return dict(q=q.tolist(), error_px=round(e, 2), camara=dict(distancia=abs(q[0]), altura=q[1], focal=abs(q[5])), anillos=V, giro=math.degrees(g) % 360)
+    out = una(*mejor); sol = []
+    if con_giro:          # con un anillo corrido puede haber dos cámaras que lo ven igual (el corrimiento hacia la cámara o hacia atrás)
+        for e, q in sorted(todas, key=lambda t: t[0]):
+            if e > max(1.0, 1.5 * mejor[0] + 0.3): break
+            u = una(e, q)
+            if all(abs((u["giro"] - x["giro"] + 180) % 360 - 180) > 10 for x in sol): sol.append(u)
+    out["soluciones"] = sol or [dict(out)]; return out
 
 
-def medir_conjunto(anillos, tam, error_px=1.5, n=80, semilla=0, encaje_max=None, margenes=None):
-    """Lo mismo con margen: se repite moviendo las marcas (y lo conocido, dentro de `margenes`: lista paralela de {"radio": ±, "cota": ±})."""
-    rng = np.random.default_rng(semilla); R0 = ajustar_conjunto(anillos, tam)
+def medir_conjunto(anillos, tam, error_px=1.5, n=80, semilla=0, encaje_max=None, margenes=None, giro=None, arranques=None):
+    """Lo mismo con margen: se repite moviendo las marcas (y lo conocido, dentro de `margenes`: lista paralela de {"radio": ±, "cota": ±}).
+    `arranques`: la cámara de la que partir (la solución elegida cuando hay dos)."""
+    rng = np.random.default_rng(semilla); R0 = ajustar_conjunto(anillos, tam, arranques=arranques, giro=giro)
     if encaje_max is None: encaje_max = max(3.0, 3.0 * error_px)    # lo que se tolera de desajuste va con lo fino que señala quien señala
     if R0["error_px"] > encaje_max: return dict(aceptado=False, encaje_px=R0["error_px"], motivo=f"los contornos señalados no encajan con lo que se sabe de esas piezas (se apartan {R0['error_px']:.0f} px)")
     S = []
@@ -147,7 +174,7 @@ def medir_conjunto(anillos, tam, error_px=1.5, n=80, semilla=0, encaje_max=None,
             for k in ("radio", "cota"):
                 if a.get(k) is not None and g.get(k): b[k] = a[k] + rng.uniform(-g[k], g[k])
             A.append(b)
-        try: S.append([[v["radio"], v["cota"]] for v in ajustar_conjunto(A, tam, arranques=R0["q"])["anillos"]])
+        try: S.append([[v["radio"], v["cota"]] for v in ajustar_conjunto(A, tam, arranques=R0["q"], giro=giro)["anillos"]])
         except ValueError: continue
     S = np.array(S); out = []
     for i, v in enumerate(R0["anillos"]): out.append({k: dict(valor=float(v[k]), min=float(np.percentile(S[:, i, j], 2.5)), max=float(np.percentile(S[:, i, j], 97.5))) for j, k in enumerate(("radio", "cota"))})

@@ -254,6 +254,9 @@ def anillos_de_fotos(doc, S):
         R = anillos_de_foto(v, margen=True); M = R.get("margen") or {}
         if not M.get("aceptado", True) or R["error_px"] > max(3.0, 3 * float(c.get("error_px", 1.5))):
             out.append(_hallazgo("anillos_de_fotos", f"los anillos marcados no encajan con una cámara (se apartan {R['error_px']:.1f} px): esta foto no mide nada todavía", vista=nombre)); continue
+        if R.get("ambigua"):
+            out.append(_hallazgo("anillos_de_fotos", f"los anillos admiten dos cámaras, desde el rumbo {R['ambigua'][0]}° o desde el {R['ambigua'][1]}°: hay que decir de qué lado está hecha "
+                                 "la foto (\"rumbo_aprox\", del satélite o de ajustar_rumbo con el cuerpo bajo)", vista=nombre)); continue
         z0 = float(c.get("z0", 0.0)); ex, ey = map(float, c.get("eje", [0.0, 0.0]))
         for k, (a, x) in enumerate(zip(c["anillos"], R["anillos"])):
             i = a.get("pieza")

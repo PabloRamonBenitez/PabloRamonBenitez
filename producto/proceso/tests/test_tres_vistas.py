@@ -265,3 +265,24 @@ def test_anillos_de_una_foto_comprueban_las_piezas():
                                                                                                    escala=dict(de=[0, 0], a=[10, 0], metros=1.0, viene_de="Google"))),
                                                          trazos=dict(d["trazos"], ff=dict(vista="frontal", puntos=[[0, 100], [60, 100], [60, 0], [0, 0]]))))
                 if h["gravedad"] == "falla"]
+
+
+def test_anillo_corrido_del_eje_situa_la_foto_y_da_el_rumbo():
+    """La escala es un disco (radio 6, conocido) con el centro corrido (−2, −3) del eje del fuste: el ajuste lo tiene en cuenta y saca
+    además desde qué lado está hecha la foto (rumbo 250°)."""
+    from proceso.revolucion import _proyecta, _de_lado
+    p = [40.0, 1.6, -0.2, 0.0, 0.0, 900.0]; tam = (800, 800); C = np.array([0.0, -40.0, 1.6]); rumbo = 250.0; g = math.radians(270.0 - rumbo)
+    c = [math.cos(g) * -2 - math.sin(g) * -3, math.sin(g) * -2 + math.cos(g) * -3]                 # el centro del disco en los ejes del ajuste
+    marca = lambda cen, r, z, cual: _proyecta(p, tam, _de_lado(C, cen, r, z, cual))[0].tolist()
+    anillos = [dict(pieza="fuste", borde="abajo", radio=None, cota=0.0, marcas={k: marca([0, 0], 3, 0, k) for k in ("izq", "der", "cerca")}),
+               dict(pieza="disco", borde="abajo", radio=6.0, cota=None, centro=[-2.0, -3.0], marcas={k: marca(c, 6, 10, k) for k in ("izq", "der", "cerca")}),
+               dict(pieza="disco", borde="arriba", radio=6.0, cota=None, centro=[-2.0, -3.0], marcas={k: marca(c, 6, 11, k) for k in ("izq", "der", "cerca")})]
+    v = dict(tipo="foto", archivo="F3.jpg", tamano=list(tam), camara=dict(anillos=anillos, eje=[0.0, 0.0], z0=0.0))
+    R = tv.anillos_de_foto(v); assert R.get("ambigua") and any(abs(r - rumbo) < 1 for r in R["ambigua"])    # el corrimiento hacia la cámara o hacia atrás: dos cámaras
+    v["camara"]["rumbo_aprox"] = 230.0                                                               # «la foto está hecha desde el sur-suroeste»: decide
+    R = tv.anillos_de_foto(v); assert R["error_px"] < 0.5 and R["rumbo"] == pytest.approx(rumbo, abs=0.5) and not R.get("ambigua")
+    assert R["anillos"][0]["radio"] == pytest.approx(3.0, abs=0.05) and R["anillos"][2]["cota"] == pytest.approx(11.0, abs=0.05)
+    d = dict(vistas={"foto": v}); P = tv.camara_de_vista(d, "foto")
+    X = np.array([-2 + 6 * math.cos(1.0), -3 + 6 * math.sin(1.0), 10.5]); x = P @ np.r_[X, 1]                                # un punto del disco, en el lugar
+    Xe = np.array([math.cos(g) * X[0] - math.sin(g) * X[1], math.sin(g) * X[0] + math.cos(g) * X[1], X[2]])                 # el mismo, en los ejes del ajuste
+    assert np.allclose(x[:2] / x[2], _proyecta(p, tam, Xe)[0], atol=0.5)

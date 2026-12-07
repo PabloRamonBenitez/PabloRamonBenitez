@@ -149,14 +149,26 @@ def anillos_de_foto(v, margen=False):
     """La cámara y los anillos de una vista «foto» situada por los anillos de un cuerpo redondo (proceso/revolucion.py, ajustar_conjunto):
     "camara": {"anillos": [{"pieza", "borde": "arriba"|"abajo", "radio": metros o null, "cota": metros o null, "marcas": {"izq", "der",
     "cerca"?, "lejos"?}}], "eje": [x, y] del eje en el lugar, "rumbo": hacia dónde está la cámara vista desde el eje (grados desde +X hacia +Y),
-    "z0": a qué altura del lugar está la cota 0 de los anillos, "escala_de": de dónde sale el radio conocido}. Hace falta al menos un radio
+    "z0": a qué altura del lugar está la cota 0 de los anillos, "escala_de": de dónde sale el radio conocido}. Un anillo que no está en el
+    eje (una visera corrida) lleva "centro": [dx, dy] (cuánto está corrido, en los ejes del lugar, p. ej. del satélite) y entonces el rumbo
+    sale del propio ajuste; con "centro": "libre" lo corrido lo mide la foto. Un anillo corrido puede dejar dos cámaras que ven lo mismo
+    (con lo corrido hacia la cámara o hacia atrás): "rumbo_aprox" (de qué lado está hecha la foto, del satélite o de ajustar_rumbo) elige;
+    sin él, el resultado dice "ambigua" con los dos rumbos. Hace falta al menos un radio
     conocido (la escala, de Google Earth o del satélite) y una cota conocida (el cero); lo demás lo mide la propia foto, con su cámara
     inclinada. Con margen=True, también el margen de cada radio y cota moviendo las marcas lo que se equivoca quien señala ("error_px")."""
-    c = v["camara"]; clave = json.dumps([c["anillos"], v["tamano"], margen, c.get("error_px")], sort_keys=True, default=str)
+    c = v["camara"]; clave = json.dumps([c["anillos"], v["tamano"], margen, c.get("error_px"), c.get("rumbo"), c.get("rumbo_aprox")], sort_keys=True, default=str)
     if clave not in _CAMARAS:
         from .revolucion import ajustar_conjunto, medir_conjunto
-        A = [dict(radio=a.get("radio"), cota=a.get("cota"), marcas=a["marcas"]) for a in c["anillos"]]; R = ajustar_conjunto(A, tuple(v["tamano"]))
-        if margen: R["margen"] = medir_conjunto(A, tuple(v["tamano"]), error_px=float(c.get("error_px", 1.5)), n=40)
+        A = [dict(radio=a.get("radio"), cota=a.get("cota"), marcas=a["marcas"], **({"centro": a["centro"]} if a.get("centro") is not None else {})) for a in c["anillos"]]
+        giro = None if c.get("rumbo") is None else 270.0 - float(c["rumbo"])            # un anillo corrido del eje: el rumbo, si se da, fija el giro
+        R = ajustar_conjunto(A, tuple(v["tamano"]), giro=giro); S = R.get("soluciones") or [R]
+        if len(S) > 1:                                                                  # dos cámaras ven lo mismo: decide de qué lado está hecha la foto
+            if c.get("rumbo_aprox") is not None:
+                lejos = lambda x: abs(((270.0 - x["giro"]) - float(c["rumbo_aprox"]) + 180) % 360 - 180)
+                R = dict(min(S, key=lejos), soluciones=S)
+            else: R["ambigua"] = [round((270.0 - x["giro"]) % 360, 1) for x in S]
+        if margen: R["margen"] = medir_conjunto(A, tuple(v["tamano"]), error_px=float(c.get("error_px", 1.5)), n=40, giro=giro, arranques=R["q"])
+        R["rumbo"] = float(c["rumbo"]) if c.get("rumbo") is not None else (270.0 - R["giro"]) % 360
         _CAMARAS[clave] = R
     return _CAMARAS[clave]
 
@@ -171,8 +183,10 @@ def camara_de_foto(v):
         return camara(c["par"], W, H)
     if c.get("anillos"):
         from .revolucion import _K, _R
-        q = anillos_de_foto(v)["q"]; C = np.array([0.0, -abs(q[0]), q[1]]); R = _R(q[2], q[3], q[4]); Pe = _K(abs(q[5]), (W, H)) @ np.c_[R, -R @ C]
-        a = math.radians(270.0 - float(c.get("rumbo", 270.0))); Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1.0]])
+        A = anillos_de_foto(v); q = A["q"]; C = np.array([0.0, -abs(q[0]), q[1]]); R = _R(q[2], q[3], q[4]); Pe = _K(abs(q[5]), (W, H)) @ np.c_[R, -R @ C]
+        corrido = any(isinstance(a.get("centro"), (list, tuple)) for a in c["anillos"])          # con un anillo corrido, el rumbo sale del ajuste
+        rumbo = float(c["rumbo"]) if c.get("rumbo") is not None else (A["rumbo"] if corrido else 270.0)
+        a = math.radians(270.0 - rumbo); Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1.0]])
         e = np.array([*map(float, c.get("eje", [0.0, 0.0])), float(c.get("z0", 0.0))]); return Pe @ np.vstack([np.c_[Rz, -Rz @ e], [0, 0, 0, 1]])
     raise ValueError("una vista «foto» necesita su cámara: \"P\", \"par\" o \"anillos\"")
 

@@ -64,8 +64,8 @@ Desde el 07/12 hay un programa que hace las ocho etapas, `python -m proceso.cami
 | 3 Leer | un lector (agente Claude); el algoritmo propone (`proceso/algoritmo.py`) | las fotos y `fuentes.json` | `marcas.json` → `lectura.json` | un encargo al lector | A mano, como pide el método: el lector confirma. Si faltan marcas, el camino dice qué imágenes marcar |
 | 4 Medir | `proceso/medir.py` (en el camino); hoy, en los edificios reales, el guion de cada edificio | `lectura.json` y `google_earth.json` | `tres_vistas.json` | dentro del camino; o `python casos/<edificio>/trazar_tres_vistas.py [--salida RUTA]` | Programa con el edificio inventado (E8). Los reales siguen con su guion, que hace cuentas (E7.1) |
 | 5 Construir | `proceso/tres_vistas.py` | `tres_vistas.json` | volumen en memoria; con la orden, `total.stl`, un STL por pieza, `medidas.json` y una lámina, en la carpeta que se le diga; escribe también `tres_vistas_lecturas.json` | `python -m proceso.tres_vistas volumen casos/<edificio>/tres_vistas.json SALIDA [--fotos CARPETA]` | Vivo. Es el único generador que manda |
-| 6 Comprobar | `proceso/puerta.py` → `proceso/comprobaciones.py` | `tres_vistas.json`; para el informe aparte, `tablero.json`, `cadena.json` y `bordes_fotos.json` | `comprobaciones.json`, `puerta.json` (con la huella del `tres_vistas.json` mirado) | `python -m proceso.puerta [casos/<edificio>]` | Vivo. Desde E1 (07/12) cuenta lo que mira (`examinados`), mirar nada o romperse es fallar, compara cada pieza con las fotos con cámara que la ven, juzga las comprobaciones del documento y no carga el legado. Lo del proceso antiguo (tablero, cadena) va aparte (`informe_del_proceso`) y no bloquea |
-| 7 Examinar | `proceso/examen.py` (lo llama la puerta; en el camino, su propia etapa) | `tres_vistas.json`, y la maqueta que dice `examen/salut/examen.json` (`maqueta_salut/Salut_completo.stl`, 1:300) | `examen/salut/examen_resultado.json`, `examen/salut/examen_historial.json` (aparte de las fuentes desde el 07/12, E7.3) | dentro de la puerta, o `python -m proceso.examen casos/salut` | Vivo. Tres vueltas del lector a ciegas el 07/12 dieron el mismo número, así que la línea está parada (regla 5) |
+| 6 Comprobar | `proceso/puerta.py` → `proceso/comprobaciones.py` | `tres_vistas.json`; para el informe aparte, `tablero.json`, `cadena.json` y `bordes_fotos.json` | `comprobaciones.json`, `puerta.json` (con la huella del `tres_vistas.json` mirado) | `python -m proceso.puerta [casos/<edificio>]` | Vivo. Desde E1 (07/12) cuenta lo que mira (`examinados`), mirar nada o romperse es fallar, exige que alguna fuente compare cada pieza (una foto con cámara que la ve o, si ninguna la ve, un alzado que dice de qué fuente sale; las demás fotos que la ven quedan como aviso, D13), juzga las comprobaciones del documento y no carga el legado. Lo del proceso antiguo (tablero, cadena) va aparte (`informe_del_proceso`) y no bloquea |
+| 7 Examinar | `proceso/examen.py` (lo llama la puerta; en el camino, su propia etapa) | `tres_vistas.json`, y la maqueta que dice `examen/salut/examen.json` (`maqueta_salut/Salut_completo.stl`, 1:300) | `examen/salut/examen_resultado.json`, `examen/salut/examen_historial.json` (aparte de las fuentes desde el 07/12, E7.3) | dentro de la puerta, o `python -m proceso.examen casos/salut` | Vivo. Tres vueltas del lector a ciegas el 07/12 dieron el mismo número y se paró esa línea (regla 5; se le dijo a Pablo). Con la cuenta de E7 (un intento solo cuenta si cambia el volumen) la puerta no imprime «parar»: las tres vueltas fueron el mismo volumen |
 | 8 Entregar | `pantalla/empaquetar_stl.py` + `pantalla/visor_stl.html` (el visor de Pablo) | `puerta.json` y `tres_vistas.json` (construye el volumen) | una carpeta con el visor y los modelos | `python -m pantalla.empaquetar_stl SALIDA --tres-vistas casos/<edificio>` | Vivo. Se niega sin la puerta en verde para ese mismo volumen (E1) |
 
 **Lo que hay que saber para no equivocarse:**
@@ -75,7 +75,7 @@ Desde el 07/12 hay un programa que hace las ocho etapas, `python -m proceso.cami
 
 ## 3. Las piezas (carpetas de `producto/`)
 
-### `proceso/`: el método (38 módulos, unas 8.700 líneas)
+### `proceso/`: el método (21 módulos; el bucle antiguo, en `legado/proceso_antiguo/`)
 
 Lo usan todos; depende de `expediente/` y `representador/`, que son antiguos. Dentro conviven cinco grupos.
 
@@ -138,7 +138,7 @@ Lo usan todos; depende de `expediente/` y `representador/`, que son antiguos. De
 
 | Carpeta | Qué es | Estado | Cómo se conecta |
 |---|---|---|---|
-| `curador/` (17 módulos; `curador/para_el_metodo.py` es su entrada al camino: buscar y clasificar) | El agente que busca fotos, planos y textos. Hace cinco fases:<br>• sitúa el edificio (Wikidata, Nominatim);<br>• recoge de Commons, PastVu, Flickr y otras;<br>• filtra (borrosas, repetidas, CLIP);<br>• verifica por puntos;<br>• elige 30–50 fotos por sectores. | Desconectado (A2). Calidad, medida con 91 fotos del Crematorio: acierta el 87 % de las que da por buenas, encuentra el 71 % y acierta la vista en el 45 % | Su salida no la lee nadie. No es parte del camino |
+| `curador/` (17 módulos; `curador/para_el_metodo.py` es su entrada al camino: buscar y clasificar) | El agente que busca fotos, planos y textos. Hace cinco fases:<br>• sitúa el edificio (Wikidata, Nominatim);<br>• recoge de Commons, PastVu, Flickr y otras;<br>• filtra (borrosas, repetidas, CLIP);<br>• verifica por puntos;<br>• elige 30–50 fotos por sectores. | `curador/para_el_metodo.py` es parte del camino (buscar y clasificar, A2). El agente entero, con red, sigue fuera: deja una búsqueda guardada que el camino repite. Calidad medida antes con 91 fotos del Crematorio: 87 % de las que da por buenas, 71 % encontradas, 45 % de vistas acertadas (A2.6 la vuelve a medir) | El camino llama a `para_el_metodo` |
 | `modelos/segformer_b0_cmp/` + `entrenamiento/` + `evaluaciones/` | El algoritmo entrenado: SegFormer B0 sobre 506 fachadas de CMP, que reconoce ventana, puerta, balcón, cornisa… Funciona sin red. Un solo modelo, registrado en `modelos/registro.json` | Dentro de la puerta (A3): `proceso/algoritmo.py` cuenta plantas y dice «no aplica»; calidad en `evaluaciones/algoritmo.json` (CMP: 0,462 de media, 0,595 ventana) | `proceso/algoritmo.py` y la comprobación `plantas_de_las_fotos`; `proponer_marcas` para el lector |
 | `pantalla/` | `pantalla/visor_stl.html`, el visor de Pablo, y `pantalla/empaquetar_stl.py`, vivos. `pantalla/empaquetar.py`, la pantalla antigua, está congelado | Vivo | Recibe el volumen de `tres_vistas.json`, solo con la puerta en verde |
 | `expediente/` | El formato antiguo del edificio y las fuentes escritas a mano por edificio. También el expediente del Salut sacado de la maqueta sin escribir en ella, y el comprobador de dos referencias | Antiguo; las fuentes a mano siguen en uso | Lo importan `proceso/` y `representador/` |
@@ -192,15 +192,15 @@ Cada archivo debería tener un solo dueño. `comprobaciones.json` ya lo tiene (l
 
 ## 6. Cómo se comprueba antes de enseñar nada
 
-- **La puerta** (desde `producto/`): `python -m proceso.puerta`.
+- **La puerta** (desde `producto/`): `python -m proceso.puerta` (unos 2 minutos). Su primera línea por edificio, «En corto», lo dice en palabras; debajo va el detalle.
   - Pasa por cada edificio con `tres_vistas.json`: las comprobaciones del volumen y, si hay `examen.json`, el examen.
   - Sale con error si algo falla. Escribe `comprobaciones.json` (es su único dueño: `python -m proceso.comprobaciones` solo enseña), `puerta.json` y `examen_resultado.json`.
 - **El examen** aprueba con un solape de al menos el 85 %, una distancia media de 0,5 m como mucho y la altura a ±2 %.
-  - El Salut no aprueba hoy, y dio el mismo número en tres vueltas del lector a ciegas (07/12). Por la regla 5, esa línea está parada.
+  - El Salut no aprueba hoy, y dio el mismo número en tres vueltas del lector a ciegas (07/12): esa línea se paró y se le dijo a Pablo (regla 5). Las tres vueltas fueron el mismo volumen, así que con la cuenta de E7 son un solo intento.
   - El número está en `examen/salut/examen_historial.json`. Un lector a ciegas no abre `examen/`.
 - **Las pruebas del producto:** `python -m pytest -q --ignore=specs`. Pasan 156 y 3 se saltan, en algo más de 1 minuto; las 164 del legado van aparte (`python -m pytest legado`). Entre ellas está `proceso/tests/test_lo_que_se_carga_solo.py`, que vigila lo que se carga solo al empezar cada sesión.
 - **Las pruebas de los specs:** `python -m pytest specs -q`. Son 118; el 07/12 por la mañana fallaban 109; lo que falta está en `memoria/PROGRESO.md`.
-- **La puerta dice la verdad (E1, 07/12):** cuenta lo que mira; si mira nada o una comprobación se rompe, falla; cada pieza tiene que tener un borde medido en cada foto con cámara que la ve; las comprobaciones que trae el documento se juzgan (máx(0,30 m; 2 %), y no con su propia fuente); y el visor no se empaqueta sin la puerta en verde para ese volumen.
+- **La puerta dice la verdad (E1, 07/12):** cuenta lo que mira; si mira nada o una comprobación se rompe, falla; cada pieza tiene que compararla alguna fuente: un borde medido en al menos una foto con cámara que la ve (las demás, aviso: D13) o, si no la ve ninguna, un alzado que dice de qué fuente sale; las comprobaciones que trae el documento se juzgan (máx(0,30 m; 2 %), y no con su propia fuente); y el visor no se empaqueta sin la puerta en verde para ese volumen.
 
 ## 7. Dónde interviene una persona hoy
 

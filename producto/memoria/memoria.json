@@ -323,8 +323,8 @@
    "de_donde": "Pablo: «es un método, no un edificio» (12 veces)"
   },
   {
-   "leccion": "Cada pieza se compara con al menos un borde medido en cada foto con cámara que la ve; marcar sus trazos como «construido» no la libra.",
-   "prueba": "test_E1_3_pieza_sin_ningun_borde_comparado_falla piezas_comparadas_con_fotos",
+   "leccion": "Cada pieza la tiene que comparar alguna fuente: un borde medido en al menos una foto con cámara que la ve (las demás, aviso: D13) o, si no la ve ninguna, un alzado que dice de qué fuente sale; marcar sus trazos como «construido» no la libra.",
+   "prueba": "test_E1_3_pieza_sin_ningun_borde_comparado_falla test_una_pieza_que_ninguna_fuente_compara_no_pasa_la_puerta",
    "de_donde": "Spec E1: en el Salut, los 19 trazos que dan forma a sus piezas estaban marcados «construido» y no se comparaban"
   },
   {
@@ -361,6 +361,11 @@
    "leccion": "Una foto que toma su cero o su escala de otra no la comprueba: la independencia se decide por la procedencia escrita en el documento, no por el nombre de la foto.",
    "prueba": "test_E6_3_una_foto_que_toma_el_cero_de_otra_no_la_comprueba fotos_independientes",
    "de_donde": "Spec E6"
+  },
+  {
+   "leccion": "Una revisión con ojos limpios encontró que la puerta podía ponerse en verde sin comparar nada (vistas «en metros» sin fuente), que el camino entregaba con el examen suspendido y que la salida no se entendía: hay que hacer de Pablo con alguien que no haya programado lo que mira.",
+   "prueba": "test_una_pieza_que_ninguna_fuente_compara_no_pasa_la_puerta",
+   "de_donde": "Revisión del 07/12 por la tarde"
   }
  ],
  "componentes": {

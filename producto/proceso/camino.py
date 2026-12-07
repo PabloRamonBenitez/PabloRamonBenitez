@@ -10,7 +10,7 @@ ETAPAS = [
          entra=["encargo.json"], sale=["busqueda.json", "imagenes/"]),
     dict(nombre="clasificar", que="De cada imagen: si es el edificio, qué tipo es, desde qué lado y qué piezas se ven",
          entra=["busqueda.json"], sale=["fuentes.json"]),
-    dict(nombre="leer", que="El algoritmo entrenado propone y el lector confirma las marcas",
+    dict(nombre="leer", que="El lector marca las fotos (el algoritmo entrenado puede proponerle forjados y filas: proceso/algoritmo.py)",
          entra=["fuentes.json", "marcas.json"], sale=["lectura.json"]),
     dict(nombre="medir", que="Escalas de Google, cámaras y medidas con su margen",
          entra=["lectura.json", "google_earth.json"], sale=["tres_vistas.json"]),
@@ -67,7 +67,8 @@ def _quien_escribe(nombre_archivo):
 def _imagenes_de_las_fuentes(carpeta):
     r = os.path.join(carpeta, "fuentes.json")
     if not os.path.exists(r): return []
-    return [im["id"] for im in json.load(open(r, encoding="utf-8")).get("imagenes", []) if im.get("es_el_edificio") == "si"]
+    return [os.path.splitext(os.path.basename(str(im.get("archivo") or im["id"])))[0] for im in json.load(open(r, encoding="utf-8")).get("imagenes", [])
+            if im.get("es_el_edificio") == "si" and im.get("tipo", "foto") in ("foto", "satelite", "plano", "alzado", "dibujo")]      # no los textos ni los vídeos
 
 
 def _faltan_entradas(carpeta, e):
@@ -77,11 +78,18 @@ def _faltan_entradas(carpeta, e):
         if _huella(carpeta, f) is not None: continue
         if f == "marcas.json":
             ids = _imagenes_de_las_fuentes(carpeta)
-            falta.append("el lector tiene que marcar " + (", ".join(ids) if ids else "las imágenes del edificio") + " (marcas.json: píxeles, de qué pieza y qué borde es cada cosa)")
+            lista = ", ".join(ids[:6]) + (f" y {len(ids) - 6} más" if len(ids) > 6 else "")
+            falta.append(f"el lector tiene que marcar {len(ids)} imagen(es) del edificio ({lista})" if ids else "el lector tiene que marcar las imágenes del edificio")
+            falta[-1] += " en marcas.json: de cada una, los píxeles de cada borde, de qué pieza es y qué borde es"
         elif f == "google_earth.json": falta.append("Pablo tiene que dar la medida de Google Earth (google_earth.json)")
-        elif f == "encargo.json": falta.append("Pablo tiene que decir el edificio (encargo.json: nombre y dónde está)")
+        elif f == "encargo.json":
+            if _huella(carpeta, "edificio.json") or _huella(carpeta, "fuentes.json"): continue      # el edificio ya está dicho (formato antiguo): no se le vuelve a pedir
+            falta.append("Pablo tiene que decir el edificio (encargo.json: nombre y dónde está)")
         else: falta.append(f"falta «{f}», que escribe la etapa «{_quien_escribe(f)}»")
     return falta
+
+
+EN_PALABRAS = dict(hecha="hecha", al_dia="al día", falta="falta", error="error", no_aplica="no hace falta", sin_empezar="sin hacer")
 
 
 def _hacer_una(carpeta, nombre, busqueda):
@@ -115,8 +123,12 @@ def _hacer_una(carpeta, nombre, busqueda):
         examen.pasar(carpeta); return "hecha", ""
     if nombre == "entregar":
         from .puerta import en_verde
+        from . import examen
         ok, por_que = en_verde(carpeta)
         if not ok: return "falta", por_que
+        if examen.hay_respuesta(carpeta):                                             # con respuesta conocida, también el examen aprobado
+            r = os.path.join(examen.donde(carpeta), "examen_resultado.json")
+            if not os.path.exists(r) or not json.load(open(r, encoding="utf-8")).get("aprobado"): return "falta", "el examen no aprueba: no se entrega"
         d = os.path.join(carpeta, "entrega"); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
         for f in ("total.stl", "lamina.png"): shutil.copy(os.path.join(carpeta, "volumen", f), os.path.join(d, f))
         return "hecha", ""
@@ -187,8 +199,8 @@ if __name__ == "__main__":
     if not args: sys.exit("uso: python -m proceso.camino [--estado] casos/<edificio> [--busqueda RUTA] [--desde ETAPA] [--hasta ETAPA]")
     opc = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
     if "--estado" in sys.argv:
-        for x in estado(args[0]): print(f"{x['nombre']:<11} {x['estado']:<12} {'; '.join(x.get('falta') or []) or x.get('motivo', '')}")
+        for x in estado(args[0]): print(f"{x['nombre']:<11} {EN_PALABRAS[x['estado']]:<14} {'; '.join(x.get('falta') or []) or x.get('motivo', '')}")
     else:
         R = hacer(args[0], busqueda=opc("--busqueda"), desde=opc("--desde"), hasta=opc("--hasta"))
-        for x in R["etapas"]: print(f"{x['nombre']:<11} {x['estado']:<12} {x.get('motivo', '')}")
+        for x in R["etapas"]: print(f"{x['nombre']:<11} {EN_PALABRAS[x['estado']]:<14} {x.get('motivo', '')}")
         print("ENTREGADO" if R["entregado"] else "SIN ENTREGAR"); sys.exit(0 if R["entregado"] else 1)

@@ -1,6 +1,7 @@
 {
  "huella": "1a95edf6bed3",
  "se_puede_ensenar": false,
+ "en_corto": "no se puede enseñar: 3 pieza(s) sin comparar con todas las fotos que las ven; 1 parte(s) que se ven en las fotos y faltan en el volumen; 1 trozo(s) que flotan; 1 medida(s) pasadas a metros a otra profundidad; 1 trazo(s) cortados por el borde de la foto",
  "por_que": [
   "partes_sin_volumen: las fotos enseñan 2 parte(s) que no están en el volumen: banda_entre_plantas, entrada",
   "cuerpos_sueltos: un trozo de 69737.3 m³ flota: no toca el suelo (está a 0.17 m) ni ninguna otra pieza (centro en planta [82.9, 9.5])",

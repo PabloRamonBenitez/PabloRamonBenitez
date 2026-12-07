@@ -258,8 +258,9 @@ def lo_que_se_ve(doc, S, cache=None):
     return out
 
 
-def piezas_comparadas_con_fotos(doc, S, cache=None):
-    """Cada pieza que se construye se compara con al menos un borde medido en una foto con cámara que la ve (un trazo no «construido»
+def piezas_comparadas_con_fotos(doc, S, cache=None, alzados=None):
+    """Cada pieza que se construye la compara alguna fuente. Si no la ve ninguna foto con cámara, al menos un alzado sacado de una fuente
+    (una vista que dice de dónde sale); si no, falla «ninguna fuente la comprueba». Y se compara con al menos un borde medido en una foto con cámara que la ve (un trazo no «construido»
     que es de la pieza o la construye, o un anillo suyo que la foto mide o cuyo radio sale de otra fuente). Ser «construido» no la libra:
     si ninguna foto la compara, falla con su nombre (E1.3). Cada foto que la ve y no la compara queda como aviso (decisión D13: el lector
     no siempre marca todo lo que se ve; cobertura_de_fotos pide todas)."""
@@ -277,15 +278,23 @@ def piezas_comparadas_con_fotos(doc, S, cache=None):
             medidos += [a for a in anillos if a.get("pieza") == p["id"] and (a.get("radio") is None or a.get("cota") is None or a.get("radio_de") not in (None, "escala"))]
             if medidos: comparan.setdefault(p["id"], []).append(nombre)
     out = []
+    # una pieza que ninguna fuente compara (ni una foto con cámara, ni un alzado que dice de qué fuente sale) no se ha mirado: falla
+    V = doc.get("vistas") or {}
+    con_alzado = {a["pieza"] for a in (alzados or []) if (V.get(a.get("vista")) or {}).get("fuente")}
+    for p in doc.get("piezas", []):
+        if p.get("copia_de") or p.get("hueco") or p["id"] in ven or p["id"] in con_alzado: continue
+        _mira("piezas_comparadas_con_fotos", 1)
+        out.append(_hallazgo("piezas_comparadas_con_fotos", "ninguna fuente la comprueba: ninguna foto con cámara la ve y ningún alzado sacado de una fuente la mide; "
+                             "así no se ha mirado", pieza=p["id"]))
     for pid, vistas in ven.items():
         if not comparan.get(pid):
             out.append(_hallazgo("piezas_comparadas_con_fotos", f"ningún borde de foto comparado: {len(vistas)} foto(s) con cámara la ven ({', '.join(vistas)}) y en ninguna hay un borde suyo medido",
                                  pieza=pid, vista=vistas[0]))
-        else:
-            for v in vistas:
-                if v not in comparan[pid]:
-                    out.append(_hallazgo("piezas_comparadas_con_fotos", f"la foto «{v}» ve la pieza y no hay ningún borde suyo medido en ella (sí en {', '.join(comparan[pid])})",
-                                         pieza=pid, vista=v, gravedad="aviso"))
+            continue
+        for v in vistas:
+            if v not in comparan[pid]:
+                out.append(_hallazgo("piezas_comparadas_con_fotos", f"la foto «{v}» ve la pieza y no hay ningún borde suyo medido en ella (sí en {', '.join(comparan[pid])})",
+                                     pieza=pid, vista=v, gravedad="aviso"))
     return out
 
 
@@ -1003,7 +1012,7 @@ def todas(carpeta, con_legado=False):
         if S is not None:
             _corre(H, "piezas_que_se_cruzan", piezas_que_se_cruzan, S, doc); _mira("piezas_que_se_cruzan", n_piezas)
             _corre(H, "rotulos", rotulos, doc, S)
-            _corre(H, "lo_que_se_ve", lo_que_se_ve, doc, S, cache); _corre(H, "piezas_comparadas_con_fotos", piezas_comparadas_con_fotos, doc, S, cache)
+            _corre(H, "lo_que_se_ve", lo_que_se_ve, doc, S, cache); _corre(H, "piezas_comparadas_con_fotos", piezas_comparadas_con_fotos, doc, S, cache, A)
             _corre(H, "supuestos_que_pesan", supuestos_que_pesan, crudo, S); _corre(H, "comprobaciones_del_documento", comprobaciones_del_documento, doc, S)
             _corre(H, "misma_profundidad", misma_profundidad, doc, S)
             _corre(H, "anillos_de_fotos", anillos_de_fotos, doc, S)

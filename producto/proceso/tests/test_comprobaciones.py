@@ -116,3 +116,17 @@ def test_fuentes_sin_fecha(tmp_path):
     H = cp.fuentes_sin_fecha(str(tmp_path), d); assert len(H) == 1 and H[0]["vista"] == "frontal" and "F1" in H[0]["que"]
     json.dump({"imagenes": [{"id": "F1", "es_el_edificio": "si", "año": 1985}]}, open(tmp_path / "fuentes.json", "w"))
     assert not cp.fuentes_sin_fecha(str(tmp_path), d)
+
+
+def test_una_pieza_que_ninguna_fuente_compara_no_pasa_la_puerta(tmp_path):
+    """Revisión con ojos limpios (07/12): una caja con dos vistas «en metros» que no dicen de qué fuente salen, sin ninguna foto,
+    se podía enseñar sin haber mirado nada (C02, C07). Tiene que fallar «ninguna fuente la comprueba»."""
+    import json, os
+    from proceso import puerta
+    R = lambda x0, y0, x1, y1: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+    d = dict(nombre="caja inventada", vistas={"planta": dict(tipo="planta", en_metros=True), "frontal": dict(tipo="frontal", en_metros=True)},
+             trazos={"p": dict(vista="planta", puntos=R(0, 0, 10, 10)), "f": dict(vista="frontal", puntos=R(0, 0, 10, 10))},
+             piezas=[dict(id="caja", parte="caja", modo="interseccion", recortes=["p", "f"])])
+    c = tmp_path / "caso"; c.mkdir(); json.dump(d, open(c / "tres_vistas.json", "w"))
+    P = puerta.pasar(str(c))
+    assert not P["se_puede_ensenar"] and any("ninguna fuente la comprueba" in x for x in P["por_que"])

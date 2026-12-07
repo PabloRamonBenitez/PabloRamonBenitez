@@ -12,6 +12,39 @@ Uso (desde producto/): python -m proceso.puerta [casos/<edificio> …]   (sin ca
 import hashlib, json, os, sys
 
 
+# Lo que es cada comprobación, en palabras de Pablo (C14, C21): la primera línea de cada edificio no lleva nombres internos
+EN_CORTO = dict(
+    alzados_devueltos="vista(s) donde el volumen no coincide con lo trazado",
+    lo_que_se_ve="borde(s) marcados en una foto que no caen sobre el volumen",
+    piezas_comparadas_con_fotos="pieza(s) que ninguna foto o fuente compara",
+    cobertura_de_fotos="pieza(s) sin comparar con todas las fotos que las ven",
+    comprobaciones_del_documento="medida(s) que no cuadran con otra fuente",
+    fotos_independientes="foto(s) cuyas medidas no comprueba otra foto independiente",
+    supuestos_que_pesan="volumen que cuelga de supuestos",
+    supuestos_sin_declarar="supuesto(s) sin su margen",
+    anillos_de_fotos="anillo(s) que una foto mide distinto del volumen",
+    misma_profundidad="medida(s) pasadas a metros a otra profundidad",
+    partes_sin_volumen="parte(s) que se ven en las fotos y faltan en el volumen",
+    cuerpos_sueltos="trozo(s) que flotan",
+    trazos_en_el_borde="trazo(s) cortados por el borde de la foto",
+    foto_deformada="foto(s) dadas por estiradas sin medirlo",
+    esquema="dato(s) que no dicen de dónde salen",
+    vistas_sin_escala="vista(s) sin escala",
+    plantas_de_las_fotos="fachada(s) con otro número de plantas que el volumen",
+    apoyo="pieza(s) que no apoyan en nada",
+    rotulos="rótulo(s) que se pisan en la lámina")
+
+
+def en_corto(R):
+    """La primera línea para Pablo: si se puede enseñar y, contados, los motivos en palabras."""
+    if R["se_puede_ensenar"]: return "se puede enseñar"
+    from collections import Counter
+    c = Counter(h["comprobacion"] for h in R["comprobaciones"]["hallazgos"] if h["gravedad"] == "falla")
+    partes = (["el examen no aprueba"] if R.get("examen") and not R["examen"].get("aprobado") else [])
+    partes += [f"{n} {EN_CORTO.get(k, k.replace('_', ' '))}" for k, n in c.most_common()]
+    return "no se puede enseñar: " + "; ".join(partes)
+
+
 def huella(carpeta):
     """La huella del volumen: los 12 primeros caracteres del sha1 de su tres_vistas.json."""
     return hashlib.sha1(open(os.path.join(carpeta, "tres_vistas.json"), "rb").read()).hexdigest()[:12]
@@ -44,8 +77,8 @@ def pasar(carpeta, examen=True):
     if R["huella"] is None: por_que.insert(0, "no hay volumen: falta tres_vistas.json")
     if R["examen"] and not R["examen"]["aprobado"]: por_que.insert(0, "examen: " + examen.frases(R["examen"])[0])
     if R.get("parar"): por_que.insert(0, "PARAR ESTA LÍNEA: en tres intentos el número del examen no ha mejorado (CLAUDE.md, regla 5)")
-    R["se_puede_ensenar"] = not por_que; R["por_que"] = por_que
-    json.dump(dict(huella=R["huella"], se_puede_ensenar=R["se_puede_ensenar"], por_que=por_que, examinados=C.get("examinados", {}),
+    R["se_puede_ensenar"] = not por_que; R["por_que"] = por_que; R["en_corto"] = en_corto(R)
+    json.dump(dict(huella=R["huella"], se_puede_ensenar=R["se_puede_ensenar"], en_corto=R["en_corto"], por_que=por_que, examinados=C.get("examinados", {}),
                    informe_del_proceso=len(R["informe_del_proceso"])),
               open(os.path.join(carpeta, "puerta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return R
@@ -59,6 +92,8 @@ if __name__ == "__main__":
         R = pasar(c); todo_bien &= R["se_puede_ensenar"]
         print(f"{R['edificio']}: {'SE PUEDE ENSEÑAR' if R['se_puede_ensenar'] else 'NO SE PUEDE ENSEÑAR'}"
               + (f" ({len(R['por_que'])} motivo(s))" if R["por_que"] else ""))
+        print(f"  En corto: {R['en_corto']}.")
+        if R["por_que"]: print("  El detalle (con los nombres de las piezas y de las fotos):")
         for x in R["por_que"]: print(f"  - {x}")
         if R["examen"]:
             from .examen import frases

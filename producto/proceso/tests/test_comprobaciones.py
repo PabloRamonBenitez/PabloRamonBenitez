@@ -22,3 +22,36 @@ def test_un_volumen_que_devuelve_sus_alzados_pasa_y_uno_que_no_dice_cuanto_falta
 def test_barrido_entre_formas_distintas_avisa():
     d = {"piezas": [{"id": "vela", "modo": "barrido", "seccion": [{"en": 0, "trazo": "a"}, {"en": 5, "trazo": "b"}]}]}
     assert cp.barrido_entre_formas(d) and not cp.barrido_entre_formas({"piezas": [{"id": "x", "modo": "barrido", "seccion": "a"}]})
+
+
+def _dos_cajas(x_arriba):
+    """Una caja de 10 × 6 × 4 en el suelo y otra de 4 × 4 × 3 encima, movida x_arriba en X."""
+    return {"vistas": {"planta": {"tipo": "planta", "en_metros": True}, "frontal": {"tipo": "frontal", "en_metros": True}},
+            "trazos": {"a_planta": {"vista": "planta", "puntos": [[0, 0], [10, 0], [10, 6], [0, 6]]},
+                       "a_frente": {"vista": "frontal", "puntos": [[0, 0], [10, 0], [10, 4], [0, 4]]},
+                       "b_planta": {"vista": "planta", "puntos": [[x_arriba, 1], [x_arriba + 4, 1], [x_arriba + 4, 5], [x_arriba, 5]]},
+                       "b_frente": {"vista": "frontal", "puntos": [[x_arriba, 4], [x_arriba + 4, 4], [x_arriba + 4, 7], [x_arriba, 7]]}},
+            "piezas": [{"id": "abajo", "modo": "interseccion", "recortes": ["a_planta", "a_frente"]}, {"id": "arriba", "modo": "interseccion", "recortes": ["b_planta", "b_frente"]}]}
+
+
+def test_apoyo_y_cuerpos_sueltos():
+    from proceso.tres_vistas import construir
+    d = _dos_cajas(3.0); S = construir(d)
+    assert not cp.apoyo(S, d) and not cp.cuerpos_sueltos(S)
+    d = _dos_cajas(8.0); S = construir(d)                                   # la de arriba sobresale la mitad: en el aire
+    h = cp.apoyo(S, d); assert len(h) == 1 and h[0]["pieza"] == "arriba" and 0.4 < h[0]["numero"] < 0.6
+    d = _dos_cajas(3.0); d["trazos"]["b_frente"]["puntos"] = [[3, 5], [7, 5], [7, 8], [3, 8]]; S = construir(d)    # separada 1 m: flota
+    assert any("flota" in x["que"] for x in cp.cuerpos_sueltos(S))
+
+
+def test_vistas_sin_escala_angulos_y_partes(tmp_path):
+    import json
+    d = {"vistas": {"foto": {"tipo": "frontal", "fuente": "f1"}, "planta": {"tipo": "planta", "fuente": "g", "escala": {"de": [0, 0], "a": [100, 0], "metros": 10}}},
+         "trazos": {"p": {"vista": "planta", "puntos": [[0, 0], [100, 0], [100, 60], [0, 60]]}}, "piezas": [{"id": "x", "tablero": "cuerpo", "modo": "extrusion", "trazo": "p", "desde": 0, "hasta": 3}]}
+    v = cp.vistas_sin_escala(d)
+    assert any(h["vista"] == "foto" and h["gravedad"] == "falla" for h in v) and any(h["vista"] == "planta" and "de dónde" in h["que"] for h in v)
+    assert cp.angulos_por_defecto(str(tmp_path), d)[0]["numero"] == 2
+    json.dump({"partes": ["cuerpo", "torre"], "imagenes": []}, open(tmp_path / "fuentes.json", "w"))
+    assert "torre" in cp.partes_sin_volumen(str(tmp_path), d)[0]["que"]
+    json.dump({"medidas": [{"pieza": "cuerpo", "variable": "zt", "valor": 9, "fuente": None, "metodo": "valor_del_modelo_sin_fuente"}]}, open(tmp_path / "tablero.json", "w"))
+    assert cp.valores_sin_fuente(str(tmp_path))[0]["pieza"] == "cuerpo"

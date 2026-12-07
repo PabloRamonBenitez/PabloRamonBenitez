@@ -2,9 +2,95 @@
  "hallazgos": [
   {
    "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
    "que": "usa formas que ninguna foto ha visto: disco, lente_lado",
    "gravedad": "aviso",
    "pieza": "disco"
+  },
+  {
+   "comprobacion": "partes_sin_volumen",
+   "correcciones": "C04",
+   "que": "las fotos enseñan 2 parte(s) que no están en el volumen: banda_entre_plantas, entrada",
+   "gravedad": "falla",
+   "numero": 2
+  },
+  {
+   "comprobacion": "cuerpos_sueltos",
+   "correcciones": "C63",
+   "que": "un trozo de 69737.3 m³ flota: no toca el suelo (está a 0.17 m) ni ninguna otra pieza (centro en planta [82.9, 9.5])",
+   "gravedad": "falla",
+   "numero": 0.17
+  },
+  {
+   "comprobacion": "angulos_por_defecto",
+   "correcciones": "C26",
+   "que": "4 ángulo(s) exactos (90°, 45° o 60°) en «bloque_planta» sin ninguna medida de ángulo que los apoye",
+   "gravedad": "aviso",
+   "vista": "planta",
+   "numero": 4
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 1 de las 14 fotos que la ven (7 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "bloque_bajo",
+   "numero": 0.07
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 1 de las 13 fotos que la ven (8 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "platillo",
+   "numero": 0.08
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 1 de las 13 fotos que la ven (8 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "torre",
+   "numero": 0.08
+  },
+  {
+   "comprobacion": "huecos_iguales",
+   "correcciones": "C22",
+   "que": "fila de 49 huecos a 7.0 m con anchos de 0.95 a 3.20 m y altos de 0.50 a 2.05 m",
+   "gravedad": "aviso",
+   "vista": "det_frontal",
+   "numero": 0.75
+  },
+  {
+   "comprobacion": "huecos_iguales",
+   "correcciones": "C22",
+   "que": "fila de 68 huecos a 2.0 m con anchos de 0.50 a 3.25 m y altos de 0.55 a 2.05 m",
+   "gravedad": "aviso",
+   "vista": "det_frontal",
+   "numero": 0.75
+  },
+  {
+   "comprobacion": "huecos_iguales",
+   "correcciones": "C22",
+   "que": "fila de 17 huecos a 3.0 m con anchos de 0.70 a 3.15 m y altos de 0.80 a 0.95 m",
+   "gravedad": "aviso",
+   "vista": "det_frontal",
+   "numero": 0.68
+  },
+  {
+   "comprobacion": "huecos_iguales",
+   "correcciones": "C22",
+   "que": "fila de 16 huecos a 3.5 m con anchos de 0.60 a 1.70 m y altos de 0.75 a 0.80 m",
+   "gravedad": "aviso",
+   "vista": "det_frontal",
+   "numero": 0.67
+  },
+  {
+   "comprobacion": "cerradas",
+   "correcciones": "C54",
+   "que": "solo 2 de 52 variables (4 %) están cerradas con dos fuentes independientes",
+   "gravedad": "aviso",
+   "numero": 0.04
   }
  ],
  "alzados": [
@@ -50,7 +136,7 @@
   }
  ],
  "resumen": {
-  "fallan": 0,
-  "avisos": 1
+  "fallan": 5,
+  "avisos": 7
  }
 }

@@ -1,16 +1,33 @@
 """Las COMPROBACIONES que tienen que pasar solas, sin que nadie mire, antes de enseñar un volumen. Sirve para cualquier edificio.
 
-Cada comprobación nace de un error que Pablo tuvo que encontrar a ojo (proceso/correcciones.json dice de cuál). La regla del proyecto
-(CLAUDE.md): un error que señala Pablo no se arregla en el edificio, se convierte en una comprobación que corre en todos los edificios.
+Cada comprobación nace de errores que Pablo tuvo que encontrar a ojo: proceso/correcciones.json los recoge (82, con cuántas veces los
+dijo) y cada comprobación lleva los números de los que sale (C01…C82). La regla del proyecto (CLAUDE.md): un error que señala Pablo no se
+arregla en el edificio; se convierte en una comprobación que corre en todos los edificios.
 
-Las que hay:
-  alzados_devueltos   el volumen, mirado desde cada vista, tiene que dar lo trazado en esa vista (lo que sale de las fotos). Si se sale o
-                      no llega, el fallo está en el paso de las vistas al volumen, no en los datos.
-  barrido_entre_formas  un barrido que pasa de una sección a otra distinta se inventa la superficie de en medio y dobla las rectas.
-  formas_inventadas   trazos «construidos» o «supuestos» que ninguna foto ha visto (la cadena de mando también lo dice).
-  bordes_de_fotos     cada borde marcado en una foto con cámara, contra la arista del volumen en esa cámara (recto con recto).
-  escala_con_objetos  una medida sacada de personas o coches cuando hay medidas de Google Earth que ya la dan.
-Cada una devuelve hallazgos {comprobacion, pieza, vista, que, numero, donde, gravedad: "falla" | "aviso"}.
+El volumen y las vistas
+  alzados_devueltos    C28 C13 C50  el volumen, mirado desde cada vista, da lo trazado en esa vista (lo que sale de las fotos)
+  barrido_entre_formas C18 C34      un barrido de una sección a otra distinta se inventa la superficie de en medio y dobla las rectas
+  formas_inventadas    C02          trazos «construidos» o «supuestos» que ninguna foto ha visto
+  partes_sin_volumen   C04          partes que las fotos enseñan y que no tienen ninguna pieza en el volumen
+  apoyo                C67          una pieza encima de otra con parte de su base en el aire
+  cuerpos_sueltos      C63          trozos que flotan o trocitos sueltos en el archivo 3D
+  escalones_dudosos    C55          saltos de 5 a 30 cm entre superficies que se tocan (un escalón que nadie ha visto)
+  angulos_por_defecto  C26          ángulos de 90° (o 45°, 60°) exactos en planta, que nadie ha medido
+  vistas_sin_escala    C12 C02      una vista sin escala, sin decir de dónde sale su escala o sin decir de qué foto sale
+Las fotos
+  bordes_de_fotos      C18 C49      cada borde marcado en una foto con cámara, contra la arista del volumen en esa cámara
+  bordes_a_ojo         C19          comparaciones hechas con una cámara puesta a ojo, sin situar
+  cobertura_de_fotos   C01 C54      cada pieza se compara con TODAS las fotos que la ven, no con una
+  escala_con_objetos   C12          medidas sacadas de personas o coches habiendo medidas de Google Earth
+Las medidas
+  valores_sin_fuente   C62          números del volumen que nadie ha medido
+  margen_por_defecto   C69          medidas sin margen propio
+  cerradas             C54          cuántas variables están cerradas con dos fuentes independientes
+El proceso
+  peticiones_a_pablo   C03          se le pide a Pablo algo que ya dio (una medida de Google de una pieza que ya la tiene)
+  huecos_iguales       C22          huecos de una misma fila con tamaños distintos sin que una foto lo diga
+  detalle_antes_que_cuerpo  C56     detalles puestos sobre una pieza que todavía no devuelve sus alzados
+Cada una devuelve hallazgos {comprobacion, correcciones, pieza, vista, que, numero, gravedad: "falla" | "aviso"}.
 Uso (desde producto/): python -m proceso.comprobaciones [casos/<edificio> …]   (sin carpetas: todos los casos con tres_vistas.json)"""
 import json, os, sys
 import numpy as np
@@ -23,7 +40,13 @@ def _lee(carpeta, nombre):
     r = os.path.join(carpeta, nombre); return json.load(open(r, encoding="utf-8")) if os.path.exists(r) else None
 
 
-def _hallazgo(comprobacion, que, gravedad="falla", **k): return dict(comprobacion=comprobacion, que=que, gravedad=gravedad, **k)
+CORRECCIONES = dict(alzados_devueltos="C28 C13 C50", barrido_entre_formas="C18 C34", formas_inventadas="C02", partes_sin_volumen="C04", apoyo="C67",
+                    cuerpos_sueltos="C63", escalones_dudosos="C55", angulos_por_defecto="C26", vistas_sin_escala="C12 C02", bordes_de_fotos="C18 C49",
+                    bordes_a_ojo="C19", cobertura_de_fotos="C01 C54", escala_con_objetos="C12", valores_sin_fuente="C62", margen_por_defecto="C69",
+                    cerradas="C54", peticiones_a_pablo="C03", huecos_iguales="C22", detalle_antes_que_cuerpo="C56")
+
+
+def _hallazgo(comprobacion, que, gravedad="falla", **k): return dict(comprobacion=comprobacion, correcciones=CORRECCIONES.get(comprobacion, ""), que=que, gravedad=gravedad, **k)
 
 
 # ---------- el volumen devuelve sus propios alzados ----------
@@ -125,21 +148,211 @@ def escala_con_objetos(carpeta):
                       numero=len(m))] if m else []
 
 
-def todas(carpeta):
-    """Todas las comprobaciones de un caso. Devuelve {"hallazgos": [...], "alzados": [lo medido por pieza y vista], "resumen"}."""
-    doc = _lee(carpeta, "tres_vistas.json"); H, A = [], []
+# ---------- el volumen como sólido ----------
+def partes_sin_volumen(carpeta, doc):
+    """Las partes que las fotos enseñan (fuentes.json, «partes») y que no tienen ninguna pieza en el volumen."""
+    F = _lee(carpeta, "fuentes.json") or {}; partes = list(F.get("partes", []))
+    if not partes or not doc: return []
+    hechas = {p.get("tablero") or p.get("tablero_hueco") for p in doc.get("piezas", [])}
+    faltan = [x for x in partes if x not in hechas]
+    return [_hallazgo("partes_sin_volumen", f"las fotos enseñan {len(faltan)} parte(s) que no están en el volumen: {', '.join(faltan)}", numero=len(faltan))] if faltan else []
+
+
+def apoyo(S, doc, tolerancia=0.9):
+    """Cada pieza que no arranca del suelo tiene que apoyar en lo que hay debajo (al menos un 90 % de su base), salvo un vuelo declarado."""
+    import manifold3d as m3
+    P = S["piezas"]; out = []; vuelo = {p["id"] for p in doc.get("piezas", []) if p.get("vuelo")}
+    for i, m in P.items():
+        z0 = m.bounding_box()[2]
+        if z0 <= 0.1 or i in vuelo: continue
+        base = m.slice(z0 + 0.03); a = base.area(); otros = [P[j] for j in P if j != i]
+        if a <= 0 or not otros: continue
+        debajo = m3.Manifold.batch_boolean(otros, m3.OpType.Add).slice(z0 - 0.03)
+        if debajo.area() <= 0: continue                                  # no hay nada debajo: si todo flota, lo dice cuerpos_sueltos
+        c = (base ^ debajo).area() / a
+        if c < tolerancia: out.append(_hallazgo("apoyo", f"solo el {c * 100:.0f} % de su base (a {z0:.2f} m) apoya en lo de debajo; el resto queda en el aire", pieza=i, numero=round(1 - c, 2)))
+    return out
+
+
+def cuerpos_sueltos(S):
+    """Trozos que no tocan el suelo ni otra pieza (flotan) y trocitos de menos del 0,1 % del volumen."""
+    total = S["total"]; vt = total.volume(); out = []
+    for c in total.decompose():
+        b = c.bounding_box(); v = c.volume(); centro = [round((b[0] + b[3]) / 2, 1), round((b[1] + b[4]) / 2, 1)]
+        if b[2] > 0.05: out.append(_hallazgo("cuerpos_sueltos", f"un trozo de {v:.1f} m³ flota: no toca el suelo (está a {b[2]:.2f} m) ni ninguna otra pieza (centro en planta {centro})", numero=round(b[2], 2)))
+        elif v < 0.001 * vt: out.append(_hallazgo("cuerpos_sueltos", f"trocito suelto de {v:.2f} m³ (menos del 0,1 % del volumen), con el centro en {centro}", numero=round(v, 2)))
+    return out
+
+
+def escalones_dudosos(S, paso=0.1, de=0.05, a=0.30, minimo=1.0):
+    """Saltos de entre 5 y 30 cm entre superficies horizontales que se tocan en planta: un escalón así necesita una foto que lo vea."""
+    import cv2
+    V, F = _malla_de(S["total"]); n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    T = F[n[:, 2] > 0.99]
+    if not len(T): return []
+    lo = V[:, :2].min(0) - paso; k = np.ceil((V[:, :2].max(0) - lo) / paso).astype(int) + 2
+    if k[0] * k[1] > 3e7: return []
+    Z = np.full((k[1], k[0]), np.nan, np.float32); z = V[T].mean(1)[:, 2]
+    for t, zz in sorted(zip(V[T][:, :, :2], z), key=lambda x: x[1]): cv2.fillConvexPoly(Z, np.round((t - lo) / paso).astype(np.int32), float(zz))
+    with np.errstate(invalid="ignore"):
+        dx = np.abs(np.diff(Z, axis=1)); dy = np.abs(np.diff(Z, axis=0))
+        bx = (dx > de) & (dx < a); by = (dy > de) & (dy < a)
+    largo = (bx.sum() + by.sum()) * paso
+    if largo < minimo: return []
+    ys, xs = np.nonzero(bx) if bx.any() else np.nonzero(by); c = [round(float(lo[0] + np.median(xs) * paso), 1), round(float(lo[1] + np.median(ys) * paso), 1)]
+    saltos = np.r_[dx[bx], dy[by]]
+    return [_hallazgo("escalones_dudosos", f"{largo:.0f} m de bordes con saltos de entre {saltos.min() * 100:.0f} y {saltos.max() * 100:.0f} cm entre superficies que se tocan (alrededor de {c})",
+                      numero=round(float(largo), 1), gravedad="aviso")]
+
+
+def angulos_por_defecto(carpeta, doc):
+    """Ángulos de 90°, 45° o 60° exactos (±0,5°) entre tramos de un metro o más en los trazos de planta: un ángulo se mide; si no, es un supuesto."""
+    from .tres_vistas import trazo, _tipo
+    G = _lee(carpeta, "google_earth.json") or {}
+    if any("angulo" in str(m.get("variable", "")) for m in G.get("medidas", [])): return []
+    out = []
+    for nombre, t in (doc.get("trazos") or {}).items():
+        if _tipo(doc, t["vista"]) != "planta" or len(t.get("puntos", [])) < 3: continue
+        U = trazo(doc, nombre)[0]; d = np.diff(U, axis=0); L = np.linalg.norm(d, axis=1); c = 0
+        for a, b, la, lb in zip(d[:-1], d[1:], L[:-1], L[1:]):
+            if la < 1.0 or lb < 1.0: continue
+            ang = np.degrees(np.arccos(np.clip(a @ b / (la * lb), -1, 1)))
+            if any(abs(ang - x) < 0.5 for x in (90.0, 45.0, 60.0, 135.0, 120.0)): c += 1
+        if c: out.append(_hallazgo("angulos_por_defecto", f"{c} ángulo(s) exactos (90°, 45° o 60°) en «{nombre}» sin ninguna medida de ángulo que los apoye", vista=t["vista"], numero=c, gravedad="aviso"))
+    return out
+
+
+def vistas_sin_escala(doc):
+    out = []
+    for nombre, v in (doc.get("vistas") or {}).items():
+        if v.get("detalle_de"): continue
+        if not (v.get("en_metros") or v.get("plano") or v.get("suelo") or v.get("escala")):
+            out.append(_hallazgo("vistas_sin_escala", "la vista no tiene escala: lo que se mida en ella no tiene metros", vista=nombre))
+        elif v.get("escala") and not (v["escala"].get("viene_de") or v["escala"].get("mecanismo")):
+            out.append(_hallazgo("vistas_sin_escala", "la escala no dice de dónde sale (una medida de Google Earth, un plano acotado u otra vista)", vista=nombre, gravedad="aviso"))
+        if not v.get("fuente") and not v.get("en_metros"):
+            out.append(_hallazgo("vistas_sin_escala", "la vista no dice de qué foto o plano sale", vista=nombre, gravedad="aviso"))
+    return out
+
+
+# ---------- las fotos ----------
+def bordes_a_ojo(carpeta):
+    B = _lee(carpeta, "bordes_fotos.json") or {}
+    return [_hallazgo("bordes_a_ojo", "la comparación con esta foto se hace con una cámara puesta a ojo, sin situar: vale para recto contra curvo, no para medir", vista=f, gravedad="aviso")
+            for f, c in B.items() if "OJO" in str(c.get("camara_dicha", "")).upper()]
+
+
+def cobertura_de_fotos(carpeta, doc):
+    """Cada pieza del volumen tiene que compararse con todas las fotos del edificio que la ven (fuentes.json: es_el_edificio «si» y la pieza
+    en «partes»): como vista trazada o con bordes marcados. Dice cuántas de cuántas."""
+    F = _lee(carpeta, "fuentes.json") or {}; B = _lee(carpeta, "bordes_fotos.json") or {}
+    if not doc or not F.get("imagenes"): return []
+    usadas = set()
+    for v in doc.get("vistas", {}).values():
+        for k in ("fuente", "archivo"):
+            if v.get(k): usadas.add(os.path.splitext(str(v[k]))[0])
+    usadas |= {os.path.splitext(str(c.get("archivo", f)))[0] for f, c in B.items()} | set(B)
+    out = []
+    for pieza in sorted({p.get("tablero") for p in doc.get("piezas", []) if p.get("tablero")}):
+        ven = [im["id"] for im in F["imagenes"] if im.get("es_el_edificio") == "si" and pieza in im.get("partes", [])]
+        if not ven: continue
+        hechas = [x for x in ven if x in usadas]
+        if len(hechas) < len(ven):
+            out.append(_hallazgo("cobertura_de_fotos", f"comparada con {len(hechas)} de las {len(ven)} fotos que la ven ({len(hechas) / len(ven) * 100:.0f} %); tiene que ser con todas",
+                                 pieza=pieza, numero=round(len(hechas) / len(ven), 2)))
+    return out
+
+
+# ---------- las medidas ----------
+def valores_sin_fuente(carpeta):
+    T = _lee(carpeta, "tablero.json") or {}; por = {}
+    for m in T.get("medidas", []):
+        if "sin_fuente" in str(m.get("metodo", "")) or (str(m.get("fuente")) in ("None", "") and m.get("metodo") not in ("origen_de_coordenadas", "convenio")):
+            por.setdefault(m.get("pieza"), []).append(m.get("variable"))
+    return [_hallazgo("valores_sin_fuente", f"{len(v)} número(s) sin fuente ni método: {', '.join(sorted(set(v)))}", pieza=p, numero=len(v)) for p, v in sorted(por.items())]
+
+
+def margen_por_defecto(carpeta):
+    T = _lee(carpeta, "tablero.json") or {}
+    sin = [m for m in T.get("medidas", []) if m.get("margen") is None and m.get("min") is None and m.get("max") is None and m.get("metodo") not in ("origen_de_coordenadas", "convenio")]
+    return [_hallazgo("margen_por_defecto", f"{len(sin)} medida(s) sin margen propio: el margen tiene que salir de cómo se leyó", numero=len(sin), gravedad="aviso")] if sin else []
+
+
+def cerradas(carpeta):
+    E = _lee(carpeta, "tablero_estado.json") or {}; V = E.get("variables", [])
+    if not V: return []
+    c = sum(v.get("estado") == "cerrada" for v in V)
+    return [_hallazgo("cerradas", f"solo {c} de {len(V)} variables ({c / len(V) * 100:.0f} %) están cerradas con dos fuentes independientes", numero=round(c / len(V), 2), gravedad="aviso")]
+
+
+# ---------- el proceso ----------
+def peticiones_a_pablo(carpeta, doc):
+    """Pasos que le piden a Pablo una medida de Google Earth de una pieza que ya la tiene (en google_earth.json, o con su planta trazada
+    sobre una captura suya de Google): se leen de ahí, no se le piden."""
+    from .proyecto import que_toca
+    G = _lee(carpeta, "google_earth.json") or {}; con_google = {m.get("pieza") for m in G.get("medidas", [])}
     if doc:
-        h, A = alzados_devueltos(doc); H += h + barrido_entre_formas(doc) + formas_inventadas(doc)
-        try: H += bordes_de_fotos(carpeta, doc)
-        except Exception as e: H.append(_hallazgo("bordes_de_fotos", f"no se han podido revisar: {e}", gravedad="aviso"))
-    H += escala_con_objetos(carpeta)
+        plantas_google = {n for n, v in doc.get("vistas", {}).items() if v.get("tipo", n) == "planta" and str((v.get("escala") or {}).get("mecanismo")) == "google_earth"}
+        for p in doc.get("piezas", []):
+            if any((doc["trazos"].get(t) or {}).get("vista") in plantas_google for t in _trazos_de_pieza(p) + list(p.get("contornos", []))): con_google.add(p.get("tablero"))
+    try: Q = que_toca(carpeta)
+    except Exception: return []
+    return [_hallazgo("peticiones_a_pablo", f"se le pide una medida de Google Earth de «{q['pieza']}», que ya tiene medidas de Google suyas: hay que leerlas, no pedirlas", pieza=q["pieza"])
+            for q in Q if q.get("google_earth") and q.get("pieza") in con_google]
+
+
+def huecos_iguales(doc, tolerancia=0.05):
+    """Los huecos de una misma fila (detalles leídos de una fachada) tienen el mismo ancho y alto salvo que una foto diga otra cosa (±5 %)."""
+    filas = {}
+    for n, t in (doc.get("trazos") or {}).items():
+        if not n.startswith("det_") or len(t.get("puntos", [])) < 4: continue
+        P = np.asarray(t["puntos"], float); filas.setdefault((t["vista"], round(float(P[:, 1].min()) / 0.5) * 0.5), []).append(np.ptp(P, axis=0))
+    out = []
+    for (vista, z), L in filas.items():
+        if len(L) < 3: continue
+        L = np.asarray(L); m = L.mean(0); d = np.abs(L - m).max(0) / np.maximum(m, 1e-6)
+        if (d > tolerancia).any(): out.append(_hallazgo("huecos_iguales", f"fila de {len(L)} huecos a {z:.1f} m con anchos de {L[:, 0].min():.2f} a {L[:, 0].max():.2f} m y altos de {L[:, 1].min():.2f} a {L[:, 1].max():.2f} m",
+                                                        vista=vista, numero=round(float(d.max()), 2), gravedad="aviso"))
+    return out
+
+
+def detalle_antes_que_cuerpo(doc, fallan):
+    """Detalles (huecos leídos de una fachada) sobre vistas en las que alguna pieza todavía no devuelve su alzado."""
+    malas = {(h.get("vista")) for h in fallan if h["comprobacion"] == "alzados_devueltos"}
+    return [_hallazgo("detalle_antes_que_cuerpo", f"hay detalles puestos en la vista «{v}» y el cuerpo de esa vista todavía no devuelve su alzado: primero el cuerpo", vista=v, gravedad="aviso")
+            for v in (doc.get("detalles") or {}) if v in malas]
+
+
+def todas(carpeta):
+    """Todas las comprobaciones de un caso. Devuelve {"hallazgos": [...], "alzados": [lo medido por pieza y vista], "resumen"}.
+    Una comprobación que se rompe no tapa a las demás: sale como aviso con el error."""
+    doc = _lee(carpeta, "tres_vistas.json"); H, A = [], []
+    def corre(nombre, f, *a):
+        try: return f(*a)
+        except Exception as e: return [_hallazgo(nombre, f"la comprobación no ha podido correr: {e}", gravedad="aviso")]
+    if doc:
+        try: h, A = alzados_devueltos(doc)
+        except Exception as e: h = [_hallazgo("alzados_devueltos", f"la comprobación no ha podido correr: {e}", gravedad="aviso")]
+        H += h
+        S = None
+        try:
+            from .tres_vistas import construir
+            S = construir(doc)
+        except Exception as e: H.append(_hallazgo("cuerpos_sueltos", f"el volumen no se puede construir: {e}"))
+        H += corre("barrido_entre_formas", barrido_entre_formas, doc) + corre("formas_inventadas", formas_inventadas, doc) + corre("partes_sin_volumen", partes_sin_volumen, carpeta, doc)
+        if S is not None: H += corre("apoyo", apoyo, S, doc) + corre("cuerpos_sueltos", cuerpos_sueltos, S) + corre("escalones_dudosos", escalones_dudosos, S)
+        H += corre("angulos_por_defecto", angulos_por_defecto, carpeta, doc) + corre("vistas_sin_escala", vistas_sin_escala, doc)
+        H += corre("bordes_de_fotos", bordes_de_fotos, carpeta, doc) + corre("cobertura_de_fotos", cobertura_de_fotos, carpeta, doc)
+        H += corre("huecos_iguales", huecos_iguales, doc) + corre("detalle_antes_que_cuerpo", detalle_antes_que_cuerpo, doc, h)
+    H += corre("bordes_a_ojo", bordes_a_ojo, carpeta) + corre("escala_con_objetos", escala_con_objetos, carpeta) + corre("valores_sin_fuente", valores_sin_fuente, carpeta)
+    H += corre("margen_por_defecto", margen_por_defecto, carpeta) + corre("cerradas", cerradas, carpeta) + corre("peticiones_a_pablo", peticiones_a_pablo, carpeta, doc)
     return dict(hallazgos=H, alzados=A, resumen=dict(fallan=sum(h["gravedad"] == "falla" for h in H), avisos=sum(h["gravedad"] == "aviso" for h in H)))
 
 
 def frases(nombre, R):
     out = [f"{nombre}: {R['resumen']['fallan']} fallan, {R['resumen']['avisos']} avisos."]
     for h in R["hallazgos"]:
-        out.append(f"  [{h['gravedad']}] {h['comprobacion']}" + (f" · {h['pieza']}" if h.get("pieza") else "") + (f" · {h['vista']}" if h.get("vista") else "") + f": {h['que']}")
+        out.append(f"  [{h['gravedad']}] {h['comprobacion']} ({h.get('correcciones', '')})" + (f" · {h['pieza']}" if h.get("pieza") else "") + (f" · {h['vista']}" if h.get("vista") else "") + f": {h['que']}")
     return out
 
 

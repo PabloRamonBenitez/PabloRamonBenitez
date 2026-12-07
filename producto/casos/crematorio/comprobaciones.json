@@ -2,6 +2,7 @@
  "hallazgos": [
   {
    "comprobacion": "alzados_devueltos",
+   "correcciones": "C28 C13 C50",
    "que": "no llega a lo trazado por 2.25 m (en [-10.5, 12.3]); solape 90 %",
    "gravedad": "falla",
    "pieza": "cuerpo",
@@ -13,6 +14,7 @@
   },
   {
    "comprobacion": "alzados_devueltos",
+   "correcciones": "C28 C13 C50",
    "que": "no llega a lo trazado por 0.58 m (en [18.75, 10.8]); solape 95 %",
    "gravedad": "falla",
    "pieza": "vela",
@@ -24,6 +26,7 @@
   },
   {
    "comprobacion": "alzados_devueltos",
+   "correcciones": "C28 C13 C50",
    "que": "no llega a lo trazado por 0.93 m (en [-12.41, 7.26]); solape 95 %",
    "gravedad": "falla",
    "pieza": "vela",
@@ -35,39 +38,138 @@
   },
   {
    "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
    "que": "usa formas que ninguna foto ha visto: perfil_cuerpo",
    "gravedad": "aviso",
    "pieza": "cuerpo"
   },
   {
    "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
    "que": "usa formas que ninguna foto ha visto: arco_forma, caja_arco, planta_arco",
    "gravedad": "aviso",
    "pieza": "arco"
   },
   {
    "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
    "que": "usa formas que ninguna foto ha visto: arco_forma",
    "gravedad": "aviso",
    "pieza": "vela"
   },
   {
+   "comprobacion": "partes_sin_volumen",
+   "correcciones": "C04",
+   "que": "las fotos enseñan 2 parte(s) que no están en el volumen: centro, plaza",
+   "gravedad": "falla",
+   "numero": 2
+  },
+  {
+   "comprobacion": "escalones_dudosos",
+   "correcciones": "C55",
+   "que": "302 m de bordes con saltos de entre 5 y 16 cm entre superficies que se tocan (alrededor de [13.7, 19.3])",
+   "gravedad": "aviso",
+   "numero": 301.8
+  },
+  {
+   "comprobacion": "angulos_por_defecto",
+   "correcciones": "C26",
+   "que": "2 ángulo(s) exactos (90°, 45° o 60°) en «planta_cuerpo» sin ninguna medida de ángulo que los apoye",
+   "gravedad": "aviso",
+   "vista": "planta",
+   "numero": 2
+  },
+  {
+   "comprobacion": "angulos_por_defecto",
+   "correcciones": "C26",
+   "que": "2 ángulo(s) exactos (90°, 45° o 60°) en «planta_arco» sin ninguna medida de ángulo que los apoye",
+   "gravedad": "aviso",
+   "vista": "planta",
+   "numero": 2
+  },
+  {
    "comprobacion": "bordes_de_fotos",
+   "correcciones": "C18 C49",
    "que": "borde «rojo» de dron_v02_1: el volumen solo tiene esa arista en el 53 % del largo del borde de la foto (en el resto, el volumen no llega o va por otro sitio)",
    "gravedad": "falla",
    "vista": "dron_v02_1"
   },
   {
    "comprobacion": "bordes_de_fotos",
+   "correcciones": "C18 C49",
    "que": "borde «azul» de dron_v02_1: el volumen no tiene ninguna arista a menos de 18 px de este borde en buena parte de su largo (10 % cubierto)",
    "gravedad": "falla",
    "vista": "dron_v02_1"
   },
   {
-   "comprobacion": "escala_con_objetos",
-   "que": "1 medidas sacadas de objetos (personas, coches) habiendo medidas de Google Earth: la escala tiene que salir de Google",
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 0 de las 18 fotos que la ven (0 %); tiene que ser con todas",
    "gravedad": "falla",
-   "numero": 1
+   "pieza": "plataforma",
+   "numero": 0.0
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 2 de las 30 fotos que la ven (7 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "sala_norte",
+   "numero": 0.07
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 2 de las 30 fotos que la ven (7 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "sala_sur",
+   "numero": 0.07
+  },
+  {
+   "comprobacion": "bordes_a_ojo",
+   "correcciones": "C19",
+   "que": "la comparación con esta foto se hace con una cámara puesta a ojo, sin situar: vale para recto contra curvo, no para medir",
+   "gravedad": "aviso",
+   "vista": "dron_v02_1"
+  },
+  {
+   "comprobacion": "valores_sin_fuente",
+   "correcciones": "C62",
+   "que": "4 número(s) sin fuente ni método: xc, yc, z, zt",
+   "gravedad": "falla",
+   "pieza": "plataforma",
+   "numero": 4
+  },
+  {
+   "comprobacion": "valores_sin_fuente",
+   "correcciones": "C62",
+   "que": "2 número(s) sin fuente ni método: z, zt",
+   "gravedad": "falla",
+   "pieza": "plaza",
+   "numero": 2
+  },
+  {
+   "comprobacion": "valores_sin_fuente",
+   "correcciones": "C62",
+   "que": "7 número(s) sin fuente ni método: H, largo, semiancho, xc, yc, z, zt",
+   "gravedad": "falla",
+   "pieza": "sala_norte",
+   "numero": 7
+  },
+  {
+   "comprobacion": "valores_sin_fuente",
+   "correcciones": "C62",
+   "que": "5 número(s) sin fuente ni método: largo, xc, yc, z, zt",
+   "gravedad": "falla",
+   "pieza": "sala_sur",
+   "numero": 5
+  },
+  {
+   "comprobacion": "cerradas",
+   "correcciones": "C54",
+   "que": "solo 7 de 44 variables (16 %) están cerradas con dos fuentes independientes",
+   "gravedad": "aviso",
+   "numero": 0.16
   }
  ],
  "alzados": [
@@ -133,7 +235,7 @@
   }
  ],
  "resumen": {
-  "fallan": 6,
-  "avisos": 3
+  "fallan": 13,
+  "avisos": 8
  }
 }

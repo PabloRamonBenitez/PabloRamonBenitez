@@ -14,7 +14,11 @@ altura en la foto, b/a = (Y_HORIZONTE − y) / FOCAL, y de ahí salen la línea 
 escala de F70, sale 3 261 frente a 3 247). Con la visera (24,35 m) sale la distancia de la cámara. Cada borde se mide donde el cuerpo toca
 el cielo (sus dos extremos, que están casi en el plano de su eje) o donde corta el eje, y se pasa a metros con la distancia de su plano.
 
-Uso (desde producto/): python casos/salut/trazar_tres_vistas.py"""
+Escribe el formato 2 (proceso/esquema.py): cada escala dice de dónde sale («google:visera», la medida de google_earth.json; «satelite:…»,
+la escala propia del satélite), F14 dice de dónde toma su cero y con qué se sitúa su cámara, y el fondo de las alas es un supuesto
+declarado con su rango.
+
+Uso (desde producto/): python casos/salut/trazar_tres_vistas.py [--salida RUTA]   (sin --salida, casos/salut/tres_vistas.json)"""
 import json, math, os, sys
 import numpy as np
 
@@ -28,7 +32,8 @@ circulo = lambda c, r, n=96: [(c[0] + r * math.cos(a), c[1] + r * math.sin(a)) f
 # =====================================================================================================================
 # 1. Las dos medidas que dan la escala
 # =====================================================================================================================
-VISERA = 24.35                       # diámetro de la visera, Google Earth (Pablo)
+GOOGLE = {m["id"]: m for m in json.load(open(os.path.join(AQUI, "google_earth.json"), encoding="utf-8"))["medidas"]}
+VISERA = GOOGLE["visera"]["valor"]   # diámetro de la visera, Google Earth (Pablo): 24,35 m
 R_VIS = VISERA / 2
 M_PX = 0.19015645267558934           # metros por píxel del satélite (salut_z19.json)
 
@@ -129,7 +134,7 @@ N_ALETAS, FASE_ALETAS, GRUESO_ALETA = 20, 5.6, 0.4
 # 6. El sitio: el pie del eje en el satélite y los ejes del edificio
 # =====================================================================================================================
 PIE = np.asarray(SAT_TAMBOR_C) - CORRE * Z_TAMBOR         # la cubierta del tambor está a Z_TAMBOR: su pie, corrido hacia atrás
-escala_sat = dict(de=[100, 1700], a=[1100, 1700], metros=round(1000 * M_PX, 3), viene_de="escala del satélite: 0,19016 m por píxel (salut_z19.json)", mecanismo="satelite")
+escala_sat = dict(de="satelite:salut_z19", puntos=[[100, 1700], [1100, 1700]], metros=round(1000 * M_PX, 3), nota="escala del satélite: 0,19016 m por píxel (salut_z19.json)", mecanismo="satelite")
 planta = dict(tipo="planta", fuente="satélite salut_z19 (0,19016 m/px)", archivo="../../sat/salut_z19.png", tamano=[1792, 1792], escala=escala_sat,
               eje=dict(de=r1([PIE])[0], a=r1([PIE + 100 * DER])[0], nota=f"X: la derecha de F70, rumbo {math.degrees(A70) + 90:.1f}° (F70 mira a {math.degrees(A70):.1f}°)"),
               ancla=dict(punto=r1([PIE])[0], vale=[0, 0], nota=f"el pie del eje: el centro de la cubierta del tambor de arriba ({SAT_TAMBOR_C[0]}, {SAT_TAMBOR_C[1]}) corrido hacia "
@@ -137,8 +142,8 @@ planta = dict(tipo="planta", fuente="satélite salut_z19 (0,19016 m/px)", archiv
 # F70 en el plano del eje: escala, eje y ancla; con "distancia" y "ojo" el volumen se dibuja encima en perspectiva
 Y_SUELO_EJE = Y_HORIZONTE + Z_OJO * FOCAL / D_EJE
 frontal = dict(tipo="frontal", fuente="F70 (postal en color, de frente y de lejos)", **F70,
-               escala=dict(de=[VIS_X[0], 170], a=[VIS_X[1], 170], metros=round((VIS_X[1] - VIS_X[0]) * s_eje, 3),
-                           viene_de=f"los 24,35 m de la visera (Google Earth), de punta a punta, llevados al plano del eje: la visera está {-Y_VIS:.2f} m más cerca de la "
+               escala=dict(de="google:visera", puntos=[[VIS_X[0], 170], [VIS_X[1], 170]], metros=round((VIS_X[1] - VIS_X[0]) * s_eje, 3),
+                           nota=f"los 24,35 m de la visera (Google Earth), de punta a punta, llevados al plano del eje: la visera está {-Y_VIS:.2f} m más cerca de la "
                                     f"cámara que el eje y la cámara a {D_EJE:.1f} m del eje", mecanismo="google_earth"),
                eje=dict(de=[X_EJE, round(Y_SUELO_EJE, 2)], a=[X_EJE + 100, round(Y_SUELO_EJE, 2)]),
                ancla=dict(punto=[X_EJE, round(Y_SUELO_EJE, 2)], vale=[0, 0], nota="el eje de la torre al nivel del suelo"),
@@ -169,8 +174,8 @@ planta_f02 = dict(tipo="planta", fuente="satélite salut_z19 (0,19016 m/px)", ar
                   ancla=dict(punto=r1([PIE])[0], vale=[0, 0], nota="el pie del eje, como en la planta"))
 frontal_f02 = dict(tipo="frontal", fuente="F02 (blanco y negro), hecha casi desde el mismo sitio que la del alzado: solo comprueba, no da forma a ninguna pieza",
                    archivo="F02.webp", tamano=[1794, 1170], marco="planta_f02", mismo_sitio_que="frontal",
-                   escala=dict(de=[F02_EJE - 200, 600], a=[F02_EJE + 200, 600], metros=round(400 * f02_s, 3),
-                               viene_de=f"su visera de punta a punta (x = {F02_VIS[0]:.0f} a {F02_VIS[1]:.0f}), 24,35 m de Google Earth, con su focal y su horizonte sacados de sus anillos",
+                   escala=dict(de="google:visera", puntos=[[F02_EJE - 200, 600], [F02_EJE + 200, 600]], metros=round(400 * f02_s, 3),
+                               nota=f"su visera de punta a punta (x = {F02_VIS[0]:.0f} a {F02_VIS[1]:.0f}), 24,35 m de Google Earth, con su focal y su horizonte sacados de sus anillos",
                                mecanismo="google_earth"),
                    eje=dict(de=[F02_EJE, round(F02_Y_SUELO, 2)], a=[F02_EJE + 100, round(F02_Y_SUELO, 2)]), ancla=dict(punto=[F02_EJE, round(F02_Y_SUELO, 2)], vale=[0, 0]),
                    distancia=round(F02_D, 2), ojo=[round(X_CAM02, 3), round(F02_ZO, 3)])
@@ -354,9 +359,11 @@ F14_ANILLOS = [
          marcas=dict(izq=[457.0, 556.0], der=[727.0, 554.0], cerca=[592.0, 547.6])),
 ]
 V["foto_f14"] = dict(tipo="foto", fuente="F14 (foto en blanco y negro desde la plaza)", archivo="F14.webp", tamano=[880, 862],
-                     escala=dict(de=[369.5, 143.0], a=[715.5, 137.0], metros=VISERA, viene_de="la visera de punta a punta, 24,35 m de Google Earth: en esta foto la "
+                     escala=dict(de="google:visera", puntos=[[369.5, 143.0], [715.5, 137.0]], metros=VISERA, nota="la visera de punta a punta, 24,35 m de Google Earth: en esta foto la "
                                  "escala la lleva su cámara, ajustada a los anillos con ese radio", mecanismo="google_earth"),
+                     cero=dict(de="vista:frontal", nota="la cota del canto de abajo del tambor de abajo, que da el volumen sacado de F70"),
                      camara=dict(anillos=F14_ANILLOS, eje=[0.0, 0.0], z0=0.0, error_px=1.5, rumbo_aprox=270.0,
+                                 situada_con=["google:visera", "vista:planta", "vista:frontal"],
                                  escala_de="la visera: 24,35 m de Google Earth (su centro corrido, del satélite); el cero, la cota del canto de abajo del tambor de abajo en el volumen",
                                  rumbo_de="del corrimiento de la visera respecto de los anillos del eje; de los dos lados posibles, el de la plaza (la foto ve el frente)"))
 F14_BORDES = {
@@ -372,11 +379,15 @@ F14_BORDES = {
 for nombre, (pieza, nota, texto) in F14_BORDES.items(): T[nombre] = dict(vista="foto_f14", pieza=pieza, puntos=puntos_f02(texto), nota=nota)
 
 doc = dict(
+  formato=2,
   nombre="Hotel Salut (Kiev) · sacado de sus fuentes",
   nota=("Torre de cuerpos redondos sobre un fuste, con la visera descentrada, sobre un cuerpo bajo de dos alas, y el bloque largo que sale hacia el noreste. "
         "Escala: la visera (24,35 m, Google Earth) y el satélite (0,19016 m/px). La foto de alzado (F70) no está inclinada; de la curvatura de sus anillos salen la "
         "línea del horizonte y la focal, y con la visera, la distancia de la cámara y la escala de cada plano. F02 lee los mismos bordes en otra foto, para comprobar."),
   vistas=V, trazos=T,
+  supuestos=dict(fondo_alas=dict(valor=FONDO_ALAS, rango=[FONDO_ALAS - 3.0, FONDO_ALAS + 3.0],
+                                 por_que="en el satélite las tapa la torre, que se ve inclinada encima, y F01 no da una cámara con la que abatirlo con menos de ±3 m "
+                                         "(notas de trabajo); vale para las dos alas y la caja alta")),
   piezas=[
     dict(id="fuste", nombre="Fuste", parte="columna", modo="interseccion", recortes=["fuste_planta", "fuste_frente"]),
     dict(id="tambor_bajo", nombre="Tambor de abajo", parte="cuello", modo="interseccion", recortes=["tinf_planta", "tinf_frente"],
@@ -388,9 +399,9 @@ doc = dict(
     dict(id="visera", nombre="Visera", parte="visera", modo="interseccion", recortes=["visera_planta", "visera_frente"],
          vuelo="F70, F02, F71 y F18: la visera vuela sobre la banda de vidrio todo alrededor (F70: visera de x = 86 a 682; banda de x = 216 a 628)"),
     dict(id="tambor_alto", nombre="Tambor de arriba", parte="remate", modo="interseccion", recortes=["tambor_planta", "tambor_frente"]),
-    dict(id="ala_izq", nombre="Ala izquierda (restaurante)", parte="base", modo="extrusion", trazo="ala_izq_frente", desde=Y_FRENTE, hasta=Y_FRENTE + FONDO_ALAS, fondo_supuesto=True),
-    dict(id="caja_izq", nombre="Caja alta del ala izquierda", parte="base", modo="extrusion", trazo="caja_izq_frente", desde=Y_FRENTE + 3.0, hasta=Y_FRENTE + 3.0 + FONDO_ALAS, fondo_supuesto=True),
-    dict(id="ala_der", nombre="Ala derecha (hotel)", parte="base", modo="extrusion", trazo="ala_der_frente", desde=Y_FRENTE, hasta=Y_FRENTE + FONDO_ALAS, fondo_supuesto=True),
+    dict(id="ala_izq", nombre="Ala izquierda (restaurante)", parte="base", modo="extrusion", trazo="ala_izq_frente", desde=Y_FRENTE, hasta=dict(supuesto="fondo_alas", mas=Y_FRENTE)),
+    dict(id="caja_izq", nombre="Caja alta del ala izquierda", parte="base", modo="extrusion", trazo="caja_izq_frente", desde=Y_FRENTE + 3.0, hasta=dict(supuesto="fondo_alas", mas=Y_FRENTE + 3.0)),
+    dict(id="ala_der", nombre="Ala derecha (hotel)", parte="base", modo="extrusion", trazo="ala_der_frente", desde=Y_FRENTE, hasta=dict(supuesto="fondo_alas", mas=Y_FRENTE)),
     dict(id="bloque", nombre="Bloque largo", parte="base", modo="interseccion", recortes=["bloque_planta", "bloque_frente"]),
   ],
   lineas=["visera_vista", "tambor_vista", "bloque_cubierta_vista"],
@@ -449,7 +460,8 @@ doc = dict(
     "borrosa (2-3 px): no da una cámara con la que abatir el fondo de las alas con menos de ±3 m. El fondo de las alas y de la caja alta sigue SUPUESTO.",
   ],
 )
-json.dump(doc, open(os.path.join(AQUI, "tres_vistas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+SALIDA = sys.argv[sys.argv.index("--salida") + 1] if "--salida" in sys.argv else os.path.join(AQUI, "tres_vistas.json")
+json.dump(doc, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 print(f"F70 mira a {math.degrees(A70):.1f}° · cámara a {D_EJE:.2f} m del eje (visera a {D_VIS:.2f}), {X_CAMARA:.2f} m a la derecha, ojos a {Z_OJO:.2f} m · escala en el eje {s_eje:.5f} m/px")
 print(f"visera: centro X {X_VIS:.2f}, Y {Y_VIS:.2f} (|e| satélite {R_e:.2f} m) · vidrio: centro X {X_VIDRIO:.2f}, Y {Y_VIDRIO:.2f}")

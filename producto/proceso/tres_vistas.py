@@ -84,7 +84,18 @@ def _marco(v, tipo):
     n = np.array([d[1], -d[0]])                                             # un cuarto de vuelta a la izquierda en pantalla: «arriba» si d va a la derecha
     if tipo != "planta" and n[1] > 0: n = -n                                # en un alzado el segundo eje es siempre hacia arriba, se mire desde el lado que se mire
     a = v.get("ancla") or {"punto": j["de"], "vale": [0, 0]}
-    return e["metros"] / largo, d, n, np.array(a["punto"], float), np.array(a["vale"], float)
+    s = e["metros"] / largo
+    f = _fondo_numerico(e)
+    if f and v.get("distancia"): s *= float(v["distancia"]) / (float(v["distancia"]) + f)     # la escala medida más cerca o más lejos que el plano de los trazos (E4)
+    return s, d, n, np.array(a["punto"], float), np.array(a["vale"], float)
+
+
+def _fondo_numerico(x):
+    """El fondo de un trazo o de una escala en metros: el número que dice, el que el método calculó para «frente» o «silueta»
+    («fondo_m»), o 0 si no dice nada."""
+    if x.get("fondo_m") is not None: return float(x["fondo_m"])
+    f = x.get("fondo")
+    return float(f) if isinstance(f, (int, float)) else 0.0
 
 
 def abatimiento(v):
@@ -139,6 +150,61 @@ def a_su_fondo(v, U, fondo):
     if len(f) == 1: f = np.full(len(U), f[0])
     elif len(f) != len(U): raise ValueError(f"«fondo» tiene que ser un número o uno por punto ({len(U)})")
     return o + (U - o) * ((D + f) / D)[:, None]
+
+
+FONDOS = ("frente", "silueta")
+
+
+def _planta_de_pieza(doc, pid):
+    """El contorno en planta de una pieza (metros, en los ejes de la planta) y el nombre de su vista, o (None, None)."""
+    for p in doc.get("piezas", []):
+        if p.get("id") != pid: continue
+        for n in list(p.get("recortes", [])) + list(p.get("guias", [])) + [p.get("trazo")]:
+            t = doc.get("trazos", {}).get(n) if n else None
+            if t and _tipo(doc, t["vista"]) == "planta" and not isinstance(t.get("fondo"), str):
+                return trazo(doc, n)[0], t["vista"]
+    return None, None
+
+
+def fondo_desde_la_planta(doc, vista, pid, como, ancho=None):
+    """A qué fondo (metros más lejos que el plano de los trazos de la foto; negativo, más cerca) está lo que marca un trazo de la pieza
+    `pid` en una foto hecha desde cerca: «frente», lo más cercano de su planta; «silueta», donde el contorno toca la silueta vista desde
+    la cámara (los dos puntos de tangencia; su media). Para una escala medida de silueta a silueta (`ancho`: sus metros), el fondo al que
+    los dos rayos de la silueta están a esos metros. Sale de la planta, no se pone a mano (E4)."""
+    v = doc["vistas"][vista]; tipo = _tipo(doc, vista)
+    if not v.get("distancia"): raise ValueError(f"un trazo de «{vista}» dice «{como}», pero la vista no dice desde dónde está hecha la foto (\"distancia\")")
+    Q, vp = _planta_de_pieza(doc, pid)
+    if Q is None: raise ValueError(f"«{como}»: la pieza «{pid}» no tiene un contorno en planta del que sacar su fondo")
+    X = np.c_[Q, np.zeros(len(Q))]; T = paso_de_marco(doc, marco_de_vista(doc, vp), marco_de_vista(doc, vista))
+    Y = (T[:, :3] @ X.T).T + T[:, 3]
+    k = MIRA[tipo]; i = EJES[tipo][0]; sg = _sentido(v) if tipo == "frontal" else -_sentido(v)
+    prof = sg * Y[:, k]                                                    # metros más lejos que el plano de los trazos
+    if como == "frente": return float(prof.min())
+    D = float(v["distancia"]); o = float((v.get("ojo") or [0, 0])[0])
+    ang = (Y[:, i] - o) / (D + prof)                                       # dirección desde la cámara, en planta
+    if ancho: return float(ancho) / float(ang.max() - ang.min()) - D        # una escala: donde los dos rayos de la silueta están a `ancho` metros
+    return float((prof[int(np.argmin(ang))] + prof[int(np.argmax(ang))]) / 2.0)
+
+
+def resolver_fondos(doc):
+    """Pone en «fondo_m» el fondo en metros de cada trazo y de cada escala que dice «frente» o «silueta». Una escala con «silueta» es la de
+    la pieza que dice («pieza»), o la de la única pieza redonda o la única pieza que construye esa vista."""
+    T = doc.get("trazos", {})
+    for n, t in T.items():
+        if isinstance(t.get("fondo"), str) and t.get("fondo_m") is None:
+            if t["fondo"] not in FONDOS: raise ValueError(f"«{n}»: «fondo» es un número o «frente»/«silueta», no «{t['fondo']}»")
+            pid = t.get("pieza") or next((p["id"] for p in doc.get("piezas", []) if n in list(p.get("recortes", [])) + list(p.get("guias", [])) + [p.get("trazo")]), None)
+            t["fondo_m"] = fondo_desde_la_planta(doc, t["vista"], pid, t["fondo"])
+    for nombre, v in doc.get("vistas", {}).items():
+        e = v.get("escala") or {}
+        if isinstance(e.get("fondo"), str) and e.get("fondo_m") is None:
+            pid = e.get("pieza")
+            if not pid:
+                usan = [p["id"] for p in doc.get("piezas", []) if any((T.get(x) or {}).get("vista") == nombre for x in list(p.get("recortes", [])) + list(p.get("guias", [])) + [p.get("trazo")] if x)]
+                if len(usan) != 1: raise ValueError(f"la escala de «{nombre}» dice «{e['fondo']}» y no dice de qué pieza es (\"pieza\")")
+                pid = usan[0]
+            e["fondo_m"] = fondo_desde_la_planta(doc, nombre, pid, e["fondo"], ancho=e.get("metros") if e["fondo"] == "silueta" else None)
+    return doc
 
 
 # ---------- fotos hechas desde cualquier sitio (inclinadas, desde arriba): vistas «foto» con su cámara ----------
@@ -220,10 +286,12 @@ def trazo(doc, nombre):
     if nombre not in doc.get("trazos", {}): raise ValueError(f"no existe el trazo «{nombre}»")
     t = doc["trazos"][nombre]; v = doc["vistas"][t["vista"]]; tipo = _tipo(doc, t["vista"])
     if tipo == "foto": return _de_foto(doc, nombre, t, v)
+    if (isinstance(t.get("fondo"), str) and t.get("fondo_m") is None) or (isinstance((v.get("escala") or {}).get("fondo"), str) and (v.get("escala") or {}).get("fondo_m") is None):
+        resolver_fondos(doc)
     U = a_metros(v, t["puntos"], tipo)
     if t.get("fondo") is not None:
         if not v.get("distancia"): raise ValueError(f"«{nombre}» dice a qué fondo está, pero su vista no dice desde dónde está hecha la foto (\"distancia\", \"ojo\")")
-        U = a_su_fondo(v, U, t["fondo"])
+        U = a_su_fondo(v, U, t["fondo_m"] if t.get("fondo_m") is not None else t["fondo"])
     if t.get("simetrico"):
         if tipo == "lateral": raise ValueError(f"«{nombre}»: un trazo simétrico tiene que estar en la planta o en el frontal")
         U = np.vstack([U, (U * [-1, 1])[::-1]])
@@ -417,6 +485,7 @@ def construir(doc):
     """Los sólidos de todas las piezas, cada una en su sitio del lugar, y su unión sin los huecos.
     Una pieza {"copia_de": id, "marco": planta, "espejo": true} es otra igual dibujada con otro frente (dos salas iguales).
     Devuelve {"piezas": {id: sólido}, "huecos": {id: sólido}, "total": sólido}."""
+    resolver_fondos(doc)
     import manifold3d as m3
     L = lugar(doc); locales, P, Hu, modos = {}, {}, {}, {}
     for p in doc["piezas"]:

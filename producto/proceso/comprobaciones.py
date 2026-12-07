@@ -60,7 +60,7 @@ CORRECCIONES = dict(alzados_devueltos="C28 C13 C50", barrido_entre_formas="C18 C
                     cerradas="C54", peticiones_a_pablo="C03", huecos_iguales="C22", detalle_antes_que_cuerpo="C56", piezas_que_se_cruzan="C09",
                     textos_para_pablo="C14 C21", fuente_elegida="C39", rotulos="C61", archivo_3d="C63",
                     lo_que_se_ve="C28 C13 X1", fotos_independientes="C54 X2", trazos_en_el_borde="C02 X3", supuestos_que_pesan="C02 C62 X4",
-                    anillos_de_fotos="C54 X2", piezas_comparadas_con_fotos="C01 C28", comprobaciones_del_documento="C54 X2", alturas_libres="C10", archivo_entregado="C80", fuentes_sin_fecha="C57")
+                    anillos_de_fotos="C54 X2", piezas_comparadas_con_fotos="C01 C28", comprobaciones_del_documento="C54 X2", misma_profundidad="C13 C28 X5", alturas_libres="C10", archivo_entregado="C80", fuentes_sin_fecha="C57")
 # X1…X4: errores que no encontró Pablo sino el examen (proceso/examen.py) y que ninguna comprobación veía (docs/CORRECCIONES_PABLO.md)
 
 
@@ -239,6 +239,70 @@ def piezas_comparadas_con_fotos(doc, S, cache=None):
             if not medidos:
                 out.append(_hallazgo("piezas_comparadas_con_fotos", f"ningún borde de foto comparado: la foto «{nombre}» ve la pieza y no hay ningún borde suyo medido en ella",
                                      pieza=p["id"], vista=nombre))
+    return out
+
+
+def _es_redonda(P, tolerancia=0.05):
+    """Un contorno en planta es redondo si tiene muchos puntos a la misma distancia de su centro."""
+    P = np.asarray(P, float)
+    if len(P) < 12: return False
+    r = np.linalg.norm(P - P.mean(0), axis=1); return bool(r.mean() > 0 and r.std() / r.mean() < tolerancia)
+
+
+def misma_profundidad(doc, S, umbral=0.01):
+    """Cada medida a su profundidad (E4). En una foto lo cercano sale más grande: el frente de una torre redonda está más cerca que su
+    silueta, y medido con la escala de la silueta sale demasiado alto (el error de los pisos medidos en el frente).
+      - Una foto usada como alzado sin decir desde dónde está hecha («distancia») no puede construir una pieza redonda ni piezas a
+        fondos que difieran más de 0,5 m: «necesita cámara».
+      - Con cámara, cada trazo que construye una pieza se pasó a metros suponiendo un fondo (el que dice, o el del plano de la escala);
+        se compara con el fondo real de lo que marca, el frente de la pieza vista desde esa cámara (o su silueta, si dice «silueta»).
+        Si el error de tamaño pasa del 1 %, falla y dice el número en %."""
+    from .tres_vistas import _tipo, camara_de_vista, trazo, paso_de_marco, marco_de_pieza, lugar, _fondo_numerico, _planta_de_pieza
+    T = doc.get("trazos") or {}; V = doc.get("vistas") or {}; out = []
+    por_vista = {}
+    for p in doc.get("piezas", []):
+        if p.get("copia_de"): continue
+        for n in _construyen(p):
+            t = T.get(n)
+            if t and _tipo(doc, t["vista"]) in ("frontal", "lateral"): por_vista.setdefault(t["vista"], []).append((n, p))
+    for vista, usos in por_vista.items():
+        v = V[vista]
+        if v.get("en_metros") or v.get("plano") or v.get("suelo"): continue
+        _mira("misma_profundidad", len(usos))
+        if not v.get("distancia"):
+            piezas = {p["id"]: p for _, p in usos}; redondas = []
+            fondos = {}
+            for pid in piezas:
+                Q, _ = _planta_de_pieza(doc, pid)
+                if Q is not None and _es_redonda(Q): redondas.append(pid)
+                if pid in S["piezas"] and not S["piezas"][pid].is_empty():
+                    from .tres_vistas import MIRA
+                    b = S["piezas"][pid].bounding_box(); fondos[pid] = b[MIRA[_tipo(doc, vista)]]      # lo más cercano, a lo largo de donde se mira
+            dif = (max(fondos.values()) - min(fondos.values())) if len(fondos) > 1 else 0.0
+            if redondas or dif > 0.5:
+                por = (f"construye {len(redondas)} pieza(s) redonda(s) ({', '.join(redondas)})" if redondas else
+                       f"construye piezas cuyo frente difiere {dif:.1f} m")
+                out.append(_hallazgo("misma_profundidad", f"la foto «{vista}» se usa como alzado sin decir desde dónde está hecha y {por}: necesita cámara "
+                                     "(«distancia» y «ojo»), porque lo que está más cerca sale más grande", vista=vista))
+            continue
+        P = camara_de_vista(doc, vista); D = float(v["distancia"])
+        if P is None: continue
+        f_escala = _fondo_numerico(v.get("escala") or {})
+        for n, p in usos:
+            t = T[n]
+            if t.get("construido") or p["id"] not in S["piezas"] or S["piezas"][p["id"]].is_empty(): continue
+            g = S["piezas"][p["id"]].to_mesh(); X = np.asarray(g.vert_properties, float)[:, :3]
+            w = (P @ np.c_[X, np.ones(len(X))].T)[2]                       # 1 + fondo/D: la profundidad de cada punto de la pieza
+            if t.get("fondo") == "silueta":
+                u = (P @ np.c_[X, np.ones(len(X))].T); u = u[0] / u[2]
+                real = D * (float((w[int(np.argmin(u))] + w[int(np.argmax(u))]) / 2.0) - 1.0)
+            else: real = D * (float(w.min()) - 1.0)
+            supuesto = _fondo_numerico(t)
+            error = (D + supuesto) / (D + real) - 1.0
+            if abs(error) > umbral:
+                out.append(_hallazgo("misma_profundidad", f"el trazo «{n}» se pasó a metros como si estuviera a {supuesto:+.1f} m del plano de la foto y lo que marca de "
+                                     f"«{p['id']}» está a {real:+.1f} m: sale un {abs(error) * 100:.1f} % {'más grande' if error > 0 else 'más pequeño'} "
+                                     "(hay que decir su «fondo»: un número, «frente» o «silueta»)", pieza=p["id"], vista=vista, numero=round(abs(error) * 100, 1)))
     return out
 
 
@@ -757,6 +821,7 @@ def todas(carpeta, con_legado=False):
             _corre(H, "rotulos", rotulos, doc, S)
             _corre(H, "lo_que_se_ve", lo_que_se_ve, doc, S, cache); _corre(H, "piezas_comparadas_con_fotos", piezas_comparadas_con_fotos, doc, S, cache)
             _corre(H, "supuestos_que_pesan", supuestos_que_pesan, doc, S); _corre(H, "comprobaciones_del_documento", comprobaciones_del_documento, doc, S)
+            _corre(H, "misma_profundidad", misma_profundidad, doc, S)
             _corre(H, "anillos_de_fotos", anillos_de_fotos, doc, S)
             _corre(H, "alturas_libres", alturas_libres, S); _corre(H, "archivo_entregado", archivo_entregado, S)
         _corre(H, "fotos_independientes", fotos_independientes, doc, carpeta); _corre(H, "trazos_en_el_borde", trazos_en_el_borde, doc)

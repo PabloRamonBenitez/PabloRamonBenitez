@@ -208,7 +208,7 @@ def apuntar(carpeta, R):
     huella = R.get("huella_volumen") or archivo                 # cuenta el volumen construido; sin él, la lectura examinada
     nuevo = dict(fecha=datetime.datetime.now().isoformat(timespec="minutes"), version=version, solape=R["solape"], distancia_media=R["distancia_media"],
                  alto_metodo=R["alto_metodo"], aprobado=R["aprobado"], huella=huella, huella_archivo=archivo)
-    mismo = H and (H[-1].get("huella") == huella or (not H[-1].get("huella_archivo") and archivo and H[-1].get("huella") == archivo))   # apuntes de antes: huella del archivo
+    mismo = bool(H) and bool(huella) and (H[-1].get("huella") == huella or (not H[-1].get("huella_archivo") and archivo and H[-1].get("huella") == archivo))   # apuntes de antes: huella del archivo
     if mismo:                                                     # el mismo volumen no es otro intento, aunque cambie el archivo
         H[-1] = {**H[-1], **{k: v for k, v in nuevo.items() if k not in ("fecha", "version")}, "repasado": nuevo["fecha"]}
     else: H.append(nuevo)

@@ -217,6 +217,51 @@ const MOCK = `
   await estrecha.screenshot({ path: OUT + '/estrecha.png' });
 
 
+  // ---- perfil desde el alzado: la pieza toma la forma del contorno (planta × alzado); con dos perfiles, la cara de arriba es la más baja; en una pieza redonda, el perfil gira
+  const pg = await pagina({ width: 1440, height: 900 });
+  const cvp = id => pg.locator('#' + id + ' canvas').boundingBox(), clicp = (R, fx, fy) => pg.mouse.click(R.x + R.width * fx, R.y + R.height * fy);
+  const volumen = id => pg.evaluate(id => { const m = window.__mesa.T.g.children.find(o => o.userData.pieza === id); if (!m) return null; const P = m.geometry.getAttribute('position'), g = i => [P.getX(i), P.getY(i), P.getZ(i)]; let v = 0;
+    for (let i = 0; i < P.count; i += 3) { const a = g(i), b = g(i + 1), c = g(i + 2); v += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6; } return { v, perfil: m.userData.perfil }; }, id);
+  const datos = () => pg.evaluate(() => { const E = window.__mesa.E, k = E.planta.escala.m / Math.hypot(E.planta.escala.a.x - E.planta.escala.b.x, E.planta.escala.a.y - E.planta.escala.b.y), d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) * k, p = E.planta.piezas[0];
+    return { W: d(p.pts[0], p.pts[1]), D: d(p.pts[1], p.pts[2]), hs: p.hs, h: p.h, estado: p.estado, id: p.id }; });
+  const Pp = await cvp('lPlanta'), Ap = await cvp('lAlzado');
+  await pg.click('.herr[data-visor=planta] button[data-t=escala]'); await clicp(Pp, 0.30, 0.75); await clicp(Pp, 0.60, 0.75); await pg.waitForSelector('.flota input'); await pg.fill('.flota input', '57,1'); await pg.keyboard.press('Enter');
+  await pg.click('.herr[data-visor=planta] button[data-t=pieza]'); for (const [x, y] of [[0.40, 0.35], [0.55, 0.35], [0.55, 0.55], [0.40, 0.55], [0.40, 0.35]]) await clicp(Pp, x, y);
+  await pg.click('#tira .f >> nth=0'); await pg.waitForFunction(() => window.__mesa.VA.img);
+  await pg.click('.herr[data-visor=alzado] button[data-t=perfil]'); await clicp(Ap, 0.5, 0.5);
+  ok((await pg.locator('#lAlzado .pista').textContent()).includes('referencia') && await pg.evaluate(() => window.__mesa.VA.tmp.length) === 0, 'perfil sin referencia: avisa y no apunta nada');
+  await pg.click('.herr[data-visor=alzado] button[data-t=ref]'); await clicp(Ap, 0.3, 0.8); await clicp(Ap, 0.7, 0.8); await pg.waitForSelector('.flota .op'); await pg.locator('.flota .op', { hasText: 'P1 lado 1' }).click();
+  await pg.click('.herr[data-visor=alzado] button[data-t=perfil]'); ok(await pg.locator('#chips .chip[aria-pressed=true]').count() === 1, 'con Perfil sale la pieza elegida (P1)');
+  for (const [x, y] of [[0.3, 0.8], [0.5, 0.4], [0.7, 0.8]]) await clicp(Ap, x, y);
+  ok(await pg.locator('#lAlzado .acciones button:has-text("Acabar")').isVisible(), 'con dos puntos o más sale «Acabar»'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(250);
+  const pd1 = await datos(), pv1 = await volumen(pd1.id), pexp1 = 0.5 * pd1.W * pd1.h * pd1.D;
+  ok(pd1.hs.length === 1 && Math.abs(pd1.hs[0] - pd1.h) < 1e-6 && pd1.estado === 'ambar', 'el perfil da la altura de la pieza (' + pd1.h + ' m, en ámbar)');
+  ok(pv1 && pv1.perfil && Math.abs(pv1.v - pexp1) / pexp1 < 0.01, 'a dos aguas: volumen ' + pv1.v.toFixed(1) + ' m³, esperado ' + pexp1.toFixed(1) + ' (base × alto / 2 × fondo)');
+  await pg.click('.herr[data-visor=alzado] button[data-t=mover]'); await pg.mouse.move(Ap.x + Ap.width * 0.5, Ap.y + Ap.height * 0.4); await pg.mouse.down();
+  await pg.mouse.move(Ap.x + Ap.width * 0.5, Ap.y + Ap.height * 0.4 - 40, { steps: 5 }); await pg.mouse.up(); await pg.waitForTimeout(250);
+  const pd2 = await datos(), pv2 = await volumen(pd1.id);
+  ok(pd2.h > pd1.h * 1.05 && Math.abs(pv2.v / pv1.v - pd2.h / pd1.h) < 0.01, 'arrastrar el vértice de arriba sube la pieza (' + pd1.h + ' → ' + pd2.h + ' m) y el volumen la sigue');
+  await pg.click('#bDeshacer'); await pg.waitForTimeout(250); const pd3 = await datos(), pv3 = await volumen(pd1.id);
+  ok(Math.abs(pd3.h - pd1.h) < 1e-6 && Math.abs(pv3.v - pv1.v) / pv1.v < 1e-6, 'deshacer devuelve el perfil');
+  await pg.click('#tira .f >> nth=1'); await pg.waitForFunction(() => window.__mesa.S.az === 1);
+  await pg.click('.herr[data-visor=alzado] button[data-t=ref]'); await clicp(Ap, 0.25, 0.85); await clicp(Ap, 0.75, 0.85); await pg.waitForSelector('.flota .op'); await pg.locator('.flota .op', { hasText: 'P1 lado 2' }).click();
+  await pg.click('.herr[data-visor=alzado] button[data-t=perfil]'); for (const [x, y] of [[0.25, 0.85], [0.5, 0.35], [0.75, 0.85]]) await clicp(Ap, x, y); await pg.keyboard.press('Enter'); await pg.waitForTimeout(250);
+  const pd4 = await datos(), pv4 = await volumen(pd1.id);
+  const integral = await pg.evaluate(([W, D, H1, H2]) => { let s = 0; const n = 500, tent = u => 1 - Math.abs(2 * u - 1); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) s += Math.min(H1 * tent((i + .5) / n), H2 * tent((j + .5) / n)); return W * D * s / (n * n); }, [pd4.W, pd4.D, pd4.hs[0], pd4.hs[1]]);
+  ok(pd4.hs.length === 2 && pv4.perfil && Math.abs(pv4.v - integral) / integral < 0.015, 'dos perfiles (frontal y lateral): volumen ' + pv4.v.toFixed(1) + ' m³, esperado ' + integral.toFixed(1) + ' (arriba, el más bajo de los dos)');
+  await pg.screenshot({ path: OUT + '/perfil.png' });
+  await pg.click('.herr[data-visor=alzado] button[data-t=borrar]'); await clicp(Ap, 0.375, 0.6); await pg.waitForTimeout(250);
+  const pd5 = await datos(), pv5 = await volumen(pd1.id);
+  ok(pd5.hs.length === 1 && Math.abs(pv5.v - pv1.v) / pv1.v < 0.001, 'borrar el perfil del segundo alzado devuelve el volumen del primero');
+  await pg.click('.herr[data-visor=planta] button[data-t=circulo]'); await clicp(Pp, 0.75, 0.30); await clicp(Pp, 0.85, 0.30); await pg.waitForTimeout(200);
+  await pg.click('#tira .f >> nth=2'); await pg.waitForFunction(() => window.__mesa.S.az === 2);
+  await pg.click('.herr[data-visor=alzado] button[data-t=ref]'); await clicp(Ap, 0.3, 0.85); await clicp(Ap, 0.7, 0.85); await pg.waitForSelector('.flota .op'); await pg.locator('.flota .op', { hasText: 'diámetro' }).click();
+  await pg.click('.herr[data-visor=alzado] button[data-t=perfil]'); for (const [x, y] of [[0.3, 0.85], [0.5, 0.3], [0.7, 0.85]]) await clicp(Ap, x, y); await pg.keyboard.press('Enter'); await pg.waitForTimeout(250);
+  const cono = await pg.evaluate(() => { const E = window.__mesa.E, p = E.planta.piezas.find(q => q.forma === 'circulo'), k = E.planta.escala.m / Math.hypot(E.planta.escala.a.x - E.planta.escala.b.x, E.planta.escala.a.y - E.planta.escala.b.y);
+    return { id: p.id, R: Math.hypot(p.borde.x - p.c.x, p.borde.y - p.c.y) * k, H: p.h }; });
+  const vc = await volumen(cono.id), expc = 48 / 2 * cono.R * cono.R * Math.sin(2 * Math.PI / 48) * cono.H / 3;
+  ok(vc && vc.perfil && Math.abs(vc.v - expc) / expc < 0.01, 'pieza redonda: el perfil la gira y sale un cono de ' + vc.v.toFixed(1) + ' m³ (esperado ' + expc.toFixed(1) + ')');
+
   // ---- con el dedo (tableta): tocar, dibujar, acabar/cancelar, ángulo recto suelto; y al final arrastrar fotos y deslizar la tira
   const tab = await pagina({ width: 810, height: 1080 }, { hasTouch: true });
   const cdp = await tab.context().newCDPSession(tab);

@@ -126,6 +126,7 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
   <symbol id="i-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 12h8" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/></symbol>
   <symbol id="i-recto" viewBox="0 0 24 24"><path d="M5 4v15h15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 13h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-perfil" viewBox="0 0 24 24"><path d="M3 20h18M5 20v-6l5-8 4 4 5-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-grande" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -173,6 +174,7 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
         <button data-t="mover" aria-pressed="true" title="Mover"><svg><use href="#i-mover"/></svg><span class="tx">Mover</span></button>
         <button data-t="ref" aria-pressed="false" title="Dónde está una medida de la planta"><svg><use href="#i-ref"/></svg><span class="tx">Referencia</span></button>
         <button data-t="altura" aria-pressed="false" title="Altura de una pieza"><svg><use href="#i-altura"/></svg><span class="tx">Altura</span></button>
+        <button data-t="perfil" aria-pressed="false" title="Perfil: el contorno de arriba de una pieza"><svg><use href="#i-perfil"/></svg><span class="tx">Perfil</span></button>
         <button data-t="medir" aria-pressed="false" title="Medir"><svg><use href="#i-medir"/></svg><span class="tx">Medir</span></button>
         <button data-t="linea" aria-pressed="false" title="Dibujar líneas rectas"><svg><use href="#i-linea"/></svg><span class="tx">Línea</span></button>
         <button data-t="trazo" aria-pressed="false" title="Dibujar a mano"><svg><use href="#i-trazo"/></svg><span class="tx">Trazo</span></button>
@@ -233,7 +235,7 @@ function normal(d, ed) {
   o.planta = Object.assign(vacio(ed).planta, o.planta || {}); if (!o.planta.foto && ed.planta) o.planta.foto = { src: ed.planta };
   ["medidas", "piezas", "dibujos"].forEach(k => o.planta[k] = o.planta[k] || []);
   o.alzados = o.alzados || []; o.perspectivas = o.perspectivas || []; o.fotos = o.fotos || [];
-  o.alzados.forEach(a => { a.medidas = a.medidas || []; a.alturas = a.alturas || []; a.dibujos = a.dibujos || []; });
+  o.alzados.forEach(a => { a.medidas = a.medidas || []; a.alturas = a.alturas || []; a.dibujos = a.dibujos || []; a.perfiles = a.perfiles || []; });
   o.perspectivas.forEach(a => { a.dibujos = a.dibujos || []; }); return o;
 }
 const ed = () => S.lista.find(x => x.id === S.id) || { id: S.id, nombre: S.id };
@@ -242,10 +244,25 @@ const mpx = () => { const e = E && E.planta.escala; return e ? e.m / dist(e.a, e
 const mpxAlz = a => a && a.ref ? a.ref.m / dist(a.ref.a, a.ref.b) : null;
 const vistaDe = tipo => tipo === "planta" ? E.planta : VISTAS[tipo].lista()[S[VISTAS[tipo].idx]];
 
+/* Un perfil dibujado en un alzado, en metros: la posición de cada punto a lo largo del lado de la planta de la referencia (t, de 0 a 1 entre sus extremos) y su altura.
+   El lado de la planta se coloca de izquierda a derecha como lo vería quien mira la pieza desde fuera. */
+function ladoIzqDer(a) { const pl = a.ref && a.ref.plan; if (!pl) return null; const pz = E.planta.piezas.find(p => p.id === pl.pieza), pts = (pz ? [pz] : E.planta.piezas).flatMap(p => p.pts); if (!pts.length) return null;
+  const W = q => ({ x: q.x, y: -q.y }), A = W(pl.a), B = W(pl.b), c = W(centroide(pts)), d = { x: B.x - A.x, y: B.y - A.y };
+  let n = { x: d.y, y: -d.x }; if (n.x * (A.x - c.x) + n.y * (A.y - c.y) < 0) n = { x: -n.x, y: -n.y };         /* normal hacia fuera */
+  const fr = { x: -n.x, y: -n.y }, der = { x: fr.y, y: -fr.x };                                                    /* mira hacia dentro; su derecha */
+  return A.x * der.x + A.y * der.y > B.x * der.x + B.y * der.y ? { PL: pl.b, PR: pl.a } : { PL: pl.a, PR: pl.b }; }
+function perfilDe(a, f) { const k = mpxAlz(a); if (!k || !a.ref || !a.ref.plan || !f.pts || f.pts.length < 2) return null;
+  let L = a.ref.a, R = a.ref.b; if (L.x > R.x) [L, R] = [R, L]; const dx = R.x - L.x; if (Math.abs(dx) < 2) return null;
+  const lado = ladoIzqDer(a); if (!lado) return null;
+  const pts = f.pts.map(q => ({ t: (q.x - L.x) / dx, z: Math.max(0, (L.y + (R.y - L.y) * (q.x - L.x) / dx - q.y) * k) })).sort((p, q) => p.t - q.t);
+  for (let i = 1; i < pts.length; i++) if (pts[i].t - pts[i - 1].t < 1e-4) pts[i].t = pts[i - 1].t + 1e-4;          /* un escalón vertical pasa a ser casi vertical */
+  return { PL: lado.PL, PR: lado.PR, ts: pts.map(p => p.t), zs: pts.map(p => p.z), zmax: Math.max(...pts.map(p => p.z)) }; }
+
 /* la altura de cada pieza: cada alzado con referencia da una medida; dos que coinciden (±5 %) es verde, una es ámbar, ninguna es rojo (supuesta) */
 function recalcular() {
   const hs = {}; E.planta.piezas.forEach(p => hs[p.id] = []);
-  E.alzados.forEach(a => { const k = mpxAlz(a); if (!k) return; a.alturas.forEach(h => { if (hs[h.pieza]) hs[h.pieza].push(Math.round(Math.abs(h.b.y - h.a.y) * k * 100) / 100); }); });
+  E.alzados.forEach(a => { const k = mpxAlz(a); if (!k) return; a.alturas.forEach(h => { if (hs[h.pieza]) hs[h.pieza].push(Math.round(Math.abs(h.b.y - h.a.y) * k * 100) / 100); });
+    (a.perfiles || []).forEach(f => { const q = perfilDe(a, f); if (q && hs[f.pieza]) hs[f.pieza].push(Math.round(q.zmax * 100) / 100); }); });
   E.planta.piezas.forEach(p => { const v = hs[p.id]; p.hs = v; delete p.hDe;
     if (!v.length) { p.h = null; p.estado = "rojo"; }
     else if (v.length >= 2 && Math.max(...v) / Math.min(...v) - 1 <= 0.05) { p.h = Math.round(v.reduce((s, x) => s + x, 0) / v.length * 100) / 100; p.estado = "verde"; }
@@ -269,7 +286,7 @@ class Visor {
     c.addEventListener("pointerdown", e => this.down(e)); c.addEventListener("pointermove", e => this.move(e));
     c.addEventListener("pointerup", e => this.up(e)); c.addEventListener("pointercancel", e => { this.ptrs.delete(e.pointerId); this.pinch = null; this.trazo = null; this.pintar(); });
     c.addEventListener("wheel", e => { e.preventDefault(); const r = c.getBoundingClientRect(); this.zoom(Math.pow(1.0015, -e.deltaY), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-    c.addEventListener("dblclick", () => { const t = S.tool[this.tipo]; if (t === "linea") terminarLinea(this); else if (this.tipo === "planta" && t === "pieza") cerrarPieza(); else if (t === "mover") this.encuadrar(); });
+    c.addEventListener("dblclick", () => { const t = S.tool[this.tipo]; if (t === "linea") terminarLinea(this); else if (this.tipo === "planta" && t === "pieza") cerrarPieza(); else if (this.tipo === "alzado" && t === "perfil") terminarPerfil(this); else if (t === "mover") this.encuadrar(); });
     c.addEventListener("pointerleave", () => { this.hover = null; this.pintar(); });
   }
   cargar(url) {
@@ -311,7 +328,7 @@ class Visor {
     if (p && !p.mov && !this.pinch && this.ptrs.size === 0) { const [X, Y] = this.xy(e); toque(this, this.aI(X, Y)); }
   }
   actualizarAcciones() { const t = S.tool[this.tipo], n = this.tmp.length; this.acc.hidden = n === 0;
-    this.bAcabar.hidden = !((t === "linea" && n >= 2) || (this.tipo === "planta" && t === "pieza" && n >= 3)); }
+    this.bAcabar.hidden = !((t === "linea" && n >= 2) || (this.tipo === "planta" && t === "pieza" && n >= 3) || (this.tipo === "alzado" && t === "perfil" && n >= 2)); }
   pintar() {
     this.actualizarAcciones();
     const [W, H] = this.tam(), dpr = Math.min(devicePixelRatio || 1, 2); const c = this.cv, g = this.ctx;
@@ -327,7 +344,7 @@ class Visor {
     if (this.trazo) linea(g, this.trazo.map(q => this.aP(q)), S.color, 2.5);
   }
 }
-const colorTool = t => t === "escala" || t === "ref" ? "#ffb000" : t === "medir" ? "#3ad1ff" : t === "linea" || t === "trazo" ? S.color : t === "altura" ? (pieza(S.sel) || {}).color || "#fff" : "#ffffff";
+const colorTool = t => t === "escala" || t === "ref" ? "#ffb000" : t === "medir" ? "#3ad1ff" : t === "linea" || t === "trazo" ? S.color : t === "altura" || t === "perfil" ? (pieza(S.sel) || {}).color || "#fff" : "#ffffff";
 const pieza = id => E && E.planta.piezas.find(p => p.id === id);
 
 /* dibujo */
@@ -362,17 +379,21 @@ function dibujarAlzado(V, g, a) {
   a.medidas.forEach(d => tramo(g, V, d.a, d.b, "#3ad1ff", metros(dist(d.a, d.b), k)));
   a.alturas.forEach(h => { const p = pieza(h.pieza); if (!p) return; const px = Math.abs(h.b.y - h.a.y);
     tramo(g, V, h.a, h.b, p.color, p.nombre + " " + (k ? fmt(px * k, 1) + " m" : Math.round(px) + " px"), 3); });
+  (a.perfiles || []).forEach(f => { const p = pieza(f.pieza); if (!p || !f.pts.length) return; const P = f.pts.map(q => V.aP(q)), pf = perfilDe(a, f);
+    linea(g, P, p.color, 3.5); P.forEach(q => punto(g, q, p.color, 3.5)); const m = P.reduce((r, q) => q.y < r.y ? q : r, P[0]);
+    rotulo(g, { x: m.x, y: m.y - 14 }, p.nombre + " perfil" + (pf ? " · " + fmt(pf.zmax, 1) + " m" : ""), p.color); });
   if (a.ref) tramo(g, V, a.ref.a, a.ref.b, "#ffb000", "= " + fmt(a.ref.m) + " m", 3);
 }
 
 /* ----------------------------------------------------------- herramientas */
 const PISTAS = { planta: { mover: "", escala: "Dos puntos y sus metros", medir: "Dos puntos", pieza: "Toca las esquinas; cierra en la primera", circulo: "Toca el centro y el borde", linea: "Toca los puntos y pulsa Acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
-  alzado: { mover: "", ref: "Dos puntos: una medida de la planta", altura: "Elige pieza; toca la base y arriba", medir: "Dos puntos", linea: "Toca los puntos y pulsa Acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
+  alzado: { mover: "", ref: "Dos puntos: una medida de la planta", altura: "Elige pieza; toca la base y arriba", perfil: "Elige pieza; toca su contorno de arriba y pulsa Acabar", medir: "Dos puntos", linea: "Toca los puntos y pulsa Acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
   persp: { mover: "", linea: "Toca los puntos y pulsa Acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" } };
 const VIS = () => ({ planta: VP, alzado: VA, persp: VPe });
 function herramienta(visor, t) {
   if (t === "foto") { elegirArchivo("planta"); return; }
   S.tool[visor] = t; const V = VIS()[visor]; V.tmp = []; V.trazo = null; cerrarFlota(); S.activo = visor; if (!(visor === "planta" && (t === "pieza" || t === "linea"))) quitarRecto();
+  if (visor === "alzado" && (t === "altura" || t === "perfil") && !pieza(S.sel) && E.planta.piezas.length) S.sel = E.planta.piezas[E.planta.piezas.length - 1].id;
   document.querySelectorAll(`.herr[data-visor=${visor}] button[data-t]`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
   document.querySelector(`.colores[data-visor=${visor}]`).hidden = !(t === "linea" || t === "trazo");
   pista(visor); if (visor === "alzado") pintarChips(); V.pintar();
@@ -380,7 +401,10 @@ function herramienta(visor, t) {
 function pista(visor, txt) { const V = VIS()[visor], base = txt != null ? txt : PISTAS[visor][S.tool[visor]] || "";
   V.pista.textContent = base + (visor === "planta" && S.recto && (S.tool.planta === "pieza" || S.tool.planta === "linea") ? (base ? " · " : "") + "ángulo recto" : ""); }
 function guardarDibujo(V, tipo, pts) { const vista = vistaDe(V.tipo); if (!vista) return; antes(); vista.dibujos.push({ id: uid(), tipo, color: S.color, pts: pts.map(q => ({ x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10 })) }); V.tmp = []; cambio(); }
-function acabar(V) { const t = S.tool[V.tipo]; if (t === "linea") terminarLinea(V); else if (V.tipo === "planta" && t === "pieza") cerrarPieza(); }
+function acabar(V) { const t = S.tool[V.tipo]; if (t === "linea") terminarLinea(V); else if (V.tipo === "planta" && t === "pieza") cerrarPieza(); else if (V.tipo === "alzado" && t === "perfil") terminarPerfil(V); }
+function terminarPerfil(V) { const a = vistaDe("alzado"), p = pieza(S.sel); if (V.tmp.length < 2 || !a || !p) { V.tmp = []; V.pintar(); return; }
+  antes(); a.perfiles = (a.perfiles || []).filter(f => f.pieza !== p.id);
+  a.perfiles.push({ id: uid(), pieza: p.id, pts: V.tmp.map(q => ({ x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10 })) }); V.tmp = []; cambio(); }
 function cancelarDibujo(V) { V.tmp = []; V.trazo = null; V.pintar(); }
 function terminarLinea(V) { if (V.tmp.length >= 2) guardarDibujo(V, "linea", V.tmp); else { V.tmp = []; V.pintar(); } }
 function toque(V, p) {
@@ -397,6 +421,9 @@ function toque(V, p) {
     if (t === "circulo") { if (!V.tmp.length) { V.tmp.push(iman(V, p)); V.pintar(); return; } const c = V.tmp[0]; V.tmp = []; if (dist(V.aP(c), V.aP(p)) < 4) { V.pintar(); return; } crearCirculo(c, p); return; }
   } else if (V.tipo === "alzado") {
     const a = vistaDe("alzado"); if (!a) return;
+    if (t === "perfil") { if (!pieza(S.sel)) { pista("alzado", E.planta.piezas.length ? "Elige primero una pieza" : "Dibuja antes una pieza en planta"); return; }
+      if (!a.ref || !a.ref.plan) { pista("alzado", "Pon antes la referencia: un lado de la planta"); return; }
+      V.tmp.push(p); V.pintar(); return; }
     if (t === "altura" && !pieza(S.sel)) { pista("alzado", E.planta.piezas.length ? "Elige primero una pieza" : "Dibuja antes una pieza en planta"); return; }
     if (t === "altura" && !a.ref) { pista("alzado", "Pon antes la referencia"); return; }
     if (t === "ref" || t === "medir" || t === "altura") { V.tmp.push(p); if (V.tmp.length === 2) { const [x, y] = V.tmp; V.tmp = [];
@@ -421,6 +448,7 @@ function borrarPlanta(V, p) { const P = E.planta;
 function borrarAlzado(V, p) { const a = vistaDe("alzado"); if (!a) return;
   const m = a.medidas.find(d => cercaTramo(V, p, d.a, d.b)); if (m) { antes(); a.medidas = a.medidas.filter(d => d !== m); return cambio(); }
   const h = a.alturas.find(d => cercaTramo(V, p, d.a, d.b)); if (h) { antes(); a.alturas = a.alturas.filter(d => d !== h); return cambio(); }
+  const pf = (a.perfiles || []).find(f => f.pts.some((q, i) => i && cercaTramo(V, p, f.pts[i - 1], q))); if (pf) { antes(); a.perfiles = a.perfiles.filter(d => d !== pf); return cambio(); }
   if (a.ref && cercaTramo(V, p, a.ref.a, a.ref.b)) { antes(); a.ref = null; return cambio(); } }
 
 /* cajitas flotantes: los metros de la escala y la medida de la referencia */
@@ -450,7 +478,7 @@ function pintarEdificios() { const n = $("edif"); n.replaceChildren();
   const mas = document.createElement("button"); mas.innerHTML = '<svg><use href="#i-mas"/></svg>'; mas.title = "Otro edificio"; mas.onclick = nuevoEdificio; n.append(mas); }
 function pintarColores() { document.querySelectorAll(".colores").forEach(c => { c.replaceChildren();
   TINTAS.forEach(t => { const b = document.createElement("button"); b.style.setProperty("--c", t); b.title = "Color"; b.setAttribute("aria-pressed", String(t === S.color)); b.onclick = () => { S.color = t; pintarColores(); }; c.append(b); }); }); }
-function pintarChips() { const c = $("chips"); c.replaceChildren(); if (!E || S.tool.alzado !== "altura") return;
+function pintarChips() { const c = $("chips"); c.replaceChildren(); if (!E || (S.tool.alzado !== "altura" && S.tool.alzado !== "perfil")) return;
   E.planta.piezas.forEach(p => { const b = document.createElement("button"); b.className = "chip"; b.style.setProperty("--c", p.color); b.textContent = p.nombre + (p.h != null ? " " + fmt(p.h, 1) : "");
     b.setAttribute("aria-pressed", String(p.id === S.sel)); b.onclick = () => { S.sel = p.id; pintarChips(); pintarTodo(); pista("alzado"); }; c.append(b); }); }
 function pintarVtabs(tipo) { const C = VISTAS[tipo], c = $(C.tabs); c.replaceChildren(); if (!E) return; const L = C.lista();
@@ -506,7 +534,7 @@ function ponerVista(tipo) { const C = VISTAS[tipo], a = C.lista()[S[C.idx]]; $(C
   V.cargar(a ? urlDe(a.foto) : null).then(() => V.pintar()); pintarVtabs(tipo); pintarTira(); }
 function alaVista(tipo, f) { const C = VISTAS[tipo], L = C.lista(), u = urlDe(f); let i = L.findIndex(a => urlDe(a.foto) === u);
   if (i < 0) { antes(); const foto = f.asset ? { asset: f.asset, nombre: f.nombre } : { src: f.src || null, local: f.local || null, nombre: f.nombre };
-    L.push(tipo === "alzado" ? { id: uid(), foto, ref: null, medidas: [], alturas: [], dibujos: [] } : { id: uid(), foto, dibujos: [] }); i = L.length - 1; programarGuardado(); }
+    L.push(tipo === "alzado" ? { id: uid(), foto, ref: null, medidas: [], alturas: [], dibujos: [], perfiles: [] } : { id: uid(), foto, dibujos: [] }); i = L.length - 1; programarGuardado(); }
   S[C.idx] = i; ponerDestino(tipo); ponerVista(tipo); if (matchMedia("(max-width:640px)").matches) verVisor(C.panel); }
 
 /* ----------------------------------------------------------- fotos: subir y arrastrar */
@@ -558,9 +586,11 @@ function construir3D(encuadrar) {
   const medidas = E.planta.piezas.flatMap(p => p.hs || []), hSup = medidas.length ? mediana(medidas) : 6, cuenta = { verde: 0, ambar: 0, rojo: 0 };
   const bases = basesDePiezas(hSup);
   E.planta.piezas.forEach(p => { if (p.pts.length < 3) return; const est = p.estado || "rojo"; cuenta[est === "choque" ? "ambar" : est]++;
-    const geo = new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map(v2)), { depth: p.h || hSup, bevelEnabled: false });
-    const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: COL3[est], transparent: est === "rojo", opacity: est === "rojo" ? 0.45 : 1, depthWrite: est !== "rojo" }));
-    m.position.z = 0.02 + (bases[p.id] || 0); m.userData = { pieza: p.id, estado: est, altura: p.h || hSup, base: bases[p.id] || 0 }; T.g.add(m);
+    const perfs = []; E.alzados.forEach(a => (a.perfiles || []).forEach(f => { if (f.pieza === p.id) { const q = perfilDe(a, f); if (q) perfs.push(q); } }));
+    let geo = null; if (perfs.length) { try { geo = p.forma === "circulo" ? geoRevolucion(p, perfs[0], k, cx, cy) : geoPerfil(p, perfs, k, cx, cy); } catch (er) { geo = null; } }
+    const conPerfil = !!geo; if (!geo) geo = new THREE.ExtrudeGeometry(new THREE.Shape(p.pts.map(v2)), { depth: p.h || hSup, bevelEnabled: false });
+    const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: COL3[est], transparent: est === "rojo", opacity: est === "rojo" ? 0.45 : 1, depthWrite: est !== "rojo", side: conPerfil ? THREE.DoubleSide : THREE.FrontSide }));
+    m.position.z = 0.02 + (bases[p.id] || 0); m.userData = { pieza: p.id, estado: est, altura: p.h || hSup, base: bases[p.id] || 0, perfil: conPerfil }; T.g.add(m);
     const ln = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20), new THREE.LineBasicMaterial({ color: est === "rojo" ? COL3.rojo : 0x0b0e10 })); ln.position.z = m.position.z; T.g.add(ln); });
   E.planta.dibujos.forEach(d => trazar(d.pts.map(q => v3(q, 0.15)), d.color));
   E.planta.medidas.forEach(d => trazar([v3(d.a, 0.2), v3(d.b, 0.2)], 0x3ad1ff));
@@ -594,8 +624,64 @@ function levantarAlzado(a, v3, trazar) {
   a.dibujos.forEach(dd => trazar(dd.pts.map(q => a3(q)), dd.color));
   a.medidas.forEach(dd => trazar([a3(dd.a), a3(dd.b)], 0x3ad1ff));
   a.alturas.forEach(hh => { const p = pieza(hh.pieza); if (p) trazar([a3(hh.a), a3(hh.b)], p.color); });
+  (a.perfiles || []).forEach(f => { const p = pieza(f.pieza); if (p) trazar(f.pts.map(q => a3(q)), p.color); });
   trazar([a3(a.ref.a), a3(a.ref.b)], 0xffb000);
 }
+/* ----------------------------------------------------------- piezas con perfil: la planta por cada perfil dibujado en un alzado */
+/* Con un perfil, la pieza es la huella de la planta cortada por el contorno del alzado (planta × alzado). Con dos o más (frontal y lateral), la cara de arriba
+   es la más baja de todos. La huella se trocea por las rectas donde el perfil cambia de pendiente y por las rectas donde se cruzan dos perfiles, y en cada
+   trozo la cara de arriba es un plano. En una pieza redonda el perfil gira alrededor de su eje (conos, cúpulas). Todo en metros, con Z hacia arriba. */
+const EPSG = 1e-9;
+const areaF = P => { let s = 0; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; s += a.x * b.y - b.x * a.y; } return s / 2; };
+function cortar(poly, g) { const pos = [], neg = [], n = poly.length;
+  for (let i = 0; i < n; i++) { const a = poly[i], b = poly[(i + 1) % n], ga = g(a), gb = g(b);
+    if (ga >= -EPSG) pos.push(a); if (ga <= EPSG) neg.push(a);
+    if ((ga > EPSG && gb < -EPSG) || (ga < -EPSG && gb > EPSG)) { const t = ga / (ga - gb), m = { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) }; pos.push(m); neg.push(m); } }
+  return [pos, neg].filter(x => x.length >= 3 && Math.abs(areaF(x)) > 1e-9); }
+function planoDe(poly, f) { let mejor = null, m = 0;                                  /* z = A·x + B·y + C por los vértices (f es lineal dentro del trozo) */
+  for (let i = 1; i < poly.length - 1; i++) { const a = poly[0], b = poly[i], c = poly[i + 1], ar = Math.abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)); if (ar > m) { m = ar; mejor = [a, b, c]; } }
+  const [a, b, c] = mejor, za = f(a), zb = f(b), zc = f(c), det = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
+  const A = ((zb - za) * (c.y - a.y) - (zc - za) * (b.y - a.y)) / det, B = ((b.x - a.x) * (zc - za) - (c.x - a.x) * (zb - za)) / det; return { A, B, C: za - A * a.x - B * a.y }; }
+function dividir(poly, planos, salida, prof = 0) {
+  for (let i = 0; i < planos.length; i++) for (let j = i + 1; j < planos.length; j++) {
+    const g = q => (planos[i].A - planos[j].A) * q.x + (planos[i].B - planos[j].B) * q.y + (planos[i].C - planos[j].C), v = poly.map(g);
+    if (prof < 8 && Math.min(...v) < -1e-7 && Math.max(...v) > 1e-7) { cortar(poly, g).forEach(x => dividir(x, planos, salida, prof + 1)); return; } }
+  const c = { x: poly.reduce((s, q) => s + q.x, 0) / poly.length, y: poly.reduce((s, q) => s + q.y, 0) / poly.length };
+  let mejor = planos[0], zmin = Infinity; planos.forEach(pl => { const z = pl.A * c.x + pl.B * c.y + pl.C; if (z < zmin) { zmin = z; mejor = pl; } }); salida.push({ poly, pl: mejor }); }
+function geoPerfil(p, perfs, k, cx, cy) {
+  let P = p.pts.map(q => ({ x: (q.x - cx) * k, y: -(q.y - cy) * k })).filter((q, i, A) => Math.hypot(q.x - A[(i + 1) % A.length].x, q.y - A[(i + 1) % A.length].y) > 1e-6);
+  if (P.length < 3) throw new Error("huella"); if (areaF(P) < 0) P = P.reverse();
+  const F = perfs.map(f => { const A = { x: (f.PL.x - cx) * k, y: -(f.PL.y - cy) * k }, B = { x: (f.PR.x - cx) * k, y: -(f.PR.y - cy) * k }, dx = B.x - A.x, dy = B.y - A.y, L2 = dx * dx + dy * dy || 1;
+    const ux = dx / L2, uy = dy / L2, u0 = -(A.x * dx + A.y * dy) / L2, ts = f.ts, zs = f.zs;
+    const h = t => { if (t <= ts[0]) return zs[0]; if (t >= ts[ts.length - 1]) return zs[zs.length - 1]; let i = 1; while (ts[i] < t) i++; return zs[i - 1] + (t - ts[i - 1]) / (ts[i] - ts[i - 1]) * (zs[i] - zs[i - 1]); };
+    return { u: q => ux * q.x + uy * q.y + u0, h, ts }; });
+  const tri = THREE.ShapeUtils.triangulateShape(P.map(q => new THREE.Vector2(q.x, q.y)), []); if (!tri.length) throw new Error("triangulación");
+  let polys = tri.map(([i, j, l]) => areaF([P[i], P[j], P[l]]) < 0 ? [P[i], P[l], P[j]] : [P[i], P[j], P[l]]);
+  F.forEach(f => f.ts.forEach(t => { polys = polys.flatMap(po => cortar(po, q => f.u(q) - t)); }));
+  const parches = []; polys.forEach(po => dividir(po, F.map(f => planoDe(po, q => f.h(f.u(q)))), parches));
+  const pos = [], bordes = P.map(() => []), Z = (pl, q) => Math.max(0, pl.A * q.x + pl.B * q.y + pl.C);
+  parches.forEach(({ poly, pl }) => { const V = poly.map(q => ({ x: q.x, y: q.y, z: Z(pl, q) }));
+    for (let i = 1; i < V.length - 1; i++) pos.push(V[0].x, V[0].y, V[0].z, V[i].x, V[i].y, V[i].z, V[i + 1].x, V[i + 1].y, V[i + 1].z);
+    V.forEach(v => P.forEach((a, e) => { const b = P[(e + 1) % P.length], dx = b.x - a.x, dy = b.y - a.y, s = ((v.x - a.x) * dx + (v.y - a.y) * dy) / (dx * dx + dy * dy);
+      if (s > -1e-9 && s < 1 + 1e-9 && Math.hypot(a.x + s * dx - v.x, a.y + s * dy - v.y) < 1e-6) bordes[e].push({ s, z: v.z }); })); });
+  P.forEach((a, e) => { const b = P[(e + 1) % P.length], U = []; bordes[e].sort((m, n) => m.s - n.s).forEach(v => { if (!U.length || v.s - U[U.length - 1].s > 1e-7) U.push(v); });
+    for (let i = 0; i + 1 < U.length; i++) { const p0 = { x: a.x + U[i].s * (b.x - a.x), y: a.y + U[i].s * (b.y - a.y) }, p1 = { x: a.x + U[i + 1].s * (b.x - a.x), y: a.y + U[i + 1].s * (b.y - a.y) };
+      pos.push(p0.x, p0.y, 0, p1.x, p1.y, 0, p1.x, p1.y, U[i + 1].z, p0.x, p0.y, 0, p1.x, p1.y, U[i + 1].z, p0.x, p0.y, U[i].z); } });
+  tri.forEach(([i, j, l]) => { const T = areaF([P[i], P[j], P[l]]) < 0 ? [P[i], P[l], P[j]] : [P[i], P[j], P[l]]; pos.push(T[0].x, T[0].y, 0, T[2].x, T[2].y, 0, T[1].x, T[1].y, 0); });
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g; }
+function geoRevolucion(p, f, k, cx, cy) {
+  const C = { x: (p.c.x - cx) * k, y: -(p.c.y - cy) * k }, R = Math.hypot(p.borde.x - p.c.x, p.borde.y - p.c.y) * k;
+  const A = { x: (f.PL.x - cx) * k, y: -(f.PL.y - cy) * k }, B = { x: (f.PR.x - cx) * k, y: -(f.PR.y - cy) * k }, Lm = Math.hypot(B.x - A.x, B.y - A.y) || 1;
+  const tc = ((C.x - A.x) * (B.x - A.x) + (C.y - A.y) * (B.y - A.y)) / (Lm * Lm);                      /* dónde cae el eje de la pieza en el perfil */
+  const pr = f.ts.map((t, i) => ({ r: Math.abs(t - tc) * Lm, z: f.zs[i] })).sort((a, b) => a.r - b.r);
+  const h = r => { if (r <= pr[0].r) return pr[0].z; if (r >= pr[pr.length - 1].r) return pr[pr.length - 1].z; let i = 1; while (pr[i].r < r) i++; return pr[i - 1].z + (r - pr[i - 1].r) / Math.max(1e-9, pr[i].r - pr[i - 1].r) * (pr[i].z - pr[i - 1].z); };
+  const radios = [...new Set([0, R, ...pr.map(q => Math.min(q.r, R))].map(r => Math.round(r * 1000) / 1000))].filter(r => r <= R + 1e-9).sort((a, b) => a - b);
+  const N = 48, pos = [], Q = (r, j, z) => { const an = j / N * 2 * Math.PI; return [C.x + r * Math.cos(an), C.y + r * Math.sin(an), z]; };
+  for (let j = 0; j < N; j++) { for (let i = 0; i + 1 < radios.length; i++) { const r0 = radios[i], r1 = radios[i + 1], a = Q(r0, j, h(r0)), b = Q(r1, j, h(r1)), c = Q(r1, j + 1, h(r1)), d = Q(r0, j + 1, h(r0));
+      if (r0 < 1e-9) pos.push(...a, ...b, ...c); else pos.push(...a, ...b, ...c, ...a, ...c, ...d); }
+    const zb = h(R); pos.push(...Q(R, j, 0), ...Q(R, j + 1, 0), ...Q(R, j + 1, zb), ...Q(R, j, 0), ...Q(R, j + 1, zb), ...Q(R, j, zb));
+    pos.push(...Q(0, j, 0), ...Q(R, j + 1, 0), ...Q(R, j, 0)); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g; }
 function encuadrar3D() { if (!T.r) return; const b = new THREE.Box3(); const pz = T.g.children.filter(o => !o.userData.suelo);
   (pz.length ? pz : T.g.children).forEach(o => b.expandByObject(o)); if (b.isEmpty()) b.set(new THREE.Vector3(-50, -50, 0), new THREE.Vector3(50, 50, 10));
   const c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()); const r = Math.max(sz.x, sz.y, sz.z * 2, 20);
@@ -650,7 +736,7 @@ function ajustar(V, p) { const t = S.tool[V.tipo]; let q = iman(V, p);
 function puntosDe(V) { const L = [], vista = E && vistaDe(V.tipo); if (!vista) return L;
   if (V.tipo === "planta") { vista.piezas.forEach(pz => { if (pz.forma === "circulo") L.push({ q: pz.c, pz, rol: "centro" }, { q: pz.borde, pz, rol: "borde" }); else pz.pts.forEach(q => L.push({ q, pz })); });
     vista.medidas.forEach(d => L.push({ q: d.a }, { q: d.b })); if (vista.escala) L.push({ q: vista.escala.a }, { q: vista.escala.b }); }
-  if (V.tipo === "alzado") { if (vista.ref) L.push({ q: vista.ref.a }, { q: vista.ref.b }); vista.alturas.forEach(h => L.push({ q: h.a }, { q: h.b })); vista.medidas.forEach(d => L.push({ q: d.a }, { q: d.b })); }
+  if (V.tipo === "alzado") { if (vista.ref) L.push({ q: vista.ref.a }, { q: vista.ref.b }); vista.alturas.forEach(h => L.push({ q: h.a }, { q: h.b })); vista.medidas.forEach(d => L.push({ q: d.a }, { q: d.b })); (vista.perfiles || []).forEach(f => f.pts.forEach(q => L.push({ q }))); }
   vista.dibujos.forEach(d => { if (d.tipo === "linea") d.pts.forEach(q => L.push({ q })); });
   return L; }
 function puntoEditable(V, X, Y) { let m = null, dm = V.tactil ? 20 : 11; puntosDe(V).forEach(o => { if (!o.q) return; const P = V.aP(o.q), d = Math.hypot(P.x - X, P.y - Y); if (d < dm) { dm = d; m = o; } }); return m; }
@@ -748,7 +834,7 @@ document.addEventListener("keydown", e => {
   if (e.target.tagName === "INPUT") return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); $("bDeshacer").click(); }
   else if (e.key === "Escape") { [VP, VA, VPe].forEach(V => { V.tmp = []; V.trazo = null; }); quitarRecto(); cerrarFlota(); cerrarSelector(); pintarTodo(); }
-  else if (e.key === "Enter") { const V = VIS()[S.activo]; if (S.tool[S.activo] === "linea") terminarLinea(V); else if (S.activo === "planta" && S.tool.planta === "pieza") cerrarPieza(); }
+  else if (e.key === "Enter") { const V = VIS()[S.activo]; if (S.tool[S.activo] === "linea") terminarLinea(V); else if (S.activo === "planta" && S.tool.planta === "pieza") cerrarPieza(); else if (S.activo === "alzado" && S.tool.alzado === "perfil") terminarPerfil(V); }
 });
 pintarColores(); aplicarDisposicion(); iniciar3D(); ponerDestino("alzado");
 (async () => {

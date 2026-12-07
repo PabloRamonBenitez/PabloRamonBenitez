@@ -76,6 +76,7 @@ este, que ya existía. Queda en el historial de git (commit `fdecd98`).
 ## La Mesa del edificio (`mesa_del_edificio.html`)
 
 La interfaz (decisión D21 de la memoria): cuatro visores (planta sobre el satélite, alzado, perspectiva y 3D), tira de fotos, escala a mano, medidas en metros, dibujo sobre las fotos y un 3D que se rehace con cada medida.
+En el alzado, «Perfil» (con una referencia puesta) da la forma de una pieza trazando su contorno de arriba: la planta por el perfil; con dos alzados manda el más bajo; una pieza redonda gira su perfil.
 Se publica como página con la base de datos, el almacén de fotos y las descargas. El satélite y las fotos de cada edificio (`edificios.json`, `sat/`, `g/`) van aparte de la página y no están en el repositorio.
 
 Prueba, desde `producto/` (hace falta Node con Playwright):
@@ -83,4 +84,4 @@ Prueba, desde `producto/` (hace falta Node con Playwright):
 python3 pantalla/preparar_prueba_mesa.py
 node pantalla/prueba_mesa.js DIR_CAPTURAS
 ```
-Son 69 comprobaciones en un navegador, con ratón y con pantalla táctil, con imágenes inventadas y una base de datos, un almacén y unas descargas simulados. Tarda unos 2 minutos.
+Son 79 comprobaciones en un navegador, con ratón y con pantalla táctil, con imágenes inventadas y una base de datos, un almacén y unas descargas simulados. Tarda unos 2 minutos.

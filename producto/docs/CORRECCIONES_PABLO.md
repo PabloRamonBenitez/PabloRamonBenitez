@@ -43,6 +43,21 @@ proceso/puerta.py); las veces que Pablo las dijo suman 197 de 431. Se pasan toda
 | C77 | 1 | la cadena elige formas generales; nunca un barrido entre secciones distintas |
 | C82 | 1 | proceso/camara.py y proceso/bordes.py recuperados |
 
+### Lo que encontró el examen y ninguna comprobación veía (X1–X4, 07/12/2026)
+
+El primer Salut sacado a ciegas por el método dio un 60 % de solape con la maqueta (hace falta un 85 %). Las comprobaciones de
+entonces solo cazaban cosas menores. Lo que de verdad lo hundía no lo veía ninguna, así que se convierte en programa y en
+comprobaciones que corren en todos los edificios:
+
+| N.º | Qué pasó | Qué hace ahora el programa |
+|---|---|---|
+| X1 | El volumen se dibujaba sobre la foto pieza a pieza, entero, aunque desde abajo un peto o una visera tapen parte. Al ajustar la pieza a lo que se ve, sale más baja de lo que es | Desde la cámara de la foto, lo tapado se tapa (`lo_que_ve_la_camara`). Cada trazo se compara con el borde que se VE (`lo_que_se_ve`) |
+| X2 | Todas las alturas salían de una sola postal. La «otra foto» que las comprobaba tomaba la escala de la primera y estaba hecha desde el mismo sitio | `fotos_independientes`: hace falta otra foto, desde otro sitio y con su propia escala. Dice también cuándo una escala dice venir de Google y sale de otra foto |
+| X3 | Piezas cuyo final era el borde de la foto («la cúpula era el borde de la postal») | `trazos_en_el_borde`: un final cortado por la foto no está medido |
+| X4 | Un 15 % del volumen colgaba de fondos y corrimientos supuestos | `supuestos_que_pesan`: más de un 10 % falla |
+
+Además: en una foto hecha desde cerca, un trazo puede decir a qué fondo está y se pasa a metros solo, sin construirlo a mano.
+
 ## Resumen
 
 - **82 correcciones distintas**, sacadas de 431 veces que Pablo las dijo (se cuentan mensajes distintos; varias correcciones pueden salir del mismo mensaje).

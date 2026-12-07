@@ -158,6 +158,10 @@ Aquí, el detalle técnico de los puntos que dependen del vídeo:
   ahora lo dice pieza a pieza. Un barrido entre dos secciones distintas dobla las rectas: para una concha con un borde recto, `cono`.
 - **Retirar herramientas sin probar si hacían falta.** La cámara por circunferencia y la comparación de tramos con los bordes se
   retiraron el 06/12 y eran justo lo que faltaba; la cámara está recuperada en proceso/camara.py.
+- **Comprobar con una foto que depende de la primera.** El primer Salut a ciegas (60 %) sacó todas las alturas de una postal. La «otra
+  foto» tomaba la escala de esa postal y estaba hecha desde el mismo sitio, así que nada podía fallar. Además, el volumen se dibujaba
+  sobre la foto pieza a pieza, entero, sin tapar lo que tapan un peto o una visera. Ahora lo dicen `fotos_independientes` y `lo_que_se_ve`
+  (docs/CORRECCIONES_PABLO.md, X1–X4). Un examen que suspende sin que falle ninguna comprobación quiere decir que faltan comprobaciones.
 
 ## 8. Lo que Pablo tiene pendiente de decidir o aportar
 

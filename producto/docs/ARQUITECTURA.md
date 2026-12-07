@@ -198,7 +198,7 @@ Cada archivo debería tener un solo dueño. `comprobaciones.json` ya lo tiene (l
 - **El examen** aprueba con un solape de al menos el 85 %, una distancia media de 0,5 m como mucho y la altura a ±2 %.
   - El Salut no aprueba hoy, y dio el mismo número en tres vueltas del lector a ciegas (07/12): esa línea se paró y se le dijo a Pablo (regla 5). Las tres vueltas fueron el mismo volumen, así que con la cuenta de E7 son un solo intento.
   - El número está en `examen/salut/examen_historial.json`. Un lector a ciegas no abre `examen/`.
-- **Las pruebas del producto:** `python -m pytest -q --ignore=specs`. Pasan 156 y 3 se saltan, en algo más de 1 minuto; las 164 del legado van aparte (`python -m pytest legado`). Entre ellas está `proceso/tests/test_lo_que_se_carga_solo.py`, que vigila lo que se carga solo al empezar cada sesión.
+- **Las pruebas del producto:** `python -m pytest -q --ignore=specs`. Pasan 157 y 3 se saltan, en algo más de 1 minuto; las 164 del legado van aparte (`python -m pytest legado`). Entre ellas está `proceso/tests/test_lo_que_se_carga_solo.py`, que vigila lo que se carga solo al empezar cada sesión.
 - **Las pruebas de los specs:** `python -m pytest specs -q`. Son 118; el 07/12 por la mañana fallaban 109; lo que falta está en `memoria/PROGRESO.md`.
 - **La puerta dice la verdad (E1, 07/12):** cuenta lo que mira; si mira nada o una comprobación se rompe, falla; cada pieza tiene que compararla alguna fuente: un borde medido en al menos una foto con cámara que la ve (las demás, aviso: D13) o, si no la ve ninguna, un alzado que dice de qué fuente sale; las comprobaciones que trae el documento se juzgan (máx(0,30 m; 2 %), y no con su propia fuente); y el visor no se empaqueta sin la puerta en verde para ese volumen.
 

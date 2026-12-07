@@ -23,8 +23,8 @@ Se relee al empezar y después de cada resumen. Lo que no esté aquí o en `memo
 | E6 | Procedencia y supuestos con datos | **Aceptado** 07/12 (ayudante) | 0/14 → 14/14. Volúmenes iguales; puerta: Crematorio 16 → 17, Salut 23 (cambian dos motivos), Instituto 7 |
 | E8 | El programa solo, desde las marcas del lector | **Aceptado** 07/12 (en el edificio inventado; los reales aún sin marcas.json) | 0/4 → 4/4. Solape 99 %, puerta en verde; con cada dato estropeado, en rojo con su motivo |
 | A1 | Un solo camino | **Aceptado** 07/12 | 0/9 → 9/9 (de punta a punta con el edificio inventado) |
-| A2 | El agente dentro del camino | Casi: falta A2.6 (calidad con 91 fotos reales; ayudante en marcha) | 0/6 → 5/6 |
-| A5 | El mapa sale del código | Casi: A5.3 espera a evaluaciones/agente.json (A2.6) | 0/5 → 4/5 |
+| A2 | El agente dentro del camino | Casi: A2.6 sin pasar por el lado con posición de cámara (0,50 de 0,90; D19, pregunta a Pablo) | 0/6 → 5/6. Precisión 1,00, recuperación 0,67, vista 0,95 con 91 fotos reales |
+| A5 | El mapa sale del código | **Aceptado** 07/12 | 0/5 → 5/5 |
 
 ## Diario
 
@@ -34,3 +34,13 @@ Se relee al empezar y después de cada resumen. Lo que no esté aquí o en `memo
 - 07/12 · E2, A3, E3, E5 (ayudantes en copias aparte) y E4, E8 (medir.py), A4.1 y A4.4 hechos. Decisiones D11–D14. Specs: 109 → 39 fallos. Producto: 156 + 3 saltadas (las 164 del legado corren con `python -m pytest legado`).
 - Lección de git: con commits de unión, no `pull --rebase` (los aplana); comprobar antes si el remoto va por delante.
 - 07/12 · A1, A2 (salvo A2.6), A4.3, A5 (salvo A5.3), E6 (ayudante) y E7.3. Specs: 112 de 118. Página de estado y petición #1 al día (15:37).
+- 07/12 · Revisión con ojos limpios (tester y usuario): la puerta podía ponerse en verde sin comparar nada, el camino entregaba con el examen suspendido y la salida no se entendía. Arreglado con comprobaciones generales y una prueba nueva; «En corto» en la puerta.
+- 07/12 · A2.6 medido (D19), A5 completo. **Specs: 113 de 118.** Producto: 157 + 3 saltadas; legado 164 + 5.
+
+## Cierre del 07/12
+
+Lo que queda y por qué:
+- **M1:** que Pablo una la petición de cambios #1.
+- **A2.6:** el lado de la foto con solo la posición de la cámara no llega (0,50 de 0,90). Pregunta a Pablo (D19).
+- **E7.1 (×3):** pasar los tres edificios reales a marcas.json y al camino. Hace falta un lector con las fotos reales (en el Drive de Pablo) y, para el Crematorio y el Instituto, que medir.py sepa de piezas no redondas (E10). El Salut, torre redonda como el inventado, va primero (D18).
+- **El examen del Salut** no ha cambiado: el volumen es el mismo. Mejorará cuando el Salut entre por medir.py.

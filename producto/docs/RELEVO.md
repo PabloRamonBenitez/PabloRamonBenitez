@@ -172,7 +172,7 @@ Aquí, el detalle técnico de los puntos que dependen del vídeo:
   izquierda); y si el disco apoya sobre el bloque o está encajado 3 m.
 - Si se lanza el buscador con las peticiones del tablero (consume cuota de pago).
 - En el primer edificio: las cuatro relaciones «apoya sobre» de la torre (remate sobre visera, visera sobre banda…) que asignó Claude al
-  leer las fotos, sin medir (`casos/salut/zonas.json`, «juntas»). Si Pablo las da por buenas, entran como relaciones declaradas y tres
+  leer las fotos, sin medir (`examen/salut/zonas.json`, «juntas»). Si Pablo las da por buenas, entran como relaciones declaradas y tres
   supuestos pasan a medidos.
 - Límite honrado ya dicho: de un edificio demolido con solo fotos de archivo sueltas saldrá un volumen acotado con márgenes (tablero),
   no una superficie medida (motor de forma), salvo que aparezca vídeo o una serie de fotos seguidas.

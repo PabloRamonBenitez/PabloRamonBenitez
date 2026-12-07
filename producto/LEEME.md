@@ -28,10 +28,10 @@ El Hotel Salut hecho a mano está en `../maqueta_salut/` (solo lectura).
 python -m curador "Nombre" "Ciudad" --salida /ruta/fuera/del/repo --epoca 1975-2026
 python -m pytest -q curador/tests expediente/tests
 python -m expediente.exportar_salut          # rehace casos/salut/ desde maqueta_salut/ (sin escribir en ella)
-python -m expediente.verificador casos/salut  # revisión de dos referencias → casos/salut/revision.md
-python -m expediente.regresiones_salut        # reintroduce 12 errores históricos y comprueba cuáles detecta → casos/salut/regresiones.md
+python -m expediente.verificador casos/salut  # revisión de dos referencias → examen/salut/revision.md
+python -m expediente.regresiones_salut        # reintroduce 12 errores históricos y comprueba cuáles detecta → examen/salut/regresiones.md
 python -m expediente.importar_matriz_salut    # matriz zonas × fotos del Salut al expediente (necesita el historial de git)
-python -m expediente.matriz casos/salut       # matriz con el estado de hoy → casos/salut/matriz.md
+python -m expediente.matriz casos/salut       # matriz con el estado de hoy → examen/salut/matriz.md
 python -m pantalla.empaquetar casos/salut DIR_FOTOS DIR_FUERA_DEL_REPO volumen/modelo_salut.npz   # datos de la pantalla (ver pantalla/LEEME.md)
 python medir_fachada.py foto.jpg --planta-m 3.1 --json salida.json
 python volumen/volumen.py

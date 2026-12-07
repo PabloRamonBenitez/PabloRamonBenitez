@@ -1,0 +1,12 @@
+[
+ {
+  "fecha": "2026-12-07T02:53",
+  "version": "0de93bf+sin_commit",
+  "solape": 0.599,
+  "distancia_media": 1.55,
+  "alto_metodo": 45.94,
+  "aprobado": false,
+  "nota": "primera entrega del lector a ciegas (examinada antes del commit; mismo contenido)",
+  "huella": "2ccbf969c9e2"
+ }
+]

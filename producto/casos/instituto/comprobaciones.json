@@ -126,6 +126,21 @@
    "vista": "planta"
   },
   {
+   "comprobacion": "fotos_independientes",
+   "correcciones": "C54 X2",
+   "que": "las medidas de «frontal» salen de un solo plano acotado (alzado_principal): manda en sus cotas, pero ninguna otra fuente lo comprueba",
+   "gravedad": "aviso",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "trazos_en_el_borde",
+   "correcciones": "C02 X3",
+   "que": "el trazo «torre» llega al borde de arriba de la imagen (2000×902 px): la pieza puede seguir fuera y ese final no está medido",
+   "gravedad": "falla",
+   "pieza": "torre",
+   "vista": "frontal"
+  },
+  {
    "comprobacion": "cerradas",
    "correcciones": "C54",
    "que": "solo 2 de 52 variables (4 %) están cerradas con dos fuentes independientes",
@@ -176,7 +191,7 @@
   }
  ],
  "resumen": {
-  "fallan": 5,
-  "avisos": 12
+  "fallan": 6,
+  "avisos": 13
  }
 }

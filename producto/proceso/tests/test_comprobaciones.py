@@ -1,4 +1,5 @@
 """Comprobaciones: un volumen que devuelve sus alzados no da ningún fallo; si un trazo dice más de lo que da el volumen, falla y dice cuánto."""
+import pytest
 import copy
 from proceso import comprobaciones as cp
 
@@ -55,3 +56,35 @@ def test_vistas_sin_escala_angulos_y_partes(tmp_path):
     assert "torre" in cp.partes_sin_volumen(str(tmp_path), d)[0]["que"]
     json.dump({"medidas": [{"pieza": "cuerpo", "variable": "zt", "valor": 9, "fuente": None, "metodo": "valor_del_modelo_sin_fuente"}]}, open(tmp_path / "tablero.json", "w"))
     assert cp.valores_sin_fuente(str(tmp_path))[0]["pieza"] == "cuerpo"
+
+
+def _foto(archivo, viene_de, mecanismo="google_earth", **k):
+    return dict(tipo="frontal", fuente=f"{archivo} (prueba)", archivo=f"{archivo}.jpg", tamano=[100, 100], escala=dict(de=[0, 90], a=[50, 90], metros=10.0, viene_de=viene_de, mecanismo=mecanismo), **k)
+
+
+def test_las_medidas_de_una_foto_se_comprueban_con_otra_independiente():
+    M = {"en_metros": True}
+    d = dict(vistas={"planta": dict(M), "a": _foto("F1", "la visera de Google Earth", distancia=100.0), "b": _foto("F2", "sus anillos frente a los de F1", distancia=101.0)},
+             trazos={"p": dict(vista="planta", puntos=[[0, 0], [4, 0], [4, 3], [0, 3]]), "f": dict(vista="a", puntos=[[10, 90], [40, 90], [40, 60], [10, 60]]),
+                     "g": dict(vista="b", pieza="caja", puntos=[[10, 90], [40, 90]])},
+             piezas=[dict(id="caja", modo="interseccion", recortes=["p", "f"])])
+    H = cp.fotos_independientes(d); que = " ".join(h["que"] for h in H if h["gravedad"] == "falla")
+    assert "salen de una sola foto" in que and "dice venir de «google_earth» pero sale de otra foto" in que     # F2 toma la escala de F1: no comprueba nada
+    d["vistas"]["b"] = _foto("F2", "la visera de Google Earth, medida en esta foto", distancia=60.0)
+    assert not [h for h in cp.fotos_independientes(d) if h["gravedad"] == "falla"]                        # otra foto, desde otro sitio, con su escala: comprueba
+
+
+def test_trazos_en_el_borde_de_la_foto_y_supuestos_que_pesan():
+    import manifold3d as m3
+    M = {"en_metros": True}
+    d = dict(vistas={"planta": dict(M), "a": _foto("F1", "Google")}, trazos={"p": dict(vista="planta", puntos=[[0, 0], [4, 0], [4, 3], [0, 3]]),
+                                                                           "f": dict(vista="a", puntos=[[1, 90], [40, 90], [40, 60], [1, 60]])},
+             piezas=[dict(id="caja", modo="interseccion", recortes=["p", "f"])])
+    H = cp.trazos_en_el_borde(d); assert H and H[0]["gravedad"] == "falla" and "izquierdo" in H[0]["que"]
+    d["trazos"]["f"]["sigue_fuera"] = "el final sale de la planta del satélite"; assert cp.trazos_en_el_borde(d)[0]["gravedad"] == "aviso"
+    S = dict(piezas={"grande": m3.Manifold.cube((10, 10, 10)), "ala": m3.Manifold.cube((10, 5, 4)).translate((10, 0, 0))}, total=None)
+    S["total"] = S["piezas"]["grande"] + S["piezas"]["ala"]
+    e = dict(trazos={}, piezas=[dict(id="grande"), dict(id="ala", fondo_supuesto=True)])
+    H = cp.supuestos_que_pesan(e, S); assert H[0]["gravedad"] == "falla" and H[0]["numero"] == pytest.approx(200 / 1200, abs=1e-3)
+    S["piezas"]["ala"] = m3.Manifold.cube((10, 1, 4)).translate((10, 0, 0)); S["total"] = S["piezas"]["grande"] + S["piezas"]["ala"]
+    assert cp.supuestos_que_pesan(e, S)[0]["gravedad"] == "aviso"

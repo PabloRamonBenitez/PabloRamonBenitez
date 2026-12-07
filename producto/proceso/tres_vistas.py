@@ -43,8 +43,15 @@ visto en perspectiva se lleva a verdadera magnitud, y lo que haya en ese plano s
 una foto en perspectiva por dos circunferencias concéntricas de radio conocido (los anillos de una plataforma): sin saber la cámara. Varias plantas sobre la misma imagen de
 arriba, cada una con su frente, sitúan varias piezas en el mismo lugar; {"copia_de", "marco", "espejo"} repite una pieza igual.
 
-volumen: escribe SALIDA/lamina.png (planta, alzados y sección, acotados, y el volumen), un .stl por pieza, total.stl y medidas.json; con
---fotos, cada vista con el volumen dibujado encima de su foto (sobre_<vista>.jpg). Las fotos no se guardan nunca en el repositorio.
+Una foto hecha desde cerca dice desde dónde está hecha: "distancia" (metros de la cámara al plano de sus trazos) y "ojo" (el punto de ese
+plano, en metros, al que mira). Entonces cada trazo puede decir a qué "fondo" está (metros más lejos que ese plano; negativo, más cerca) y
+se pasa a metros sin construirlo a mano; y el volumen se mira desde esa cámara con lo tapado tapado: un peto tapa el pie de lo que hay
+detrás y una visera el arranque de lo de encima, así que lo que se compara con la foto es lo que se ve (lo_que_ve_la_camara,
+trazos_contra_lo_que_se_ve: a cuántos píxeles queda cada trazo del borde del volumen que se ve).
+
+volumen: escribe SALIDA/lamina.png (planta, alzados y sección, acotados, y el volumen), un .stl por pieza, total.stl y medidas.json (con
+"trazos_sobre_fotos": cada trazo de una foto con cámara frente al volumen); con --fotos, cada vista con el volumen dibujado encima de su
+foto (sobre_<vista>.jpg; en una foto con cámara, solo lo que se ve, y en morado los trazos que se separan). Las fotos no se guardan nunca en el repositorio.
 """
 import json, math, os, sys
 import numpy as np
@@ -117,10 +124,25 @@ def a_pixeles(v, uv, tipo="frontal"):
     s, d, n, p0, v0 = _marco(v, tipo); W = (np.asarray(uv, float).reshape(-1, 2) - v0) / s; return p0 + W[:, :1] * d + W[:, 1:] * n
 
 
+def a_su_fondo(v, U, fondo):
+    """Lo que en una foto hecha desde cerca ("distancia", "ojo") está `fondo` metros más lejos que el plano de los trazos (negativo: más
+    cerca), llevado a su verdadera magnitud: en la foto lo lejano sale más pequeño y lo cercano más grande, así que en metros de su plano
+    se estira o se encoge alrededor del punto al que mira la cámara. `fondo`: un número o uno por punto."""
+    D = float(v["distancia"]); o = np.array(v.get("ojo", [0, 0]), float); U = np.asarray(U, float); f = np.asarray(fondo, float).reshape(-1)
+    if len(f) == 1: f = np.full(len(U), f[0])
+    elif len(f) != len(U): raise ValueError(f"«fondo» tiene que ser un número o uno por punto ({len(U)})")
+    return o + (U - o) * ((D + f) / D)[:, None]
+
+
 def trazo(doc, nombre):
-    """Un trazo en metros, en los ejes de su vista. Devuelve (puntos N×2, tipo de vista)."""
+    """Un trazo en metros, en los ejes de su vista. Devuelve (puntos N×2, tipo de vista).
+    Un trazo de una foto hecha desde cerca puede decir a qué "fondo" está (metros más lejos que el plano de los trazos; negativo, más
+    cerca): una fachada por delante del eje, la punta de una visera corrida hacia la cámara. Se pasa a metros en su plano, sin construirlo a mano."""
     if nombre not in doc.get("trazos", {}): raise ValueError(f"no existe el trazo «{nombre}»")
-    t = doc["trazos"][nombre]; tipo = _tipo(doc, t["vista"]); U = a_metros(doc["vistas"][t["vista"]], t["puntos"], tipo)
+    t = doc["trazos"][nombre]; v = doc["vistas"][t["vista"]]; tipo = _tipo(doc, t["vista"]); U = a_metros(v, t["puntos"], tipo)
+    if t.get("fondo") is not None:
+        if not v.get("distancia"): raise ValueError(f"«{nombre}» dice a qué fondo está, pero su vista no dice desde dónde está hecha la foto (\"distancia\", \"ojo\")")
+        U = a_su_fondo(v, U, t["fondo"])
     if t.get("simetrico"):
         if tipo == "lateral": raise ValueError(f"«{nombre}»: un trazo simétrico tiene que estar en la planta o en el frontal")
         U = np.vstack([U, (U * [-1, 1])[::-1]])
@@ -404,6 +426,74 @@ def silueta(m, tipo, vista=None):
     return [p for p in (np.asarray(q) for q in c.to_polygons()) if area(p) > 0.02]
 
 
+def camara_de_vista(doc, vista):
+    """La cámara (3 × 4) de una foto hecha desde cerca ("distancia" y "ojo"): lleva un punto del lugar, en metros, a sus píxeles con la
+    perspectiva de la foto (la misma que usa silueta). None si la vista no dice desde dónde está hecha la foto."""
+    v = doc["vistas"][vista]; tipo = _tipo(doc, vista)
+    if not v.get("distancia") or v.get("plano") or v.get("suelo") or v.get("en_metros"): return None
+    s, d, n, p0, v0 = _marco(v, tipo); A = np.c_[d, n] / s; K = np.eye(3); K[:2, :2] = A; K[:2, 2] = p0 - A @ v0
+    i, j = EJES[tipo]; k = MIRA[tipo]; sg = _sentido(v) if tipo == "frontal" else -_sentido(v); D = float(v["distancia"]); o = np.array(v.get("ojo", [0, 0]), float)
+    M = np.zeros((3, 4)); M[0, i] = 1; M[0, k] = sg * o[0] / D; M[1, j] = 1; M[1, k] = sg * o[1] / D; M[2, k] = sg / D; M[2, 3] = 1
+    vuelta = paso_de_marco(doc, marco_de_vista(doc, vista), lugar(doc)); vuelta = np.linalg.inv(np.vstack([vuelta, [0, 0, 0, 1]]))
+    return K @ M @ vuelta
+
+
+def lo_que_ve_la_camara(doc, S, vista, tam=None):
+    """El volumen visto desde la cámara de una foto, con lo que tapa cada pieza tapado: qué pieza se ve en cada píxel y dónde hay un
+    borde que se ve (silueta, aristas, el encuentro entre dos piezas). Desde abajo, un peto tapa el pie de lo que hay detrás y una visera
+    tapa el arranque de lo de encima: lo que se compara con la foto es lo que se ve, no la figura entera de cada pieza.
+    Devuelve {"pieza": índice por píxel (-1: nada), "ids", "borde", "z"} o None si la vista no tiene cámara o tamaño."""
+    P = camara_de_vista(doc, vista); tam = tam or doc["vistas"][vista].get("tamano")
+    if P is None or not tam: return None
+    from .vista3d import render
+    ids = [i for i, m in S["piezas"].items() if not m.is_empty()]; V, F, de, base = [], [], [], 0
+    for q, i in enumerate(ids):
+        g = S["piezas"][i].to_mesh(); Vi = np.asarray(g.vert_properties, float)[:, :3]; Fi = np.asarray(g.tri_verts, np.int64)
+        V.append(Vi); F.append(Fi + base); de.append(np.full(len(Fi), q)); base += len(Vi)
+    R = render(np.vstack(V), np.vstack(F), P, (int(tam[0]), int(tam[1])), aristas=25.0); de = np.concatenate(de)
+    pz = np.where(R["cara"] >= 0, de[np.maximum(R["cara"], 0)], -1); b = R["borde"].copy()
+    b[:, :-1] |= pz[:, :-1] != pz[:, 1:]; b[:-1, :] |= pz[:-1, :] != pz[1:, :]
+    return dict(pieza=pz, ids=ids, borde=b, z=R["z"])
+
+
+def _cada(P, paso):
+    """Una polilínea remuestreada cada `paso` (en sus unidades)."""
+    P = np.asarray(P, float)
+    if len(P) < 2: return P
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    if L[-1] <= 0: return P[:1]
+    t = np.linspace(0, L[-1], max(2, int(L[-1] / paso) + 1)); return np.c_[np.interp(t, L, P[:, 0]), np.interp(t, L, P[:, 1])]
+
+
+def tolerancia_px(tam):
+    """Lo que puede separarse un trazo del borde que se ve del volumen: 3 píxeles, o el 0,4 % de la diagonal en una foto grande."""
+    return max(3.0, 0.004 * math.hypot(*tam))
+
+
+def trazos_contra_lo_que_se_ve(doc, S, vista, R=None):
+    """Cada trazo marcado en una foto con cámara frente a los bordes que esa cámara ve del volumen (lo tapado, tapado): a cuántos
+    píxeles queda de media, en el peor 10 % y como mucho, y la pieza cuyo borde tiene más cerca. Es «el volumen devuelve sus alzados» en
+    una foto en perspectiva. No cuentan los trazos construidos ni las líneas que solo se dibujan."""
+    import cv2
+    R = R or lo_que_ve_la_camara(doc, S, vista)
+    if R is None: return []
+    H, W = R["borde"].shape; dist, cual = cv2.distanceTransformWithLabels((~R["borde"]).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    from scipy.ndimage import maximum_filter
+    junto = maximum_filter(R["pieza"], size=3)                               # en la silueta, la pieza que hay al lado (fuera no hay ninguna)
+    yx = np.argwhere(R["borde"]); por_etiqueta = np.full(cual.max() + 1, -1)
+    if len(yx): por_etiqueta[cual[yx[:, 0], yx[:, 1]]] = np.where(R["pieza"][yx[:, 0], yx[:, 1]] >= 0, R["pieza"][yx[:, 0], yx[:, 1]], junto[yx[:, 0], yx[:, 1]])
+    lineas = set(doc.get("lineas", [])); out = []
+    for nombre, t in doc.get("trazos", {}).items():
+        if t["vista"] != vista or t.get("construido") or nombre in lineas: continue
+        Q = _cada(t["puntos"], 2.0); ok = (Q[:, 0] >= 0) & (Q[:, 0] < W) & (Q[:, 1] >= 0) & (Q[:, 1] < H)
+        if not ok.any(): continue
+        x, y = Q[ok, 0].astype(int), Q[ok, 1].astype(int); dd = dist[y, x]; pz = por_etiqueta[cual[y, x]]; pz = pz[pz >= 0]
+        cerca = R["ids"][int(np.bincount(pz).argmax())] if len(pz) else None
+        out.append(dict(trazo=nombre, pieza=t.get("pieza"), borde_de=cerca, media_px=round(float(dd.mean()), 1), p90_px=round(float(np.percentile(dd, 90)), 1),
+                        max_px=round(float(dd.max()), 1), puntos=int(ok.sum())))
+    return out
+
+
 def seccion(m, en=0.0):
     """El corte del sólido por el plano vertical X = en (por el eje, si es 0), visto desde el costado: polígonos en (fondo Y, alto Z)."""
     c = m.transform(np.array([[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, -en]], float)).slice(0.0)
@@ -515,11 +605,22 @@ def superponer(doc, S, vista, imagen, salida):
     vuelta = paso_de_marco(doc, marco_de_vista(doc, vista), lugar(doc)); vuelta = np.linalg.inv(np.vstack([vuelta, [0, 0, 0, 1]]))[:3]      # del lugar a los ejes de esta vista
     def linea(U, color, grosor, cerrar=True):
         P = [tuple(x) for x in a_pixeles(v, U, tipo)]; d.line(P + P[:1] if cerrar else P, fill=color, width=grosor)
-    for m in S["piezas"].values():
-        for c in silueta(m.transform(vuelta), tipo, v): linea(c, (60, 140, 255), 1)
-    for c in silueta(S["total"].transform(vuelta), tipo, v): linea(c, (255, 40, 40), 2)
+    R = lo_que_ve_la_camara(doc, S, vista, im.size)
+    if R is not None:                                                       # foto con cámara: solo lo que se ve, con lo tapado tapado
+        A = np.asarray(im).copy(); fuera = R["pieza"] < 0; sil = np.zeros_like(fuera)
+        sil[:, :-1] |= fuera[:, :-1] != fuera[:, 1:]; sil[:-1, :] |= fuera[:-1, :] != fuera[1:, :]
+        A[R["borde"] & ~sil] = (60, 140, 255); A[sil] = (255, 40, 40); im = Image.fromarray(A); d = ImageDraw.Draw(im)
+        malos = {x["trazo"]: x for x in trazos_contra_lo_que_se_ve(doc, S, vista, R) if x["media_px"] > tolerancia_px(im.size)}
+    else:
+        malos = {}
+        for m in S["piezas"].values():
+            for c in silueta(m.transform(vuelta), tipo, v): linea(c, (60, 140, 255), 1)
+        for c in silueta(S["total"].transform(vuelta), tipo, v): linea(c, (255, 40, 40), 2)
     for nombre, t in doc.get("trazos", {}).items():
-        if t["vista"] == vista and not t.get("construido"): linea(a_metros(v, t["puntos"], tipo), (255, 230, 0), 1, cerrar=False)
+        if t["vista"] == vista and not t.get("construido"):
+            P = [tuple(x) for x in np.asarray(t["puntos"], float)]
+            d.line(P, fill=(255, 0, 255) if nombre in malos else (255, 230, 0), width=2 if nombre in malos else 1)
+            if nombre in malos: d.text(P[0], f"{nombre}: {malos[nombre]['media_px']:.0f} px", fill=(255, 0, 255))
     im.save(salida, quality=90); return salida
 
 
@@ -599,6 +700,7 @@ ORDENES = """Órdenes (desde producto/):
 
 def _volumen(doc, salida, fotos=None):
     S = construir(doc); os.makedirs(salida, exist_ok=True); M = medidas(doc, S); lamina(doc, S, os.path.join(salida, "lamina.png"))
+    M["trazos_sobre_fotos"] = {n: trazos_contra_lo_que_se_ve(doc, S, n) for n in doc["vistas"] if camara_de_vista(doc, n) is not None and doc["vistas"][n].get("tamano")}
     for i, m in list(S["piezas"].items()) + [("total", S["total"])]: malla(m).export(os.path.join(salida, i + ".stl"))
     json.dump(M, open(os.path.join(salida, "medidas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for nombre, v in doc["vistas"].items() if fotos else []:

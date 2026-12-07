@@ -183,10 +183,17 @@ def apuntar(carpeta, R):
     los tres últimos intentos el solape no ha mejorado respecto al mejor anterior (CLAUDE.md, regla 5). Devuelve (historial, parar)."""
     import datetime, subprocess
     ruta = os.path.join(carpeta, "examen_historial.json"); H = json.load(open(ruta, encoding="utf-8")) if os.path.exists(ruta) else []
-    try: version = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=carpeta).stdout.strip()
+    try:
+        version = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=carpeta).stdout.strip()
+        if subprocess.run(["git", "status", "--porcelain", "--", "."], capture_output=True, text=True, cwd=carpeta).stdout.strip():
+            version += "+sin_commit"                              # lo examinado no es aún lo de esa versión: que el historial no engañe
     except Exception: version = ""
-    H.append(dict(fecha=datetime.datetime.now().isoformat(timespec="minutes"), version=version, solape=R["solape"], distancia_media=R["distancia_media"],
-                  alto_metodo=R["alto_metodo"], aprobado=R["aprobado"]))
+    import hashlib
+    r = os.path.join(carpeta, "tres_vistas.json"); huella = hashlib.sha1(open(r, "rb").read()).hexdigest()[:12] if os.path.exists(r) else ""   # la lectura examinada
+    nuevo = dict(fecha=datetime.datetime.now().isoformat(timespec="minutes"), version=version, solape=R["solape"], distancia_media=R["distancia_media"],
+                 alto_metodo=R["alto_metodo"], aprobado=R["aprobado"], huella=huella)
+    if H and H[-1].get("huella") == huella and abs(H[-1]["solape"] - R["solape"]) < 0.002: H[-1] = {**H[-1], **nuevo}   # volver a pasar lo mismo no es otro intento
+    else: H.append(nuevo)
     json.dump(H, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     parar = len(H) > 3 and max(h["solape"] for h in H[-3:]) <= max(h["solape"] for h in H[:-3])
     return H, parar

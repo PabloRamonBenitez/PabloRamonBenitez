@@ -192,3 +192,36 @@ def test_rotulos_que_se_pisan_o_se_salen():
     fig.text(0.98, 0.9, "esto se sale de la hoja por la derecha")
     pisan, salen = rotulos_que_se_pisan(fig); plt.close(fig)
     assert len(pisan) == 1 and len(salen) == 1
+
+
+def _remate_sobre_visera():
+    """Un remate (cilindro de radio 2, de 12 a 16 m) sobre una visera (disco de radio 6, de 10 a 12 m), y una foto hecha desde abajo
+    (ojo a 1 m) a 30 m del eje, 20 píxeles por metro en el plano del eje: la visera tapa el pie del remate."""
+    foto = dict(tipo="frontal", fuente="F1 (prueba)", archivo="F1.jpg", tamano=[1000, 1000], escala=dict(de=[0, 900], a=[200, 900], metros=10.0, mecanismo="google_earth"),
+                ancla=dict(punto=[500, 900], vale=[0, 0]), distancia=30.0, ojo=[0.0, 1.0])
+    al = lambda z: 900 - 20 * (1 + (z - 1) * 30 / (30 - 6))                                          # fila de lo que está 6 m por delante del eje
+    tr = {"vis_p": dict(vista="planta", puntos=circulo(6)), "vis_f": dict(vista="frontal_m", puntos=[[-6, 10], [6, 10], [6, 12], [-6, 12]]),
+          "rem_p": dict(vista="planta", puntos=circulo(2)), "rem_f": dict(vista="frontal_m", puntos=[[-2, 12], [2, 12], [2, 16], [-2, 16]]),
+          "pie_visto": dict(vista="foto", pieza="remate", puntos=[[470, al(12)], [530, al(12)]]),
+          "pie_entero": dict(vista="foto", pieza="remate", puntos=[[470, 900 - 20 * (1 + 11 * 30 / 28)], [530, 900 - 20 * (1 + 11 * 30 / 28)]])}
+    return dict(nombre="prueba", vistas={"planta": dict(M), "frontal_m": dict(tipo="frontal", **M), "lateral": dict(M), "foto": foto}, trazos=tr,
+                piezas=[dict(id="visera", modo="interseccion", recortes=["vis_p", "vis_f"]), dict(id="remate", modo="interseccion", recortes=["rem_p", "rem_f"])])
+
+
+def test_camara_de_una_foto_hecha_desde_cerca_y_trazos_a_otro_fondo():
+    d = _remate_sobre_visera(); P = tv.camara_de_vista(d, "foto"); x = P @ [2.0, -6.0, 12.0, 1.0]
+    assert np.allclose(x[:2] / x[2], [500 + 20 * 2 * 30 / 24, 900 - 20 * (1 + 11 * 30 / 24)])          # la misma perspectiva que silueta()
+    assert tv.camara_de_vista(d, "frontal_m") is None
+    v = d["vistas"]["foto"]; X = np.array([[3.0, 14.0], [-1.0, 2.0]]); Q = v["ojo"] + (X - v["ojo"]) * 30 / (30 - 4)   # lo que está 4 m por delante, visto en el plano
+    assert np.allclose(tv.a_su_fondo(v, Q, -4.0), X)
+    d["trazos"]["f"] = dict(vista="foto", puntos=tv.a_pixeles(v, Q, "frontal").tolist(), fondo=-4.0); assert np.allclose(tv.trazo(d, "f")[0], X)
+    d["trazos"]["g"] = dict(vista="frontal_m", puntos=[[0, 0], [1, 1]], fondo=2.0)
+    with pytest.raises(ValueError, match="desde dónde"): tv.trazo(d, "g")
+
+
+def test_lo_tapado_se_tapa_al_comparar_con_la_foto():
+    d = _remate_sobre_visera(); S = tv.construir(d); R = tv.lo_que_ve_la_camara(d, S, "foto")
+    fila_pie = int(900 - 20 * (1 + 11 * 30 / 28)); assert R["ids"][R["pieza"][fila_pie, 500]] == "visera"   # el pie del remate no se ve: delante está la visera
+    T = {x["trazo"]: x for x in tv.trazos_contra_lo_que_se_ve(d, S, "foto", R)}
+    assert T["pie_visto"]["media_px"] < 3 and T["pie_visto"]["borde_de"] in ("remate", "visera")      # lo que se ve: el canto de la visera
+    assert T["pie_entero"]["media_px"] > tv.tolerancia_px(d["vistas"]["foto"]["tamano"])             # el pie entero del remate no está donde lo ve la cámara

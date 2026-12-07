@@ -78,6 +78,12 @@
    "de": "Pablo",
    "cita": "El visor se tiene que poder colocar de distintas maneras para elegir qué pantalla quieres hacer más larga. Se tiene que poder dibujar en la planta; el 3D tiene que ser creado por el sistema; pon otro que se llame perspectiva donde se pueda dibujar sobre la foto. En todas las imágenes se tiene que poder dibujar sobre la foto. El alzado tiene que ser capaz de coger más de una foto.",
    "que_quiere": "Visores que se colocan y se agrandan a voluntad; dibujar sobre todas las fotos; un visor de perspectiva; el 3D, solo del sistema; varias fotos por visor."
+  },
+  {
+   "fecha": "2026-12-07",
+   "de": "Pablo",
+   "cita": "Cada vez que meto una medida en el alzado, en la planta y en la perspectiva, se tiene que regenerar en 3D, aunque esté mal, para ir acotando y saber qué medidas tengo que meter.",
+   "que_quiere": "Un 3D vivo que sale de lo que se marca, con lo supuesto a la vista y lo que falta dicho."
   }
  ],
  "decisiones": [
@@ -332,7 +338,7 @@
    "id": "D21",
    "fecha": "2026-12-07",
    "de": "Pablo",
-   "decision": "La interfaz es la Mesa del edificio (pantalla/mesa_del_edificio.html): cuatro visores, planta sobre el satélite, alzado y perspectiva con las fotos, y el 3D, que hace el sistema con las piezas de la planta y las alturas del alzado. En la planta, el alzado y la perspectiva se dibuja sobre la foto (línea recta y trazo a mano, en colores); la escala la pone el usuario a mano; la referencia del alzado es una medida de la planta. Alzado y perspectiva cogen varias fotos. Los visores se colocan dos por dos, uno grande y tres al lado, uno grande arriba o cuatro en fila, y las separaciones se arrastran. Debajo, la tira de fotos con su botón para subir más. Lo que el usuario hace se guarda en la base de datos de la página (colección edificios), que Claude lee.",
+   "decision": "La interfaz es la Mesa del edificio (pantalla/mesa_del_edificio.html): cuatro visores, planta sobre el satélite, alzado y perspectiva con las fotos, y el 3D, que hace el sistema con las piezas de la planta y las alturas del alzado. En la planta, el alzado y la perspectiva se dibuja sobre la foto (línea recta y trazo a mano, en colores); la escala la pone el usuario a mano; la referencia del alzado es una medida de la planta. Alzado y perspectiva cogen varias fotos. Los visores se colocan dos por dos, uno grande y tres al lado, uno grande arriba o cuatro en fila, y las separaciones se arrastran. Debajo, la tira de fotos con su botón para subir más. Lo que el usuario hace se guarda en la base de datos de la página (colección edificios), que Claude lee. El 3D se rehace con cada cambio: las piezas salen siempre, con altura supuesta en rojo si no hay medida, ámbar con una medida y verde con dos que coinciden (±5 %); lo dibujado y medido en la planta va al suelo; cada foto del alzado se levanta sobre el lado de la planta de su referencia, con lo dibujado encima; y dice qué falta. Las fotos se pasan de la tira a cualquier visor arrastrando (ratón y dedo) o con el «+» de cada visor.",
    "por_que": "Pablo: «el usuario viene aquí a representar un edificio, no viene aquí a leer». La interfaz anterior (planos del tablero, cajas de puntos y mucho texto) le resultaba absurda.",
    "se_queda": "El visor de STL (pantalla/visor_stl.html) para ver volúmenes terminados.",
    "descartado": "La Mesa del 04/12, que salía del bucle antiguo del tablero.",

@@ -38,7 +38,7 @@ import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__)); PRODUCTO = os.path.join(AQUI, "..")
 sys.path.insert(0, PRODUCTO); sys.path.insert(0, os.path.join(PRODUCTO, "entrenamiento"))
 LISTA = os.path.join(AQUI, "examen_algoritmo_lista.json"); SALIDA = os.path.join(AQUI, "algoritmo.json")
-CMP_DIR = os.environ.get("CMP_DIR", "/tmp/claude-0/s/969827010732/scratchpad/cmp")
+CMP_DIR = os.environ.get("CMP_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "entrenamiento", "datos_cmp"))   # fuera de git; o donde diga CMP_DIR
 PASO_M = 3.0             # metros entre filas de ventanas, para dar la escala
 LADO = 512               # lado mayor de la entrada para ECP y TMBuD
 M_TMBUD = 0.03           # m/px que se da en los trozos de TMBuD (sin filas no hay paso del que sacarla)

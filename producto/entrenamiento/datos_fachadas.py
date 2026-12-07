@@ -29,7 +29,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from comun import CLASES  # noqa: E402
 
-FACHADAS = os.environ.get("FACHADAS_DIR", "/tmp/claude-0/s/969827010732/scratchpad/fachadas")
+FACHADAS = os.environ.get("FACHADAS_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos_fachadas"))   # fuera de git; o donde diga FACHADAS_DIR
 EDIFICIO, NO_VENTANA, IGNORAR = 100, 101, 255
 EDIFICIO_CLASES = [CLASES.index(c) for c in ("fachada", "comisa", "antepecho", "balcón", "persiana", "deco", "moldura", "pilar", "local")]
 F, V, P = CLASES.index("fondo"), CLASES.index("ventana"), CLASES.index("puerta")

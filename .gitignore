@@ -4,3 +4,4 @@ __pycache__/
 .claude/settings.local.json
 producto/entrenamiento/datos_cmp/
 _cache_http/
+producto/entrenamiento/datos_fachadas/

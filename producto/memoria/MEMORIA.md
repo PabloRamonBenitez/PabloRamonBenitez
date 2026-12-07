@@ -27,6 +27,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - **D08 · 07/12/2026 · vigente.** experimentos/ se lleva a legado/: el buscador anterior, el render sintético, el triaje con CLIP, el contador por bandas y el asistente de dos clics. *Por qué:* Nadie los usa (ARQUITECTURA, apartado 3) y citaban carpetas temporales que ya no existen. *Se queda:* Lo aprendido del buscador pasó al agente (curador/). *Afecta a:* legado/experimentos.
 - **D09 · 07/12/2026 · vigente.** La puerta solo mira el volumen: lo del proceso antiguo (tablero, cadena, bordes a ojo) va en un informe aparte que no bloquea, y comprobaciones.json solo lo escribe la puerta. *Por qué:* Spec E1: 8 de las 11 fallas del Salut venían del tablero antiguo, no del volumen; y dos programas escribían el mismo archivo. *Se descartó:* Borrar esas comprobaciones: siguen en el informe del proceso; las que necesitan el legado (peticiones a Pablo, textos para Pablo) solo con «python -m proceso.comprobaciones --con-legado». *Afecta a:* proceso/puerta.py, proceso/comprobaciones.py.
 - **D10 · 07/12/2026 · vigente.** Un intento del examen solo cuenta si cambia el volumen construido (huella de la malla), y la regla de los tres intentos es una función, examen.hay_que_parar. *Por qué:* Spec E7: dos de los tres intentos del 07/12 no cambiaron el volumen y contaron igual. *Se queda:* La línea del lector a ciegas sigue parada: se le dijo a Pablo el 07/12 y no ha cambiado nada que la reabra. *Afecta a:* proceso/examen.py.
+- **D12 · 07/12/2026 · vigente.** Un solo modelo del algoritmo, registrado en modelos/registro.json con su huella; se quitan las tres copias de entrenamiento/ckpt*/ (una repetida, la v2 y la entrenada con imágenes de la maqueta). *Por qué:* Spec A3.5 (aprobado por Pablo el 07/12). La copia entrenada con la maqueta no puede usarse sin contaminar el examen. *Se descartó:* Mantenerlas en el árbol: siguen en el historial de git (commit d3dde43) por si hacen falta. *Afecta a:* entrenamiento/, modelos/registro.json.
 
 ## Conocimiento: lo aprendido, y la prueba que lo vigila
 
@@ -42,6 +43,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - Ningún programa general lleva el nombre de un edificio. *Vigila:* `test_ningun_codigo_generico_nombra_un_edificio`. *De dónde:* Pablo: «es un método, no un edificio» (12 veces).
 - Cada pieza se compara con al menos un borde medido en cada foto con cámara que la ve; marcar sus trazos como «construido» no la libra. *Vigila:* `test_E1_3_pieza_sin_ningun_borde_comparado_falla piezas_comparadas_con_fotos`. *De dónde:* Spec E1: en el Salut, los 19 trazos que dan forma a sus piezas estaban marcados «construido» y no se comparaban.
 - Las comprobaciones que trae el propio documento se juzgan: fuera de máx(0,30 m; 2 %) fallan, y comparar con la misma fuente de la que sale la medida no comprueba nada. *Vigila:* `comprobaciones_del_documento test_E1_4_comparar_con_su_propia_fuente_falla`. *De dónde:* Spec E1.
+- El algoritmo entrenado ve bien las ventanas solo con 10–26 px de alto: la foto se escala antes de leerla, las plantas se cuentan ajustando una rejilla a las filas y, sin ventanas o con la cara sin enderezar, dice «no aplica» en vez de dar un número. *Vigila:* `test_A3_2_en_rejillas_dentro_del_rango_cuenta_bien test_A3_3_fuera_de_su_rango_dice_que_no_aplica`. *De dónde:* Spec A3, 07/12.
 
 ## Componentes
 
@@ -49,7 +51,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 |---|---|---|---|---|
 | etapa «buscar» | El agente busca fotos, planos y textos del edificio | vivo | `curador/` | `curador/datos/crematorio_estado.json` |
 | etapa «clasificar» | De cada imagen: si es el edificio, desde qué lado y qué piezas se ven | vivo | `curador/` | — |
-| etapa «leer» | El algoritmo entrenado propone y el lector confirma las marcas de cada foto | vivo | `proceso/detalles.py` | — |
+| etapa «leer» | El algoritmo entrenado propone forjados y filas (proceso/algoritmo.py, proponer_marcas) y el lector confirma | vivo | `proceso/algoritmo.py` | — |
 | etapa «medir» | Escalas, cámaras y metros, hasta tres_vistas.json | vivo | `proceso/` | — |
 | etapa «construir» | Tres vistas → volumen por piezas | vivo | `proceso/tres_vistas.py` | — |
 | etapa «comprobar» | Las comprobaciones del volumen y la puerta | vivo | `proceso/puerta.py` | — |
@@ -65,12 +67,13 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 | herramientas | Un segundo visor y utilidades de render (sobra: un solo visor, A4) | legado | `herramientas/` | — |
 | legado | Lo muerto o congelado, con su decisión | archivado | `legado/` | — |
 | memoria | Esta memoria, la auditoría, el encargo y los aportes de Pablo | vivo | `memoria/` | — |
-| modelos | El algoritmo entrenado: SegFormer B0 (ventana, puerta, balcón, cornisa…), sin red | vivo | `modelos/segformer_b0_cmp/` | coincidencia media 0,466; ventana 0,59; cuenta mal las plantas y nunca dice «no puedo» (A3) |
+| modelos | El algoritmo entrenado: SegFormer B0 (ventana, puerta, balcón, cornisa…), sin red | vivo | `modelos/segformer_b0_cmp/` | CMP: coincidencia media 0,462, ventana 0,595; rejillas dibujadas: plantas y paso exactos en 17 de 17; dice «no aplica» sin ventanas, con ventanas diminutas o la cara sin enderezar (A3). Sin medir con fotos reales. |
 | pantalla | El visor de Pablo y su empaquetador | vivo | `pantalla/` | — |
 | proceso | El método: tres vistas, cámaras, comprobaciones, puerta, examen y camino | vivo | `proceso/` | `proceso/tests` |
 | representador | Generador de volumen antiguo (expediente; huella × altura) | legado | `representador/` | — |
 | specs | Los 14 specs y sus pruebas: la definición de «hecho» | vivo | `specs/` | `specs/pruebas` |
 | volumen | Generador de volumen antiguo y el modelo verificado del Salut | legado | `volumen/` | — |
+| evaluaciones | Cómo se mide la calidad de las piezas vivas (hoy el algoritmo entrenado: CMP y rejillas dibujadas) | vivo | `evaluaciones/` | `evaluaciones/algoritmo.json` |
 
 ## Aportes de Pablo, y dónde están a salvo
 

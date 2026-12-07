@@ -23,6 +23,7 @@ Las fotos
   trazos_en_el_borde   C02 X3       un trazo que construye una pieza y llega al borde de la imagen: ese final no está medido
   supuestos_que_pesan  C02 C62 X4   cuánto volumen cuelga de algo supuesto (más del 10 %: falla)
   anillos_de_fotos     C54 X2       una foto inclinada situada por anillos mide radios y cotas con su cámara: se comparan con las piezas
+  plantas_de_las_fotos C06          el algoritmo entrenado cuenta plantas, paso y huecos en cada fachada enderezada: el volumen los tiene
   bordes_a_ojo         C19          comparaciones hechas con una cámara puesta a ojo, sin situar
   cobertura_de_fotos   C01 C54      cada pieza se compara con TODAS las fotos que la ven, no con una
   escala_con_objetos   C12          medidas sacadas de personas o coches habiendo medidas de Google Earth
@@ -60,7 +61,7 @@ CORRECCIONES = dict(alzados_devueltos="C28 C13 C50", barrido_entre_formas="C18 C
                     cerradas="C54", peticiones_a_pablo="C03", huecos_iguales="C22", detalle_antes_que_cuerpo="C56", piezas_que_se_cruzan="C09",
                     textos_para_pablo="C14 C21", fuente_elegida="C39", rotulos="C61", archivo_3d="C63",
                     lo_que_se_ve="C28 C13 X1", fotos_independientes="C54 X2", trazos_en_el_borde="C02 X3", supuestos_que_pesan="C02 C62 X4",
-                    anillos_de_fotos="C54 X2", piezas_comparadas_con_fotos="C01 C28", comprobaciones_del_documento="C54 X2", misma_profundidad="C13 C28 X5", alturas_libres="C10", archivo_entregado="C80", fuentes_sin_fecha="C57")
+                    anillos_de_fotos="C54 X2", piezas_comparadas_con_fotos="C01 C28", comprobaciones_del_documento="C54 X2", misma_profundidad="C13 C28 X5", alturas_libres="C10", archivo_entregado="C80", fuentes_sin_fecha="C57", plantas_de_las_fotos="C06")
 # X1…X4: errores que no encontró Pablo sino el examen (proceso/examen.py) y que ninguna comprobación veía (docs/CORRECCIONES_PABLO.md)
 
 
@@ -426,6 +427,57 @@ def anillos_de_fotos(doc, S):
                 if rv and abs(rf - rv) > max(0.30, 1.5 * m, 0.02 * rv):
                     out.append(_hallazgo("anillos_de_fotos", f"el radio de «{i}» (borde de {'arriba' if arriba else 'abajo'}) es {rv:.2f} m en el volumen y la foto lo mide en {rf:.2f} m (±{m:.2f})",
                                          pieza=i, vista=nombre, numero=round(rf - rv, 2)))
+    return out
+
+
+def _m_por_px_de(v):
+    """Los metros por píxel de la cara de una fachada: los que declara, o los de la escala de la vista."""
+    f = v.get("fachada") or {}
+    if f.get("m_por_px"): return float(f["m_por_px"])
+    e = v.get("escala") or {}
+    if e.get("de") and e.get("a") and e.get("metros"):
+        d = float(np.hypot(*np.subtract(e["a"], e["de"]))); return float(e["metros"]) / d if d > 0 else None
+    return None
+
+
+def plantas_de_las_fotos(carpeta, doc, S, holgura=0.9):
+    """C06: lo que se cuenta en una foto, el volumen lo tiene. Cada vista que declara "fachada" ({pieza, m_por_px}: su foto es la cara
+    enderezada de esa pieza) se pasa por el algoritmo entrenado (proceso/algoritmo.py). Si aplica, cuenta las plantas y mide su paso
+    en metros, una medida de la altura de un piso que no depende del volumen. Falla si:
+      - el volumen es más bajo que las plantas que la foto ve (mín × paso, con un cuarto de planta de margen);
+      - en el volumen cabe al menos otra planta entera (holgura: 0,9 de planta) por encima de las que la foto puede tener (máx × paso);
+      - el volumen tiene otro número de huecos en esa vista que los que el algoritmo ve (detalles de la vista).
+    Si la foto no está o el algoritmo no aplica, se dice como aviso: no se da por mirada."""
+    out = []
+    for nombre, v in (doc.get("vistas") or {}).items():
+        f = v.get("fachada")
+        if not f: continue
+        pieza = f.get("pieza"); m = _m_por_px_de(v)
+        ruta = v.get("archivo") and (v["archivo"] if os.path.isabs(v["archivo"]) else os.path.join(carpeta, v["archivo"]))
+        if not ruta or not os.path.exists(ruta):
+            out.append(_hallazgo("plantas_de_las_fotos", f"no se ha podido leer la fachada: falta su foto ({v.get('archivo')})", gravedad="aviso", pieza=pieza, vista=nombre)); continue
+        if not m:
+            out.append(_hallazgo("plantas_de_las_fotos", "no se ha podido leer la fachada: no tiene escala (metros por píxel)", gravedad="aviso", pieza=pieza, vista=nombre)); continue
+        from .algoritmo import leer_fachada
+        R = leer_fachada(ruta, m)
+        if not R["aplica"]:
+            out.append(_hallazgo("plantas_de_las_fotos", f"el algoritmo no puede leer esta fachada: {R['por_que_no']}", gravedad="aviso", pieza=pieza, vista=nombre)); continue
+        solido = S["piezas"].get(pieza) if pieza else S["total"]
+        if solido is None or solido.is_empty():
+            out.append(_hallazgo("plantas_de_las_fotos", f"la fachada es de «{pieza}» y esa pieza no está en el volumen", pieza=pieza, vista=nombre)); continue
+        b = solido.bounding_box(); alto = float(b[5] - b[2]); p = R["paso"]["m"]; n, mn, mx = R["plantas"]["n"], R["plantas"]["min"], R["plantas"]["max"]
+        caben = alto / p
+        cuenta = f"la foto cuenta {n} plantas de {p:.2f} m ({n * p:.1f} m" + (f"; puede haber hasta {mx}" if mx > n else "") + ")"
+        if caben < mn - 0.25:
+            out.append(_hallazgo("plantas_de_las_fotos", f"{cuenta} y el volumen mide {alto:.1f} m: no caben", pieza=pieza, vista=nombre, numero=round(alto - mn * p, 2)))
+        elif caben >= mx + holgura:
+            out.append(_hallazgo("plantas_de_las_fotos", f"{cuenta} y el volumen mide {alto:.1f} m: le caben {caben:.1f} plantas de esas, {caben - mx:.1f} más de las que tiene la foto",
+                                 pieza=pieza, vista=nombre, numero=round(alto - mx * p, 2)))
+        det = (doc.get("detalles") or {}).get(nombre)
+        visto = sum(fl["huecos_vistos"] for fl in R["filas"])
+        if det and det.get("huecos") is not None and int(det["huecos"]) != visto:
+            out.append(_hallazgo("plantas_de_las_fotos", f"el volumen tiene {det['huecos']} huecos en esta vista y el algoritmo ve {visto} en {len(R['filas'])} filas "
+                                 f"({', '.join(str(fl['huecos_vistos']) for fl in R['filas'])})", pieza=pieza, vista=nombre, numero=int(det["huecos"]) - visto))
     return out
 
 
@@ -823,6 +875,7 @@ def todas(carpeta, con_legado=False):
             _corre(H, "supuestos_que_pesan", supuestos_que_pesan, doc, S); _corre(H, "comprobaciones_del_documento", comprobaciones_del_documento, doc, S)
             _corre(H, "misma_profundidad", misma_profundidad, doc, S)
             _corre(H, "anillos_de_fotos", anillos_de_fotos, doc, S)
+            _corre(H, "plantas_de_las_fotos", plantas_de_las_fotos, carpeta, doc, S)
             _corre(H, "alturas_libres", alturas_libres, S); _corre(H, "archivo_entregado", archivo_entregado, S)
         _corre(H, "fotos_independientes", fotos_independientes, doc, carpeta); _corre(H, "trazos_en_el_borde", trazos_en_el_borde, doc)
         _mira("trazos_en_el_borde", len(doc.get("trazos") or {}))

@@ -12,7 +12,7 @@ Producto: escribes el nombre de un edificio y obtienes un STL que se ve, se mide
 | `docs/` | Definición del producto, informe de medición, idea original (`MVP_IA`), especificación del buscador, conversación sobre «building_curator», encargo detallado | Sí |
 | `pantalla/` | **La pantalla**: zonas, fotos con su estado, modelo 3D, marcas y medidas (`pantalla/LEEME.md`) | Sí |
 | `curador/` | **El buscador**: encuentra fotos, planos y medidas de un edificio. Incluye `fuentes.py`, `documentos.py`, `tests/` y `datos/` (candidatas del crematorio, sin imágenes) | Sí |
-| `medir_fachada.py`, `modelos/`, `entrenamiento/` | **El medidor entrenado** (SegFormer-B0 de fachadas) y cómo se entrenó | Sí. En `entrenamiento/`, `ckpt/` es el modelo válido; `ckpt_v2/`, `ckpt_syn/` y `ckpt_b1/` no lo sustituyen |
+| `medir_fachada.py`, `modelos/`, `entrenamiento/` | **El medidor entrenado** (SegFormer-B0 de fachadas) y cómo se entrenó | Sí. El modelo vigente lo dice `modelos/registro.json`, y se usa por `proceso/algoritmo.py`. Las copias de `entrenamiento/ckpt*/` se quitaron el 07/12 (quedan en el historial de git) |
 | `integracion_revision20.py`, `lecturas_auto.json`, `TABLA_AUTO_VS_MANUAL.md` | Puente con la revisión de dos referencias del Salut | Se sustituye en el paso 1 del roadmap |
 | `volumen/` | Huella y altura → STL automático, y la malla verificada del Salut (`modelo_salut.py`) para comparar | Sí |
 | `herramientas/` | Visor de STL, render y reglas de lectura de fotos | Sí |

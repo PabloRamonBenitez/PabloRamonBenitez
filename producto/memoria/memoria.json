@@ -173,6 +173,18 @@
    "afecta": [
     "proceso/examen.py"
    ]
+  },
+  {
+   "id": "D12",
+   "fecha": "2026-12-07",
+   "decision": "Un solo modelo del algoritmo, registrado en modelos/registro.json con su huella; se quitan las tres copias de entrenamiento/ckpt*/ (una repetida, la v2 y la entrenada con imágenes de la maqueta).",
+   "por_que": "Spec A3.5 (aprobado por Pablo el 07/12). La copia entrenada con la maqueta no puede usarse sin contaminar el examen.",
+   "descartado": "Mantenerlas en el árbol: siguen en el historial de git (commit d3dde43) por si hacen falta.",
+   "estado": "vigente",
+   "afecta": [
+    "entrenamiento/",
+    "modelos/registro.json"
+   ]
   }
  ],
  "conocimiento": [
@@ -235,6 +247,11 @@
    "leccion": "Las comprobaciones que trae el propio documento se juzgan: fuera de máx(0,30 m; 2 %) fallan, y comparar con la misma fuente de la que sale la medida no comprueba nada.",
    "prueba": "comprobaciones_del_documento test_E1_4_comparar_con_su_propia_fuente_falla",
    "de_donde": "Spec E1"
+  },
+  {
+   "leccion": "El algoritmo entrenado ve bien las ventanas solo con 10–26 px de alto: la foto se escala antes de leerla, las plantas se cuentan ajustando una rejilla a las filas y, sin ventanas o con la cara sin enderezar, dice «no aplica» en vez de dar un número.",
+   "prueba": "test_A3_2_en_rejillas_dentro_del_rango_cuenta_bien test_A3_3_fuera_de_su_rango_dice_que_no_aplica",
+   "de_donde": "Spec A3, 07/12"
   }
  ],
  "componentes": {
@@ -253,9 +270,9 @@
   },
   "leer": {
    "etapa": "leer",
-   "que": "El algoritmo entrenado propone y el lector confirma las marcas de cada foto",
+   "que": "El algoritmo entrenado propone forjados y filas (proceso/algoritmo.py, proponer_marcas) y el lector confirma",
    "estado": "vivo",
-   "donde": "proceso/detalles.py"
+   "donde": "proceso/algoritmo.py"
   },
   "medir": {
    "etapa": "medir",
@@ -344,8 +361,8 @@
    "que": "El algoritmo entrenado: SegFormer B0 (ventana, puerta, balcón, cornisa…), sin red",
    "estado": "vivo",
    "donde": "modelos/segformer_b0_cmp/",
-   "evaluacion": "entrenamiento/resultados_test.json",
-   "calidad": "coincidencia media 0,466; ventana 0,59; cuenta mal las plantas y nunca dice «no puedo» (A3)"
+   "evaluacion": "evaluaciones/algoritmo.json",
+   "calidad": "CMP: coincidencia media 0,462, ventana 0,595; rejillas dibujadas: plantas y paso exactos en 17 de 17; dice «no aplica» sin ventanas, con ventanas diminutas o la cara sin enderezar (A3). Sin medir con fotos reales."
   },
   "pantalla": {
    "que": "El visor de Pablo y su empaquetador",
@@ -373,6 +390,12 @@
    "que": "Generador de volumen antiguo y el modelo verificado del Salut",
    "estado": "legado",
    "donde": "volumen/"
+  },
+  "evaluaciones": {
+   "que": "Cómo se mide la calidad de las piezas vivas (hoy el algoritmo entrenado: CMP y rejillas dibujadas)",
+   "estado": "vivo",
+   "donde": "evaluaciones/",
+   "evaluacion": "evaluaciones/algoritmo.json"
   }
  },
  "aportes": [

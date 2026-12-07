@@ -1,0 +1,409 @@
+{
+ "modelo": "segformer_b0_cmp",
+ "modelo_sha256": "cc44d82844632f0cca4b4eeb868f8c1f2466c526c1d4fb55e1dc59f229934746",
+ "fecha": "2026-12-07",
+ "cmp_miou": 0.4619,
+ "cmp_ventana": 0.5954,
+ "cmp_exactitud": 0.7255,
+ "cmp_por_clase": {
+  "fondo": 0.6872,
+  "fachada": 0.6051,
+  "ventana": 0.5954,
+  "puerta": 0.4599,
+  "comisa": 0.5142,
+  "antepecho": 0.4273,
+  "balcón": 0.5406,
+  "persiana": 0.2946,
+  "deco": 0.2399,
+  "moldura": 0.5649,
+  "pilar": 0.1385,
+  "local": 0.4751
+ },
+ "cmp_fotos": 60,
+ "cmp_medido": "2026-12-07",
+ "rejillas": {
+  "n": 5,
+  "plantas_exactas": 1.0,
+  "paso_error_max": 0.0,
+  "huecos": 1.0,
+  "aplica": 1.0,
+  "al_azar": {
+   "n": 12,
+   "plantas_exactas": 1.0,
+   "paso_error_max": 0.0,
+   "huecos": 1.0
+  },
+  "fuera_de_rango_dice_no": true,
+  "fuera_de_rango": [
+   {
+    "caso": "sin_huecos",
+    "aplica": false,
+    "por_que_no": "no se ven huecos en la fachada (0 manchas de ventana)",
+    "plantas": null
+   },
+   {
+    "caso": "ventanas_diminutas",
+    "aplica": false,
+    "por_que_no": "la foto no tiene detalle: un metro de fachada mide 4.0 px y hacen falta al menos 8 para ver una ventana (ampliarla no lo da)",
+    "plantas": null
+   }
+  ],
+  "detalle": [
+   {
+    "de": "spec",
+    "rejilla": {
+     "plantas": 6,
+     "columnas": 8,
+     "paso": 90,
+     "ancho": 44,
+     "alto": 48
+    },
+    "aplica": true,
+    "plantas": 6,
+    "verdad": 6,
+    "paso_px": 90.0,
+    "paso_verdad": 90.0,
+    "error_paso": 0.0,
+    "huecos": 49,
+    "huecos_verdad": 48
+   },
+   {
+    "de": "spec",
+    "rejilla": {
+     "plantas": 5,
+     "columnas": 6,
+     "paso": 110,
+     "ancho": 60,
+     "alto": 60
+    },
+    "aplica": true,
+    "plantas": 5,
+    "verdad": 5,
+    "paso_px": 110.0,
+    "paso_verdad": 110.0,
+    "error_paso": 0.0,
+    "huecos": 30,
+    "huecos_verdad": 30
+   },
+   {
+    "de": "spec",
+    "rejilla": {
+     "plantas": 8,
+     "columnas": 10,
+     "paso": 80,
+     "ancho": 34,
+     "alto": 40,
+     "H": 900
+    },
+    "aplica": true,
+    "plantas": 8,
+    "verdad": 8,
+    "paso_px": 80.0,
+    "paso_verdad": 80.0,
+    "error_paso": 0.0,
+    "huecos": 81,
+    "huecos_verdad": 80
+   },
+   {
+    "de": "spec",
+    "rejilla": {
+     "plantas": 4,
+     "columnas": 5,
+     "paso": 130,
+     "ancho": 70,
+     "alto": 72
+    },
+    "aplica": true,
+    "plantas": 4,
+    "verdad": 4,
+    "paso_px": 130.0,
+    "paso_verdad": 130.0,
+    "error_paso": 0.0,
+    "huecos": 21,
+    "huecos_verdad": 20
+   },
+   {
+    "de": "spec",
+    "rejilla": {
+     "plantas": 7,
+     "columnas": 7,
+     "paso": 95,
+     "ancho": 50,
+     "alto": 46,
+     "H": 900
+    },
+    "aplica": true,
+    "plantas": 7,
+    "verdad": 7,
+    "paso_px": 95.0,
+    "paso_verdad": 95.0,
+    "error_paso": 0.0,
+    "huecos": 50,
+    "huecos_verdad": 49
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 6,
+     "columnas": 10,
+     "paso": 103,
+     "ancho": 46,
+     "alto": 60,
+     "W": 1102,
+     "H": 909,
+     "semilla": 948
+    },
+    "aplica": true,
+    "plantas": 6,
+    "verdad": 6,
+    "paso_px": 103.0,
+    "paso_verdad": 103.0,
+    "error_paso": 0.0,
+    "huecos": 61,
+    "huecos_verdad": 60
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 5,
+     "columnas": 9,
+     "paso": 131,
+     "ancho": 68,
+     "alto": 74,
+     "W": 1275,
+     "H": 960,
+     "semilla": 549
+    },
+    "aplica": true,
+    "plantas": 5,
+    "verdad": 5,
+    "paso_px": 131.0,
+    "paso_verdad": 131.0,
+    "error_paso": 0.0,
+    "huecos": 46,
+    "huecos_verdad": 45
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 8,
+     "columnas": 7,
+     "paso": 131,
+     "ancho": 59,
+     "alto": 67,
+     "W": 1003,
+     "H": 1353,
+     "semilla": 788
+    },
+    "aplica": true,
+    "plantas": 8,
+    "verdad": 8,
+    "paso_px": 131.0,
+    "paso_verdad": 131.0,
+    "error_paso": 0.0,
+    "huecos": 56,
+    "huecos_verdad": 56
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 6,
+     "columnas": 11,
+     "paso": 78,
+     "ancho": 31,
+     "alto": 34,
+     "W": 845,
+     "H": 747,
+     "semilla": 203
+    },
+    "aplica": true,
+    "plantas": 6,
+    "verdad": 6,
+    "paso_px": 78.0,
+    "paso_verdad": 78.0,
+    "error_paso": 0.0,
+    "huecos": 67,
+    "huecos_verdad": 66
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 8,
+     "columnas": 4,
+     "paso": 71,
+     "ancho": 31,
+     "alto": 33,
+     "W": 600,
+     "H": 843,
+     "semilla": 980
+    },
+    "aplica": true,
+    "plantas": 8,
+    "verdad": 8,
+    "paso_px": 71.0,
+    "paso_verdad": 71.0,
+    "error_paso": 0.0,
+    "huecos": 32,
+    "huecos_verdad": 32
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 8,
+     "columnas": 9,
+     "paso": 76,
+     "ancho": 33,
+     "alto": 39,
+     "W": 925,
+     "H": 886,
+     "semilla": 160
+    },
+    "aplica": true,
+    "plantas": 8,
+    "verdad": 8,
+    "paso_px": 76.0,
+    "paso_verdad": 76.0,
+    "error_paso": 0.0,
+    "huecos": 72,
+    "huecos_verdad": 72
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 6,
+     "columnas": 7,
+     "paso": 99,
+     "ancho": 44,
+     "alto": 43,
+     "W": 865,
+     "H": 883,
+     "semilla": 776
+    },
+    "aplica": true,
+    "plantas": 6,
+    "verdad": 6,
+    "paso_px": 99.0,
+    "paso_verdad": 99.0,
+    "error_paso": 0.0,
+    "huecos": 43,
+    "huecos_verdad": 42
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 9,
+     "columnas": 10,
+     "paso": 124,
+     "ancho": 51,
+     "alto": 52,
+     "W": 1103,
+     "H": 1418,
+     "semilla": 459
+    },
+    "aplica": true,
+    "plantas": 9,
+    "verdad": 9,
+    "paso_px": 124.0,
+    "paso_verdad": 124.0,
+    "error_paso": 0.0,
+    "huecos": 90,
+    "huecos_verdad": 90
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 7,
+     "columnas": 10,
+     "paso": 102,
+     "ancho": 59,
+     "alto": 58,
+     "W": 1618,
+     "H": 1005,
+     "semilla": 260
+    },
+    "aplica": true,
+    "plantas": 7,
+    "verdad": 7,
+    "paso_px": 102.0,
+    "paso_verdad": 102.0,
+    "error_paso": 0.0,
+    "huecos": 70,
+    "huecos_verdad": 70
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 6,
+     "columnas": 4,
+     "paso": 111,
+     "ancho": 62,
+     "alto": 56,
+     "W": 769,
+     "H": 961,
+     "semilla": 147
+    },
+    "aplica": true,
+    "plantas": 6,
+    "verdad": 6,
+    "paso_px": 111.0,
+    "paso_verdad": 111.0,
+    "error_paso": 0.0,
+    "huecos": 24,
+    "huecos_verdad": 24
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 7,
+     "columnas": 8,
+     "paso": 74,
+     "ancho": 33,
+     "alto": 41,
+     "W": 675,
+     "H": 795,
+     "semilla": 802
+    },
+    "aplica": true,
+    "plantas": 7,
+    "verdad": 7,
+    "paso_px": 74.0,
+    "paso_verdad": 74.0,
+    "error_paso": 0.0,
+    "huecos": 57,
+    "huecos_verdad": 56
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 3,
+     "columnas": 10,
+     "paso": 104,
+     "ancho": 69,
+     "alto": 59,
+     "W": 1662,
+     "H": 604,
+     "semilla": 876
+    },
+    "aplica": true,
+    "plantas": 3,
+    "verdad": 3,
+    "paso_px": 104.0,
+    "paso_verdad": 104.0,
+    "error_paso": 0.0,
+    "huecos": 30,
+    "huecos_verdad": 30
+   }
+  ]
+ },
+ "salut_ciega": {
+  "acierto": null,
+  "cobertura": null,
+  "medido": null,
+  "nota": "sin medir con este programa: hacen falta las fotos (Drive, «04 Fotos por edificio») y su verdad; se lanza con --ciega",
+  "anterior": {
+   "acierto": 0.273,
+   "cobertura": 1.0,
+   "de": "contador antiguo de medir_fachada.py (entrenamiento/prueba_ciega_salut.json): 9 de 33 plantas, sin abstenerse nunca"
+  }
+ }
+}

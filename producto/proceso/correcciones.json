@@ -9,7 +9,8 @@
   "tipo": "vistas",
   "comprobable": true,
   "como_comprobar": "Para cada pieza del tablero: lista de imágenes de fuentes.json con es_el_edificio = «si» y esa pieza en «partes». Para cada imagen tiene que haber, en la misma vuelta, un resultado guardado: borde a borde (bordes_fotos.json → «bordes» de cadena.json), lectura como alzado o abatimiento, o cocientes (C13 «proporciones entre partes»). Cobertura = imágenes comparadas / imágenes que la ven, y tiene que ser 100 %. Una sola comparación con diferencias (bordes con «diferencias», cocientes fuera de ±3 %) deja la pieza en NO. Se recalcula entera en cada vuelta, también con las fotos viejas cuando cambia algo. Hoy no existe: es la matriz de zonas × fotos del Salut (MATRIZ_ZONAS_FOTOS_v2) convertida en programa.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "cobertura_de_fotos"
  },
  {
   "id": "C02",
@@ -21,7 +22,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "Recorrer tres_vistas.json: cada pieza, hueco, recorte y línea tiene que usar al menos un trazo cuya vista tenga «fuente» existente en fuentes.json (con es_el_edificio = «si»), planos.json o google_earth.json, y no estar marcado «construido» ni «SUPUESTO». Salida: lista de elementos sin fuente; para enseñar, 0 sin fuente o todos dibujados como supuestos. Además, en cada foto con cámara, las aristas del volumen que caen a más de 4 px de cualquier borde de la foto en una zona donde la foto ve otra cosa (cielo, paño liso) se listan como posible pieza inventada. Ya existe en parte: proceso/comprobaciones.py → formas_inventadas (solo avisa de los trazos marcados «construido» o «SUPUESTO»; no ve lo que nadie marcó).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "formas_inventadas, vistas_sin_escala"
  },
  {
   "id": "C03",
@@ -33,7 +35,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Antes de que salga una petición para Pablo (jugadas.json o encargos.json dirigidos a él), el buscaminas mira: si la variable ya tiene medida en el tablero; si cadena.fuentes_para_vista da alguna fuente para esa pieza y vista; si hay una medida en google_earth.json; si hay una imagen subida por Pablo que la vea. Si hay algo, la petición se bloquea y pasa a ser tarea del programa. Y si una comprobación falla en una pieza cuyas variables están «cerradas» (datos suficientes), queda prohibido pedir más fotos de esa pieza: el fallo es del programa. Prueba: 0 peticiones bloqueables en encargos.json.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "peticiones_a_pablo (y el buscaminas ya no lo pide)"
  },
  {
   "id": "C04",
@@ -45,7 +48,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "(1) En cada foto con cámara: silueta del edificio en la foto (trazada o marcada por el lector) menos silueta del volumen dibujado con esa cámara (comparar_foto.silueta) = lo que falta; si es más del 2 % del área del edificio en la foto, se dice dónde y cuánto. (2) Partes nombradas en «partes» de fuentes.json que no tienen ninguna pieza en tres_vistas.json → lista. (3) cadena.nivel_de_detalle de cada pieza frente al que permiten sus fotos: si alguna foto de frente tiene finura ≤ 0,2 m en esa cara y la pieza no tiene huecos leídos (nivel < 4), se lanza cadena.subir_detalle y, si no puede, se dice por qué.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "partes_sin_volumen"
  },
  {
   "id": "C05",
@@ -57,7 +61,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "(1) Ya existe: expediente/tests/test_generalidad.py (ningún nombre de edificio en el código genérico). (2) Cada cambio de código que responde a una corrección añade una prueba que falla antes y pasa después, y se pasa por el edificio inventado y por los tres de desarrollo sin tocar el código entre uno y otro. (3) Un cambio a mano de casos/<edificio>/tres_vistas.json (trazos o números) sin una comprobación nueva asociada se apunta en el diario como «corrección de edificio» y no cuenta como avance. (4) Sin números fijos de fotos («2 principales y 5 secundarias») ni nombres de formas de un edificio en el código: parámetros.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C06",
@@ -69,7 +74,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "Cada lectura de fachada (proceso/detalles.py, medir_fachada.py) y cada recuento visto en una foto se guarda como hecho en fuentes.json: {«tipo»: «cuenta», «parte», «cara», «fila», «n»} (hoy los hechos solo son «existe» y «relación»: hay que añadir «cuenta»). Se cuenta en tres_vistas.json cuántos tiene el volumen (huecos de «detalles» de esa pieza, cara y fila, o copias de la pieza). Diferencia permitida: 0. Si la foto solo ve parte de la fila, el volumen tiene al menos ese número. Si dos fotos dan números distintos, es una mina del tablero y se dice; no se elige a mano.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C07",
@@ -81,7 +87,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Ya existe: proceso/puerta.py (examen con solape ≥ 85 %, distancia media ≤ 0,5 m y alto a ±2 %, más proceso/comprobaciones.py). Falta: que la puerta ejecute también las comprobaciones de este catálogo marcadas como comprobables (C01 «comparar con todas las fotos, no con una», C18 «bordes rectos y curvos en las fotos», C54 «dos referencias independientes», C08 «errores corregidos que vuelven»…) y que el visor, las láminas y los informes solo se publiquen si la puerta sale con código 0; si no, el mensaje a Pablo lista qué número falla y dónde.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "proceso/puerta.py"
  },
  {
   "id": "C08",
@@ -93,7 +100,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Ya existe en parte: casos/salut/decisiones.json (cada decisión como magnitud, operación, valor y tolerancia) y expediente/regresiones_salut.py, que reintroduce 12 errores antiguos en una copia y detecta 10 (no ve el radio de la banda ni la pirámide fuera de su base: ver C67 «lo que va encima tiene que caber en lo de abajo»). Falta: lo mismo para todos los casos (decisiones.json por edificio, generado desde sus órdenes) ejecutado en cada vuelta con 0 fallos para enseñar, y una prueba de regresiones que tenga que dar 12 de 12.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C09",
@@ -105,7 +113,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "Con las piezas de tres_vistas construidas: (1) volumen de la intersección de cada par de piezas que no estén declaradas una dentro de otra ≤ 1 % del volumen de la menor; (2) piezas que el tablero declara juntas (regla apoya_sobre, «juntas» de zonas.json): separación 0 ± 0,05 m; (3) la línea común en planta se dibuja en cada foto con cámara y se compara con la junta marcada (bordes.comparar_trazo): sin diferencias de recto o curvo y desvío medio ≤ 4 px; (4) rendijas entre piezas de menos de 0,20 m que ninguna fuente pide → aviso.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C10",
@@ -117,7 +126,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "Con lo que ya hay (sin saber el uso): entre una cara horizontal de arriba y la de abajo de cualquier pieza, un hueco libre entre 0,3 y 2,1 m es «ni macizo ni usable» → aviso (así salía el paso de 1,5 m bajo la losa). Con un campo «uso» por pieza en tablero.json (planta, terraza, rampa, cubierta transitable; hoy no existe y hay que añadirlo): alto libre ≥ 2,20 m (≥ 2,40 m en plantas y locales); pendiente de rampas para personas ≤ 12 % y para coches ≤ 16 % (umbrales de partida, a fijar); paso ≥ 1,20 m; todo borde transitable con caída > 0,5 m con peto o barandilla de ≥ 0,90 m a menos de 0,05 m, o seguido por otra superficie a la misma cota; ningún hueco sin proteger en una cubierta transitable; la cota de llegada de cada rampa igual a la de la superficie a la que llega (C55 «escalones que no existen»). Lo que el producto no modela (interiores, escaleras por dentro) no se comprueba y se dice.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C11",
@@ -129,7 +139,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Para cada saliente o retranqueo (pieza de poco fondo, recorte o «hueco» de tres_vistas): tiene que haber una medida en el tablero en el eje de la profundidad (Y para una cara de frente) leída en una vista que contenga ese eje (planta, lateral o foto con «lado» costado o esquina). Profundidad en el volumen = medida ± max(0,10 m; 20 %). Un saliente de menos de 0,10 m en el volumen donde una fuente dice 0,30 m o más es error. Relaciones leídas de perfil (p. ej. «el hueco entra el doble de lo que sale el marco») ±25 %.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C12",
@@ -141,7 +152,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Para cada vista de tres_vistas.json: sus «metros» de escala tienen que citar una medida de google_earth.json, de planos.json o de otra vista ya escalada. Si la escala sale de una persona o un coche y hay una medida de Google Earth de algo visible en esa misma vista → falla. Si la fuente es una imagen clasificada como mapa dibujado → falla. Toda medida de Google Earth lleva margen ≥ 1,5 %. El STL y el visor llevan la unidad y la lista de medidas que dan la escala; sin ellas no salen. Ya existe en parte: proceso/comprobaciones.py → escala_con_objetos, y al_tablero (con Google Earth, la escala sale de ahí).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "escala_con_objetos, vistas_sin_escala (y al_tablero/buscaminas ya no usan personas con Google)"
  },
  {
   "id": "C13",
@@ -153,7 +165,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Para cada foto: pares de tramos trazados en la misma fila o en la misma vertical (trazos de tres_vistas o bordes_fotos.json); su cociente en la foto frente al cociente de los mismos tramos en el volumen visto desde esa vista. Umbral ±3 % (en el Salut cinco fotos buenas coincidían a ±1 % y una foto deformada daba 9 %). Si los cuatro puntos están alineados pero no en un plano de frente, se usa la razón doble, que no cambia con la perspectiva. Cada edificio guarda una lista fija de 20–40 cocientes entre partes (como maqueta_salut/REVISION_20.md, puntos 21–40) que se recalcula en cada vuelta.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "alzados_devueltos (en parte)"
  },
  {
   "id": "C14",
@@ -165,7 +178,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Cada encargo o pregunta para Pablo (encargos.json, preguntas.json) tiene que llevar: imagen con marcas, al menos 2 opciones y, por opción, la consecuencia (qué pieza o medida cambia y cuánto). Se rechaza si falta algo, si el texto lleva nombres internos (identificadores con guion bajo, rutas de archivo, códigos de foto sin explicar) o si pasa de 3 frases. Las peticiones de fotos llevan la parte marcada en el plano y desde dónde haría falta mirarla.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C15",
@@ -177,7 +191,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Ya existe: proceso/examen.py guarda el historial del examen y proceso/puerta.py dice «parar esta línea» si en tres intentos no mejora. Falta: que el historial vaya por línea de trabajo (qué se intentaba en cada intento) y que, además del solape, cuente el número de comprobaciones que fallan, para que una línea que no toca el solape también pueda pararse.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "historial del examen: parar si en tres intentos no mejora"
  },
  {
   "id": "C16",
@@ -189,7 +204,8 @@
   "tipo": "representacion",
   "comprobable": true,
   "como_comprobar": "Revisión automática de lo dibujado en cada lámina (los objetos de matplotlib antes de guardar): colores solo negro y grises; al menos tres grosores y en orden cortado > visto > encima u oculto; lo que está por encima del plano de corte, discontinuo; en planta, nada dibujado dentro de la huella de una pieza más alta salvo en discontinuo; en las piezas rampa, solo su contorno y un triángulo fino (0 líneas de nivel dentro).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C17",
@@ -201,7 +217,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "casos/<edificio>/ordenes.json y una lista general del producto: cada orden con estado (cumplida, pendiente, en conflicto) y, si es sobre el edificio, la decisión de decisiones.json que la comprueba. Un programa cuenta las órdenes sobre el edificio sin comprobación y las pendientes de más de una vuelta que no salen en el informe: si hay alguna, falla.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C18",
@@ -213,7 +230,8 @@
   "tipo": "vistas",
   "comprobable": true,
   "como_comprobar": "Ya existe: proceso/comprobaciones.py → bordes_de_fotos (cadena.revisar_bordes con bordes.comparar_trazo sobre bordes_fotos.json): recto si la flecha es < 2,5 % del largo, esquina si gira más de 35°, desvío medio ≤ 4 px, arista seguida en ≥ 80 % del largo; cada diferencia cuenta como fallo y para la puerta. Falta: que las marcas de color de Pablo (bordes.trazos_pintados: rojo y azul) entren solas como bordes con «de»: «Pablo», y que haya bordes marcados en todas las fotos con cámara, no solo en la que tocaba (si una foto con cámara no tiene ningún borde marcado, aviso).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "bordes_de_fotos, barrido_entre_formas"
  },
  {
   "id": "C19",
@@ -225,7 +243,8 @@
   "tipo": "vistas",
   "comprobable": true,
   "como_comprobar": "Para cada foto con cámara: silueta del volumen con esa cámara (comparar_foto.silueta) frente a la silueta del edificio en la foto; intersección / unión ≥ 0,90 (umbral de partida). Para fotos casi de frente sin cámara: superposición a la escala del paso de plantas y líneas horizontales en cada cota; cada cota del volumen cae sobre su línea de la foto ±0,20 m. Las imágenes del visor que se enseñan para comparar se hacen con la cámara de la foto, no con una vista libre.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "bordes_a_ojo"
  },
  {
   "id": "C20",
@@ -237,7 +256,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "En la silueta del volumen en planta y en cada alzado (tres_vistas.silueta): buscar tramos de menos de 1,0 m entre dos tramos casi paralelos (±10°) y quiebros que se separan menos de 1 m de la recta que une los tramos vecinos. Cada uno tiene que coincidir (a ≤ 0,2 m) con un trazo de alguna foto o plano; si no, «saliente sin fuente». Además, si el contorno del volumen tiene más tramos rectos que el trazo del que sale, hay una cara de más.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C21",
@@ -249,7 +269,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Un revisor de textos para informes, preguntas, pantalla y nombres de archivos entregados: falla si encuentra identificadores de código o rutas (salvo que se pidan), palabras de una lista de jerga (inglés técnico, siglas sin explicar), frases de más de 25 palabras, números sin unidad o instrucciones con más de una acción por línea. Los archivos entregados se nombran con palabras («Salut completo 1-300»), sin códigos internos.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C22",
@@ -261,7 +282,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Con los huecos de una fila (detalles de tres_vistas): desviación de anchos, altos e interejes ≤ 5 % de la media; número × intereje + márgenes = ancho o fondo de la cara en el tablero a ±2 %; proporción hueco/intereje igual a la de la foto (cociente en la misma fila) a ±3 %. Si una fuente dice «cuadradas», ancho/alto = 1 ± 0,05.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "huecos_iguales"
  },
  {
   "id": "C23",
@@ -273,7 +295,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "Para cada serie de huecos o pieza adosada (detalles de tres_vistas): posición del primero y del último a lo largo de la cara, como fracción del largo de la cara, en el volumen y en la lectura de la foto (alzado casi de frente o abatimiento): diferencia ≤ 3 % del largo o ≤ 0,5 m. Los tramos que la lectura marca como «liso» tienen 0 huecos en el volumen.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C24",
@@ -285,7 +308,8 @@
   "tipo": "proceso",
   "comprobable": false,
   "como_comprobar": "No se puede comprobar con un programa: saber si dos herramientas hacen lo mismo pide criterio. Lo que sí se puede: una prueba de que ninguna entrega pierde contenido respecto a la anterior sin una nota que lo explique, y un índice de herramientas existentes (producto/docs/RELEVO.md §3) que se repasa a mano antes de crear un módulo nuevo.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C25",
@@ -297,7 +321,8 @@
   "tipo": "fuentes",
   "comprobable": true,
   "como_comprobar": "Para cada foto con cámara: se dibujan todas las aristas visibles del volumen; cobertura = fracción de esas aristas que tienen un borde de la foto emparejado (inventario o bordes_fotos.json). Si es menor del 70 %, la foto «no está explotada» y se dice qué falta. Para cada foto sin cámara: número de elementos de cada tipo del inventario (producto/docs/SPEC_LECTURA_COMPLETA.md); las lecturas sin pareja quedan en fisicos.json y se reintentan en la vuelta siguiente.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C26",
@@ -309,7 +334,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "En los trazos de planta de tres_vistas.json, ángulo entre cada par de tramos rectos seguidos. Si sale 90° ± 0,5° (o 45°, 60°) y no hay ninguna fuente de ese ángulo (medida en google_earth.json o planos.json, o hecho «relacion» perpendicular en fuentes.json), se marca «ángulo por defecto». Si hay fuente, el volumen la cumple a ±2°. Ya existe para el Salut como decisión D-E2 (casos/salut/decisiones.json); falta para cualquier edificio.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "angulos_por_defecto"
  },
  {
   "id": "C27",
@@ -321,7 +347,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "En el tablero, para cada regla apoya_sobre o mismo_centro: las variables de centro (xc, yc) de la pieza de arriba respecto a la de abajo tienen que estar «cerradas» (dos mecanismos). Una regla mismo_centro sin «comprobada»: true, o con xc/yc «supuesta», sale en la lista. En el volumen, el centro de la silueta de cada pieza en el frontal y en el lateral = el del tablero a ±0,3 m; en cada foto casi de frente, el centro de la silueta de cada cuerpo en la foto frente al del volumen ≤ 2 % de su ancho.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C28",
@@ -333,7 +360,8 @@
   "tipo": "vistas",
   "comprobable": true,
   "como_comprobar": "Ya existe: proceso/comprobaciones.py → alzados_devueltos (la vista del volumen de cada pieza contra sus contornos trazados; tolerancia 0,30 m más un 1,5 %) y cadena.comprobar (ancho, fondo y alto contra el tablero, holgura de 0,5 m o un 5 %). Falta: añadir la coincidencia de áreas (intersección / unión ≥ 0,97) para que un volumen que «cabe» pero tiene otra forma no pase, y comprobar también las «comprobaciones» de tres_vistas.json (medidas de otra fuente en un sitio dado) con extension().",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "alzados_devueltos"
  },
  {
   "id": "C29",
@@ -345,7 +373,8 @@
   "tipo": "vistas",
   "comprobable": true,
   "como_comprobar": "(1) En tres_vistas: las alturas de las aristas horizontales de la silueta frontal y de la lateral de una pieza son las mismas a ±0,05 m (salvo las marcadas como vistas solo por un lado); el ancho de planta y frontal y el fondo de planta y lateral, también a ±0,05 m. (2) En el tablero, ninguna variable con dos valores fijados a mano distintos. (3) Cada número escrito en la lámina se lee de medidas.json: un número de la lámina que no esté ahí es un fallo.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C30",
@@ -357,7 +386,8 @@
   "tipo": "representacion",
   "comprobable": false,
   "como_comprobar": "Hoy el producto no hace planos de lugar, así que no hay nada que comprobar. Si llega a hacerlos, es codificable: el plano se genera desde la planta del volumen; cada camino cita una foto de la época elegida o va discontinuo con «?»; el barrido del vehículo no corta ningún edificio y sus extremos tocan la vía pública; como mucho un símbolo de cada clase.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C31",
@@ -369,7 +399,8 @@
   "tipo": "volumen",
   "comprobable": false,
   "como_comprobar": "Qué uso tiene una superficie no sale solo de la geometría. Ninguna comprobación general lo decide: lo general lo cubren C10 «que el edificio se pueda usar» (si se declara rampa, su pendiente y sus llegadas tienen que servir) y C04 «faltan partes y detalle que las fotos enseñan» (si una foto la enseña, tiene que estar). La interpretación concreta del Salut no se convierte en regla y no se toca el edificio.",
-  "solo_de_un_edificio": true
+  "solo_de_un_edificio": true,
+  "comprobacion_hecha": null
  },
  {
   "id": "C32",
@@ -381,7 +412,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Hechos «relacion» de fuentes.json (paralela, perpendicular, simetría, igual) y reglas del tablero (igual, mismo_centro, lineal): en la planta del volumen, direcciones declaradas paralelas a ≤ 1°, perpendiculares a 90 ± 1°, piezas simétricas con medidas a ±2 % y eje común a ≤ 0,3 m. Una relación vista en dos fuentes y no cumplida es un fallo; una cumplida que ninguna fuente ha visto no cuenta como prueba.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C33",
@@ -393,7 +425,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "En cada vuelta, comparar tablero_estado.json con el de la vuelta anterior: si una variable «cerrada» cambia de rango más que su tolerancia sin que hayan entrado medidas nuevas de dos mecanismos independientes que lo expliquen, falla. Toda medida nueva que no toca el rango cerrado tiene que salir como mina o lectura discordante, no como cambio (el tablero ya anota minas). Triangulaciones y medidas de Google Earth entran con su margen (p. ej. 1,5 %) y el volumen las cumple dentro de él.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C34",
@@ -405,7 +438,8 @@
   "tipo": "vistas",
   "comprobable": true,
   "como_comprobar": "Para cada arista de pliegue del volumen (ángulo entre caras > 10°): se proyecta en planta, frontal y lateral; si en dos de las tres su flecha es < 1 % del largo, la arista en el espacio tiene que ser recta (separación máxima de la recta que une sus extremos ≤ 1 % del largo). Y cada trazo de planta recto (bordes.tramos da un solo tramo «recta») tiene que dar un borde recto en el mismo sitio de la silueta en planta del volumen (bordes.comparar_trazo sin diferencias). Ya existe en parte: proceso/comprobaciones.py → barrido_entre_formas (solo avisa de barridos con secciones distintas).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "barrido_entre_formas"
  },
  {
   "id": "C35",
@@ -417,7 +451,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Cuando el tablero tiene una mina o dos lecturas incompatibles, el programa genera al menos 2 hipótesis (un valor o un tres_vistas alternativo cada una), calcula para cada una C18 «bordes rectos y curvos en las fotos», C28 «el volumen devuelve sus vistas» y C13 «proporciones entre partes» en todas las fotos, y guarda la tabla en decisiones.json. No se cambia el volumen sin esa tabla; se elige sola si una hipótesis da al menos un 20 % menos de error que las demás; si no, se pregunta con gráfico (C14 «preguntar con gráfico y consecuencias»).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C36",
@@ -429,7 +464,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "En diario.json, cada paso que añade o cambia una pieza o medida va seguido de su comprobación contra el tablero (C28 «el volumen devuelve sus vistas», C33 «no pisar un dato comprobado con una lectura suelta»). Una prueba falla si hay dos pasos seguidos sin comprobación entre ellos o si se usa después un paso que no pasó.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C37",
@@ -441,7 +477,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Cada medida sacada de una foto lleva «metodo» de una lista cerrada (plano acotado, alzado casi de frente, abatimiento con su rectángulo y su ancho conocido, suelo por círculos, Google Earth); se rechaza una medida en perspectiva sin método o «a ojo». En cada abatimiento (vista con «plano» en tres_vistas), el rectángulo tiene que ser recto en la realidad y su ancho venir de la planta o de Google Earth, no de la misma foto.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C38",
@@ -453,7 +490,8 @@
   "tipo": "fuentes",
   "comprobable": true,
   "como_comprobar": "Ya existe: en el tablero, las medidas de maqueta o proyecto llevan mecanismo «proyecto:» y no cierran solas (regla R7). Falta: (1) que la pieza que solo tiene apoyo de proyecto se dibuje como dudosa en la lámina y el visor; (2) para cada pieza que solo sale en fuentes de proyecto, mirar si alguna foto de lo construido con cámara la tendría que ver (dentro del encuadre y sin nada delante): si la ve y no está, se quita y se apunta.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C39",
@@ -465,7 +503,8 @@
   "tipo": "fuentes",
   "comprobable": true,
   "como_comprobar": "Ya existe: cadena.fuentes_para_vista ordena las fuentes y la cadena elige una y otra «para comprobar». Falta la comprobación: la medida de cada variable que usa el volumen viene de la primera fuente disponible de esa lista, o esa primera fuente también se ha leído; si hay un plano acotado de esa vista y la medida sale de una foto, aviso; si hay dos o más fuentes, la elegida y la de comprobar son distintas.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C40",
@@ -477,7 +516,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "Distancia del plano de corte a cualquier cara horizontal del modelo ≥ 0,1 m reales (≥ 0,3 mm a 1:300); intersección de las dos partes = 0; montaje: la parte de arriba baja en vertical sin chocar (su huella barrida hacia abajo no corta a la de abajo salvo en el encaje, con la holgura dicha); holgura medida en el archivo = la indicada (0,1 mm por lado en resina) ±0,02 mm.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C41",
@@ -489,7 +529,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "El comando del proyecto escribe en diario.json, por vuelta, primero la lista completa de diferencias (todas las comprobaciones con sus números) y después los cambios. Una prueba falla si un cambio de tres_vistas.json o del código no cita en el diario las diferencias que lo justifican, o si después del cambio no se ha repetido la tanda completa.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C42",
@@ -501,7 +542,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Las capturas que manda Pablo pasan por bordes.trazos_pintados (rojo, azul, verde, amarillo): cada trazo detectado tiene que acabar asignado a una pieza y a una acción (quitar, añadir, recto, curvo, medir) en decisiones.json. Trazos sin asignar > 0 → la corrección no se da por hecha.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C43",
@@ -513,7 +555,8 @@
   "tipo": "representacion",
   "comprobable": false,
   "como_comprobar": "Con los datos de hoy no se puede: el producto solo tiene volúmenes macizos y huecos como rectángulos, sin grosor de muro ni carpintería. Si se añaden (grosor por cara, tipo de hueco), es codificable: muros cortados con doble línea y trama, grosor entre 0,15 y 0,50 m, huecos con jambas y doble línea de vidrio.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C44",
@@ -525,7 +568,8 @@
   "tipo": "representacion",
   "comprobable": false,
   "como_comprobar": "El producto no modela escaleras ni interiores, así que hoy no hay nada que comprobar. Si llega a hacerlo: rellanos a la cota de cada forjado ±0,05 m, paso libre ≥ 2,10 m en toda la escalera, peldaños iguales (contrahuella entre 0,15 y 0,19 m).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C45",
@@ -537,7 +581,8 @@
   "tipo": "fuentes",
   "comprobable": true,
   "como_comprobar": "Las medidas del tablero cuya fuente es un croquis o dibujo de Pablo entran con «supuesto»: true (no cierran). Sus relaciones entran como reglas con «comprobada»: false hasta que una fuente las vea. Un programa lista las variables del volumen cuyo valor sale solo de un croquis.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C46",
@@ -549,7 +594,8 @@
   "tipo": "fuentes",
   "comprobable": true,
   "como_comprobar": "El plan de búsqueda lleva idiomas (los del país del edificio más inglés), tipos (fotos, planos, alzados, artículos, maquetas) y fuentes especializadas; al terminar, recuento por tipo e idioma. Falla si no hay ninguna búsqueda de planos o de algún idioma del país, o si una imagen con cotas encontrada no pasa a la selección.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C47",
@@ -561,7 +607,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Cada módulo de proceso/ aparece en la tabla de cajas del diagrama (docs/ESTADO_Y_ROADMAP.md §2c); una prueba lista los módulos sin caja y las cajas sin módulo; cada entrada del diario dice su caja.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C48",
@@ -573,7 +620,8 @@
   "tipo": "fuentes",
   "comprobable": false,
   "como_comprobar": "No hay comprobación general que diga si existió una fuente concreta. Las generales que habrían avisado: C38 «maquetas y proyecto frente a lo construido» (apoyo solo de maqueta) y C02 «piezas, huecos y líneas que ninguna foto enseña» (un círculo sin trazo de ninguna foto). No se toca el edificio.",
-  "solo_de_un_edificio": true
+  "solo_de_un_edificio": true,
+  "comprobacion_hecha": null
  },
  {
   "id": "C49",
@@ -585,7 +633,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "En cada foto con cámara que ve el perfil (bordes_fotos.json), bordes.comparar_trazo compara también las esquinas: una esquina de 90° en la foto que en el volumen sale como dos de unos 45° o como un tramo inclinado es una diferencia. En las vistas trazadas, el ángulo entre tramos seguidos de la silueta del volumen en el alzado = el del trazo de la foto ±5°.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "bordes_de_fotos (esquinas)"
  },
  {
   "id": "C50",
@@ -597,7 +646,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "En cada alzado (foto casi de frente o abatida): ancho de la silueta del edificio a la altura de cada planta (cada paso de forjado leído) frente al ancho de la silueta frontal del volumen a esas mismas alturas: diferencia ≤ max(0,3 m; 2 %). Cada esquina de la silueta de la foto donde cambia el ancho tiene su esquina en la silueta del volumen a la misma altura ±0,2 m. Como un alzado no dice qué parte está metida, se cruza con la planta o el lateral (C29 «una medida, la misma en todas las vistas»).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "alzados_devueltos (en parte)"
  },
  {
   "id": "C51",
@@ -609,7 +659,8 @@
   "tipo": "representacion",
   "comprobable": true,
   "como_comprobar": "Las secciones de la lámina (tres_vistas.seccion) se eligen solas: por el eje de cada pieza principal, por cada cota superior distinta en planta y por cada fila de huecos. Prueba: cada pieza con altura propia la corta al menos una sección, y ninguna sección pasa a menos de 0,3 m de una arista vertical (un corte que roza no explica nada).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C52",
@@ -621,7 +672,8 @@
   "tipo": "representacion",
   "comprobable": true,
   "como_comprobar": "En la lámina de tres_vistas: el alzado frontal tiene la misma escala y el mismo eje de anchos que la planta (las aristas verticales caen a ±0,5 mm en el papel) y el lateral comparte el eje de fondos; cada cota escrita en una vista que también se ve en otra aparece con el mismo número.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C53",
@@ -633,7 +685,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Cada archivo entregado lleva dentro la huella (suma) de tablero.json y tres_vistas.json con que se hizo; antes de enviarlo se recalcula la huella actual y, si no coincide, no sale. Lo superado va a una carpeta de histórico que el empaquetador no lee.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C54",
@@ -645,7 +698,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Ya existe: el tablero solo da una variable por «cerrada» con dos mecanismos independientes, y expediente/verificador.py no cuenta las lecturas internas. Falta: un número en cada vuelta (porcentaje de variables que usa el volumen en estado «cerrada»), que las «acotada» de un solo mecanismo y las «supuesta» salgan dudosas en la lámina y el visor, y que las lecturas discordantes se enseñen siempre.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "cobertura_de_fotos, cerradas"
  },
  {
   "id": "C55",
@@ -657,7 +711,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "En el volumen, para cada par de caras horizontales que se tocan en planta (a ≤ 0,05 m): diferencia de cota < 0,05 m (continuas) o ≥ 0,15 m con una fuente que la vea (escalón real). Los saltos entre 0,05 y 0,30 m sin fuente salen como «escalón dudoso». En el tablero, las cotas que tienen que coincidir (rampa que llega a una terraza) se atan con una regla «igual».",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "escalones_dudosos"
  },
  {
   "id": "C56",
@@ -669,7 +724,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Ya existe el orden: niveles del tablero (volumen fundamental → secundarios → huecos → ventanas → carpinterías) y cadena._orden_de_piezas. Falta la comprobación: ninguna pieza de nivel n+1 (dentro de otra) se traza mientras la que la contiene no tenga «acotadas» o «cerradas» la posición y el tamaño de la cara en que va; el diario lo comprueba vuelta a vuelta.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "detalle_antes_que_cuerpo"
  },
  {
   "id": "C57",
@@ -681,7 +737,8 @@
   "tipo": "fuentes",
   "comprobable": true,
   "como_comprobar": "Cada imagen de fuentes.json lleva «año» (si falta, «por clasificar», y no cierra nada). Ya existe en el tablero: medidas con su época, y las de otra época solo se adoptan si no hay nada, no cierran y, si no coinciden, se apuntan como cambio. Falta: un programa que liste las variables cerradas solo con fuentes de otra época y las piezas cuyo trazo sale de una foto de otra época.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C58",
@@ -693,7 +750,8 @@
   "tipo": "fuentes",
   "comprobable": true,
   "como_comprobar": "En la selección (seleccion.json): entre 30 y 50 fotos (o todas si hay menos); al menos una por cada lado del edificio con candidatas (frente, costado, detrás, desde arriba); ninguna fuente (web o autor) con más del 30 % de las elegidas; sin repetidas («misma_que»).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C59",
@@ -705,7 +763,8 @@
   "tipo": "representacion",
   "comprobable": false,
   "como_comprobar": "Que se entienda lo dice quien la usa; no lo puede decir un programa. Lo comprobable es parcial: que funciona con un edificio nuevo sin tocar código (abrir un caso vacío y seguir los pasos) y que no enseña códigos internos (C21 «hablar claro»).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C60",
@@ -717,7 +776,8 @@
   "tipo": "fuentes",
   "comprobable": true,
   "como_comprobar": "Al situar una foto o girar una pieza con elementos repetidos de paso p, el ajuste busca todas las soluciones con un error parecido (dentro de un 10 %) separadas por p. Si hay más de una, exige un elemento único marcado en los trazos o en los hechos (una escalera, un rótulo, una puerta) que deje solo una; si no lo hay, la orientación queda «dudosa» y no se mide con ella. Además, el orden de izquierda a derecha de las piezas en la foto tiene que ser el del volumen visto desde esa dirección.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C61",
@@ -729,7 +789,8 @@
   "tipo": "representacion",
   "comprobable": true,
   "como_comprobar": "Llevar al producto maqueta_salut/calidad_grafica.py (se ejecuta al guardar cada hoja): rótulos que se pisan, sobre líneas sin halo, cortados por el marco, fuera de su dibujo o fuera de la hoja = 0 en cada lámina que se enseña.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C62",
@@ -741,7 +802,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Para cada variable que usa el volumen (lo que tres_vistas lleva al tablero y las medidas de sus piezas): al menos una medida con «fuente» y «metodo» no vacíos y no «supuesto»; si solo tiene supuestos, la pieza va dudosa en la lámina y en el visor. Números sin origen = 0 para dar algo por cerrado.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "valores_sin_fuente"
  },
  {
   "id": "C63",
@@ -753,7 +815,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "Sobre cada STL (maqueta_salut/stl_limpio.py → comprobar ya lo hace allí; falta en el producto): estanco, 0 aristas no manifold, 0 aristas abiertas, número de cuerpos = número de partes declaradas, ningún cuerpo de menos del 0,1 % del volumen total, volumen igual al del modelo ±0,5 %; en los cortes, el área de la sección justo por encima y por debajo no salta más de un 5 %.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "cuerpos_sueltos"
  },
  {
   "id": "C64",
@@ -765,7 +828,8 @@
   "tipo": "fuentes",
   "comprobable": true,
   "como_comprobar": "Para cada foto: dos escalas independientes (la vertical por un paso repetido, la horizontal por un ancho conocido); si difieren más de un 3 %, «foto deformada» y sus lecturas solo entran como cocientes en la misma fila. Para cada cámara (bordes_fotos.json, camaras.json): se guarda qué puntos la situaron, y el error en puntos de control que no entraron tiene que ser ≤ 4 px (o ≤ 1 % del ancho del edificio en la foto); si no, la foto no se usa para comprobar bordes.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C65",
@@ -777,7 +841,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Cada medida del tablero lleva su eje y la vista de la que sale; con los ejes de cada vista de tres_vistas (planta X e Y, frontal X y Z, lateral Y y Z) se rechaza la medida cuyo eje no está en su vista (p. ej. una pendiente en fondo leída en un frontal). En fotos oblicuas, el ángulo entre el eje medido y el plano de la imagen tiene que ser menor de 60°; si no, la medida no cierra.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C66",
@@ -789,7 +854,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Las lecturas de altura de piezas redondas guardan la columna de la foto en la que se midieron; |columna − centro de la silueta de esa pieza| ≤ 5 % de su ancho; si se leyó en el borde, se rechaza. Si varios cuerpos redondos no son concéntricos, cada uno se mide con su propio centro.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C67",
@@ -801,7 +867,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "Para cada regla apoya_sobre del tablero (y cada pieza de tres_vistas que esté encima de otra): la huella en planta de la de arriba, a la cota de apoyo, dentro de la cara superior de la de abajo con 0,1 m de tolerancia; lo que sobresalga tiene que ser un vuelo con medida propia. Con esto se detectaría la R12 de casos/salut/regresiones.md.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "apoyo"
  },
  {
   "id": "C68",
@@ -813,7 +880,8 @@
   "tipo": "fuentes",
   "comprobable": true,
   "como_comprobar": "En cada foto, las zonas de objetos pasajeros (marcadas por el lector; el modelo de fachadas entrenado no tiene esas clases) se apartan: ningún trazo de tres_vistas ni borde de bordes_fotos.json puede tener más del 20 % de sus puntos dentro de ellas; si lo tiene, ese trazo no define ninguna pieza.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C69",
@@ -825,7 +893,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Toda medida del tablero lleva «margen» o «min» y «max»; se rechaza la que usa el margen por defecto del tablero (1 % o 0,05 m) sin decir de dónde sale. En las lecturas de foto, margen ≥ error de marcado en píxeles × metros por píxel + error de la escala.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "margen_por_defecto"
  },
  {
   "id": "C70",
@@ -837,7 +906,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "El comando del proyecto siempre termina con un volumen parcial y la lista de lo que sigue sin saberse. Prueba: a un edificio inventado se le quita una foto y tiene que seguir saliendo el resto, con las mismas medidas en las variables que no dependían de esa foto.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C71",
@@ -849,7 +919,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "Para cada pieza que va en la cara de otra redonda: todos sus puntos de apoyo a la distancia del eje igual al radio de la madre ±0,1 m. Una pieza plana pegada a un cilindro (separación de más de 0,1 m en algún punto) o separada de él es un fallo.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C72",
@@ -861,7 +932,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Cada archivo de lecturas del caso (*_lecturas.json, abatimientos, alzados…) entra entero en el tablero: cada lectura aparece como medida (por su id) o en no_se_puede.json con su motivo. Lecturas huérfanas = 0. Y lo que el tablero sabe se ve en el volumen que enseña el visor (C28 «el volumen devuelve sus vistas»).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C73",
@@ -873,7 +945,8 @@
   "tipo": "proceso",
   "comprobable": false,
   "como_comprobar": "Es una definición del producto, no un fallo medible. Se nota en que todas las comprobaciones acaban en el volumen (C28 «el volumen devuelve sus vistas», examen).",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C74",
@@ -885,7 +958,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Una medida solo cuenta como apoyo si su margen es menor que un tercio de la tolerancia de la variable y la pieza se ve sin nada delante en esa fuente; si no, la variable queda «acotada». El tablero ya distingue una relación «compatible» (cabe, pero con márgenes demasiado anchos) de una «comprobada»: lo mismo para las medidas.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C75",
@@ -897,7 +971,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "Para cada pieza: alto de su silueta en el alzado del volumen = alto medido en la foto ±0,1 m. Las piezas marcadas como transparentes (barandillas) no se suman a la silueta maciza al comparar, o se modelan abiertas.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C76",
@@ -909,7 +984,8 @@
   "tipo": "representacion",
   "comprobable": true,
   "como_comprobar": "Los alzados de la lámina salen de las siluetas y de las aristas de pliegue (ángulo entre caras > 10°); ninguna arista del facetado (< 10°) se dibuja, y no hay imágenes rasterizadas en la capa de los alzados.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C77",
@@ -921,7 +997,8 @@
   "tipo": "volumen",
   "comprobable": true,
   "como_comprobar": "Para cada pieza curva: ajustar las formas de una biblioteca a sus trazos en las tres vistas (error medio en metros) y guardar el resultado; si la pieza está hecha a mano (trazos «construido» o barrido libre) y una forma de la biblioteca da menos error, aviso. Hoy cadena.modo_de_volumen todavía decide con la forma «concha»: la prueba de generalidad podría vigilar también nombres de formas de un solo edificio.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C78",
@@ -933,7 +1010,8 @@
   "tipo": "fuentes",
   "comprobable": true,
   "como_comprobar": "Ninguna imagen entra en la cadena sin es_el_edificio = «si», dado por dos lectores (el curador y una lectura visual) o por emparejar rasgos con una foto ancla del edificio; las «no» y «duda» quedan fuera. Prueba: 0 imágenes usadas con es_el_edificio distinto de «si».",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C79",
@@ -945,7 +1023,8 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Las pruebas de punta a punta (edificio inventado y los tres de desarrollo) se pasan también sin ningún vídeo y tienen que dar volumen y comprobaciones; si un caso solo funciona con vídeo, falla.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C80",
@@ -957,7 +1036,8 @@
   "tipo": "medidas",
   "comprobable": true,
   "como_comprobar": "Del STL entregado: alto total y ancho, fondo y alto de cada pieza (por cortes) × escala = las medidas del tablero ±0,1 mm; si no, no sale.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C81",
@@ -969,7 +1049,8 @@
   "tipo": "fuentes",
   "comprobable": true,
   "como_comprobar": "Cada vista de tres_vistas guarda el tamaño de la foto original y el recorte; una vista abatida sin alto exige que «tamano» sea el de la foto original (el alto sale de la perspectiva, que depende del centro de la imagen): si no coincide, falla. Los fotogramas de una misma toma comparten una sola cámara.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": null
  },
  {
   "id": "C82",
@@ -981,6 +1062,7 @@
   "tipo": "proceso",
   "comprobable": true,
   "como_comprobar": "Antes de retirar un módulo se pasan el examen y todas las comprobaciones con él y sin él: si algún número empeora o alguna comprobación deja de poder hacerse, no se retira. Lo retirado se apunta con el motivo y el número que lo justificó.",
-  "solo_de_un_edificio": false
+  "solo_de_un_edificio": false,
+  "comprobacion_hecha": "proceso/camara.py y proceso/bordes.py recuperados"
  }
 ]

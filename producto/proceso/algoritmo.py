@@ -11,16 +11,19 @@ Cómo lo hace:
      ampliar la foto no le da el detalle que no tiene: no aplica.
   2. ESCALA DE ENTRADA. El modelo reconoce ventanas de unos 10 a 26 px de alto (se entrenó con fachadas de CMP a 384 px; con ventanas de
      más de unos 30 px las toma por persianas). La cara se reescala para que un píxel mida M_ENTRADA metros y, después de una primera
-     pasada, para que la ventana mediana llegue con VENTANA_ENTRADA px. Fotos grandes: en teselas solapadas.
-  3. HUECOS. Cada mancha de ventana (y de puerta y balcón) es un hueco, con la confianza media del modelo en ella. Los trozos de un mismo
-     hueco (un parteluz que lo parte) se juntan.
+     pasada, para que la ventana mediana llegue con VENTANA_ENTRADA px. Fotos grandes: en teselas solapadas. Cada imagen se lee también
+     en espejo y se promedia (VOLTEO).
+  3. HUECOS. Cada mancha de ventana (y de puerta y balcón) es un hueco, con la confianza media del modelo en ella. Una mancha que junta
+     varios huecos (por un alféizar o una sombra) se parte por donde su cobertura cae (_partir).
   4. FILAS Y PLANTAS. Los huecos se agrupan en filas por su altura. Una fila con muchos menos huecos que las demás (la puerta de la planta
-     baja) no es una planta. Las filas se ajustan a una rejilla de paso constante por mínimos cuadrados con el centro de cada hueco (no
-     con picos de un perfil, que fallaba en 3 de 7 rejillas). Después el paso se afina sobre la propia foto: su perfil vertical en las
+     baja) no es una planta. El paso se busca entre lo que puede medir una planta (PLANTA_M, con la escala dada): el que deja más filas
+     cerca de una línea de la rejilla; las filas lejos de toda línea (barandillas, una escalera a media planta) no cuentan (_peine).
+     Después la rejilla se ajusta por mínimos cuadrados con el centro de cada hueco. Después el paso se afina sobre la propia foto: su perfil vertical en las
      columnas de los huecos, comparado consigo mismo desplazado una planta (paso_fino); si no se repite bastante, se queda el de la
      rejilla. Una planta sin huecos entre dos que sí los tienen cuenta (la rejilla la deja ver); por encima, la fachada que queda hasta
      el cielo, y por debajo un bajo comercial, dan el máximo posible.
-  5. DICE QUE NO: sin huecos, con una sola fila, con filas que bajan o suben (la cara no está enderezada) o con ventanas de menos de
+  5. DICE QUE NO: sin huecos, con una sola fila, sin dos filas de FILA_HUECOS_MIN huecos, con filas que bajan o suben o que giran de
+     arriba abajo (la cara no está enderezada; la pendiente de cada fila es la mediana entre pares de huecos) o con ventanas de menos de
      HUECO_PX_MIN px en la foto.
 Lo que no hace: no endereza la foto (eso es proceso/detalles.py, enderezar); no mira fotos de lado ni en perspectiva.
 
@@ -44,9 +47,12 @@ RANGO_ENTRADA = (10.0, 26.0)  # alto de ventana a la entrada que el modelo recon
 AMPLIAR_MAX = 3.0           # nunca se amplía la foto más de esto
 TESELA = 512                # lado de las teselas para caras grandes
 INCLINACION_MAX = 3.0       # grados: filas más inclinadas = cara sin enderezar
+GIRO_MAX = 6.0              # grados: si las filas giran más que esto de la de arriba a la de abajo, la cara está en perspectiva
 VOLTEO = True               # la imagen se lee también en espejo y se promedia (CMP prueba: ventana +0,003; con escalas, más)
 ESCALAS = (1.0,)            # escalas a las que se lee cada imagen (se promedian)
 PARTIR = True               # separar manchas que juntan varios huecos (_partir)
+JUNTAR = False              # juntar los trozos de un mismo hueco partido por un parteluz (_juntar_trozos): junta también ventanas
+                            # gemelas separadas por una pilastra, que cuentan como dos (desarrollo: error al contar ventanas 0,20 -> 0,17)
 PARTIR_VALLE = 0.35         # una columna (o fila) con menos de esta parte de la cobertura máxima de la mancha la parte
 FILA_HUECOS_MIN = 3         # hacen falta dos filas con al menos estos huecos (con 2, un trozo sin huecos «aplica» más a menudo)
 INCLINACION_ROBUSTA = True  # la inclinación de cada fila por la mediana de pendientes, y el giro entre filas por su tendencia
@@ -82,7 +88,7 @@ def modelo():
         R = registro(); archivo = os.path.join(MODELOS, R["archivo"])
         sha = huella(archivo)
         if sha != R["sha256"]: raise RuntimeError(f"el archivo del modelo ({R['archivo']}) no tiene la huella del registro")
-        _CACHE["modelo"] = (SegformerForSemanticSegmentation.from_pretrained(os.path.dirname(archivo)).eval(), sha)
+        _CACHE["modelo"] = (SegformerForSemanticSegmentation.from_pretrained(os.path.dirname(archivo)).float().eval(), sha)   # pesos guardados en float16, cálculo en float32
     return _CACHE["modelo"]
 
 
@@ -261,7 +267,7 @@ def contar(huecos, m_por_px, alto_cara=None, img=None):
         a_, y_ = np.array(ang), np.array(y_ang); i, j = np.triu_indices(len(a_), 1); dy = y_[j] - y_[i]; ok = np.abs(dy) > 1e-6
         giro = abs(float(np.median((a_[j] - a_[i])[ok] / dy[ok]))) * float(np.ptp(y_)) if ok.any() else 0.0
     else: giro = float(np.ptp(ang)) if len(ang) >= 2 else 0.0
-    if ang and (np.median(np.abs(ang)) > INCLINACION_MAX or giro > 2 * INCLINACION_MAX):
+    if ang and (np.median(np.abs(ang)) > INCLINACION_MAX or giro > GIRO_MAX):
         R["por_que_no"] = (f"la cara no está enderezada: las filas de huecos se inclinan entre {min(ang):.1f}° y {max(ang):.1f}° "
                            f"(se admiten {INCLINACION_MAX:.0f}°)"); return R
     # la rejilla: y = a + paso·k, por mínimos cuadrados con el centro de cada hueco
@@ -338,7 +344,7 @@ def leer_fachada(imagen, m_por_px):
                                       f"{PX_POR_M_MIN:.0f} para ver una ventana (ampliarla no lo da)")
     s = min(AMPLIAR_MAX, m_por_px / M_ENTRADA)
     for vuelta in range(2):
-        E, escala = _reescala(img, s); P = probabilidades(E); H = _juntar_trozos(huecos_de(P, escala))
+        E, escala = _reescala(img, s); P = probabilidades(E); H = huecos_de(P, escala); H = _juntar_trozos(H) if JUNTAR else H
         V = [h for h in H if h["clase"] == "ventana"]
         if vuelta or len(V) < 3: break
         h_in = float(np.median([h["caja_px"][3] - h["caja_px"][1] for h in V])) * escala[1]

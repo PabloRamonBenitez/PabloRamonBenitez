@@ -328,6 +328,49 @@ T["bloque_frente"] = dict(construido=True, vista="frontal", puntos=rect_m(X_MURO
                                "llega más allá de la foto (lo limita la planta). Corta la testa del bloque: por encima del ala derecha no asoma nada del bloque",
                           sigue_fuera="la planta del satélite (bloque_planta): el bloque sigue unos 65 m hacia el nordeste, fuera de la foto")
 
+# =====================================================================================================================
+# 10. Fotos situadas por los anillos de la torre (vistas «foto»: la cámara sale de la propia foto, con su inclinación)
+# =====================================================================================================================
+# Cada anillo: los dos puntos donde su contorno toca el borde (izq, der) y su punto más cercano a la cámara (cerca), en píxeles de la foto.
+# La escala es la visera (24,35 m de Google Earth, con su centro corrido como lo deja el satélite); el cero, la cota del canto de abajo del
+# tambor de abajo que da el volumen (Z_TINF_ABA, la cota conocida más baja que la foto ve: el pie del fuste lo tapan la fuente y las alas).
+# Lo que se comprueba son las DEMÁS cotas (la visera, el tambor alto) y los radios. Con el cero abajo, lo que la foto mida de más o de menos
+# en vertical sale arriba, donde se compara en proporción a la altura, que es como se mide una cota.
+# Los anillos de las losas de balcones (sin «pieza») solo sirven para que la cámara tenga perspectiva: sus cotas no se comparan con nada.
+def _losa(nombre, xc, a, y_cerca, y_puntas):
+    return dict(nombre=nombre, radio=None, cota=None, marcas=dict(izq=[round(xc - a, 1), y_puntas], der=[round(xc + a, 1), y_puntas], cerca=[xc, y_cerca]))
+# F14: foto en blanco y negro desde la plaza (rumbo 273°, casi la dirección de F70 pero otra foto, otro momento, otra cámara y otra escala).
+# Medido columna a columna: el canto de arriba de la visera es la línea oscura del borde (de la punta izquierda x = 369,5 a la derecha
+# x = 715,5; su punto más alto, fila 92 en x = 546); las losas, la sombra fina bajo cada forjado (en el eje x = 584,3, filas 267, 350 y 432,5;
+# en las columnas sin aleta, la elipse da sus puntas a ±204,8 px: el 94,5 % de la silueta de las aletas, x = 367,5 a 801); el tambor de abajo,
+# su canto de abajo (filas 547,6 en el eje a 551,5 a los lados) entre sus bordes x = 457 y 727, corrido a la derecha 7,7 px (0,55 m); el
+# tambor alto, su canto de arriba (fila 50,5) y su borde derecho (x = 649; el izquierdo, x = 511, se confunde con el cielo).
+F14_ANILLOS = [
+    dict(nombre="visera, canto de arriba", pieza="visera", borde="arriba", radio=R_VIS, cota=None, centro=[round(X_VIS, 3), round(Y_VIS, 3)],
+         marcas=dict(izq=[369.5, 143.0], der=[715.5, 137.0], cerca=[546.0, 92.0])),
+    dict(nombre="tambor alto, canto de arriba", pieza="tambor_alto", borde="arriba", radio=None, cota=None, marcas=dict(izq=[511.0, 66.0], der=[649.0, 66.0], cerca=[582.0, 50.5])),
+    _losa("losa 1", 584.3, 204.8, 267.0, 304.8), _losa("losa 3", 584.3, 204.8, 350.0, 379.4), _losa("losa 5", 584.3, 204.8, 432.5, 456.6),
+    dict(nombre="tambor de abajo, canto de abajo", pieza="tambor_bajo", borde="abajo", radio=None, cota=round(Z_TINF_ABA, 3), centro=[0.55, 0.0],
+         marcas=dict(izq=[457.0, 556.0], der=[727.0, 554.0], cerca=[592.0, 547.6])),
+]
+V["foto_f14"] = dict(tipo="foto", fuente="F14 (foto en blanco y negro desde la plaza)", archivo="F14.webp", tamano=[880, 862],
+                     escala=dict(de=[369.5, 143.0], a=[715.5, 137.0], metros=VISERA, viene_de="la visera de punta a punta, 24,35 m de Google Earth: en esta foto la "
+                                 "escala la lleva su cámara, ajustada a los anillos con ese radio", mecanismo="google_earth"),
+                     camara=dict(anillos=F14_ANILLOS, eje=[0.0, 0.0], z0=0.0, error_px=1.5, rumbo_aprox=270.0,
+                                 escala_de="la visera: 24,35 m de Google Earth (su centro corrido, del satélite); el cero, la cota del canto de abajo del tambor de abajo en el volumen",
+                                 rumbo_de="del corrimiento de la visera respecto de los anillos del eje; de los dos lados posibles, el de la plaza (la foto ve el frente)"))
+F14_BORDES = {
+ "f14_visera_canto": ("visera", "F14: canto de arriba de la visera (línea oscura del borde, columna a columna)",
+                      "380:126 400:116 450:100 500:94 540:92 560:92 600:93 700:115.5 710:124"),
+ "f14_aletas_izq": ("balcones", "F14: punta de las aletas, lado izquierdo (silueta contra el cielo)", "367.5:275 367.5:445"),
+ "f14_aletas_der": ("balcones", "F14: punta de las aletas, lado derecho (silueta contra el cielo)", "800.5:322 800.5:452"),
+ "f14_tinf_izq": ("tambor_bajo", "F14: borde izquierdo del tambor de abajo", "457:505 457:542"),
+ "f14_tinf_der": ("tambor_bajo", "F14: borde derecho del tambor de abajo (contra la casa de detrás)", "727:520 727:535"),
+ "f14_tinf_canto": ("tambor_bajo", "F14: canto de abajo del tambor de abajo", "490:550.5 520:549 550:548.3 587:547.6 620:548.5 650:549.2 680:551.5"),
+ "f14_tambor_der": ("tambor_alto", "F14: borde derecho del tambor alto", "649:63 649:74"),
+}
+for nombre, (pieza, nota, texto) in F14_BORDES.items(): T[nombre] = dict(vista="foto_f14", pieza=pieza, puntos=puntos_f02(texto), nota=nota)
+
 doc = dict(
   nombre="Hotel Salut (Kiev) · sacado de sus fuentes",
   nota=("Torre de cuerpos redondos sobre un fuste, con la visera descentrada, sobre un cuerpo bajo de dos alas, y el bloque largo que sale hacia el noreste. "
@@ -388,6 +431,22 @@ doc = dict(
     "Falta: la torre de lamas junto a la torre (F73, F78) y la parte más alta del final del bloque largo (F73): sin sitio en planta ni alto medibles con estas fuentes.",
     "El alto del bloque largo sale de F70 (canto del muro ciego, 9,78 m); F02 da 9,10 m. A la derecha del cuerpo bajo F02 da 0,5-0,7 m menos que F70; a la izquierda coinciden.",
     "ALAMY.png trae cifras dibujadas encima (alturas de la visera, de la banda de vidrio y del tambor de ojos) que no salen de estas fuentes: no se han usado.",
+    # --- tercera lectura (07/12): fotos situadas por anillos ---
+    "F14 situada por los anillos de la torre (vista «foto_f14»): 1,9 px de error, rumbo 272° (casi la dirección de F70: está hecha desde la misma plaza, a 150 m), "
+    "cámara a 0,6 m del suelo. Con el cero en el canto de abajo del tambor de abajo (10,70 m), mide la visera a 39,57 m (el volumen, 39,02: +0,55 m, +1,4 %), el "
+    "tambor alto a 46,42 m (45,94: +0,48 m), su radio 5,00 m (5,08) y el del tambor de abajo 9,54 m (9,45). Sus losas: 5,42 m cada dos pisos, 2,71 m por piso "
+    "(el volumen, 16,02 / 6 = 2,67). F14 mide un 1,9 % más de alto que F70. Con el cero arriba, la diferencia sale abajo: el tambor de abajo a 10,15 m (−0,55 m).",
+    "F09 situada por anillos (1,2 px; rumbo 266°, a 290-305 m), NO se usa: con el cero en la visera mide 2,87 m por piso (+7,5 % sobre F70), la cámara sale 13 m por "
+    "debajo del suelo, y su señal de tráfico (un cuadrado girado 45°) mide 39 px de alto por 37 de ancho: la foto está estirada en vertical en torno a un 5 %.",
+    "Alto de un piso de balcones en cada foto (periodo de las aletas en la silueta frente al ancho de la visera, corregido por la distancia): F70 2,62-2,65 m, "
+    "F02 2,68, F71 2,70, F14 2,72-2,75, F09 2,83, F01 2,87. F70 es la que menos da; las que más, F09 (estirada) y F01 (desde muy lejos y borrosa). "
+    "No hay forma, con el método, de corregir el alto de una foto sin romper sus propios trazos: el volumen sigue con los altos de F70.",
+    "Banda de vidrio: en F01, desde arriba, se ven sus dos extremos (x = 241,7 y 518,3) frente a las puntas de la visera (219,5 y 534): radio 10,7 m. En F70 sus "
+    "extremos los tapa el canto del tambor de ojos, así que los 8,63 m del volumen son lo que asoma, no el radio: dudoso, sin corregir (F01 no da cámara fiable).",
+    "Centro de la visera: con el centro libre, F14 lo mide en (−2,7, −2,3) m, pero con el mismo error que con el del satélite (−2,54, −4,97): esta foto no distingue "
+    "lo corrido hacia su cámara. El canto izquierdo de la visera en F02 queda 12 px por debajo del volumen: apunta a que la visera está menos corrida hacia el sur.",
+    "F01 (y F23 y F47, que son la misma foto recortada) está tomada desde muy lejos, casi a ras: las cubiertas del cuerpo bajo se ven a unos 4-6° y la foto está "
+    "borrosa (2-3 px): no da una cámara con la que abatir el fondo de las alas con menos de ±3 m. El fondo de las alas y de la caja alta sigue SUPUESTO.",
   ],
 )
 json.dump(doc, open(os.path.join(AQUI, "tres_vistas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

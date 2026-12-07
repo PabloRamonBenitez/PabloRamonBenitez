@@ -103,6 +103,15 @@
    "numero": 12.4
   },
   {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f14_visera_canto» queda a 7.3 px de media (hasta 11) del borde del volumen que se ve desde esa cámara (se admiten 4.9)",
+   "gravedad": "falla",
+   "pieza": "visera",
+   "vista": "foto_f14",
+   "numero": 7.3
+  },
+  {
    "comprobacion": "supuestos_que_pesan",
    "correcciones": "C02 C62 X4",
    "que": "el 15 % del volumen cuelga de algo supuesto: «tambor_bajo» (tinf_planta; 1214 m³); «ala_izq» (fondo_supuesto; 951 m³); «caja_izq» (fondo_supuesto; 934 m³); «ala_der» (fondo_supuesto; 883 m³); «vidrio» (vidrio_planta; 371 m³)",
@@ -115,13 +124,6 @@
    "que": "«frontal_f02» no comprueba a «frontal»: está hecha desde el mismo sitio",
    "gravedad": "aviso",
    "vista": "frontal_f02"
-  },
-  {
-   "comprobacion": "fotos_independientes",
-   "correcciones": "C54 X2",
-   "que": "las medidas de «frontal» (F70) salen de una sola foto: ninguna otra foto, hecha desde otro sitio y con su propia escala, las comprueba («frontal_f02» no vale: está hecha desde el mismo sitio)",
-   "gravedad": "falla",
-   "vista": "frontal"
   },
   {
    "comprobacion": "trazos_en_el_borde",

@@ -323,8 +323,11 @@ def construir(carpeta):
         for p in d["piezas"]: piezas[p["id"]] = p
     medidas += desde_textos((_lee(carpeta, "textos.json") or {}).get("textos", []))
     medidas += desde_vistas_arriba(_lee(carpeta, "vistas_arriba.json"), _lee(carpeta, "vistas_arriba_lecturas.json"))
-    medidas += desde_objetos(_lee(carpeta, "objetos.json"))           # tamaños medidos con personas, coches, puertas… que salen al lado
-    medidas += desde_google_earth(_lee(carpeta, "google_earth.json"))   # lo medido con la regla de Google Earth: una fuente que existe siempre
+    ge = desde_google_earth(_lee(carpeta, "google_earth.json"))       # lo medido con la regla de Google Earth: una fuente que existe siempre
+    if ge:                                                             # con medidas de Google la escala sale de ahí, no de personas ni coches (Pablo, 06/12)
+        if os.path.exists(os.path.join(carpeta, "objetos.json")): notas.append("objetos.json no se usa: hay medidas de Google Earth y la escala sale de ellas, no de personas ni coches")
+    else: medidas += desde_objetos(_lee(carpeta, "objetos.json"))     # sin medidas de Google: tamaños medidos con personas, coches, puertas… que salen al lado
+    medidas += ge
     medidas += (_lee(carpeta, "situar_lecturas.json") or {}).get("medidas", [])      # piezas situadas respecto a otra en una foto (proceso/situar.py)
     medidas += (_lee(carpeta, "anillos_lecturas.json") or {}).get("medidas", [])     # radios y cotas de cuerpos redondos, por su contorno (proceso/revolucion.py)
     medidas += (_lee(carpeta, "alzados_lecturas.json") or {}).get("medidas", [])     # altos leídos en fotos de frente o de lado, con la escala de la planta (proceso/alzado.py)

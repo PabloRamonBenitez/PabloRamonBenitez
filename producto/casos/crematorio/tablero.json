@@ -468,19 +468,6 @@
    "epoca": null
   },
   {
-   "id": "1909899375c199:sala_sur.H:objetos",
-   "pieza": "sala_sur",
-   "variable": "H",
-   "valor": 20.23,
-   "margen": 1.32,
-   "fuente": "1909899375c199",
-   "metodo": "objeto_de_tamano_conocido",
-   "lector": "objetos",
-   "mecanismo": "objeto@1909899375c199",
-   "epoca": null,
-   "nota": "furgoneta_techo_alto, persona_adulta"
-  },
-  {
    "id": "google_earth:plataforma.W:0",
    "pieza": "plataforma",
    "variable": "W",
@@ -755,7 +742,8 @@
   "sala_norte.z1: supuesto (C06 + IGUAL_N * C04)",
   "sala_norte.a: supuesto (IGUAL_N * C07 / 2)",
   "sala_norte.b: supuesto (IGUAL_N * C04)",
-  "sala_norte.L: supuesto (L_S)"
+  "sala_norte.L: supuesto (L_S)",
+  "objetos.json no se usa: hay medidas de Google Earth y la escala sale de ellas, no de personas ni coches"
  ],
  "rechazadas": []
 }

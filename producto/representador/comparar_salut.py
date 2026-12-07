@@ -1,6 +1,6 @@
 """Paso 5: el representador frente al modelo verificado del Salut (IoU 3D por vóxeles de 1 m, como la línea base del 0,355).
 Mide: solo la base (debe repetir la línea base), base + torre del expediente, y la sensibilidad al único supuesto que mueve la torre
-(número de plantas del barril). Escribe casos/salut/representador.md y representador.json.
+(número de plantas del barril). Escribe examen/salut/representador.md y representador.json.
 Uso (desde producto/): python -m representador.comparar_salut  (necesita volumen/modelo_salut.npz: python volumen/modelo_salut.py)"""
 import copy, json, os, sys, tempfile
 import numpy as np, trimesh
@@ -9,7 +9,7 @@ sys.path.insert(0, PROD)
 from representador.construir import construir, a_trimesh
 from volumen.volumen import iou3d
 
-SALUT = os.path.join(PROD, "casos", "salut")
+SALUT = os.path.join(PROD, "examen", "salut")
 LINEA_BASE = 0.355          # volumen/volumen_controles.json: planta perfecta del modelo, solo base a 7,3 m
 
 
@@ -48,7 +48,7 @@ def escribir(res, torre, ruta_md, ruta_json):
     pr = res["base + torre (expediente)"]; o = pr["origen"]
     cuenta = {t: sum(1 for k, (tt, _) in o.items() if tt == t and "." in k) for t in ("cota", "derivado", "supuesto")}
     md = ["# Representador: el Salut desde su expediente (paso 5)", "", "Generado por `producto/representador/comparar_salut.py`. No se edita a mano.", "",
-          "El volumen sale de `casos/salut/representacion.json`: piezas genéricas (prisma, cilindro) cuyas medidas son referencias al expediente "
+          "El volumen sale de `examen/salut/representacion.json`: piezas genéricas (prisma, cilindro) cuyas medidas son referencias al expediente "
           "(cotas, cuentas con cotas y lecturas en bruto de fotos, o supuestos declarados). Ningún número del modelo hecho a mano (`maqueta_salut/`) "
           "entra en la torre. La base es la misma que la de la línea base (planta del modelo verificado a 1 m): este paso mide la torre.", "",
           f"**Resultado: IoU 3D {pr['iou']:.3f} frente al modelo verificado** (línea base del bloque extruido: {LINEA_BASE}). "

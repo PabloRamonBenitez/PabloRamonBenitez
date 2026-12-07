@@ -51,7 +51,7 @@ Desde el 07/12 hay un programa que hace las ocho etapas, `python -m proceso.cami
      ▼
  6 COMPROBAR   python -m proceso.puerta ──► proceso/comprobaciones.py (las del volumen) ──► comprobaciones.json + puerta.json (con la huella)
      ▼
- 7 EXAMINAR    solo el Salut: proceso/examen.py, el volumen contra la maqueta ──► examen_resultado.json + examen_historial.json
+ 7 EXAMINAR    solo el Salut: proceso/examen.py, el volumen contra la maqueta ──► examen/salut/examen_resultado.json + examen_historial.json
      ▼
  8 ENTREGAR    pantalla/empaquetar_stl.py ──► pantalla/visor_stl.html, publicado como página
                solo con la puerta en verde para esa misma huella (puerta.json)
@@ -65,7 +65,7 @@ Desde el 07/12 hay un programa que hace las ocho etapas, `python -m proceso.cami
 | 4 Medir | `proceso/medir.py` (en el camino); hoy, en los edificios reales, el guion de cada edificio | `lectura.json` y `google_earth.json` | `tres_vistas.json` | dentro del camino; o `python casos/<edificio>/trazar_tres_vistas.py [--salida RUTA]` | Programa con el edificio inventado (E8). Los reales siguen con su guion, que hace cuentas (E7.1) |
 | 5 Construir | `proceso/tres_vistas.py` | `tres_vistas.json` | volumen en memoria; con la orden, `total.stl`, un STL por pieza, `medidas.json` y una lámina, en la carpeta que se le diga; escribe también `tres_vistas_lecturas.json` | `python -m proceso.tres_vistas volumen casos/<edificio>/tres_vistas.json SALIDA [--fotos CARPETA]` | Vivo. Es el único generador que manda |
 | 6 Comprobar | `proceso/puerta.py` → `proceso/comprobaciones.py` | `tres_vistas.json`; para el informe aparte, `tablero.json`, `cadena.json` y `bordes_fotos.json` | `comprobaciones.json`, `puerta.json` (con la huella del `tres_vistas.json` mirado) | `python -m proceso.puerta [casos/<edificio>]` | Vivo. Desde E1 (07/12) cuenta lo que mira (`examinados`), mirar nada o romperse es fallar, compara cada pieza con las fotos con cámara que la ven, juzga las comprobaciones del documento y no carga el legado. Lo del proceso antiguo (tablero, cadena) va aparte (`informe_del_proceso`) y no bloquea |
-| 7 Examinar | `proceso/examen.py` (lo llama la puerta) | `tres_vistas.json`, y la maqueta que dice `examen.json` (`maqueta_salut/Salut_completo.stl`, 1:300) | `examen_resultado.json`, `examen_historial.json` | dentro de la puerta, o `python -m proceso.examen casos/salut` | Vivo. Tres vueltas del lector a ciegas el 07/12 dieron el mismo número, así que la línea está parada (regla 5) |
+| 7 Examinar | `proceso/examen.py` (lo llama la puerta; en el camino, su propia etapa) | `tres_vistas.json`, y la maqueta que dice `examen/salut/examen.json` (`maqueta_salut/Salut_completo.stl`, 1:300) | `examen/salut/examen_resultado.json`, `examen/salut/examen_historial.json` (aparte de las fuentes desde el 07/12, E7.3) | dentro de la puerta, o `python -m proceso.examen casos/salut` | Vivo. Tres vueltas del lector a ciegas el 07/12 dieron el mismo número, así que la línea está parada (regla 5) |
 | 8 Entregar | `pantalla/empaquetar_stl.py` + `pantalla/visor_stl.html` (el visor de Pablo) | `puerta.json` y `tres_vistas.json` (construye el volumen) | una carpeta con el visor y los modelos | `python -m pantalla.empaquetar_stl SALIDA --tres-vistas casos/<edificio>` | Vivo. Se niega sin la puerta en verde para ese mismo volumen (E1) |
 
 **Lo que hay que saber para no equivocarse:**
@@ -161,12 +161,12 @@ Cada archivo debería tener un solo dueño. `comprobaciones.json` ya lo tiene (l
 | El camino vivo | `trazar_tres_vistas.py` → `tres_vistas.json` (la fuente de verdad) → `tres_vistas_lecturas.json` | el guion; `proceso/tres_vistas.py` |
 | Cámaras y bordes | `anillos.json`, `anillos_lecturas.json` (cámara por anillos), `bordes_fotos.json` (bordes marcados en las fotos, para comparar borde con borde) | lector; `proceso/revolucion.py` |
 | Vistas de arriba y planos | `vistas_arriba.json` (+ `_lecturas`), `planta_cubiertas.json`, `planos.json`, `cotas.json` | `proceso/vista_arriba.py`, `proceso/planta_cubiertas.py`, lector |
-| Comprobar y examinar | `comprobaciones.json`, `cadena.json`, `examen.json` (dónde está la respuesta), `examen_resultado.json`, `examen_historial.json` | la puerta, `proceso/cadena.py`, `proceso/examen.py` |
+| Comprobar y examinar | `comprobaciones.json`, `puerta.json`; el examen, aparte, en `examen/<edificio>/` (`examen.json`, resultado e historial) | la puerta, `proceso/examen.py` |
 | Fuentes | `fuentes.json`, `clasificacion.json`, `textos.json` | `expediente/fuentes_<edificio>.py` y a mano |
 | El bucle antiguo | `tablero.json`, `tablero_estado.json`, `tablero_base.json`, `jugadas.json`, `encargos.json`, `forma.json`, `forma_lecturas.json`, `cajas.json`, `abatimientos.json`, `objetos.json`, `seleccion.json`, `diario.json`, `no_se_puede.json`, `planos_tablero.json`, `preguntas.json`, `evidencias.json`, `lecturas.json`, `magnitudes.json`… | `legado/proceso_antiguo/proyecto.py` y compañía |
 | Sin dueño (ningún programa los nombra) | `comparacion_vistas.json`, `fisicos.json`, `plano_alzado_principal.json`, `crematorio_v0.stl` | — |
 
-**Archivos caducados.** El `cadena.json` del Salut es del 06/12 a las 21:45, y su `tres_vistas.json` del 07/12 a las 05:08. La puerta los lee juntos sin darse cuenta (A1).
+**Lo sacado de la maqueta del Salut** (el expediente, el tablero, la cadena y el examen) vive desde el 07/12 en `examen/salut/` (E7.3, decisión D17): en `casos/salut/` solo quedan sus fuentes, su guion y lo que escribe la puerta. Cada etapa del camino deja la huella de lo que leyó (`camino.json`), así que un archivo caducado o tocado a mano se ve.
 
 **Las fotos nunca están en el repositorio,** porque es público:
 - las de cada edificio están en el Drive de Pablo, en «04 Fotos por edificio»;
@@ -197,7 +197,7 @@ Cada archivo debería tener un solo dueño. `comprobaciones.json` ya lo tiene (l
   - Sale con error si algo falla. Escribe `comprobaciones.json` (es su único dueño: `python -m proceso.comprobaciones` solo enseña), `puerta.json` y `examen_resultado.json`.
 - **El examen** aprueba con un solape de al menos el 85 %, una distancia media de 0,5 m como mucho y la altura a ±2 %.
   - El Salut no aprueba hoy, y dio el mismo número en tres vueltas del lector a ciegas (07/12). Por la regla 5, esa línea está parada.
-  - El número está en `casos/salut/examen_historial.json`. Un lector a ciegas no lo abre.
+  - El número está en `examen/salut/examen_historial.json`. Un lector a ciegas no abre `examen/`.
 - **Las pruebas del producto:** `python -m pytest -q --ignore=specs`. Pasan 156 y 3 se saltan, en algo más de 1 minuto; las 164 del legado van aparte (`python -m pytest legado`). Entre ellas está `proceso/tests/test_lo_que_se_carga_solo.py`, que vigila lo que se carga solo al empezar cada sesión.
 - **Las pruebas de los specs:** `python -m pytest specs -q`. Son 118; el 07/12 por la mañana fallaban 109; lo que falta está en `memoria/PROGRESO.md`.
 - **La puerta dice la verdad (E1, 07/12):** cuenta lo que mira; si mira nada o una comprobación se rompe, falla; cada pieza tiene que tener un borde medido en cada foto con cámara que la ve; las comprobaciones que trae el documento se juzgan (máx(0,30 m; 2 %), y no con su propia fuente); y el visor no se empaqueta sin la puerta en verde para ese volumen.
@@ -210,7 +210,7 @@ Cada archivo debería tener un solo dueño. `comprobaciones.json` ya lo tiene (l
   - decide.
 
   Las 82 correcciones que ha hecho están en `docs/CORRECCIONES_PABLO.md`, y 30 tienen comprobación automática.
-- **Un lector (agente Claude):** marca las fotos. Nunca ve `maqueta_salut/` ni los `examen*.json`.
+- **Un lector (agente Claude):** marca las fotos. Nunca ve `maqueta_salut/` ni `examen/` (la respuesta y lo sacado de la maqueta).
 - **Claude, a mano:**
   - escribe las fuentes de cada edificio;
   - clasifica las fotos;

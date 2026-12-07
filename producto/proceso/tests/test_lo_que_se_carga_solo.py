@@ -47,7 +47,7 @@ def _formas(x):
 
 def test_lo_que_se_carga_solo_no_lleva_el_numero_del_examen():
     texto = _cargado(); dichos = []
-    for ruta in glob.glob(os.path.join(RAIZ, "producto", "casos", "*", "examen_*.json")):
+    for ruta in glob.glob(os.path.join(RAIZ, "producto", "casos", "*", "examen_*.json")) + glob.glob(os.path.join(RAIZ, "producto", "examen", "*", "examen_*.json")):
         d = json.load(open(ruta, encoding="utf-8"))
         intentos = d if isinstance(d, list) else d.get("intentos", [d])
         for e in intentos:
@@ -63,7 +63,7 @@ def test_la_memoria_que_se_ensena_al_empezar_no_lleva_el_numero_del_examen():
     import sys; sys.path.insert(0, os.path.join(RAIZ, "producto"))
     from proceso import memoria
     texto = memoria.arranque() + "\n" + open(os.path.join(RAIZ, "producto", "memoria", "MEMORIA.md"), encoding="utf-8").read(); dichos = []
-    for ruta in glob.glob(os.path.join(RAIZ, "producto", "casos", "*", "examen_*.json")):
+    for ruta in glob.glob(os.path.join(RAIZ, "producto", "casos", "*", "examen_*.json")) + glob.glob(os.path.join(RAIZ, "producto", "examen", "*", "examen_*.json")):
         d = json.load(open(ruta, encoding="utf-8"))
         for e in (d if isinstance(d, list) else d.get("intentos", [d])):
             s = e.get("solape") if isinstance(e, dict) else None

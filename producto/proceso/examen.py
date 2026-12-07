@@ -5,7 +5,7 @@ Por qué: si quien encuentra los errores es una persona mirando, el producto no 
 si el método va bien o mal, y cuánto, y dónde. Cada cambio del método se juzga por ese número, no a ojo.
 
 Qué hace:
-  1. carga el volumen del método (casos/<edificio>/tres_vistas.json, construido) y la respuesta (el STL que dice casos/<edificio>/examen.json,
+  1. carga el volumen del método (casos/<edificio>/tres_vistas.json, construido) y la respuesta (el STL que dice examen/<edificio>/examen.json,
      pasado a metros);
   2. los ALINEA en planta (giro alrededor de la vertical y desplazamiento) buscando el mayor solape: el método no sabe dónde está el norte
      de la maqueta, y eso no es un error suyo. La altura no se toca: el suelo es el suelo;
@@ -15,7 +15,7 @@ Qué hace:
      con su tamaño y su sitio);
   5. aprueba o suspende con unos umbrales escritos (APROBADO), que se pueden cambiar pero no se esconden.
 
-Escribe casos/<edificio>/examen_resultado.json y, con --salida, las imágenes (planta y alzados de los dos superpuestos).
+Escribe examen/<edificio>/examen_resultado.json y, con --salida, las imágenes (planta y alzados de los dos superpuestos).
 Uso (desde producto/): python -m proceso.examen casos/<edificio> [--salida CARPETA]"""
 import json, math, os, sys
 import numpy as np
@@ -33,23 +33,33 @@ def _malla(m):
     g = m.to_mesh(); return np.asarray(g.vert_properties, float)[:, :3], np.asarray(g.tri_verts, np.int64)
 
 
+PRODUCTO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+
+def donde(carpeta):
+    """Dónde vive la respuesta de un edificio y lo que sale de ella (examen.json, el resultado y el historial): aparte de sus fuentes, en
+    examen/<edificio>/, para que un lector a ciegas no la tenga al lado (E7.3). Un caso fuera de casos/ (una prueba) la lleva en su carpeta."""
+    c = os.path.abspath(carpeta); aparte = os.path.join(PRODUCTO, "examen", os.path.basename(c.rstrip(os.sep)))
+    return aparte if c.startswith(os.path.join(PRODUCTO, "casos") + os.sep) else c
+
+
 def hay_respuesta(carpeta):
     """Si el edificio tiene respuesta conocida (examen.json)."""
-    return os.path.exists(os.path.join(carpeta, "examen.json"))
+    return os.path.exists(os.path.join(donde(carpeta), "examen.json"))
 
 
 def pasar(carpeta):
     """El examen entero de un edificio: lo deja en examen_resultado.json, lo apunta en el historial y dice si hay que parar. (resultado, parar)."""
     VB, FB, nota = respuesta(carpeta); VA, FA = del_metodo(carpeta); E, _ = examinar(VA, FA, VB, FB); E["respuesta"] = nota
-    json.dump(E, open(os.path.join(carpeta, "examen_resultado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(E, open(os.path.join(donde(carpeta), "examen_resultado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     H, parar = apuntar(carpeta, E); return E, parar
 
 
 def respuesta(carpeta):
-    """La respuesta del examen en metros: (vértices, caras, nota). casos/<edificio>/examen.json: {"respuesta": ruta del STL (relativa a la
+    """La respuesta del examen en metros: (vértices, caras, nota). examen/<edificio>/examen.json: {"respuesta": ruta del STL (relativa a la
     carpeta del caso), "unidad": "mm"|"m", "escala": 300 (1:300) o 1, "nota"}."""
     import trimesh
-    E = json.load(open(os.path.join(carpeta, "examen.json"), encoding="utf-8")); m = trimesh.load(os.path.join(carpeta, E["respuesta"]))
+    d = donde(carpeta); E = json.load(open(os.path.join(d, "examen.json"), encoding="utf-8")); m = trimesh.load(os.path.join(d, E["respuesta"]))
     k = (0.001 if E.get("unidad", "m") == "mm" else 1.0) * float(E.get("escala", 1))
     return np.asarray(m.vertices, float) * k, np.asarray(m.faces, np.int64), E.get("nota", "")
 
@@ -206,11 +216,11 @@ def examinar(VA, FA, VB, FB):
 
 
 def apuntar(carpeta, R):
-    """Guarda el resultado en casos/<edificio>/examen_historial.json (fecha, versión del código, números) y dice si hay que parar: si en
+    """Guarda el resultado en examen/<edificio>/examen_historial.json (fecha, versión del código, números) y dice si hay que parar: si en
     los tres últimos intentos el solape no ha mejorado respecto al mejor anterior (hay_que_parar; CLAUDE.md, regla 5). Un intento solo cuenta
     si cambia el volumen construido («huella_volumen» del resultado). Devuelve (historial, parar)."""
     import datetime, subprocess
-    ruta = os.path.join(carpeta, "examen_historial.json"); H = json.load(open(ruta, encoding="utf-8")) if os.path.exists(ruta) else []
+    ruta = os.path.join(donde(carpeta), "examen_historial.json"); H = json.load(open(ruta, encoding="utf-8")) if os.path.exists(ruta) else []
     try:
         version = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=carpeta).stdout.strip()
         if subprocess.run(["git", "status", "--porcelain", "--", "."], capture_output=True, text=True, cwd=carpeta).stdout.strip():

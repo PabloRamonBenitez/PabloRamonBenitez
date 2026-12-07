@@ -20,7 +20,7 @@ def guarda(nombre, rows, de):
 P = {}
 for c in ("salut", "crematorio", "instituto"):
     base = os.path.join(REPO, "producto", "casos", c); pu = json.load(open(os.path.join(base, "puerta.json"), encoding="utf-8"))
-    co = json.load(open(os.path.join(base, "comprobaciones.json"), encoding="utf-8")); ex = os.path.join(base, "examen_resultado.json")
+    co = json.load(open(os.path.join(base, "comprobaciones.json"), encoding="utf-8")); ex = os.path.join(REPO, "producto", "examen", c, "examen_resultado.json")
     P[c] = dict(pu, fallan=co["resumen"]["fallan"], avisos=co["resumen"]["avisos"], examen=json.load(open(ex, encoding="utf-8")) if os.path.exists(ex) else None)
 NOMBRE = {"salut": "Hotel Salut", "crematorio": "Crematorio", "instituto": "Instituto"}
 filas = []
@@ -30,7 +30,7 @@ for c in ("salut", "crematorio", "instituto"):
     filas.append({"edificio": NOMBRE[c], "ensenar": "sí" if v["se_puede_ensenar"] else "no", "fallan": v["fallan"], "avisos": v["avisos"],
                   "solape": e.get("solape"), "solape_pct": round(100 * e["solape"], 1) if e.get("solape") is not None else None, "umbral": 0.85 if e else None, "examen_aprobado": ("sí" if e.get("aprobado") else "no") if e else None,
                   "motivo": (motivos[0] if motivos else "") + (f" (y {len(motivos) - 1} más)" if len(motivos) > 1 else "")})
-guarda("puerta", filas, "python -m proceso.puerta (casos/<edificio>/puerta.json, comprobaciones.json y examen_resultado.json)")
+guarda("puerta", filas, "python -m proceso.puerta (casos/<edificio>/puerta.json y comprobaciones.json; examen/<edificio>/examen_resultado.json)")
 
 # 2. El camino de hoy, etapa por etapa (docs/ARQUITECTURA.md, apartado 2)
 camino = [

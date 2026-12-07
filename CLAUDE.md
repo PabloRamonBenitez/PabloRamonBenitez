@@ -8,7 +8,8 @@ método estoy corrigiendo un edificio; me estás haciendo perder el tiempo»). E
    convertir en una comprobación general, se dice así y no se toca el edificio.
 2. **Pablo no es el control de calidad.** No se le enseña ningún volumen, lámina ni comparación que no haya pasado antes, sin él:
    - el examen del Salut: el método saca el Salut solo, desde sus fuentes, y un programa lo compara con su maqueta
-     (`maqueta_salut/`, solo lectura) y da un número;
+     (`maqueta_salut/`, solo lectura) y da un número; la respuesta y su historial viven en `producto/examen/`, que un lector
+     a ciegas no abre;
    - que el volumen devuelva sus propios alzados (mirado de frente, de lado y desde arriba coincide con lo trazado) y que entre una
      vista y otra no se invente superficie: lo que las vistas dicen que es recto, sale recto;
    - que cada borde marcado en una foto con cámara coincida con la arista del volumen (recto con recto, curvo con curvo);

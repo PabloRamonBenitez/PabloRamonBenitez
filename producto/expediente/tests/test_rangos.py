@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from expediente.rangos import rango, rangos, resumen, CERRADA, ABIERTA, MINA, SUPUESTA
 from expediente.formato import cargar
 
-SALUT = os.path.join(os.path.dirname(__file__), "..", "..", "casos", "salut")
+SALUT = os.path.join(os.path.dirname(__file__), "..", "..", "examen", "salut")
 def _c(v=10.0, tol=0.5): return dict(id="C", nombre="x", valor=v, unidad="m", tolerancia=tol)
 def _l(v, ev, m=None): d = dict(id="L" + ev, cota="C", valor=v, evidencias=[ev], etiqueta=ev); d.update({"margen": m} if m else {}); return d
 

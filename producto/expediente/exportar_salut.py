@@ -1,4 +1,4 @@
-"""Crea el expediente del Hotel Salut (casos/salut/) a partir de maqueta_salut/, sin escribir nada en ella.
+"""Crea el expediente del Hotel Salut (examen/salut/) a partir de maqueta_salut/, sin escribir nada en ella.
 Ejecuta revision_20.py en una COPIA temporal (porque al ejecutarse escribe REVISION_20.md) y traduce sus 40 puntos,
 sus lecturas en bruto y las órdenes de ORDENES.md al formato del expediente.
 Uso (desde producto/): python -m expediente.exportar_salut [carpeta_salida]   y después  python -m expediente.importar_matriz_salut"""
@@ -208,6 +208,6 @@ def exportar(salida, maqueta=MAQUETA, parches=None, borrar_matriz=True):
 
 
 if __name__ == "__main__":
-    destino = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RAIZ, "producto", "casos", "salut")
+    destino = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RAIZ, "producto", "examen", "salut")
     ex = exportar(destino)
     print(f"{destino}: {len(ex.evidencias)} evidencias, {len(ex.cotas)} cotas, {len(ex.lecturas)} lecturas, {len(ex.ordenes)} órdenes")

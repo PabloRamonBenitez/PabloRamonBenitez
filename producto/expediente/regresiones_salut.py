@@ -1,7 +1,7 @@
 """Prueba de regresiones del Hotel Salut (paso 4 del roadmap): se reintroducen A PROPÓSITO errores que ya se corrigieron, uno a uno,
 en una copia del modelo (nunca en maqueta_salut/), se exporta el expediente y se mira si el comprobador lo detecta.
 «Detectado» = alguna medida pasa a NO ENCAJA o alguna decisión cerrada deja de cumplirse, respecto al modelo de hoy.
-Uso (desde producto/): python -m expediente.regresiones_salut   → escribe casos/salut/regresiones.md"""
+Uso (desde producto/): python -m expediente.regresiones_salut   → escribe examen/salut/regresiones.md"""
 import os, sys, tempfile
 from .exportar_salut import exportar, RAIZ
 from .verificador import revisar, comprobar_decisiones, NO
@@ -58,7 +58,7 @@ def escribir(base, res, ruta):
 
 if __name__ == "__main__":
     base, res = ejecutar()
-    escribir(base, res, os.path.join(RAIZ, "producto", "casos", "salut", "regresiones.md"))
+    escribir(base, res, os.path.join(RAIZ, "producto", "examen", "salut", "regresiones.md"))
     print("modelo de hoy: medidas NO", sorted(base[0]), "decisiones NO", sorted(base[1]))
     for r in res: print(r["id"], "sí" if r["detectado"] else "NO", "|", r["que"], "|", "; ".join(r["por"]))
     print("detectados:", sum(r["detectado"] for r in res), "de", len(res))

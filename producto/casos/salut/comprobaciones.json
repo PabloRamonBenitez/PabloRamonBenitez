@@ -310,9 +310,16 @@
   {
    "comprobacion": "supuestos_que_pesan",
    "correcciones": "C02 C62 X4",
-   "que": "el 15 % del volumen cuelga de algo supuesto: «tambor_bajo» (tinf_planta; 1214 m³); «ala_izq» (fondo_supuesto; 951 m³); «caja_izq» (fondo_supuesto; 934 m³); «ala_der» (fondo_supuesto; 883 m³); «vidrio» (vidrio_planta; 371 m³)",
-   "gravedad": "falla",
-   "numero": 0.153
+   "que": "el 6 % del volumen cuelga de algo supuesto: «tambor_bajo» (tinf_planta; 1214 m³); «vidrio» (vidrio_planta; 371 m³)",
+   "gravedad": "aviso",
+   "numero": 0.056
+  },
+  {
+   "comprobacion": "supuestos_que_pesan",
+   "correcciones": "C02 C62 X4",
+   "que": "el supuesto «fondo_alas» (10.0, entre 7.0 y 13.0: en el satélite las tapa la torre, que se ve inclinada encima, y F01 no da una cámara con la que abatirlo con menos de ±3 m (notas de trabajo); vale para las dos alas y la caja alta) mueve el volumen de 27875 a 29213 m³: un 5 % del total (28534 m³)",
+   "gravedad": "aviso",
+   "numero": 0.047
   },
   {
    "comprobacion": "comprobaciones_del_documento",
@@ -366,9 +373,23 @@
   {
    "comprobacion": "fotos_independientes",
    "correcciones": "C54 X2",
+   "que": "«foto_f14» no comprueba a «frontal»: toma el cero de F70",
+   "gravedad": "aviso",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "fotos_independientes",
+   "correcciones": "C54 X2",
    "que": "«frontal_f02» no comprueba a «frontal»: está hecha desde el mismo sitio",
    "gravedad": "aviso",
    "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "fotos_independientes",
+   "correcciones": "C54 X2",
+   "que": "las medidas de «frontal» (F70) salen de una sola foto: ninguna otra foto, hecha desde otro sitio y con su propia escala, las comprueba («foto_f14» no vale: toma el cero de F70)",
+   "gravedad": "falla",
+   "vista": "frontal"
   },
   {
    "comprobacion": "trazos_en_el_borde",
@@ -436,211 +457,13 @@
   "comprobaciones_del_documento": 11,
   "misma_profundidad": 11,
   "foto_deformada": 6,
-  "trazos_en_el_borde": 63
+  "trazos_en_el_borde": 63,
+  "supuestos_sin_declarar": 11,
+  "esquema": 1
  },
- "informe_del_proceso": [
-  {
-   "comprobacion": "valores_sin_fuente",
-   "correcciones": "C62",
-   "que": "4 número(s) sin fuente ni método: xc, yc, z, zt",
-   "gravedad": "falla",
-   "pieza": "banda",
-   "numero": 4
-  },
-  {
-   "comprobacion": "valores_sin_fuente",
-   "correcciones": "C62",
-   "que": "4 número(s) sin fuente ni método: radio, xc, yc, zt",
-   "gravedad": "falla",
-   "pieza": "barril",
-   "numero": 4
-  },
-  {
-   "comprobacion": "valores_sin_fuente",
-   "correcciones": "C62",
-   "que": "3 número(s) sin fuente ni método: D, W, z",
-   "gravedad": "falla",
-   "pieza": "base",
-   "numero": 3
-  },
-  {
-   "comprobacion": "valores_sin_fuente",
-   "correcciones": "C62",
-   "que": "3 número(s) sin fuente ni método: xc, yc, z",
-   "gravedad": "falla",
-   "pieza": "columna",
-   "numero": 3
-  },
-  {
-   "comprobacion": "valores_sin_fuente",
-   "correcciones": "C62",
-   "que": "2 número(s) sin fuente ni método: xc, yc",
-   "gravedad": "falla",
-   "pieza": "cuello",
-   "numero": 2
-  },
-  {
-   "comprobacion": "valores_sin_fuente",
-   "correcciones": "C62",
-   "que": "4 número(s) sin fuente ni método: xc, yc, z, zt",
-   "gravedad": "falla",
-   "pieza": "remate",
-   "numero": 4
-  },
-  {
-   "comprobacion": "valores_sin_fuente",
-   "correcciones": "C62",
-   "que": "4 número(s) sin fuente ni método: xc, yc, z, zt",
-   "gravedad": "falla",
-   "pieza": "tambor",
-   "numero": 4
-  },
-  {
-   "comprobacion": "valores_sin_fuente",
-   "correcciones": "C62",
-   "que": "4 número(s) sin fuente ni método: xc, yc, z, zt",
-   "gravedad": "falla",
-   "pieza": "visera",
-   "numero": 4
-  },
-  {
-   "comprobacion": "cerradas",
-   "correcciones": "C54",
-   "que": "solo 10 de 79 variables (13 %) están cerradas con dos fuentes independientes",
-   "gravedad": "aviso",
-   "numero": 0.13
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
-   "gravedad": "aviso",
-   "pieza": "columna",
-   "vista": "planta"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
-   "gravedad": "aviso",
-   "pieza": "columna",
-   "vista": "frontal"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
-   "gravedad": "aviso",
-   "pieza": "cuello",
-   "vista": "planta"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
-   "gravedad": "aviso",
-   "pieza": "cuello",
-   "vista": "frontal"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
-   "gravedad": "aviso",
-   "pieza": "barril",
-   "vista": "planta"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
-   "gravedad": "aviso",
-   "pieza": "barril",
-   "vista": "frontal"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
-   "gravedad": "aviso",
-   "pieza": "tambor",
-   "vista": "planta"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
-   "gravedad": "aviso",
-   "pieza": "tambor",
-   "vista": "frontal"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
-   "gravedad": "aviso",
-   "pieza": "banda",
-   "vista": "planta"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
-   "gravedad": "aviso",
-   "pieza": "banda",
-   "vista": "frontal"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
-   "gravedad": "aviso",
-   "pieza": "visera",
-   "vista": "planta"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
-   "gravedad": "aviso",
-   "pieza": "visera",
-   "vista": "frontal"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
-   "gravedad": "aviso",
-   "pieza": "remate",
-   "vista": "planta"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
-   "gravedad": "aviso",
-   "pieza": "remate",
-   "vista": "frontal"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
-   "gravedad": "aviso",
-   "pieza": "base",
-   "vista": "frontal"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
-   "gravedad": "aviso",
-   "pieza": "base",
-   "vista": "planta"
-  }
- ],
+ "informe_del_proceso": [],
  "resumen": {
   "fallan": 22,
-  "avisos": 33
+  "avisos": 36
  }
 }

@@ -6,7 +6,7 @@ from expediente.formato import cargar
 from expediente.matriz import resumen
 from pantalla.empaquetar import datos, empaquetar, RAIZ
 
-SALUT = os.path.join(os.path.dirname(__file__), "..", "..", "casos", "salut")
+SALUT = os.path.join(os.path.dirname(__file__), "..", "..", "examen", "salut")
 NPZ = os.path.join(os.path.dirname(__file__), "..", "..", "volumen", "modelo_salut.npz")
 
 

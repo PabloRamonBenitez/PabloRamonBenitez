@@ -246,6 +246,18 @@
     "proceso/esquema.py",
     "casos/"
    ]
+  },
+  {
+   "id": "D17",
+   "fecha": "2026-12-07",
+   "decision": "Lo que sale de la maqueta del Salut y del examen (examen.json, resultado, historial, el expediente y el tablero sacados de la maqueta) vive en examen/salut/, no junto a sus fuentes en casos/salut/.",
+   "por_que": "Spec E7.3: un lector «a ciegas» tenía la respuesta al lado.",
+   "se_queda": "El expediente y el tablero antiguos siguen funcionando, leídos desde examen/salut/.",
+   "estado": "vigente",
+   "afecta": [
+    "examen/salut",
+    "proceso/examen.py"
+   ]
   }
  ],
  "conocimiento": [
@@ -488,6 +500,12 @@
    "estado": "vivo",
    "donde": "proceso/camino.py",
    "evaluacion": "specs/pruebas/test_A1_camino.py"
+  },
+  "examen": {
+   "que": "La respuesta del examen y lo sacado de la maqueta, aparte de las fuentes de cada edificio (examen/<edificio>/: examen.json, resultado, historial y el expediente antiguo). Un lector a ciegas no la abre",
+   "estado": "vivo",
+   "donde": "examen/",
+   "evaluacion": "examen/salut/examen_historial.json"
   }
  },
  "aportes": [

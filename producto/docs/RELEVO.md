@@ -10,6 +10,15 @@ bloque, copia el diagrama con la fecha nueva y actualiza el color de las cajas; 
 auditoría de cuánto nos desviamos están en `docs/ESTADO_Y_ROADMAP.md`, sección 2c. **Salirse del diagrama es como se pierde el rumbo:**
 ya pasó (lectores de más, un motor de forma construido sin unir a nada, la pantalla y el buscador parados).
 
+## 0a. Antes de enseñar nada: la puerta (desde el 07/12)
+
+Pablo no es el control de calidad (CLAUDE.md en la raíz). Antes de enseñarle un volumen, una lámina o una comparación:
+`python -m proceso.puerta` (desde producto/). Pasa el EXAMEN de cada edificio con respuesta conocida (proceso/examen.py: el Salut contra
+la maqueta hecha a mano; el número es el solape, y aprueba con 85 %, distancia media ≤ 0,5 m y alto a ±2 %) y las COMPROBACIONES de
+todos (proceso/comprobaciones.py: el volumen devuelve sus alzados, no se inventa superficie entre vistas, formas inventadas, bordes de
+las fotos, escala de Google y no de personas). Lo que no pase se dice con el número y el sitio. Cada error que señale Pablo se convierte
+en una comprobación más (proceso/correcciones.json dice de dónde sale cada una). Si en tres intentos el examen no mejora, se para.
+
 ## 0b. Descubrir un poco, comprobar, y otra vez
 
 Regla de método de Pablo (05/12): nada de levantarlo todo y comprobar al final. Cada pieza nueva avanza un paso pequeño, lo contrasta

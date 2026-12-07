@@ -32,7 +32,7 @@ button:disabled{opacity:.45;cursor:default}
 .lado{display:grid;gap:14px;align-content:start}
 .caja{border:1.5px solid var(--line);border-radius:10px;padding:14px}
 .caja h2{margin:0 0 8px;font-size:16px}
-.subir{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--mute);cursor:pointer}
+.subir{display:block;border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--mute);cursor:pointer}
 .subir.enc{border-color:var(--acc);color:var(--acc)}
 .reg{font:12px/1.45 ui-monospace,monospace;color:var(--mute);max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .aviso{padding:10px 12px;border-radius:8px;background:var(--nof);color:var(--no);font-size:14px}
@@ -79,7 +79,7 @@ function pinta(){
   if(!P||!P.nombre){return}
   const r=P.resumen,b=P.busqueda||{};
   const est={sin_empezar:"sin empezar",buscando:"buscando…",hecha:"búsqueda hecha",error:"la búsqueda ha fallado"}[b.estado]||b.estado;
-  $("estado").innerHTML=`<span><b>${esc(P.nombre)}</b> · ${esc(P.sitio)}</span><span>${esc(est)}</span><span><b>${r.encontradas}</b> encontradas</span><span><b>${r.propuestas}</b> propone el agente</span><span><b>${r.subidas}</b> tuyas</span><span><b>${r.aceptadas}</b> aceptadas</span>`+(b.estado=="error"?`<span class="aviso">${esc(b.error)}</span>`:"");
+  $("estado").innerHTML=`<span><b>${esc(P.nombre)}</b> · ${esc(P.sitio)}</span><span>${esc(est)}</span><span><b>${r.encontradas}</b> encontradas</span><span><b>${r.propuestas}</b> propone el agente</span><span><b>${r.subidas}</b> tuyas</span><span><b>${r.aceptadas}</b> aceptadas</span>`+(b.estado=="error"?`<span class="aviso">El agente se ha cortado al comprobar las fotos: es un fallo del programa, no de la búsqueda.${b.rescatadas?` Se enseñan las ${b.rescatadas} que llegó a bajar, sin verificar: decide tú.`:""}</span>`:"");
   $("filtro").innerHTML=FILTROS.map(([k,t])=>`<button class="sec ${k==filtro?"on":""}" data-f="${k}">${t}</button>`).join(" ");
   const L=P.fotos.filter(ver);
   $("rejilla").innerHTML=L.length?L.map(f=>{const cls=f.decision=="aceptar"?"a":f.decision=="quitar"?"q":"";

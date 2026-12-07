@@ -89,8 +89,26 @@ def buscar(carpeta, objetivo=(30, 50), max_iter=2, curar=None):
         P["busqueda"].update(estado="hecha", acabada=_ahora(), encontradas=len(cands), propuestas=sum(f["propone"] == "aceptar" for f in P["fotos"] if f["origen"] == "agente"),
                              pago=dict((cob or {}).get("busquedas_de_pago") or {}).get("usadas", 0))
     except Exception as e:
-        P = leer(carpeta); P["busqueda"].update(estado="error", acabada=_ahora(), error=f"{type(e).__name__}: {e}")
+        import traceback
+        P = leer(carpeta); P["busqueda"].update(estado="error", acabada=_ahora(), error=f"{type(e).__name__}: {e}".strip(), traza=traceback.format_exc()[-2000:])
+        _guardar(carpeta, P)
+        rescatadas = lo_que_se_bajo(carpeta)                                         # que un fallo del agente no tire lo que ya bajó
+        if rescatadas:
+            incorporar_busqueda(carpeta, rescatadas); P = leer(carpeta)
+            P["busqueda"]["rescatadas"] = sum(f["origen"] == "agente" for f in P["fotos"])
     _guardar(carpeta, P); return P
+
+
+def lo_que_se_bajo(carpeta):
+    """Si el agente se corta, las candidatas que ya bajó (su estado guardado y sus imágenes), marcadas como sin verificar."""
+    r = os.path.join(carpeta, "agente", "estado.json"); t = os.path.join(carpeta, "agente", "_trabajo")
+    if not os.path.exists(r): return []
+    out = []
+    for c in json.load(open(r, encoding="utf-8")).get("candidates", []):
+        lp = c.get("local_path") or os.path.join(t, c["id"] + ".jpg")
+        if os.path.exists(lp):
+            out.append(dict(c, local_path=lp, selected=False, rejected=c.get("rejected") or "sin verificar: la búsqueda del agente se cortó antes de comprobarla"))
+    return out
 
 
 def buscar_en_segundo_plano(carpeta, **k):

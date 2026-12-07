@@ -230,10 +230,10 @@ def anillos_de_foto(v, margen=False):
     c = v["camara"]; tam = tuple(v["tamano"])
     corrido = any(isinstance(a.get("centro"), (list, tuple)) and any(abs(float(x)) > 1e-9 for x in a["centro"]) for a in c["anillos"])
     giro = None if (c.get("rumbo") is None or not corrido) else 270.0 - float(c["rumbo"])   # el rumbo solo cambia el ajuste con un anillo corrido
-    clave = json.dumps([c["anillos"], v["tamano"], giro, c.get("z0", 0.0)], sort_keys=True, default=str)
-    if clave not in _CAMARAS:
-        A = [dict(radio=a.get("radio"), cota=a.get("cota"), marcas=a["marcas"], **({"centro": a["centro"]} if a.get("centro") is not None else {})) for a in c["anillos"]]
-        _CAMARAS[clave] = revolucion.ajustar_conjunto(A, tam, giro=giro, z0=float(c.get("z0", 0.0)))
+    forma = c.get("forma_conocida"); z0 = float(c.get("z0", 0.0))
+    clave = json.dumps([c["anillos"], v["tamano"], giro, z0, forma], sort_keys=True, default=str)
+    A = [dict(radio=a.get("radio"), cota=a.get("cota"), marcas=a["marcas"], **({"centro": a["centro"]} if a.get("centro") is not None else {})) for a in c["anillos"]]
+    if clave not in _CAMARAS: _CAMARAS[clave] = revolucion.ajustar_conjunto(A, tam, giro=giro, z0=z0, forma=forma)
     R = dict(_CAMARAS[clave]); S = R.get("soluciones") or [R]
     if len(S) > 1:                                                                      # dos cámaras ven lo mismo: decide de qué lado está hecha la foto
         if c.get("rumbo_aprox") is not None:
@@ -244,8 +244,56 @@ def anillos_de_foto(v, margen=False):
     elif corrido: R["rumbo"] = (270.0 - R["giro"]) % 360
     elif c.get("rumbo_aprox") is not None: R["rumbo"] = float(c["rumbo_aprox"])
     else: R["rumbo"] = None; R["rumbo_sin_decir"] = True
-    if margen: R["margen"] = revolucion.margen_de_ajuste(R, error_px=float(c.get("error_px", 1.5)))
+    error_px = float(c.get("error_px", 1.5))
+    # ---- el estiramiento: solo si sale de una forma conocida y su margen excluye 1,00 (specs/E3) ----
+    if R["ajuste"].get("aspecto_en") is not None:
+        a = revolucion.margen_de_ajuste(R, error_px=error_px, indices=[R["ajuste"]["aspecto_en"]])[0]
+        aplicado = a["min"] > 1.0 or a["max"] < 1.0
+        R["aspecto"] = dict(a, aplicado=aplicado, de=f"de la forma conocida ({forma.get('tipo')}) marcada en la foto")
+        if not aplicado:                                                                # dudoso: no se aplica; la cámara, sin estirar
+            k = (clave, "sin_estirar", round(R["giro"], 3))
+            if k not in _CAMARAS: _CAMARAS[k] = revolucion.ajustar_conjunto(A, tam, arranques=R["q"][:R["ajuste"]["base"]], giro=giro, z0=z0)
+            R = dict(_CAMARAS[k], aspecto=R["aspecto"], soluciones=R.get("soluciones"), **{x: R[x] for x in ("rumbo", "ambigua", "rumbo_sin_decir") if x in R})
+    else:
+        R["aspecto"] = dict(valor=1.0, min=1.0 - ESTIRAMIENTO_POSIBLE, max=1.0 + ESTIRAMIENTO_POSIBLE, aplicado=False,
+                            de="sin forma conocida: no se puede medir; el estiramiento posible va al margen")
+        if c.get("aspecto") is not None: R["aspecto_a_mano"] = c["aspecto"]           # escrito a mano, sin prueba: no se aplica (foto_deformada falla)
+    if margen:
+        R["margen"] = revolucion.margen_de_ajuste(R, error_px=error_px)
+        k = (clave, "deformaciones", round(R["giro"], 3), R["aspecto"]["aplicado"])
+        if k not in _CAMARAS: _CAMARAS[k] = _lo_que_mueve_deformar(A, tam, R, giro, z0)
+        D = _CAMARAS[k]; R["margen"]["deformaciones"] = D["de"]
+        for m, d in zip(R["margen"]["anillos"], D["anillos"]):
+            for x in ("radio", "cota"): m[x]["min"] -= d[x]; m[x]["max"] += d[x]; m[x]["por_deformar"] = d[x]
     return R
+
+
+ESTIRAMIENTO_POSIBLE = 0.03     # lo que puede estar estirada en vertical una foto escaneada o una captura sin que se pueda ver (specs/E3)
+RECORTE_POSIBLE = 0.10          # lo que puede estar corrido el centro óptico de una foto recortada, en fracción de su tamaño (specs/E3)
+
+
+def _lo_que_mueve_deformar(A, tam, R, giro, z0):
+    """Cuánto se mueve cada radio y cota de una foto situada por anillos con lo que los anillos no pueden ver: el estiramiento vertical
+    (si no se ha medido y aplicado: entre lo que dice la forma conocida y 1,00, o ±3 % sin ella) y el recorte (el centro óptico corrido
+    ±10 % del alto y del ancho). Se reajusta la cámara con cada uno puesto (desde la cámara ya ajustada) y se suma lo que más se aparta
+    cada medida por cada causa. Devuelve {"de": [causas], "anillos": [{"radio": m, "cota": m}]}."""
+    from . import revolucion
+    q = R["q"][:R["ajuste"]["base"]]; a0 = R["aspecto"]["valor"] if R["aspecto"]["aplicado"] else 1.0; W, H = tam
+    causas = {"recorte vertical": [dict(aspecto=a0, centro=(0.0, s * RECORTE_POSIBLE * H)) for s in (-1, 1)],
+              "recorte horizontal": [dict(aspecto=a0, centro=(s * RECORTE_POSIBLE * W, 0.0)) for s in (-1, 1)]}
+    if not R["aspecto"]["aplicado"]:
+        lo, hi = min(R["aspecto"]["min"], 1.0), max(R["aspecto"]["max"], 1.0); causas["estiramiento"] = [dict(aspecto=lo), dict(aspecto=hi)]
+    out = [dict(radio=0.0, cota=0.0) for _ in R["anillos"]]
+    for variantes in causas.values():
+        peor = [dict(radio=0.0, cota=0.0) for _ in R["anillos"]]
+        for k in variantes:
+            try: V = revolucion.ajustar_conjunto(A, tam, arranques=q, giro=giro, z0=z0, **k)["anillos"]
+            except ValueError: continue
+            for p, v, x in zip(peor, V, R["anillos"]):
+                for c in ("radio", "cota"): p[c] = max(p[c], abs(v[c] - x[c]))
+        for o, p in zip(out, peor):
+            for c in ("radio", "cota"): o[c] += p[c]
+    return dict(de=list(causas), anillos=out)
 
 
 def camara_de_foto(v):
@@ -258,7 +306,9 @@ def camara_de_foto(v):
         return camara(c["par"], W, H)
     if c.get("anillos"):
         from .revolucion import _K, _R
-        A = anillos_de_foto(v); q = A["q"]; C = np.array([0.0, -abs(q[0]), q[1]]); R = _R(q[2], q[3], q[4]); Pe = _K(abs(q[5]), (W, H)) @ np.c_[R, -R @ C]
+        A = anillos_de_foto(v); q = A["q"]; C = np.array([0.0, -abs(q[0]), q[1]]); R = _R(q[2], q[3], q[4]); K = _K(abs(q[5]), (W, H))
+        if A["aspecto"]["aplicado"]: K[1, 1] *= A["aspecto"]["valor"]                     # la foto está estirada: medido con una forma conocida
+        Pe = K @ np.c_[R, -R @ C]
         if A.get("imposible"): raise ValueError(f"no se mide con esta foto: {A['imposible']}")
         if A.get("rumbo") is None: raise ValueError("rumbo sin decir: los anillos no dicen de qué lado está hecha la foto y la vista no da su \"rumbo\"")
         rumbo = A["rumbo"]

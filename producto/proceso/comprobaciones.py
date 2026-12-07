@@ -24,6 +24,7 @@ Las fotos
   supuestos_que_pesan  C02 C62 X4   cuánto volumen cuelga de algo supuesto (más del 10 %: falla)
   anillos_de_fotos     C54 X2       una foto inclinada situada por anillos mide radios y cotas con su cámara: se comparan con las piezas
   plantas_de_las_fotos C06          el algoritmo entrenado cuenta plantas, paso y huecos en cada fachada enderezada: el volumen los tiene
+  foto_deformada       C64          una foto con un estiramiento («aspecto») escrito a mano, sin una forma conocida en la foto que lo mida
   bordes_a_ojo         C19          comparaciones hechas con una cámara puesta a ojo, sin situar
   cobertura_de_fotos   C01 C54      cada pieza se compara con TODAS las fotos que la ven, no con una
   escala_con_objetos   C12          medidas sacadas de personas o coches habiendo medidas de Google Earth
@@ -61,7 +62,7 @@ CORRECCIONES = dict(alzados_devueltos="C28 C13 C50", barrido_entre_formas="C18 C
                     cerradas="C54", peticiones_a_pablo="C03", huecos_iguales="C22", detalle_antes_que_cuerpo="C56", piezas_que_se_cruzan="C09",
                     textos_para_pablo="C14 C21", fuente_elegida="C39", rotulos="C61", archivo_3d="C63",
                     lo_que_se_ve="C28 C13 X1", fotos_independientes="C54 X2", trazos_en_el_borde="C02 X3", supuestos_que_pesan="C02 C62 X4",
-                    anillos_de_fotos="C54 X2", piezas_comparadas_con_fotos="C01 C28", comprobaciones_del_documento="C54 X2", misma_profundidad="C13 C28 X5", alturas_libres="C10", archivo_entregado="C80", fuentes_sin_fecha="C57", plantas_de_las_fotos="C06")
+                    anillos_de_fotos="C54 X2", piezas_comparadas_con_fotos="C01 C28", comprobaciones_del_documento="C54 X2", misma_profundidad="C13 C28 X5", alturas_libres="C10", archivo_entregado="C80", fuentes_sin_fecha="C57", plantas_de_las_fotos="C06", foto_deformada="C64")
 # X1…X4: errores que no encontró Pablo sino el examen (proceso/examen.py) y que ninguna comprobación veía (docs/CORRECCIONES_PABLO.md)
 
 
@@ -418,9 +419,14 @@ def anillos_de_fotos(doc, S):
             mg = (M.get("anillos") or [{}] * len(c["anillos"]))[k] if M.get("anillos") else {}
             if a.get("cota") is None:
                 zf = float(x["cota"]) + z0; m = (mg.get("cota", {}).get("max", zf) - mg.get("cota", {}).get("min", zf)) / 2 if mg else 0.0
+                d = mg.get("cota", {}).get("por_deformar", 0.0) if mg else 0.0
                 if abs(zf - z) > max(0.30, 1.5 * m, 0.02 * abs(z)):
                     out.append(_hallazgo("anillos_de_fotos", f"el borde de {'arriba' if arriba else 'abajo'} de «{i}» está a {z:.2f} m en el volumen y la foto lo mide a {zf:.2f} m (±{m:.2f}): "
                                          f"difieren {zf - z:+.2f} m", pieza=i, vista=nombre, numero=round(zf - z, 2)))
+                elif d and abs(zf - z) > max(0.30, 1.5 * (m - d), 0.02 * abs(z)):                # cabe solo contando que la foto pueda estar estirada o recortada
+                    out.append(_hallazgo("anillos_de_fotos", f"el borde de {'arriba' if arriba else 'abajo'} de «{i}» está a {z:.2f} m en el volumen y la foto lo mide a {zf:.2f} m: difieren "
+                                         f"{zf - z:+.2f} m, y solo cabe si la foto está estirada o recortada (±{d:.2f} m de los ±{m:.2f}); una forma conocida en la foto lo diría",
+                                         pieza=i, vista=nombre, numero=round(zf - z, 2), gravedad="aviso"))
             if a.get("radio") is None:
                 zc = z - 0.05 if arriba else z + 0.05; sec = S["piezas"][i].slice(zc); rv = float(np.sqrt(sec.area() / np.pi)) if sec.area() > 0 else 0.0
                 rf = float(x["radio"]); m = (mg.get("radio", {}).get("max", rf) - mg.get("radio", {}).get("min", rf)) / 2 if mg else 0.0
@@ -478,6 +484,28 @@ def plantas_de_las_fotos(carpeta, doc, S, holgura=0.9):
         if det and det.get("huecos") is not None and int(det["huecos"]) != visto:
             out.append(_hallazgo("plantas_de_las_fotos", f"el volumen tiene {det['huecos']} huecos en esta vista y el algoritmo ve {visto} en {len(R['filas'])} filas "
                                  f"({', '.join(str(fl['huecos_vistos']) for fl in R['filas'])})", pieza=pieza, vista=nombre, numero=int(det["huecos"]) - visto))
+    return out
+
+
+def foto_deformada(doc):
+    """Una foto escaneada o una captura puede estar estirada, pero eso no se supone: se mide (specs/E3). Un estiramiento vertical
+    («aspecto», en la vista o en su cámara) solo vale si la propia foto lleva una forma conocida marcada («forma_conocida»: un círculo
+    con su orientación), de la que el método lo calcula con su margen. Escrito a mano sin esa prueba: falla. Con forma conocida, si lo
+    que se escribió no cabe en lo que mide la forma: falla también."""
+    from .tres_vistas import anillos_de_foto
+    out = []
+    for nombre, v in (doc.get("vistas") or {}).items():
+        c = v.get("camara") or {}; a = c.get("aspecto", v.get("aspecto"))
+        if a is None or abs(float(a) - 1.0) < 1e-9: continue
+        if not c.get("forma_conocida"):
+            out.append(_hallazgo("foto_deformada", f"la foto dice que está estirada (aspecto {float(a):.3f}) sin ninguna forma conocida marcada en ella que lo mida: un "
+                                 "estiramiento no se supone; hay que marcar un círculo o un cuadrado de la foto («forma_conocida») o quitarlo", vista=nombre, numero=float(a)))
+            continue
+        if c.get("anillos") and v.get("tamano"):
+            m = anillos_de_foto(v)["aspecto"]
+            if not m["min"] <= float(a) <= m["max"]:
+                out.append(_hallazgo("foto_deformada", f"la foto dice aspecto {float(a):.3f}, pero su forma conocida mide {m['valor']:.3f} (entre {m['min']:.3f} y {m['max']:.3f})",
+                                     vista=nombre, numero=float(a)))
     return out
 
 
@@ -878,6 +906,7 @@ def todas(carpeta, con_legado=False):
             _corre(H, "plantas_de_las_fotos", plantas_de_las_fotos, carpeta, doc, S)
             _corre(H, "alturas_libres", alturas_libres, S); _corre(H, "archivo_entregado", archivo_entregado, S)
         _corre(H, "fotos_independientes", fotos_independientes, doc, carpeta); _corre(H, "trazos_en_el_borde", trazos_en_el_borde, doc)
+        _corre(H, "foto_deformada", foto_deformada, doc); _mira("foto_deformada", len(doc.get("vistas") or {}))
         _mira("trazos_en_el_borde", len(doc.get("trazos") or {}))
         _corre(H, "fuentes_sin_fecha", fuentes_sin_fecha, carpeta, doc)
     I = del_proceso(carpeta, doc, con_legado)

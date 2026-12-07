@@ -671,27 +671,94 @@ def tolerancia_px(tam):
     return max(3.0, 0.004 * math.hypot(*tam))
 
 
+MARGEN_TRAMO = 0.02             # lo que puede apartarse una medida de una foto: el 2 % del tramo medido desde su cero (specs/E5)
+DENTRO_MINIMO = 0.90            # un trazo pasa si al menos el 90 % de sus puntos caen dentro del margen (specs/E5)
+
+
+def _aristas_finas(doc, S, vista, caja, px_max=4.0e6, k_max=4):
+    """Las aristas que se ven del volumen desde la cámara de una foto, con precisión de fracción de píxel: se dibuja solo la `caja`
+    (x0, y0, x1, y1, en píxeles de la foto) hasta k_max veces más fina y cada arista se pone ENTRE los dos píxeles que separa (no en uno
+    de ellos). Devuelve (puntos M × 2 en píxeles de la foto, pieza de cada punto (índice en ids), ids, altura de cada punto en el lugar
+    (m), píxeles que ocupa allí un metro en vertical). Una arista entre dos piezas está en las dos; la silueta, en la pieza que tapa el
+    fondo."""
+    from .vista3d import render
+    P = camara_de_vista(doc, vista); x0, y0, x1, y1 = caja
+    k = int(max(1, min(k_max, math.floor(math.sqrt(px_max / max((x1 - x0) * (y1 - y0), 1.0))))))
+    Pc = np.array([[k, 0, -k * x0], [0, k, -k * y0], [0, 0, 1.0]]) @ P; tam = (int(math.ceil((x1 - x0) * k)), int(math.ceil((y1 - y0) * k)))
+    ids = [i for i, m in S["piezas"].items() if not m.is_empty()]; V, F, de, base = [], [], [], 0
+    for q, i in enumerate(ids):
+        g = S["piezas"][i].to_mesh(); Vi = np.asarray(g.vert_properties, float)[:, :3]; Fi = np.asarray(g.tri_verts, np.int64)
+        V.append(Vi); F.append(Fi + base); de.append(np.full(len(Fi), q)); base += len(Vi)
+    V = np.vstack(V); F = np.vstack(F); de = np.concatenate(de)
+    R = render(V, F, Pc, tam, aristas=None); cara, zb = R["cara"], R["z"]; pz = np.where(cara >= 0, de[np.maximum(cara, 0)], -1)
+    M = Pc[:, :3]; ojo = -np.linalg.solve(M, Pc[:, 3]); n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12); n[np.einsum("ij,ij->i", n, ojo - V[F].mean(1)) < 0] *= -1; N = np.vstack([n, [0, 0, 0]])
+    cos = math.cos(math.radians(25.0)); pts, lab, prof = [], [], []
+    for dy, dx in ((0, 1), (1, 0)):
+        H, W = cara.shape; a1, a2 = cara[:H - dy, :W - dx], cara[dy:, dx:]; p1, p2 = pz[:H - dy, :W - dx], pz[dy:, dx:]; z1, z2 = zb[:H - dy, :W - dx], zb[dy:, dx:]
+        dobla = (a1 >= 0) & (a2 >= 0) & (np.einsum("ijk,ijk->ij", N[a1], N[a2]) < cos)
+        with np.errstate(invalid="ignore"): salto = np.isfinite(z1) & np.isfinite(z2) & (np.abs(z1 - z2) > 0.004 * np.minimum(z1, z2))
+        yy, xx = np.nonzero((p1 != p2) | dobla | salto)
+        X = np.c_[x0 + (xx + (1.0 if dx else 0.5)) / k, y0 + (yy + (1.0 if dy else 0.5)) / k]
+        for a, z in ((p1[yy, xx], z1[yy, xx]), (p2[yy, xx], z2[yy, xx])):
+            ok = a >= 0; pts.append(X[ok]); lab.append(a[ok]); prof.append(z[ok])
+    if not pts: return np.zeros((0, 2)), np.zeros(0, int), ids, np.zeros(0), np.zeros(0)
+    X = np.vstack(pts); w = np.concatenate(prof)
+    Xw = np.linalg.solve(P[:, :3], (np.c_[X, np.ones(len(X))] * w[:, None] - P[:, 3]).T).T              # el punto del lugar que se ve ahí
+    pr = lambda Y: (lambda h: h[:, :2] / h[:, 2:])(np.c_[Y, np.ones(len(Y))] @ P.T)
+    por_metro = np.linalg.norm(pr(Xw + [0.0, 0.0, 1.0]) - pr(Xw), axis=1)
+    return X, np.concatenate(lab), ids, Xw[:, 2], por_metro
+
+
+def marco_de_foto(doc, vista):
+    """Lo que hace falta para juzgar una foto con cámara: el margen de cada punto y las marcas que situaron la cámara.
+    Con anillos: el cero es el anillo de cota conocida; el margen de un punto es el 2 % de su tramo hasta el cero (en píxeles, en
+    vertical), con un mínimo de dos veces lo que se equivoca quien señala ("error_px"); y las marcas de los anillos situaron la cámara.
+    Sin anillos (una foto con "distancia" y "ojo", o con su P), no hay cero: el margen es tolerancia_px. Devuelve dict(cero_z: altura del
+    cero en el lugar o None, minimo_px, calibra: marcas N × 2)."""
+    v = doc["vistas"][vista]; c = v.get("camara") or {}
+    if _tipo(doc, vista) != "foto" or not c.get("anillos"): return dict(cero_z=None, minimo_px=tolerancia_px(v["tamano"]), calibra=np.zeros((0, 2)))
+    a = next((x for x in c["anillos"] if x.get("cota") is not None), None); cero = float(c.get("z0", 0.0)) + float(a["cota"])
+    marcas = [m for x in c["anillos"] for k, m in x["marcas"].items() for m in (m if k == "puntos" else [m])]
+    return dict(cero_z=cero, minimo_px=2.0 * float(c.get("error_px", 1.5)), calibra=np.asarray(marcas, float).reshape(-1, 2))
+
+
 def trazos_contra_lo_que_se_ve(doc, S, vista, R=None):
-    """Cada trazo marcado en una foto con cámara frente a los bordes que esa cámara ve del volumen (lo tapado, tapado): a cuántos
-    píxeles queda de media, en el peor 10 % y como mucho, y la pieza cuyo borde tiene más cerca. Es «el volumen devuelve sus alzados» en
-    una foto en perspectiva. No cuentan los trazos construidos ni las líneas que solo se dibujan."""
-    import cv2
-    R = R or lo_que_ve_la_camara(doc, S, vista)
-    if R is None: return []
-    H, W = R["borde"].shape; dist, cual = cv2.distanceTransformWithLabels((~R["borde"]).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
-    from scipy.ndimage import maximum_filter
-    junto = maximum_filter(R["pieza"], size=3)                               # en la silueta, la pieza que hay al lado (fuera no hay ninguna)
-    yx = np.argwhere(R["borde"]); por_etiqueta = np.full(cual.max() + 1, -1)
-    if len(yx): por_etiqueta[cual[yx[:, 0], yx[:, 1]]] = np.where(R["pieza"][yx[:, 0], yx[:, 1]] >= 0, R["pieza"][yx[:, 0], yx[:, 1]], junto[yx[:, 0], yx[:, 1]])
-    lineas = set(doc.get("lineas", [])); out = []
-    for nombre, t in doc.get("trazos", {}).items():
-        if t["vista"] != vista or t.get("construido") or nombre in lineas: continue
-        Q = _cada(t["puntos"], 2.0); ok = (Q[:, 0] >= 0) & (Q[:, 0] < W) & (Q[:, 1] >= 0) & (Q[:, 1] < H)
-        if not ok.any(): continue
-        x, y = Q[ok, 0].astype(int), Q[ok, 1].astype(int); dd = dist[y, x]; pz = por_etiqueta[cual[y, x]]; pz = pz[pz >= 0]
-        cerca = R["ids"][int(np.bincount(pz).argmax())] if len(pz) else None
-        out.append(dict(trazo=nombre, pieza=t.get("pieza"), borde_de=cerca, media_px=round(float(dd.mean()), 1), p90_px=round(float(np.percentile(dd, 90)), 1),
-                        max_px=round(float(dd.max()), 1), puntos=int(ok.sum())))
+    """Cada trazo marcado en una foto con cámara frente a los bordes que esa cámara ve del volumen (lo tapado, tapado), con precisión
+    de fracción de píxel (_aristas_finas). Si el trazo dice de qué pieza es ("pieza"), solo cuentan los bordes de esa pieza. De cada
+    trazo: a cuántos píxeles queda de media, en el peor 10 % y como mucho; qué parte de sus puntos cae dentro del margen (marco_de_foto:
+    el 2 % del tramo desde el cero, con un mínimo); la pieza cuyo borde tiene más cerca; y si repite las marcas que situaron la cámara
+    ("calibra": entonces no prueba nada). Es «el volumen devuelve sus alzados» en una foto en perspectiva. No cuentan los trazos
+    construidos ni las líneas que solo se dibujan. R (lo_que_ve_la_camara) ya no hace falta; se acepta por compatibilidad."""
+    from scipy.spatial import cKDTree
+    v = doc["vistas"][vista]; tam = v.get("tamano")
+    if camara_de_vista(doc, vista) is None or not tam: return []
+    W, H = tam; lineas = set(doc.get("lineas", [])); T = {n: t for n, t in doc.get("trazos", {}).items() if t["vista"] == vista and not t.get("construido") and n not in lineas}
+    # se miden los puntos marcados (unirlos con rectas se sale del arco que marcan); un trazo de menos de 5 puntos son tramos rectos: se reparte
+    Q = {n: (np.asarray(t["puntos"], float) if len(t["puntos"]) >= 5 else _cada(t["puntos"], 2.0)) for n, t in T.items()}
+    Q = {n: q[(q[:, 0] >= 0) & (q[:, 0] < W) & (q[:, 1] >= 0) & (q[:, 1] < H)] for n, q in Q.items()}
+    Q = {n: q for n, q in Q.items() if len(q)}
+    if not Q: return []
+    todo = np.vstack(list(Q.values())); g = 30.0
+    caja = (max(0.0, math.floor(todo[:, 0].min() - g)), max(0.0, math.floor(todo[:, 1].min() - g)), min(float(W), math.ceil(todo[:, 0].max() + g)), min(float(H), math.ceil(todo[:, 1].max() + g)))
+    E, L, ids, Z, PM = _aristas_finas(doc, S, vista, caja); mk = marco_de_foto(doc, vista); out = []
+    if not len(E): return [dict(trazo=n, pieza=T[n].get("pieza"), borde_de=None, media_px=float("inf"), p90_px=float("inf"), max_px=float("inf"), puntos=len(q), dentro=0.0, calibra=False) for n, q in Q.items()]
+    arbol = {None: cKDTree(E)}; cal = cKDTree(mk["calibra"]) if len(mk["calibra"]) else None
+    for nombre, q in Q.items():
+        t = T[nombre]; p = t.get("pieza"); k = ids.index(p) if p in ids else None
+        if k is not None and k not in arbol: arbol[k] = cKDTree(E[L == k]) if (L == k).any() else None
+        A = arbol.get(k) if k is not None else arbol[None]
+        if A is None: dd, jj = np.full(len(q), float("inf")), None
+        else: dd, jj = A.query(q)
+        _, j = arbol[None].query(q); cerca = ids[int(np.bincount(L[j]).argmax())]
+        if mk["cero_z"] is None or jj is None: margen = np.full(len(q), mk["minimo_px"])
+        else:                                                         # el 2 % del tramo desde el cero, en metros, llevado a píxeles donde está el borde
+            sel = np.nonzero(L == k)[0] if k is not None else np.arange(len(E)); e = sel[jj]
+            margen = np.maximum(mk["minimo_px"], MARGEN_TRAMO * np.abs(Z[e] - mk["cero_z"]) * PM[e])
+        calibra = bool(cal is not None and np.all(cal.query(np.asarray(t["puntos"], float))[0] < 1.0))
+        out.append(dict(trazo=nombre, pieza=p, borde_de=cerca, media_px=round(float(dd.mean()), 1), p90_px=round(float(np.percentile(dd, 90)), 1),
+                        max_px=round(float(dd.max()), 1), puntos=int(len(q)), dentro=round(float(np.mean(dd <= margen)), 3),
+                        margen_px=round(float(np.median(margen)), 2), calibra=calibra))
     return out
 
 

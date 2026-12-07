@@ -48,6 +48,7 @@ Solo enseña: comprobaciones.json lo escribe la puerta (proceso/puerta.py), que 
 import json, os, sys
 import numpy as np
 
+MARGEN_TRAMO = 0.02                         # el margen de una medida de una foto: el 2 % del tramo desde su cero (specs/E5)
 RES = 0.05                                  # metros por píxel al comparar una vista con lo trazado
 TOLERANCIA = 0.30                           # metros: lo que puede salirse o quedarse corto un volumen de su trazo (además del 1,5 %)
 
@@ -204,22 +205,42 @@ def _lo_que_ve(doc, S, nombre, cache):
 
 
 def lo_que_se_ve(doc, S, cache=None):
-    """Cada trazo marcado en una foto con cámara ("distancia", "ojo") frente a los bordes que esa cámara ve del volumen, con lo tapado
-    tapado (proceso/tres_vistas.py, trazos_contra_lo_que_se_ve). Desde abajo un peto tapa el pie de lo que hay detrás y una visera el
-    arranque de lo de encima: si una pieza se ajusta a lo que se ve sin taparla, sale más baja de lo que es (X1).
+    """Cada trazo marcado en una foto con cámara frente a los bordes que esa cámara ve del volumen, con lo tapado tapado
+    (proceso/tres_vistas.py, trazos_contra_lo_que_se_ve). Desde abajo un peto tapa el pie de lo que hay detrás y una visera el arranque
+    de lo de encima: si una pieza se ajusta a lo que se ve sin taparla, sale más baja de lo que es (X1). Para no engañarse (specs/E5):
+      - un trazo pasa si al menos el 90 % de sus puntos caen dentro del margen (no basta la media);
+      - si dice de qué pieza es, solo cuentan los bordes de esa pieza;
+      - el margen es el mismo que en anillos_de_fotos: el 2 % del tramo desde el cero de la foto, con un mínimo en píxeles;
+      - un trazo que repite las marcas con las que se situó la cámara no prueba nada; si no queda ninguno, la foto falla «sin comprobar»;
+      - recto con recto y curvo con curvo: si el trazo es recto y el borde del volumen en esa cámara es curvo (o al revés), falla.
     Si hay fotos con cámara y no hay ningún trazo que mirar en ellas, falla: «no ha mirado nada» (E1)."""
-    from .tres_vistas import trazos_contra_lo_que_se_ve, tolerancia_px
-    out = []; vistas = _vistas_con_camara(doc); mirados = 0
+    from .tres_vistas import trazos_contra_lo_que_se_ve, DENTRO_MINIMO
+    from .bordes import comparar_trazo
+    out = []; vistas = _vistas_con_camara(doc); mirados = 0; T = doc.get("trazos") or {}
     for nombre in vistas:
-        v = doc["vistas"][nombre]; tol = tolerancia_px(v["tamano"])
-        X = trazos_contra_lo_que_se_ve(doc, S, nombre, _lo_que_ve(doc, S, nombre, cache)); mirados += len(X)
+        X = trazos_contra_lo_que_se_ve(doc, S, nombre); prueban = [x for x in X if not x.get("calibra")]; mirados += len(prueban)
         for x in X:
-            if x["media_px"] > tol:
-                out.append(_hallazgo("lo_que_se_ve", f"el trazo «{x['trazo']}» queda a {x['media_px']:.1f} px de media (hasta {x['max_px']:.0f}) del borde del volumen que se ve desde "
-                                     f"esa cámara (se admiten {tol:.1f})" + (f"; el borde más cercano es de «{x['borde_de']}»" if x.get("borde_de") and x["borde_de"] != x.get("pieza") else ""),
+            if x.get("calibra"):
+                out.append(_hallazgo("lo_que_se_ve", f"el trazo «{x['trazo']}» repite las marcas con las que se situó la cámara: no cuenta como prueba de la foto",
+                                     pieza=x.get("pieza"), vista=nombre, gravedad="aviso"))
+        for x in prueban:
+            if x["dentro"] < DENTRO_MINIMO:
+                out.append(_hallazgo("lo_que_se_ve", f"el trazo «{x['trazo']}» tiene solo el {x['dentro'] * 100:.0f} % de sus puntos dentro del margen ({x['margen_px']:.1f} px; se pide el "
+                                     f"{DENTRO_MINIMO * 100:.0f} %): queda a {x['media_px']:.1f} px de media (hasta {x['max_px']:.0f}) del borde "
+                                     + (f"de «{x['pieza']}» " if x.get("pieza") else "") + "del volumen que se ve desde esa cámara"
+                                     + (f"; el borde más cercano es de «{x['borde_de']}»" if x.get("borde_de") and x["borde_de"] != x.get("pieza") else ""),
                                      pieza=x.get("pieza"), vista=nombre, numero=x["media_px"]))
+                continue
+            R = _lo_que_ve(doc, S, nombre, cache)                      # recto con recto, curvo con curvo (solo si ya cabe en distancia)
+            if R is None or len(T[x["trazo"]]["puntos"]) < 3: continue
+            dif = [d for d in comparar_trazo(T[x["trazo"]]["puntos"], R["borde"])["diferencias"] if "RECTO" in d and "CURVO" in d]
+            if dif:
+                out.append(_hallazgo("lo_que_se_ve", f"el trazo «{x['trazo']}»: {dif[0].replace('RECTO', 'recto').replace('CURVO', 'curvo')}", pieza=x.get("pieza"), vista=nombre))
+        if X and not prueban:
+            out.append(_hallazgo("lo_que_se_ve", f"sin comprobar: todos los trazos de la foto repiten las marcas con las que se situó su cámara; hace falta al menos un borde "
+                                 "marcado aparte que compare la foto con el volumen", vista=nombre))
     _mira("lo_que_se_ve", mirados)
-    if vistas and not mirados:
+    if vistas and not mirados and not any(h["que"].startswith("sin comprobar") for h in out):
         out.append(_hallazgo("lo_que_se_ve", f"no ha mirado nada: hay {len(vistas)} foto(s) con cámara ({', '.join(vistas)}) y ningún trazo marcado en ellas que comparar con el volumen"))
     return out
 
@@ -392,7 +413,9 @@ def fotos_independientes(doc, carpeta=None):
 def anillos_de_fotos(doc, S):
     """Una foto situada por los anillos de un cuerpo redondo (vista «foto» con "camara": {"anillos"}) mide con su propia cámara el radio
     y la cota de cada anillo que no se le dio. Cada anillo que dice de qué pieza es y qué borde ("arriba" o "abajo") se compara con esa
-    pieza del volumen: si no cabe en el margen de la foto (y en 0,30 m o el 2 %), falla. Es la comprobación independiente de una foto
+    pieza del volumen: si se aparta más del 2 % del tramo medido desde el cero de esa foto (con un mínimo de dos veces lo que se
+    equivoca quien señala, llevado a metros), falla; es el mismo margen que lo_que_se_ve (specs/E5). El margen ensanchado por lo que la
+    foto podría estar estirada o recortada (specs/E3) no ablanda el veredicto: si la diferencia solo cabe en él, se dice como aviso. Es la comprobación independiente de una foto
     que da forma: otra foto, desde otro sitio, con su escala, que mide lo mismo (X2)."""
     from .tres_vistas import anillos_de_foto, _tipo
     out = []
@@ -411,28 +434,27 @@ def anillos_de_fotos(doc, S):
         if R.get("ambigua"):
             out.append(_hallazgo("anillos_de_fotos", f"los anillos admiten dos cámaras, desde el rumbo {R['ambigua'][0]}° o desde el {R['ambigua'][1]}°: hay que decir de qué lado está hecha "
                                  "la foto (\"rumbo_aprox\", del satélite o de ajustar_rumbo con el cuerpo bajo)", vista=nombre)); continue
-        z0 = float(c.get("z0", 0.0)); ex, ey = map(float, c.get("eje", [0.0, 0.0]))
+        z0 = float(c.get("z0", 0.0)); cero = z0 + float(next(a["cota"] for a in c["anillos"] if a.get("cota") is not None))
+        minimo = 2.0 * float(c.get("error_px", 1.5)) * float(R["camara"]["distancia"]) / float(R["camara"]["focal"])   # el mínimo en píxeles, en metros
+        def juzga(i, que, medido, volumen, tramo, mg, texto):
+            tol = max(MARGEN_TRAMO * abs(tramo), minimo); dif = medido - volumen
+            if abs(dif) <= tol: return
+            m = (mg["max"] - mg["min"]) / 2 if mg else 0.0; d = mg.get("por_deformar", 0.0) if mg else 0.0
+            out.append(_hallazgo("anillos_de_fotos", f"{texto}: difieren {dif:+.2f} m, más que el 2 % del tramo desde el cero ({tol:.2f} m)", pieza=i, vista=nombre, numero=round(dif, 2)))
+            if d and abs(dif) <= m:
+                out.append(_hallazgo("anillos_de_fotos", f"{texto}: los {dif:+.2f} m solo caben si la foto está estirada o recortada (±{d:.2f} m de los ±{m:.2f} de su margen); "
+                                     "una forma conocida en la foto lo diría", pieza=i, vista=nombre, numero=round(dif, 2), gravedad="aviso"))
         for k, (a, x) in enumerate(zip(c["anillos"], R["anillos"])):
             i = a.get("pieza")
             if not i or i not in S["piezas"] or S["piezas"][i].is_empty(): continue
-            b = np.array(S["piezas"][i].bounding_box()); arriba = a.get("borde", "arriba") == "arriba"; z = float(b[5] if arriba else b[2])
+            b = np.array(S["piezas"][i].bounding_box()); arriba = a.get("borde", "arriba") == "arriba"; z = float(b[5] if arriba else b[2]); lado = "arriba" if arriba else "abajo"
             mg = (M.get("anillos") or [{}] * len(c["anillos"]))[k] if M.get("anillos") else {}
             if a.get("cota") is None:
-                zf = float(x["cota"]) + z0; m = (mg.get("cota", {}).get("max", zf) - mg.get("cota", {}).get("min", zf)) / 2 if mg else 0.0
-                d = mg.get("cota", {}).get("por_deformar", 0.0) if mg else 0.0
-                if abs(zf - z) > max(0.30, 1.5 * m, 0.02 * abs(z)):
-                    out.append(_hallazgo("anillos_de_fotos", f"el borde de {'arriba' if arriba else 'abajo'} de «{i}» está a {z:.2f} m en el volumen y la foto lo mide a {zf:.2f} m (±{m:.2f}): "
-                                         f"difieren {zf - z:+.2f} m", pieza=i, vista=nombre, numero=round(zf - z, 2)))
-                elif d and abs(zf - z) > max(0.30, 1.5 * (m - d), 0.02 * abs(z)):                # cabe solo contando que la foto pueda estar estirada o recortada
-                    out.append(_hallazgo("anillos_de_fotos", f"el borde de {'arriba' if arriba else 'abajo'} de «{i}» está a {z:.2f} m en el volumen y la foto lo mide a {zf:.2f} m: difieren "
-                                         f"{zf - z:+.2f} m, y solo cabe si la foto está estirada o recortada (±{d:.2f} m de los ±{m:.2f}); una forma conocida en la foto lo diría",
-                                         pieza=i, vista=nombre, numero=round(zf - z, 2), gravedad="aviso"))
+                zf = float(x["cota"]) + z0
+                juzga(i, "cota", zf, z, z - cero, mg.get("cota"), f"el borde de {lado} de «{i}» está a {z:.2f} m en el volumen y la foto lo mide a {zf:.2f} m")
             if a.get("radio") is None:
                 zc = z - 0.05 if arriba else z + 0.05; sec = S["piezas"][i].slice(zc); rv = float(np.sqrt(sec.area() / np.pi)) if sec.area() > 0 else 0.0
-                rf = float(x["radio"]); m = (mg.get("radio", {}).get("max", rf) - mg.get("radio", {}).get("min", rf)) / 2 if mg else 0.0
-                if rv and abs(rf - rv) > max(0.30, 1.5 * m, 0.02 * rv):
-                    out.append(_hallazgo("anillos_de_fotos", f"el radio de «{i}» (borde de {'arriba' if arriba else 'abajo'}) es {rv:.2f} m en el volumen y la foto lo mide en {rf:.2f} m (±{m:.2f})",
-                                         pieza=i, vista=nombre, numero=round(rf - rv, 2)))
+                if rv: juzga(i, "radio", float(x["radio"]), rv, rv, mg.get("radio"), f"el radio de «{i}» (borde de {lado}) es {rv:.2f} m en el volumen y la foto lo mide en {float(x['radio']):.2f} m")
     return out
 
 
@@ -623,7 +645,11 @@ def vistas_sin_escala(doc):
     out = []
     for nombre, v in (doc.get("vistas") or {}).items():
         if v.get("detalle_de"): continue
-        if not (v.get("en_metros") or v.get("plano") or v.get("suelo") or v.get("escala")):
+        c = v.get("camara") or {}
+        if c.get("anillos") and any(a.get("radio") is not None for a in c["anillos"]):     # la escala la lleva su cámara: un radio conocido (specs/E5)
+            if not c.get("escala_de"):
+                out.append(_hallazgo("vistas_sin_escala", "la cámara de la foto sale de un radio conocido, pero no dice de dónde sale («escala_de»: Google Earth, satélite…)", vista=nombre, gravedad="aviso"))
+        elif not (v.get("en_metros") or v.get("plano") or v.get("suelo") or v.get("escala")):
             out.append(_hallazgo("vistas_sin_escala", "la vista no tiene escala: lo que se mida en ella no tiene metros", vista=nombre))
         elif v.get("escala") and not (v["escala"].get("viene_de") or v["escala"].get("mecanismo")):
             out.append(_hallazgo("vistas_sin_escala", "la escala no dice de dónde sale (una medida de Google Earth, un plano acotado u otra vista)", vista=nombre, gravedad="aviso"))

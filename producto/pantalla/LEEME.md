@@ -77,6 +77,7 @@ este, que ya existía. Queda en el historial de git (commit `fdecd98`).
 
 La interfaz (decisión D21 de la memoria): cuatro visores (planta sobre el satélite, alzado, perspectiva y 3D), tira de fotos, escala a mano, medidas en metros, dibujo sobre las fotos y un 3D que se rehace con cada medida.
 En el alzado, «Perfil» (con una referencia puesta) da la forma de una pieza trazando su contorno de arriba: la planta por el perfil; con dos alzados manda el más bajo; una pieza redonda gira su perfil; se puede dibujar a mano alzada, arrastrando por la foto (para las formas curvas).
+En el alzado, «Hueco» (dos esquinas opuestas) marca una ventana o una puerta de la pieza elegida: se miden en metros con la referencia, se arrastran sus esquinas, salen en el 3D como una marca oscura delante de la pared (no en el STL) y las medidas del .zip las llevan.
 Cada pieza lleva su cubierta (ficha de iconos arriba a la izquierda de la planta): plana, una agua, dos aguas, cuatro aguas o bóveda; si es redonda, plana, cono o cúpula. La altura de la pieza es la del alero y la cubierta sube sobre ella los metros que se escriban (por defecto, 30°). Si la pieza tiene perfil dibujado, manda el perfil.
 Se publica como página con la base de datos, el almacén de fotos y las descargas. El satélite y las fotos de cada edificio (`edificios.json`, `sat/`, `g/`) van aparte de la página y no están en el repositorio.
 
@@ -85,4 +86,4 @@ Prueba, desde `producto/` (hace falta Node con Playwright):
 python3 pantalla/preparar_prueba_mesa.py
 node pantalla/prueba_mesa.js DIR_CAPTURAS
 ```
-Son 103 comprobaciones en un navegador, con ratón y con pantalla táctil, con imágenes inventadas y una base de datos, un almacén y unas descargas simulados. Tarda unos 2 minutos.
+Son 113 comprobaciones en un navegador, con ratón y con pantalla táctil, con imágenes inventadas y una base de datos, un almacén y unas descargas simulados. Tarda unos 2 minutos.

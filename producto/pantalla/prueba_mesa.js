@@ -333,6 +333,39 @@ const MOCK = `
   ok(Math.abs(fa.h - fa.W / 2) / (fa.W / 2) < 0.03, 'y su altura es la del arco: ' + fa.h + ' m (esperado ' + (fa.W / 2).toFixed(1) + ')');
   await pf.screenshot({ path: OUT + '/arco.png' });
 
+  // ---- huecos: ventanas y puertas dibujadas en el alzado, con sus metros y su marca en el 3D
+  const pH = await pagina({ width: 1440, height: 900 });
+  const bPh = await pH.locator('#lPlanta canvas').boundingBox(), bAh = await pH.locator('#lAlzado canvas').boundingBox(), clh = (R, fx, fy) => pH.mouse.click(R.x + R.width * fx, R.y + R.height * fy);
+  await pH.click('.herr[data-visor=planta] button[data-t=escala]'); await clh(bPh, 0.30, 0.75); await clh(bPh, 0.60, 0.75); await pH.waitForSelector('.flota input'); await pH.fill('.flota input', '57,1'); await pH.keyboard.press('Enter');
+  await pH.click('.herr[data-visor=planta] button[data-t=pieza]'); for (const [x, y] of [[0.40, 0.35], [0.55, 0.35], [0.55, 0.55], [0.40, 0.55], [0.40, 0.35]]) await clh(bPh, x, y);
+  await pH.click('#tira .f >> nth=0'); await pH.waitForFunction(() => window.__mesa.VA.img);
+  await pH.click('.herr[data-visor=alzado] button[data-t=hueco]'); await clh(bAh, 0.5, 0.5);
+  ok((await pH.locator('#lAlzado .pista').textContent()).includes('referencia') && await pH.evaluate(() => window.__mesa.VA.tmp.length) === 0, 'hueco sin referencia: avisa y no apunta nada');
+  await pH.click('.herr[data-visor=alzado] button[data-t=ref]'); await clh(bAh, 0.3, 0.9); await clh(bAh, 0.7, 0.9); await pH.waitForSelector('.flota .op'); await pH.locator('.flota .op', { hasText: 'P1 lado 1' }).click();
+  await pH.click('.herr[data-visor=alzado] button[data-t=hueco]'); ok(await pH.locator('#chips .chip[aria-pressed=true]').count() === 1, 'con Hueco sale la pieza elegida (P1)');
+  await clh(bAh, 0.40, 0.50); await pH.waitForTimeout(80); ok(await pH.evaluate(() => window.__mesa.VA.tmp.length) === 1 && await pH.locator('#lAlzado .acciones button:has-text("Cancelar")').isVisible(), 'con la primera esquina sale «Cancelar»');
+  await clh(bAh, 0.48, 0.70); await clh(bAh, 0.55, 0.65); await clh(bAh, 0.62, 0.90); await pH.waitForTimeout(250);
+  const huh = await pH.evaluate(() => { const M = window.__mesa, a = M.E.alzados[0]; return { n: a.huecos.length, m: a.huecos.map(h => M.huecoDe(a, h)), W: a.ref.m }; });
+  const kSh = huh.W / (0.4 * bAh.width), esVh = { desde: 0.10 * bAh.width * kSh, ancho: 0.08 * bAh.width * kSh, alto: 0.20 * bAh.height * kSh, antepecho: 0.20 * bAh.height * kSh };
+  ok(huh.n === 2 && ['desde', 'ancho', 'alto', 'antepecho'].every(c => Math.abs(huh.m[0][c] - esVh[c]) / esVh[c] < 0.01), 'la ventana mide ' + huh.m[0].ancho.toFixed(2) + ' × ' + huh.m[0].alto.toFixed(2) + ' m, a ' + huh.m[0].antepecho.toFixed(2) + ' m del suelo y a ' + huh.m[0].desde.toFixed(2) + ' m del borde (esperado ' + esVh.ancho.toFixed(2) + ' × ' + esVh.alto.toFixed(2) + ', ' + esVh.antepecho.toFixed(2) + ' y ' + esVh.desde.toFixed(2) + ')');
+  ok(huh.m[0].tipo === 'ventana' && huh.m[1].tipo === 'puerta' && huh.m[1].antepecho < 0.4, 'la que toca el suelo es una puerta y la otra, una ventana');
+  const d3h = await pH.evaluate(() => { const M = window.__mesa, E = M.E, pl = E.alzados[0].ref.plan, im = M.VP.img, Wi = im.naturalWidth, Hi = im.naturalHeight, e = E.planta.escala, k = e.m / Math.hypot(e.a.x - e.b.x, e.a.y - e.b.y);
+    const A = { x: (pl.a.x - Wi / 2) * k, y: -(pl.a.y - Hi / 2) * k }, B = { x: (pl.b.x - Wi / 2) * k, y: -(pl.b.y - Hi / 2) * k }, d = { x: B.x - A.x, y: B.y - A.y }, L = Math.hypot(d.x, d.y);
+    return M.T.g.children.filter(o => o.userData.hueco).map(m => { const P = m.geometry.getAttribute('position'), c = i => [P.getX(i), P.getY(i), P.getZ(i)], p0 = c(0), p1 = c(1), p2 = c(2);
+      return { w: Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]), h: Math.hypot(p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]), zmin: Math.min(c(0)[2], c(1)[2], c(2)[2], c(3)[2]), lej: Math.abs((p0[0] - A.x) * d.y - (p0[1] - A.y) * d.x) / L }; }); });
+  ok(d3h.length === 2 && Math.abs(d3h[0].w - huh.m[0].ancho) / huh.m[0].ancho < 0.01 && Math.abs(d3h[0].h - huh.m[0].alto) / huh.m[0].alto < 0.01 && Math.abs(d3h[0].zmin - huh.m[0].antepecho) < 0.05 && Math.abs(d3h[0].lej - 0.1) < 0.01, 'en el 3D, la ventana es una marca de ' + d3h[0].w.toFixed(2) + ' × ' + d3h[0].h.toFixed(2) + ' m, a ' + d3h[0].zmin.toFixed(2) + ' m del suelo y a ' + d3h[0].lej.toFixed(2) + ' m de la pared');
+  await pH.screenshot({ path: OUT + '/huecos.png' });
+  await pH.click('.herr[data-visor=alzado] button[data-t=mover]'); const bxh = bAh.x + bAh.width * 0.48, byh = bAh.y + bAh.height * 0.70;
+  await pH.mouse.move(bxh, byh); await pH.mouse.down(); await pH.mouse.move(bxh + 40, byh, { steps: 5 }); await pH.mouse.up(); await pH.waitForTimeout(250);
+  const hmh = await pH.evaluate(() => { const M = window.__mesa, a = M.E.alzados[0]; return M.huecoDe(a, a.huecos[0]); });
+  ok(Math.abs(hmh.ancho - (huh.m[0].ancho + 40 * kSh)) / hmh.ancho < 0.02, 'arrastrar la esquina agranda la ventana: ' + huh.m[0].ancho.toFixed(2) + ' → ' + hmh.ancho.toFixed(2) + ' m');
+  await pH.click('#bDeshacer'); await pH.waitForTimeout(250); const hm2h = await pH.evaluate(() => { const M = window.__mesa, a = M.E.alzados[0]; return M.huecoDe(a, a.huecos[0]); });
+  ok(Math.abs(hm2h.ancho - huh.m[0].ancho) < 1e-6, 'deshacer devuelve el tamaño');
+  await pH.click('.herr[data-visor=alzado] button[data-t=borrar]'); await clh(bAh, 0.585, 0.78); await pH.waitForTimeout(250);
+  ok(await pH.evaluate(() => window.__mesa.E.alzados[0].huecos.length) === 1 && await pH.evaluate(() => window.__mesa.T.g.children.filter(o => o.userData.hueco).length) === 1, 'borrar un hueco (tocando dentro) lo quita también del 3D');
+  await pH.click('#bDescargar'); await pH.waitForFunction(() => window.__descarga, null, { timeout: 5000 }).catch(() => {}); const dzh = await pH.evaluate(() => window.__descarga);
+  ok(dzh && dzh.texto.includes('"huecos"') && dzh.texto.includes('"ancho_m"') && dzh.texto.includes('"tipo": "ventana"'), 'las medidas del .zip llevan los huecos de cada pieza, en metros');
+
   // ---- con el dedo (tableta): tocar, dibujar, acabar/cancelar, ángulo recto suelto; y al final arrastrar fotos y deslizar la tira
   const tab = await pagina({ width: 810, height: 1080 }, { hasTouch: true });
   const cdp = await tab.context().newCDPSession(tab);

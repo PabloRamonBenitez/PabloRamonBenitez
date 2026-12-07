@@ -57,6 +57,8 @@ def de_marcas(M):
     suelo = M.get("suelo") or {}; fotos = [im for im in M["imagenes"] if im.get("tipo") == "foto"]
     from .tres_vistas import anillos_de_foto, camara_de_foto
 
+    sin_fijar = {}                                                                   # radios medidos, los fije o no la foto (último recurso)
+
     def situar(im, radios_de_otras):
         """La vista «foto» de una imagen, situada por sus anillos, y lo que mide: [(pieza, borde, cota o None, radio o None)]."""
         anillos = []
@@ -64,18 +66,26 @@ def de_marcas(M):
             if not str(b.get("que", "")).startswith("anillo_") or b["pieza"] not in piezas: continue
             borde = b["que"].split("_", 1)[1]; k = b["pieza"]
             r = float(G[k]["metros"]) / 2 if k in G and G[k].get("que") in ("diametro", "diámetro") else radio_sat.get(k) or radios_de_otras.get(k)
-            a = dict(pieza=k, borde=borde, radio=(round(r, 3) if r else None),           # Google, el satélite (con la escala de Google) u otras fotos
+            de = "escala" if k in G and G[k].get("que") in ("diametro", "diámetro") else "satelite" if k in radio_sat else "otras_fotos" if k in radios_de_otras else None
+            a = dict(pieza=k, borde=borde, radio=(round(r, 3) if r else None), radio_de=de,  # Google (la escala), el satélite (con la escala de Google) u otras fotos
                      cota=(0.0 if (suelo.get("pieza") == k and suelo.get("borde", "abajo") == borde) else None), marcas={"puntos": b["puntos"]})
             if k in centro and np.hypot(*(centro[k] - eje)) > 0.05: a["centro"] = [round(float(x), 3) for x in centro[k] - eje]
             anillos.append(a)
-        cam = dict(anillos=anillos, eje=[round(float(x), 3) for x in eje], z0=0.0, error_px=1.0,
-                   escala_de=(im["escala_de"].replace("imagen:", "vista:foto_") if im.get("escala_de") else f"google:{G[ref].get('id', ref)}"))
+        cam = dict(anillos=anillos, eje=[round(float(x), 3) for x in eje], z0=0.0,
+                   escala_de=(im["escala_de"] if im.get("escala_de") else f"google:{G[ref].get('id', ref)}"))
         v = dict(tipo="foto", fuente=f"{im['id']} (foto)", archivo=f"{im['id']}.png", tamano=im["tamano"], camara=cam)
         R = anillos_de_foto(v)
         if R.get("ambigua"): cam["rumbo_aprox"] = R["ambigua"][0]; R = anillos_de_foto(v)
         if R.get("imposible") or R.get("rumbo") is None: return v, []
-        return v, [(a["pieza"], a["borde"], float(x["cota"]) if a["cota"] is None else None, float(x["radio"]) if a["radio"] is None else None)
-                   for a, x in zip(anillos, R["anillos"])]
+        Mg = (anillos_de_foto(v, margen=True).get("margen") or {}).get("anillos") or [{}] * len(anillos)
+        def fija(m, x):                                                            # un radio que la foto no fija (anillo casi de canto) no se usa
+            r = m.get("radio") or {}; return not r or (r.get("max", x) - r.get("min", x)) / 2 <= 0.15 * max(abs(x), 1e-6)
+        for a, x, m in zip(anillos, R["anillos"], Mg):
+            if a["radio"] is None:
+                rm = (m.get("radio") or {}); sin_fijar.setdefault(a["pieza"], []).append(((rm.get("max", 1e9) - rm.get("min", -1e9)) / 2, float(x["radio"])))
+        return v, [(a["pieza"], a["borde"], float(x["cota"]) if a["cota"] is None else None,
+                    float(x["radio"]) if a["radio"] is None and fija(m, float(x["radio"])) else None)
+                   for a, x, m in zip(anillos, R["anillos"], Mg)]
 
     # primera vuelta: con los radios de Google y del satélite; segunda: el radio de lo que no se ve desde arriba, de las OTRAS fotos
     # (un anillo visto casi de canto, como el pie de un fuste, no fija su radio y estropea la cámara)
@@ -84,10 +94,12 @@ def de_marcas(M):
     for v, L in primera.values():
         for k, _, _, r in L:
             if r is not None: todos.setdefault(k, []).append(r)
-    mediana = {k: float(np.median(x)) for k, x in todos.items() if len(x) >= 2}
+    mediana = {k: float(np.median(x)) for k, x in todos.items()}
     for im in fotos:
         v, L = primera[im["id"]]
         malos = {k: mediana[k] for k, _, _, r in L if r is not None and k in mediana and abs(r - mediana[k]) > 0.10 * mediana[k]}
+        malos.update({a["pieza"]: mediana[a["pieza"]] for a in v["camara"]["anillos"]                  # el que no fijó, de las demás
+                      if a["radio"] is None and a["pieza"] in mediana and not any(k == a["pieza"] and r is not None for k, _, _, r in L)})
         if malos: v, L = situar(im, malos)                                          # esa foto no fija ese radio: se lo dan las demás
         vistas["foto_" + im["id"]] = v
         for k, borde, z, r in L:
@@ -102,6 +114,7 @@ def de_marcas(M):
     planta_m = {}
     for k in redondas:
         c = centro.get(k, eje); r = radio_sat.get(k) or (float(np.median(medidas[(k, "radio")])) if medidas.get((k, "radio")) else None)
+        if r is None and sin_fijar.get(k): r = min(sin_fijar[k])[1]              # ninguna foto lo fija bien: el de menor margen (anillos_de_fotos lo compara)
         if r is None: raise ValueError(f"«{k}»: ni el satélite ni las fotos dan su radio")
         planta_m[k] = (c, r)
     prismas = [k for k, p in piezas.items() if p.get("forma") == "prisma"]

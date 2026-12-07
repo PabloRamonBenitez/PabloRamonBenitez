@@ -40,9 +40,9 @@ En los specs el camino tiene ocho etapas, y hoy existen todas. El fallo es que e
      │
  3 LEER        un LECTOR (agente Claude, a ciegas de la maqueta) mira las fotos
      │         y apunta píxeles dentro de casos/<edificio>/trazar_tres_vistas.py
-     │         ✗ el algoritmo entrenado no entra aquí
+     │         el algoritmo entrenado propone forjados y filas (proceso/algoritmo.py, proponer_marcas); todavía nadie lo llama solo
      ▼
- 4 MEDIR       el mismo guion hace las cuentas (escalas, cámaras, metros)
+ 4 MEDIR       hoy, el guion de cada edificio hace las cuentas; proceso/medir.py ya lo hace solo desde marcas.json (probado con el edificio inventado de E8)
      │         python casos/<edificio>/trazar_tres_vistas.py  ──►  casos/<edificio>/tres_vistas.json
      ▼
  5 CONSTRUIR   proceso/tres_vistas.py: piezas → volumen (en memoria; STL solo si se pide, en una carpeta de salida)
@@ -87,16 +87,18 @@ Lo usan todos; depende de `expediente/` y `representador/`, que son antiguos. De
 | `proceso/planta_cubiertas.py` | Planta de cubiertas desde una vista de arriba |
 | `proceso/vista_arriba.py` | Mosaico de satélite con su escala, y la huella del mapa abierto |
 | `proceso/leer_plano.py` | Leer un plano acotado: cotas, niveles y escala |
-| `proceso/detalles.py` | Huecos, ventanas y puertas sobre un alzado. Es el único módulo de `proceso/` que usa el algoritmo entrenado |
+| `proceso/detalles.py` | Huecos, ventanas y puertas sobre un alzado, con el algoritmo entrenado |
 | `proceso/bordes.py` | Si un borde es recto o curvo, y dónde hay esquinas |
+| `proceso/medir.py` | MEDIR sin guion (E8): de las marcas del lector (`marcas.json`: píxeles, qué pieza y qué borde) al `tres_vistas.json`. Escala del satélite por una medida de Google, cámara de cada foto por sus anillos, cotas por mediana entre fotos, el borde que nadie mide donde apoya, la altura de un prisma abatiendo sus aristas. Los tres edificios reales todavía no tienen su `marcas.json` |
+| `proceso/algoritmo.py` | El algoritmo entrenado dentro del camino (A3): lee una fachada enderezada, cuenta plantas, paso y huecos, y dice «no aplica» cuando no puede; `proponer_marcas` |
 | `legado/proceso_antiguo/entre_fotos.py` | El mismo punto en varias fotos |
 
 **Cámaras de las fotos.** Sirven para poner el volumen donde lo ve una foto y comparar borde con borde. Desde el 07/12 (A4) hay **una sola cámara**, `Camara` en `proceso/camara.py`, que se crea `desde_P`, `desde_parametros`, `desde_anillos` o `desde_distancia`; ningún otro módulo de `proceso/` define funciones de proyectar (las de los anillos viven también en `proceso/camara.py`). Unirlas no movió ningún píxel (las cámaras doradas de A4.2).
 
 | Módulo | Qué hace |
 |---|---|
-| `proceso/camara.py` | Cámara sacada de circunferencias del suelo (los anillos medidos en Google) |
-| `proceso/revolucion.py` | Cámara sacada de un cuerpo redondo (radio y dos cotas); se apoya en `anillos.json` |
+| `proceso/camara.py` | La cámara única (`Camara`, A4) y la cámara sacada de circunferencias del suelo (los anillos medidos en Google) |
+| `proceso/revolucion.py` | Cámara sacada de un cuerpo redondo: puntos cualesquiera del borde de cada anillo, límites físicos (una cámara imposible se rechaza), margen sacado del propio ajuste (E2); el estiramiento solo con una forma conocida y, si no, al margen con el recorte posible (E3) |
 | `proceso/comparar_foto.py` | Compara el volumen con una foto, borde con borde, en la misma cámara |
 | `proceso/vista3d.py` | El volumen visto como en una foto |
 
@@ -226,9 +228,9 @@ No se toca el programa hasta que Pablo revise y apruebe los specs (`specs/README
 |---|---|
 | Buscar y clasificar | A2: el agente entrega `fuentes.json` (formato 2) al método |
 | Leer | A3: el algoritmo propone y el lector confirma. E11: los bordes se leen solos |
-| Medir | E2 (cámara por anillos), E3 (fotos estiradas), E4 (cada medida a su profundidad), E6 (de dónde sale cada número), E8 (sin guion por edificio) |
+| Medir | Hechos el 07/12: E2, E3, E4 y E8 en el edificio inventado. Pendientes: E6 (de dónde sale cada número) y pasar los tres edificios reales a marcas.json |
 | Construir | A4: una sola cámara y un solo generador |
-| Comprobar | E1 (la puerta mira de verdad) y E5 (la foto contra el volumen) |
+| Comprobar | Hechos el 07/12: E1 y E5 (cada trazo, el 90 % de sus puntos en el margen, solo contra su pieza, y recto contra curvo) |
 | Examinar | E7 (el examen mide el método) y E8 (examen con un edificio inventado) |
 | Entregar | E1: solo con la puerta en verde |
 | Todo el camino | A1 (un programa), A5 (este mapa sale del código), M (la memoria) |

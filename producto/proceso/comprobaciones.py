@@ -246,22 +246,33 @@ def lo_que_se_ve(doc, S, cache=None):
 
 
 def piezas_comparadas_con_fotos(doc, S, cache=None):
-    """Cada pieza que se construye se compara, en cada foto con cámara que la ve, con al menos un borde medido en esa foto (un trazo no
-    «construido» que es de la pieza o la construye). Ser «construido» no la libra: si no tiene ninguno, falla con su nombre (E1.3)."""
-    T = doc.get("trazos") or {}; lineas = set(doc.get("lineas", [])); out = []
+    """Cada pieza que se construye se compara con al menos un borde medido en una foto con cámara que la ve (un trazo no «construido»
+    que es de la pieza o la construye, o un anillo suyo que la foto mide o cuyo radio sale de otra fuente). Ser «construido» no la libra:
+    si ninguna foto la compara, falla con su nombre (E1.3). Cada foto que la ve y no la compara queda como aviso (decisión D13: el lector
+    no siempre marca todo lo que se ve; cobertura_de_fotos pide todas)."""
+    T = doc.get("trazos") or {}; lineas = set(doc.get("lineas", [])); ven, comparan = {}, {}
     for nombre in _vistas_con_camara(doc):
         R = _lo_que_ve(doc, S, nombre, cache)
         if R is None: continue
         vistos = {R["ids"][int(i)] for i in np.unique(R["pieza"]) if i >= 0}
+        anillos = (doc["vistas"][nombre].get("camara") or {}).get("anillos") or []
         for p in doc.get("piezas", []):
             if p.get("copia_de") or p.get("hueco") or p["id"] not in vistos: continue
-            _mira("piezas_comparadas_con_fotos", 1)
+            _mira("piezas_comparadas_con_fotos", 1); ven.setdefault(p["id"], []).append(nombre)
             suyos = set(_construyen(p)) | set(p.get("contornos", []))
-            medidos = [n for n, t in T.items() if t.get("vista") == nombre and not t.get("construido") and n not in lineas
-                       and (t.get("pieza") == p["id"] or n in suyos)]
-            if not medidos:
-                out.append(_hallazgo("piezas_comparadas_con_fotos", f"ningún borde de foto comparado: la foto «{nombre}» ve la pieza y no hay ningún borde suyo medido en ella",
-                                     pieza=p["id"], vista=nombre))
+            medidos = [n for n, t in T.items() if t.get("vista") == nombre and not t.get("construido") and n not in lineas and (t.get("pieza") == p["id"] or n in suyos)]
+            medidos += [a for a in anillos if a.get("pieza") == p["id"] and (a.get("radio") is None or a.get("cota") is None or a.get("radio_de") not in (None, "escala"))]
+            if medidos: comparan.setdefault(p["id"], []).append(nombre)
+    out = []
+    for pid, vistas in ven.items():
+        if not comparan.get(pid):
+            out.append(_hallazgo("piezas_comparadas_con_fotos", f"ningún borde de foto comparado: {len(vistas)} foto(s) con cámara la ven ({', '.join(vistas)}) y en ninguna hay un borde suyo medido",
+                                 pieza=pid, vista=vistas[0]))
+        else:
+            for v in vistas:
+                if v not in comparan[pid]:
+                    out.append(_hallazgo("piezas_comparadas_con_fotos", f"la foto «{v}» ve la pieza y no hay ningún borde suyo medido en ella (sí en {', '.join(comparan[pid])})",
+                                         pieza=pid, vista=v, gravedad="aviso"))
     return out
 
 
@@ -381,7 +392,8 @@ def fotos_independientes(doc, carpeta=None):
     planos = {x.get("id") for x in ((_lee(carpeta, "planos.json") or {}).get("planos", []) if carpeta else [])} - {None}
     foto = {n: v for n, v in V.items() if (v.get("tipo", n) in ("frontal", "lateral") and not v.get("en_metros") and (v.get("escala") or v.get("plano") or v.get("suelo")))
             or (v.get("tipo") == "foto" and v.get("camara"))}
-    dan_forma = {T[t]["vista"] for p in doc.get("piezas", []) for t in _construyen(p) if t in T} & set(foto)
+    dan_forma = ({T[t]["vista"] for p in doc.get("piezas", []) for t in _construyen(p) if t in T}
+                 | {x for p in doc.get("piezas", []) for x in p.get("medido_en", [])}) & set(foto)     # las fotos de las que salen sus números
     comprueban = ({T[t]["vista"] for t in T if T[t].get("pieza")} | {c.get("de") for c in doc.get("comprobaciones", [])}
                   | {n for n, v in V.items() if any(a.get("pieza") for a in (v.get("camara") or {}).get("anillos", []))})   # una foto que mide anillos de las piezas
     out = []

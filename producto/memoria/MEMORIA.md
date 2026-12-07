@@ -29,6 +29,8 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - **D10 · 07/12/2026 · vigente.** Un intento del examen solo cuenta si cambia el volumen construido (huella de la malla), y la regla de los tres intentos es una función, examen.hay_que_parar. *Por qué:* Spec E7: dos de los tres intentos del 07/12 no cambiaron el volumen y contaron igual. *Se queda:* La línea del lector a ciegas sigue parada: se le dijo a Pablo el 07/12 y no ha cambiado nada que la reabra. *Afecta a:* proceso/examen.py.
 - **D12 · 07/12/2026 · vigente.** Un solo modelo del algoritmo, registrado en modelos/registro.json con su huella; se quitan las tres copias de entrenamiento/ckpt*/ (una repetida, la v2 y la entrenada con imágenes de la maqueta). *Por qué:* Spec A3.5 (aprobado por Pablo el 07/12). La copia entrenada con la maqueta no puede usarse sin contaminar el examen. *Se descartó:* Mantenerlas en el árbol: siguen en el historial de git (commit d3dde43) por si hacen falta. *Afecta a:* entrenamiento/, modelos/registro.json.
 - **D11 · 07/12/2026 · vigente.** El bucle antiguo del tablero y lo congelado (20 módulos de proceso/) van a legado/proceso_antiguo/, y sus pruebas a legado/pruebas/; las pruebas del camino no las corren (se lanzan con «python -m pytest legado»). *Por qué:* Spec A4: dos bucles vivos a la vez; la mitad del tiempo de las pruebas era del legado. *Se descartó:* Borrarlo: sigue funcionando y la cadena y el visor antiguo todavía lo usan. *Se queda:* Todo su código y sus pruebas, que siguen pasando. Lo que todavía lo llama (cadena.py, el visor del tablero) lo importa por su nombre nuevo. *Afecta a:* legado/proceso_antiguo, legado/pruebas, legado/__init__.py.
+- **D13 · 07/12/2026 · vigente.** Cada pieza tiene que compararse con un borde medido en al menos una foto con cámara que la ve; cada foto que la ve y no la mide es un aviso, no una falla. *Por qué:* Choque entre specs: E1.3 pedía un borde en cada foto que la ve, y en E8 el lector no marca el cuerpo bajo en F2 ni el tambor en F3 aunque se ven, y E8.1 pide la puerta en verde. La cobertura de todas las fotos la sigue pidiendo cobertura_de_fotos (C01). *Afecta a:* proceso/comprobaciones.py.
+- **D14 · 07/12/2026 · vigente.** Para el veredicto de una foto contra el volumen manda E5 (el 2 % del tramo desde el cero, igual en anillos_de_fotos y en lo_que_se_ve); el margen ensanchado por que la foto pueda estar estirada o recortada (E3) se calcula y se dice, pero no ablanda el veredicto. *Por qué:* Con el margen de E3, un error del 4 % en altura cabía y no fallaba (E5.4). *Afecta a:* proceso/comprobaciones.py, proceso/tres_vistas.py.
 
 ## Conocimiento: lo aprendido, y la prueba que lo vigila
 
@@ -45,6 +47,10 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - Cada pieza se compara con al menos un borde medido en cada foto con cámara que la ve; marcar sus trazos como «construido» no la libra. *Vigila:* `test_E1_3_pieza_sin_ningun_borde_comparado_falla piezas_comparadas_con_fotos`. *De dónde:* Spec E1: en el Salut, los 19 trazos que dan forma a sus piezas estaban marcados «construido» y no se comparaban.
 - Las comprobaciones que trae el propio documento se juzgan: fuera de máx(0,30 m; 2 %) fallan, y comparar con la misma fuente de la que sale la medida no comprueba nada. *Vigila:* `comprobaciones_del_documento test_E1_4_comparar_con_su_propia_fuente_falla`. *De dónde:* Spec E1.
 - El algoritmo entrenado ve bien las ventanas solo con 10–26 px de alto: la foto se escala antes de leerla, las plantas se cuentan ajustando una rejilla a las filas y, sin ventanas o con la cara sin enderezar, dice «no aplica» en vez de dar un número. *Vigila:* `test_A3_2_en_rejillas_dentro_del_rango_cuenta_bien test_A3_3_fuera_de_su_rango_dice_que_no_aplica`. *De dónde:* Spec A3, 07/12.
+- Un anillo visto casi de canto (el pie de un fuste desde abajo) no fija su radio y estropea la cámara: su radio lo dan las otras fotos o el satélite, y una foto solo aporta los radios que fija con margen pequeño. *Vigila:* `test_E8_1_con_datos_buenos_sale_el_edificio`. *De dónde:* Spec E8, 07/12.
+- Con un anillo corrido (una visera) puede haber dos cámaras que ven lo mismo; dar a la foto los radios que ya se saben (satélite con la escala de Google) quita la ambigüedad del rumbo. *Vigila:* `test_E8_1_con_datos_buenos_sale_el_edificio test_E2_5_un_ajuste_con_rumbo_libre_tarda_poco`. *De dónde:* Spec E8, 07/12.
+- El estiramiento de una foto no se supone: se mide con una forma conocida marcada en ella; si no, va al margen. *Vigila:* `foto_deformada test_E3_1_un_estiramiento_escrito_a_mano_falla`. *De dónde:* Spec E3; el error de los pisos empezó por dar por deformada una captura sin medirlo.
+- Un trazo pasa contra el volumen si el 90 % de sus puntos caen en el margen (no por la media), solo contra los bordes de su pieza, y los puntos que situaron la cámara no cuentan como prueba. *Vigila:* `test_E5_1_pasa_si_el_noventa_por_ciento_de_los_puntos_cae_en_el_margen test_E5_3_los_puntos_con_los_que_se_situa_la_camara_no_cuentan_como_prueba`. *De dónde:* Spec E5.
 
 ## Componentes
 
@@ -53,7 +59,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 | etapa «buscar» | El agente busca fotos, planos y textos del edificio | vivo | `curador/` | `curador/datos/crematorio_estado.json` |
 | etapa «clasificar» | De cada imagen: si es el edificio, desde qué lado y qué piezas se ven | vivo | `curador/` | — |
 | etapa «leer» | El algoritmo entrenado propone forjados y filas (proceso/algoritmo.py, proponer_marcas) y el lector confirma | vivo | `proceso/algoritmo.py` | — |
-| etapa «medir» | Escalas, cámaras y metros, hasta tres_vistas.json | vivo | `proceso/` | — |
+| etapa «medir» | De las marcas del lector a tres_vistas.json, sin cuentas a mano: escala de Google, cámaras por anillos, cotas por mediana entre fotos | vivo | `proceso/medir.py` | — |
 | etapa «construir» | Tres vistas → volumen por piezas | vivo | `proceso/tres_vistas.py` | — |
 | etapa «comprobar» | Las comprobaciones del volumen y la puerta | vivo | `proceso/puerta.py` | — |
 | etapa «examinar» | El volumen del método contra una respuesta conocida | vivo | `proceso/examen.py` | — |
@@ -96,6 +102,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - **07/12/2026 · respondida.** ¿Dónde se guarda lo que no puede ir a un repositorio público? → En su Drive, en carpetas: «Producto edificios 3D».
 - **07/12/2026 · respondida.** ¿Pueden ir al repositorio su especificación del agente y archiscan? → «Sí».
 - **07/12/2026 · respondida.** ¿Se quedan en maqueta_salut/ las láminas hechas con fotos de terceros? → «Me da un poco igual»: se quedan.
+- **07/12/2026 · pendiente.** ¿Basta con que cada pieza se compare con al menos una foto que la ve (y las demás fotos que la ven, aviso), o tiene que compararse en todas? (Decisión D13 mientras tanto.)
 
 ## Documentos vivos
 

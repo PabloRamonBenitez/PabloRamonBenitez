@@ -20,8 +20,8 @@ Lo que falla de base no es una pieza: es que las piezas no forman un programa. E
 | | Spec | Lo esencial | Pruebas | Fallan hoy |
 |---|---|---|---|---|
 | A1 | [Un solo camino, de punta a punta](A1_un_solo_camino.md) | Ocho etapas con un dueño por archivo y la huella de lo que usó cada una; personas solo en dos sitios (Google y marcas); lo que falta se dice | 9 | 9 |
-| A2 | El agente busca y clasifica para el método | (en preparación) | | |
-| A3 | El algoritmo entrenado, dentro del camino | (en preparación) | | |
+| A2 | [El agente busca y clasifica para el método](A2_el_agente.md) | Sus fuentes llegan al método (formato 2: si es el edificio, rumbo, vista); sin pago y repetible; lo que falta vuelve como petición; calidad medida con fotos reales | 6 | 6 |
+| A3 | [El algoritmo entrenado, dentro del camino](A3_el_algoritmo.md) | Una entrada y una salida; cuenta bien lo que ve; dice «no aplica»; la puerta compara sus plantas con el volumen; un solo modelo registrado; calidad medida | 11 | 11 |
 | A4 | [Una sola manera de hacer cada cosa](A4_una_sola_manera.md) | Una cámara, un generador de volumen, el legado aparte | 6 | 3 |
 | A5 | [El mapa del producto, siempre al día](A5_el_mapa_al_dia.md) | El mapa sale del código; «¿dónde estamos?» de cada edificio; documentos sin citas rotas | 5 | 5 |
 

@@ -1,0 +1,139 @@
+{
+ "hallazgos": [
+  {
+   "comprobacion": "alzados_devueltos",
+   "que": "no llega a lo trazado por 2.25 m (en [-10.5, 12.3]); solape 90 %",
+   "gravedad": "falla",
+   "pieza": "cuerpo",
+   "vista": "planta",
+   "numero": 2.25,
+   "trazos": [
+    "planta_cuerpo"
+   ]
+  },
+  {
+   "comprobacion": "alzados_devueltos",
+   "que": "no llega a lo trazado por 0.58 m (en [18.75, 10.8]); solape 95 %",
+   "gravedad": "falla",
+   "pieza": "vela",
+   "vista": "lateral",
+   "numero": 0.58,
+   "trazos": [
+    "perfil_vela"
+   ]
+  },
+  {
+   "comprobacion": "alzados_devueltos",
+   "que": "no llega a lo trazado por 0.93 m (en [-12.41, 7.26]); solape 95 %",
+   "gravedad": "falla",
+   "pieza": "vela",
+   "vista": "planta",
+   "numero": 0.93,
+   "trazos": [
+    "planta_vela"
+   ]
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "que": "usa formas que ninguna foto ha visto: perfil_cuerpo",
+   "gravedad": "aviso",
+   "pieza": "cuerpo"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "que": "usa formas que ninguna foto ha visto: arco_forma, caja_arco, planta_arco",
+   "gravedad": "aviso",
+   "pieza": "arco"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "que": "usa formas que ninguna foto ha visto: arco_forma",
+   "gravedad": "aviso",
+   "pieza": "vela"
+  },
+  {
+   "comprobacion": "bordes_de_fotos",
+   "que": "borde «rojo» de dron_v02_1: el volumen solo tiene esa arista en el 53 % del largo del borde de la foto (en el resto, el volumen no llega o va por otro sitio)",
+   "gravedad": "falla",
+   "vista": "dron_v02_1"
+  },
+  {
+   "comprobacion": "bordes_de_fotos",
+   "que": "borde «azul» de dron_v02_1: el volumen no tiene ninguna arista a menos de 18 px de este borde en buena parte de su largo (10 % cubierto)",
+   "gravedad": "falla",
+   "vista": "dron_v02_1"
+  },
+  {
+   "comprobacion": "escala_con_objetos",
+   "que": "1 medidas sacadas de objetos (personas, coches) habiendo medidas de Google Earth: la escala tiene que salir de Google",
+   "gravedad": "falla",
+   "numero": 1
+  }
+ ],
+ "alzados": [
+  {
+   "pieza": "cuerpo",
+   "vista": "lateral",
+   "trazos": [
+    "corte_cuerpo"
+   ],
+   "solape": 0.996,
+   "se_sale_m": 0.05,
+   "no_llega_m": 0.05
+  },
+  {
+   "pieza": "cuerpo",
+   "vista": "planta",
+   "trazos": [
+    "planta_cuerpo"
+   ],
+   "solape": 0.899,
+   "se_sale_m": 0.05,
+   "no_llega_m": 2.25
+  },
+  {
+   "pieza": "arco",
+   "vista": "lateral",
+   "trazos": [
+    "banda_arco"
+   ],
+   "solape": 0.967,
+   "se_sale_m": 0.05,
+   "no_llega_m": 0.05
+  },
+  {
+   "pieza": "vela",
+   "vista": "lateral",
+   "trazos": [
+    "perfil_vela"
+   ],
+   "solape": 0.948,
+   "se_sale_m": 0.05,
+   "no_llega_m": 0.58
+  },
+  {
+   "pieza": "vela",
+   "vista": "planta",
+   "trazos": [
+    "planta_vela"
+   ],
+   "solape": 0.948,
+   "se_sale_m": 0.14,
+   "no_llega_m": 0.93
+  },
+  {
+   "pieza": "plataforma",
+   "vista": "planta",
+   "trazos": [
+    "plataforma"
+   ],
+   "solape": 1.0,
+   "se_sale_m": 0.05,
+   "no_llega_m": 0.0
+  }
+ ],
+ "resumen": {
+  "fallan": 6,
+  "avisos": 3
+ }
+}

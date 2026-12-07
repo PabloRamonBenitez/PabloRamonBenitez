@@ -1,0 +1,56 @@
+{
+ "hallazgos": [
+  {
+   "comprobacion": "formas_inventadas",
+   "que": "usa formas que ninguna foto ha visto: disco, lente_lado",
+   "gravedad": "aviso",
+   "pieza": "disco"
+  }
+ ],
+ "alzados": [
+  {
+   "pieza": "bloque",
+   "vista": "planta",
+   "trazos": [
+    "bloque_planta"
+   ],
+   "solape": 1.0,
+   "se_sale_m": 0.0,
+   "no_llega_m": 0.0
+  },
+  {
+   "pieza": "bloque",
+   "vista": "frontal",
+   "trazos": [
+    "bloque"
+   ],
+   "solape": 1.0,
+   "se_sale_m": 0.0,
+   "no_llega_m": 0.0
+  },
+  {
+   "pieza": "torre",
+   "vista": "frontal",
+   "trazos": [
+    "torre"
+   ],
+   "solape": 1.0,
+   "se_sale_m": 0.0,
+   "no_llega_m": 0.0
+  },
+  {
+   "pieza": "disco",
+   "vista": "frontal",
+   "trazos": [
+    "lente"
+   ],
+   "solape": 0.997,
+   "se_sale_m": 0.05,
+   "no_llega_m": 0.05
+  }
+ ],
+ "resumen": {
+  "fallan": 0,
+  "avisos": 1
+ }
+}

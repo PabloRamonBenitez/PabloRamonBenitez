@@ -132,7 +132,7 @@ doc = dict(nombre="Las dos salas y la plataforma", nota="La vela es un cono: de 
     dict(id="arco", tablero="sala_sur", nombre="Arco inclinado", modo="barrido", eje="fondo", seccion="arco_forma", guias=["planta_arco", "caja_arco"], recortes=["banda_arco"]),
     dict(id="vela", tablero="sala_sur", nombre="Vela de atrás", modo="cono", vertice=punta_atras,
          vertice_de="planta: la punta de la vela (Y = FONDO); lateral: donde acaba la cumbrera recta",
-         bases=[{"frontal": "arco_forma", "lateral": "plano_arco"}, {"planta": "huella_vela", "z": 0.0}], recortes=["perfil_vela"]),
+         bases=[{"frontal": "arco_forma", "lateral": "plano_arco"}, {"planta": "huella_vela", "z": 0.0}], recortes=["perfil_vela"], contornos=["planta_vela"]),
     dict(id="porton", tablero_hueco="sala_sur", nombre="Portón", modo="hueco", trazo="puerta_vidrio", desde=-1.0, hasta=1.2, marco="planta"),
     dict(id="cuerpo_n", tablero="sala_norte", nombre="Otra sala: cuerpo delantero", copia_de="cuerpo", marco="planta_norte"),
     dict(id="arco_n", tablero="sala_norte", nombre="Otra sala: arco inclinado", copia_de="arco", marco="planta_norte"),

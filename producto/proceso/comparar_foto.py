@@ -26,10 +26,16 @@ from . import bordes as bd
 def silueta(V, F, P, W, H):
     """Lo que ocupa el volumen en la imagen (verdadero/falso), sin sombrear: rápido, para buscar el giro."""
     import cv2
-    u, d = cm.proyectar(P, V); ok = (d[F] > 0.1).all(1); T = np.round(u[F[ok]]).astype(np.int32)
-    M = np.zeros((H, W), np.uint8)
-    if len(T): cv2.fillPoly(M, list(T), 1)
-    return M.astype(bool)
+    u, d = cm.proyectar(P, V); ok = (d[F] > 0.1).all(1); M = np.zeros((H, W), np.uint8); pintar_triangulos(M, u[F[ok]]); return M.astype(bool)
+
+
+def pintar_triangulos(M, T, valor=1):
+    """Rellena cada triángulo (N, 3, 2 en píxeles) por separado. Con todos a la vez, OpenCV deja hueco donde se tapan dos (las caras de
+    delante y de detrás de un sólido se anulan) y la silueta sale agujereada."""
+    import cv2
+    for t in np.round(np.asarray(T)).astype(np.int32):
+        cv2.fillConvexPoly(M, t, valor)
+    return M
 
 
 def ajustar_giro(V, F, par, centro, W, H, mascara, zona=None, de=-180.0, a=180.0, paso=3.0):

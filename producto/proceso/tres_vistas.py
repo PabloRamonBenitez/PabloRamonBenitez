@@ -36,7 +36,8 @@ Un trazo "simetrico" es media figura: se completa con su reflejo respecto del ej
 Más maneras de hacer una pieza: "extrusion" ({"trazo", "desde", "hasta"}: un contorno llevado entre dos medidas) y "hueco" (igual,
 pero se quita: un portón, una ventana). "cono" ({"vertice", "base" o "bases"}): del vértice a cada base, todo rectas; cada base es un
 contorno cerrado en el espacio sacado de DOS vistas que comparten un eje ({"frontal": trazo, "lateral": trazo}: la forma en una y el
-plano en el que está, visto de canto, en la otra), o un contorno de la planta a una altura ({"planta": trazo, "z": 0}). Es la pieza para una concha con un borde curvo y otro recto: un barrido entre dos
+plano en el que está, visto de canto, en la otra), o un contorno de la planta a una altura ({"planta": trazo, "z": 0}). Cualquier pieza puede llevar "contornos": trazos de las fotos que su
+volumen tiene que cumplir aunque no se usen para construirla (proceso/comprobaciones.py los compara). Es la pieza para una concha con un borde curvo y otro recto: un barrido entre dos
 secciones distintas dobla las rectas (pasa poco a poco de una forma a otra) y en una foto la arista recta sale curva. Una vista con "plano" ({"esquinas", "ancho", "alto"?}) está ABATIDA: un rectángulo del edificio
 visto en perspectiva se lleva a verdadera magnitud, y lo que haya en ese plano se mide en metros. Una vista con "suelo" mide el suelo de
 una foto en perspectiva por dos circunferencias concéntricas de radio conocido (los anillos de una plataforma): sin saber la cámara. Varias plantas sobre la misma imagen de

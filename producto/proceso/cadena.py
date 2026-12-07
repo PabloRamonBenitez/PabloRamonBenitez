@@ -184,9 +184,13 @@ def cadena(carpeta):
     D3 = _lee(carpeta, "tres_vistas.json") or {}
     sin_tablero = [p.get("nombre", p["id"]) for p in D3.get("piezas", []) if not p.get("tablero") and p.get("modo") != "hueco" and not p.get("copia_de")]
     inventadas = formas_inventadas(D3)
+    try:
+        from .comprobaciones import alzados_devueltos
+        no_devuelve = alzados_devueltos(D3)[0] if D3 else []
+    except Exception as e: no_devuelve = []; aviso = (aviso + "; " if aviso else "") + f"no se ha podido comprobar que el volumen devuelve sus alzados: {e}"
     try: bordes = revisar_bordes(carpeta, D3)
     except Exception as e: bordes = []; aviso = (aviso + "; " if aviso else "") + f"no se han podido revisar los bordes de las fotos: {e}"
-    return dict(formato=1, lugar=lugar, piezas=piezas, sin_tablero=sin_tablero, aviso=aviso, formas_inventadas=inventadas, bordes=bordes,
+    return dict(formato=1, lugar=lugar, piezas=piezas, sin_tablero=sin_tablero, aviso=aviso, formas_inventadas=inventadas, bordes=bordes, no_devuelve_alzados=no_devuelve,
                 resumen=dict(piezas=len(piezas), trazadas=sum(p["estado"] == "trazada" for p in piezas), por_trazar=sum(p["estado"] == "por trazar" for p in piezas),
                              detalles=sum(p["estado"] == "detalle por colocar" for p in piezas), sin_vista=sum(p["estado"] == "le falta una vista" for p in piezas),
                              comprobaciones=sum(len(p["comprobaciones"]) for p in piezas), no_cuadran=sum(not c["cuadra"] for p in piezas for c in p["comprobaciones"])))
@@ -283,6 +287,8 @@ def frases(C):
         for c in p["comprobaciones"]:
             out.append(f"    {c['que']}: tres vistas {c['tres_vistas']} m, tablero {c['tablero'][0]}–{c['tablero'][1]} m → {'cuadra' if c['cuadra'] else 'NO CUADRA'}")
         if p["siguiente"] and p["estado"] != "trazada": out.append(f"    lo siguiente: {p['siguiente']}")
+    for h in C.get("no_devuelve_alzados", []):
+        out.append(f"El volumen no devuelve su alzado: {h['pieza']} vista desde {h['vista']}: {h['que']}.")
     for f in C.get("formas_inventadas", []):
         out.append(f"Forma inventada en {f['pieza']}: " + ", ".join(f["trazos"]) + f" no sale de ninguna foto → {f['que_hacer']}.")
     for b in C.get("bordes", []):

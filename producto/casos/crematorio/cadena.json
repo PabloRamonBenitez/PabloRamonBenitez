@@ -233,7 +233,7 @@
      "que": "alto",
      "tres_vistas": 18.5,
      "tablero": [
-      18.91,
+      17.69,
       19.29
      ],
      "cuadra": true
@@ -331,14 +331,14 @@
      "que": "alto",
      "tres_vistas": 18.5,
      "tablero": [
-      18.91,
+      17.69,
       19.29
      ],
      "cuadra": true
     }
    ],
    "falta": [],
-   "siguiente": "Sala sur: medir alto y cuánto baja hacia atrás leyendo la foto «baa2d4c03a060c» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto). Es la segunda fuente, independiente, que hace falta para cerrarlo."
+   "siguiente": "Sala sur: medir cuánto baja hacia atrás leyendo la foto «baa2d4c03a060c» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto). Es la segunda fuente, independiente, que hace falta para cerrarlo."
   }
  ],
  "sin_tablero": [],
@@ -400,6 +400,41 @@
    "volumen_dice": "sin arista al lado",
    "diferencias": [
     "el volumen no tiene ninguna arista a menos de 18 px de este borde en buena parte de su largo (10 % cubierto)"
+   ]
+  }
+ ],
+ "no_devuelve_alzados": [
+  {
+   "comprobacion": "alzados_devueltos",
+   "que": "no llega a lo trazado por 2.25 m (en [-10.5, 12.3]); solape 90 %",
+   "gravedad": "falla",
+   "pieza": "cuerpo",
+   "vista": "planta",
+   "numero": 2.25,
+   "trazos": [
+    "planta_cuerpo"
+   ]
+  },
+  {
+   "comprobacion": "alzados_devueltos",
+   "que": "no llega a lo trazado por 0.58 m (en [18.75, 10.8]); solape 95 %",
+   "gravedad": "falla",
+   "pieza": "vela",
+   "vista": "lateral",
+   "numero": 0.58,
+   "trazos": [
+    "perfil_vela"
+   ]
+  },
+  {
+   "comprobacion": "alzados_devueltos",
+   "que": "no llega a lo trazado por 0.93 m (en [-12.41, 7.26]); solape 95 %",
+   "gravedad": "falla",
+   "pieza": "vela",
+   "vista": "planta",
+   "numero": 0.93,
+   "trazos": [
+    "planta_vela"
    ]
   }
  ],

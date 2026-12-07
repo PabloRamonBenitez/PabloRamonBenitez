@@ -391,6 +391,22 @@
  ],
  "sin_tablero": [],
  "aviso": null,
+ "formas_inventadas": [
+  {
+   "pieza": "disco",
+   "trazos": [
+    "disco",
+    "lente_lado"
+   ],
+   "notas": {
+    "disco": "el disco en planta: un círculo de 37,44 m (la cota del plano); su centro, a 9,5 m de la fachada (tablero)",
+    "lente_lado": "CONSTRUIDO: el disco es redondo, así que de lado es la misma lente"
+   },
+   "que_hacer": "leer ese borde de una foto que lo vea de frente o de perfil, o situar la cámara de una foto que lo vea y abatirlo sobre su plano"
+  }
+ ],
+ "bordes": [],
+ "no_devuelve_alzados": [],
  "resumen": {
   "piezas": 5,
   "trazadas": 3,

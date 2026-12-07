@@ -18,9 +18,11 @@ def pasar(carpeta):
     if os.path.exists(os.path.join(carpeta, "examen.json")) and os.path.exists(os.path.join(carpeta, "tres_vistas.json")):
         VB, FB, nota = examen.respuesta(carpeta); VA, FA = examen.del_metodo(carpeta); E, _ = examen.examinar(VA, FA, VB, FB); E["respuesta"] = nota
         json.dump(E, open(os.path.join(carpeta, "examen_resultado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1); R["examen"] = E
+        H, R["parar"] = examen.apuntar(carpeta, E)
     por_que = [f"{h['comprobacion']}" + (f" · {h['pieza']}" if h.get("pieza") else "") + (f" · {h['vista']}" if h.get("vista") else "") + f": {h['que']}"
                for h in C["hallazgos"] if h["gravedad"] == "falla"]
     if R["examen"] and not R["examen"]["aprobado"]: por_que.insert(0, "examen: " + examen.frases(R["examen"])[0])
+    if R.get("parar"): por_que.insert(0, "PARAR ESTA LÍNEA: en tres intentos el número del examen no ha mejorado (CLAUDE.md, regla 5)")
     R["se_puede_ensenar"] = not por_que; R["por_que"] = por_que
     return R
 

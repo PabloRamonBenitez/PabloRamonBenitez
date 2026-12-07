@@ -178,6 +178,20 @@ def examinar(VA, FA, VB, FB):
     return R, VA
 
 
+def apuntar(carpeta, R):
+    """Guarda el resultado en casos/<edificio>/examen_historial.json (fecha, versión del código, números) y dice si hay que parar: si en
+    los tres últimos intentos el solape no ha mejorado respecto al mejor anterior (CLAUDE.md, regla 5). Devuelve (historial, parar)."""
+    import datetime, subprocess
+    ruta = os.path.join(carpeta, "examen_historial.json"); H = json.load(open(ruta, encoding="utf-8")) if os.path.exists(ruta) else []
+    try: version = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=carpeta).stdout.strip()
+    except Exception: version = ""
+    H.append(dict(fecha=datetime.datetime.now().isoformat(timespec="minutes"), version=version, solape=R["solape"], distancia_media=R["distancia_media"],
+                  alto_metodo=R["alto_metodo"], aprobado=R["aprobado"]))
+    json.dump(H, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    parar = len(H) > 3 and max(h["solape"] for h in H[-3:]) <= max(h["solape"] for h in H[:-3])
+    return H, parar
+
+
 def frases(R):
     """El resultado en palabras: el número, y dónde falla."""
     out = [f"{'APROBADO' if R['aprobado'] else 'SUSPENSO'}: solape {R['solape'] * 100:.0f} % (aprueba con {R['umbrales']['solape'] * 100:.0f} %), "
@@ -220,5 +234,7 @@ if __name__ == "__main__":
     R, VA2 = examinar(VA, FA, VB, FB); R["respuesta"] = nota
     json.dump(R, open(os.path.join(carpeta, "examen_resultado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for f in frases(R): print(f)
+    H, parar = apuntar(carpeta, R)
+    if parar: print(f"PARAR ESTA LÍNEA: en los tres últimos intentos el solape no ha mejorado (mejor anterior {max(h['solape'] for h in H[:-3]) * 100:.0f} %).")
     if "--salida" in a:
         sal = a[a.index("--salida") + 1]; os.makedirs(sal, exist_ok=True); dibujar(VA2, FA, VB, FB, os.path.join(sal, "examen.png")); print(os.path.join(sal, "examen.png"))

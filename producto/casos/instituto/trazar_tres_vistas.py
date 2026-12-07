@@ -1,16 +1,19 @@
 """Escribe casos/instituto/tres_vistas.json: el Instituto por la orden «un alzado y unas medidas → volumen».
 El alzado es el plano acotado A–Б (imagen aportada por Pablo; no está en el repositorio): de él salen anchos y alturas. Las medidas de
 fondo son las de Pablo en Google Earth (11,44 m el bloque bajo) y las que el tablero ya tiene (la torre, el disco).
-Uso (desde producto/): python casos/instituto/trazar_tres_vistas.py"""
-import json, math, os
+Escribe el formato 2 (proceso/esquema.py): la escala y el cero dicen de qué plano salen y cada pieza dice su parte. Los detalles (huecos
+leídos de la fachada) no son de este guion: van en detalles.json.
+Uso (desde producto/): python casos/instituto/trazar_tres_vistas.py [--salida RUTA]   (sin --salida, casos/instituto/tres_vistas.json)"""
+import json, math, os, sys
 import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); S = 165.9 / (1936 - 61)          # metros por píxel del alzado, de su cota total
 X = lambda x: (x - 61) * S                                                          # el eje A del plano es x = 0
 r1 = lambda P: [[round(float(a), 1), round(float(b), 1)] for a, b in P]
 frontal = dict(tipo="frontal", fuente="plano_alzado_principal", archivo="alzado_principal.png", tamano=[2000, 902],
-               escala=dict(de=[61, 817], a=[1936, 817], metros=165.9, viene_de="la cota total del plano, 165 900 mm (las siete cotas parciales cuadran con ella)"),
-               eje=dict(de=[61, 624], a=[1936, 624]), ancla=dict(punto=[61, 624], vale=[0, 11.5], viene_de="la marca de nivel +11,500 del plano"))
+               escala=dict(de="plano:alzado_principal", puntos=[[61, 817], [1936, 817]], metros=165.9, nota="la cota total del plano, 165 900 mm (las siete cotas parciales cuadran con ella)"),
+               eje=dict(de=[61, 624], a=[1936, 624]), ancla=dict(punto=[61, 624], vale=[0, 11.5]),
+               cero=dict(de="plano:alzado_principal", nota="la marca de nivel +11,500 del plano"))
 M = dict(en_metros=True)
 FONDO_BLOQUE = 11.44                                                               # Pablo, Google Earth: el fondo del bloque al sureste del disco
 FONDO_NO = 13.41                                                                   # Pablo, Google Earth: el fondo del bloque en su extremo noroeste
@@ -34,11 +37,11 @@ T = {
  "banda": dict(vista="frontal", puntos=[[61, 700], [1936, 700]], nota="borde de arriba de la planta baja"),
  "ventanas": dict(vista="frontal", puntos=[[61, 681], [1936, 681]], nota="borde de abajo de las ventanas de arriba"),
 }
-doc = dict(nombre="Instituto de Información · alzado del proyecto y medidas", nota="Sale del alzado acotado del proyecto (1971) y de las medidas de fondo de Google Maps: el bloque tiene 13,41 m al noroeste y 11,44 m al sureste, y cambia donde empieza el disco; en el tejado, una franja de 7,19 a 6,45 m pegada a la calle. El bloque bajo de hoy es más corto (102,57 m según Pablo). El retranqueo de la planta baja se ve en las fotos, pero aún no está medido: no entra en el volumen.",
+doc = dict(formato=2, nombre="Instituto de Información · alzado del proyecto y medidas", nota="Sale del alzado acotado del proyecto (1971) y de las medidas de fondo de Google Maps: el bloque tiene 13,41 m al noroeste y 11,44 m al sureste, y cambia donde empieza el disco; en el tejado, una franja de 7,19 a 6,45 m pegada a la calle. El bloque bajo de hoy es más corto (102,57 m según Pablo). El retranqueo de la planta baja se ve en las fotos, pero aún no está medido: no entra en el volumen.",
   vistas=dict(frontal=frontal, planta=dict(tipo="planta", **M), lateral=dict(tipo="lateral", **M)), trazos=T,
-  piezas=[dict(id="bloque", tablero="bloque_bajo", nombre="Bloque bajo", modo="interseccion", recortes=["bloque_planta", "bloque"]),
-          dict(id="torre", tablero="torre", nombre="Torre", modo="extrusion", trazo="torre", desde=0.0, hasta=17.0),
-          dict(id="disco", tablero="platillo", nombre="Disco", modo="barrido", eje="alto", seccion="disco", guias=["lente", "lente_lado"])],
+  piezas=[dict(id="bloque", tablero="bloque_bajo", parte="bloque_bajo", nombre="Bloque bajo", modo="interseccion", recortes=["bloque_planta", "bloque"]),
+          dict(id="torre", tablero="torre", parte="torre", nombre="Torre", modo="extrusion", trazo="torre", desde=0.0, hasta=17.0),
+          dict(id="disco", tablero="platillo", parte="platillo", nombre="Disco", modo="barrido", eje="alto", seccion="disco", guias=["lente", "lente_lado"])],
   lineas=["banda", "ventanas", "franja_calle"],
   cotas=[dict(trazo="torre", que="ancho", fuera=-1.5, texto="torre"), dict(trazo="lente", que="ancho", fuera=1.2, texto="disco")],
   comprobaciones=[dict(nombre="Alto de la torre", piezas=["torre"], eje="Z", en={"X": X(440), "Y": 8.0}, otra=66.3, de="la torre en el tablero (de 66,0 a 66,7)"),
@@ -47,5 +50,6 @@ doc = dict(nombre="Instituto de Información · alzado del proyecto y medidas", 
                   dict(nombre="Fondo del bloque al sureste del disco", piezas=["bloque"], eje="Y", en={"X": 150.0, "Z": 5.0}, otra=11.44, de="Pablo en Google Earth (hoy)")],
   notas_de_trabajo=["La torre: 17 m de fondo (el tablero la tiene entre 15,4 y 18,5) y su frente, supuesto en línea con el del bloque.",
                     "Por medir: la altura de la franja del tejado pegada a la calle frente a la de atrás, el retranqueo de la planta baja (abatiendo una foto oblicua de la fachada) y dónde está la torre en planta (Google Earth)."])
-json.dump(doc, open(os.path.join(AQUI, "tres_vistas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("escrito", os.path.join(AQUI, "tres_vistas.json"))
+SALIDA = sys.argv[sys.argv.index("--salida") + 1] if "--salida" in sys.argv else os.path.join(AQUI, "tres_vistas.json")
+json.dump(doc, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("escrito", SALIDA)

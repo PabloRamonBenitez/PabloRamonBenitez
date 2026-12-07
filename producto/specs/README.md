@@ -9,7 +9,7 @@ Cómo se trabaja desde el 07/12/2026, a petición de Pablo («escribe los specs 
 
 Las pruebas usan edificios inventados con su verdad exacta, dibujados con una cámara propia de las pruebas (`specs/pruebas/escena.py`). Nunca usan las funciones del programa para fabricar sus datos: si lo hicieran, un fallo de esas funciones se taparía a sí mismo.
 
-**En total: 14 specs y 118 pruebas.** Al escribirlos (07/12 por la mañana) fallaban 109; el 07/12 por la tarde fallan 6 (M1, A2.6, A5.3 y E7.1 ×3). Lo que queda y por qué: `memoria/PROGRESO.md`.
+**En total: 14 specs y 118 pruebas.** Al escribirlos (07/12 por la mañana) fallaban 109; el 07/12 por la tarde fallan 5 (M1, A2.6 y E7.1 ×3). A2.6 ya no pide el lado de la foto, que Pablo retiró porque no hace falta (decisión D20); falla porque el código del agente cambió y hay que volver a medirlo. Lo que queda y por qué: `memoria/PROGRESO.md`.
 - 5 de arquitectura (A1–A5): 37 pruebas, fallan 34.
 - 1 de memoria (M): 12 pruebas, fallan 12.
 - 8 del método (E1–E8): 69 pruebas, fallan 63.

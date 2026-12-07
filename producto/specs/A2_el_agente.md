@@ -51,8 +51,9 @@ Pero no forma parte del producto:
 5. **Su calidad se mide con fotos reales y se guarda.** `evaluaciones/agente.json` guarda la última medida, hecha con el código de hoy (misma huella de `curador/`). Si el agente cambia, hay que volver a medir. Las fotos son de terceros y viven fuera del repositorio. El mínimo:
    - precisión de «si» ≥ 0,97 (ninguna o casi ninguna foto ajena dada por buena);
    - recuperación ≥ 0,60;
-   - vista ≥ 0,85;
-   - lado, con posición de cámara, ≥ 0,90.
+   - vista ≥ 0,85.
+
+   El lado de la foto (con posición de cámara, ≥ 0,90) se pedía aquí y **lo retiró Pablo el 07/12** («no entiendo para qué hay que sacar la orientación»; decisión D20 de la memoria). El volumen no lo necesita: el lector dice qué muestra cada foto al marcarla.
 
 ## Cómo se comprueba (`specs/pruebas/test_A2_agente.py`)
 

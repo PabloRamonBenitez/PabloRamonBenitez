@@ -54,6 +54,18 @@
    "de": "Pablo",
    "cita": "No quiero ni una referencia a un edificio. Tiene que ser un método.",
    "que_quiere": "La arquitectura y su diagrama hablan del sistema: cada pieza por lo que hace con cualquier edificio, sin ejemplos de edificios. Lo de cada edificio va aparte."
+  },
+  {
+   "fecha": "2026-12-07",
+   "de": "Pablo",
+   "cita": "No entiendo para qué hay que sacar la orientación. ¿Cómo hemos llegado a intentar algo tan difícil partiendo de una simplificación de producto y comprobación de funcionalidades?",
+   "que_quiere": "Simplificar el producto y comprobar que funciona. Nada de capacidades nuevas difíciles que el volumen no necesita."
+  },
+  {
+   "fecha": "2026-12-07",
+   "de": "Pablo",
+   "cita": "Que pasen ya un edificio real, y si no pueden conseguirlo a la primera con el tanatorio de Kyiv, que me lo digan.",
+   "que_quiere": "Que el control del equipo sea si sale un edificio real, no cuántas pruebas pasan. Primer intento: el Crematorio, de principio a fin y una sola vez."
   }
  ],
  "decisiones": [
@@ -282,12 +294,27 @@
    "decision": "A2.6 se deja sin pasar: con las 91 fotos del Crematorio el agente llega a precisión 1,00, recuperación 0,67 y vista 0,95, pero el lado con posición de cámara se queda en 0,50 (5 de 10) y no se fuerza.",
    "por_que": "Con la posición de la cámara sola no se sabe qué lado del edificio se ve: hace falta hacia dónde mira el frente y hacia dónde apunta la cámara. Fotos tomadas desde el mismo rumbo están etiquetadas como lados distintos. Además, el umbral de parecido y las frases de la vista se eligieron con estas mismas 91 fotos: hace falta un segundo edificio etiquetado para confirmarlos.",
    "se_queda": "La clasificación nueva (curador/para_el_metodo.py), la medida en evaluaciones/agente.json y la lista de las fotos con su huella en evaluaciones/agente_fotos.json (las fotos, fuera del repositorio).",
-   "estado": "vigente",
+   "estado": "sustituida",
    "afecta": [
     "curador/para_el_metodo.py",
     "evaluaciones/"
    ],
-   "pregunta_a_pablo": true
+   "pregunta_a_pablo": true,
+   "sustituida_por": "D20"
+  },
+  {
+   "id": "D20",
+   "fecha": "2026-12-07",
+   "de": "Pablo",
+   "decision": "Se retira el lado de la foto del agente (A2.6: «lado, con posición de cámara, ≥ 0,90»). No se trabaja más en sacar la orientación.",
+   "por_que": "Pablo: «no entiendo para qué hay que sacar la orientación». El volumen no la necesita: el lector ya dice qué muestra cada foto al marcarla. El requisito lo puso Claude al escribir A2, y el equipo lo siguió a la letra.",
+   "se_queda": "Los otros tres mínimos de A2.6 (precisión, recuperación y vista), con la medida de evaluaciones/agente.json.",
+   "descartado": "Bajar el mínimo del lado, o darle al agente hacia dónde mira el frente del edificio.",
+   "estado": "vigente",
+   "afecta": [
+    "specs/A2_el_agente.md",
+    "specs/pruebas/test_A2_agente.py"
+   ]
   }
  ],
  "conocimiento": [
@@ -670,8 +697,9 @@
   {
    "fecha": "2026-12-07",
    "pregunta": "El agente acierta el lado de la foto 5 de cada 10 con la posición de la cámara: ¿se baja ese mínimo (0,90), o se le da hacia dónde mira el frente del edificio (por ejemplo, de Google Earth) para que lo pueda calcular?",
-   "estado": "pendiente",
-   "nota": "Decisión D19 mientras tanto."
+   "estado": "respondida",
+   "nota": "Decisión D19 mientras tanto.",
+   "respuesta": "Ni una cosa ni otra: no hace falta sacar la orientación (D20)."
   }
  ],
  "documentos_vivos": [

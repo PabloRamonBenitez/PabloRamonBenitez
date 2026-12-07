@@ -80,9 +80,9 @@ def test_A2_6_su_calidad_con_fotos_reales_esta_medida_y_al_dia():
     viven fuera del repositorio), hecha con el código de hoy (misma huella de curador/), y cumple:
       - ninguna o casi ninguna foto ajena dada por buena: precisión de «si» ≥ 0,97 (hoy 41 de 47: 0,87);
       - recupera al menos el 60 % de las fotos del edificio (hoy 0,71);
-      - acierta la vista en al menos el 85 % (hoy 0,45);
-      - con posición de cámara, acierta el lado en al menos el 90 %."""
+      - acierta la vista en al menos el 85 % (hoy 0,45).
+    El lado de la foto (≥ 90 % con posición de cámara) ya no se pide: lo retiró Pablo el 07/12 (decisión D20 de la memoria)."""
     ruta = os.path.join(PRODUCTO, "evaluaciones", "agente.json"); assert os.path.exists(ruta), "la calidad del agente no está medida (falta evaluaciones/agente.json)"
     E = json.load(open(ruta, encoding="utf-8"))
     assert E["huella_del_codigo"] == _huella_del_agente(), "la medida es de otro código del agente: hay que volver a medir"
-    assert E["precision_si"] >= 0.97 and E["recuperacion"] >= 0.60 and E["vista"] >= 0.85 and E["lado_con_gps"] >= 0.90, f"no llega: {E}"
+    assert E["precision_si"] >= 0.97 and E["recuperacion"] >= 0.60 and E["vista"] >= 0.85, f"no llega: {E}"

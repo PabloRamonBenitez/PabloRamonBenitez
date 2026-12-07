@@ -3,18 +3,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* VOICE work: una mesa de dibujo de arquitecto, sin texto que leer
-   IDEA las tres vistas de un CAD: planta, alzado y perspectiva, sobre las fotos reales
-   PICTURE los tres visores, que ocupan toda la pantalla; debajo, la tira de fotos
-   COLOUR fondo grafito #111417, tinta #e9edf0, ámbar #ffb000 para la escala, cian #3ad1ff para las medidas, un color por pieza
+   IDEA las vistas de un CAD (planta, alzado, perspectiva) sobre las fotos reales, y el 3D que sale solo
+   PICTURE los cuatro visores ocupan la pantalla; se colocan como uno quiera; debajo, la tira de fotos
+   COLOUR fondo grafito #111417, tinta #e9edf0, ámbar #ffb000 para la escala, cian #3ad1ff para las medidas, un color por pieza y por trazo
    TYPE IBM Plex Sans para los botones, IBM Plex Mono para los metros
-   LAYOUT portátil: tres visores en fila y la tira debajo; móvil: pestañas para el visor y la tira debajo */
+   LAYOUT portátil: dos por dos (o una grande, o en fila) y la tira debajo; móvil: pestañas y la tira debajo */
 :root{color-scheme:dark;--bg:#111417;--pan:#171b1f;--pan2:#1d2227;--lin:#2b3238;--ink:#e9edf0;--mut:#8f9aa4;--esc:#ffb000;--med:#3ad1ff;--ok:#5fd38d;--mal:#ff6b6b;
   --t:"IBM Plex Sans",system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.3 var(--t);overflow:hidden;display:flex;flex-direction:column;
   padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
-button{font:inherit;color:inherit;background:var(--pan2);border:1px solid var(--lin);border-radius:6px;min-height:34px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+button{font:inherit;color:inherit;background:var(--pan2);border:1px solid var(--lin);border-radius:6px;min-height:32px;padding:0 9px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 button:hover{border-color:#4a545d}
 button[aria-pressed=true]{background:var(--ink);color:#111417;border-color:var(--ink)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--med);outline-offset:1px}
@@ -25,22 +25,43 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
 .edif{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;flex:1;scrollbar-width:none}
 .edif button{flex:none}
 .top .der{display:flex;gap:8px;align-items:center;margin-left:auto}
+.disp{display:flex;gap:4px} .disp button{padding:0 7px}
 .estado{font:12px var(--m);color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .estado i{width:8px;height:8px;border-radius:50%;background:var(--mut);display:block}
 .estado.ok i{background:var(--ok)} .estado.mal i{background:var(--mal)} .estado.va i{background:var(--esc)}
-.tabs{display:none;gap:6px;padding-bottom:6px} .tabs button{flex:1;justify-content:center}
-.visores{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:0}
-.vis{background:var(--pan);border:1px solid var(--lin);border-radius:8px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.barra{display:flex;align-items:center;gap:6px;padding:6px;border-bottom:1px solid var(--lin);flex-wrap:wrap}
-.barra b{font:600 13px var(--t);margin:0 4px;white-space:nowrap}
+.tabs{display:none;gap:6px;padding-bottom:6px} .tabs button{flex:1;justify-content:center;padding:0 4px}
+.visores{flex:1;display:grid;min-height:0}
+@media (min-width:901px){
+  .visores{grid-template-columns:var(--cols);grid-template-rows:var(--rows);grid-template-areas:var(--areas)}
+  .visores>.vis,.visores>.split{grid-area:var(--area)}
+}
+.split{position:relative;touch-action:none;z-index:2}
+.split::after{content:"";position:absolute;background:var(--lin);border-radius:2px}
+.split[data-o=v]{cursor:col-resize} .split[data-o=v]::after{left:3px;width:2px;top:35%;bottom:35%}
+.split[data-o=h]{cursor:row-resize} .split[data-o=h]::after{top:3px;height:2px;left:35%;right:35%}
+.split:hover::after,.split.activo::after{background:var(--med)}
+.split[data-o=v]:hover::after,.split[data-o=v].activo::after{top:0;bottom:0} .split[data-o=h]:hover::after,.split[data-o=h].activo::after{left:0;right:0}
+.vis{background:var(--pan);border:1px solid var(--lin);border-radius:8px;display:flex;flex-direction:column;min-height:0;overflow:hidden;container-type:inline-size}
+.barra{display:flex;align-items:center;gap:5px;padding:5px;border-bottom:1px solid var(--lin);flex-wrap:wrap}
+.barra b{font:600 13px var(--t);margin:0 2px 0 4px;white-space:nowrap;cursor:default}
 .herr{display:flex;gap:4px;flex-wrap:wrap}
-.herr button{padding:0 8px;min-height:32px;font-size:13px}
-.chips{display:flex;gap:4px;flex-wrap:wrap;width:100%}
+.herr button{padding:0 7px;min-height:30px;font-size:13px}
+.mx{min-height:26px;padding:0 5px}
+@container (max-width:600px){ .herr .tx{display:none} }
+.colores{position:absolute;top:8px;left:8px;z-index:4;display:flex;gap:5px;padding:5px;border-radius:18px;background:rgba(13,16,19,.85)}
+.colores[hidden]{display:none}
+.colores button{width:26px;min-height:26px;padding:0;border-radius:50%;background:var(--c);border:2px solid transparent}
+.colores button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px #111417 inset}
+.chips{position:absolute;top:8px;left:8px;right:8px;z-index:4;display:flex;gap:4px;flex-wrap:wrap;pointer-events:none}
+.chips>*{pointer-events:auto;background:rgba(13,16,19,.85)}
 .chips:empty{display:none}
 .chip{min-height:26px;padding:0 8px;font:12px var(--m);border-radius:13px;border-color:var(--c);color:var(--c)}
 .chip[aria-pressed=true]{background:var(--c);color:#111417;border-color:var(--c)}
-.vtabs{display:flex;gap:4px;margin-left:auto}
-.vtabs button{min-height:26px;padding:0 8px;font:12px var(--m)}
+.vtabs{display:flex;gap:4px;margin-left:auto;align-items:center;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+.vtabs button{min-height:30px;padding:0 8px;font:12px var(--m);flex:none}
+.vtabs .mini{padding:0;height:34px;border-radius:4px;overflow:hidden;border-width:2px;background:#0b0e10}
+.vtabs .mini img{height:100%;width:auto;display:block;pointer-events:none}
+.vtabs .mini[aria-pressed=true]{background:#0b0e10;border-color:var(--med)}
 .lienzo{position:relative;flex:1;min-height:0;touch-action:none;background:#0b0e10}
 .lienzo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pista{position:absolute;left:8px;bottom:8px;font:12px var(--m);color:var(--ink);background:rgba(13,16,19,.8);padding:3px 7px;border-radius:4px;pointer-events:none}
@@ -49,12 +70,14 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
 .vacio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mut);font-size:15px;text-align:center;padding:16px}
 .vacio svg{width:44px;height:44px;opacity:.6}
 .lienzo.sobre{outline:2px dashed var(--med);outline-offset:-6px}
+.vis.destino{border-color:#2f6f87}
+.vis.destino .barra b{color:var(--med)}
 .flota{position:absolute;z-index:5;background:var(--pan2);border:1px solid var(--lin);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 24px rgba(0,0,0,.5);max-height:70%;overflow:auto;max-width:260px}
 .flota .fila{display:flex;gap:6px;align-items:center}
 .flota .op{justify-content:space-between;width:100%;font:12px var(--m)}
 .flota .op span{color:var(--mut)}
 .tira{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scroll-snap-type:x proximity;flex:none}
-.tira .f{flex:none;height:118px;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;background:#0b0e10;scroll-snap-align:start;position:relative}
+.tira .f{flex:none;height:118px;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;background:#0b0e10;scroll-snap-align:start}
 .tira .f img{height:100%;width:auto;display:block;pointer-events:none}
 .tira .f.usada{border-color:var(--med)}
 .tira .sub{flex:none;height:118px;width:118px;flex-direction:column;justify-content:center;border-style:dashed;color:var(--mut)}
@@ -65,8 +88,9 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
   .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
   .top h1{grid-column:1;grid-row:1} .top .der{grid-column:2;grid-row:1} .edif{grid-column:1/-1;grid-row:2}
   .tabs{display:flex}
+  .split,.disp,.mx{display:none!important}
   .visores{grid-template-columns:minmax(0,1fr);flex:none;height:62svh}
-  .visores>.vis{display:none} .visores[data-v=planta]>#vPlanta,.visores[data-v=alzado]>#vAlzado,.visores[data-v=v3d]>#v3D{display:flex}
+  .visores>.vis{display:none} .visores[data-v=vPlanta]>#vPlanta,.visores[data-v=vAlzado]>#vAlzado,.visores[data-v=vPersp]>#vPersp,.visores[data-v=v3D]>#v3D{display:flex}
   .tira .f,.tira .sub{height:96px} .tira .sub{width:96px}
 }
 </style>
@@ -76,6 +100,8 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
   <symbol id="i-escala" viewBox="0 0 24 24"><path d="M3 17l14-14 4 4-14 14H3z M7 13l2 2M10 10l2 2M13 7l2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-medir" viewBox="0 0 24 24"><path d="M4 12h16M4 8v8M20 8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-pieza" viewBox="0 0 24 24"><path d="M5 19L4 8l8-5 8 5-2 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="4" cy="8" r="1.6" fill="currentColor"/><circle cx="12" cy="3" r="1.6" fill="currentColor"/><circle cx="20" cy="8" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-linea" viewBox="0 0 24 24"><path d="M4 19L10 7l5 8 5-10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="19" r="1.7" fill="currentColor"/><circle cx="10" cy="7" r="1.7" fill="currentColor"/><circle cx="15" cy="15" r="1.7" fill="currentColor"/><circle cx="20" cy="5" r="1.7" fill="currentColor"/></symbol>
+  <symbol id="i-trazo" viewBox="0 0 24 24"><path d="M3 17c3-6 5 2 8-3s4-8 7-6 1 7 3 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-ref" viewBox="0 0 24 24"><path d="M4 18h16M4 14v8M20 14v8M8 4h8l-4 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-altura" viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -83,53 +109,80 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
   <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-deshacer" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-encuadrar" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cuadro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></g></symbol>
+  <symbol id="i-lado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3" width="12" height="18" rx="1"/><rect x="16" y="3" width="5.5" height="4.7" rx="1"/><rect x="16" y="9.65" width="5.5" height="4.7" rx="1"/><rect x="16" y="16.3" width="5.5" height="4.7" rx="1"/></g></symbol>
+  <symbol id="i-arriba" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="11" rx="1"/><rect x="3" y="15.5" width="5" height="5.5" rx="1"/><rect x="9.5" y="15.5" width="5" height="5.5" rx="1"/><rect x="16" y="15.5" width="5" height="5.5" rx="1"/></g></symbol>
+  <symbol id="i-fila" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="5" width="4.5" height="14" rx="1"/><rect x="7.2" y="5" width="4.5" height="14" rx="1"/><rect x="12.9" y="5" width="4.5" height="14" rx="1"/><rect x="18.6" y="5" width="4" height="14" rx="1"/></g></symbol>
+  <symbol id="i-grande" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <header class="top">
   <h1>Mesa del edificio</h1>
   <nav class="edif" id="edif" aria-label="Edificio"></nav>
   <div class="der">
+    <div class="disp" id="disp" role="group" aria-label="Colocar los visores">
+      <button data-m="cuadro" title="Dos por dos"><svg><use href="#i-cuadro"/></svg></button><button data-m="grande" title="Una grande y tres al lado"><svg><use href="#i-lado"/></svg></button><button data-m="arriba" title="Una grande arriba"><svg><use href="#i-arriba"/></svg></button><button data-m="fila" title="Cuatro en fila"><svg><use href="#i-fila"/></svg></button>
+    </div>
     <button id="bDeshacer" title="Deshacer (Ctrl+Z)"><svg><use href="#i-deshacer"/></svg>Deshacer</button>
     <span class="estado" id="estado"><i></i><span>…</span></span>
   </div>
 </header>
 
 <div class="tabs" role="tablist" aria-label="Visor">
-  <button data-v="planta" aria-pressed="true">Planta</button><button data-v="alzado" aria-pressed="false">Alzado</button><button data-v="v3d" aria-pressed="false">3D</button>
+  <button data-v="vPlanta" aria-pressed="true">Planta</button><button data-v="vAlzado" aria-pressed="false">Alzado</button><button data-v="vPersp" aria-pressed="false">Perspectiva</button><button data-v="v3D" aria-pressed="false">3D</button>
 </div>
 
-<main class="visores" id="visores" data-v="planta">
+<main class="visores" id="visores" data-v="vPlanta">
   <section class="vis" id="vPlanta" aria-label="Planta">
-    <div class="barra"><b>Planta</b>
+    <div class="barra"><b>Planta</b><button class="mx" data-main="vPlanta" title="Hacer grande"><svg><use href="#i-grande"/></svg></button>
       <div class="herr" data-visor="planta">
-        <button data-t="mover" aria-pressed="true" title="Mover y elegir pieza"><svg><use href="#i-mover"/></svg>Mover</button>
-        <button data-t="escala" aria-pressed="false" title="Escala: dos puntos y sus metros"><svg><use href="#i-escala"/></svg>Escala</button>
-        <button data-t="medir" aria-pressed="false" title="Medir"><svg><use href="#i-medir"/></svg>Medir</button>
-        <button data-t="pieza" aria-pressed="false" title="Dibujar una pieza en planta"><svg><use href="#i-pieza"/></svg>Pieza</button>
+        <button data-t="mover" aria-pressed="true" title="Mover y elegir pieza"><svg><use href="#i-mover"/></svg><span class="tx">Mover</span></button>
+        <button data-t="escala" aria-pressed="false" title="Escala: dos puntos y sus metros"><svg><use href="#i-escala"/></svg><span class="tx">Escala</span></button>
+        <button data-t="medir" aria-pressed="false" title="Medir"><svg><use href="#i-medir"/></svg><span class="tx">Medir</span></button>
+        <button data-t="pieza" aria-pressed="false" title="Pieza: su contorno en planta"><svg><use href="#i-pieza"/></svg><span class="tx">Pieza</span></button>
+        <button data-t="linea" aria-pressed="false" title="Dibujar líneas rectas"><svg><use href="#i-linea"/></svg><span class="tx">Línea</span></button>
+        <button data-t="trazo" aria-pressed="false" title="Dibujar a mano"><svg><use href="#i-trazo"/></svg><span class="tx">Trazo</span></button>
         <button data-t="borrar" aria-pressed="false" title="Borrar"><svg><use href="#i-borrar"/></svg></button>
         <button data-t="foto" title="Cambiar la foto de arriba"><svg><use href="#i-foto"/></svg></button>
       </div>
     </div>
-    <div class="lienzo" id="lPlanta"><canvas></canvas><div class="vacio" id="vacioPlanta" hidden><svg><use href="#i-foto"/></svg>Arrastra la foto de Google Maps<button data-elegir="planta">Elegir foto</button></div><div class="pista"></div><div class="atrib" id="atrib"></div></div>
+    <div class="lienzo" id="lPlanta"><canvas></canvas><div class="colores" data-visor="planta" hidden></div><div class="vacio" id="vacioPlanta" hidden><svg><use href="#i-foto"/></svg>Arrastra la foto de Google Maps<button data-elegir="planta">Elegir foto</button></div><div class="pista"></div><div class="atrib" id="atrib"></div></div>
   </section>
+  <div class="split" id="s1" data-o="v" title="Arrastra para cambiar el tamaño; doble clic, iguales"></div>
+  <div class="split" id="s2" data-o="v" title="Arrastra para cambiar el tamaño; doble clic, iguales"></div>
+  <div class="split" id="s3" data-o="v" title="Arrastra para cambiar el tamaño; doble clic, iguales"></div>
 
   <section class="vis" id="vAlzado" aria-label="Alzado">
-    <div class="barra"><b>Alzado</b>
+    <div class="barra"><b>Alzado</b><button class="mx" data-main="vAlzado" title="Hacer grande"><svg><use href="#i-grande"/></svg></button>
       <div class="herr" data-visor="alzado">
-        <button data-t="mover" aria-pressed="true" title="Mover"><svg><use href="#i-mover"/></svg>Mover</button>
-        <button data-t="ref" aria-pressed="false" title="Dónde está una medida de la planta"><svg><use href="#i-ref"/></svg>Referencia</button>
-        <button data-t="altura" aria-pressed="false" title="Altura de una pieza"><svg><use href="#i-altura"/></svg>Altura</button>
-        <button data-t="medir" aria-pressed="false" title="Medir"><svg><use href="#i-medir"/></svg>Medir</button>
+        <button data-t="mover" aria-pressed="true" title="Mover"><svg><use href="#i-mover"/></svg><span class="tx">Mover</span></button>
+        <button data-t="ref" aria-pressed="false" title="Dónde está una medida de la planta"><svg><use href="#i-ref"/></svg><span class="tx">Referencia</span></button>
+        <button data-t="altura" aria-pressed="false" title="Altura de una pieza"><svg><use href="#i-altura"/></svg><span class="tx">Altura</span></button>
+        <button data-t="medir" aria-pressed="false" title="Medir"><svg><use href="#i-medir"/></svg><span class="tx">Medir</span></button>
+        <button data-t="linea" aria-pressed="false" title="Dibujar líneas rectas"><svg><use href="#i-linea"/></svg><span class="tx">Línea</span></button>
+        <button data-t="trazo" aria-pressed="false" title="Dibujar a mano"><svg><use href="#i-trazo"/></svg><span class="tx">Trazo</span></button>
         <button data-t="borrar" aria-pressed="false" title="Borrar"><svg><use href="#i-borrar"/></svg></button>
       </div>
-      <div class="vtabs" id="vtabs"></div>
-      <div class="chips" id="chips"></div>
+      <div class="vtabs" id="vtabsAlzado"></div>
     </div>
-    <div class="lienzo" id="lAlzado"><canvas></canvas><div class="vacio" id="vacioAlzado"><svg><use href="#i-foto"/></svg>Arrastra aquí una foto<button data-elegir="alzado">Elegir foto</button></div><div class="pista"></div></div>
+    <div class="lienzo" id="lAlzado"><canvas></canvas><div class="colores" data-visor="alzado" hidden></div><div class="chips" id="chips"></div><div class="vacio" id="vacioAlzado"><svg><use href="#i-foto"/></svg>Arrastra aquí una foto<button data-elegir="alzado">Elegir foto</button></div><div class="pista"></div></div>
+  </section>
+
+  <section class="vis" id="vPersp" aria-label="Perspectiva">
+    <div class="barra"><b>Perspectiva</b><button class="mx" data-main="vPersp" title="Hacer grande"><svg><use href="#i-grande"/></svg></button>
+      <div class="herr" data-visor="persp">
+        <button data-t="mover" aria-pressed="true" title="Mover"><svg><use href="#i-mover"/></svg><span class="tx">Mover</span></button>
+        <button data-t="linea" aria-pressed="false" title="Dibujar líneas rectas"><svg><use href="#i-linea"/></svg><span class="tx">Línea</span></button>
+        <button data-t="trazo" aria-pressed="false" title="Dibujar a mano"><svg><use href="#i-trazo"/></svg><span class="tx">Trazo</span></button>
+        <button data-t="borrar" aria-pressed="false" title="Borrar"><svg><use href="#i-borrar"/></svg></button>
+      </div>
+      <div class="vtabs" id="vtabsPersp"></div>
+    </div>
+    <div class="lienzo" id="lPersp"><canvas></canvas><div class="colores" data-visor="persp" hidden></div><div class="vacio" id="vacioPersp"><svg><use href="#i-foto"/></svg>Arrastra aquí una foto<button data-elegir="persp">Elegir foto</button></div><div class="pista"></div></div>
   </section>
 
   <section class="vis" id="v3D" aria-label="3D">
-    <div class="barra"><b>3D</b><div class="herr"><button id="bEncuadrar" title="Encuadrar"><svg><use href="#i-encuadrar"/></svg></button></div></div>
+    <div class="barra"><b>3D</b><button class="mx" data-main="v3D" title="Hacer grande"><svg><use href="#i-grande"/></svg></button><div class="herr"><button id="bEncuadrar" title="Encuadrar"><svg><use href="#i-encuadrar"/></svg></button></div></div>
     <div class="lienzo" id="l3D"><canvas id="c3d"></canvas><div class="pista" id="p3d"></div></div>
   </section>
 </main>
@@ -144,26 +197,35 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
 "use strict";
 const $ = id => document.getElementById(id);
 const COLORES = ["#ff5d5d", "#7bd88f", "#b48cff", "#ffd166", "#4cc9f0", "#f78c6b", "#9be15d", "#ff7eb6"];
+const TINTAS = ["#ff4d4d", "#4d8dff", "#3ecf6e", "#ffd23f", "#ffffff"];
 const fmt = (x, d = 2) => Number(x).toFixed(d).replace(".", ",");
 const uid = () => Math.random().toString(36).slice(2, 9);
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const clon = o => JSON.parse(JSON.stringify(o));
+const VISTAS = { alzado: { lista: () => E.alzados, idx: "az", vacio: "vacioAlzado", tabs: "vtabsAlzado", panel: "vAlzado" },
+                 persp: { lista: () => E.perspectivas, idx: "pz", vacio: "vacioPersp", tabs: "vtabsPersp", panel: "vPersp" } };
+/* a qué visor van las fotos que se tocan en la tira: al último que se ha usado de los dos */
+function ponerDestino(tipo) { S.destino = tipo; document.querySelectorAll(".vis").forEach(v => v.classList.toggle("destino", v.id === VISTAS[tipo].panel)); }
 
 /* ----------------------------------------------------------- estado */
-const S = { lista: [], id: null, sel: null, az: 0, hist: [], tool: { planta: "mover", alzado: "mover" }, sucio: false, guardando: false, otra: false, conf: {} };
+const S = { lista: [], id: null, sel: null, az: 0, pz: 0, hist: [], tool: { planta: "mover", alzado: "mover", persp: "mover" }, color: TINTAS[0], destino: "alzado", activo: "planta",
+  sucio: false, guardando: false, otra: false, conf: {} };
 let E = null;
 let db = null, assets = null, unsub = null, tGuardar = null;
-const vacio = ed => ({ nombre: ed.nombre, planta: { foto: ed.planta ? { src: ed.planta } : null, escala: null, medidas: [], piezas: [] }, alzados: [], fotos: [] });
+const vacio = ed => ({ nombre: ed.nombre, planta: { foto: ed.planta ? { src: ed.planta } : null, escala: null, medidas: [], piezas: [], dibujos: [] }, alzados: [], perspectivas: [], fotos: [] });
 function normal(d, ed) {
-  const v = vacio(ed); const o = Object.assign(v, d || {});
+  const o = Object.assign(vacio(ed), d || {});
   o.planta = Object.assign(vacio(ed).planta, o.planta || {}); if (!o.planta.foto && ed.planta) o.planta.foto = { src: ed.planta };
-  ["medidas", "piezas"].forEach(k => o.planta[k] = o.planta[k] || []); o.alzados = o.alzados || []; o.fotos = o.fotos || [];
-  o.alzados.forEach(a => { a.medidas = a.medidas || []; a.alturas = a.alturas || []; }); return o;
+  ["medidas", "piezas", "dibujos"].forEach(k => o.planta[k] = o.planta[k] || []);
+  o.alzados = o.alzados || []; o.perspectivas = o.perspectivas || []; o.fotos = o.fotos || [];
+  o.alzados.forEach(a => { a.medidas = a.medidas || []; a.alturas = a.alturas || []; a.dibujos = a.dibujos || []; });
+  o.perspectivas.forEach(a => { a.dibujos = a.dibujos || []; }); return o;
 }
 const ed = () => S.lista.find(x => x.id === S.id) || { id: S.id, nombre: S.id };
 const urlDe = f => !f ? null : f.asset ? "/_blob/" + f.asset : (f.local || f.src || null);
 const mpx = () => { const e = E && E.planta.escala; return e ? e.m / dist(e.a, e.b) : null; };
 const mpxAlz = a => a && a.ref ? a.ref.m / dist(a.ref.a, a.ref.b) : null;
+const vistaDe = tipo => tipo === "planta" ? E.planta : VISTAS[tipo].lista()[S[VISTAS[tipo].idx]];
 
 function recalcular() {
   E.planta.piezas.forEach(p => { p.h = null; p.hDe = null; });
@@ -173,18 +235,18 @@ function recalcular() {
 function antes() { S.hist.push(JSON.stringify(E)); if (S.hist.length > 60) S.hist.shift(); }
 function cambio() { recalcular(); pintarTodo(); construir3D(); programarGuardado(); }
 
-/* ----------------------------------------------------------- visor 2D (planta y alzado) */
+/* ----------------------------------------------------------- visor 2D: planta, alzado y perspectiva */
 class Visor {
   constructor(lienzo, tipo) {
     this.el = lienzo; this.tipo = tipo; this.cv = lienzo.querySelector("canvas"); this.ctx = this.cv.getContext("2d");
-    this.img = null; this.url = null; this.v = { s: 1, x: 0, y: 0 }; this.tmp = []; this.hover = null; this.ptrs = new Map(); this.pinch = null;
+    this.img = null; this.url = null; this.v = { s: 1, x: 0, y: 0 }; this.tmp = []; this.trazo = null; this.hover = null; this.ptrs = new Map(); this.pinch = null;
     this.pista = lienzo.querySelector(".pista");
     new ResizeObserver(() => this.pintar()).observe(lienzo);
     const c = this.cv;
     c.addEventListener("pointerdown", e => this.down(e)); c.addEventListener("pointermove", e => this.move(e));
-    c.addEventListener("pointerup", e => this.up(e)); c.addEventListener("pointercancel", e => { this.ptrs.delete(e.pointerId); this.pinch = null; });
+    c.addEventListener("pointerup", e => this.up(e)); c.addEventListener("pointercancel", e => { this.ptrs.delete(e.pointerId); this.pinch = null; this.trazo = null; this.pintar(); });
     c.addEventListener("wheel", e => { e.preventDefault(); const r = c.getBoundingClientRect(); this.zoom(Math.pow(1.0015, -e.deltaY), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-    c.addEventListener("dblclick", e => { if (this.tipo === "planta" && S.tool.planta === "pieza") cerrarPieza(); });
+    c.addEventListener("dblclick", () => { const t = S.tool[this.tipo]; if (t === "linea") terminarLinea(this); else if (this.tipo === "planta" && t === "pieza") cerrarPieza(); });
     c.addEventListener("pointerleave", () => { this.hover = null; this.pintar(); });
   }
   cargar(url) {
@@ -193,14 +255,18 @@ class Visor {
     return new Promise(res => { const im = new Image(); im.onload = () => { if (this.url !== url) return res(); this.img = im; this.encuadrar(); res(); }; im.onerror = () => { this.img = null; this.pintar(); res(); }; im.src = url; });
   }
   tam() { return [this.el.clientWidth, this.el.clientHeight]; }
-  encuadrar() { if (!this.img) return; const [W, H] = this.tam(); const s = Math.min(W / this.img.naturalWidth, H / this.img.naturalHeight) * 0.98;
+  encuadrar() { if (!this.img) return; const [W, H] = this.tam(); if (!W || !H) return; const s = Math.min(W / this.img.naturalWidth, H / this.img.naturalHeight) * 0.98;
     this.v = { s, x: (W - this.img.naturalWidth * s) / 2, y: (H - this.img.naturalHeight * s) / 2 }; this.pintar(); }
   aP(p) { return { x: p.x * this.v.s + this.v.x, y: p.y * this.v.s + this.v.y }; }
   aI(X, Y) { return { x: (X - this.v.x) / this.v.s, y: (Y - this.v.y) / this.v.s }; }
   zoom(f, X, Y) { const s = Math.min(Math.max(this.v.s * f, 0.02), 40); f = s / this.v.s; this.v = { s, x: X - (X - this.v.x) * f, y: Y - (Y - this.v.y) * f }; this.pintar(); }
   xy(e) { const r = this.cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-  down(e) { if (!this.img) return; this.cv.setPointerCapture(e.pointerId); const [X, Y] = this.xy(e); this.ptrs.set(e.pointerId, { X, Y, X0: X, Y0: Y, mov: false });
-    if (this.ptrs.size === 2) { const [a, b] = [...this.ptrs.values()]; this.pinch = { d: Math.hypot(a.X - b.X, a.Y - b.Y), cx: (a.X + b.X) / 2, cy: (a.Y + b.Y) / 2 }; } }
+  down(e) {
+    S.activo = this.tipo; if (this.tipo !== "planta") ponerDestino(this.tipo); if (!this.img) return;
+    this.cv.setPointerCapture(e.pointerId); const [X, Y] = this.xy(e); this.ptrs.set(e.pointerId, { X, Y, X0: X, Y0: Y, mov: false });
+    if (this.ptrs.size === 2) { this.trazo = null; const [a, b] = [...this.ptrs.values()]; this.pinch = { d: Math.hypot(a.X - b.X, a.Y - b.Y), cx: (a.X + b.X) / 2, cy: (a.Y + b.Y) / 2 }; }
+    else if (S.tool[this.tipo] === "trazo" && e.button === 0) this.trazo = [this.aI(X, Y)];
+  }
   move(e) {
     const [X, Y] = this.xy(e); const p = this.ptrs.get(e.pointerId);
     if (!p) { this.hover = this.img ? this.aI(X, Y) : null; if (this.tmp.length) this.pintar(); return; }
@@ -208,28 +274,33 @@ class Visor {
       p.X = X; p.Y = Y; const [a, b] = [...this.ptrs.values()]; const d = Math.hypot(a.X - b.X, a.Y - b.Y), cx = (a.X + b.X) / 2, cy = (a.Y + b.Y) / 2;
       this.v.x += cx - this.pinch.cx; this.v.y += cy - this.pinch.cy; this.zoom(d / this.pinch.d, cx, cy); this.pinch = { d, cx, cy }; a.mov = b.mov = true; return;
     }
+    if (this.trazo) { const q = this.aI(X, Y), u = this.trazo[this.trazo.length - 1]; if (dist(this.aP(q), this.aP(u)) > 2) { this.trazo.push(q); this.pintar(); } p.X = X; p.Y = Y; p.mov = true; return; }
     if (!p.mov && Math.hypot(X - p.X0, Y - p.Y0) > 6) p.mov = true;
     if (p.mov) { this.v.x += X - p.X; this.v.y += Y - p.Y; this.pintar(); }
     p.X = X; p.Y = Y;
   }
-  up(e) { const p = this.ptrs.get(e.pointerId); this.ptrs.delete(e.pointerId); if (!this.ptrs.size) this.pinch = null;
-    if (p && !p.mov && !this.pinch && this.ptrs.size === 0) { const [X, Y] = this.xy(e); toque(this, this.aI(X, Y)); } }
+  up(e) {
+    const p = this.ptrs.get(e.pointerId); this.ptrs.delete(e.pointerId); if (!this.ptrs.size) this.pinch = null;
+    if (this.trazo) { const t = this.trazo; this.trazo = null; if (t.length > 2) guardarDibujo(this, "trazo", t); else this.pintar(); return; }
+    if (p && !p.mov && !this.pinch && this.ptrs.size === 0) { const [X, Y] = this.xy(e); toque(this, this.aI(X, Y)); }
+  }
   pintar() {
     const [W, H] = this.tam(), dpr = Math.min(devicePixelRatio || 1, 2); const c = this.cv, g = this.ctx;
     if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     if (!this.img) return;
     g.imageSmoothingQuality = "high"; g.drawImage(this.img, this.v.x, this.v.y, this.img.naturalWidth * this.v.s, this.img.naturalHeight * this.v.s);
-    if (E) (this.tipo === "planta" ? dibujarPlanta : dibujarAlzado)(this, g);
-    if (this.tmp.length) { const col = this.tipo === "planta" ? colorTool(S.tool.planta) : colorTool(S.tool.alzado);
-      const pts = this.tmp.concat(this.hover ? [this.hover] : []); linea(g, pts.map(q => this.aP(q)), col, 2, [6, 5]); this.tmp.forEach(q => punto(g, this.aP(q), col)); }
+    if (E) { const vista = vistaDe(this.tipo); if (vista) { if (this.tipo === "planta") dibujarPlanta(this, g); else if (this.tipo === "alzado") dibujarAlzado(this, g, vista); dibujarDibujos(this, g, vista.dibujos); } }
+    const t = S.tool[this.tipo], col = colorTool(t);
+    if (this.tmp.length) { const pts = this.tmp.concat(this.hover ? [this.hover] : []); linea(g, pts.map(q => this.aP(q)), col, 2, t === "linea" ? [] : [6, 5]); this.tmp.forEach(q => punto(g, this.aP(q), col)); }
+    if (this.trazo) linea(g, this.trazo.map(q => this.aP(q)), S.color, 2.5);
   }
 }
-const colorTool = t => t === "escala" || t === "ref" ? "#ffb000" : t === "medir" ? "#3ad1ff" : t === "altura" ? (pieza(S.sel) || {}).color || "#fff" : "#ffffff";
+const colorTool = t => t === "escala" || t === "ref" ? "#ffb000" : t === "medir" ? "#3ad1ff" : t === "linea" || t === "trazo" ? S.color : t === "altura" ? (pieza(S.sel) || {}).color || "#fff" : "#ffffff";
 const pieza = id => E && E.planta.piezas.find(p => p.id === id);
 
 /* dibujo */
-function linea(g, P, col, w = 2, dash = []) { if (P.length < 2) return; g.save(); g.setLineDash(dash); g.lineWidth = w; g.strokeStyle = col; g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.stroke(); g.restore(); }
+function linea(g, P, col, w = 2, dash = []) { if (P.length < 2) return; g.save(); g.setLineDash(dash); g.lineWidth = w; g.lineJoin = "round"; g.lineCap = "round"; g.strokeStyle = col; g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.stroke(); g.restore(); }
 function punto(g, q, col, r = 4) { g.beginPath(); g.arc(q.x, q.y, r, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 1.5; g.strokeStyle = "#0b0e10"; g.stroke(); }
 function rotulo(g, q, t, col = "#fff", tam = 12) { g.save(); g.font = `500 ${tam}px "IBM Plex Mono",monospace`; g.textAlign = "center"; g.textBaseline = "middle";
   g.lineWidth = 4; g.strokeStyle = "rgba(11,14,16,.85)"; g.lineJoin = "round"; g.strokeText(t, q.x, q.y); g.fillStyle = col; g.fillText(t, q.x, q.y); g.restore(); }
@@ -237,6 +308,7 @@ function tramo(g, V, a, b, col, txt, w = 2.5) { const A = V.aP(a), B = V.aP(b); 
   if (txt) rotulo(g, { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 - 12 }, txt, col); }
 const metros = (px, k) => k ? fmt(px * k) + " m" : Math.round(px) + " px";
 function centroide(P) { let x = 0, y = 0; P.forEach(q => { x += q.x; y += q.y; }); return { x: x / P.length, y: y / P.length }; }
+function dibujarDibujos(V, g, L) { (L || []).forEach(d => { const P = d.pts.map(q => V.aP(q)); linea(g, P, d.color, 2.5); if (d.tipo === "linea") P.forEach(q => punto(g, q, d.color, 2.5)); }); }
 
 function dibujarPlanta(V, g) {
   const k = mpx(); const P = E.planta;
@@ -248,13 +320,13 @@ function dibujarPlanta(V, g) {
     if (k) p.pts.forEach((q, i) => { const r = p.pts[(i + 1) % p.pts.length]; const A = V.aP(q), B = V.aP(r); if (Math.hypot(A.x - B.x, A.y - B.y) <= 46) return;
       const M = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 }; const dx = M.x - C.x, dy = M.y - C.y, L = Math.hypot(dx, dy) || 1;
       rotulo(g, { x: M.x + dx / L * 16, y: M.y + dy / L * 16 }, fmt(dist(q, r) * k, 1), p.color, 11); });
-    rotulo(g, V.aP(centroide(p.pts)), p.nombre + (p.h != null ? " · " + fmt(p.h, 1) + " m" : ""), "#fff", 13);
+    rotulo(g, C, p.nombre + (p.h != null ? " · " + fmt(p.h, 1) + " m" : ""), "#fff", 13);
   });
   P.medidas.forEach(d => tramo(g, V, d.a, d.b, "#3ad1ff", metros(dist(d.a, d.b), k)));
   if (P.escala) tramo(g, V, P.escala.a, P.escala.b, "#ffb000", fmt(P.escala.m) + " m", 3);
 }
-function dibujarAlzado(V, g) {
-  const a = E.alzados[S.az]; if (!a) return; const k = mpxAlz(a);
+function dibujarAlzado(V, g, a) {
+  const k = mpxAlz(a);
   a.medidas.forEach(d => tramo(g, V, d.a, d.b, "#3ad1ff", metros(dist(d.a, d.b), k)));
   a.alturas.forEach(h => { const p = pieza(h.pieza); if (!p) return; const px = Math.abs(h.b.y - h.a.y);
     tramo(g, V, h.a, h.b, p.color, p.nombre + " " + (k ? fmt(px * k, 1) + " m" : Math.round(px) + " px"), 3); });
@@ -262,33 +334,39 @@ function dibujarAlzado(V, g) {
 }
 
 /* ----------------------------------------------------------- herramientas */
-const PISTAS = { planta: { mover: "", escala: "Dos puntos y sus metros", medir: "Dos puntos", pieza: "Toca las esquinas; cierra en la primera", borrar: "Toca lo que quieras quitar" },
-  alzado: { mover: "", ref: "Dos puntos: una medida de la planta", altura: "Elige pieza; toca la base y arriba", medir: "Dos puntos", borrar: "Toca lo que quieras quitar" } };
+const PISTAS = { planta: { mover: "", escala: "Dos puntos y sus metros", medir: "Dos puntos", pieza: "Toca las esquinas; cierra en la primera", linea: "Toca los puntos; doble toque para acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
+  alzado: { mover: "", ref: "Dos puntos: una medida de la planta", altura: "Elige pieza; toca la base y arriba", medir: "Dos puntos", linea: "Toca los puntos; doble toque para acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
+  persp: { mover: "", linea: "Toca los puntos; doble toque para acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" } };
+const VIS = () => ({ planta: VP, alzado: VA, persp: VPe });
 function herramienta(visor, t) {
   if (t === "foto") { elegirArchivo("planta"); return; }
-  S.tool[visor] = t; const V = visor === "planta" ? VP : VA; V.tmp = []; cerrarFlota();
+  S.tool[visor] = t; const V = VIS()[visor]; V.tmp = []; V.trazo = null; cerrarFlota(); S.activo = visor;
   document.querySelectorAll(`.herr[data-visor=${visor}] button[data-t]`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
+  document.querySelector(`.colores[data-visor=${visor}]`).hidden = !(t === "linea" || t === "trazo");
   pista(visor); if (visor === "alzado") pintarChips(); V.pintar();
 }
-function pista(visor, txt) { const V = visor === "planta" ? VP : VA; V.pista.textContent = txt != null ? txt : PISTAS[visor][S.tool[visor]] || ""; }
+function pista(visor, txt) { const V = VIS()[visor]; V.pista.textContent = txt != null ? txt : PISTAS[visor][S.tool[visor]] || ""; }
+function guardarDibujo(V, tipo, pts) { const vista = vistaDe(V.tipo); if (!vista) return; antes(); vista.dibujos.push({ id: uid(), tipo, color: S.color, pts: pts.map(q => ({ x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10 })) }); V.tmp = []; cambio(); }
+function terminarLinea(V) { if (V.tmp.length >= 2) guardarDibujo(V, "linea", V.tmp); else { V.tmp = []; V.pintar(); } }
 function toque(V, p) {
+  const t = S.tool[V.tipo];
+  if (t === "linea") { const u = V.tmp[V.tmp.length - 1]; if (u && dist(V.aP(p), V.aP(u)) < 10) { terminarLinea(V); return; } V.tmp.push(p); V.pintar(); return; }
+  if (t === "borrar") { if (borrarDibujo(V, p)) return; if (V.tipo === "planta") borrarPlanta(V, p); else if (V.tipo === "alzado") borrarAlzado(V, p); return; }
   if (V.tipo === "planta") {
-    const t = S.tool.planta, P = E.planta;
+    const P = E.planta;
     if (t === "mover") { const hit = P.piezas.slice().reverse().find(q => dentro(p, q.pts)); S.sel = hit ? hit.id : null; pintarChips(); pintarTodo(); return; }
     if (t === "escala" || t === "medir") { V.tmp.push(p); if (V.tmp.length === 2) { const [a, b] = V.tmp; V.tmp = [];
       if (t === "medir") { antes(); P.medidas.push({ id: uid(), a, b }); cambio(); }
       else pedirNumero(V, a, b, P.escala ? P.escala.m : null, m => { antes(); P.escala = { a, b, m }; cambio(); }); } V.pintar(); return; }
     if (t === "pieza") { if (V.tmp.length >= 3 && dist(V.aP(p), V.aP(V.tmp[0])) < 14) { cerrarPieza(); return; } V.tmp.push(p); V.pintar(); return; }
-    if (t === "borrar") { borrarPlanta(V, p); return; }
-  } else {
-    const t = S.tool.alzado, a = E.alzados[S.az]; if (!a) return;
+  } else if (V.tipo === "alzado") {
+    const a = vistaDe("alzado"); if (!a) return;
     if (t === "altura" && !pieza(S.sel)) { pista("alzado", E.planta.piezas.length ? "Elige primero una pieza" : "Dibuja antes una pieza en planta"); return; }
     if (t === "altura" && !a.ref) { pista("alzado", "Pon antes la referencia"); return; }
     if (t === "ref" || t === "medir" || t === "altura") { V.tmp.push(p); if (V.tmp.length === 2) { const [x, y] = V.tmp; V.tmp = [];
       if (t === "medir") { antes(); a.medidas.push({ id: uid(), a: x, b: y }); cambio(); }
       else if (t === "altura") { antes(); a.alturas = a.alturas.filter(h => h.pieza !== S.sel); a.alturas.push({ id: uid(), pieza: S.sel, a: x, b: y }); cambio(); }
       else pedirRef(V, x, y, (m, de) => { antes(); a.ref = { a: x, b: y, m, de }; cambio(); }); } V.pintar(); return; }
-    if (t === "borrar") { borrarAlzado(V, p); return; }
   }
 }
 function cerrarPieza() { const V = VP; if (V.tmp.length < 3) return; antes(); const n = E.planta.piezas.length;
@@ -297,11 +375,14 @@ function cerrarPieza() { const V = VP; if (V.tmp.length < 3) return; antes(); co
 function dentro(p, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a.y > p.y) !== (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) c = !c; } return c; }
 function cercaTramo(V, p, a, b) { const P = V.aP(p), A = V.aP(a), B = V.aP(b); const dx = B.x - A.x, dy = B.y - A.y, L = dx * dx + dy * dy || 1;
   const t = Math.max(0, Math.min(1, ((P.x - A.x) * dx + (P.y - A.y) * dy) / L)); return Math.hypot(P.x - A.x - t * dx, P.y - A.y - t * dy) < 10; }
+function borrarDibujo(V, p) { const vista = vistaDe(V.tipo); if (!vista) return false;
+  const d = vista.dibujos.slice().reverse().find(x => x.pts.some((q, i) => i && cercaTramo(V, p, x.pts[i - 1], q))); if (!d) return false;
+  antes(); vista.dibujos = vista.dibujos.filter(x => x !== d); cambio(); return true; }
 function borrarPlanta(V, p) { const P = E.planta;
   const m = P.medidas.find(d => cercaTramo(V, p, d.a, d.b)); if (m) { antes(); P.medidas = P.medidas.filter(d => d !== m); return cambio(); }
   if (P.escala && cercaTramo(V, p, P.escala.a, P.escala.b)) { antes(); P.escala = null; return cambio(); }
   const q = P.piezas.slice().reverse().find(x => dentro(p, x.pts)); if (q) { antes(); P.piezas = P.piezas.filter(x => x !== q); E.alzados.forEach(a => a.alturas = a.alturas.filter(h => h.pieza !== q.id)); if (S.sel === q.id) S.sel = null; pintarChips(); return cambio(); } }
-function borrarAlzado(V, p) { const a = E.alzados[S.az];
+function borrarAlzado(V, p) { const a = vistaDe("alzado"); if (!a) return;
   const m = a.medidas.find(d => cercaTramo(V, p, d.a, d.b)); if (m) { antes(); a.medidas = a.medidas.filter(d => d !== m); return cambio(); }
   const h = a.alturas.find(d => cercaTramo(V, p, d.a, d.b)); if (h) { antes(); a.alturas = a.alturas.filter(d => d !== h); return cambio(); }
   if (a.ref && cercaTramo(V, p, a.ref.a, a.ref.b)) { antes(); a.ref = null; return cambio(); } }
@@ -316,7 +397,7 @@ function campo(d, inicial, listo) { const f = document.createElement("form"); f.
   f.innerHTML = '<input type="text" inputmode="decimal" autocomplete="off" aria-label="Metros" placeholder="0,00"><span>m</span><button type="submit">OK</button>';
   const i = f.querySelector("input"); if (inicial) i.value = String(inicial).replace(".", ",");
   f.addEventListener("submit", e => { e.preventDefault(); const m = parseFloat(String(i.value).trim().replace(",", ".")); if (m > 0) { cerrarFlota(); listo(m); } else { i.style.borderColor = "var(--mal)"; i.focus(); } });
-  i.addEventListener("keydown", e => { if (e.key === "Escape") { cerrarFlota(); } }); d.append(f); setTimeout(() => i.focus(), 0); }
+  i.addEventListener("keydown", e => { if (e.key === "Escape") cerrarFlota(); }); d.append(f); setTimeout(() => i.focus(), 0); }
 function pedirNumero(V, a, b, inicial, listo) { const d = abrirFlota(V, a, b); campo(d, inicial, listo); }
 function pedirRef(V, a, b, listo) { const d = abrirFlota(V, a, b); const k = mpx(); const P = E.planta; const L = [];
   if (P.escala) L.push({ t: "Escala", m: P.escala.m, c: "#ffb000" });
@@ -330,24 +411,30 @@ function pedirRef(V, a, b, listo) { const d = abrirFlota(V, a, b); const k = mpx
 function pintarEdificios() { const n = $("edif"); n.replaceChildren();
   S.lista.forEach(x => { const b = document.createElement("button"); b.textContent = x.nombre; b.setAttribute("aria-pressed", String(x.id === S.id)); b.onclick = () => abrir(x.id); n.append(b); });
   const mas = document.createElement("button"); mas.innerHTML = '<svg><use href="#i-mas"/></svg>'; mas.title = "Otro edificio"; mas.onclick = nuevoEdificio; n.append(mas); }
+function pintarColores() { document.querySelectorAll(".colores").forEach(c => { c.replaceChildren();
+  TINTAS.forEach(t => { const b = document.createElement("button"); b.style.setProperty("--c", t); b.title = "Color"; b.setAttribute("aria-pressed", String(t === S.color)); b.onclick = () => { S.color = t; pintarColores(); }; c.append(b); }); }); }
 function pintarChips() { const c = $("chips"); c.replaceChildren(); if (!E || S.tool.alzado !== "altura") return;
   E.planta.piezas.forEach(p => { const b = document.createElement("button"); b.className = "chip"; b.style.setProperty("--c", p.color); b.textContent = p.nombre + (p.h != null ? " " + fmt(p.h, 1) : "");
     b.setAttribute("aria-pressed", String(p.id === S.sel)); b.onclick = () => { S.sel = p.id; pintarChips(); pintarTodo(); pista("alzado"); }; c.append(b); }); }
-function pintarVtabs() { const c = $("vtabs"); c.replaceChildren(); if (!E) return;
-  E.alzados.forEach((a, i) => { const b = document.createElement("button"); b.textContent = String(i + 1); b.setAttribute("aria-pressed", String(i === S.az)); b.title = "Vista " + (i + 1); b.onclick = () => { S.az = i; ponerAlzado(); }; c.append(b); });
-  if (E.alzados.length) { const x = document.createElement("button"); x.textContent = "×"; x.title = "Quitar esta vista"; x.onclick = () => { antes(); E.alzados.splice(S.az, 1); S.az = Math.max(0, S.az - 1); ponerAlzado(); cambio(); }; c.append(x); } }
+function pintarVtabs(tipo) { const C = VISTAS[tipo], c = $(C.tabs); c.replaceChildren(); if (!E) return; const L = C.lista();
+  L.forEach((a, i) => { const b = document.createElement("button"); b.className = "mini"; b.setAttribute("aria-pressed", String(i === S[C.idx])); b.title = "Foto " + (i + 1);
+    const im = document.createElement("img"); im.src = urlDe(a.foto); im.alt = "Foto " + (i + 1); b.append(im); b.onclick = () => { S[C.idx] = i; ponerDestino(tipo); ponerVista(tipo); }; c.append(b); });
+  const mas = document.createElement("button"); mas.innerHTML = '<svg><use href="#i-mas"/></svg>'; mas.title = "Añadir fotos"; mas.onclick = () => elegirArchivo(tipo); c.append(mas);
+  if (L.length) { const x = document.createElement("button"); x.textContent = "×"; x.title = "Quitar esta foto de aquí"; x.onclick = () => { antes(); L.splice(S[C.idx], 1); S[C.idx] = Math.max(0, S[C.idx] - 1); ponerVista(tipo); cambio(); }; c.append(x); } }
 function pintarTira() { const t = $("tira"); t.replaceChildren();
   const sub = document.createElement("button"); sub.className = "sub"; sub.innerHTML = '<svg><use href="#i-mas"/></svg>'; sub.append("Subir fotos"); sub.onclick = () => elegirArchivo("tira"); t.append(sub);
-  const usadas = new Set(E.alzados.map(a => urlDe(a.foto)));
+  const usadas = new Set(E.alzados.concat(E.perspectivas).map(a => urlDe(a.foto)));
   todasLasFotos().forEach(f => { const u = urlDe(f); const b = document.createElement("button"); b.className = "f" + (usadas.has(u) ? " usada" : ""); b.title = f.nombre || ""; b.draggable = true;
     const im = document.createElement("img"); im.src = u; im.alt = f.nombre || "Foto"; im.loading = "lazy"; b.append(im);
-    b.onclick = () => alAlzado(f); b.addEventListener("dragstart", e => { e.dataTransfer.setData("text/x-foto", JSON.stringify(f)); }); t.append(b); }); }
+    b.onclick = () => alaVista(S.destino, f); b.addEventListener("dragstart", e => { e.dataTransfer.setData("text/x-foto", JSON.stringify(f)); }); t.append(b); }); }
 const todasLasFotos = () => (S.conf[S.id] || []).map(src => ({ src, nombre: src.split("/").pop() })).concat(E.fotos);
-function pintarTodo() { VP.pintar(); VA.pintar(); pintarVtabs(); }
-function ponerAlzado() { const a = E.alzados[S.az]; $("vacioAlzado").hidden = !!a; VA.cargar(a ? urlDe(a.foto) : null).then(() => VA.pintar()); pintarVtabs(); pintarTira(); }
-function alAlzado(f) { const u = urlDe(f); let i = E.alzados.findIndex(a => urlDe(a.foto) === u);
-  if (i < 0) { antes(); E.alzados.push({ id: uid(), foto: f.asset ? { asset: f.asset, nombre: f.nombre } : { src: f.src || null, local: f.local || null, nombre: f.nombre }, ref: null, medidas: [], alturas: [] }); i = E.alzados.length - 1; programarGuardado(); }
-  S.az = i; ponerAlzado(); if (matchMedia("(max-width:900px)").matches) verVisor("alzado"); }
+function pintarTodo() { VP.pintar(); VA.pintar(); VPe.pintar(); pintarVtabs("alzado"); pintarVtabs("persp"); }
+function ponerVista(tipo) { const C = VISTAS[tipo], a = C.lista()[S[C.idx]]; $(C.vacio).hidden = !!a; const V = VIS()[tipo];
+  V.cargar(a ? urlDe(a.foto) : null).then(() => V.pintar()); pintarVtabs(tipo); pintarTira(); }
+function alaVista(tipo, f) { const C = VISTAS[tipo], L = C.lista(), u = urlDe(f); let i = L.findIndex(a => urlDe(a.foto) === u);
+  if (i < 0) { antes(); const foto = f.asset ? { asset: f.asset, nombre: f.nombre } : { src: f.src || null, local: f.local || null, nombre: f.nombre };
+    L.push(tipo === "alzado" ? { id: uid(), foto, ref: null, medidas: [], alturas: [], dibujos: [] } : { id: uid(), foto, dibujos: [] }); i = L.length - 1; programarGuardado(); }
+  S[C.idx] = i; ponerDestino(tipo); ponerVista(tipo); if (matchMedia("(max-width:900px)").matches) verVisor(C.panel); }
 
 /* ----------------------------------------------------------- fotos: subir y arrastrar */
 let destino = "tira";
@@ -358,18 +445,19 @@ async function subir(files, d) {
     let f; if (assets) { try { estado("va", "Subiendo"); const r = await assets.upload(file); f = { asset: r.id, nombre: file.name.slice(0, 80) }; } catch (e) { estado("mal", "No se subió"); continue; } }
     else f = { local: URL.createObjectURL(file), nombre: file.name.slice(0, 80) };
     if (d === "planta") { antes(); E.planta.foto = f; E.planta.escala = null; await VP.cargar(urlDe(f)); $("vacioPlanta").hidden = true; cambio(); }
-    else { antes(); E.fotos.push(f); pintarTira(); if (d === "alzado") alAlzado(f); programarGuardado(); } }
+    else { antes(); E.fotos.push(f); pintarTira(); if (d === "alzado" || d === "persp") alaVista(d, f); programarGuardado(); } }
 }
 function zonaDeSoltar(el, d) {
   el.addEventListener("dragover", e => { e.preventDefault(); el.classList.add("sobre"); });
   el.addEventListener("dragleave", () => el.classList.remove("sobre"));
   el.addEventListener("drop", e => { e.preventDefault(); el.classList.remove("sobre");
-    const j = e.dataTransfer.getData("text/x-foto"); if (j && d !== "tira") { const f = JSON.parse(j); if (d === "alzado") alAlzado(f); else { antes(); E.planta.foto = f; E.planta.escala = null; VP.cargar(urlDe(f)).then(cambio); } return; }
+    const j = e.dataTransfer.getData("text/x-foto"); if (j && d !== "tira") { const f = JSON.parse(j); if (d === "planta") { antes(); E.planta.foto = f; E.planta.escala = null; VP.cargar(urlDe(f)).then(cambio); } else alaVista(d, f); return; }
     const fs = [...e.dataTransfer.files]; if (fs.length) subir(fs, d); });
 }
-document.querySelectorAll("[data-elegir]").forEach(b => b.onclick = () => elegirArchivo(b.dataset.elegir));
+document.querySelectorAll("[data-elegir]").forEach(b => b.onclick = e => { e.stopPropagation(); elegirArchivo(b.dataset.elegir); });
+$("vacioAlzado").addEventListener("click", () => ponerDestino("alzado")); $("vacioPersp").addEventListener("click", () => ponerDestino("persp"));
 
-/* ----------------------------------------------------------- 3D */
+/* ----------------------------------------------------------- 3D: lo hace el sistema con la planta y las alturas */
 const T = {};
 function iniciar3D() {
   if (!window.THREE) { $("p3d").textContent = "Sin 3D en este navegador"; return; }
@@ -377,7 +465,7 @@ function iniciar3D() {
   T.sc = new THREE.Scene(); T.cam = new THREE.PerspectiveCamera(40, 1, 0.5, 20000); T.cam.up.set(0, 0, 1); T.cam.position.set(120, -160, 120);
   T.sc.add(new THREE.HemisphereLight(0xffffff, 0x334455, 0.8)); const dl = new THREE.DirectionalLight(0xffffff, 0.75); dl.position.set(-150, -220, 300); T.sc.add(dl);
   T.ctl = new THREE.OrbitControls(T.cam, c); T.ctl.addEventListener("change", render3D); T.g = new THREE.Group(); T.sc.add(T.g);
-  new ResizeObserver(() => { const el = $("l3D"); T.r.setSize(el.clientWidth, el.clientHeight, false); T.cam.aspect = el.clientWidth / Math.max(1, el.clientHeight); T.cam.updateProjectionMatrix(); render3D(); }).observe($("l3D"));
+  new ResizeObserver(() => { const el = $("l3D"); if (!el.clientWidth || !el.clientHeight) return; T.r.setSize(el.clientWidth, el.clientHeight, false); T.cam.aspect = el.clientWidth / el.clientHeight; T.cam.updateProjectionMatrix(); render3D(); }).observe($("l3D"));
   $("bEncuadrar").onclick = () => encuadrar3D();
 }
 function render3D() { if (T.r) T.r.render(T.sc, T.cam); }
@@ -387,13 +475,13 @@ function construir3D(encuadrar) {
   const img = VP.img; const k = mpx() || 0.1; const W = img ? img.naturalWidth : 1000, H = img ? img.naturalHeight : 1000; const cx = W / 2, cy = H / 2;
   const aM = q => new THREE.Vector2((q.x - cx) * k, -(q.y - cy) * k);
   if (img) { if (tex.url !== VP.url) { tex = { url: VP.url, t: new THREE.Texture(img) }; tex.t.needsUpdate = true; tex.t.encoding = THREE.sRGBEncoding; }
-    const s = new THREE.Mesh(new THREE.PlaneGeometry(W * k, H * k), new THREE.MeshBasicMaterial({ map: tex.t })); T.g.add(s); }
-  $("p3d").textContent = E.planta.piezas.length ? (mpx() ? "" : "Falta la escala de la planta") : "Dibuja piezas en planta";
+    T.g.add(new THREE.Mesh(new THREE.PlaneGeometry(W * k, H * k), new THREE.MeshBasicMaterial({ map: tex.t }))); }
+  $("p3d").textContent = E.planta.piezas.length ? (mpx() ? "" : "Falta la escala de la planta") : "Se hace solo con las piezas de la planta";
   E.planta.piezas.forEach(p => { if (p.pts.length < 3) return; const sh = new THREE.Shape(p.pts.map(aM)); const col = new THREE.Color(p.color);
     if (p.h && mpx()) { const geo = new THREE.ExtrudeGeometry(sh, { depth: p.h, bevelEnabled: false }); const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: col })); m.position.z = 0.02; T.g.add(m);
       const ln = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20), new THREE.LineBasicMaterial({ color: 0x0b0e10 })); ln.position.z = 0.02; T.g.add(ln); }
     else { const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.55 })); m.position.z = 0.05; T.g.add(m); } });
-  if (encuadrar || !T.listo) { T.listo = true; encuadrar3D(); } else render3D();
+  const n = E.planta.piezas.length; if (encuadrar || !T.listo || (n && !T.n)) { T.listo = true; encuadrar3D(); } else render3D(); T.n = n;
 }
 function encuadrar3D() { if (!T.r) return; const b = new THREE.Box3(); const pz = T.g.children.filter((o, i) => i > 0 || !VP.img);
   (pz.length ? pz : T.g.children).forEach(o => b.expandByObject(o)); if (b.isEmpty()) b.set(new THREE.Vector3(-50, -50, 0), new THREE.Vector3(50, 50, 10));
@@ -405,43 +493,86 @@ function estado(c, t) { const e = $("estado"); e.className = "estado " + c; e.qu
 function programarGuardado() { S.sucio = true; if (!db) { estado("", "Sin guardar"); return; } estado("va", "Cambios"); clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 900); }
 async function guardar() {
   if (!db || !E) return; if (S.guardando) { S.otra = true; return; } S.guardando = true; estado("va", "Guardando");
-  const datos = clon(E); datos.alzados.forEach(a => { if (a.foto) delete a.foto.local; }); datos.fotos = datos.fotos.filter(f => !f.local); if (datos.planta.foto && datos.planta.foto.local) datos.planta.foto = null;
+  const datos = clon(E); datos.alzados.concat(datos.perspectivas).forEach(a => { if (a.foto) delete a.foto.local; }); datos.fotos = datos.fotos.filter(f => !f.local); if (datos.planta.foto && datos.planta.foto.local) datos.planta.foto = null;
   datos.metros_por_pixel_planta = mpx(); datos.actualizado = Date.now();
   try { await db.doc("edificios/" + S.id).set(datos); S.sucio = false; estado("ok", "Guardado"); } catch (e) { estado("mal", "No se guardó"); }
   S.guardando = false; if (S.otra) { S.otra = false; guardar(); }
 }
 async function abrir(id) {
   if (S.sucio && db) { clearTimeout(tGuardar); await guardar(); }
-  if (unsub) { unsub(); unsub = null; } S.id = id; S.sel = null; S.az = 0; S.hist = []; cerrarFlota();
+  if (unsub) { unsub(); unsub = null; } S.id = id; S.sel = null; S.az = 0; S.pz = 0; S.hist = []; cerrarFlota();
   try { localStorage.setItem("mesa_edificio", id); } catch (e) {}
   const x = ed(); E = normal(null, x); pintarEdificios(); await aplicar(true);
   if (db) unsub = db.doc("edificios/" + id).onSnapshot(s => { if (S.id !== id || S.sucio || S.guardando || s.metadata.hasPendingWrites) return; if (s.exists) { E = normal(s.data(), x); aplicar(false); } estado("ok", "Guardado"); },
     () => estado("mal", "Sin conexión"));
 }
 async function aplicar(encuadrar) {
-  recalcular(); const u = urlDe(E.planta.foto); $("vacioPlanta").hidden = !!u; $("atrib").textContent = E.planta.foto && E.planta.foto.src && (ed().atribucion) ? ed().atribucion : "";
-  await VP.cargar(u); VP.pintar(); ponerAlzado(); pintarChips(); construir3D(encuadrar); ["planta", "alzado"].forEach(v => pista(v));
+  recalcular(); const u = urlDe(E.planta.foto); $("vacioPlanta").hidden = !!u; $("atrib").textContent = E.planta.foto && E.planta.foto.src && ed().atribucion ? ed().atribucion : "";
+  S.az = Math.min(S.az, Math.max(0, E.alzados.length - 1)); S.pz = Math.min(S.pz, Math.max(0, E.perspectivas.length - 1));
+  await VP.cargar(u); VP.pintar(); ponerVista("alzado"); ponerVista("persp"); pintarChips(); construir3D(encuadrar); ["planta", "alzado", "persp"].forEach(v => pista(v));
 }
-function nuevoEdificio() { const n = $("edif"); const f = document.createElement("form"); f.className = "fila"; f.style.display = "flex"; f.style.gap = "6px";
+function nuevoEdificio() { const n = $("edif"); const f = document.createElement("form"); f.style.display = "flex"; f.style.gap = "6px";
   f.innerHTML = '<input type="text" maxlength="40" placeholder="Nombre" aria-label="Nombre del edificio" style="width:150px;font-family:var(--t)"><button type="submit">Crear</button>';
   n.append(f); const i = f.querySelector("input"); i.focus();
   f.addEventListener("submit", async e => { e.preventDefault(); const nombre = i.value.trim(); if (!nombre) return; const id = nombre.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) + "-" + uid().slice(0, 4);
-    S.lista.push({ id, nombre }); if (db) { try { await db.doc("edificios/" + id).set({ nombre, planta: { foto: null, escala: null, medidas: [], piezas: [] }, alzados: [], fotos: [], actualizado: Date.now() }); } catch (er) {} } abrir(id); }); }
-function verVisor(v) { $("visores").dataset.v = v; document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v))); if (v === "v3d") setTimeout(() => { encuadrar3D(); }, 30); else (v === "planta" ? VP : VA).encuadrar(); }
+    S.lista.push({ id, nombre }); if (db) { try { await db.doc("edificios/" + id).set({ nombre, planta: { foto: null, escala: null, medidas: [], piezas: [], dibujos: [] }, alzados: [], perspectivas: [], fotos: [], actualizado: Date.now() }); } catch (er) {} } abrir(id); }); }
+function verVisor(v) { $("visores").dataset.v = v; document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+  requestAnimationFrame(() => { if (v === "v3D") encuadrar3D(); else ({ vPlanta: VP, vAlzado: VA, vPersp: VPe })[v].encuadrar(); }); }
+
+/* ----------------------------------------------------------- colocar los visores: dos por dos, una grande al lado o arriba, en fila; las separaciones se arrastran */
+const PANELES = ["vPlanta", "vAlzado", "vPersp", "v3D"];
+const TAM = { q: { c: [1, 1], r: [1, 1] }, g: { c: [1.9, 1], r: [1, 1, 1] }, a: { r: [1.7, 1], c: [1, 1, 1] }, f: { c: [1, 1, 1, 1] } };
+const D = Object.assign({ modo: "cuadro", main: "vPlanta" }, clon(TAM));
+try { const g = JSON.parse(localStorage.getItem("mesa_disposicion4") || "{}"); Object.assign(D, g); } catch (e) {}
+if (!["cuadro", "grande", "arriba", "fila"].includes(D.modo)) D.modo = "cuadro"; if (!PANELES.includes(D.main)) D.main = "vPlanta";
+Object.keys(TAM).forEach(k => { const t = TAM[k]; if (!D[k] || typeof D[k] !== "object") D[k] = clon(t);
+  Object.keys(t).forEach(e => { const v = D[k][e]; if (!Array.isArray(v) || v.length !== t[e].length || v.some(x => !(x > 0))) D[k][e] = t[e].slice(); }); });
+const ordenPaneles = () => D.modo === "cuadro" || D.modo === "fila" ? PANELES : [D.main, ...PANELES.filter(p => p !== D.main)];
+function aplicarDisposicion(encuadrar) {
+  const v = $("visores"), fr = x => `minmax(0,${x.toFixed(3)}fr)`, G = "8px"; let cols, rows, areas, o = ["v", "v", "v"];
+  ordenPaneles().forEach((id, i) => $(id).style.setProperty("--area", "p" + (i + 1)));
+  if (D.modo === "cuadro") { cols = `${fr(D.q.c[0])} ${G} ${fr(D.q.c[1])}`; rows = `${fr(D.q.r[0])} ${G} ${fr(D.q.r[1])}`; areas = '"p1 s1 p2" "s2 s1 s3" "p3 s1 p4"'; o = ["v", "h", "h"]; }
+  else if (D.modo === "grande") { cols = `${fr(D.g.c[0])} ${G} ${fr(D.g.c[1])}`; rows = `${fr(D.g.r[0])} ${G} ${fr(D.g.r[1])} ${G} ${fr(D.g.r[2])}`; areas = '"p1 s1 p2" "p1 s1 s2" "p1 s1 p3" "p1 s1 s3" "p1 s1 p4"'; o = ["v", "h", "h"]; }
+  else if (D.modo === "arriba") { cols = `${fr(D.a.c[0])} ${G} ${fr(D.a.c[1])} ${G} ${fr(D.a.c[2])}`; rows = `${fr(D.a.r[0])} ${G} ${fr(D.a.r[1])}`; areas = '"p1 p1 p1 p1 p1" "s1 s1 s1 s1 s1" "p2 s2 p3 s3 p4"'; o = ["h", "v", "v"]; }
+  else { cols = D.f.c.map(fr).join(` ${G} `); rows = "minmax(0,1fr)"; areas = '"p1 s1 p2 s2 p3 s3 p4"'; }
+  v.style.setProperty("--cols", cols); v.style.setProperty("--rows", rows); v.style.setProperty("--areas", areas);
+  ["s1", "s2", "s3"].forEach((s, i) => { $(s).dataset.o = o[i]; $(s).style.setProperty("--area", s); });
+  document.querySelectorAll("#disp button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === D.modo)));
+  document.querySelectorAll(".mx").forEach(b => b.setAttribute("aria-pressed", String((D.modo === "grande" || D.modo === "arriba") && b.dataset.main === D.main)));
+  if (encuadrar) requestAnimationFrame(() => { VP.encuadrar(); VA.encuadrar(); VPe.encuadrar(); encuadrar3D(); });
+}
+function guardarDisposicion() { try { localStorage.setItem("mesa_disposicion4", JSON.stringify(D)); } catch (e) {} }
+function vecinos(id) { const P = n => $(ordenPaneles()[n - 1]); const n = +id.slice(1);
+  if (D.modo === "cuadro") return n === 1 ? { a: P(1), b: P(2), arr: D.q.c, i: 0, j: 1, x: true } : { a: P(1), b: P(3), arr: D.q.r, i: 0, j: 1, x: false };
+  if (D.modo === "grande") return n === 1 ? { a: P(1), b: P(2), arr: D.g.c, i: 0, j: 1, x: true } : { a: P(n), b: P(n + 1), arr: D.g.r, i: n - 2, j: n - 1, x: false };
+  if (D.modo === "arriba") return n === 1 ? { a: P(1), b: P(2), arr: D.a.r, i: 0, j: 1, x: false } : { a: P(n), b: P(n + 1), arr: D.a.c, i: n - 2, j: n - 1, x: true };
+  return { a: P(n), b: P(n + 1), arr: D.f.c, i: n - 1, j: n, x: true }; }
+["s1", "s2", "s3"].forEach(id => { const sp = $(id);
+  sp.addEventListener("pointerdown", e => { e.preventDefault(); sp.setPointerCapture(e.pointerId); sp.classList.add("activo");
+    const k = vecinos(id), ra = k.a.getBoundingClientRect(), rb = k.b.getBoundingClientRect();
+    const ini = k.x ? ra.width : ra.height, total = ini + (k.x ? rb.width : rb.height), suma = k.arr[k.i] + k.arr[k.j], p0 = k.x ? e.clientX : e.clientY;
+    const mover = ev => { const f = Math.min(Math.max((ini + (k.x ? ev.clientX : ev.clientY) - p0) / total, 0.1), 0.9); k.arr[k.i] = suma * f; k.arr[k.j] = suma * (1 - f); aplicarDisposicion(); };
+    const fin = () => { sp.classList.remove("activo"); sp.removeEventListener("pointermove", mover); sp.removeEventListener("pointerup", fin); sp.removeEventListener("pointercancel", fin); guardarDisposicion(); };
+    sp.addEventListener("pointermove", mover); sp.addEventListener("pointerup", fin); sp.addEventListener("pointercancel", fin); });
+  sp.addEventListener("dblclick", () => { const k = vecinos(id), m = (k.arr[k.i] + k.arr[k.j]) / 2; k.arr[k.i] = k.arr[k.j] = m; aplicarDisposicion(); guardarDisposicion(); }); });
+const hacerGrande = id => { D.main = id; if (D.modo !== "grande" && D.modo !== "arriba") D.modo = "grande"; aplicarDisposicion(true); guardarDisposicion(); };
+document.querySelectorAll("#disp button").forEach(b => b.onclick = () => { D.modo = b.dataset.m; aplicarDisposicion(true); guardarDisposicion(); });
+document.querySelectorAll(".mx").forEach(b => b.onclick = () => hacerGrande(b.dataset.main));
+document.querySelectorAll(".vis .barra b").forEach(t => t.addEventListener("dblclick", () => hacerGrande(t.closest(".vis").id)));
 
 /* ----------------------------------------------------------- arranque */
-const VP = new Visor($("lPlanta"), "planta"), VA = new Visor($("lAlzado"), "alzado");
+const VP = new Visor($("lPlanta"), "planta"), VA = new Visor($("lAlzado"), "alzado"), VPe = new Visor($("lPersp"), "persp");
 document.querySelectorAll(".herr[data-visor]").forEach(h => h.querySelectorAll("button[data-t]").forEach(b => b.onclick = () => herramienta(h.dataset.visor, b.dataset.t)));
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => verVisor(b.dataset.v));
-zonaDeSoltar($("lPlanta"), "planta"); zonaDeSoltar($("lAlzado"), "alzado"); zonaDeSoltar($("tira"), "tira");
+zonaDeSoltar($("lPlanta"), "planta"); zonaDeSoltar($("lAlzado"), "alzado"); zonaDeSoltar($("lPersp"), "persp"); zonaDeSoltar($("tira"), "tira");
 $("bDeshacer").onclick = () => { if (!S.hist.length) return; E = JSON.parse(S.hist.pop()); aplicar(false); programarGuardado(); };
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "INPUT") return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); $("bDeshacer").click(); }
-  else if (e.key === "Escape") { VP.tmp = []; VA.tmp = []; cerrarFlota(); pintarTodo(); }
-  else if (e.key === "Enter" && S.tool.planta === "pieza") cerrarPieza();
+  else if (e.key === "Escape") { [VP, VA, VPe].forEach(V => { V.tmp = []; V.trazo = null; }); cerrarFlota(); pintarTodo(); }
+  else if (e.key === "Enter") { const V = VIS()[S.activo]; if (S.tool[S.activo] === "linea") terminarLinea(V); else if (S.activo === "planta" && S.tool.planta === "pieza") cerrarPieza(); }
 });
-iniciar3D();
+pintarColores(); aplicarDisposicion(); iniciar3D(); ponerDestino("alzado");
 (async () => {
   let conf = { edificios: [] }; try { const r = await fetch("edificios.json"); if (r.ok) conf = await r.json(); } catch (e) {}
   S.lista = conf.edificios.map(x => ({ id: x.id, nombre: x.nombre, planta: x.planta, atribucion: x.atribucion })); conf.edificios.forEach(x => S.conf[x.id] = x.fotos || []);
@@ -453,6 +584,6 @@ iniciar3D();
     db.collection("edificios").onSnapshot(s => { let n = false; s.docs.forEach(d => { if (!S.lista.some(x => x.id === d.id)) { const v = d.data() || {}; S.lista.push({ id: d.id, nombre: v.nombre || d.id }); n = true; } }); if (n) pintarEdificios(); }, () => {});
     abrir(S.id); }
 })();
-window.__mesa = { S, get E() { return E; }, VP, VA, T };
+window.__mesa = { S, get E() { return E; }, VP, VA, VPe, T, D };
 }
 </script>

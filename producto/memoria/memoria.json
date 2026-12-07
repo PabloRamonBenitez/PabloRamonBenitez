@@ -150,6 +150,29 @@
    "afecta": [
     "legado/experimentos"
    ]
+  },
+  {
+   "id": "D09",
+   "fecha": "2026-12-07",
+   "decision": "La puerta solo mira el volumen: lo del proceso antiguo (tablero, cadena, bordes a ojo) va en un informe aparte que no bloquea, y comprobaciones.json solo lo escribe la puerta.",
+   "por_que": "Spec E1: 8 de las 11 fallas del Salut venían del tablero antiguo, no del volumen; y dos programas escribían el mismo archivo.",
+   "descartado": "Borrar esas comprobaciones: siguen en el informe del proceso; las que necesitan el legado (peticiones a Pablo, textos para Pablo) solo con «python -m proceso.comprobaciones --con-legado».",
+   "estado": "vigente",
+   "afecta": [
+    "proceso/puerta.py",
+    "proceso/comprobaciones.py"
+   ]
+  },
+  {
+   "id": "D10",
+   "fecha": "2026-12-07",
+   "decision": "Un intento del examen solo cuenta si cambia el volumen construido (huella de la malla), y la regla de los tres intentos es una función, examen.hay_que_parar.",
+   "por_que": "Spec E7: dos de los tres intentos del 07/12 no cambiaron el volumen y contaron igual.",
+   "se_queda": "La línea del lector a ciegas sigue parada: se le dijo a Pablo el 07/12 y no ha cambiado nada que la reabra.",
+   "estado": "vigente",
+   "afecta": [
+    "proceso/examen.py"
+   ]
   }
  ],
  "conocimiento": [
@@ -202,6 +225,16 @@
    "leccion": "Ningún programa general lleva el nombre de un edificio.",
    "prueba": "test_ningun_codigo_generico_nombra_un_edificio",
    "de_donde": "Pablo: «es un método, no un edificio» (12 veces)"
+  },
+  {
+   "leccion": "Cada pieza se compara con al menos un borde medido en cada foto con cámara que la ve; marcar sus trazos como «construido» no la libra.",
+   "prueba": "test_E1_3_pieza_sin_ningun_borde_comparado_falla piezas_comparadas_con_fotos",
+   "de_donde": "Spec E1: en el Salut, los 19 trazos que dan forma a sus piezas estaban marcados «construido» y no se comparaban"
+  },
+  {
+   "leccion": "Las comprobaciones que trae el propio documento se juzgan: fuera de máx(0,30 m; 2 %) fallan, y comparar con la misma fuente de la que sale la medida no comprueba nada.",
+   "prueba": "comprobaciones_del_documento test_E1_4_comparar_con_su_propia_fuente_falla",
+   "de_donde": "Spec E1"
   }
  ],
  "componentes": {

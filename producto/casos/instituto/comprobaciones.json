@@ -102,30 +102,6 @@
    "numero": 0.06
   },
   {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista planta se trazó sin decir con qué fuente y la mejor fuente según la cadena es «google_earth» (captura de Google Earth con medidas)",
-   "gravedad": "aviso",
-   "pieza": "bloque_bajo",
-   "vista": "planta"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista lateral se trazó sin decir con qué fuente y la mejor fuente según la cadena es «aerea_epoca» (abatimiento)",
-   "gravedad": "aviso",
-   "pieza": "platillo",
-   "vista": "lateral"
-  },
-  {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista planta se trazó sin decir con qué fuente y la mejor fuente según la cadena es «google_earth» (captura de Google Earth con medidas)",
-   "gravedad": "aviso",
-   "pieza": "platillo",
-   "vista": "planta"
-  },
-  {
    "comprobacion": "fotos_independientes",
    "correcciones": "C54 X2",
    "que": "las medidas de «frontal» salen de un solo plano acotado (alzado_principal): manda en sus cotas, pero ninguna otra fuente lo comprueba",
@@ -139,13 +115,6 @@
    "gravedad": "falla",
    "pieza": "torre",
    "vista": "frontal"
-  },
-  {
-   "comprobacion": "cerradas",
-   "correcciones": "C54",
-   "que": "solo 2 de 52 variables (4 %) están cerradas con dos fuentes independientes",
-   "gravedad": "aviso",
-   "numero": 0.04
   }
  ],
  "alzados": [
@@ -190,8 +159,53 @@
    "no_llega_m": 0.05
   }
  ],
+ "examinados": {
+  "alzados_devueltos": 4,
+  "apoyo": 3,
+  "cuerpos_sueltos": 3,
+  "escalones_dudosos": 3,
+  "vistas_sin_escala": 4,
+  "cobertura_de_fotos": 3,
+  "piezas_que_se_cruzan": 3,
+  "lo_que_se_ve": 0,
+  "comprobaciones_del_documento": 4,
+  "trazos_en_el_borde": 411
+ },
+ "informe_del_proceso": [
+  {
+   "comprobacion": "cerradas",
+   "correcciones": "C54",
+   "que": "solo 2 de 52 variables (4 %) están cerradas con dos fuentes independientes",
+   "gravedad": "aviso",
+   "numero": 0.04
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista planta se trazó sin decir con qué fuente y la mejor fuente según la cadena es «google_earth» (captura de Google Earth con medidas)",
+   "gravedad": "aviso",
+   "pieza": "bloque_bajo",
+   "vista": "planta"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista lateral se trazó sin decir con qué fuente y la mejor fuente según la cadena es «aerea_epoca» (abatimiento)",
+   "gravedad": "aviso",
+   "pieza": "platillo",
+   "vista": "lateral"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista planta se trazó sin decir con qué fuente y la mejor fuente según la cadena es «google_earth» (captura de Google Earth con medidas)",
+   "gravedad": "aviso",
+   "pieza": "platillo",
+   "vista": "planta"
+  }
+ ],
  "resumen": {
   "fallan": 6,
-  "avisos": 13
+  "avisos": 9
  }
 }

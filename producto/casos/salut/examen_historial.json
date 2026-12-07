@@ -26,7 +26,9 @@
   "distancia_media": 1.55,
   "alto_metodo": 45.94,
   "aprobado": false,
-  "huella": "0a5ae0da7a58",
-  "nota": "tercera vuelta del lector a ciegas: F14 situada por anillos (foto desde otro sitio, 1,9 % más alta que F70); el volumen no cambia. Tercer intento sin mejorar: se para la línea de lectores (regla 5)"
+  "huella": "b27fe56e12cc",
+  "nota": "tercera vuelta del lector a ciegas: F14 situada por anillos (foto desde otro sitio, 1,9 % más alta que F70); el volumen no cambia. Tercer intento sin mejorar: se para la línea de lectores (regla 5)",
+  "huella_archivo": "0a5ae0da7a58",
+  "repasado": "2026-12-07T12:05"
  }
 ]

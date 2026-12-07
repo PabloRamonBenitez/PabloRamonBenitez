@@ -5,7 +5,7 @@ Se relee al empezar y después de cada resumen. Lo que no esté aquí o en `memo
 ## Punto de partida (07/12/2026, antes de tocar nada)
 
 - **Pruebas del producto:** 320 (312 pasan y 8 se saltan) en 1 min 51 s, con las librerías instaladas. En un contenedor nuevo hay que instalar antes numpy, scipy, opencv-python-headless, shapely, trimesh, manifold3d, matplotlib, requests, imagehash, openpyxl, pymupdf, torch, transformers y open3d (este último pide libegl1 y libgl1).
-- **Pruebas de los specs:** 118; fallan 109 (lo que decía el README).
+- **Pruebas de los specs:** 118; fallan 109, en 6 min 35 s (lo que decía el README).
 - **La puerta:** ningún edificio se puede enseñar. Salut 11 fallos, Crematorio 13, Instituto 6 (de sus `comprobaciones.json`).
 - **El examen del Salut:** el número está en `casos/salut/examen_historial.json` (no se copia aquí: esto lo puede leer un lector a ciegas). Tres vueltas sin mejorar: línea parada (regla 5).
 
@@ -14,12 +14,13 @@ Se relee al empezar y después de cada resumen. Lo que no esté aquí o en `memo
 | Spec | Qué le da a Pablo | Estado | Pruebas antes → después |
 |---|---|---|---|
 | M (sin M1) | Una sesión nueva sabe lo que quiere y lo que se decidió, sin que lo repita | En curso: falta M5 (correcciones) | 0/12 → 10/12 (M1 espera a que Pablo una la petición #1) |
-| E1 | La puerta solo dice «se puede enseñar» si de verdad lo ha mirado todo | Siguiente | 4/17 → |
+| E1 | La puerta solo dice «se puede enseñar» si de verdad lo ha mirado todo | **Aceptado** 07/12 | 4/17 → 17/17. Puerta: Salut 11 → 30 motivos, Crematorio 13 → 15, Instituto 6 → 6 (sale más rojo; el volumen no cambia). Examen: igual (mismo volumen) |
 | A4 | Una sola cámara y el legado aparte | Pendiente | 3/6 → |
 | E2 | La cámara por anillos, bien hecha | En curso (ayudante en copia aparte) | 1/10 → |
 | A3 | El algoritmo entrenado dentro del camino | En curso (ayudante en copia aparte) | 0/11 → |
 | E3, E4, E5 | El método mide bien | Pendiente | |
-| E6, E7 | Formatos y examen limpios | Pendiente | |
+| E7 | Un intento solo cuenta si cambia el volumen; la regla de los tres, una función | En parte (E7.2 y E7.4 hechas; E7.1 va con E8; E7.3 con A4) | 1/10 → 6/10 |
+| E6 | Procedencia y supuestos con datos | Pendiente | 0/14 → |
 | E8 | El programa solo, desde las marcas del lector | Pendiente | |
 | A1 | Un solo camino | Pendiente (ya declara sus etapas: `proceso/camino.py`) | |
 | A2 | El agente dentro del camino | Pendiente | |
@@ -28,3 +29,5 @@ Se relee al empezar y después de cada resumen. Lo que no esté aquí o en `memo
 ## Diario
 
 - 07/12 · M: memoria.json en seis partes, MEMORIA.md que sale de ella (`python -m proceso.memoria`), arranque del repositorio (`.claude/settings.json`), CLAUDE.md regla 6 (leer la memoria tras un resumen), docs/ con solo los vivos (lo demás en docs/historico/), experimentos/ a legado/, y ningún archivo vivo cita carpetas que se borran (el agente guarda su caché junto a su salida).
+- 07/12 · E1 aceptado: examinados por comprobación, romperse y mirar nada son fallas, `piezas_comparadas_con_fotos` y `comprobaciones_del_documento` nuevas, «parte» o «tablero» igual, puerta.json con la huella y el visor se niega sin la puerta en verde, lo del tablero aparte (D09). Pruebas del producto: 313 + 8 saltadas.
+- 07/12 · E7.2 y E7.4: huella del volumen y `examen.hay_que_parar` (D10).

@@ -142,58 +142,49 @@
    "numero": 0.93
   },
   {
-   "comprobacion": "fuente_elegida",
-   "correcciones": "C39",
-   "que": "la vista lateral se trazó con «7fd6101bd77b2e» y la mejor fuente según la cadena es «fe89db13e8f15e» (alzado casi de frente)",
-   "gravedad": "aviso",
-   "pieza": "sala_sur",
-   "vista": "lateral"
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "no ha mirado nada: hay 1 foto(s) con cámara (frontal) y ningún trazo marcado en ellas que comparar con el volumen",
+   "gravedad": "falla"
   },
   {
-   "comprobacion": "bordes_a_ojo",
-   "correcciones": "C19",
-   "que": "la comparación con esta foto se hace con una cámara puesta a ojo, sin situar: vale para recto contra curvo, no para medir",
-   "gravedad": "aviso",
-   "vista": "dron_v02_1"
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "cuerpo",
+   "vista": "frontal"
   },
   {
-   "comprobacion": "valores_sin_fuente",
-   "correcciones": "C62",
-   "que": "4 número(s) sin fuente ni método: xc, yc, z, zt",
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "arco",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "vela",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
    "gravedad": "falla",
    "pieza": "plataforma",
-   "numero": 4
+   "vista": "frontal"
   },
   {
-   "comprobacion": "valores_sin_fuente",
-   "correcciones": "C62",
-   "que": "2 número(s) sin fuente ni método: z, zt",
+   "comprobacion": "comprobaciones_del_documento",
+   "correcciones": "C54 X2",
+   "que": "«Del frente a la punta de atrás» se sale del margen: aquí 20.18 m y Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente) dice 21.22 m (-1.04 m; se admiten 0.42)",
    "gravedad": "falla",
-   "pieza": "plaza",
-   "numero": 2
-  },
-  {
-   "comprobacion": "valores_sin_fuente",
-   "correcciones": "C62",
-   "que": "7 número(s) sin fuente ni método: H, largo, semiancho, xc, yc, z, zt",
-   "gravedad": "falla",
-   "pieza": "sala_norte",
-   "numero": 7
-  },
-  {
-   "comprobacion": "valores_sin_fuente",
-   "correcciones": "C62",
-   "que": "5 número(s) sin fuente ni método: largo, xc, yc, z, zt",
-   "gravedad": "falla",
-   "pieza": "sala_sur",
-   "numero": 5
-  },
-  {
-   "comprobacion": "cerradas",
-   "correcciones": "C54",
-   "que": "solo 7 de 44 variables (16 %) están cerradas con dos fuentes independientes",
-   "gravedad": "aviso",
-   "numero": 0.16
+   "numero": 1.04
   }
  ],
  "alzados": [
@@ -258,8 +249,77 @@
    "no_llega_m": 0.0
   }
  ],
+ "examinados": {
+  "alzados_devueltos": 6,
+  "apoyo": 11,
+  "cuerpos_sueltos": 11,
+  "escalones_dudosos": 11,
+  "vistas_sin_escala": 6,
+  "cobertura_de_fotos": 3,
+  "piezas_que_se_cruzan": 11,
+  "lo_que_se_ve": 0,
+  "piezas_comparadas_con_fotos": 4,
+  "comprobaciones_del_documento": 2,
+  "trazos_en_el_borde": 33
+ },
+ "informe_del_proceso": [
+  {
+   "comprobacion": "bordes_a_ojo",
+   "correcciones": "C19",
+   "que": "la comparación con esta foto se hace con una cámara puesta a ojo, sin situar: vale para recto contra curvo, no para medir",
+   "gravedad": "aviso",
+   "vista": "dron_v02_1"
+  },
+  {
+   "comprobacion": "valores_sin_fuente",
+   "correcciones": "C62",
+   "que": "4 número(s) sin fuente ni método: xc, yc, z, zt",
+   "gravedad": "falla",
+   "pieza": "plataforma",
+   "numero": 4
+  },
+  {
+   "comprobacion": "valores_sin_fuente",
+   "correcciones": "C62",
+   "que": "2 número(s) sin fuente ni método: z, zt",
+   "gravedad": "falla",
+   "pieza": "plaza",
+   "numero": 2
+  },
+  {
+   "comprobacion": "valores_sin_fuente",
+   "correcciones": "C62",
+   "que": "7 número(s) sin fuente ni método: H, largo, semiancho, xc, yc, z, zt",
+   "gravedad": "falla",
+   "pieza": "sala_norte",
+   "numero": 7
+  },
+  {
+   "comprobacion": "valores_sin_fuente",
+   "correcciones": "C62",
+   "que": "5 número(s) sin fuente ni método: largo, xc, yc, z, zt",
+   "gravedad": "falla",
+   "pieza": "sala_sur",
+   "numero": 5
+  },
+  {
+   "comprobacion": "cerradas",
+   "correcciones": "C54",
+   "que": "solo 7 de 44 variables (16 %) están cerradas con dos fuentes independientes",
+   "gravedad": "aviso",
+   "numero": 0.16
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista lateral se trazó con «7fd6101bd77b2e» y la mejor fuente según la cadena es «fe89db13e8f15e» (alzado casi de frente)",
+   "gravedad": "aviso",
+   "pieza": "sala_sur",
+   "vista": "lateral"
+  }
+ ],
  "resumen": {
-  "fallan": 13,
-  "avisos": 11
+  "fallan": 15,
+  "avisos": 8
  }
 }

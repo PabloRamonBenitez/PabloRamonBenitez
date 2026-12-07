@@ -1,0 +1,25 @@
+{
+ "huella": "f58ce36b129b",
+ "se_puede_ensenar": false,
+ "por_que": [
+  "partes_sin_volumen: las fotos enseñan 2 parte(s) que no están en el volumen: banda_entre_plantas, entrada",
+  "cuerpos_sueltos: un trozo de 69737.3 m³ flota: no toca el suelo (está a 0.17 m) ni ninguna otra pieza (centro en planta [82.9, 9.5])",
+  "cobertura_de_fotos · bloque_bajo: comparada con 1 de las 14 fotos que la ven (7 %); tiene que ser con todas",
+  "cobertura_de_fotos · platillo: comparada con 1 de las 13 fotos que la ven (8 %); tiene que ser con todas",
+  "cobertura_de_fotos · torre: comparada con 1 de las 13 fotos que la ven (8 %); tiene que ser con todas",
+  "trazos_en_el_borde · torre · frontal: el trazo «torre» llega al borde de arriba de la imagen (2000×902 px): la pieza puede seguir fuera y ese final no está medido"
+ ],
+ "examinados": {
+  "alzados_devueltos": 4,
+  "apoyo": 3,
+  "cuerpos_sueltos": 3,
+  "escalones_dudosos": 3,
+  "vistas_sin_escala": 4,
+  "cobertura_de_fotos": 3,
+  "piezas_que_se_cruzan": 3,
+  "lo_que_se_ve": 0,
+  "comprobaciones_del_documento": 4,
+  "trazos_en_el_borde": 411
+ },
+ "informe_del_proceso": 4
+}

@@ -14,6 +14,7 @@ Uso (desde producto/):
     --tres-vistas  el volumen sacado de planta, alzado frontal y alzado lateral (proceso/tres_vistas.py), pieza a pieza, en metros
     --tablero  el volumen que sale del tablero de ese edificio, pieza a pieza (proceso/modelo3d.py), en metros
     --stl      uno o varios STL ya hechos (las partes, en su sitio de montaje)
+--tres-vistas solo empaqueta un volumen con la puerta en verde para él (puerta.json con su huella; python -m proceso.puerta).
 Copia también visor_stl.html a SALIDA. Para verlo: python3 -m http.server --directory SALIDA y abrir visor_stl.html dentro de una página."""
 import base64, json, os, shutil, sys
 
@@ -50,8 +51,12 @@ def modelo_de_tablero(carpeta):
 
 
 def modelo_de_tres_vistas(carpeta):
-    """El volumen sacado de las tres vistas de un edificio (casos/<edificio>/tres_vistas.json): una parte por pieza, en metros."""
+    """El volumen sacado de las tres vistas de un edificio (casos/<edificio>/tres_vistas.json): una parte por pieza, en metros.
+    Solo con la puerta en verde para ese mismo volumen (E1): si no se ha pasado, está en rojo o se pasó con otro tres_vistas.json, se niega."""
     from proceso import tres_vistas as tv
+    from proceso.puerta import en_verde
+    ok, por_que = en_verde(carpeta)
+    if not ok: raise PermissionError(f"{carpeta}: no se publica sin la puerta en verde para este volumen; {por_que}")
     doc = json.load(open(os.path.join(carpeta, "tres_vistas.json"), encoding="utf-8")); S = tv.construir(doc); M = tv.medidas(doc, S); t = M["total"]
     ed = json.load(open(os.path.join(carpeta, "edificio.json"), encoding="utf-8")) if os.path.exists(os.path.join(carpeta, "edificio.json")) else {}
     partes = [dict(nombre=p.get("nombre", p["id"]), stl=_b64(tv.malla(S["piezas"][p["id"]]).export(file_type="stl"))) for p in doc["piezas"] if p["id"] in S["piezas"]]       # los huecos ya están quitados

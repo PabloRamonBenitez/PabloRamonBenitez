@@ -78,6 +78,70 @@
    "pieza": "bloque"
   },
   {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 11 fotos que la ven (27 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "banda",
+   "numero": 0.27
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 15 fotos que la ven (20 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "barril",
+   "numero": 0.2
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 14 fotos que la ven (21 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "base",
+   "numero": 0.21
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 10 fotos que la ven (30 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "columna",
+   "numero": 0.3
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 14 fotos que la ven (21 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "cuello",
+   "numero": 0.21
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 9 fotos que la ven (33 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "remate",
+   "numero": 0.33
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 11 fotos que la ven (27 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "tambor",
+   "numero": 0.27
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 12 fotos que la ven (25 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "visera",
+   "numero": 0.25
+  },
+  {
    "comprobacion": "piezas_que_se_cruzan",
    "correcciones": "C09",
    "que": "«fuste» y «ala_der» se meten una en otra 126 m³ (21 % de la menor): su línea de encuentro tiene que salir de una foto",
@@ -112,11 +176,150 @@
    "numero": 7.3
   },
   {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "vidrio",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "vidrio",
+   "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "ala_izq",
+   "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "caja_izq",
+   "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "ala_der",
+   "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "bloque",
+   "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "fuste",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "ojos",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "vidrio",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "ala_izq",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "caja_izq",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "ala_der",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella",
+   "gravedad": "falla",
+   "pieza": "bloque",
+   "vista": "foto_f14"
+  },
+  {
    "comprobacion": "supuestos_que_pesan",
    "correcciones": "C02 C62 X4",
    "que": "el 15 % del volumen cuelga de algo supuesto: «tambor_bajo» (tinf_planta; 1214 m³); «ala_izq» (fondo_supuesto; 951 m³); «caja_izq» (fondo_supuesto; 934 m³); «ala_der» (fondo_supuesto; 883 m³); «vidrio» (vidrio_planta; 371 m³)",
    "gravedad": "falla",
    "numero": 0.153
+  },
+  {
+   "comprobacion": "comprobaciones_del_documento",
+   "correcciones": "C54 X2",
+   "que": "«Visera, diámetro: Google Earth (volumen) / satélite» se sale del margen: aquí 24.35 m y satélite dice 25.06 m (-0.71 m; se admiten 0.50)",
+   "gravedad": "falla",
+   "numero": 0.71
+  },
+  {
+   "comprobacion": "comprobaciones_del_documento",
+   "correcciones": "C54 X2",
+   "que": "«Tambor alto, diámetro: F70 / satélite» se sale del margen: aquí 10.14 m y satélite dice 9.62 m (+0.52 m; se admiten 0.30)",
+   "gravedad": "falla",
+   "numero": 0.52
+  },
+  {
+   "comprobacion": "comprobaciones_del_documento",
+   "correcciones": "C54 X2",
+   "que": "«Fuste, diámetro: F70 y F01/F23 / F02» se sale del margen: aquí 8.45 m y F02 dice 8.84 m (-0.39 m; se admiten 0.30)",
+   "gravedad": "falla",
+   "numero": 0.39
+  },
+  {
+   "comprobacion": "comprobaciones_del_documento",
+   "correcciones": "C54 X2",
+   "que": "«Ala izquierda, alto: F70 / F02» se sale del margen: aquí 7.78 m y F02 dice 8.09 m (-0.31 m; se admiten 0.30)",
+   "gravedad": "falla",
+   "numero": 0.31
+  },
+  {
+   "comprobacion": "comprobaciones_del_documento",
+   "correcciones": "C54 X2",
+   "que": "«Bloque largo, alto: F70 / F02» se sale del margen: aquí 9.78 m y F02 dice 9.37 m (+0.41 m; se admiten 0.30)",
+   "gravedad": "falla",
+   "numero": 0.41
   },
   {
    "comprobacion": "fotos_independientes",
@@ -140,7 +343,23 @@
    "gravedad": "aviso",
    "pieza": "bloque",
    "vista": "frontal"
-  },
+  }
+ ],
+ "alzados": [],
+ "examinados": {
+  "alzados_devueltos": 0,
+  "apoyo": 11,
+  "cuerpos_sueltos": 11,
+  "escalones_dudosos": 11,
+  "vistas_sin_escala": 6,
+  "cobertura_de_fotos": 8,
+  "piezas_que_se_cruzan": 11,
+  "lo_que_se_ve": 41,
+  "piezas_comparadas_con_fotos": 33,
+  "comprobaciones_del_documento": 11,
+  "trazos_en_el_borde": 63
+ },
+ "informe_del_proceso": [
   {
    "comprobacion": "valores_sin_fuente",
    "correcciones": "C62",
@@ -211,11 +430,138 @@
    "que": "solo 10 de 79 variables (13 %) están cerradas con dos fuentes independientes",
    "gravedad": "aviso",
    "numero": 0.13
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
+   "gravedad": "aviso",
+   "pieza": "columna",
+   "vista": "planta"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
+   "gravedad": "aviso",
+   "pieza": "columna",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
+   "gravedad": "aviso",
+   "pieza": "cuello",
+   "vista": "planta"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
+   "gravedad": "aviso",
+   "pieza": "cuello",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
+   "gravedad": "aviso",
+   "pieza": "barril",
+   "vista": "planta"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
+   "gravedad": "aviso",
+   "pieza": "barril",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
+   "gravedad": "aviso",
+   "pieza": "tambor",
+   "vista": "planta"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
+   "gravedad": "aviso",
+   "pieza": "tambor",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
+   "gravedad": "aviso",
+   "pieza": "banda",
+   "vista": "planta"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
+   "gravedad": "aviso",
+   "pieza": "banda",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
+   "gravedad": "aviso",
+   "pieza": "visera",
+   "vista": "planta"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
+   "gravedad": "aviso",
+   "pieza": "visera",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
+   "gravedad": "aviso",
+   "pieza": "remate",
+   "vista": "planta"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
+   "gravedad": "aviso",
+   "pieza": "remate",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista frontal se trazó con «F70, F70 (postal en color, de frente y de lejos), google_earth» y la mejor fuente según la cadena es «F09» (alzado casi de frente)",
+   "gravedad": "aviso",
+   "pieza": "base",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista planta se trazó con «../../sat/salut_z19, satélite salut_z19 (0,19016 m/px)» y la mejor fuente según la cadena es «satélite» (vista cenital)",
+   "gravedad": "aviso",
+   "pieza": "base",
+   "vista": "planta"
   }
  ],
- "alzados": [],
  "resumen": {
-  "fallan": 11,
-  "avisos": 17
+  "fallan": 29,
+  "avisos": 16
  }
 }

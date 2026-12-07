@@ -38,7 +38,8 @@ El proceso
   rotulos              C61          rótulos de la lámina que se pisan o se salen de la hoja
 X1…X4 no salen de lo que dijo Pablo sino del examen (proceso/examen.py): fallos que el examen encontró y ninguna comprobación veía.
 Cada una devuelve hallazgos {comprobacion, correcciones, pieza, vista, que, numero, gravedad: "falla" | "aviso"}.
-Uso (desde producto/): python -m proceso.comprobaciones [casos/<edificio> …]   (sin carpetas: todos los casos con tres_vistas.json)"""
+Uso (desde producto/): python -m proceso.comprobaciones [casos/<edificio> …] [--con-legado]   (sin carpetas: todos los casos con tres_vistas.json).
+Solo enseña: comprobaciones.json lo escribe la puerta (proceso/puerta.py), que es su único dueño."""
 import json, os, sys
 import numpy as np
 
@@ -56,11 +57,22 @@ CORRECCIONES = dict(alzados_devueltos="C28 C13 C50", barrido_entre_formas="C18 C
                     cerradas="C54", peticiones_a_pablo="C03", huecos_iguales="C22", detalle_antes_que_cuerpo="C56", piezas_que_se_cruzan="C09",
                     textos_para_pablo="C14 C21", fuente_elegida="C39", rotulos="C61", archivo_3d="C63",
                     lo_que_se_ve="C28 C13 X1", fotos_independientes="C54 X2", trazos_en_el_borde="C02 X3", supuestos_que_pesan="C02 C62 X4",
-                    anillos_de_fotos="C54 X2")
+                    anillos_de_fotos="C54 X2", piezas_comparadas_con_fotos="C01 C28", comprobaciones_del_documento="C54 X2")
 # X1…X4: errores que no encontró Pablo sino el examen (proceso/examen.py) y que ninguna comprobación veía (docs/CORRECCIONES_PABLO.md)
 
 
 def _hallazgo(comprobacion, que, gravedad="falla", **k): return dict(comprobacion=comprobacion, correcciones=CORRECCIONES.get(comprobacion, ""), que=que, gravedad=gravedad, **k)
+
+
+def parte_de(p):
+    """De qué parte del edificio es una pieza: una sola manera para todas las comprobaciones («parte» o, en los documentos antiguos, «tablero»)."""
+    return p.get("parte") or p.get("tablero")
+
+
+_MIRADO = {}                                 # cuántas cosas ha mirado cada comprobación en la última pasada (todas() lo devuelve)
+
+
+def _mira(nombre, n): _MIRADO[nombre] = _MIRADO.get(nombre, 0) + int(n)
 
 
 # ---------- el volumen devuelve sus propios alzados ----------
@@ -173,20 +185,87 @@ def _construyen(p):
     return [x for x in out if x]
 
 
-def lo_que_se_ve(doc, S):
+def _vistas_con_camara(doc):
+    from .tres_vistas import camara_de_vista
+    return [n for n, v in (doc.get("vistas") or {}).items() if v.get("tamano") and camara_de_vista(doc, n) is not None]
+
+
+def _lo_que_ve(doc, S, nombre, cache):
+    """Lo que ve la cámara de una vista, calculado una sola vez por pasada."""
+    from .tres_vistas import lo_que_ve_la_camara
+    if cache is None: return lo_que_ve_la_camara(doc, S, nombre)
+    if nombre not in cache: cache[nombre] = lo_que_ve_la_camara(doc, S, nombre)
+    return cache[nombre]
+
+
+def lo_que_se_ve(doc, S, cache=None):
     """Cada trazo marcado en una foto con cámara ("distancia", "ojo") frente a los bordes que esa cámara ve del volumen, con lo tapado
     tapado (proceso/tres_vistas.py, trazos_contra_lo_que_se_ve). Desde abajo un peto tapa el pie de lo que hay detrás y una visera el
-    arranque de lo de encima: si una pieza se ajusta a lo que se ve sin taparla, sale más baja de lo que es (X1)."""
-    from .tres_vistas import camara_de_vista, trazos_contra_lo_que_se_ve, tolerancia_px
-    out = []
-    for nombre, v in (doc.get("vistas") or {}).items():
-        if camara_de_vista(doc, nombre) is None or not v.get("tamano"): continue
-        tol = tolerancia_px(v["tamano"])
-        for x in trazos_contra_lo_que_se_ve(doc, S, nombre):
+    arranque de lo de encima: si una pieza se ajusta a lo que se ve sin taparla, sale más baja de lo que es (X1).
+    Si hay fotos con cámara y no hay ningún trazo que mirar en ellas, falla: «no ha mirado nada» (E1)."""
+    from .tres_vistas import trazos_contra_lo_que_se_ve, tolerancia_px
+    out = []; vistas = _vistas_con_camara(doc); mirados = 0
+    for nombre in vistas:
+        v = doc["vistas"][nombre]; tol = tolerancia_px(v["tamano"])
+        X = trazos_contra_lo_que_se_ve(doc, S, nombre, _lo_que_ve(doc, S, nombre, cache)); mirados += len(X)
+        for x in X:
             if x["media_px"] > tol:
                 out.append(_hallazgo("lo_que_se_ve", f"el trazo «{x['trazo']}» queda a {x['media_px']:.1f} px de media (hasta {x['max_px']:.0f}) del borde del volumen que se ve desde "
                                      f"esa cámara (se admiten {tol:.1f})" + (f"; el borde más cercano es de «{x['borde_de']}»" if x.get("borde_de") and x["borde_de"] != x.get("pieza") else ""),
                                      pieza=x.get("pieza"), vista=nombre, numero=x["media_px"]))
+    _mira("lo_que_se_ve", mirados)
+    if vistas and not mirados:
+        out.append(_hallazgo("lo_que_se_ve", f"no ha mirado nada: hay {len(vistas)} foto(s) con cámara ({', '.join(vistas)}) y ningún trazo marcado en ellas que comparar con el volumen"))
+    return out
+
+
+def piezas_comparadas_con_fotos(doc, S, cache=None):
+    """Cada pieza que se construye se compara, en cada foto con cámara que la ve, con al menos un borde medido en esa foto (un trazo no
+    «construido» que es de la pieza o la construye). Ser «construido» no la libra: si no tiene ninguno, falla con su nombre (E1.3)."""
+    T = doc.get("trazos") or {}; lineas = set(doc.get("lineas", [])); out = []
+    for nombre in _vistas_con_camara(doc):
+        R = _lo_que_ve(doc, S, nombre, cache)
+        if R is None: continue
+        vistos = {R["ids"][int(i)] for i in np.unique(R["pieza"]) if i >= 0}
+        for p in doc.get("piezas", []):
+            if p.get("copia_de") or p.get("hueco") or p["id"] not in vistos: continue
+            _mira("piezas_comparadas_con_fotos", 1)
+            suyos = set(_construyen(p)) | set(p.get("contornos", []))
+            medidos = [n for n, t in T.items() if t.get("vista") == nombre and not t.get("construido") and n not in lineas
+                       and (t.get("pieza") == p["id"] or n in suyos)]
+            if not medidos:
+                out.append(_hallazgo("piezas_comparadas_con_fotos", f"ningún borde de foto comparado: la foto «{nombre}» ve la pieza y no hay ningún borde suyo medido en ella",
+                                     pieza=p["id"], vista=nombre))
+    return out
+
+
+def comprobaciones_del_documento(doc, S):
+    """Las comprobaciones que trae el propio documento («comprobaciones»: lo que mide aquí el volumen frente a otra fuente) se juzgan:
+    fuera de máx(0,30 m; 2 %) fallan, y comparar una medida con la misma fuente de la que sale no comprueba nada (E1.4)."""
+    from .tres_vistas import medidas, EJES, _tipo
+    C = doc.get("comprobaciones") or []
+    if not C: return []
+    M = medidas(doc, S)["comprobaciones"]; T = doc.get("trazos") or {}; V = doc.get("vistas") or {}; P = {p["id"]: p for p in doc.get("piezas", [])}
+    letra = "XYZ"; out = []
+    for c, m in zip(C, M):
+        _mira("comprobaciones_del_documento", 1)
+        k = letra.index(c["eje"]); propias = set()
+        for pid in (c.get("piezas") or list(P)):
+            for t in _construyen(P.get(pid, {})):
+                if t not in T: continue
+                vn = T[t]["vista"]; tipo = _tipo(doc, vn)
+                if tipo in EJES and k in EJES[tipo]:
+                    propias |= {f"vista:{vn}"} | ({str(V[vn]["fuente"])} if V[vn].get("fuente") else set())
+        if c.get("de") in propias:
+            out.append(_hallazgo("comprobaciones_del_documento", f"«{c['nombre']}» compara con su propia fuente ({c['de']}): la medida sale de ahí, así que no la comprueba"))
+            continue
+        if m["aqui"] is None or c.get("otra") is None:
+            out.append(_hallazgo("comprobaciones_del_documento", f"«{c['nombre']}» no se puede medir en el volumen" if m["aqui"] is None else f"«{c['nombre']}» no dice cuánto mide según la otra fuente"))
+            continue
+        tope = max(0.30, 0.02 * abs(float(c["otra"]))); dif = m["aqui"] - float(c["otra"])
+        if abs(dif) > tope:
+            out.append(_hallazgo("comprobaciones_del_documento", f"«{c['nombre']}» se sale del margen: aquí {m['aqui']:.2f} m y {c['de']} dice {float(c['otra']):.2f} m "
+                                 f"({dif:+.2f} m; se admiten {tope:.2f})", numero=round(abs(dif), 2)))
     return out
 
 
@@ -314,7 +393,7 @@ def partes_sin_volumen(carpeta, doc):
     """Las partes que las fotos enseñan (fuentes.json, «partes») y que no tienen ninguna pieza en el volumen."""
     F = _lee(carpeta, "fuentes.json") or {}; partes = list(F.get("partes", []))
     if not partes or not doc: return []
-    hechas = {p.get("tablero") or p.get("tablero_hueco") for p in doc.get("piezas", [])} | {p.get("parte") for p in doc.get("piezas", [])} | {x for p in doc.get("piezas", []) for x in p.get("partes", [])}
+    hechas = {parte_de(p) or p.get("tablero_hueco") for p in doc.get("piezas", [])} | {p.get("tablero") for p in doc.get("piezas", [])} | {x for p in doc.get("piezas", []) for x in p.get("partes", [])}
     faltan = [x for x in partes if x not in hechas]
     return [_hallazgo("partes_sin_volumen", f"las fotos enseñan {len(faltan)} parte(s) que no están en el volumen: {', '.join(faltan)}", numero=len(faltan))] if faltan else []
 
@@ -418,7 +497,8 @@ def cobertura_de_fotos(carpeta, doc):
             if v.get(k): usadas.add(os.path.splitext(str(v[k]))[0])
     usadas |= {os.path.splitext(str(c.get("archivo", f)))[0] for f, c in B.items()} | set(B)
     out = []
-    for pieza in sorted({p.get("tablero") for p in doc.get("piezas", []) if p.get("tablero")}):
+    for pieza in sorted({parte_de(p) for p in doc.get("piezas", []) if parte_de(p)}):
+        _mira("cobertura_de_fotos", 1)
         ven = [im["id"] for im in F["imagenes"] if im.get("es_el_edificio") == "si" and pieza in im.get("partes", [])]
         if not ven: continue
         hechas = [x for x in ven if x in usadas]
@@ -459,7 +539,7 @@ def peticiones_a_pablo(carpeta, doc):
     if doc:
         plantas_google = {n for n, v in doc.get("vistas", {}).items() if v.get("tipo", n) == "planta" and str((v.get("escala") or {}).get("mecanismo")) == "google_earth"}
         for p in doc.get("piezas", []):
-            if any((doc["trazos"].get(t) or {}).get("vista") in plantas_google for t in _trazos_de_pieza(p) + list(p.get("contornos", []))): con_google.add(p.get("tablero"))
+            if any((doc["trazos"].get(t) or {}).get("vista") in plantas_google for t in _trazos_de_pieza(p) + list(p.get("contornos", []))): con_google.add(parte_de(p))
     try: Q = que_toca(carpeta)
     except Exception: return []
     return [_hallazgo("peticiones_a_pablo", f"se le pide una medida de Google Earth de «{q['pieza']}», que ya tiene medidas de Google suyas: hay que leerlas, no pedirlas", pieza=q["pieza"])
@@ -534,7 +614,7 @@ def fuente_elegida(carpeta, doc):
             tr = doc["trazos"].get(t)
             if not tr: continue
             v = doc["vistas"][tr["vista"]]; tipo = v.get("tipo", tr["vista"])
-            usadas.setdefault((p.get("tablero"), tipo), set()).update({os.path.splitext(str(v.get(k, "")))[0] for k in ("fuente", "archivo")} | ({"google_earth"} if str((v.get("escala") or {}).get("mecanismo")) == "google_earth" else set()))
+            usadas.setdefault((parte_de(p), tipo), set()).update({os.path.splitext(str(v.get(k, "")))[0] for k in ("fuente", "archivo")} | ({"google_earth"} if str((v.get("escala") or {}).get("mecanismo")) == "google_earth" else set()))
     out = []
     for (pieza, tipo), u in usadas.items():
         e = elegida.get((pieza, tipo))
@@ -556,48 +636,78 @@ def rotulos(doc, S):
     return out
 
 
-def todas(carpeta):
-    """Todas las comprobaciones de un caso. Devuelve {"hallazgos": [...], "alzados": [lo medido por pieza y vista], "resumen"}.
-    Una comprobación que se rompe no tapa a las demás: sale como aviso con el error."""
-    doc = _lee(carpeta, "tres_vistas.json"); H, A = [], []
-    def corre(nombre, f, *a):
-        try: return f(*a)
-        except Exception as e: return [_hallazgo(nombre, f"la comprobación no ha podido correr: {e}", gravedad="aviso")]
+# Las comprobaciones del proceso antiguo (el tablero, la cadena, los bordes a ojo): no miran el volumen, así que no bloquean la puerta;
+# van en un informe aparte (E1.7). Las que necesitan módulos del legado (el buscaminas, lo que le queda) solo corren si se piden.
+DEL_PROCESO = ("bordes_a_ojo", "escala_con_objetos", "valores_sin_fuente", "margen_por_defecto", "cerradas", "fuente_elegida")
+DEL_PROCESO_CON_LEGADO = ("peticiones_a_pablo", "textos_para_pablo")
+
+
+def _corre(H, nombre, f, *a):
+    """Corre una comprobación. Si se rompe, es una falla: «no se ha podido comprobar», con el error (E1.2)."""
+    try: H += f(*a)
+    except Exception as e: H.append(_hallazgo(nombre, f"no se ha podido comprobar: {type(e).__name__}: {e}"))
+
+
+def del_proceso(carpeta, doc=None, con_legado=False):
+    """El informe del proceso: lo que dicen el tablero antiguo, la cadena y los bordes a ojo. No bloquea la puerta."""
+    doc = doc if doc is not None else _lee(carpeta, "tres_vistas.json"); H = []
+    _corre(H, "bordes_a_ojo", bordes_a_ojo, carpeta); _corre(H, "escala_con_objetos", escala_con_objetos, carpeta)
+    _corre(H, "valores_sin_fuente", valores_sin_fuente, carpeta); _corre(H, "margen_por_defecto", margen_por_defecto, carpeta)
+    _corre(H, "cerradas", cerradas, carpeta)
+    if doc: _corre(H, "fuente_elegida", fuente_elegida, carpeta, doc)
+    if con_legado:
+        _corre(H, "peticiones_a_pablo", peticiones_a_pablo, carpeta, doc); _corre(H, "textos_para_pablo", textos_para_pablo, carpeta)
+    return H
+
+
+def todas(carpeta, con_legado=False):
+    """Todas las comprobaciones del volumen de un caso. Devuelve {"hallazgos": [...], "alzados": [lo medido por pieza y vista],
+    "examinados": {comprobación: cuántas cosas ha mirado}, "informe_del_proceso": [lo del proceso antiguo, que no bloquea], "resumen"}.
+    Una comprobación que se rompe no tapa a las demás, y es una falla."""
+    doc = _lee(carpeta, "tres_vistas.json"); H, A = [], []; _MIRADO.clear(); cache = {}
     if doc:
-        try: h, A = alzados_devueltos(doc)
-        except Exception as e: h = [_hallazgo("alzados_devueltos", f"la comprobación no ha podido correr: {e}", gravedad="aviso")]
+        try:
+            h, A = alzados_devueltos(doc); _mira("alzados_devueltos", len(A))
+        except Exception as e: h = [_hallazgo("alzados_devueltos", f"no se ha podido comprobar: {type(e).__name__}: {e}")]
         H += h
         S = None
         try:
             from .tres_vistas import construir
             S = construir(doc)
         except Exception as e: H.append(_hallazgo("cuerpos_sueltos", f"el volumen no se puede construir: {e}"))
-        H += corre("barrido_entre_formas", barrido_entre_formas, doc) + corre("formas_inventadas", formas_inventadas, doc) + corre("partes_sin_volumen", partes_sin_volumen, carpeta, doc)
-        if S is not None: H += corre("apoyo", apoyo, S, doc) + corre("cuerpos_sueltos", cuerpos_sueltos, S) + corre("escalones_dudosos", escalones_dudosos, S)
-        H += corre("angulos_por_defecto", angulos_por_defecto, carpeta, doc) + corre("vistas_sin_escala", vistas_sin_escala, doc)
-        H += corre("bordes_de_fotos", bordes_de_fotos, carpeta, doc) + corre("cobertura_de_fotos", cobertura_de_fotos, carpeta, doc)
-        H += corre("huecos_iguales", huecos_iguales, doc) + corre("detalle_antes_que_cuerpo", detalle_antes_que_cuerpo, doc, h)
-        if S is not None: H += corre("piezas_que_se_cruzan", piezas_que_se_cruzan, S, doc) + corre("rotulos", rotulos, doc, S)
-        H += corre("fuente_elegida", fuente_elegida, carpeta, doc)
-        if S is not None: H += corre("lo_que_se_ve", lo_que_se_ve, doc, S) + corre("supuestos_que_pesan", supuestos_que_pesan, doc, S)
-        H += corre("fotos_independientes", fotos_independientes, doc, carpeta) + corre("trazos_en_el_borde", trazos_en_el_borde, doc)
-        if S is not None: H += corre("anillos_de_fotos", anillos_de_fotos, doc, S)
-    H += corre("bordes_a_ojo", bordes_a_ojo, carpeta) + corre("escala_con_objetos", escala_con_objetos, carpeta) + corre("valores_sin_fuente", valores_sin_fuente, carpeta)
-    H += corre("margen_por_defecto", margen_por_defecto, carpeta) + corre("cerradas", cerradas, carpeta) + corre("peticiones_a_pablo", peticiones_a_pablo, carpeta, doc)
-    H += corre("textos_para_pablo", textos_para_pablo, carpeta)
-    return dict(hallazgos=H, alzados=A, resumen=dict(fallan=sum(h["gravedad"] == "falla" for h in H), avisos=sum(h["gravedad"] == "aviso" for h in H)))
+        n_piezas = len([p for p in doc.get("piezas", []) if not p.get("copia_de")])
+        _corre(H, "barrido_entre_formas", barrido_entre_formas, doc); _corre(H, "formas_inventadas", formas_inventadas, doc)
+        _corre(H, "partes_sin_volumen", partes_sin_volumen, carpeta, doc)
+        if S is not None:
+            for n, f in (("apoyo", apoyo), ("cuerpos_sueltos", cuerpos_sueltos), ("escalones_dudosos", escalones_dudosos)):
+                _corre(H, n, f, *((S, doc) if n == "apoyo" else (S,))); _mira(n, n_piezas)
+        _corre(H, "angulos_por_defecto", angulos_por_defecto, carpeta, doc); _corre(H, "vistas_sin_escala", vistas_sin_escala, doc)
+        _mira("vistas_sin_escala", len(doc.get("vistas") or {}))
+        _corre(H, "bordes_de_fotos", bordes_de_fotos, carpeta, doc); _corre(H, "cobertura_de_fotos", cobertura_de_fotos, carpeta, doc)
+        _corre(H, "huecos_iguales", huecos_iguales, doc); _corre(H, "detalle_antes_que_cuerpo", detalle_antes_que_cuerpo, doc, h)
+        if S is not None:
+            _corre(H, "piezas_que_se_cruzan", piezas_que_se_cruzan, S, doc); _mira("piezas_que_se_cruzan", n_piezas)
+            _corre(H, "rotulos", rotulos, doc, S)
+            _corre(H, "lo_que_se_ve", lo_que_se_ve, doc, S, cache); _corre(H, "piezas_comparadas_con_fotos", piezas_comparadas_con_fotos, doc, S, cache)
+            _corre(H, "supuestos_que_pesan", supuestos_que_pesan, doc, S); _corre(H, "comprobaciones_del_documento", comprobaciones_del_documento, doc, S)
+            _corre(H, "anillos_de_fotos", anillos_de_fotos, doc, S)
+        _corre(H, "fotos_independientes", fotos_independientes, doc, carpeta); _corre(H, "trazos_en_el_borde", trazos_en_el_borde, doc)
+        _mira("trazos_en_el_borde", len(doc.get("trazos") or {}))
+    I = del_proceso(carpeta, doc, con_legado)
+    return dict(hallazgos=H, alzados=A, examinados=dict(_MIRADO), informe_del_proceso=I,
+                resumen=dict(fallan=sum(h["gravedad"] == "falla" for h in H), avisos=sum(h["gravedad"] == "aviso" for h in H)))
 
 
 def frases(nombre, R):
     out = [f"{nombre}: {R['resumen']['fallan']} fallan, {R['resumen']['avisos']} avisos."]
-    for h in R["hallazgos"]:
+    for h in R["hallazgos"] + [dict(x, gravedad="proceso, no bloquea") for x in R.get("informe_del_proceso", [])]:
         out.append(f"  [{h['gravedad']}] {h['comprobacion']} ({h.get('correcciones', '')})" + (f" · {h['pieza']}" if h.get("pieza") else "") + (f" · {h['vista']}" if h.get("vista") else "") + f": {h['que']}")
     return out
 
 
 if __name__ == "__main__":
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    carpetas = sys.argv[1:] or sorted(os.path.join("casos", c) for c in os.listdir("casos") if os.path.exists(os.path.join("casos", c, "tres_vistas.json")))
+    carpetas = [a for a in sys.argv[1:] if not a.startswith("--")] or sorted(os.path.join("casos", c) for c in os.listdir("casos") if os.path.exists(os.path.join("casos", c, "tres_vistas.json")))
     for c in carpetas:
-        R = todas(c); json.dump(R, open(os.path.join(c, "comprobaciones.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        R = todas(c, con_legado="--con-legado" in sys.argv)          # solo enseña: comprobaciones.json lo escribe la puerta, su único dueño
         for f in frases(os.path.basename(c.rstrip("/")), R): print(f)

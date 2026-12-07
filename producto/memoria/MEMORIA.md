@@ -25,6 +25,8 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - **D06 · 07/12/2026 · vigente.** El examen compara con la maqueta tal como está, y la regla de los tres intentos se cuenta como dice E7: tres seguidos sin mejorar al mejor de antes. *Por qué:* Pablo dejó las dos preguntas para después («lo vemos después») y aprobó implementar; no bloquean. *Afecta a:* proceso/examen.py.
 - **D07 · 07/12/2026 · vigente.** En docs/ solo quedan los documentos vivos; los informes, mapas y auditorías de días pasados van a docs/historico/. *Por qué:* Había unos 24 documentos de estado que se contradecían; cuatro decían ser la referencia (spec M, punto 7). *Se descartó:* Borrarlos: quedan en el histórico para consulta. *Afecta a:* docs/historico/.
 - **D08 · 07/12/2026 · vigente.** experimentos/ se lleva a legado/: el buscador anterior, el render sintético, el triaje con CLIP, el contador por bandas y el asistente de dos clics. *Por qué:* Nadie los usa (ARQUITECTURA, apartado 3) y citaban carpetas temporales que ya no existen. *Se queda:* Lo aprendido del buscador pasó al agente (curador/). *Afecta a:* legado/experimentos.
+- **D09 · 07/12/2026 · vigente.** La puerta solo mira el volumen: lo del proceso antiguo (tablero, cadena, bordes a ojo) va en un informe aparte que no bloquea, y comprobaciones.json solo lo escribe la puerta. *Por qué:* Spec E1: 8 de las 11 fallas del Salut venían del tablero antiguo, no del volumen; y dos programas escribían el mismo archivo. *Se descartó:* Borrar esas comprobaciones: siguen en el informe del proceso; las que necesitan el legado (peticiones a Pablo, textos para Pablo) solo con «python -m proceso.comprobaciones --con-legado». *Afecta a:* proceso/puerta.py, proceso/comprobaciones.py.
+- **D10 · 07/12/2026 · vigente.** Un intento del examen solo cuenta si cambia el volumen construido (huella de la malla), y la regla de los tres intentos es una función, examen.hay_que_parar. *Por qué:* Spec E7: dos de los tres intentos del 07/12 no cambiaron el volumen y contaron igual. *Se queda:* La línea del lector a ciegas sigue parada: se le dijo a Pablo el 07/12 y no ha cambiado nada que la reabra. *Afecta a:* proceso/examen.py.
 
 ## Conocimiento: lo aprendido, y la prueba que lo vigila
 
@@ -38,6 +40,8 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - La escala sale de Google Earth; personas y coches solo cuando no hay ninguna medida en metros. *Vigila:* `escala_con_objetos`. *De dónde:* Pablo, 06/12.
 - Una comprobación que no ha mirado nada, o que se rompe, no aprueba: falla. *Vigila:* `test_E1_1_mirar_nada_es_falla test_E1_2_romperse_es_falla`. *De dónde:* Spec E1, 07/12.
 - Ningún programa general lleva el nombre de un edificio. *Vigila:* `test_ningun_codigo_generico_nombra_un_edificio`. *De dónde:* Pablo: «es un método, no un edificio» (12 veces).
+- Cada pieza se compara con al menos un borde medido en cada foto con cámara que la ve; marcar sus trazos como «construido» no la libra. *Vigila:* `test_E1_3_pieza_sin_ningun_borde_comparado_falla piezas_comparadas_con_fotos`. *De dónde:* Spec E1: en el Salut, los 19 trazos que dan forma a sus piezas estaban marcados «construido» y no se comparaban.
+- Las comprobaciones que trae el propio documento se juzgan: fuera de máx(0,30 m; 2 %) fallan, y comparar con la misma fuente de la que sale la medida no comprueba nada. *Vigila:* `comprobaciones_del_documento test_E1_4_comparar_con_su_propia_fuente_falla`. *De dónde:* Spec E1.
 
 ## Componentes
 

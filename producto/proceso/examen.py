@@ -162,8 +162,22 @@ def trozos(VA, FA, VB, FB, paso=0.5, minimo=8.0):
     return out["sobra"], out["falta"]
 
 
+def huella_de_volumen(V, F):
+    """La huella del volumen construido (la malla, redondeada al milímetro), no la del archivo: cambiar una nota no cambia el volumen (E7.2)."""
+    import hashlib
+    return hashlib.sha1(np.round(np.asarray(V, float), 3).tobytes() + np.asarray(F, np.int64).tobytes()).hexdigest()[:12]
+
+
+def hay_que_parar(solapes):
+    """La regla de los tres intentos (CLAUDE.md, regla 5), escrita igual en todas partes: se para cuando tres intentos seguidos no
+    mejoran al mejor de los anteriores. El primero marca el número; hacen falta tres más sin mejorarlo (E7.4)."""
+    s = [float(x) for x in solapes]
+    return len(s) > 3 and max(s[-3:]) <= max(s[:-3])
+
+
 def examinar(VA, FA, VB, FB):
     """El examen entero de un volumen (A, el del método) contra la respuesta (B). Devuelve el resultado como diccionario."""
+    huella_volumen = huella_de_volumen(VA, FA)
     g, t = alinear(VA, FA, VB, FB); VA = mover(VA, g, t); MA, MB = _manifold(VA, FA), _manifold(VB, FB)
     comun, union = (MA ^ MB).volume(), (MA + MB).volume(); solape = comun / union if union > 0 else 0.0
     dm, d90, dmax = distancia(VA, FA, VB, FB); altoA, altoB = float(VA[:, 2].max()), float(VB[:, 2].max())
@@ -174,13 +188,14 @@ def examinar(VA, FA, VB, FB):
              por_alturas=al, tramos_que_fallan=tramos_que_fallan(al))
     R["sobra"], R["falta"] = trozos(VA, FA, VB, FB)
     R["aprobado"] = bool(solape >= APROBADO["solape"] and dm <= APROBADO["distancia_media"] and abs(altoA - altoB) <= APROBADO["alto_relativo"] * altoB)
-    R["umbrales"] = APROBADO
+    R["umbrales"] = APROBADO; R["huella_volumen"] = huella_volumen
     return R, VA
 
 
 def apuntar(carpeta, R):
     """Guarda el resultado en casos/<edificio>/examen_historial.json (fecha, versión del código, números) y dice si hay que parar: si en
-    los tres últimos intentos el solape no ha mejorado respecto al mejor anterior (CLAUDE.md, regla 5). Devuelve (historial, parar)."""
+    los tres últimos intentos el solape no ha mejorado respecto al mejor anterior (hay_que_parar; CLAUDE.md, regla 5). Un intento solo cuenta
+    si cambia el volumen construido («huella_volumen» del resultado). Devuelve (historial, parar)."""
     import datetime, subprocess
     ruta = os.path.join(carpeta, "examen_historial.json"); H = json.load(open(ruta, encoding="utf-8")) if os.path.exists(ruta) else []
     try:
@@ -189,13 +204,16 @@ def apuntar(carpeta, R):
             version += "+sin_commit"                              # lo examinado no es aún lo de esa versión: que el historial no engañe
     except Exception: version = ""
     import hashlib
-    r = os.path.join(carpeta, "tres_vistas.json"); huella = hashlib.sha1(open(r, "rb").read()).hexdigest()[:12] if os.path.exists(r) else ""   # la lectura examinada
+    r = os.path.join(carpeta, "tres_vistas.json"); archivo = hashlib.sha1(open(r, "rb").read()).hexdigest()[:12] if os.path.exists(r) else ""
+    huella = R.get("huella_volumen") or archivo                 # cuenta el volumen construido; sin él, la lectura examinada
     nuevo = dict(fecha=datetime.datetime.now().isoformat(timespec="minutes"), version=version, solape=R["solape"], distancia_media=R["distancia_media"],
-                 alto_metodo=R["alto_metodo"], aprobado=R["aprobado"], huella=huella)
-    if H and H[-1].get("huella") == huella and abs(H[-1]["solape"] - R["solape"]) < 0.002: H[-1] = {**H[-1], **nuevo}   # volver a pasar lo mismo no es otro intento
+                 alto_metodo=R["alto_metodo"], aprobado=R["aprobado"], huella=huella, huella_archivo=archivo)
+    mismo = H and (H[-1].get("huella") == huella or (not H[-1].get("huella_archivo") and archivo and H[-1].get("huella") == archivo))   # apuntes de antes: huella del archivo
+    if mismo:                                                     # el mismo volumen no es otro intento, aunque cambie el archivo
+        H[-1] = {**H[-1], **{k: v for k, v in nuevo.items() if k not in ("fecha", "version")}, "repasado": nuevo["fecha"]}
     else: H.append(nuevo)
     json.dump(H, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    parar = len(H) > 3 and max(h["solape"] for h in H[-3:]) <= max(h["solape"] for h in H[:-3])
+    parar = hay_que_parar([h["solape"] for h in H])
     return H, parar
 
 

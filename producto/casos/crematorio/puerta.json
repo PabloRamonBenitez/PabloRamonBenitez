@@ -16,7 +16,8 @@
   "piezas_comparadas_con_fotos · arco · frontal: ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
   "piezas_comparadas_con_fotos · vela · frontal: ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
   "piezas_comparadas_con_fotos · plataforma · frontal: ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
-  "comprobaciones_del_documento: «Del frente a la punta de atrás» se sale del margen: aquí 20.18 m y Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente) dice 21.22 m (-1.04 m; se admiten 0.42)"
+  "comprobaciones_del_documento: «Del frente a la punta de atrás» se sale del margen: aquí 20.18 m y Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente) dice 21.22 m (-1.04 m; se admiten 0.42)",
+  "misma_profundidad · lateral: la foto «lateral» se usa como alzado sin decir desde dónde está hecha y construye piezas cuyo frente difiere 7.4 m: necesita cámara («distancia» y «ojo»), porque lo que está más cerca sale más grande"
  ],
  "examinados": {
   "alzados_devueltos": 6,
@@ -29,6 +30,7 @@
   "lo_que_se_ve": 0,
   "piezas_comparadas_con_fotos": 4,
   "comprobaciones_del_documento": 2,
+  "misma_profundidad": 10,
   "trazos_en_el_borde": 33
  },
  "informe_del_proceso": 7

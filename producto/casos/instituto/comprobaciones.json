@@ -102,6 +102,13 @@
    "numero": 0.06
   },
   {
+   "comprobacion": "misma_profundidad",
+   "correcciones": "C13 C28 X5",
+   "que": "la foto «frontal» se usa como alzado sin decir desde dónde está hecha y construye piezas cuyo frente difiere 9.2 m: necesita cámara («distancia» y «ojo»), porque lo que está más cerca sale más grande",
+   "gravedad": "falla",
+   "vista": "frontal"
+  },
+  {
    "comprobacion": "fotos_independientes",
    "correcciones": "C54 X2",
    "que": "las medidas de «frontal» salen de un solo plano acotado (alzado_principal): manda en sus cotas, pero ninguna otra fuente lo comprueba",
@@ -169,6 +176,7 @@
   "piezas_que_se_cruzan": 3,
   "lo_que_se_ve": 0,
   "comprobaciones_del_documento": 4,
+  "misma_profundidad": 3,
   "trazos_en_el_borde": 411
  },
  "informe_del_proceso": [
@@ -205,7 +213,7 @@
   }
  ],
  "resumen": {
-  "fallan": 6,
+  "fallan": 7,
   "avisos": 9
  }
 }

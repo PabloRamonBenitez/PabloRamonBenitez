@@ -185,6 +185,20 @@
    "que": "«Del frente a la punta de atrás» se sale del margen: aquí 20.18 m y Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente) dice 21.22 m (-1.04 m; se admiten 0.42)",
    "gravedad": "falla",
    "numero": 1.04
+  },
+  {
+   "comprobacion": "misma_profundidad",
+   "correcciones": "C13 C28 X5",
+   "que": "la foto «lateral» se usa como alzado sin decir desde dónde está hecha y construye piezas cuyo frente difiere 7.4 m: necesita cámara («distancia» y «ojo»), porque lo que está más cerca sale más grande",
+   "gravedad": "falla",
+   "vista": "lateral"
+  },
+  {
+   "comprobacion": "alturas_libres",
+   "correcciones": "C10",
+   "que": "40 m² bajo una cara a 0.50 m con solo 0.50 a 0.50 m libres hasta lo de debajo (alrededor de [7.2, 8.7]): ni macizo ni se puede pasar",
+   "gravedad": "aviso",
+   "numero": 0.5
   }
  ],
  "alzados": [
@@ -260,6 +274,7 @@
   "lo_que_se_ve": 0,
   "piezas_comparadas_con_fotos": 4,
   "comprobaciones_del_documento": 2,
+  "misma_profundidad": 10,
   "trazos_en_el_borde": 33
  },
  "informe_del_proceso": [
@@ -319,7 +334,7 @@
   }
  ],
  "resumen": {
-  "fallan": 15,
-  "avisos": 8
+  "fallan": 16,
+  "avisos": 9
  }
 }

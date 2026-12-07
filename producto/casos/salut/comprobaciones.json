@@ -169,11 +169,11 @@
   {
    "comprobacion": "lo_que_se_ve",
    "correcciones": "C28 C13 X1",
-   "que": "el trazo «f14_visera_canto» queda a 7.3 px de media (hasta 11) del borde del volumen que se ve desde esa cámara (se admiten 4.9)",
+   "que": "el trazo «f14_visera_canto» queda a 7.1 px de media (hasta 10) del borde del volumen que se ve desde esa cámara (se admiten 4.9)",
    "gravedad": "falla",
    "pieza": "visera",
    "vista": "foto_f14",
-   "numero": 7.3
+   "numero": 7.1
   },
   {
    "comprobacion": "piezas_comparadas_con_fotos",
@@ -322,6 +322,20 @@
    "numero": 0.41
   },
   {
+   "comprobacion": "alturas_libres",
+   "correcciones": "C10",
+   "que": "60 m² bajo una cara a 10.70 m con solo 1.90 a 1.90 m libres hasta lo de debajo (alrededor de [6.4, 0.1]): ni macizo ni se puede pasar",
+   "gravedad": "aviso",
+   "numero": 1.9
+  },
+  {
+   "comprobacion": "alturas_libres",
+   "correcciones": "C10",
+   "que": "112 m² bajo una cara a 37.24 m con solo 1.60 a 1.60 m libres hasta lo de debajo (alrededor de [-4.6, -6.9]): ni macizo ni se puede pasar",
+   "gravedad": "aviso",
+   "numero": 1.6
+  },
+  {
    "comprobacion": "fotos_independientes",
    "correcciones": "C54 X2",
    "que": "«frontal_f02» no comprueba a «frontal»: está hecha desde el mismo sitio",
@@ -343,6 +357,41 @@
    "gravedad": "aviso",
    "pieza": "bloque",
    "vista": "frontal"
+  },
+  {
+   "comprobacion": "fuentes_sin_fecha",
+   "correcciones": "C57",
+   "que": "sale de satélite, que no dice de qué año es: si es de otra época que la modelada, no puede dar forma",
+   "gravedad": "aviso",
+   "vista": "planta"
+  },
+  {
+   "comprobacion": "fuentes_sin_fecha",
+   "correcciones": "C57",
+   "que": "sale de satélite, que no dice de qué año es: si es de otra época que la modelada, no puede dar forma",
+   "gravedad": "aviso",
+   "vista": "planta_f02"
+  },
+  {
+   "comprobacion": "fuentes_sin_fecha",
+   "correcciones": "C57",
+   "que": "sale de F70, que no dice de qué año es: si es de otra época que la modelada, no puede dar forma",
+   "gravedad": "aviso",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "fuentes_sin_fecha",
+   "correcciones": "C57",
+   "que": "sale de F02, que no dice de qué año es: si es de otra época que la modelada, no puede dar forma",
+   "gravedad": "aviso",
+   "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "fuentes_sin_fecha",
+   "correcciones": "C57",
+   "que": "sale de F14, que no dice de qué año es: si es de otra época que la modelada, no puede dar forma",
+   "gravedad": "aviso",
+   "vista": "foto_f14"
   }
  ],
  "alzados": [],
@@ -357,6 +406,7 @@
   "lo_que_se_ve": 41,
   "piezas_comparadas_con_fotos": 33,
   "comprobaciones_del_documento": 11,
+  "misma_profundidad": 11,
   "trazos_en_el_borde": 63
  },
  "informe_del_proceso": [
@@ -562,6 +612,6 @@
  ],
  "resumen": {
   "fallan": 29,
-  "avisos": 16
+  "avisos": 23
  }
 }

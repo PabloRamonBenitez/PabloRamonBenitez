@@ -12,7 +12,7 @@
   "cobertura_de_fotos · tambor: comparada con 3 de las 11 fotos que la ven (27 %); tiene que ser con todas",
   "cobertura_de_fotos · visera: comparada con 3 de las 12 fotos que la ven (25 %); tiene que ser con todas",
   "lo_que_se_ve · visera · frontal_f02: el trazo «f02_visera_canto_izq» queda a 12.4 px de media (hasta 14) del borde del volumen que se ve desde esa cámara (se admiten 8.6)",
-  "lo_que_se_ve · visera · foto_f14: el trazo «f14_visera_canto» queda a 7.3 px de media (hasta 11) del borde del volumen que se ve desde esa cámara (se admiten 4.9)",
+  "lo_que_se_ve · visera · foto_f14: el trazo «f14_visera_canto» queda a 7.1 px de media (hasta 10) del borde del volumen que se ve desde esa cámara (se admiten 4.9)",
   "piezas_comparadas_con_fotos · vidrio · frontal: ningún borde de foto comparado: la foto «frontal» ve la pieza y no hay ningún borde suyo medido en ella",
   "piezas_comparadas_con_fotos · vidrio · frontal_f02: ningún borde de foto comparado: la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella",
   "piezas_comparadas_con_fotos · ala_izq · frontal_f02: ningún borde de foto comparado: la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella",
@@ -44,6 +44,7 @@
   "lo_que_se_ve": 41,
   "piezas_comparadas_con_fotos": 33,
   "comprobaciones_del_documento": 11,
+  "misma_profundidad": 11,
   "trazos_en_el_borde": 63
  },
  "informe_del_proceso": 25

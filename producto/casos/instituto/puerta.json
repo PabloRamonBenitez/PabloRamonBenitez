@@ -7,6 +7,7 @@
   "cobertura_de_fotos · bloque_bajo: comparada con 1 de las 14 fotos que la ven (7 %); tiene que ser con todas",
   "cobertura_de_fotos · platillo: comparada con 1 de las 13 fotos que la ven (8 %); tiene que ser con todas",
   "cobertura_de_fotos · torre: comparada con 1 de las 13 fotos que la ven (8 %); tiene que ser con todas",
+  "misma_profundidad · frontal: la foto «frontal» se usa como alzado sin decir desde dónde está hecha y construye piezas cuyo frente difiere 9.2 m: necesita cámara («distancia» y «ojo»), porque lo que está más cerca sale más grande",
   "trazos_en_el_borde · torre · frontal: el trazo «torre» llega al borde de arriba de la imagen (2000×902 px): la pieza puede seguir fuera y ese final no está medido"
  ],
  "examinados": {
@@ -19,6 +20,7 @@
   "piezas_que_se_cruzan": 3,
   "lo_que_se_ve": 0,
   "comprobaciones_del_documento": 4,
+  "misma_profundidad": 3,
   "trazos_en_el_borde": 411
  },
  "informe_del_proceso": 4

@@ -20,12 +20,47 @@ bca20f12251b25a6b7fe42bca39fd48f9ed7a0b852e20627d25251491d6c38d6     303605  03 
 7e5374aa82e024135d616b332642e464e71ecc9e8f362f6d5998fc7b00720271     746932  03 Aportes de Pablo/Capturas que has mandado/2026-12-06 22.19 · captura.png
 ecb2c162881acc32ddc420653c1b373bff86c462054f38154f0f5c66fbd993c8     689676  03 Aportes de Pablo/Capturas que has mandado/2026-12-06 22.47 · captura.png
 1738ad4abaae4be37dc8cff841ef4ea8c876f4cd0192043d5bd2ec70f039ec08     137163  03 Aportes de Pablo/Capturas que has mandado/2026-12-07 06.07 · captura.png
-3a6f2afb4d8ac316ce39a8dd3d9ad94129bc4b6b9ace55cd191a64594252080f   31094826  PENDIENTE · no está en Drive (pasa de 10 MB): vídeo del dron 02, 05/12
-4f6712ff6b5c3e8eea5d0ebcc6274bdf9b35de0ebc9a9a40aa2eebc58fdbb7db   22530171  PENDIENTE · no está en Drive (pasa de 10 MB): vídeo del dron 04, 05/12
-c3178e57d8bf1862658536b83b27aba1f846b32dc30103abe3600330a404a24b   19920358  PENDIENTE · no está en Drive (pasa de 10 MB): vídeo del dron 05, 05/12
-da9230de4436ebc972714460ff0e4202716811bc80d9095c27f8cc543e36554b   25527857  PENDIENTE · no está en Drive (pasa de 10 MB): vídeo del dron 06, 05/12
-b4b936ebdd43d80f73d7da12bd71285ecb6ba213a3a01dce72e541ed2d0a63f2   21026056  PENDIENTE · no está en Drive (pasa de 10 MB): vídeo del dron 07, 05/12
-6c0a101e0d1acc6e14fc88a7f52be83c0e363a6f38f64701623604cc29d359f6   25302768  PENDIENTE · no está en Drive (pasa de 10 MB): vídeo del dron 08, 05/12
+3a6f2afb4d8ac316ce39a8dd3d9ad94129bc4b6b9ace55cd191a64594252080f   31094826  03 Aportes de Pablo/Vídeos del dron (05-12): vídeo del dron 02 (05/12), original; no está entero en Drive (pasa de lo que se puede subir): está partido en 8 trozos sin pérdida, cada uno se ve solo
+1ae10277371914d1823b472e7eb669ae75452a0d43da2e7af8b9cba55340daf9    5682910  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 02 · trozo 1 de 8.mp4
+02af280568d0c916bd3fe561bddf2469fe6bc6fc4e458b3d482e56b348f64aae    3537010  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 02 · trozo 2 de 8.mp4
+8bd3f1e98bb9a93faf6da2695c246eddcde00ea652ece05960bf2e5fda0a153a    3549202  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 02 · trozo 3 de 8.mp4
+5bcc5baf9ec34188e0dff51531839f95286c535140195c2342ad6dc5f43ecfb3    5143773  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 02 · trozo 4 de 8.mp4
+93d4df236a18f606001d37f30cba132ef4c302f970023103be450cde97e71171    3440555  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 02 · trozo 5 de 8.mp4
+78fe15cabffb799d9dcc86dfc770799ef0e773a506c8c6e35b4f728567472b18    1680400  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 02 · trozo 6 de 8.mp4
+ce40a0a4d9615757cca5283086c3d966f0339c5d4066e92a7298986a21558e5d    5185670  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 02 · trozo 7 de 8.mp4
+5110f6ca6dea8531a8a66c4e40542a28ec9574a7fae2c22f67d62ba1faa6a78b    2503550  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 02 · trozo 8 de 8.mp4
+4f6712ff6b5c3e8eea5d0ebcc6274bdf9b35de0ebc9a9a40aa2eebc58fdbb7db   22530171  03 Aportes de Pablo/Vídeos del dron (05-12): vídeo del dron 04 (05/12), original; no está entero en Drive (pasa de lo que se puede subir): está partido en 6 trozos sin pérdida, cada uno se ve solo
+8c3ef04595c3285be7adcd07e5e02f1a48a23a7e4f1026ab5f6ed279cb11e199    3880724  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 04 · trozo 1 de 6.mp4
+1f80ae7b4e0268755fe7ab06bf77ce3f0399ebc936400a3188325542a8b7c7cb    3930210  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 04 · trozo 2 de 6.mp4
+4eb7ebfabf573b7c42d932c6a6968fd5f33737c95392975aadda16ef01312848    4335358  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 04 · trozo 3 de 6.mp4
+8d906f56555856f210f0bb590fd84eefc9859f51a6b0411c2d83bcbbcb9e4568    3984086  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 04 · trozo 4 de 6.mp4
+39a9daca84beb45094bef0d53aed4b63da5544a16bb92283c142633a940f1e2c    3987702  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 04 · trozo 5 de 6.mp4
+7dc83d1e9bac35f0c430091d51bcee2c9d7cf01d2939146d69e57575c73e38e1    2037903  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 04 · trozo 6 de 6.mp4
+c3178e57d8bf1862658536b83b27aba1f846b32dc30103abe3600330a404a24b   19920358  03 Aportes de Pablo/Vídeos del dron (05-12): vídeo del dron 05 (05/12), original; no está entero en Drive (pasa de lo que se puede subir): está partido en 5 trozos sin pérdida, cada uno se ve solo
+74b7c3f593664603690d58bb6726e4e855420254472f9d4c737b7e16f07b1c64    4030383  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 05 · trozo 1 de 5.mp4
+d975dea2856740d8f9943dc3cc5a99ed7bc1a069d4bbc94fac7bf0fa77eac920    4282173  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 05 · trozo 2 de 5.mp4
+d24d0bd1d716e572ba697f66be0f19098083cf25ae3b0e22fe063ebe1401b13e    4271413  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 05 · trozo 3 de 5.mp4
+a0a91d67d876888c977ff4ef32e3d74ca4d6c67ea9379bc17a10dccf2cd51865    3883055  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 05 · trozo 4 de 5.mp4
+26c385318ebe73afffa11fcc909bd883c037899e3a7d274a38d9b91fe3bfa1db    3075400  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 05 · trozo 5 de 5.mp4
+da9230de4436ebc972714460ff0e4202716811bc80d9095c27f8cc543e36554b   25527857  03 Aportes de Pablo/Vídeos del dron (05-12): vídeo del dron 06 (05/12), original; no está entero en Drive (pasa de lo que se puede subir): está partido en 6 trozos sin pérdida, cada uno se ve solo
+6020d1cd832f332f863d5a580a22925a635ff4d9b22ba972570022a06d5059e3    4467074  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 06 · trozo 1 de 6.mp4
+0539b2bf0fa26485662f27cc0e1ba03954b3ae2e34804ed73eb463ca40ebb409    4421139  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 06 · trozo 2 de 6.mp4
+618969698981418512a15a940532c67cfdf799db1b02b1976940af0e6b85026c    3998922  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 06 · trozo 3 de 6.mp4
+e48c98de26f721d1560611b674ea92ed330aa61fb62adca1ef7bea3e2a9c5286    4016039  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 06 · trozo 4 de 6.mp4
+57af773cdbea9b8471ae5da69493b0817e92cfc26c5d3d4fd3b35007bab4cb02    4154462  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 06 · trozo 5 de 6.mp4
+2c9f07b0ec3360e03760f1ec2964ece26a1cc1bd6327bece3679a411cc2ae742    4097389  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 06 · trozo 6 de 6.mp4
+b4b936ebdd43d80f73d7da12bd71285ecb6ba213a3a01dce72e541ed2d0a63f2   21026056  03 Aportes de Pablo/Vídeos del dron (05-12): vídeo del dron 07 (05/12), original; no está entero en Drive (pasa de lo que se puede subir): está partido en 5 trozos sin pérdida, cada uno se ve solo
+353a82aee7a7dbbbdc9519c824b34c15584e8274178d4aeefc878b7540d2db78    5252117  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 07 · trozo 1 de 5.mp4
+1c1f0d73ce55161b7eb6039fc71fd3f45a3ddd6893a705b32f039170726fd8eb    3931612  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 07 · trozo 2 de 5.mp4
+9fd9e6b260eab6ab1f31bcd41edc7dca9b7fe82139d35bfc9762faff928baa2c    3936977  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 07 · trozo 3 de 5.mp4
+fd6e1a8f908609d293b58f25b3d02080404c5b14784eabf3a5066668f97deb02    3965093  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 07 · trozo 4 de 5.mp4
+6743e3b69b445b4a8c70d1ff35086f504481f1531213edbcc4713b97c224715b    3562527  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 07 · trozo 5 de 5.mp4
+6c0a101e0d1acc6e14fc88a7f52be83c0e363a6f38f64701623604cc29d359f6   25302768  03 Aportes de Pablo/Vídeos del dron (05-12): vídeo del dron 08 (05/12), original; no está entero en Drive (pasa de lo que se puede subir): está partido en 5 trozos sin pérdida, cada uno se ve solo
+d1d801133be9f7e4b1cae6de0b58c8e1e6450c8d8a231def0849220a206306e3    5343232  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 08 · trozo 1 de 5.mp4
+81aac9a4ac0ff2469bbd8fe30843f5a4865b14e3282a2e01278dac50c23003d4    5442696  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 08 · trozo 2 de 5.mp4
+9bfc942bbbf949973243ea540bd5c70c5a1a290f076d9b6cb7e7b18ebb66b179    5323907  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 08 · trozo 3 de 5.mp4
+071c17ae92d5c5ded63b8ebd19e85d6495277c5d9640d66d562a2ea1ff6ea139    5389200  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 08 · trozo 4 de 5.mp4
+ac5d251162ebced050f59442fd970cf0cbad623fe08baa930a1cdbc0b74eae15    3430151  03 Aportes de Pablo/Vídeos del dron (05-12)/dron 08 · trozo 5 de 5.mp4
 24f3019eaf98aea84e255e1e02b8ed72ca229dc56ad1bf6b22e058e09219a9bf     856499  04 Fotos por edificio/Salut/ALAMY.png
 cec2172e342f39e40955d442ac8b3e146644a32c7a26e2be20ad79e66dc449c9     113718  04 Fotos por edificio/Salut/F01.webp
 f84b9c4fa5356451c3f0f7a1e746e58914a5f0817ed9906551f270dfbbaa3bb8     164400  04 Fotos por edificio/Salut/F02.webp

@@ -191,7 +191,7 @@ Cada archivo debería tener un solo dueño. Hoy no es así: la puerta y `proceso
 - **El examen** aprueba con un solape de al menos el 85 %, una distancia media de 0,5 m como mucho y la altura a ±2 %.
   - El Salut no aprueba hoy, y dio el mismo número en tres vueltas del lector a ciegas (07/12). Por la regla 5, esa línea está parada.
   - El número está en `casos/salut/examen_historial.json`. Un lector a ciegas no lo abre.
-- **Las pruebas del producto:** `python -m pytest -q --ignore=specs`. Pasan las 317, en unos 4 minutos.
+- **Las pruebas del producto:** `python -m pytest -q --ignore=specs`. Pasan las 320, en unos 4 minutos. Entre ellas está `proceso/tests/test_lo_que_se_carga_solo.py`, que vigila lo que se carga solo al empezar cada sesión.
 - **Las pruebas de los specs:** `python -m pytest specs -q`. Son 118 y fallan 109 a propósito, hasta que se implemente lo que piden.
 - **Lo que la puerta hace mal hoy (E1):**
   - no cuenta lo que ha mirado;
@@ -259,7 +259,7 @@ Todo esto está copiado en el Drive de Pablo («Producto edificios 3D»), pero *
 ## 10. Reglas de datos que no se rompen
 
 - **`maqueta_salut/` es de solo lectura.** Es la respuesta del examen.
-  - Lleva láminas hechas con fotos de terceros. Pablo decide si siguen en el repositorio.
+  - Lleva láminas hechas con fotos de terceros. Pablo decidió el 07/12 que se queden («me da un poco igual»).
 - **El repositorio es público.**
   - Nunca entran fotos ni vídeos de terceros.
   - Nunca entran claves. SerpAPI y Hugging Face van solo por variable de entorno, y no se hacen búsquedas de pago.

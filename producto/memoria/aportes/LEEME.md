@@ -41,6 +41,9 @@ Se revisó antes de subirlo: ninguna clave, ningún correo.
 
 **Las fotos del Crematorio no se copian.** Son de Wikimedia y se vuelven a bajar con los enlaces de `casos/crematorio/fuentes.json`.
 
-## Pendiente
+## Los vídeos del dron
 
-**Los 6 vídeos del dron del Crematorio (05/12).** Pasan de los 10 MB que se pueden subir desde aquí. Siguen solo en la sesión del 07/12, y `huellas.txt` los marca «PENDIENTE».
+Los 6 vídeos del dron del Crematorio (05/12) están en Drive, en «03 Aportes de Pablo / Vídeos del dron». Están partidos en 35 trozos de menos de 7 MB, porque enteros pasan de lo que se puede subir desde una sesión.
+- Se partieron sin volver a comprimir y por los fotogramas completos, así que no pierden calidad y cada trozo se ve solo.
+- `huellas.txt` da la huella del original y la de cada trozo.
+- El original entero no está en Drive.

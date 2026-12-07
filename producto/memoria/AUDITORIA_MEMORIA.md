@@ -150,3 +150,8 @@ Siguen pendientes las dos preguntas de antes: los pisos de la maqueta y cómo co
 3. «Sí»: su especificación del agente y archiscan van al repositorio, en `memoria/aportes/`.
 
 Los pisos de la maqueta y los tres intentos quedan para después («lo vemos después»), igual que su revisión de los specs.
+
+**Más respuestas de Pablo (07/12):**
+- **Las láminas de `maqueta_salut/` hechas con fotos de terceros:** «me da un poco igual». Se quedan en el repositorio.
+- **Los 6 vídeos del dron:** le da igual cómo. Se subieron a su Drive, partidos en 35 trozos sin pérdida.
+- **La petición de cambios a la rama principal:** «vigílala». Se vigila, y se le avisa de comentarios y revisiones.

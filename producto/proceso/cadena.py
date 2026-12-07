@@ -28,7 +28,12 @@ DICHO = {"planta": "la planta de cubiertas", "frontal": "el alzado frontal", "la
 
 
 def _lee(carpeta, nombre):
-    r = os.path.join(carpeta, nombre); return json.load(open(r, encoding="utf-8")) if os.path.exists(r) else None
+    r = os.path.join(carpeta, nombre)
+    if not os.path.exists(r): return None
+    if nombre == "tres_vistas.json":                                     # con sus detalles (detalles.json) y los supuestos en su valor (specs/E6)
+        from .tres_vistas import leer
+        return leer(r)
+    return json.load(open(r, encoding="utf-8"))
 
 
 def _ve(im, pieza): return any(pieza in str(p).split("|") for p in im.get("partes", []))
@@ -221,8 +226,10 @@ def subir_detalle(carpeta, dir_fotos, restar=False):
     """Busca y ejecuta el siguiente nivel de detalle: para cada pieza trazada, en cada alzado suyo con foto (o plano) a mano y sin huecos
     leídos todavía, lee ventanas y puertas (proceso/detalles.py) y las escribe en sus tres vistas. Devuelve lo que ha hecho."""
     from . import detalles
-    ruta = os.path.join(carpeta, "tres_vistas.json"); D = _lee(carpeta, "tres_vistas.json"); hecho = []
-    if not D: return hecho
+    from .tres_vistas import leer, separar_detalles
+    ruta = os.path.join(carpeta, "tres_vistas.json"); hecho = []
+    if not os.path.exists(ruta): return hecho
+    D = leer(ruta, supuestos=False)
     for nombre, v in list(D["vistas"].items()):
         if v.get("tipo", nombre) not in ("frontal", "lateral") or v.get("detalle_de") or nombre in (D.get("detalles") or {}): continue
         foto = os.path.join(dir_fotos, v.get("archivo", "")) if v.get("archivo") else None
@@ -237,8 +244,8 @@ def subir_detalle(carpeta, dir_fotos, restar=False):
             if not any(abs(h["desde"][0] - u["desde"][0]) < 0.1 and abs(h["desde"][1] - u["desde"][1]) < 0.1 and abs(h["hasta"][0] - u["hasta"][0]) < 0.1 for u in unicos): unicos.append(h)
         R["huecos"] = unicos; R["plantas"] = len({round(h["desde"][1], 0) for h in R["huecos"]})
         n = detalles.escribir(D, nombre, R, restar=restar); D["detalles"][nombre]["piezas"] = [p["id"] for p in piezas]; hecho.append(dict(vista=nombre, hecho=True, huecos=n, metodo=R["metodo"], piezas=[p["id"] for p in piezas]))
-    json.dump(D, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    return hecho
+    json.dump(separar_detalles(D)[1], open(os.path.join(carpeta, "detalles.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)   # los detalles, en su propio archivo:
+    return hecho                                                                                   # tres_vistas.json solo lo escribe el guion del edificio (specs/E6)
 
 
 def formas_inventadas(D3):

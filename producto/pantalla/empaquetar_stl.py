@@ -57,7 +57,7 @@ def modelo_de_tres_vistas(carpeta):
     from proceso.puerta import en_verde
     ok, por_que = en_verde(carpeta)
     if not ok: raise PermissionError(f"{carpeta}: no se publica sin la puerta en verde para este volumen; {por_que}")
-    doc = json.load(open(os.path.join(carpeta, "tres_vistas.json"), encoding="utf-8")); S = tv.construir(doc); M = tv.medidas(doc, S); t = M["total"]
+    doc = tv.leer(os.path.join(carpeta, "tres_vistas.json")); S = tv.construir(doc); M = tv.medidas(doc, S); t = M["total"]
     ed = json.load(open(os.path.join(carpeta, "edificio.json"), encoding="utf-8")) if os.path.exists(os.path.join(carpeta, "edificio.json")) else {}
     partes = [dict(nombre=p.get("nombre", p["id"]), stl=_b64(tv.malla(S["piezas"][p["id"]]).export(file_type="stl"))) for p in doc["piezas"] if p["id"] in S["piezas"]]       # los huecos ya están quitados
     es = lambda x: f"{x:.1f}".replace(".", ",")

@@ -44,6 +44,14 @@ RANGO_ENTRADA = (10.0, 26.0)  # alto de ventana a la entrada que el modelo recon
 AMPLIAR_MAX = 3.0           # nunca se amplía la foto más de esto
 TESELA = 512                # lado de las teselas para caras grandes
 INCLINACION_MAX = 3.0       # grados: filas más inclinadas = cara sin enderezar
+VOLTEO = True               # la imagen se lee también en espejo y se promedia (CMP prueba: ventana +0,003; con escalas, más)
+ESCALAS = (1.0,)            # escalas a las que se lee cada imagen (se promedian)
+PARTIR = True               # separar manchas que juntan varios huecos (_partir)
+PARTIR_VALLE = 0.35         # una columna (o fila) con menos de esta parte de la cobertura máxima de la mancha la parte
+INCLINACION_ROBUSTA = True  # la inclinación de cada fila por la mediana de pendientes, y el giro entre filas por su tendencia
+REJILLA_PEINE = True       # el paso entre plantas se busca dentro de lo que mide una planta (_peine)
+PLANTA_M = (2.4, 5.5)       # metros que puede medir una planta, de forjado a forjado
+PEINE_TOL = 0.2             # una fila a más de esta parte del paso de la línea más cercana no es de esa rejilla
 CAMPOS = ("aplica", "por_que_no", "plantas", "paso", "forjados_px", "filas", "huecos", "modelo_sha256")
 
 _CACHE = {}
@@ -84,9 +92,15 @@ def probabilidades(img):
     m, _ = modelo(); H, W = img.shape[:2]
 
     def una(x):
-        t = torch.from_numpy(((x.astype(np.float32) / 255 - MEAN) / STD).transpose(2, 0, 1).copy())[None]
-        with torch.no_grad(): lg = m(pixel_values=t).logits
-        return torch.nn.functional.interpolate(lg, size=x.shape[:2], mode="bilinear", align_corners=False).softmax(1)[0].numpy()
+        """La media de las probabilidades con la imagen tal cual y en espejo (si VOLTEO), a cada escala de ESCALAS."""
+        t = torch.from_numpy(((x.astype(np.float32) / 255 - MEAN) / STD).transpose(2, 0, 1).copy())[None]; P = 0; n = 0
+        for s in ESCALAS:
+            ts = t if s == 1 else torch.nn.functional.interpolate(t, scale_factor=s, mode="bilinear", align_corners=False)
+            for v in ((False, True) if VOLTEO else (False,)):
+                with torch.no_grad(): lg = m(pixel_values=ts.flip(3) if v else ts).logits
+                if v: lg = lg.flip(3)
+                P = P + torch.nn.functional.interpolate(lg, size=x.shape[:2], mode="bilinear", align_corners=False).softmax(1)[0]; n += 1
+        return (P / n).numpy()
     if max(H, W) <= 1.5 * TESELA: return una(img)
     paso = TESELA // 2; P = np.zeros((len(CLASES), H, W), np.float32); n = np.zeros((H, W), np.float32)
     ys = sorted(set(list(range(0, max(H - TESELA, 0) + 1, paso)) + [max(H - TESELA, 0)]))
@@ -117,9 +131,37 @@ def huecos_de(P, escala, area_min=12):
             if s is None: continue
             dentro = L[s] == i; a = int(dentro.sum())
             if a < area_min: continue
-            y0, y1, x0, x1 = s[0].start, s[0].stop, s[1].start, s[1].stop
-            out.append(dict(clase=CLASES[c], confianza=round(float(conf[s][dentro].mean()), 3),
-                            caja_px=[round(x0 / sx, 1), round(y0 / sy, 1), round(x1 / sx, 1), round(y1 / sy, 1)]))
+            for (y0, y1, x0, x1), d in (_partir(dentro, s[0].start, s[1].start) if PARTIR else [((s[0].start, s[0].stop, s[1].start, s[1].stop), dentro)]):
+                if d.sum() < area_min: continue
+                out.append(dict(clase=CLASES[c], confianza=round(float(conf[y0:y1, x0:x1][d].mean()), 3),
+                                caja_px=[round(x0 / sx, 1), round(y0 / sy, 1), round(x1 / sx, 1), round(y1 / sy, 1)]))
+    return out
+
+
+def _tramos(cob, umbral, minimo=2):
+    """Tramos seguidos donde la cobertura pasa del umbral (al menos «minimo» px)."""
+    on = np.r_[False, cob >= umbral, False]; d = np.diff(on.astype(int)); a, b = np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]
+    return [(i, j) for i, j in zip(a, b) if j - i >= minimo]
+
+
+def _partir(dentro, y0, x0):
+    """Separa una mancha que junta varios huecos (el modelo a veces los une por el alféizar o por una sombra): por columnas, donde la
+    cobertura de la mancha cae por debajo de PARTIR_VALLE de su máximo (los trozos de un mismo hueco, partidos por un parteluz, los
+    vuelve a juntar _juntar_trozos); y por filas solo si la mancha es mucho más alta que ancha (dos huecos de plantas seguidas).
+    Devuelve [((y0, y1, x0, x1), máscara del trozo)]."""
+    out = []
+    H, W = dentro.shape
+    cols = _tramos(dentro.mean(0), PARTIR_VALLE * dentro.mean(0).max()) if W > 1.3 * H else [(0, W)]
+    for a, b in cols or [(0, W)]:
+        d = dentro[:, a:b]; filas_d = np.nonzero(d.any(1))[0]
+        if not len(filas_d): continue
+        d = d[filas_d[0]:filas_d[-1] + 1]; ya = filas_d[0]; h, w = d.shape
+        filas = _tramos(d.mean(1), PARTIR_VALLE * d.mean(1).max(), 3) if h > 2.6 * w else [(0, h)]
+        for p, q in filas or [(0, h)]:
+            e = d[p:q]; cs = np.nonzero(e.any(0))[0]
+            if not len(cs): continue
+            e = e[:, cs[0]:cs[-1] + 1]
+            out.append(((y0 + ya + p, y0 + ya + q, x0 + a + cs[0], x0 + a + cs[-1] + 1), e))
     return out
 
 
@@ -164,6 +206,25 @@ def paso_fino(img, filas, paso0, correlacion_min=0.6, margen=0.15):
     return float(ps[i] + d * 0.25), float(c[i])
 
 
+def _peine(yc, pesos, m_por_px):
+    """La rejilla de plantas que mejor explica las filas de huecos, buscando el paso dentro de lo que mide una planta de verdad
+    (PLANTA_M, en metros; la escala la da m_por_px). Cada paso candidato se puntúa con las filas que caen cerca de una línea de la rejilla
+    (pesadas por sus huecos); entre pasos casi igual de buenos gana el mayor (si no, la mitad del paso también explica todas las filas).
+    Las filas lejos de toda línea (barandillas, una escalera a media planta) quedan fuera. Devuelve (k de cada fila, dentro) o (None, None)."""
+    if len(yc) < 2 or not m_por_px: return None, None
+    pmin, pmax = PLANTA_M[0] / m_por_px, PLANTA_M[1] / m_por_px
+    if pmax <= pmin: return None, None
+    ps = np.exp(np.arange(math.log(pmin), math.log(pmax), 0.005)); mejor = []
+    for p in ps:
+        fase = np.angle(np.sum(pesos * np.exp(2j * math.pi * yc / p)))                   # media circular de las filas módulo el paso
+        a = fase / (2 * math.pi) * p; r = (yc - a) / p; r = np.abs(r - np.round(r))
+        mejor.append((float(np.sum(pesos * np.clip(1 - (r / PEINE_TOL) ** 2, 0, None))), p, a))
+    top = max(s for s, _, _ in mejor)
+    s, p, a = max((x for x in mejor if x[0] >= 0.97 * top), key=lambda x: x[1])
+    k = np.round((yc - a) / p).astype(int); r = np.abs((yc - a) / p - k); dentro = r <= PEINE_TOL
+    return k - k.min(), dentro
+
+
 def contar(huecos, m_por_px, alto_cara=None, img=None):
     """De los huecos (en px de la foto original) a las filas, las plantas y el paso. Es la parte que no depende del modelo: se puede
     pasar con huecos de cualquier lector. Con la foto (img), el paso se afina sobre ella (paso_fino). Devuelve el mismo diccionario
@@ -185,16 +246,32 @@ def contar(huecos, m_por_px, alto_cara=None, img=None):
     if len(filas) < 2:
         R["por_que_no"] = "solo se ve una fila de huecos: no hay paso entre plantas que medir"; return R
     # ¿enderezada? cada fila con tres huecos o más tiene que ser horizontal
-    ang = []
+    ang, y_ang = [], []
     for f in filas:
         if len(f) < 3: continue
-        c = np.array([_centro(h) for h in f]); ang.append(math.degrees(math.atan(np.polyfit(c[:, 0], c[:, 1], 1)[0])))
-    if ang and (np.median(np.abs(ang)) > INCLINACION_MAX or (len(ang) >= 2 and np.ptp(ang) > 2 * INCLINACION_MAX)):
+        c = np.array([_centro(h) for h in f])
+        if INCLINACION_ROBUSTA:                                                  # mediana de las pendientes entre pares (un hueco mal leído no la tuerce)
+            i, j = np.triu_indices(len(c), 1); dx = c[j, 0] - c[i, 0]; ok = np.abs(dx) > 1e-6
+            ang.append(math.degrees(math.atan(float(np.median((c[j, 1] - c[i, 1])[ok] / dx[ok]))))); y_ang.append(float(c[:, 1].mean()))
+        else: ang.append(math.degrees(math.atan(np.polyfit(c[:, 0], c[:, 1], 1)[0])))
+    if INCLINACION_ROBUSTA and len(ang) >= 3:                                     # una cara sin enderezar: las filas giran de arriba abajo
+        a_, y_ = np.array(ang), np.array(y_ang); i, j = np.triu_indices(len(a_), 1); dy = y_[j] - y_[i]; ok = np.abs(dy) > 1e-6
+        giro = abs(float(np.median((a_[j] - a_[i])[ok] / dy[ok]))) * float(np.ptp(y_)) if ok.any() else 0.0
+    else: giro = float(np.ptp(ang)) if len(ang) >= 2 else 0.0
+    if ang and (np.median(np.abs(ang)) > INCLINACION_MAX or giro > 2 * INCLINACION_MAX):
         R["por_que_no"] = (f"la cara no está enderezada: las filas de huecos se inclinan entre {min(ang):.1f}° y {max(ang):.1f}° "
                            f"(se admiten {INCLINACION_MAX:.0f}°)"); return R
     # la rejilla: y = a + paso·k, por mínimos cuadrados con el centro de cada hueco
     yc = np.array([np.mean([_centro(h)[1] for h in f]) for f in filas]); d = np.diff(yc)
-    p0 = float(np.median(d)); k_fila = np.r_[0, np.cumsum(np.maximum(1, np.round(d / p0)))].astype(int)
+    if REJILLA_PEINE:
+        k_fila, dentro = _peine(yc, np.array([len(f) for f in filas], float), m_por_px)
+        if k_fila is not None and len(set(k_fila[dentro].tolist())) >= 2:
+            filas = [f for f, ok in zip(filas, dentro) if ok]; yc = yc[dentro]; k_fila = k_fila[dentro]; k_fila = k_fila - k_fila[0]
+            p0 = None
+        else: k_fila = None
+    else: k_fila = None
+    if k_fila is None:
+        p0 = float(np.median(d)); k_fila = np.r_[0, np.cumsum(np.maximum(1, np.round(d / p0)))].astype(int)
     ys = np.concatenate([[_centro(h)[1] for h in f] for f in filas]); ks = np.concatenate([[k] * len(f) for k, f in zip(k_fila, filas)])
     paso, a = np.polyfit(ks, ys, 1); paso = float(paso); a = float(a); de, corr = "huecos del modelo", None
     if img is not None:

@@ -66,6 +66,12 @@
    "de": "Pablo",
    "cita": "Que pasen ya un edificio real, y si no pueden conseguirlo a la primera con el tanatorio de Kyiv, que me lo digan.",
    "que_quiere": "Que el control del equipo sea si sale un edificio real, no cuántas pruebas pasan. Primer intento: el Crematorio, de principio a fin y una sola vez."
+  },
+  {
+   "fecha": "2026-12-07",
+   "de": "Pablo",
+   "cita": "El usuario viene aquí a representar un edificio, no a leer. Un visor que sean tres: en planta, en alzado y que se mueva. Arriba, la foto de Google Maps, que el usuario escala a mano y mide; en los otros visores pone fotos con arrastrar y soltar y dice dónde está esa medida; y puede guardar esas vistas para ayudar al algoritmo. También el grupo de fotos, que se vea bien, y para subir más.",
+   "que_quiere": "Una herramienta para representar el edificio midiendo en metros sobre sus imágenes, sin texto que leer."
   }
  ],
  "decisiones": [
@@ -314,6 +320,19 @@
    "afecta": [
     "specs/A2_el_agente.md",
     "specs/pruebas/test_A2_agente.py"
+   ]
+  },
+  {
+   "id": "D21",
+   "fecha": "2026-12-07",
+   "de": "Pablo",
+   "decision": "La interfaz es la Mesa del edificio (pantalla/mesa_del_edificio.html): tres visores (planta sobre el satélite, alzado con las fotos y 3D), la escala la pone el usuario a mano, las fotos se arrastran al alzado, la referencia del alzado es una medida de la planta y cada pieza toma su altura de ahí; debajo, la tira de fotos del edificio con su botón para subir más. Lo que el usuario hace se guarda en la base de datos de la página (colección edificios), que Claude lee.",
+   "por_que": "Pablo: «el usuario viene aquí a representar un edificio, no viene aquí a leer». La interfaz anterior (planos del tablero, cajas de puntos y mucho texto) le resultaba absurda.",
+   "se_queda": "El visor de STL (pantalla/visor_stl.html) para ver volúmenes terminados.",
+   "descartado": "La Mesa del 04/12, que salía del bucle antiguo del tablero.",
+   "estado": "vigente",
+   "afecta": [
+    "pantalla/mesa_del_edificio.html"
    ]
   }
  ],

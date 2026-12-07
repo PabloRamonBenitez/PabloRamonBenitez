@@ -86,6 +86,46 @@
    "numero": 0.67
   },
   {
+   "comprobacion": "piezas_que_se_cruzan",
+   "correcciones": "C09",
+   "que": "«bloque» y «torre» se meten una en otra 5767 m³ (26 % de la menor): su línea de encuentro tiene que salir de una foto",
+   "gravedad": "aviso",
+   "pieza": "bloque+torre",
+   "numero": 0.26
+  },
+  {
+   "comprobacion": "piezas_que_se_cruzan",
+   "correcciones": "C09",
+   "que": "«bloque» y «disco» se meten una en otra 585 m³ (6 % de la menor): su línea de encuentro tiene que salir de una foto",
+   "gravedad": "aviso",
+   "pieza": "bloque+disco",
+   "numero": 0.06
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista planta se trazó sin decir con qué fuente y la mejor fuente según la cadena es «google_earth» (captura de Google Earth con medidas)",
+   "gravedad": "aviso",
+   "pieza": "bloque_bajo",
+   "vista": "planta"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista lateral se trazó sin decir con qué fuente y la mejor fuente según la cadena es «aerea_epoca» (abatimiento)",
+   "gravedad": "aviso",
+   "pieza": "platillo",
+   "vista": "lateral"
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista planta se trazó sin decir con qué fuente y la mejor fuente según la cadena es «google_earth» (captura de Google Earth con medidas)",
+   "gravedad": "aviso",
+   "pieza": "platillo",
+   "vista": "planta"
+  },
+  {
    "comprobacion": "cerradas",
    "correcciones": "C54",
    "que": "solo 2 de 52 variables (4 %) están cerradas con dos fuentes independientes",
@@ -137,6 +177,6 @@
  ],
  "resumen": {
   "fallan": 5,
-  "avisos": 7
+  "avisos": 12
  }
 }

@@ -27,6 +27,9 @@ El proceso
   peticiones_a_pablo   C03          se le pide a Pablo algo que ya dio (una medida de Google de una pieza que ya la tiene)
   huecos_iguales       C22          huecos de una misma fila con tamaños distintos sin que una foto lo diga
   detalle_antes_que_cuerpo  C56     detalles puestos sobre una pieza que todavía no devuelve sus alzados
+  piezas_que_se_cruzan C09          dos piezas que se meten una en otra más de un 1 % de la menor (la línea de encuentro sale de una foto)
+  textos_para_pablo    C14 C21      lo que se le enseña a Pablo lleva nombres internos, códigos de fotos o jerga
+  fuente_elegida       C39          una vista trazada con otra foto que la que la cadena elige como mejor para esa pieza
 Cada una devuelve hallazgos {comprobacion, correcciones, pieza, vista, que, numero, gravedad: "falla" | "aviso"}.
 Uso (desde producto/): python -m proceso.comprobaciones [casos/<edificio> …]   (sin carpetas: todos los casos con tres_vistas.json)"""
 import json, os, sys
@@ -43,7 +46,8 @@ def _lee(carpeta, nombre):
 CORRECCIONES = dict(alzados_devueltos="C28 C13 C50", barrido_entre_formas="C18 C34", formas_inventadas="C02", partes_sin_volumen="C04", apoyo="C67",
                     cuerpos_sueltos="C63", escalones_dudosos="C55", angulos_por_defecto="C26", vistas_sin_escala="C12 C02", bordes_de_fotos="C18 C49",
                     bordes_a_ojo="C19", cobertura_de_fotos="C01 C54", escala_con_objetos="C12", valores_sin_fuente="C62", margen_por_defecto="C69",
-                    cerradas="C54", peticiones_a_pablo="C03", huecos_iguales="C22", detalle_antes_que_cuerpo="C56")
+                    cerradas="C54", peticiones_a_pablo="C03", huecos_iguales="C22", detalle_antes_que_cuerpo="C56", piezas_que_se_cruzan="C09",
+                    textos_para_pablo="C14 C21", fuente_elegida="C39")
 
 
 def _hallazgo(comprobacion, que, gravedad="falla", **k): return dict(comprobacion=comprobacion, correcciones=CORRECCIONES.get(comprobacion, ""), que=que, gravedad=gravedad, **k)
@@ -323,6 +327,62 @@ def detalle_antes_que_cuerpo(doc, fallan):
             for v in (doc.get("detalles") or {}) if v in malas]
 
 
+def piezas_que_se_cruzan(S, doc, umbral=0.01):
+    """Dos piezas que se meten una en otra más de un 1 % del volumen de la menor: donde se tocan dos cuerpos, la línea de encuentro sale de
+    las fotos que la ven, y ninguno atraviesa al otro (C09). Aviso: a veces se solapan a propósito para que la unión cierre."""
+    P = [(i, m) for i, m in S["piezas"].items()]; out = []
+    for a in range(len(P)):
+        for b in range(a + 1, len(P)):
+            (i, A), (j, B) = P[a], P[b]; c = (A ^ B).volume(); menor = min(A.volume(), B.volume())
+            if menor > 0 and c > umbral * menor:
+                out.append(_hallazgo("piezas_que_se_cruzan", f"«{i}» y «{j}» se meten una en otra {c:.0f} m³ ({c / menor * 100:.0f} % de la menor): su línea de encuentro tiene que salir de una foto",
+                                     pieza=f"{i}+{j}", numero=round(c / menor, 2), gravedad="aviso"))
+    return out
+
+
+def textos_para_pablo(carpeta):
+    """Lo que se le enseña a Pablo (qué le queda a cada pieza) no lleva códigos de fotos, nombres internos con guiones bajos ni jerga."""
+    import re
+    from .que_le_queda import que_le_queda
+    try: Q = que_le_queda(carpeta)
+    except Exception: return []
+    textos = []
+    def recoger(x):
+        if isinstance(x, str): textos.append(x)
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                if k not in ("id", "pieza", "fuente", "foto", "variables", "clave", "quien", "encargo", "herramienta", "responde_en", "tipo", "estado", "referencia", "cara"): recoger(v)
+        elif isinstance(x, list):
+            for v in x: recoger(v)
+    recoger(Q); malos = set()
+    for t in textos:
+        malos |= set(re.findall(r"\b[0-9a-f]{12,}\b", t)) | set(re.findall(r"\b[a-z]+_[a-z_]+\b", t)) | set(re.findall(r"\b\w+\.(?:json|py|stl)\b", t))
+    return [_hallazgo("textos_para_pablo", f"lo que se le enseña lleva {len(malos)} nombre(s) internos o códigos: {', '.join(sorted(malos)[:8])}", numero=len(malos), gravedad="aviso")] if malos else []
+
+
+def fuente_elegida(carpeta, doc):
+    """Cada vista de una pieza se traza con la fuente que la cadena elige como mejor (plano acotado › foto casi de frente › abatida), o esa
+    mejor fuente también se ha leído (C39)."""
+    C = _lee(carpeta, "cadena.json") or {}; elegida = {}
+    for p in C.get("piezas", []):
+        for tipo, v in (p.get("vistas") or {}).items():
+            if v.get("elegida"): elegida[(p["id"], tipo)] = v["elegida"]
+    usadas = {}
+    for p in doc.get("piezas", []):
+        for t in _trazos_de_pieza(p) + list(p.get("contornos", [])):
+            tr = doc["trazos"].get(t)
+            if not tr: continue
+            v = doc["vistas"][tr["vista"]]; tipo = v.get("tipo", tr["vista"])
+            usadas.setdefault((p.get("tablero"), tipo), set()).update({os.path.splitext(str(v.get(k, "")))[0] for k in ("fuente", "archivo")} | ({"google_earth"} if str((v.get("escala") or {}).get("mecanismo")) == "google_earth" else set()))
+    out = []
+    for (pieza, tipo), u in usadas.items():
+        e = elegida.get((pieza, tipo))
+        if e and e.get("fuente") and e["fuente"] not in u:
+            con = ", ".join(sorted(x for x in u if x)); con = f"con «{con}»" if con else "sin decir con qué fuente"
+            out.append(_hallazgo("fuente_elegida", f"la vista {tipo} se trazó {con} y la mejor fuente según la cadena es «{e['fuente']}» ({e.get('metodo', '')})", pieza=pieza, vista=tipo, gravedad="aviso"))
+    return out
+
+
 def todas(carpeta):
     """Todas las comprobaciones de un caso. Devuelve {"hallazgos": [...], "alzados": [lo medido por pieza y vista], "resumen"}.
     Una comprobación que se rompe no tapa a las demás: sale como aviso con el error."""
@@ -344,8 +404,11 @@ def todas(carpeta):
         H += corre("angulos_por_defecto", angulos_por_defecto, carpeta, doc) + corre("vistas_sin_escala", vistas_sin_escala, doc)
         H += corre("bordes_de_fotos", bordes_de_fotos, carpeta, doc) + corre("cobertura_de_fotos", cobertura_de_fotos, carpeta, doc)
         H += corre("huecos_iguales", huecos_iguales, doc) + corre("detalle_antes_que_cuerpo", detalle_antes_que_cuerpo, doc, h)
+        if S is not None: H += corre("piezas_que_se_cruzan", piezas_que_se_cruzan, S, doc)
+        H += corre("fuente_elegida", fuente_elegida, carpeta, doc)
     H += corre("bordes_a_ojo", bordes_a_ojo, carpeta) + corre("escala_con_objetos", escala_con_objetos, carpeta) + corre("valores_sin_fuente", valores_sin_fuente, carpeta)
     H += corre("margen_por_defecto", margen_por_defecto, carpeta) + corre("cerradas", cerradas, carpeta) + corre("peticiones_a_pablo", peticiones_a_pablo, carpeta, doc)
+    H += corre("textos_para_pablo", textos_para_pablo, carpeta)
     return dict(hallazgos=H, alzados=A, resumen=dict(fallan=sum(h["gravedad"] == "falla" for h in H), avisos=sum(h["gravedad"] == "aviso" for h in H)))
 
 

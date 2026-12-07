@@ -126,6 +126,30 @@
    "numero": 0.07
   },
   {
+   "comprobacion": "piezas_que_se_cruzan",
+   "correcciones": "C09",
+   "que": "«arco» y «vela» se meten una en otra 309 m³ (93 % de la menor): su línea de encuentro tiene que salir de una foto",
+   "gravedad": "aviso",
+   "pieza": "arco+vela",
+   "numero": 0.93
+  },
+  {
+   "comprobacion": "piezas_que_se_cruzan",
+   "correcciones": "C09",
+   "que": "«arco_n» y «vela_n» se meten una en otra 312 m³ (93 % de la menor): su línea de encuentro tiene que salir de una foto",
+   "gravedad": "aviso",
+   "pieza": "arco_n+vela_n",
+   "numero": 0.93
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista lateral se trazó con «7fd6101bd77b2e» y la mejor fuente según la cadena es «fe89db13e8f15e» (alzado casi de frente)",
+   "gravedad": "aviso",
+   "pieza": "sala_sur",
+   "vista": "lateral"
+  },
+  {
    "comprobacion": "bordes_a_ojo",
    "correcciones": "C19",
    "que": "la comparación con esta foto se hace con una cámara puesta a ojo, sin situar: vale para recto contra curvo, no para medir",
@@ -236,6 +260,6 @@
  ],
  "resumen": {
   "fallan": 13,
-  "avisos": 8
+  "avisos": 11
  }
 }

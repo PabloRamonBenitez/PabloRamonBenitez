@@ -98,7 +98,7 @@
     }
    ],
    "falta": [],
-   "siguiente": "Bloque bajo: falta fondo. La mejor fuente es «aerea_epoca», pero no hay herramienta para medirlo ahí: ya se intentó en esa foto y el algoritmo rechazó la respuesta (hay pocas líneas dentro de la cara para fijar su fuga). Se puede pasar a otra foto (con una persona o un coche a su lado) o medirlo en Google Earth."
+   "siguiente": "Bloque bajo: falta fondo. La mejor fuente es «aerea_epoca», pero no hay herramienta para medirlo ahí: ya se intentó en esa foto y el algoritmo rechazó la respuesta (hay pocas líneas dentro de la cara para fijar su fuga). Hay que leerlo de las medidas de Google Earth que ya se dieron de esta pieza, o pasar a otra foto."
   },
   {
    "id": "banda_entre_plantas",
@@ -148,7 +148,7 @@
    "trazada": null,
    "comprobaciones": [],
    "falta": [],
-   "siguiente": "Banda entre plantas: falta posición a lo ancho y ancho. La mejor fuente es «aerea_bn_aportada_por_pablo», pero no hay herramienta para medirlo ahí: lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal), así que no sería una segunda fuente independiente. Haría falta una fuente que no dependa de esa: una foto con una persona o un coche a su lado."
+   "siguiente": "Banda entre plantas: falta posición a lo ancho y ancho. La mejor fuente es «aerea_bn_aportada_por_pablo», pero no hay herramienta para medirlo ahí: lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal), así que no sería una segunda fuente independiente. Se puede pasar a otra foto."
   },
   {
    "id": "entrada",
@@ -198,7 +198,7 @@
    "trazada": null,
    "comprobaciones": [],
    "falta": [],
-   "siguiente": "Entrada principal: falta posición a lo ancho y ancho. La mejor fuente es «aerea_bn_aportada_por_pablo», pero no hay herramienta para medirlo ahí: lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal), así que no sería una segunda fuente independiente. Haría falta una fuente que no dependa de esa: una foto con una persona o un coche a su lado."
+   "siguiente": "Entrada principal: falta posición a lo ancho y ancho. La mejor fuente es «aerea_bn_aportada_por_pablo», pero no hay herramienta para medirlo ahí: lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal), así que no sería una segunda fuente independiente. Se puede pasar a otra foto."
   },
   {
    "id": "platillo",
@@ -293,7 +293,7 @@
     }
    ],
    "falta": [],
-   "siguiente": "Sala en forma de disco: falta posición en fondo. La mejor fuente es «aerea_epoca», pero no hay herramienta para medirlo ahí: es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene. Se puede medir con una persona o un coche que salga a su lado en alguna foto, o en Google Earth."
+   "siguiente": "Sala en forma de disco: falta posición en fondo. La mejor fuente es «aerea_epoca», pero no hay herramienta para medirlo ahí: es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene. Se puede pasar a otra foto o medirlo en Google Earth."
   },
   {
    "id": "torre",

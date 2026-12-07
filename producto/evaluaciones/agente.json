@@ -1,0 +1,49 @@
+{
+ "precision_si": 1.0,
+ "recuperacion": 0.672,
+ "vista": 0.946,
+ "lado_con_gps": 0.5,
+ "fotos": 91,
+ "cuentas": {
+  "si_del_agente": 39,
+  "si_bien": 39,
+  "si_de_la_lectura": 58,
+  "vista_medidas": 56,
+  "vista_bien": 53,
+  "lado_medidas": 10,
+  "lado_bien_con_el_mejor_frente": 5,
+  "el_mejor_frente": 77
+ },
+ "ajenas_dadas_por_buenas": [],
+ "vistas_falladas": [
+  {
+   "id": "fd18bc6cfcef6a",
+   "agente": "interior",
+   "lectura": "detalle"
+  },
+  {
+   "id": "6a14ea2611fdd6",
+   "agente": "calle",
+   "lectura": "interior"
+  },
+  {
+   "id": "b3bbf92391612f",
+   "agente": "calle",
+   "lectura": "interior"
+  }
+ ],
+ "no_llega": {
+  "lado_con_gps": {
+   "vale": 0.5,
+   "minimo": 0.9,
+   "por_que": "ni con el mejor frente posible (77°) sale el lado de la lectura en más de 5 de 10: fotos con casi el mismo rumbo tienen lados distintos en la lectura (depende de qué pieza se ve y de hacia dónde apunta la cámara, que no se sabe). Con la posición de la cámara sola no se puede sacar el lado"
+  }
+ },
+ "fotos_de_la_prueba": 91,
+ "faltan": 0,
+ "huella_del_codigo": "df1a44832c2e",
+ "agente": "para_el_metodo 2",
+ "fecha": "2026-12-07",
+ "etiquetas": "lectura de Claude de las 91 fotos del Crematorio (casos/crematorio/fuentes.json, las que llevan «curador»)",
+ "como": "evaluaciones/evaluar_agente.py: precisión y recuperación de «si»; vista en las del edificio que dicen desde dónde se ven; lado con posición de cámara, con el mejor frente posible (cota de arriba)"
+}

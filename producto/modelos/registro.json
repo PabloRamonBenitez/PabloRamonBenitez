@@ -1,0 +1,18 @@
+{
+ "nombre": "segformer_b0_cmp",
+ "version": "1 (29/11/2026, época 15)",
+ "archivo": "segformer_b0_cmp/model.safetensors",
+ "sha256": "cc44d82844632f0cca4b4eeb868f8c1f2466c526c1d4fb55e1dc59f229934746",
+ "arquitectura": "SegFormer-B0, 12 clases (fondo, fachada, ventana, puerta, cornisa, antepecho, balcón, persiana, deco, moldura, pilar, local)",
+ "partida": "nvidia/segformer-b0-finetuned-ade-512-512",
+ "datos": "CMP Facade Database, base + extended (606 imágenes); reparto fijo con semilla 0: 506 entrenamiento, 40 validación, 60 prueba (entrenamiento/comun.py). Ninguna imagen de los edificios de prueba.",
+ "entrenamiento": "entrenamiento/entrenar.py: 30 épocas a 384×384, se guarda la de mejor mIoU de validación",
+ "publicado_en": "https://huggingface.co/PabloRamon/segformer-b0-fachadas-cmp",
+ "tarjeta": "modelos/TARJETA_MODELO.md",
+ "calidad": "evaluaciones/algoritmo.json",
+ "retirados": {
+  "entrenamiento/ckpt/mejor": "la misma huella que este (copia repetida)",
+  "entrenamiento/ckpt_v2/mejor": "c8430ab86895ac5f9731176a59ff444af4189460820a1a61c791b415c89797e1: segunda versión: algo mejor en píxeles, pero contaba peor las plantas (entrenamiento/comparacion_v1_v2.json); queda en el historial de git",
+  "entrenamiento/ckpt_syn/mejor": "59ab8d3d0da69ce60404bb2344828a6c1c00ba46b544ce90e8f0601dca3bc40e: entrenada con imágenes sacadas de la respuesta del examen; no se puede usar en el examen; queda en el historial de git"
+ }
+}

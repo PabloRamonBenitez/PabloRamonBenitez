@@ -129,6 +129,7 @@ def nombre_fuente(fid, imagenes):
     if fid == "google_earth": return "Google Earth"
     i = imagenes.get(fid)
     if i is None: return f"la fuente «{fid.replace('_', ' ')}»"
+    if i.get("es_plano"): return f"el plano «{i['nombre']}»"
     base = "la ortofoto" if fid.startswith("ortofoto") else VISTA.get(i.get("vista"), "la fuente")
     q = _quien(i.get("autor")); año = i.get("año") or (re.search(r"(1[89]\d\d|20\d\d)\)?\s*$", str(i.get("autor") or "")) or [None, None])[1]
     return " ".join(x for x in (base, q, f"({año})" if año and str(año) not in q else "") if x)
@@ -159,10 +160,15 @@ def _medida(x, imagenes, convenio=False):
 
 
 def _imagenes(carpeta):
+    """Las fuentes con nombre: las imágenes de fuentes.json y los planos de planos.json (para decirlas en palabras, nunca por su código)."""
+    out = {}
     f = os.path.join(carpeta, "fuentes.json") if carpeta else None
-    if not f or not os.path.exists(f): return {}
-    F = json.load(open(f, encoding="utf-8"))
-    return {i["id"]: i for i in (F.get("imagenes") or []) if i.get("id")}
+    if f and os.path.exists(f): out = {i["id"]: i for i in (json.load(open(f, encoding="utf-8")).get("imagenes") or []) if i.get("id")}
+    g = os.path.join(carpeta, "planos.json") if carpeta else None
+    if g and os.path.exists(g):
+        for p in json.load(open(g, encoding="utf-8")).get("planos", []):
+            if p.get("id") and p["id"] not in out: out[p["id"]] = dict(id=p["id"], es_plano=True, nombre=p.get("nombre") or p["id"].replace("_", " "))
+    return out
 
 
 def piezas(tablero, estado, carpeta=None):

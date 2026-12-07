@@ -194,9 +194,9 @@ def _sin_herramienta(c, hueco, im):
                 f"ya se intentó en esa foto: no se puede {motivo}" if agente else f"ya se intentó en esa foto y el algoritmo rechazó la respuesta ({motivo})")
     dependen = [h for h in _herramientas(c, hueco, im, False) if not _independiente(c, hueco, h)]
     if dependen:
-        de = sorted(c.ya_lo_dan(hueco["pieza"], hueco["falta"]))
-        return ("no sería independiente", f"Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da ({', '.join(de)}): no sería una segunda fuente independiente.",
-                f"lo que lo mediría en esa foto se apoya en lo mismo que ya lo da ({', '.join(de)}), así que no sería una segunda fuente independiente")
+        de = ", ".join(f"«{x}»" for x in sorted(c.ya_lo_dan(hueco["pieza"], hueco["falta"])))        # entre «»: así lo de enseñar lo cambia por su nombre (C14)
+        return ("no sería independiente", f"Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da ({de}): no sería una segunda fuente independiente.",
+                f"lo que lo mediría en esa foto se apoya en lo mismo que ya lo da ({de}), así que no sería una segunda fuente independiente")
     if set(vs) & {"x", "y"} and p.get("forma") not in CAJAS and im.get("vista") in FOTOS:
         mide = bool(set(vs) & {"W", "D", "H", "z", "zt", "radio"})          # además de situarla, hay que medirla
         return ("solo proporciones", "Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene" + (", y para medirla haría falta otra pieza redonda de radio conocido en la misma foto" if mide else "") + ". Se puede situar en una vista desde arriba o en Google Earth.",

@@ -4,10 +4,11 @@ Fecha: 07/12/2026. El mismo contenido, para programas, está en `producto/proces
 
 
 
+
 ## Qué corre ya solo (07/12/2026)
 
-29 de las 74 comprobables tienen ya su comprobación en el programa (proceso/comprobaciones.py, proceso/examen.py y
-proceso/puerta.py); las veces que Pablo las dijo suman 194 de 431. Se pasan todas con `python -m proceso.puerta`.
+30 de las 74 comprobables tienen ya su comprobación en el programa (proceso/comprobaciones.py, proceso/examen.py y
+proceso/puerta.py); las veces que Pablo las dijo suman 197 de 431. Se pasan todas con `python -m proceso.puerta`.
 
 | N.º | Veces | Comprobación |
 |---|---|---|
@@ -34,8 +35,9 @@ proceso/puerta.py); las veces que Pablo las dijo suman 194 de 431. Se pasan toda
 | C54 | 3 | cobertura_de_fotos, cerradas |
 | C55 | 3 | escalones_dudosos |
 | C56 | 3 | detalle_antes_que_cuerpo |
+| C61 | 3 | rotulos |
 | C62 | 2 | valores_sin_fuente |
-| C63 | 2 | cuerpos_sueltos |
+| C63 | 2 | cuerpos_sueltos y archivo_3d (que cierre) |
 | C67 | 2 | apoyo |
 | C69 | 2 | margen_por_defecto |
 | C77 | 1 | la cadena elige formas generales; nunca un barrido entre secciones distintas |

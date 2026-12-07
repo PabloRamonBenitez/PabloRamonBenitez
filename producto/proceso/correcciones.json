@@ -790,7 +790,7 @@
   "comprobable": true,
   "como_comprobar": "Llevar al producto maqueta_salut/calidad_grafica.py (se ejecuta al guardar cada hoja): rótulos que se pisan, sobre líneas sin halo, cortados por el marco, fuera de su dibujo o fuera de la hoja = 0 en cada lámina que se enseña.",
   "solo_de_un_edificio": false,
-  "comprobacion_hecha": null
+  "comprobacion_hecha": "rotulos"
  },
  {
   "id": "C62",
@@ -816,7 +816,7 @@
   "comprobable": true,
   "como_comprobar": "Sobre cada STL (maqueta_salut/stl_limpio.py → comprobar ya lo hace allí; falta en el producto): estanco, 0 aristas no manifold, 0 aristas abiertas, número de cuerpos = número de partes declaradas, ningún cuerpo de menos del 0,1 % del volumen total, volumen igual al del modelo ±0,5 %; en los cortes, el área de la sección justo por encima y por debajo no salta más de un 5 %.",
   "solo_de_un_edificio": false,
-  "comprobacion_hecha": "cuerpos_sueltos"
+  "comprobacion_hecha": "cuerpos_sueltos y archivo_3d (que cierre)"
  },
  {
   "id": "C64",

@@ -431,6 +431,21 @@ def _cotas_pedidas(doc, ejes):
         _cota(ejes[tipo], p, q, (c["texto"] + " " if c.get("texto") else "") + f"{math.dist(p, q):.2f}", c.get("fuera", -1.2))
 
 
+def rotulos_que_se_pisan(fig, minimo=0.15):
+    """Los rótulos de una lámina que se pisan entre sí (más de un 15 % del menor) o que se salen de la hoja (C61). Devuelve
+    (pares que se pisan, rótulos que se salen)."""
+    fig.canvas.draw(); r = fig.canvas.get_renderer(); W, H = fig.canvas.get_width_height()
+    T = [t for t in list(fig.texts) + [t for ax in fig.axes for t in ax.texts] if t.get_visible() and t.get_text().strip()]
+    B = [t.get_window_extent(r) for t in T]; pisan, salen = [], []
+    for a in range(len(T)):
+        ba = B[a]
+        if ba.x0 < -1 or ba.y0 < -1 or ba.x1 > W + 1 or ba.y1 > H + 1: salen.append(T[a].get_text()[:40])
+        for b in range(a + 1, len(T)):
+            bb = B[b]; w = min(ba.x1, bb.x1) - max(ba.x0, bb.x0); h = min(ba.y1, bb.y1) - max(ba.y0, bb.y0)
+            if w > 0 and h > 0 and w * h > minimo * min(ba.width * ba.height, bb.width * bb.height): pisan.append((T[a].get_text()[:40], T[b].get_text()[:40]))
+    return pisan, salen
+
+
 def lamina(doc, S, salida, titulo=None):
     """Las tres vistas a la misma escala y colocadas como en un plano (frontal arriba, planta debajo con el frente abajo, lateral al lado),
     con las cotas generales, la altura de cada pieza y las cotas que pida el documento; al lado, el volumen y las comprobaciones."""
@@ -486,6 +501,8 @@ def lamina(doc, S, salida, titulo=None):
     barra = fig.add_axes([0.56, 0.006, 12 / W, 0.02]); barra.set_xlim(-1, 11); barra.set_ylim(0, 1); barra.axis("off")
     for t in range(0, 10, 2): barra.add_patch(plt.Rectangle((t, 0.5), 1, 0.3, color="k")); barra.add_patch(plt.Rectangle((t + 1, 0.5), 1, 0.3, fill=False, lw=0.5))
     barra.text(0, 0, "0", fontsize=6, ha="center"); barra.text(10, 0, "10 m", fontsize=6, ha="center")
+    pisan, salen = rotulos_que_se_pisan(fig)
+    json.dump(dict(se_pisan=pisan, se_salen=salen), open(os.path.splitext(salida)[0] + "_rotulos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     fig.savefig(salida, dpi=170, facecolor="white"); plt.close(fig); return salida
 
 

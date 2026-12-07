@@ -183,3 +183,12 @@ def test_cono_da_aristas_rectas_y_su_base_sale_de_dos_vistas():
         for r in (0.25, 0.5, 0.75):
             p = A + r * (B[k] - A); cubo = m3.Manifold.cube([0.05, 0.05, 0.05], True).translate(p)
             assert 0.3 * cubo.volume() < (cubo ^ m).volume() < 0.7 * cubo.volume()
+
+
+def test_rotulos_que_se_pisan_o_se_salen():
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    from proceso.tres_vistas import rotulos_que_se_pisan
+    fig = plt.figure(figsize=(4, 3)); fig.text(0.3, 0.5, "alto 12,40"); fig.text(0.32, 0.5, "ancho 8,10"); fig.text(0.1, 0.1, "solo")
+    fig.text(0.98, 0.9, "esto se sale de la hoja por la derecha")
+    pisan, salen = rotulos_que_se_pisan(fig); plt.close(fig)
+    assert len(pisan) == 1 and len(salen) == 1

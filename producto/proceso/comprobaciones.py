@@ -30,6 +30,7 @@ El proceso
   piezas_que_se_cruzan C09          dos piezas que se meten una en otra más de un 1 % de la menor (la línea de encuentro sale de una foto)
   textos_para_pablo    C14 C21      lo que se le enseña a Pablo lleva nombres internos, códigos de fotos o jerga
   fuente_elegida       C39          una vista trazada con otra foto que la que la cadena elige como mejor para esa pieza
+  rotulos              C61          rótulos de la lámina que se pisan o se salen de la hoja
 Cada una devuelve hallazgos {comprobacion, correcciones, pieza, vista, que, numero, gravedad: "falla" | "aviso"}.
 Uso (desde producto/): python -m proceso.comprobaciones [casos/<edificio> …]   (sin carpetas: todos los casos con tres_vistas.json)"""
 import json, os, sys
@@ -47,7 +48,7 @@ CORRECCIONES = dict(alzados_devueltos="C28 C13 C50", barrido_entre_formas="C18 C
                     cuerpos_sueltos="C63", escalones_dudosos="C55", angulos_por_defecto="C26", vistas_sin_escala="C12 C02", bordes_de_fotos="C18 C49",
                     bordes_a_ojo="C19", cobertura_de_fotos="C01 C54", escala_con_objetos="C12", valores_sin_fuente="C62", margen_por_defecto="C69",
                     cerradas="C54", peticiones_a_pablo="C03", huecos_iguales="C22", detalle_antes_que_cuerpo="C56", piezas_que_se_cruzan="C09",
-                    textos_para_pablo="C14 C21", fuente_elegida="C39")
+                    textos_para_pablo="C14 C21", fuente_elegida="C39", rotulos="C61", archivo_3d="C63")
 
 
 def _hallazgo(comprobacion, que, gravedad="falla", **k): return dict(comprobacion=comprobacion, correcciones=CORRECCIONES.get(comprobacion, ""), que=que, gravedad=gravedad, **k)
@@ -179,8 +180,12 @@ def apoyo(S, doc, tolerancia=0.9):
 
 
 def cuerpos_sueltos(S):
-    """Trozos que no tocan el suelo ni otra pieza (flotan) y trocitos de menos del 0,1 % del volumen."""
+    """Trozos que no tocan el suelo ni otra pieza (flotan) y trocitos de menos del 0,1 % del volumen; y que el archivo 3D que se guarda
+    cierre (C63)."""
+    from .tres_vistas import malla
     total = S["total"]; vt = total.volume(); out = []
+    g = malla(total)
+    if not g.is_watertight: out.append(_hallazgo("archivo_3d", "el archivo 3D que se guarda no cierra (tiene aristas abiertas)"))
     for c in total.decompose():
         b = c.bounding_box(); v = c.volume(); centro = [round((b[0] + b[3]) / 2, 1), round((b[1] + b[4]) / 2, 1)]
         if b[2] > 0.05: out.append(_hallazgo("cuerpos_sueltos", f"un trozo de {v:.1f} m³ flota: no toca el suelo (está a {b[2]:.2f} m) ni ninguna otra pieza (centro en planta {centro})", numero=round(b[2], 2)))
@@ -383,6 +388,18 @@ def fuente_elegida(carpeta, doc):
     return out
 
 
+def rotulos(doc, S):
+    """La lámina se dibuja en un archivo de paso y se miran sus rótulos: ninguno pisa a otro ni se sale de la hoja."""
+    import tempfile
+    from .tres_vistas import lamina
+    with tempfile.TemporaryDirectory() as d:
+        ruta = os.path.join(d, "lamina.png"); lamina(doc, S, ruta); R = json.load(open(os.path.join(d, "lamina_rotulos.json"), encoding="utf-8"))
+    out = []
+    if R["se_pisan"]: out.append(_hallazgo("rotulos", f"{len(R['se_pisan'])} pareja(s) de rótulos se pisan en la lámina; por ejemplo «{R['se_pisan'][0][0]}» con «{R['se_pisan'][0][1]}»", numero=len(R["se_pisan"])))
+    if R["se_salen"]: out.append(_hallazgo("rotulos", f"{len(R['se_salen'])} rótulo(s) se salen de la hoja; por ejemplo «{R['se_salen'][0]}»", numero=len(R["se_salen"])))
+    return out
+
+
 def todas(carpeta):
     """Todas las comprobaciones de un caso. Devuelve {"hallazgos": [...], "alzados": [lo medido por pieza y vista], "resumen"}.
     Una comprobación que se rompe no tapa a las demás: sale como aviso con el error."""
@@ -404,7 +421,7 @@ def todas(carpeta):
         H += corre("angulos_por_defecto", angulos_por_defecto, carpeta, doc) + corre("vistas_sin_escala", vistas_sin_escala, doc)
         H += corre("bordes_de_fotos", bordes_de_fotos, carpeta, doc) + corre("cobertura_de_fotos", cobertura_de_fotos, carpeta, doc)
         H += corre("huecos_iguales", huecos_iguales, doc) + corre("detalle_antes_que_cuerpo", detalle_antes_que_cuerpo, doc, h)
-        if S is not None: H += corre("piezas_que_se_cruzan", piezas_que_se_cruzan, S, doc)
+        if S is not None: H += corre("piezas_que_se_cruzan", piezas_que_se_cruzan, S, doc) + corre("rotulos", rotulos, doc, S)
         H += corre("fuente_elegida", fuente_elegida, carpeta, doc)
     H += corre("bordes_a_ojo", bordes_a_ojo, carpeta) + corre("escala_con_objetos", escala_con_objetos, carpeta) + corre("valores_sin_fuente", valores_sin_fuente, carpeta)
     H += corre("margen_por_defecto", margen_por_defecto, carpeta) + corre("cerradas", cerradas, carpeta) + corre("peticiones_a_pablo", peticiones_a_pablo, carpeta, doc)

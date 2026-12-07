@@ -143,3 +143,10 @@ Antes de pedirte nada mira los aportes, y antes de retirar algo escribe la decis
 3. **Si tus documentos y tu código pueden ir al repositorio**, que es público: la especificación del agente y archiscan.
 
 Siguen pendientes las dos preguntas de antes: los pisos de la maqueta y cómo contar los tres intentos.
+
+**Respuestas de Pablo (07/12):**
+1. «Tienes mi visto bueno»: todo a la rama principal, con una petición de cambios que él revisa.
+2. Su Drive, en carpetas. Está hecho: «Producto edificios 3D», con specs, documentación, aportes, fotos y datos de evaluación. Lo que hay fuera del repositorio está apuntado con su huella en `memoria/aportes/huellas.txt`.
+3. «Sí»: su especificación del agente y archiscan van al repositorio, en `memoria/aportes/`.
+
+Los pisos de la maqueta y los tres intentos quedan para después («lo vemos después»), igual que su revisión de los specs.

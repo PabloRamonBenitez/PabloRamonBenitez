@@ -79,5 +79,7 @@ Sale de lo que Pablo ha pedido y sigue sin hacerse (revisión del 07/12). Se esc
 
 ## Sin decidir
 
+Pablo, el 07/12: «lo vemos después». Las dos siguen abiertas.
+
 - **La maqueta del Salut.** Lleva pisos de 3,10 m; seis fotos medidas con perspectiva dan 2,62–2,75 m (E4 explica el error). Mientras Pablo no decida, el examen compara con la maqueta tal como está.
 - **La regla de los tres intentos.** Ver E7: se escribe «tres seguidos sin mejorar al mejor de antes».

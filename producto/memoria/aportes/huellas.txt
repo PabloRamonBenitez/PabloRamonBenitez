@@ -1,0 +1,52 @@
+# Huella (sha256) y sitio de cada archivo guardado fuera del repositorio, en el Drive de Pablo («Producto edificios 3D»).
+# Para comprobar una copia: sha256sum <archivo> y comparar con la primera columna.
+
+74ff2ccf84e317bf70bc1edd603e1e91d522cb64a2e6f7ca9dfa530ca1b7356d      45006  03 Aportes de Pablo/2026-12-01 · Tu especificación del agente (como documento de Google) · también aquí: edificio_3d_dataset_agent_spec.md
+ca694485a16ca486ca4b79994f7e338682f3d581eb184419f2a33d9d38a2ec58     974497  03 Aportes de Pablo/2026-12-01 · Conversación completa de la semana del Salut.md
+68306093d519c8e3381e1f716cbc72e7f4a47ee609b704ff732891a1077af2ac     288759  03 Aportes de Pablo/2026-12-04 · archiscan-plan-flow.zip · también aquí: archiscan-plan-flow.zip
+bdcb7be25fd7411265e616c38efb2044afd3dc43b30f2e69fd71536f8909b91d      16216  03 Aportes de Pablo/2026-12-06 · visor_stl.html · en el producto: pantalla/visor_stl.html
+9048e6111ea6bd90b8383808dc5e354dac88432fbd46bb6c28f14ea6cb325751       1693  03 Aportes de Pablo/2026-12-06 · empaquetar_stl.py · en el producto: pantalla/empaquetar_stl.py
+8bb73c83433d014b917eab1d0ad53f0dc6b233a501b6dba1663ed20b7c1a8cbc     288959  03 Aportes de Pablo/2026-12-07 · LingBot-Map y Reconstrucción 3D.pdf · lectura: LINGBOT_MAP.md
+abb702a334ab2f9f9ee6ddb541e786192a7676452b5114f565fc3db01152fb1b     216688  03 Aportes de Pablo/2026-12-07 · Tus mensajes de esta sesión (sin claves; como documento de Google)
+109fabadcf8e13c2890bcc3c4dbb3a413a5ddaec8d36e10ad7238045b9bc5838    1011081  03 Aportes de Pablo/Capturas que has mandado/2026-12-04 21.46 · captura 1.png
+228a6018c6ff6d2cc1c917b8cfee96398c15cb1deaeae32014aeb194cf95a9aa     283189  03 Aportes de Pablo/Capturas que has mandado/2026-12-04 21.46 · captura 2.png
+74304947fb3e00db39d4d4ca6b81af53a2ad4e9133eac4a53e0ffc0c87c41b6e     921261  03 Aportes de Pablo/Capturas que has mandado/2026-12-04 21.46 · captura 3.png
+5b76e6958bd8f56faf27b13bf954ce75b22fb5ed254d70954feab5220721a6bc     375495  03 Aportes de Pablo/Capturas que has mandado/2026-12-04 22.06 · captura.png
+bca20f12251b25a6b7fe42bca39fd48f9ed7a0b852e20627d25251491d6c38d6     303605  03 Aportes de Pablo/Capturas que has mandado/2026-12-05 11.09 · captura.png
+6312fc9fd9e3d0730bc81886857b104fba646014452773c4671cc6b34ae176b4    1487009  03 Aportes de Pablo/Capturas que has mandado/2026-12-05 15.29 · captura.png
+545166d481cabb340c3d6c083141c6385df796e840d8b3174de41dc7cc62eefb    1149410  03 Aportes de Pablo/Capturas que has mandado/2026-12-06 06.57 · captura 1.png
+4f895ee60b9d5b3959d38550e71be8c6bc844243ac4bc0dd9bd76f5cef9cbbde     124649  03 Aportes de Pablo/Capturas que has mandado/2026-12-06 06.57 · captura 2.jpg
+889349d2e21739f26adf9d908b70beae4fe364302835b6cd3d3b9f74994925dd     163332  03 Aportes de Pablo/Capturas que has mandado/2026-12-06 06.57 · captura 3.jpg
+7e5374aa82e024135d616b332642e464e71ecc9e8f362f6d5998fc7b00720271     746932  03 Aportes de Pablo/Capturas que has mandado/2026-12-06 22.19 · captura.png
+ecb2c162881acc32ddc420653c1b373bff86c462054f38154f0f5c66fbd993c8     689676  03 Aportes de Pablo/Capturas que has mandado/2026-12-06 22.47 · captura.png
+1738ad4abaae4be37dc8cff841ef4ea8c876f4cd0192043d5bd2ec70f039ec08     137163  03 Aportes de Pablo/Capturas que has mandado/2026-12-07 06.07 · captura.png
+3a6f2afb4d8ac316ce39a8dd3d9ad94129bc4b6b9ace55cd191a64594252080f   31094826  PENDIENTE · no está en Drive (pasa de 10 MB): vídeo del dron 02, 05/12
+4f6712ff6b5c3e8eea5d0ebcc6274bdf9b35de0ebc9a9a40aa2eebc58fdbb7db   22530171  PENDIENTE · no está en Drive (pasa de 10 MB): vídeo del dron 04, 05/12
+c3178e57d8bf1862658536b83b27aba1f846b32dc30103abe3600330a404a24b   19920358  PENDIENTE · no está en Drive (pasa de 10 MB): vídeo del dron 05, 05/12
+da9230de4436ebc972714460ff0e4202716811bc80d9095c27f8cc543e36554b   25527857  PENDIENTE · no está en Drive (pasa de 10 MB): vídeo del dron 06, 05/12
+b4b936ebdd43d80f73d7da12bd71285ecb6ba213a3a01dce72e541ed2d0a63f2   21026056  PENDIENTE · no está en Drive (pasa de 10 MB): vídeo del dron 07, 05/12
+6c0a101e0d1acc6e14fc88a7f52be83c0e363a6f38f64701623604cc29d359f6   25302768  PENDIENTE · no está en Drive (pasa de 10 MB): vídeo del dron 08, 05/12
+24f3019eaf98aea84e255e1e02b8ed72ca229dc56ad1bf6b22e058e09219a9bf     856499  04 Fotos por edificio/Salut/ALAMY.png
+cec2172e342f39e40955d442ac8b3e146644a32c7a26e2be20ad79e66dc449c9     113718  04 Fotos por edificio/Salut/F01.webp
+f84b9c4fa5356451c3f0f7a1e746e58914a5f0817ed9906551f270dfbbaa3bb8     164400  04 Fotos por edificio/Salut/F02.webp
+087005b22282e54743d816d902a17aa8b1c787a1bc153caae341bf1ab2d79ed0     195380  04 Fotos por edificio/Salut/F09.webp
+7a4689ff33bf80e4a0f05c8c4d184cf6626323c17470e232bd9dcb3b24167beb      79060  04 Fotos por edificio/Salut/F14.webp
+8be7a8693c0f9c39a87b1d84ec895cf335626344b7d61992e5dca7fc03a3cf8a     299558  04 Fotos por edificio/Salut/F15.png
+76d5f3c62d4cfe5d6072e7fefb0dadd048bd753746c44b9fb780fcf546d70e86     277388  04 Fotos por edificio/Salut/F18.webp
+857a223e292c71396a2062ee6b37a347517c8382ff74f5d9a953d1a5a99d84d4     136282  04 Fotos por edificio/Salut/F23.webp
+f75f1fe6a9c53a99238c502b85003800e4d25311ec4bf2754dbef3f9a26179a5      52876  04 Fotos por edificio/Salut/F47.webp
+7a6a7d332d0175145b882f11be019ba37776f646ec575506bae3c85508f7ab7c     134126  04 Fotos por edificio/Salut/F50.webp
+9fe39e2f93d2cbfe860348cd58c74ccd35fdb1a4e51d7129185e89b1cecfc893     370584  04 Fotos por edificio/Salut/F70.webp
+e48de0871cd6db78bf45e8ec58541b06af2170e863ea04ab6b9bdfc278da55d9     213966  04 Fotos por edificio/Salut/F71.webp
+75125eaf437102482a97c9ed97edb691c7e60e55998ba79590acb43e325394fe     125082  04 Fotos por edificio/Salut/F72.webp
+b90059d5d36e085e706abd51e4a36984be8e93cdb8a707289501adca4ecf92ab     217952  04 Fotos por edificio/Salut/F73.webp
+96017aabf84587d1cb93be9ab830506439fef07e291e810d4869c34fe8ab907b      57086  04 Fotos por edificio/Salut/F76.webp
+ea7dc8ad0a0dca92fae0344b71963f916bcd69c708a715f8a9f125cc6dbfb78c      85806  04 Fotos por edificio/Salut/F78.webp
+75a8219065248d8cfea69412a436a0ef8146e75ac45d23a41746372cf085d903     199627  04 Fotos por edificio/Instituto/inst5.jpg
+b0e87c4482191b0c1a01841be37451bce3686401da7e11bec8de8392d5125815     439754  04 Fotos por edificio/Instituto/inst10.jpg
+d19d8c678237e90d37b8b6cea7f3100babf4ecdca12e49b6e1323719015c935f     437692  04 Fotos por edificio/Instituto/aerea_epoca.jpg
+ad47bfe0d7bfaabd943792f2be42155a2e81237a89962d689fe48d6ca2f02617     188050  04 Fotos por edificio/Instituto/alzado_principal.png
+2eaada066e86c6d1b69d0c9bccdfdd924375610cd93969c37b59351fb4677ef0    6713341  05 Datos de evaluación/Crematorio · 91 fotos de la prueba del agente · parte 1 de 3.zip
+3a38dc1d6dc061a5501c0c93b23e9473fce2d524563b7b1364e5a53cdd91f576    6556779  05 Datos de evaluación/Crematorio · 91 fotos de la prueba del agente · parte 2 de 3.zip
+eb135082be084c71bd20b6ae776bfdcf08a19f84c022755adcaa0b7b50018d00    4712866  05 Datos de evaluación/Crematorio · 91 fotos de la prueba del agente · parte 3 de 3.zip
+fde036fe452d680681cbaab6708a9f9b4121187621a896427a3a651464ae83d0     974362  02 Documentación/Histórico/2026-12-06 · Diagrama de la arquitectura.png

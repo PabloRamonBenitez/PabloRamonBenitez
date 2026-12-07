@@ -32,6 +32,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - **D13 · 07/12/2026 · vigente.** Cada pieza tiene que compararse con un borde medido en al menos una foto con cámara que la ve; cada foto que la ve y no la mide es un aviso, no una falla. *Por qué:* Choque entre specs: E1.3 pedía un borde en cada foto que la ve, y en E8 el lector no marca el cuerpo bajo en F2 ni el tambor en F3 aunque se ven, y E8.1 pide la puerta en verde. La cobertura de todas las fotos la sigue pidiendo cobertura_de_fotos (C01). *Afecta a:* proceso/comprobaciones.py.
 - **D14 · 07/12/2026 · vigente.** Para el veredicto de una foto contra el volumen manda E5 (el 2 % del tramo desde el cero, igual en anillos_de_fotos y en lo_que_se_ve); el margen ensanchado por que la foto pueda estar estirada o recortada (E3) se calcula y se dice, pero no ablanda el veredicto. *Por qué:* Con el margen de E3, un error del 4 % en altura cabía y no fallaba (E5.4). *Afecta a:* proceso/comprobaciones.py, proceso/tres_vistas.py.
 - **D15 · 07/12/2026 · vigente.** El examen es su propia etapa del camino (examinar): la puerta del camino no lo pasa (puerta.pasar(examen=False)); «python -m proceso.puerta» sigue pasándolo todo. *Por qué:* Un dueño por archivo (A1.4): examen_resultado.json lo escribe solo la etapa examinar. *Afecta a:* proceso/puerta.py, proceso/examen.py, proceso/camino.py.
+- **D16 · 07/12/2026 · vigente.** tres_vistas.json pasa a formato 2 con esquema (proceso/esquema.py): cada escala y cada cero dicen de dónde salen (google:, plano:, satelite:, vista:), los supuestos van declarados con su rango y se miden en sus extremos; los tres edificios se regeneraron con su guion (--salida) sin cambiar su volumen. *Por qué:* Spec E6: la procedencia y los supuestos eran texto; una foto que tomaba su cero de otra contaba como independiente. *Se descartó:* Inventar rangos que no están en los guiones ni en sus notas: el frente del cuerpo bajo del Salut, el retranqueo de la caja alta y dos supuestos de la cámara de F70 siguen sin rango. *Se queda:* Las piezas conservan «tablero» junto a «parte» para la cadena antigua. Los 402 huecos del Instituto van a detalles.json para que regenerar no los pierda. El Salut tiene ya su google_earth.json (la visera). *Afecta a:* proceso/esquema.py, casos/.
 
 ## Conocimiento: lo aprendido, y la prueba que lo vigila
 
@@ -52,6 +53,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - Con un anillo corrido (una visera) puede haber dos cámaras que ven lo mismo; dar a la foto los radios que ya se saben (satélite con la escala de Google) quita la ambigüedad del rumbo. *Vigila:* `test_E8_1_con_datos_buenos_sale_el_edificio test_E2_5_un_ajuste_con_rumbo_libre_tarda_poco`. *De dónde:* Spec E8, 07/12.
 - El estiramiento de una foto no se supone: se mide con una forma conocida marcada en ella; si no, va al margen. *Vigila:* `foto_deformada test_E3_1_un_estiramiento_escrito_a_mano_falla`. *De dónde:* Spec E3; el error de los pisos empezó por dar por deformada una captura sin medirlo.
 - Un trazo pasa contra el volumen si el 90 % de sus puntos caen en el margen (no por la media), solo contra los bordes de su pieza, y los puntos que situaron la cámara no cuentan como prueba. *Vigila:* `test_E5_1_pasa_si_el_noventa_por_ciento_de_los_puntos_cae_en_el_margen test_E5_3_los_puntos_con_los_que_se_situa_la_camara_no_cuentan_como_prueba`. *De dónde:* Spec E5.
+- Una foto que toma su cero o su escala de otra no la comprueba: la independencia se decide por la procedencia escrita en el documento, no por el nombre de la foto. *Vigila:* `test_E6_3_una_foto_que_toma_el_cero_de_otra_no_la_comprueba fotos_independientes`. *De dónde:* Spec E6.
 
 ## Componentes
 
@@ -105,6 +107,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - **07/12/2026 · respondida.** ¿Pueden ir al repositorio su especificación del agente y archiscan? → «Sí».
 - **07/12/2026 · respondida.** ¿Se quedan en maqueta_salut/ las láminas hechas con fotos de terceros? → «Me da un poco igual»: se quedan.
 - **07/12/2026 · pendiente.** ¿Basta con que cada pieza se compare con al menos una foto que la ve (y las demás fotos que la ven, aviso), o tiene que compararse en todas? (Decisión D13 mientras tanto.)
+- **07/12/2026 · pendiente.** Para el Salut: ¿qué margen tienen el frente del cuerpo bajo (5 m por delante del eje), el retranqueo de 3 m de la caja alta y los dos supuestos de la cámara de F70? Hoy no tienen rango y no se pueden medir en sus extremos. (Antes de preguntar, buscar en sus mensajes y capturas (regla 4).)
 
 ## Documentos vivos
 

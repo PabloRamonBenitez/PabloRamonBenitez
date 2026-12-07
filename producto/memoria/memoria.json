@@ -233,6 +233,19 @@
     "proceso/examen.py",
     "proceso/camino.py"
    ]
+  },
+  {
+   "id": "D16",
+   "fecha": "2026-12-07",
+   "decision": "tres_vistas.json pasa a formato 2 con esquema (proceso/esquema.py): cada escala y cada cero dicen de dónde salen (google:, plano:, satelite:, vista:), los supuestos van declarados con su rango y se miden en sus extremos; los tres edificios se regeneraron con su guion (--salida) sin cambiar su volumen.",
+   "por_que": "Spec E6: la procedencia y los supuestos eran texto; una foto que tomaba su cero de otra contaba como independiente.",
+   "se_queda": "Las piezas conservan «tablero» junto a «parte» para la cadena antigua. Los 402 huecos del Instituto van a detalles.json para que regenerar no los pierda. El Salut tiene ya su google_earth.json (la visera).",
+   "descartado": "Inventar rangos que no están en los guiones ni en sus notas: el frente del cuerpo bajo del Salut, el retranqueo de la caja alta y dos supuestos de la cámara de F70 siguen sin rango.",
+   "estado": "vigente",
+   "afecta": [
+    "proceso/esquema.py",
+    "casos/"
+   ]
   }
  ],
  "conocimiento": [
@@ -320,6 +333,11 @@
    "leccion": "Un trazo pasa contra el volumen si el 90 % de sus puntos caen en el margen (no por la media), solo contra los bordes de su pieza, y los puntos que situaron la cámara no cuentan como prueba.",
    "prueba": "test_E5_1_pasa_si_el_noventa_por_ciento_de_los_puntos_cae_en_el_margen test_E5_3_los_puntos_con_los_que_se_situa_la_camara_no_cuentan_como_prueba",
    "de_donde": "Spec E5"
+  },
+  {
+   "leccion": "Una foto que toma su cero o su escala de otra no la comprueba: la independencia se decide por la procedencia escrita en el documento, no por el nombre de la foto.",
+   "prueba": "test_E6_3_una_foto_que_toma_el_cero_de_otra_no_la_comprueba fotos_independientes",
+   "de_donde": "Spec E6"
   }
  ],
  "componentes": {
@@ -582,6 +600,12 @@
    "pregunta": "¿Basta con que cada pieza se compare con al menos una foto que la ve (y las demás fotos que la ven, aviso), o tiene que compararse en todas?",
    "estado": "pendiente",
    "nota": "Decisión D13 mientras tanto."
+  },
+  {
+   "fecha": "2026-12-07",
+   "pregunta": "Para el Salut: ¿qué margen tienen el frente del cuerpo bajo (5 m por delante del eje), el retranqueo de 3 m de la caja alta y los dos supuestos de la cámara de F70? Hoy no tienen rango y no se pueden medir en sus extremos.",
+   "estado": "pendiente",
+   "nota": "Antes de preguntar, buscar en sus mensajes y capturas (regla 4)."
   }
  ],
  "documentos_vivos": [

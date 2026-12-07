@@ -14,6 +14,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - **01/12/2026** (Pablo): «El producto no es un agente.» → El producto es el método que va del nombre del edificio a su volumen 3D comprobado; el agente solo busca las fuentes.
 - **07/12/2026** (Pablo): «Es como si cada vez empezásemos de cero.» → Que la intención y lo aprendido no se pierdan entre sesiones: una memoria escrita en el repositorio que se lee al empezar.
 - **07/12/2026** (Pablo): «Haz un prompt para que opus funcione como product owner, diseñador ux/ui, arquitecto, usuario, programador y tester y arregle al máximo el producto.» → Implementar los specs, uno a uno, con números de antes y después (memoria/ENCARGO_EQUIPO.md).
+- **07/12/2026** (Pablo): «No quiero ni una referencia a un edificio. Tiene que ser un método.» → La arquitectura y su diagrama hablan del sistema: cada pieza por lo que hace con cualquier edificio, sin ejemplos de edificios. Lo de cada edificio va aparte.
 
 ## Decisiones
 
@@ -58,6 +59,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - Un trazo pasa contra el volumen si el 90 % de sus puntos caen en el margen (no por la media), solo contra los bordes de su pieza, y los puntos que situaron la cámara no cuentan como prueba. *Vigila:* `test_E5_1_pasa_si_el_noventa_por_ciento_de_los_puntos_cae_en_el_margen test_E5_3_los_puntos_con_los_que_se_situa_la_camara_no_cuentan_como_prueba`. *De dónde:* Spec E5.
 - Una foto que toma su cero o su escala de otra no la comprueba: la independencia se decide por la procedencia escrita en el documento, no por el nombre de la foto. *Vigila:* `test_E6_3_una_foto_que_toma_el_cero_de_otra_no_la_comprueba fotos_independientes`. *De dónde:* Spec E6.
 - Una revisión con ojos limpios encontró que la puerta podía ponerse en verde sin comparar nada (vistas «en metros» sin fuente), que el camino entregaba con el examen suspendido y que la salida no se entendía: hay que hacer de Pablo con alguien que no haya programado lo que mira. *Vigila:* `test_una_pieza_que_ninguna_fuente_compara_no_pasa_la_puerta`. *De dónde:* Revisión del 07/12 por la tarde.
+- No se le pregunta a Pablo lo que decide el método: cuántas fuentes hacen falta depende del dato que se busca (una que lo da, otra independiente que lo comprueba, y toda foto que lo ve, comparada), como en el buscaminas. *Vigila:* `test_E1_3_pieza_sin_ningun_borde_comparado_falla`. *De dónde:* Pablo, 07/12 por la tarde.
 
 ## Componentes
 
@@ -111,7 +113,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - **07/12/2026 · respondida.** ¿Dónde se guarda lo que no puede ir a un repositorio público? → En su Drive, en carpetas: «Producto edificios 3D».
 - **07/12/2026 · respondida.** ¿Pueden ir al repositorio su especificación del agente y archiscan? → «Sí».
 - **07/12/2026 · respondida.** ¿Se quedan en maqueta_salut/ las láminas hechas con fotos de terceros? → «Me da un poco igual»: se quedan.
-- **07/12/2026 · pendiente.** ¿Basta con que cada pieza se compare con al menos una foto que la ve (y las demás fotos que la ven, aviso), o tiene que compararse en todas? (Decisión D13 mientras tanto.)
+- **07/12/2026 · respondida.** ¿Basta con que cada pieza se compare con al menos una foto que la ve (y las demás fotos que la ven, aviso), o tiene que compararse en todas? → «Depende de lo que estés buscando»: es la lógica del buscaminas y del abatimiento, y la tenía que resolver el método, no preguntarla. Cada dato, con una fuente que lo da y otra independiente que lo comprueba; toda foto que lo ve, comparada. (Decisión D13 mientras tanto.)
 - **07/12/2026 · pendiente.** Para el Salut: ¿qué margen tienen el frente del cuerpo bajo (5 m por delante del eje), el retranqueo de 3 m de la caja alta y los dos supuestos de la cámara de F70? Hoy no tienen rango y no se pueden medir en sus extremos. (Antes de preguntar, buscar en sus mensajes y capturas (regla 4).)
 - **07/12/2026 · pendiente.** El agente acierta el lado de la foto 5 de cada 10 con la posición de la cámara: ¿se baja ese mínimo (0,90), o se le da hacia dónde mira el frente del edificio (por ejemplo, de Google Earth) para que lo pueda calcular? (Decisión D19 mientras tanto.)
 
@@ -121,3 +123,4 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - `docs/CORRECCIONES_PABLO.md`
 - `docs/RELEVO.md`
 - `docs/DOCUMENTACION_PRODUCTO.md`
+- `docs/arquitectura_del_metodo.html`

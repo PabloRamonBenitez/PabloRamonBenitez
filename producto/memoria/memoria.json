@@ -48,6 +48,12 @@
    "de": "Pablo",
    "cita": "Haz un prompt para que opus funcione como product owner, diseñador ux/ui, arquitecto, usuario, programador y tester y arregle al máximo el producto.",
    "que_quiere": "Implementar los specs, uno a uno, con números de antes y después (memoria/ENCARGO_EQUIPO.md)."
+  },
+  {
+   "fecha": "2026-12-07",
+   "de": "Pablo",
+   "cita": "No quiero ni una referencia a un edificio. Tiene que ser un método.",
+   "que_quiere": "La arquitectura y su diagrama hablan del sistema: cada pieza por lo que hace con cualquier edificio, sin ejemplos de edificios. Lo de cada edificio va aparte."
   }
  ],
  "decisiones": [
@@ -379,6 +385,11 @@
    "leccion": "Una revisión con ojos limpios encontró que la puerta podía ponerse en verde sin comparar nada (vistas «en metros» sin fuente), que el camino entregaba con el examen suspendido y que la salida no se entendía: hay que hacer de Pablo con alguien que no haya programado lo que mira.",
    "prueba": "test_una_pieza_que_ninguna_fuente_compara_no_pasa_la_puerta",
    "de_donde": "Revisión del 07/12 por la tarde"
+  },
+  {
+   "leccion": "No se le pregunta a Pablo lo que decide el método: cuántas fuentes hacen falta depende del dato que se busca (una que lo da, otra independiente que lo comprueba, y toda foto que lo ve, comparada), como en el buscaminas.",
+   "prueba": "test_E1_3_pieza_sin_ningun_borde_comparado_falla",
+   "de_donde": "Pablo, 07/12 por la tarde"
   }
  ],
  "componentes": {
@@ -646,8 +657,9 @@
   {
    "fecha": "2026-12-07",
    "pregunta": "¿Basta con que cada pieza se compare con al menos una foto que la ve (y las demás fotos que la ven, aviso), o tiene que compararse en todas?",
-   "estado": "pendiente",
-   "nota": "Decisión D13 mientras tanto."
+   "estado": "respondida",
+   "nota": "Decisión D13 mientras tanto.",
+   "respuesta": "«Depende de lo que estés buscando»: es la lógica del buscaminas y del abatimiento, y la tenía que resolver el método, no preguntarla. Cada dato, con una fuente que lo da y otra independiente que lo comprueba; toda foto que lo ve, comparada."
   },
   {
    "fecha": "2026-12-07",
@@ -666,6 +678,7 @@
   "docs/ARQUITECTURA.md",
   "docs/CORRECCIONES_PABLO.md",
   "docs/RELEVO.md",
-  "docs/DOCUMENTACION_PRODUCTO.md"
+  "docs/DOCUMENTACION_PRODUCTO.md",
+  "docs/arquitectura_del_metodo.html"
  ]
 }

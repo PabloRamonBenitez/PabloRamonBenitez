@@ -88,6 +88,10 @@ class Contexto:
         self.huecos = {(j["pieza"], k) for j in estado.get("jugadas", []) if j.get("pieza") and j.get("variables") for k in j["variables"]}
         self.refs = [i for i, p in self.piezas.items() if p.get("forma") in ("prisma", "caja") and all(self.ok(i, k) for k in ("x", "W", "y", "z", "zt"))]
         self.hay_video = any(im.get("vista") == "recorrido" and im.get("es_el_edificio") == "si" for im in self.F.get("imagenes", []))
+        # piezas que ya tienen medidas de Google Earth dadas por quien usa el sistema: a esas no se le pide otra medida de Google (C03), y
+        # habiendo medidas de Google la escala no se saca de personas ni de coches (C12)
+        self.con_google = {m["pieza"] for m in tablero.get("medidas", []) if m.get("fuente") == "google_earth" or m.get("mecanismo") == "google_earth"}
+        self.hay_google = bool(self.con_google)
 
     def ok(self, p, k): return self.V.get((p, k), {}).get("estado") in ("acotada", "cerrada")
     def ya_lo_dan(self, p, ks):
@@ -302,15 +306,23 @@ def por_pieza(decisiones, contexto):
             pasos.append(dict(info, herramienta=h, fuente=f, referencia=toca.get("referencia"), estado=toca["estado"], variables=toca["falta"], objetos=toca.get("objetos"),
                               escala_de=toca.get("escala_de"), vista_de=toca.get("vista_de"), texto=texto)); continue
         d = vivas[0]; que = " y ".join(NOMBRE.get(k, k) for k in d["falta"])
-        if d["tipo"] == "buscar": pasos.append(dict(info, falta="una fuente que enseñe esa pieza", estado=d["estado"], variables=d["falta"], google_earth=True, texto=f"{nom}: falta saber {que} y ninguna fuente lo enseña: hay que buscarla (va en las peticiones al buscador), o medirlo en Google Earth.")); continue
+        if d["tipo"] == "buscar":
+            ya_google = i in c.con_google
+            pasos.append(dict(info, falta="una fuente que enseñe esa pieza", estado=d["estado"], variables=d["falta"], google_earth=not ya_google,
+                              texto=f"{nom}: falta saber {que} y ninguna fuente lo enseña: hay que buscarla (va en las peticiones al buscador)" + (", o leerlo de las medidas de Google Earth que ya se dieron." if ya_google else ", o medirlo en Google Earth."))); continue
         causa = d.get("causa") or "no hay herramienta para medirla ahí"; independiente = "no sería una segunda fuente independiente" in causa
         falta = "una fuente independiente" if independiente else "otra respuesta u otra fuente" if causa.startswith("ya se intentó") else "una pieza de referencia" if "pieza en forma de caja" in causa else "una herramienta"
-        texto = (f"{nom}: falta {que}. La mejor fuente es «{d['fuente']}», pero no hay herramienta para medirlo ahí: {causa}. "
-                 + ("Haría falta una fuente que no dependa de esa: una foto con una persona o un coche a su lado, o medirlo en Google Earth." if independiente
-                    else "Se puede pasar a otra foto (con una persona o un coche a su lado) o medirlo en Google Earth." if causa.startswith("ya se intentó")
-                    else "Se puede medir con una persona o un coche que salga a su lado en alguna foto, o en Google Earth."))
         de_fachada = (c.en_cara.get(i) or (None, None))[1] in ("frente", "lado")          # un elemento de fachada no se mide desde arriba
-        if de_fachada: texto = texto.replace(", o medirlo en Google Earth.", ".").replace(" o medirlo en Google Earth.", ".")
-        paso = dict(info, falta=falta, fuente=d["fuente"], estado=d["estado"], variables=d["falta"], google_earth=not de_fachada, texto=texto)
+        ya_google = i in c.con_google                                                     # ya hay medidas de Google suyas de esta pieza: se leen, no se piden
+        if c.hay_google:                                                                  # con medidas de Google, nada de personas ni coches
+            otra = ("Hay que leerlo de las medidas de Google Earth que ya se dieron de esta pieza, o pasar a otra foto." if ya_google
+                    else "Se puede pasar a otra foto o medirlo en Google Earth." if not de_fachada else "Se puede pasar a otra foto.")
+        else:
+            otra = ("Haría falta una fuente que no dependa de esa: una foto con una persona o un coche a su lado, o medirlo en Google Earth." if independiente
+                    else "Se puede pasar a otra foto (con una persona o un coche a su lado) o medirlo en Google Earth." if causa.startswith("ya se intentó")
+                    else "Se puede medir con una persona o un coche que salga a su lado en alguna foto, o en Google Earth.")
+            if de_fachada: otra = otra.replace(", o medirlo en Google Earth.", ".").replace(" o medirlo en Google Earth.", ".").replace(", o en Google Earth.", ".")
+        texto = f"{nom}: falta {que}. La mejor fuente es «{d['fuente']}», pero no hay herramienta para medirlo ahí: {causa}. " + otra
+        paso = dict(info, falta=falta, fuente=d["fuente"], estado=d["estado"], variables=d["falta"], google_earth=not de_fachada and not ya_google, texto=texto)
         pasos.append(paso)
     return sorted(pasos, key=lambda p: (p["nivel"], bool(p.get("espera_a")), p["urgencia"]))

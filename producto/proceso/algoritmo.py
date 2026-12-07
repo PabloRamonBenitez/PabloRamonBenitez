@@ -48,6 +48,7 @@ VOLTEO = True               # la imagen se lee también en espejo y se promedia 
 ESCALAS = (1.0,)            # escalas a las que se lee cada imagen (se promedian)
 PARTIR = True               # separar manchas que juntan varios huecos (_partir)
 PARTIR_VALLE = 0.35         # una columna (o fila) con menos de esta parte de la cobertura máxima de la mancha la parte
+FILA_HUECOS_MIN = 3         # hacen falta dos filas con al menos estos huecos (con 2, un trozo sin huecos «aplica» más a menudo)
 INCLINACION_ROBUSTA = True  # la inclinación de cada fila por la mediana de pendientes, y el giro entre filas por su tendencia
 REJILLA_PEINE = True       # el paso entre plantas se busca dentro de lo que mide una planta (_peine)
 PLANTA_M = (2.4, 5.5)       # metros que puede medir una planta, de forjado a forjado
@@ -245,6 +246,8 @@ def contar(huecos, m_por_px, alto_cara=None, img=None):
     filas = [f for f in filas if len(f) >= minimo]
     if len(filas) < 2:
         R["por_que_no"] = "solo se ve una fila de huecos: no hay paso entre plantas que medir"; return R
+    if sum(len(f) >= FILA_HUECOS_MIN for f in filas) < 2:
+        R["por_que_no"] = f"no hay dos filas con {FILA_HUECOS_MIN} huecos o más: no se ve una rejilla de plantas"; return R
     # ¿enderezada? cada fila con tres huecos o más tiene que ser horizontal
     ang, y_ang = [], []
     for f in filas:

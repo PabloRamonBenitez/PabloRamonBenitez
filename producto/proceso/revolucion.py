@@ -110,10 +110,41 @@ LIMITES = dict(altura_min=-0.5, alabeo_max=30.0, cabeceo_max=80.0, focal=(0.3, 1
 80° como mucho y con una focal entre 0,3 y 10 veces el ancho de la imagen."""
 
 
-def _proyecta_v(p, tam, X):
-    """_proyecta para muchos puntos a la vez (N × 3 → N × 2). Lo que queda detrás de la cámara se aplasta delante de ella."""
-    C = np.array([0.0, -abs(p[0]), p[1]]); x = (np.asarray(X, float) - C) @ (_K(abs(p[5]), tam) @ _R(p[2], p[3], p[4])).T
-    w = np.where(x[:, 2] > 1e-6, x[:, 2], 1e-6); return x[:, :2] / w[:, None]
+def _proyecta_v(p, tam, X, aspecto=1.0, centro=(0.0, 0.0)):
+    """_proyecta para muchos puntos a la vez (N × 3 → N × 2). Lo que queda detrás de la cámara se aplasta delante de ella.
+    aspecto: cuánto está estirada la imagen en vertical (1,05 = un 5 % más alta); centro: cuánto está corrido el centro óptico respecto
+    del centro de la imagen, en píxeles (una foto recortada)."""
+    C = np.array([0.0, -abs(p[0]), p[1]]); x = (np.asarray(X, float) - C) @ _R(p[2], p[3], p[4]).T; f = abs(p[5])
+    w = np.where(x[:, 2] > 1e-6, x[:, 2], 1e-6)
+    return np.c_[tam[0] / 2.0 + centro[0] + f * x[:, 0] / w, tam[1] / 2.0 + centro[1] + aspecto * f * x[:, 1] / w]
+
+
+def _circulo_de_frente(p, u, tam, centro, normal, giro):
+    """Un círculo conocido en un plano vertical (u: aspecto, x e y de su centro en la imagen, radio en m), como función del ángulo → puntos
+    en los ejes del ajuste. Su centro se pone en el rayo de su centro en la imagen, a la distancia del eje (la forma que se ve no depende de
+    lo lejos que esté, solo de cómo se la mira). normal: "hacia_la_camara" (el plano mira a la cámara en planta) o [nx, ny] en los ejes del
+    lugar (de la planta), que se giran con `giro` (radianes) a los del ajuste."""
+    asp, uc, vc, r = u; f = abs(p[5]); C = np.array([0.0, -abs(p[0]), p[1]])
+    d = _R(p[2], p[3], p[4]).T @ np.array([(uc - tam[0] / 2.0 - centro[0]) / f, (vc - tam[1] / 2.0 - centro[1]) / (asp * f), 1.0])
+    c3 = C + d * abs(p[0]) / max(math.hypot(d[0], d[1]), 1e-9)
+    if isinstance(normal, (list, tuple)):
+        c, s = math.cos(giro), math.sin(giro); n = np.array([c * normal[0] - s * normal[1], s * normal[0] + c * normal[1]])
+    else: n = (C - c3)[:2]
+    n = n / max(np.linalg.norm(n), 1e-12); e1 = np.array([-n[1], n[0], 0.0]); e2 = np.array([0.0, 0.0, 1.0])
+    return lambda t: c3 + abs(r) * (np.cos(t)[:, None] * e1 + np.sin(t)[:, None] * e2)
+
+
+def _a_la_curva(proy, curva, M, muestras, limites):
+    """Distancia con signo de cada marca M (L × 2) a una curva del espacio vista desde la cámara (curva: ángulos (L,) → puntos L × 3):
+    la muestra más cercana y unos pasos de Gauss-Newton sobre el ángulo. limites: (lo, hi) del ángulo, o None si la curva es cerrada."""
+    L = len(M); K = len(muestras)
+    U = proy(curva(np.tile(muestras, L))).reshape(L, K, 2); t = muestras[np.argmin(np.sum((U - M[:, None, :]) ** 2, axis=2), axis=1)].astype(float); h = 1e-4
+    for _ in range(5):
+        Q = proy(curva(np.r_[t, t + h, t - h])); u0, d1 = Q[:L], (Q[L:2 * L] - Q[2 * L:]) / (2 * h)
+        t = t - np.sum((u0 - M) * d1, axis=1) / np.maximum(np.sum(d1 * d1, axis=1), 1e-12)
+        if limites is not None: t = np.clip(t, *limites)
+    Q = proy(curva(np.r_[t, t + h, t - h])); u0, d1 = Q[:L], (Q[L:2 * L] - Q[2 * L:]) / (2 * h)
+    nr = np.c_[-d1[:, 1], d1[:, 0]] / np.maximum(np.linalg.norm(d1, axis=1), 1e-12)[:, None]; return np.sum((M - u0) * nr, axis=1)
 
 
 def _angulos_canonicos(cab, bal, gui):
@@ -146,7 +177,23 @@ def _todas_las_marcas(a):
     tg, fj, su = _marcas_de(a); return np.vstack([*tg.values(), *fj.values(), su]) if (tg or fj or len(su)) else np.zeros((0, 2))
 
 
-def ajustar_conjunto(anillos, tam, arranques=None, giro=None, z0=0.0, limites=LIMITES):
+def ajustar_conjunto(anillos, tam, arranques=None, giro=None, z0=0.0, limites=LIMITES, aspecto=1.0, centro=(0.0, 0.0), forma=None):
+    """La cámara y lo que falte de cada anillo (ver _ajustar_conjunto). Con `forma` (una forma conocida marcada en la propia foto,
+    {"tipo": "circulo", "puntos": [[x, y], …], "normal": "hacia_la_camara" | [nx, ny] en los ejes del lugar}), además el estiramiento
+    vertical de la foto («aspecto»): se busca la cámara sin él y después se afina con él libre. Si no, la foto se toma con el `aspecto` y el
+    `centro` (centro óptico corrido, en píxeles) que se den."""
+    if forma is None or arranques is not None:
+        return _ajustar_conjunto(anillos, tam, arranques=arranques, giro=giro, z0=z0, limites=limites, aspecto=aspecto, centro=centro, forma=forma)
+    if forma.get("tipo") != "circulo": raise ValueError(f"forma conocida «{forma.get('tipo')}»: de momento solo se mide con un círculo")
+    R0 = _ajustar_conjunto(anillos, tam, giro=giro, z0=z0, limites=limites, aspecto=aspecto, centro=centro)
+    P = np.asarray(forma["puntos"], float); w = max(float(np.ptp(P[:, 0])), 1.0); out = []
+    for sol in R0["soluciones"]:
+        q = sol["q"]; extra = [float(np.ptp(P[:, 1])) / w, float(P[:, 0].mean()), float(P[:, 1].mean()), w / 2 * abs(q[0]) / abs(q[5])]
+        out.append(_ajustar_conjunto(anillos, tam, arranques=list(q) + extra, giro=giro, z0=z0, limites=limites, centro=centro, forma=forma))
+    mejor = dict(min(out, key=lambda u: u["error_px"])); mejor["soluciones"] = [o["soluciones"][0] for o in out]; return mejor
+
+
+def _ajustar_conjunto(anillos, tam, arranques=None, giro=None, z0=0.0, limites=LIMITES, aspecto=1.0, centro=(0.0, 0.0), forma=None):
     """La cámara y lo que falte de cada anillo, todo a la vez. Cada anillo: {"radio": valor o None, "cota": valor o None, "marcas": {…}}.
     Las marcas pueden ser:
       "izq" y "der": donde el borde del anillo toca la silueta del cuerpo (a la izquierda y a la derecha en la imagen);
@@ -169,7 +216,9 @@ def ajustar_conjunto(anillos, tam, arranques=None, giro=None, z0=0.0, limites=LI
     dados = [i for i, a in enumerate(anillos) if isinstance(a.get("centro"), (list, tuple)) and any(abs(float(x)) > 1e-9 for x in a["centro"])]
     libres = [i for i, a in enumerate(anillos) if a.get("centro") == "libre"]; con_giro = bool(dados) and giro is None
     M = [_marcas_de(a) for a in anillos]
-    n_datos = sum(2 * len(tg) + 2 * len(fj) + len(su) for tg, fj, su in M); n_inc = 6 + len(inc) + (1 if con_giro else 0) + 2 * len(libres)
+    FP = np.asarray(forma["puntos"], float) if forma is not None else np.zeros((0, 2)); con_forma = forma is not None
+    n_datos = sum(2 * len(tg) + 2 * len(fj) + len(su) for tg, fj, su in M) + len(FP); n_inc = 6 + len(inc) + (1 if con_giro else 0) + 2 * len(libres) + (4 if con_forma else 0)
+    i_f = 6 + len(inc) + (1 if con_giro else 0) + 2 * len(libres)                  # dónde empiezan aspecto, centro (px) y radio (m) de la forma conocida
     if n_datos < n_inc + 1: raise ValueError("hay menos puntos señalados que incógnitas")
     # índices fijos de las marcas, para calcularlo todo de una vez
     tg_i = [(i, k, m) for i, (tg, _, _) in enumerate(M) for k, m in tg.items()]
@@ -191,35 +240,38 @@ def ajustar_conjunto(anillos, tam, arranques=None, giro=None, z0=0.0, limites=LI
         return rz, cen, g
 
     def res(q, g_ajuste=None):
-        p = q[:6]; rz, cen, _ = valores(q[6:], g_ajuste); C = np.array([0.0, -abs(p[0]), p[1]])
+        p = q[:6]; rz, cen, g = valores(q[6:], g_ajuste); C = np.array([0.0, -abs(p[0]), p[1]])
+        asp = q[i_f] if con_forma else aspecto; proy = lambda X: _proyecta_v(p, tam, X, asp, centro)
         rel = C[:2] - cen; D = np.maximum(np.hypot(rel[:, 0], rel[:, 1]), rz[:, 0] + 1e-9); fi = np.arctan2(rel[:, 1], rel[:, 0]); al = np.arccos(np.clip(rz[:, 0] / D, -1, 1))
         pt = lambda i, a: np.c_[cen[i, 0] + rz[i, 0] * np.cos(a), cen[i, 1] + rz[i, 0] * np.sin(a), rz[i, 1] + 0 * a]
         out = []
         if tg_i:                                                      # tangentes: la de menos x en la imagen es «izq»
-            U = _proyecta_v(p, tam, np.vstack([pt(np.arange(n), fi - al), pt(np.arange(n), fi + al)])); A, B = U[:n], U[n:]
+            U = proy(np.vstack([pt(np.arange(n), fi - al), pt(np.arange(n), fi + al)])); A, B = U[:n], U[n:]
             izq = np.where((A[:, 0] <= B[:, 0])[:, None], A, B); der = np.where((A[:, 0] <= B[:, 0])[:, None], B, A)
             for i, k, m in tg_i: out.append((izq if k == "izq" else der)[i] - m)
         if fj_i:
-            U = _proyecta_v(p, tam, pt(np.arange(n), fi + math.pi))
+            U = proy(pt(np.arange(n), fi + math.pi))
             for i, m in fj_i: out.append(U[i] - m)
         out = list(np.concatenate(out)) if out else []
         if len(su_ring):                                              # sueltas: distancia al arco visto, con signo
             r = su_ring; a = fi[r][:, None] + al[r][:, None] * S[None, :]; L = len(r); K = len(S)
-            U = _proyecta_v(p, tam, np.c_[(cen[r, 0][:, None] + rz[r, 0][:, None] * np.cos(a)).ravel(), (cen[r, 1][:, None] + rz[r, 0][:, None] * np.sin(a)).ravel(),
+            U = proy(np.c_[(cen[r, 0][:, None] + rz[r, 0][:, None] * np.cos(a)).ravel(), (cen[r, 1][:, None] + rz[r, 0][:, None] * np.sin(a)).ravel(),
                                           np.repeat(rz[r, 1], K)]).reshape(L, K, 2)
             t = a[np.arange(L), np.argmin(np.sum((U - su_m[:, None, :]) ** 2, axis=2), axis=1)]; lo, hi = fi[r] - al[r], fi[r] + al[r]; h = 1e-4
             for _ in range(4):                                        # Gauss-Newton sobre el ángulo del punto más cercano
-                P3 = np.vstack([pt(r, t), pt(r, t + h), pt(r, t - h)]); Q = _proyecta_v(p, tam, P3); u0, up, um = Q[:L], Q[L:2 * L], Q[2 * L:]
+                P3 = np.vstack([pt(r, t), pt(r, t + h), pt(r, t - h)]); Q = proy(P3); u0, up, um = Q[:L], Q[L:2 * L], Q[2 * L:]
                 d1 = (up - um) / (2 * h); t = np.clip(t - np.sum((u0 - su_m) * d1, axis=1) / np.maximum(np.sum(d1 * d1, axis=1), 1e-12), lo, hi)
-            P3 = np.vstack([pt(r, t), pt(r, t + h), pt(r, t - h)]); Q = _proyecta_v(p, tam, P3); u0, d1 = Q[:L], (Q[L:2 * L] - Q[2 * L:]) / (2 * h)
+            P3 = np.vstack([pt(r, t), pt(r, t + h), pt(r, t - h)]); Q = proy(P3); u0, d1 = Q[:L], (Q[L:2 * L] - Q[2 * L:]) / (2 * h)
             nr = np.c_[-d1[:, 1], d1[:, 0]] / np.maximum(np.linalg.norm(d1, axis=1), 1e-12)[:, None]; e = su_m - u0
             dn = np.sum(e * nr, axis=1); dist = np.linalg.norm(e, axis=1)
             out += list(np.where(np.abs(dist - np.abs(dn)) < 1e-6 + 0.05 * dist, dn, np.sign(dn + 1e-12) * dist))
+        if con_forma: out += list(_a_la_curva(proy, _circulo_de_frente(p, q[i_f:i_f + 4], tam, centro, forma.get("normal", "hacia_la_camara"), g), FP,
+                                               np.linspace(0, 2 * math.pi, 48, endpoint=False), None))
         return np.asarray(out, float)
 
     n_marcas = sum(len(tg) + len(fj) + len(su) for tg, fj, su in M)
     err = lambda f: float(np.sqrt(np.sum(np.square(f)) / max(n_marcas, 1)))
-    escala = lambda q0, g: [max(abs(q0[0]), 1.0), 10.0, 0.2, 0.2, 0.2, abs(q0[5])] + [5.0] * len(inc) + ([0.5] if g else []) + [2.0] * (2 * len(libres))
+    escala = lambda q0, g: [max(abs(q0[0]), 1.0), 10.0, 0.2, 0.2, 0.2, abs(q0[5])] + [5.0] * len(inc) + ([0.5] if g else []) + [2.0] * (2 * len(libres)) + ([0.05, 20.0, 20.0, 1.0] if con_forma else [])
 
     def resolver(q0, g_fijo=None, tope=None):
         f = (lambda q: res(q, g_fijo)) if g_fijo is not None else res
@@ -234,9 +286,9 @@ def ajustar_conjunto(anillos, tam, arranques=None, giro=None, z0=0.0, limites=LI
         V = [dict(radio=float(x[0]), cota=float(x[1]), centro=[float(c[0]), float(c[1])]) for x, c in zip(rz, cen)]
         return dict(q=q.tolist(), error_px=round(err(r.fun), 3), camara=dict(distancia=abs(q[0]), altura=float(q[1]), focal=abs(q[5]), cabeceo=math.degrees(q[2]),
                                                                               alabeo=math.degrees(q[3]), guinada=math.degrees(q[4])),
-                    anillos=V, giro=math.degrees(g) % 360, imposible=camara_posible(q, tam, z0, limites),
+                    anillos=V, giro=math.degrees(g) % 360, imposible=camara_posible(q, tam, z0, limites), aspecto=float(q[i_f]) if con_forma else float(aspecto), centro=list(map(float, centro)),
                     ajuste=dict(cov=cov.tolist(), datos=int(len(r.fun)), incognitas=int(len(q)), suma=float(np.sum(np.square(r.fun))), inc=[list(x) for x in inc],
-                                giro_en=(6 + len(inc)) if con_giro else None))
+                                giro_en=(6 + len(inc)) if con_giro else None, aspecto_en=i_f if con_forma else None, base=i_f))
 
     if arranques is not None:
         r = resolver(np.asarray(arranques, float))
@@ -294,7 +346,7 @@ def ajustar_conjunto(anillos, tam, arranques=None, giro=None, z0=0.0, limites=LI
     out = dict(mejor); out["soluciones"] = sol or [dict(mejor)]; return out
 
 
-def margen_de_ajuste(R, error_px=None, confianza=0.95):
+def margen_de_ajuste(R, error_px=None, confianza=0.95, indices=None):
     """El margen de cada radio y cota que mide el ajuste, sacado del propio ajuste: del error que queda tras ajustar, contando las
     incógnitas (s² = suma de cuadrados / (datos − incógnitas)), y de cómo se mueve cada medida con las marcas (la covarianza). Si quien
     señala dice que se equivoca más de lo que queda (`error_px`), manda lo suyo: nunca se da un margen más estrecho que lo que él dice.
@@ -302,6 +354,9 @@ def margen_de_ajuste(R, error_px=None, confianza=0.95):
     from scipy.stats import t as student
     A = R["ajuste"]; libres = A["datos"] - A["incognitas"]; s = math.sqrt(A["suma"] / libres) if libres > 0 else 0.0
     s = max(s, float(error_px or 0.0)); k = float(student.ppf(0.5 + confianza / 2, max(libres, 1))); cov = np.asarray(A["cov"], float)
+    if indices is not None:                                           # el margen de otras incógnitas del ajuste (p. ej. el estiramiento)
+        return [dict(valor=float(R["q"][i]), min=float(R["q"][i] - k * s * math.sqrt(max(float(cov[i, i]), 0.0))), max=float(R["q"][i] + k * s * math.sqrt(max(float(cov[i, i]), 0.0))))
+                for i in indices]
     sd = {tuple(x): math.sqrt(max(float(cov[6 + j, 6 + j]), 0.0)) * s for j, x in enumerate(A["inc"])}; out = []
     for i, v in enumerate(R["anillos"]):
         e = {}

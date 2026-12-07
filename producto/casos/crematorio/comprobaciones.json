@@ -180,6 +180,13 @@
    "vista": "frontal"
   },
   {
+   "comprobacion": "supuestos_que_pesan",
+   "correcciones": "C02 C62 X4",
+   "que": "el supuesto «contrahuella» (0.16, entre 0.15 y 0.19: el alto de cada escalón de la grada: ninguna foto lo mide todavía; el rango es el de una contrahuella bien hecha (Pablo, C44: entre 0,15 y 0,19 m)) mueve el volumen de 9659 a 9737 m³: un 1 % del total (9718 m³)",
+   "gravedad": "aviso",
+   "numero": 0.008
+  },
+  {
    "comprobacion": "comprobaciones_del_documento",
    "correcciones": "C54 X2",
    "que": "«Del frente a la punta de atrás» se sale del margen: aquí 20.18 m y Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente) dice 21.22 m (-1.04 m; se admiten 0.42)",
@@ -199,6 +206,20 @@
    "que": "40 m² bajo una cara a 0.50 m con solo 0.50 a 0.50 m libres hasta lo de debajo (alrededor de [7.2, 8.7]): ni macizo ni se puede pasar",
    "gravedad": "aviso",
    "numero": 0.5
+  },
+  {
+   "comprobacion": "fotos_independientes",
+   "correcciones": "C54 X2",
+   "que": "«lateral» no comprueba a «frontal»: toma el cero de 6aa35df01b134b",
+   "gravedad": "aviso",
+   "vista": "lateral"
+  },
+  {
+   "comprobacion": "fotos_independientes",
+   "correcciones": "C54 X2",
+   "que": "las medidas de «frontal» (6aa35df01b134b) salen de una sola foto: ninguna otra foto, hecha desde otro sitio y con su propia escala, las comprueba («lateral» no vale: toma el cero de 6aa35df01b134b)",
+   "gravedad": "falla",
+   "vista": "frontal"
   }
  ],
  "alzados": [
@@ -276,7 +297,9 @@
   "comprobaciones_del_documento": 2,
   "misma_profundidad": 10,
   "foto_deformada": 6,
-  "trazos_en_el_borde": 33
+  "trazos_en_el_borde": 33,
+  "supuestos_sin_declarar": 15,
+  "esquema": 1
  },
  "informe_del_proceso": [
   {
@@ -335,7 +358,7 @@
   }
  ],
  "resumen": {
-  "fallan": 16,
-  "avisos": 9
+  "fallan": 17,
+  "avisos": 11
  }
 }

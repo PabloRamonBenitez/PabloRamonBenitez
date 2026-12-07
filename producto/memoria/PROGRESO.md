@@ -15,16 +15,16 @@ Se relee al empezar y después de cada resumen. Lo que no esté aquí o en `memo
 |---|---|---|---|
 | M (sin M1) | Una sesión nueva sabe lo que quiere y lo que se decidió, sin que lo repita | **Aceptado** 07/12 | 0/12 → 11/12 (M1 espera a que Pablo una la petición #1) |
 | E1 | La puerta solo dice «se puede enseñar» si de verdad lo ha mirado todo | **Aceptado** 07/12 | 4/17 → 17/17. Puerta: Salut 11 → 30 motivos, Crematorio 13 → 15, Instituto 6 → 6 (sale más rojo; el volumen no cambia). Examen: igual (mismo volumen) |
-| A4 | Una sola cámara y el legado aparte | Casi: queda A4.3 (necesita A1) | 3/6 → 5/6 |
+| A4 | Una sola cámara y el legado aparte | **Aceptado** 07/12 | 3/6 → 6/6 |
 | E2 | La cámara por anillos, bien hecha | **Aceptado** 07/12 | 1/10 → 10/10 |
 | A3 | El algoritmo entrenado dentro del camino | **Aceptado** 07/12 | 0/11 → 11/11 |
 | E3, E4, E5 | El método mide bien | **Aceptados** 07/12 | E3 0/4 → 4/4; E4 0/3 → 3/3; E5 1/7 → 7/7. Puerta: Salut 30 → 35 motivos (5 de lo_que_se_ve), Crematorio 16, Instituto 7 |
-| E7 | Un intento solo cuenta si cambia el volumen; la regla de los tres, una función | En parte (E7.2 y E7.4 hechas; E7.1 va con E8; E7.3 con A4) | 1/10 → 6/10 |
-| E6 | Procedencia y supuestos con datos | Pendiente | 0/14 → |
+| E7 | Un intento solo cuenta si cambia el volumen; la regla de los tres, una función; la respuesta aparte | En parte: falta E7.1 (los guiones de los tres edificios hacen cuentas: hay que pasarlos a marcas.json + medir.py) | 1/10 → 7/10 |
+| E6 | Procedencia y supuestos con datos | **Aceptado** 07/12 (ayudante) | 0/14 → 14/14. Volúmenes iguales; puerta: Crematorio 16 → 17, Salut 23 (cambian dos motivos), Instituto 7 |
 | E8 | El programa solo, desde las marcas del lector | **Aceptado** 07/12 (en el edificio inventado; los reales aún sin marcas.json) | 0/4 → 4/4. Solape 99 %, puerta en verde; con cada dato estropeado, en rojo con su motivo |
-| A1 | Un solo camino | Pendiente (ya declara sus etapas: `proceso/camino.py`) | |
-| A2 | El agente dentro del camino | Pendiente | |
-| A5 | El mapa sale del código | Pendiente | |
+| A1 | Un solo camino | **Aceptado** 07/12 | 0/9 → 9/9 (de punta a punta con el edificio inventado) |
+| A2 | El agente dentro del camino | Casi: falta A2.6 (calidad con 91 fotos reales; ayudante en marcha) | 0/6 → 5/6 |
+| A5 | El mapa sale del código | Casi: A5.3 espera a evaluaciones/agente.json (A2.6) | 0/5 → 4/5 |
 
 ## Diario
 
@@ -33,3 +33,4 @@ Se relee al empezar y después de cada resumen. Lo que no esté aquí o en `memo
 - 07/12 · E7.2 y E7.4: huella del volumen y `examen.hay_que_parar` (D10).
 - 07/12 · E2, A3, E3, E5 (ayudantes en copias aparte) y E4, E8 (medir.py), A4.1 y A4.4 hechos. Decisiones D11–D14. Specs: 109 → 39 fallos. Producto: 156 + 3 saltadas (las 164 del legado corren con `python -m pytest legado`).
 - Lección de git: con commits de unión, no `pull --rebase` (los aplana); comprobar antes si el remoto va por delante.
+- 07/12 · A1, A2 (salvo A2.6), A4.3, A5 (salvo A5.3), E6 (ayudante) y E7.3. Specs: 112 de 118. Página de estado y petición #1 al día (15:37).

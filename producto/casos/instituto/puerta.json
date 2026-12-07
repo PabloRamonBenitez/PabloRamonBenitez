@@ -1,5 +1,5 @@
 {
- "huella": "f58ce36b129b",
+ "huella": "1a95edf6bed3",
  "se_puede_ensenar": false,
  "por_que": [
   "partes_sin_volumen: las fotos enseñan 2 parte(s) que no están en el volumen: banda_entre_plantas, entrada",
@@ -22,7 +22,9 @@
   "comprobaciones_del_documento": 4,
   "misma_profundidad": 3,
   "foto_deformada": 4,
-  "trazos_en_el_borde": 411
+  "trazos_en_el_borde": 411,
+  "supuestos_sin_declarar": 3,
+  "esquema": 1
  },
  "informe_del_proceso": 4
 }

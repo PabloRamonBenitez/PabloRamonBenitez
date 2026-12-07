@@ -1,5 +1,5 @@
 {
- "huella": "89c96bf18a0d",
+ "huella": "d4ef243909d0",
  "se_puede_ensenar": false,
  "por_que": [
   "alzados_devueltos · cuerpo · planta: no llega a lo trazado por 2.25 m (en [-10.5, 12.3]); solape 90 %",
@@ -17,7 +17,8 @@
   "piezas_comparadas_con_fotos · vela · frontal: ningún borde de foto comparado: 1 foto(s) con cámara la ven (frontal) y en ninguna hay un borde suyo medido",
   "piezas_comparadas_con_fotos · plataforma · frontal: ningún borde de foto comparado: 1 foto(s) con cámara la ven (frontal) y en ninguna hay un borde suyo medido",
   "comprobaciones_del_documento: «Del frente a la punta de atrás» se sale del margen: aquí 20.18 m y Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente) dice 21.22 m (-1.04 m; se admiten 0.42)",
-  "misma_profundidad · lateral: la foto «lateral» se usa como alzado sin decir desde dónde está hecha y construye piezas cuyo frente difiere 1.0 m: necesita cámara («distancia» y «ojo»), porque lo que está más cerca sale más grande"
+  "misma_profundidad · lateral: la foto «lateral» se usa como alzado sin decir desde dónde está hecha y construye piezas cuyo frente difiere 1.0 m: necesita cámara («distancia» y «ojo»), porque lo que está más cerca sale más grande",
+  "fotos_independientes · frontal: las medidas de «frontal» (6aa35df01b134b) salen de una sola foto: ninguna otra foto, hecha desde otro sitio y con su propia escala, las comprueba («lateral» no vale: toma el cero de 6aa35df01b134b)"
  ],
  "examinados": {
   "alzados_devueltos": 6,
@@ -32,7 +33,9 @@
   "comprobaciones_del_documento": 2,
   "misma_profundidad": 10,
   "foto_deformada": 6,
-  "trazos_en_el_borde": 33
+  "trazos_en_el_borde": 33,
+  "supuestos_sin_declarar": 15,
+  "esquema": 1
  },
  "informe_del_proceso": 7
 }

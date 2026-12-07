@@ -178,7 +178,9 @@
   "comprobaciones_del_documento": 4,
   "misma_profundidad": 3,
   "foto_deformada": 4,
-  "trazos_en_el_borde": 411
+  "trazos_en_el_borde": 411,
+  "supuestos_sin_declarar": 3,
+  "esquema": 1
  },
  "informe_del_proceso": [
   {

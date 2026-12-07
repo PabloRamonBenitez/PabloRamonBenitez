@@ -88,3 +88,31 @@ def test_trazos_en_el_borde_de_la_foto_y_supuestos_que_pesan():
     H = cp.supuestos_que_pesan(e, S); assert H[0]["gravedad"] == "falla" and H[0]["numero"] == pytest.approx(200 / 1200, abs=1e-3)
     S["piezas"]["ala"] = m3.Manifold.cube((10, 1, 4)).translate((10, 0, 0)); S["total"] = S["piezas"]["grande"] + S["piezas"]["ala"]
     assert cp.supuestos_que_pesan(e, S)[0]["gravedad"] == "aviso"
+
+
+def test_alturas_libres_avisa_de_un_paso_bajo_que_no_sirve():
+    """C10: una losa de 6 × 6 m sobre un pilar, a 1,5 m del suelo: debajo no se puede pasar ni es macizo. A 3 m sí se pasa."""
+    import manifold3d as m3
+    def losa_sobre_pilar(z):
+        pilar = m3.Manifold.cube((1, 1, z)).translate((2.5, 2.5, 0)); losa = m3.Manifold.cube((6, 6, 0.4)).translate((0, 0, z))
+        return dict(piezas={"pilar": pilar, "losa": losa}, total=pilar + losa)
+    H = cp.alturas_libres(losa_sobre_pilar(1.5)); assert len(H) == 1 and H[0]["gravedad"] == "aviso" and H[0]["numero"] == pytest.approx(1.5, abs=0.05)
+    assert not cp.alturas_libres(losa_sobre_pilar(3.0))
+    caja = m3.Manifold.cube((6, 6, 4)); assert not cp.alturas_libres(dict(piezas={"caja": caja}, total=caja))
+
+
+def test_archivo_entregado_mide_el_stl_que_sale():
+    """C80: el STL de una caja, leído otra vez, mide lo mismo que la caja."""
+    import manifold3d as m3
+    caja = m3.Manifold.cube((10, 6, 4)); assert not cp.archivo_entregado(dict(piezas={"caja": caja}, total=caja))
+    assert cp.archivo_entregado(dict(piezas={"caja": caja}, total=caja), tolerancia=-1)[0]["comprobacion"] == "archivo_entregado"
+
+
+def test_fuentes_sin_fecha(tmp_path):
+    """C57: una vista sale de una foto que no dice de qué año es: aviso. Con su año, nada."""
+    import json
+    d = {"vistas": {"frontal": {"tipo": "frontal", "fuente": "F1 (postal)", "archivo": "F1.jpg"}}, "trazos": {}, "piezas": []}
+    json.dump({"imagenes": [{"id": "F1", "es_el_edificio": "si", "año": None}]}, open(tmp_path / "fuentes.json", "w"))
+    H = cp.fuentes_sin_fecha(str(tmp_path), d); assert len(H) == 1 and H[0]["vista"] == "frontal" and "F1" in H[0]["que"]
+    json.dump({"imagenes": [{"id": "F1", "es_el_edificio": "si", "año": 1985}]}, open(tmp_path / "fuentes.json", "w"))
+    assert not cp.fuentes_sin_fecha(str(tmp_path), d)

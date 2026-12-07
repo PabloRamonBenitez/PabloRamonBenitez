@@ -348,7 +348,8 @@ def ejecutar(carpeta, dir_imagenes=None, salida=None, vueltas=4, forma_trabajo=N
     levanta la forma (lo caro); con la nube, se mide. Haya o no carpeta de trabajo, lo medido se contrasta en cada vuelta con el tablero."""
     unificar_fuentes(carpeta); clasificada = aplicar_clasificacion(carpeta); no_se_puede = aplicar_no_se_puede(carpeta)
     antes_de_empezar = dict(estado=_lee(carpeta, "tablero_estado.json"), tablero=_lee(carpeta, "tablero.json"), forma=_lee(carpeta, "forma_lecturas.json"))
-    from legado.proceso_antiguo import al_tablero, leer_cajas, situar, jugadas, planos_tablero, revolucion, levantar_forma, alzado, tres_vistas
+    from legado.proceso_antiguo import al_tablero, leer_cajas, situar, jugadas, planos_tablero, levantar_forma, alzado
+    from proceso import revolucion, tres_vistas
     from legado.proceso_antiguo.tablero import resolver
     try: tres_vistas.leer_proyecto(carpeta)                         # lo que dicen las tres vistas (planta, frontal y lateral) no depende del tablero: se lee una vez
     except Exception as e: print(f"  las tres vistas no se han podido leer: {e}")

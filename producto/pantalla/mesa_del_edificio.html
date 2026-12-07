@@ -76,9 +76,11 @@ input{font:15px var(--m);color:var(--ink);background:#0d1013;border:1px solid va
 .flota .fila{display:flex;gap:6px;align-items:center}
 .flota .op{justify-content:space-between;width:100%;font:12px var(--m)}
 .flota .op span{color:var(--mut)}
-.tira{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scroll-snap-type:x proximity;flex:none}
-.tira .f{flex:none;height:118px;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;background:#0b0e10;scroll-snap-align:start;touch-action:pan-x;cursor:grab}
+.tira{display:flex;gap:8px;overflow-x:auto;padding:8px 0;flex:none}
+.tira .f{flex:none;height:118px;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;background:#0b0e10;touch-action:none;cursor:grab}
 .fantasma{position:fixed;z-index:40;width:120px;height:auto;transform:translate(-50%,-60%);pointer-events:none;opacity:.9;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.6);border:2px solid var(--med)}
+.acciones{position:absolute;right:8px;bottom:8px;z-index:4;display:flex;gap:6px}
+.acciones button{background:rgba(23,27,31,.94);min-height:36px;padding:0 12px}
 .selector{position:fixed;z-index:30;width:min(340px,calc(100vw - 16px));max-height:min(62vh,440px);overflow:auto;background:var(--pan2);border:1px solid var(--lin);border-radius:8px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
 .selector .rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 .selector .rejilla button{padding:0;height:76px;overflow:hidden;border-radius:4px}
@@ -258,6 +260,10 @@ class Visor {
     this.el = lienzo; this.tipo = tipo; this.cv = lienzo.querySelector("canvas"); this.ctx = this.cv.getContext("2d");
     this.img = null; this.url = null; this.v = { s: 1, x: 0, y: 0 }; this.tmp = []; this.trazo = null; this.hover = null; this.ptrs = new Map(); this.pinch = null;
     this.pista = lienzo.querySelector(".pista");
+    this.acc = document.createElement("div"); this.acc.className = "acciones"; this.acc.hidden = true;
+    this.bAcabar = document.createElement("button"); this.bAcabar.textContent = "Acabar"; this.bAcabar.onclick = () => acabar(this);
+    const bCan = document.createElement("button"); bCan.textContent = "Cancelar"; bCan.onclick = () => cancelarDibujo(this);
+    this.acc.append(this.bAcabar, bCan); lienzo.append(this.acc);
     new ResizeObserver(() => this.pintar()).observe(lienzo);
     const c = this.cv;
     c.addEventListener("pointerdown", e => this.down(e)); c.addEventListener("pointermove", e => this.move(e));
@@ -279,7 +285,7 @@ class Visor {
   zoom(f, X, Y) { const s = Math.min(Math.max(this.v.s * f, 0.02), 40); f = s / this.v.s; this.v = { s, x: X - (X - this.v.x) * f, y: Y - (Y - this.v.y) * f }; this.pintar(); }
   xy(e) { const r = this.cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
   down(e) {
-    S.activo = this.tipo; if (this.tipo !== "planta") ponerDestino(this.tipo); if (!this.img) return;
+    S.activo = this.tipo; this.tactil = e.pointerType !== "mouse"; if (this.tipo !== "planta") { ponerDestino(this.tipo); quitarRecto(); } if (!this.img) return;
     this.cv.setPointerCapture(e.pointerId); const [X, Y] = this.xy(e); this.ptrs.set(e.pointerId, { X, Y, X0: X, Y0: Y, mov: false });
     if (this.ptrs.size === 2) { this.trazo = null; if (this.arr) { if (this.arr.movido) { S.hist.push(this.arr.foto); cambio(); } this.arr = null; } const [a, b] = [...this.ptrs.values()]; this.pinch = { d: Math.hypot(a.X - b.X, a.Y - b.Y), cx: (a.X + b.X) / 2, cy: (a.Y + b.Y) / 2 }; }
     else if (S.tool[this.tipo] === "trazo" && e.button === 0) this.trazo = [this.aI(X, Y)];
@@ -294,7 +300,7 @@ class Visor {
     }
     if (this.arr && this.ptrs.size === 1) { moverPunto(this, this.arr, this.aI(X, Y)); p.X = X; p.Y = Y; p.mov = true; return; }
     if (this.trazo) { const q = this.aI(X, Y), u = this.trazo[this.trazo.length - 1]; if (dist(this.aP(q), this.aP(u)) > 2) { this.trazo.push(q); this.pintar(); } p.X = X; p.Y = Y; p.mov = true; return; }
-    if (!p.mov && Math.hypot(X - p.X0, Y - p.Y0) > 6) p.mov = true;
+    if (!p.mov && Math.hypot(X - p.X0, Y - p.Y0) > (this.tactil ? 12 : 6)) p.mov = true;
     if (p.mov) { this.v.x += X - p.X; this.v.y += Y - p.Y; this.pintar(); }
     p.X = X; p.Y = Y;
   }
@@ -304,7 +310,10 @@ class Visor {
     if (this.trazo) { const t = this.trazo; this.trazo = null; if (t.length > 2) guardarDibujo(this, "trazo", t); else this.pintar(); return; }
     if (p && !p.mov && !this.pinch && this.ptrs.size === 0) { const [X, Y] = this.xy(e); toque(this, this.aI(X, Y)); }
   }
+  actualizarAcciones() { const t = S.tool[this.tipo], n = this.tmp.length; this.acc.hidden = n === 0;
+    this.bAcabar.hidden = !((t === "linea" && n >= 2) || (this.tipo === "planta" && t === "pieza" && n >= 3)); }
   pintar() {
+    this.actualizarAcciones();
     const [W, H] = this.tam(), dpr = Math.min(devicePixelRatio || 1, 2); const c = this.cv, g = this.ctx;
     if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
@@ -357,19 +366,22 @@ function dibujarAlzado(V, g, a) {
 }
 
 /* ----------------------------------------------------------- herramientas */
-const PISTAS = { planta: { mover: "", escala: "Dos puntos y sus metros", medir: "Dos puntos", pieza: "Toca las esquinas; cierra en la primera", circulo: "Toca el centro y el borde", linea: "Toca los puntos; doble toque para acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
-  alzado: { mover: "", ref: "Dos puntos: una medida de la planta", altura: "Elige pieza; toca la base y arriba", medir: "Dos puntos", linea: "Toca los puntos; doble toque para acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
-  persp: { mover: "", linea: "Toca los puntos; doble toque para acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" } };
+const PISTAS = { planta: { mover: "", escala: "Dos puntos y sus metros", medir: "Dos puntos", pieza: "Toca las esquinas; cierra en la primera", circulo: "Toca el centro y el borde", linea: "Toca los puntos y pulsa Acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
+  alzado: { mover: "", ref: "Dos puntos: una medida de la planta", altura: "Elige pieza; toca la base y arriba", medir: "Dos puntos", linea: "Toca los puntos y pulsa Acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" },
+  persp: { mover: "", linea: "Toca los puntos y pulsa Acabar", trazo: "Dibuja arrastrando", borrar: "Toca lo que quieras quitar" } };
 const VIS = () => ({ planta: VP, alzado: VA, persp: VPe });
 function herramienta(visor, t) {
   if (t === "foto") { elegirArchivo("planta"); return; }
-  S.tool[visor] = t; const V = VIS()[visor]; V.tmp = []; V.trazo = null; cerrarFlota(); S.activo = visor;
+  S.tool[visor] = t; const V = VIS()[visor]; V.tmp = []; V.trazo = null; cerrarFlota(); S.activo = visor; if (!(visor === "planta" && (t === "pieza" || t === "linea"))) quitarRecto();
   document.querySelectorAll(`.herr[data-visor=${visor}] button[data-t]`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
   document.querySelector(`.colores[data-visor=${visor}]`).hidden = !(t === "linea" || t === "trazo");
   pista(visor); if (visor === "alzado") pintarChips(); V.pintar();
 }
-function pista(visor, txt) { const V = VIS()[visor]; V.pista.textContent = txt != null ? txt : PISTAS[visor][S.tool[visor]] || ""; }
+function pista(visor, txt) { const V = VIS()[visor], base = txt != null ? txt : PISTAS[visor][S.tool[visor]] || "";
+  V.pista.textContent = base + (visor === "planta" && S.recto && (S.tool.planta === "pieza" || S.tool.planta === "linea") ? (base ? " · " : "") + "ángulo recto" : ""); }
 function guardarDibujo(V, tipo, pts) { const vista = vistaDe(V.tipo); if (!vista) return; antes(); vista.dibujos.push({ id: uid(), tipo, color: S.color, pts: pts.map(q => ({ x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10 })) }); V.tmp = []; cambio(); }
+function acabar(V) { const t = S.tool[V.tipo]; if (t === "linea") terminarLinea(V); else if (V.tipo === "planta" && t === "pieza") cerrarPieza(); }
+function cancelarDibujo(V) { V.tmp = []; V.trazo = null; V.pintar(); }
 function terminarLinea(V) { if (V.tmp.length >= 2) guardarDibujo(V, "linea", V.tmp); else { V.tmp = []; V.pintar(); } }
 function toque(V, p) {
   const t = S.tool[V.tipo];
@@ -398,7 +410,7 @@ function cerrarPieza() { const V = VP; if (V.tmp.length < 3) return; antes(); co
   E.planta.piezas.push(p); S.sel = p.id; V.tmp = []; pintarChips(); cambio(); }
 function dentro(p, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a.y > p.y) !== (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) c = !c; } return c; }
 function cercaTramo(V, p, a, b) { const P = V.aP(p), A = V.aP(a), B = V.aP(b); const dx = B.x - A.x, dy = B.y - A.y, L = dx * dx + dy * dy || 1;
-  const t = Math.max(0, Math.min(1, ((P.x - A.x) * dx + (P.y - A.y) * dy) / L)); return Math.hypot(P.x - A.x - t * dx, P.y - A.y - t * dy) < 10; }
+  const t = Math.max(0, Math.min(1, ((P.x - A.x) * dx + (P.y - A.y) * dy) / L)); return Math.hypot(P.x - A.x - t * dx, P.y - A.y - t * dy) < (V.tactil ? 18 : 10); }
 function borrarDibujo(V, p) { const vista = vistaDe(V.tipo); if (!vista) return false;
   const d = vista.dibujos.slice().reverse().find(x => x.pts.some((q, i) => i && cercaTramo(V, p, x.pts[i - 1], q))); if (!d) return false;
   antes(); vista.dibujos = vista.dibujos.filter(x => x !== d); cambio(); return true; }
@@ -455,15 +467,22 @@ function pintarTira() { const t = $("tira"); t.replaceChildren();
 /* arrastrar una foto de la tira a un visor, con ratón o con el dedo (hacia arriba en el móvil, para que la tira siga deslizando de lado) */
 function arrastreFoto(el, f) {
   el.addEventListener("pointerdown", e => {
-    if (e.button !== 0) return; const x0 = e.clientX, y0 = e.clientY, raton = e.pointerType === "mouse"; let fant = null;
+    if (e.button !== 0 || el.dataset.activo) return; el.dataset.activo = "1";
+    const tira = $("tira"), raton = e.pointerType === "mouse", x0 = e.clientX, y0 = e.clientY; let fant = null, modo = null, xAnt = x0;
     if (raton) { try { el.setPointerCapture(e.pointerId); } catch (er) {} }
-    const mover = ev => {
-      if (!fant) { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (Math.hypot(dx, dy) < 8) return; if (!raton && Math.abs(dy) < Math.abs(dx)) { soltar(); return; }
-        fant = document.createElement("img"); fant.className = "fantasma"; fant.src = urlDe(f); fant.alt = ""; document.body.append(fant); }
-      ev.preventDefault(); fant.style.left = ev.clientX + "px"; fant.style.top = ev.clientY + "px"; marcarSobre(destinoEn(ev.clientX, ev.clientY)); };
-    const soltar = () => { el.removeEventListener("pointermove", mover); el.removeEventListener("pointerup", fin); el.removeEventListener("pointercancel", soltar); if (fant) { fant.remove(); fant = null; } marcarSobre(null); };
-    const fin = ev => { const hubo = !!fant, d = hubo ? destinoEn(ev.clientX, ev.clientY) : null; soltar(); if (hubo) { el.dataset.arrastrada = "1"; setTimeout(() => delete el.dataset.arrastrada, 400); if (d) soltarFoto(d, f); } };
-    el.addEventListener("pointermove", mover); el.addEventListener("pointerup", fin); el.addEventListener("pointercancel", soltar);
+    const limpiar = () => { el.removeEventListener("pointermove", mover); el.removeEventListener("pointerup", fin); el.removeEventListener("pointercancel", cancelar);
+      window.removeEventListener("blur", cancelar); document.removeEventListener("keydown", tecla); if (fant) { fant.remove(); fant = null; } marcarSobre(null); delete el.dataset.activo; };
+    const mover = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      if (!modo) { if (Math.hypot(dx, dy) < 8) return;
+        modo = raton || (dy < 0 && -dy > 0.5 * Math.abs(dx)) ? "foto" : "tira";                 /* con el dedo: hacia arriba, la foto; de lado, desliza la tira */
+        if (modo === "foto") { fant = document.createElement("img"); fant.className = "fantasma"; fant.src = urlDe(f); fant.alt = ""; document.body.append(fant); } }
+      ev.preventDefault();
+      if (modo === "tira") { tira.scrollLeft -= ev.clientX - xAnt; xAnt = ev.clientX; return; }
+      fant.style.left = ev.clientX + "px"; fant.style.top = ev.clientY + "px"; marcarSobre(destinoEn(ev.clientX, ev.clientY)); };
+    const fin = ev => { const d = modo === "foto" ? destinoEn(ev.clientX, ev.clientY) : null, movio = modo !== null; limpiar();
+      if (movio) { el.dataset.arrastrada = "1"; setTimeout(() => delete el.dataset.arrastrada, 400); } if (d) soltarFoto(d, f); };
+    const cancelar = () => limpiar(), tecla = ev => { if (ev.key === "Escape") limpiar(); };
+    el.addEventListener("pointermove", mover); el.addEventListener("pointerup", fin); el.addEventListener("pointercancel", cancelar); window.addEventListener("blur", cancelar); document.addEventListener("keydown", tecla);
   });
 }
 const LIENZOS = { planta: "lPlanta", alzado: "lAlzado", persp: "lPersp" };
@@ -614,14 +633,19 @@ function verVisor(v) { $("visores").dataset.v = v; document.querySelectorAll(".t
   requestAnimationFrame(() => { if (v === "v3D") encuadrar3D(); else ({ vPlanta: VP, vAlzado: VA, vPersp: VPe })[v].encuadrar(); }); }
 
 /* ----------------------------------------------------------- editar: imán, ángulo recto, arrastrar puntos, piezas redondas, piezas encima de otras */
-$("bRecto").onclick = () => { S.recto = !S.recto; $("bRecto").setAttribute("aria-pressed", String(S.recto)); };
-function iman(V, p, excluir) { if (V.tipo !== "planta" || !E) return p; let mejor = null, dm = 10;
+function quitarRecto() { if (!S.recto) return; S.recto = false; $("bRecto").setAttribute("aria-pressed", "false"); pista("planta"); }
+$("bRecto").onclick = () => { S.recto = !S.recto; $("bRecto").setAttribute("aria-pressed", String(S.recto)); pista("planta"); VP.pintar(); };
+function iman(V, p, excluir) { if (V.tipo !== "planta" || !E) return p; let mejor = null, dm = V.tactil ? 16 : 10;
   E.planta.piezas.forEach(pz => (pz.forma === "circulo" ? [pz.c] : pz.pts).forEach(q => { if (q === excluir) return; const d = dist(V.aP(q), V.aP(p)); if (d < dm) { dm = d; mejor = q; } }));
   return mejor ? { x: mejor.x, y: mejor.y } : p; }
 function ajustar(V, p) { const t = S.tool[V.tipo]; let q = iman(V, p);
-  if ((S.recto || S.shift) && (t === "pieza" || t === "linea") && V.tmp.length >= 2 && q === p) { const a = V.tmp[V.tmp.length - 2], b = V.tmp[V.tmp.length - 1];
+  const activo = V.tipo === "planta" ? (S.recto || S.shift) : S.shift;      /* el ángulo recto solo ata en la planta; en las fotos, solo mientras se pulsa Mayúsculas */
+  if (activo && (t === "pieza" || t === "linea") && V.tmp.length >= 2 && q === p) { const a = V.tmp[V.tmp.length - 2], b = V.tmp[V.tmp.length - 1];
     const L = Math.hypot(b.x - a.x, b.y - a.y) || 1, u = { x: (b.x - a.x) / L, y: (b.y - a.y) / L }, n = { x: -u.y, y: u.x }, w = { x: p.x - b.x, y: p.y - b.y };
-    const pu = w.x * u.x + w.y * u.y, pn = w.x * n.x + w.y * n.y; q = Math.abs(pu) > Math.abs(pn) ? { x: b.x + pu * u.x, y: b.y + pu * u.y } : { x: b.x + pn * n.x, y: b.y + pn * n.y }; }
+    const pu = w.x * u.x + w.y * u.y, pn = w.x * n.x + w.y * n.y;
+    /* solo se pega si queda a menos de 12° de recto (paralelo o perpendicular al lado anterior); si no, el punto queda libre */
+    if (Math.atan2(Math.min(Math.abs(pu), Math.abs(pn)), Math.max(Math.abs(pu), Math.abs(pn))) < 12 * Math.PI / 180)
+      q = Math.abs(pu) > Math.abs(pn) ? { x: b.x + pu * u.x, y: b.y + pu * u.y } : { x: b.x + pn * n.x, y: b.y + pn * n.y }; }
   return q; }
 function puntosDe(V) { const L = [], vista = E && vistaDe(V.tipo); if (!vista) return L;
   if (V.tipo === "planta") { vista.piezas.forEach(pz => { if (pz.forma === "circulo") L.push({ q: pz.c, pz, rol: "centro" }, { q: pz.borde, pz, rol: "borde" }); else pz.pts.forEach(q => L.push({ q, pz })); });
@@ -629,7 +653,7 @@ function puntosDe(V) { const L = [], vista = E && vistaDe(V.tipo); if (!vista) r
   if (V.tipo === "alzado") { if (vista.ref) L.push({ q: vista.ref.a }, { q: vista.ref.b }); vista.alturas.forEach(h => L.push({ q: h.a }, { q: h.b })); vista.medidas.forEach(d => L.push({ q: d.a }, { q: d.b })); }
   vista.dibujos.forEach(d => { if (d.tipo === "linea") d.pts.forEach(q => L.push({ q })); });
   return L; }
-function puntoEditable(V, X, Y) { let m = null, dm = 11; puntosDe(V).forEach(o => { if (!o.q) return; const P = V.aP(o.q), d = Math.hypot(P.x - X, P.y - Y); if (d < dm) { dm = d; m = o; } }); return m; }
+function puntoEditable(V, X, Y) { let m = null, dm = V.tactil ? 20 : 11; puntosDe(V).forEach(o => { if (!o.q) return; const P = V.aP(o.q), d = Math.hypot(P.x - X, P.y - Y); if (d < dm) { dm = d; m = o; } }); return m; }
 function moverPunto(V, arr, p) { const o = arr.q; arr.movido = true;
   if (o.pz && o.pz.forma === "circulo") { if (o.rol === "centro") { const dx = p.x - o.q.x, dy = p.y - o.q.y; o.pz.c.x += dx; o.pz.c.y += dy; o.pz.borde.x += dx; o.pz.borde.y += dy; } else { o.q.x = p.x; o.q.y = p.y; }
     o.pz.pts = circulo(o.pz.c, dist(o.pz.c, o.pz.borde)); }
@@ -717,12 +741,13 @@ document.querySelectorAll(".herr[data-visor]").forEach(h => h.querySelectorAll("
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => verVisor(b.dataset.v));
 zonaDeSoltar($("lPlanta"), "planta"); zonaDeSoltar($("lAlzado"), "alzado"); zonaDeSoltar($("lPersp"), "persp"); zonaDeSoltar($("tira"), "tira");
 $("bDeshacer").onclick = () => { if (!S.hist.length) return; E = JSON.parse(S.hist.pop()); aplicar(false); programarGuardado(); };
+window.addEventListener("blur", () => { S.shift = false; });
 document.addEventListener("keyup", e => { if (e.key === "Shift") { S.shift = false; [VP, VA, VPe].forEach(V => V.tmp.length && V.pintar()); } });
 document.addEventListener("keydown", e => {
   if (e.key === "Shift") { S.shift = true; [VP, VA, VPe].forEach(V => V.tmp.length && V.pintar()); }
   if (e.target.tagName === "INPUT") return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); $("bDeshacer").click(); }
-  else if (e.key === "Escape") { [VP, VA, VPe].forEach(V => { V.tmp = []; V.trazo = null; }); cerrarFlota(); cerrarSelector(); pintarTodo(); }
+  else if (e.key === "Escape") { [VP, VA, VPe].forEach(V => { V.tmp = []; V.trazo = null; }); quitarRecto(); cerrarFlota(); cerrarSelector(); pintarTodo(); }
   else if (e.key === "Enter") { const V = VIS()[S.activo]; if (S.tool[S.activo] === "linea") terminarLinea(V); else if (S.activo === "planta" && S.tool.planta === "pieza") cerrarPieza(); }
 });
 pintarColores(); aplicarDisposicion(); iniciar3D(); ponerDestino("alzado");

@@ -44,3 +44,7 @@ Lo que queda y por qué:
 - **A2.6:** el lado de la foto con solo la posición de la cámara no llega (0,50 de 0,90). Pregunta a Pablo (D19).
 - **E7.1 (×3):** pasar los tres edificios reales a marcas.json y al camino. Hace falta un lector con las fotos reales (en el Drive de Pablo) y, para el Crematorio y el Instituto, que medir.py sepa de piezas no redondas (E10). El Salut, torre redonda como el inventado, va primero (D18).
 - **El examen del Salut** no ha cambiado: el volumen es el mismo. Mejorará cuando el Salut entre por medir.py.
+
+## 08/12 — algoritmo
+- Unido el B1 (D23). En fotos reales: ventana ECP 0,316→0,396, TMBuD ventana 0,414→0,468, puerta 0,257→0,350; CMP 0,539. Contar plantas: exactas 0,288→0,301, ±1 0,65→0,58; ventanas exactas 0,067 igual. Línea de contar parada por la regla 5 y dicho a Pablo.
+- Falla `test_generalidad`: la prueba de la Mesa (`pantalla/preparar_prueba_mesa.py`, `pantalla/prueba_mesa.js`) nombra edificios. Es de la sesión de la Mesa; no se toca desde aquí.

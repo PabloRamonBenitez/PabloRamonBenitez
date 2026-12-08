@@ -490,6 +490,11 @@
    "leccion": "Para el algoritmo, añadir LabelMeFacade (fotos de calle con ventanas marcadas a trazos) empeora ventana y puerta en fotos reales; lo que sube es partir de B1, el aumento fuerte y entrenar más. La prueba con fotos reales no sirve para elegir: se elige con validación de CMP y 100 fotos de LabelMeFacade apartadas.",
    "prueba": "test_A3_6_su_calidad_esta_medida_y_al_dia",
    "de_donde": "entrenamiento del 07–08/12"
+  },
+  {
+   "leccion": "Las pruebas de la Mesa (código de pantalla/) tampoco pueden nombrar edificios reales: los edificios inventados de la prueba son «Edificio A» y «Edificio B».",
+   "prueba": "test_ningun_codigo_generico_nombra_un_edificio",
+   "de_donde": "Pablo, 07/12 («no quiero ni una referencia a un edificio»); lo señaló la sesión del equipo el 08/12"
   }
  ],
  "componentes": {

@@ -71,6 +71,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - Una revisión con ojos limpios encontró que la puerta podía ponerse en verde sin comparar nada (vistas «en metros» sin fuente), que el camino entregaba con el examen suspendido y que la salida no se entendía: hay que hacer de Pablo con alguien que no haya programado lo que mira. *Vigila:* `test_una_pieza_que_ninguna_fuente_compara_no_pasa_la_puerta`. *De dónde:* Revisión del 07/12 por la tarde.
 - No se le pregunta a Pablo lo que decide el método: cuántas fuentes hacen falta depende del dato que se busca (una que lo da, otra independiente que lo comprueba, y toda foto que lo ve, comparada), como en el buscaminas. *Vigila:* `test_E1_3_pieza_sin_ningun_borde_comparado_falla`. *De dónde:* Pablo, 07/12 por la tarde.
 - Para el algoritmo, añadir LabelMeFacade (fotos de calle con ventanas marcadas a trazos) empeora ventana y puerta en fotos reales; lo que sube es partir de B1, el aumento fuerte y entrenar más. La prueba con fotos reales no sirve para elegir: se elige con validación de CMP y 100 fotos de LabelMeFacade apartadas. *Vigila:* `test_A3_6_su_calidad_esta_medida_y_al_dia`. *De dónde:* entrenamiento del 07–08/12.
+- Las pruebas de la Mesa (código de pantalla/) tampoco pueden nombrar edificios reales: los edificios inventados de la prueba son «Edificio A» y «Edificio B». *Vigila:* `test_ningun_codigo_generico_nombra_un_edificio`. *De dónde:* Pablo, 07/12 («no quiero ni una referencia a un edificio»); lo señaló la sesión del equipo el 08/12.
 
 ## Componentes
 

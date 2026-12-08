@@ -47,4 +47,4 @@ Lo que queda y por qué:
 
 ## 08/12 — algoritmo
 - Unido el B1 (D23). En fotos reales: ventana ECP 0,316→0,396, TMBuD ventana 0,414→0,468, puerta 0,257→0,350; CMP 0,539. Contar plantas: exactas 0,288→0,301, ±1 0,65→0,58; ventanas exactas 0,067 igual. Línea de contar parada por la regla 5 y dicho a Pablo.
-- Falla `test_generalidad`: la prueba de la Mesa (`pantalla/preparar_prueba_mesa.py`, `pantalla/prueba_mesa.js`) nombra edificios. Es de la sesión de la Mesa; no se toca desde aquí.
+- `test_generalidad` fallaba porque la prueba de la Mesa (`pantalla/preparar_prueba_mesa.py`, `pantalla/prueba_mesa.js`) nombraba edificios reales. Arreglado el 08/12 por la sesión de la Mesa: sus edificios inventados son «Edificio A» y «Edificio B»; la prueba (113 comprobaciones) sigue pasando.

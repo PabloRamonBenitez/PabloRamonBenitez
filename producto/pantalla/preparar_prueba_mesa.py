@@ -1,7 +1,7 @@
 """Prepara lo que necesita prueba_mesa.js: la carpeta _prueba_mesa/ con la Mesa, imágenes inventadas (nunca fotos de terceros), la lista de
 edificios y la librería 3D (three 0.128.0, de npm).
 Uso (desde producto/):  python3 pantalla/preparar_prueba_mesa.py && node pantalla/prueba_mesa.js DIR_CAPTURAS
-Hace falta Node con Playwright. Son 69 comprobaciones en un navegador, con ratón y con pantalla táctil; unos 2 minutos."""
+Hace falta Node con Playwright. Son 113 comprobaciones en un navegador, con ratón y con pantalla táctil; unos 2 minutos."""
 import json, os, random, shutil, subprocess, tarfile, tempfile
 from PIL import Image, ImageDraw
 
@@ -26,13 +26,13 @@ def main():
     open(os.path.join(sitio, "index.html"), "w", encoding="utf-8").write(
         '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>' + pagina + '</body></html>')
-    cre = [f"g/crematorio/f{i:02d}.jpg" for i in range(1, 23)]
-    ins = ["g/instituto/alzado_principal.png", "g/instituto/inst5.jpg", "g/instituto/inst10.jpg", "g/instituto/aerea_epoca.jpg"]
-    for i, rel in enumerate(cre + ins): imagen(os.path.join(sitio, rel), 2000 if "alzado" in rel else 1200, 900 if "alzado" in rel else 800, i)
-    for i, n in enumerate(("crematorio", "instituto")): imagen(os.path.join(sitio, f"sat/{n}.jpg"), 1024, 1024, 100 + i)
+    fa = [f"g/edificio-a/f{i:02d}.jpg" for i in range(1, 23)]
+    fb = ["g/edificio-b/alzado_principal.png", "g/edificio-b/b5.jpg", "g/edificio-b/b10.jpg", "g/edificio-b/aerea_epoca.jpg"]
+    for i, rel in enumerate(fa + fb): imagen(os.path.join(sitio, rel), 2000 if "alzado" in rel else 1200, 900 if "alzado" in rel else 800, i)
+    for i, n in enumerate(("edificio-a", "edificio-b")): imagen(os.path.join(sitio, f"sat/{n}.jpg"), 1024, 1024, 100 + i)
     json.dump({"edificios": [
-        {"id": "crematorio", "nombre": "Crematorio", "planta": "sat/crematorio.jpg", "atribucion": "imagen inventada", "m_px": 0.19, "fotos": cre},
-        {"id": "instituto", "nombre": "Instituto", "planta": "sat/instituto.jpg", "atribucion": "imagen inventada", "m_px": 0.19, "fotos": ins}]},
+        {"id": "edificio-a", "nombre": "Edificio A", "planta": "sat/edificio-a.jpg", "atribucion": "imagen inventada", "m_px": 0.19, "fotos": fa},
+        {"id": "edificio-b", "nombre": "Edificio B", "planta": "sat/edificio-b.jpg", "atribucion": "imagen inventada", "m_px": 0.19, "fotos": fb}]},
         open(os.path.join(sitio, "edificios.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     vendor = os.path.join(SITIO, "vendor"); os.makedirs(vendor, exist_ok=True)
     if not all(os.path.exists(os.path.join(vendor, f)) for f in ("three.min.js", "OrbitControls.js")):

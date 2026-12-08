@@ -38,7 +38,7 @@ const MOCK = `
       const u = new URL(route.request().url());
       if (u.hostname === 'fonts.googleapis.com') return route.fulfill({ status: 200, contentType: 'text/css', body: '' });
       if (u.hostname === 'cdn.jsdelivr.net') return route.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(H + '/vendor/' + path.basename(u.pathname)) });
-      if (u.pathname.startsWith('/_blob/')) return route.fulfill({ status: 200, contentType: 'image/jpeg', body: fs.readFileSync(SITE + '/g/instituto/inst5.jpg') });
+      if (u.pathname.startsWith('/_blob/')) return route.fulfill({ status: 200, contentType: 'image/jpeg', body: fs.readFileSync(SITE + '/g/edificio-b/b5.jpg') });
       let f = SITE + decodeURIComponent(u.pathname); if (f.endsWith('/')) f += 'index.html';
       if (!fs.existsSync(f)) return route.fulfill({ status: 404, body: 'no' });
       route.fulfill({ status: 200, contentType: TIPOS[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) });
@@ -129,15 +129,15 @@ const MOCK = `
   const n3 = await page.evaluate(() => window.__mesa.T.g.children.filter(o => o.userData.pieza).length); ok(n3 === 2, '3D con las dos piezas: ' + n3);
   // guardar
   await page.waitForTimeout(1600);
-  const g = await page.evaluate(() => window.__db['edificios/crematorio']);
+  const g = await page.evaluate(() => window.__db['edificios/edificio-a']);
   ok(g && g.planta.dibujos.length === 1 && g.alzados.length === 4 && g.perspectivas[0].dibujos.length === 2 && g.planta.piezas[0].h > 0 && g.planta.piezas.length === 2, 'todo guardado: planta, cuatro alzados, perspectiva y dibujos');
   ok(!JSON.stringify(g).match(/\[\s*\[/), 'sin listas dentro de listas');
   ok(await page.locator('#estado').textContent() === 'Guardado', 'el indicador dice Guardado');
   await page.screenshot({ path: OUT + '/cuadro.png' });
   await page.click('#bDeshacer'); e = await E(page); ok(e.perspectivas[0].dibujos.length === 1, 'deshacer quita el último trazo');
-  await page.setInputFiles('#archivo', SITE + '/g/instituto/inst10.jpg'); await page.waitForFunction(() => window.__mesa.E.fotos.length === 1); ok(true, 'subir una foto a la tira');
-  await page.click('#edif button:has-text("Instituto")'); await page.waitForTimeout(700); e = await E(page); ok(e.planta.piezas.length === 0 && e.perspectivas.length === 0, 'el Instituto empieza vacío');
-  await page.click('#edif button:has-text("Crematorio")'); await page.waitForTimeout(900); e = await E(page); ok(e.planta.piezas.length === 2 && e.alzados.length === 4 && e.perspectivas.length === 1, 'al volver, el Crematorio sigue igual');
+  await page.setInputFiles('#archivo', SITE + '/g/edificio-b/b10.jpg'); await page.waitForFunction(() => window.__mesa.E.fotos.length === 1); ok(true, 'subir una foto a la tira');
+  await page.click('#edif button:has-text("Edificio B")'); await page.waitForTimeout(700); e = await E(page); ok(e.planta.piezas.length === 0 && e.perspectivas.length === 0, 'el edificio B empieza vacío');
+  await page.click('#edif button:has-text("Edificio A")'); await page.waitForTimeout(900); e = await E(page); ok(e.planta.piezas.length === 2 && e.alzados.length === 4 && e.perspectivas.length === 1, 'al volver, el edificio A sigue igual');
 
   // colocar los visores
   const arrastrar = async (sel, dx, dy) => { const s = await page.locator(sel).boundingBox(); const x = s.x + s.width / 2, y = s.y + s.height / 2;
@@ -209,7 +209,7 @@ const MOCK = `
   ok(await page.locator('#bDescargar').isVisible(), 'botón para descargar el 3D');
   await page.click('#bDescargar'); await page.waitForTimeout(400);
   const dsc = await page.evaluate(() => window.__descarga);
-  ok(dsc && dsc.filename === 'crematorio_3d.zip' && dsc.cab[0] === 0x50 && dsc.cab[1] === 0x4b && dsc.texto.includes('crematorio.stl') && dsc.texto.includes('medidas.json'), 'descarga: un .zip con el STL y las medidas (' + (dsc ? dsc.n : 0) + ' bytes)');
+  ok(dsc && dsc.filename === 'edificio-a_3d.zip' && dsc.cab[0] === 0x50 && dsc.cab[1] === 0x4b && dsc.texto.includes('edificio-a.stl') && dsc.texto.includes('medidas.json'), 'descarga: un .zip con el STL y las medidas (' + (dsc ? dsc.n : 0) + ' bytes)');
 
   if (dsc) fs.writeFileSync(OUT + '/descarga.zip', Buffer.from(dsc.b64, 'base64'));
   const estrecha = await pagina({ width: 760, height: 850 });

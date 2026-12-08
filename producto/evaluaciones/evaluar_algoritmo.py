@@ -2,7 +2,7 @@
 
 Mide tres cosas, por separado:
   1. CMP prueba: las 60 fotos de prueba del reparto fijo (entrenamiento/comun.py), con el mismo protocolo con el que se entrenó
-     (entrada a 384 × 384): coincidencia media (mIoU) y la de ventana. Hace falta la base CMP en disco (--cmp CARPETA, con base/ y
+     (entrada a 384 × 384, leída como la lee el método, también en espejo): coincidencia media (mIoU) y la de ventana. Hace falta la base CMP en disco (--cmp CARPETA, con base/ y
      extended/; se baja gratis de https://cmp.felk.cvut.cz/~tylecr1/facade/). Sin ella, se deja la última medida y se dice de cuándo es.
   2. Rejillas dibujadas: las cinco de las pruebas del spec (specs/pruebas/escena_fachada.py) y otras al azar dentro del mismo rango,
      que nadie ha mirado al escribir el programa: plantas exactas, error máximo del paso y huecos vistos; y los dos casos fuera de
@@ -24,14 +24,12 @@ def cmp_prueba(carpeta):
     os.environ["CMP_DIR"] = carpeta; sys.path.insert(0, os.path.join(PRODUCTO, "entrenamiento"))
     import comun
     from PIL import Image
-    from proceso.algoritmo import modelo
-    m, _ = modelo(); cm = np.zeros((comun.NC, comun.NC), np.int64); prueba = comun.split()["test"]
+    from proceso.algoritmo import probabilidades
+    cm = np.zeros((comun.NC, comun.NC), np.int64); prueba = comun.split()["test"]
     if len(prueba) != 60: raise RuntimeError(f"en {carpeta} no está la base CMP completa ({len(comun.lista())} fotos)")
-    for f in prueba:
+    for f in prueba:                                                              # como lo lee el método (proceso/algoritmo.py: con espejo)
         im, lb = comun.carga(f, comun.S)
-        with torch.no_grad(): lg = m(pixel_values=torch.from_numpy(comun.norm(im))[None]).logits
-        p = torch.nn.functional.interpolate(lg, size=(comun.S, comun.S), mode="bilinear", align_corners=False).argmax(1)[0].numpy()
-        cm += comun.confusion(p, lb)
+        cm += comun.confusion(probabilidades(np.asarray(im)).argmax(0), lb)
     mi, iou, acc = comun.miou(cm)
     return dict(cmp_miou=round(mi, 4), cmp_ventana=round(float(iou[comun.CLASES.index("ventana")]), 4), cmp_exactitud=round(acc, 4),
                 cmp_por_clase={c: round(float(v), 4) for c, v in zip(comun.CLASES, iou)}, cmp_fotos=len(prueba))

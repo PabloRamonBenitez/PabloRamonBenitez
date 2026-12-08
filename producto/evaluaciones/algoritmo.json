@@ -1,26 +1,26 @@
 {
- "modelo": "segformer_b0_cmp",
- "modelo_sha256": "cc44d82844632f0cca4b4eeb868f8c1f2466c526c1d4fb55e1dc59f229934746",
- "fecha": "2026-12-07",
- "cmp_miou": 0.4619,
- "cmp_ventana": 0.5954,
- "cmp_exactitud": 0.7255,
+ "modelo": "segformer_b1_fachadas",
+ "modelo_sha256": "3aa33058ccd01a4598bfe12f29881c0f5261d32ff65625c9cc241de09b2e1a8e",
+ "fecha": "2026-12-08",
+ "cmp_miou": 0.5386,
+ "cmp_ventana": 0.6905,
+ "cmp_exactitud": 0.7716,
  "cmp_por_clase": {
-  "fondo": 0.6872,
-  "fachada": 0.6051,
-  "ventana": 0.5954,
-  "puerta": 0.4599,
-  "comisa": 0.5142,
-  "antepecho": 0.4273,
-  "balcón": 0.5406,
-  "persiana": 0.2946,
-  "deco": 0.2399,
-  "moldura": 0.5649,
-  "pilar": 0.1385,
-  "local": 0.4751
+  "fondo": 0.7313,
+  "fachada": 0.651,
+  "ventana": 0.6905,
+  "puerta": 0.5336,
+  "comisa": 0.58,
+  "antepecho": 0.5073,
+  "balcón": 0.5974,
+  "persiana": 0.5282,
+  "deco": 0.2663,
+  "moldura": 0.6027,
+  "pilar": 0.2529,
+  "local": 0.5218
  },
  "cmp_fotos": 60,
- "cmp_medido": "2026-12-07",
+ "cmp_medido": "2026-12-08",
  "rejillas": {
   "n": 5,
   "plantas_exactas": 1.0,
@@ -38,7 +38,7 @@
    {
     "caso": "sin_huecos",
     "aplica": false,
-    "por_que_no": "no se ven huecos en la fachada (0 manchas de ventana)",
+    "por_que_no": "no se ven huecos en la fachada (1 manchas de ventana)",
     "plantas": null
    },
    {
@@ -64,7 +64,7 @@
     "paso_px": 90.0,
     "paso_verdad": 90.0,
     "error_paso": 0.0,
-    "huecos": 49,
+    "huecos": 48,
     "huecos_verdad": 48
    },
    {
@@ -119,7 +119,7 @@
     "paso_px": 130.0,
     "paso_verdad": 130.0,
     "error_paso": 0.0,
-    "huecos": 21,
+    "huecos": 22,
     "huecos_verdad": 20
    },
    {
@@ -159,7 +159,7 @@
     "paso_px": 103.0,
     "paso_verdad": 103.0,
     "error_paso": 0.0,
-    "huecos": 61,
+    "huecos": 60,
     "huecos_verdad": 60
    },
    {
@@ -201,7 +201,7 @@
     "paso_px": 131.0,
     "paso_verdad": 131.0,
     "error_paso": 0.0,
-    "huecos": 56,
+    "huecos": 58,
     "huecos_verdad": 56
    },
    {
@@ -243,7 +243,7 @@
     "paso_px": 71.0,
     "paso_verdad": 71.0,
     "error_paso": 0.0,
-    "huecos": 32,
+    "huecos": 33,
     "huecos_verdad": 32
    },
    {
@@ -264,7 +264,7 @@
     "paso_px": 76.0,
     "paso_verdad": 76.0,
     "error_paso": 0.0,
-    "huecos": 72,
+    "huecos": 73,
     "huecos_verdad": 72
    },
    {
@@ -306,7 +306,7 @@
     "paso_px": 124.0,
     "paso_verdad": 124.0,
     "error_paso": 0.0,
-    "huecos": 90,
+    "huecos": 91,
     "huecos_verdad": 90
    },
    {
@@ -348,7 +348,7 @@
     "paso_px": 111.0,
     "paso_verdad": 111.0,
     "error_paso": 0.0,
-    "huecos": 24,
+    "huecos": 25,
     "huecos_verdad": 24
    },
    {
@@ -390,7 +390,7 @@
     "paso_px": 104.0,
     "paso_verdad": 104.0,
     "error_paso": 0.0,
-    "huecos": 30,
+    "huecos": 31,
     "huecos_verdad": 30
    }
   ]
@@ -407,46 +407,46 @@
   }
  },
  "examen": {
-  "modelo_sha256": "cc44d82844632f0cca4b4eeb868f8c1f2466c526c1d4fb55e1dc59f229934746",
+  "modelo_sha256": "3aa33058ccd01a4598bfe12f29881c0f5261d32ff65625c9cc241de09b2e1a8e",
   "modelo": "registrado",
-  "fecha": "2026-12-07",
-  "segundos": 1750,
+  "fecha": "2026-12-08",
+  "segundos": 309,
   "cmp_prueba": {
    "fotos": 60,
-   "miou": 0.4619,
-   "ventana": 0.5954,
-   "puerta": 0.4599,
-   "balcon": 0.5406,
+   "miou": 0.5386,
+   "ventana": 0.6905,
+   "puerta": 0.5336,
+   "balcon": 0.5974,
    "por_clase": {
-    "fondo": 0.6872,
-    "fachada": 0.6051,
-    "ventana": 0.5954,
-    "puerta": 0.4599,
-    "comisa": 0.5142,
-    "antepecho": 0.4273,
-    "balcón": 0.5406,
-    "persiana": 0.2946,
-    "deco": 0.2399,
-    "moldura": 0.5649,
-    "pilar": 0.1385,
-    "local": 0.4751
+    "fondo": 0.7313,
+    "fachada": 0.651,
+    "ventana": 0.6905,
+    "puerta": 0.5336,
+    "comisa": 0.58,
+    "antepecho": 0.5073,
+    "balcón": 0.5974,
+    "persiana": 0.5282,
+    "deco": 0.2663,
+    "moldura": 0.6027,
+    "pilar": 0.2529,
+    "local": 0.5218
    }
   },
   "ecp_fotos_reales": {
    "fotos": 104,
-   "miou": 0.5807,
-   "ventana": 0.3159,
+   "miou": 0.627,
+   "ventana": 0.3958,
    "clases": "no ventana / ventana",
-   "ventana_o_lo_que_la_tapa": 0.4415,
+   "ventana_o_lo_que_la_tapa": 0.4226,
    "nota": "ECP marca entero el hueco aunque lo tape una barandilla, una persiana o sea un escaparate; CMP lo llama balcón, persiana o local. «ventana_o_lo_que_la_tapa» cuenta como acierto ventana, persiana o balcón (secundaria)"
   },
   "tmbud_fotos_reales": {
    "fotos": 300,
-   "miou": 0.5313,
-   "ventana": 0.414,
-   "puerta": 0.2572,
-   "edificio": 0.6532,
-   "fondo": 0.8008,
+   "miou": 0.5715,
+   "ventana": 0.4677,
+   "puerta": 0.35,
+   "edificio": 0.6568,
+   "fondo": 0.8114,
    "clases": "fondo / edificio / ventana / puerta",
    "nota": "el edificio de TMBuD incluye el tejado, que el modelo llama fondo"
   },
@@ -454,64 +454,79 @@
    "nota": "plantas y ventanas: sobre todas las fachadas (no leer cuenta como fallo); escala: 3 m entre filas de la verdad",
    "ecp": {
     "fachadas": 104,
-    "aplica": 99,
-    "plantas_exactas": 0.288,
-    "plantas_mas_menos_1": 0.683,
-    "plantas_exactas_de_las_que_lee": 0.303,
-    "ventanas_exactas": 0.058,
-    "ventanas_mas_menos_1": 0.144,
-    "ventanas_error_medio": 0.223
+    "aplica": 103,
+    "plantas_exactas": 0.135,
+    "plantas_mas_menos_1": 0.452,
+    "plantas_exactas_de_las_que_lee": 0.136,
+    "ventanas_exactas": 0.029,
+    "ventanas_mas_menos_1": 0.202,
+    "ventanas_error_medio": 0.199
    },
    "cmp_prueba": {
     "fachadas": 59,
-    "aplica": 49,
-    "plantas_exactas": 0.288,
-    "plantas_mas_menos_1": 0.593,
-    "plantas_exactas_de_las_que_lee": 0.347,
-    "ventanas_exactas": 0.085,
-    "ventanas_mas_menos_1": 0.153,
-    "ventanas_error_medio": 0.296
+    "aplica": 52,
+    "plantas_exactas": 0.593,
+    "plantas_mas_menos_1": 0.797,
+    "plantas_exactas_de_las_que_lee": 0.673,
+    "ventanas_exactas": 0.136,
+    "ventanas_mas_menos_1": 0.237,
+    "ventanas_error_medio": 0.231
    },
    "todas": {
     "fachadas": 163,
-    "aplica": 148,
-    "plantas_exactas": 0.288,
-    "plantas_mas_menos_1": 0.65,
-    "plantas_exactas_de_las_que_lee": 0.318,
+    "aplica": 155,
+    "plantas_exactas": 0.301,
+    "plantas_mas_menos_1": 0.577,
+    "plantas_exactas_de_las_que_lee": 0.316,
     "ventanas_exactas": 0.067,
-    "ventanas_mas_menos_1": 0.147,
-    "ventanas_error_medio": 0.249
+    "ventanas_mas_menos_1": 0.215,
+    "ventanas_error_medio": 0.211
    }
   },
   "decir_que_no": {
    "debe_decir_no": 309,
-   "dice_no": 295,
-   "acierto_no": 0.955,
+   "dice_no": 308,
+   "acierto_no": 0.997,
    "por_conjunto": {
     "cmp_prueba": {
      "n": 14,
-     "dice_no": 11
+     "dice_no": 14
     },
     "tmbud": {
      "n": 295,
-     "dice_no": 284
+     "dice_no": 294
     }
    },
    "por_tipo": {
     "menos de dos filas": {
      "n": 1,
-     "dice_no": 0
+     "dice_no": 1
     },
     "trozo sin huecos": {
      "n": 308,
-     "dice_no": 295
+     "dice_no": 307
     }
    },
    "debe_aplicar": 163,
-   "aplica": 148,
-   "acierto_si": 0.908
+   "aplica": 155,
+   "acierto_si": 0.951
   },
-  "programa": "evaluaciones/examen_algoritmo.py",
-  "lista": "evaluaciones/examen_algoritmo_lista.json"
+  "programa": "evaluaciones/examen_algoritmo.py (rama algo_datos)",
+  "lista": "evaluaciones/examen_algoritmo_lista.json",
+  "linea_base": {
+   "modelo_sha256": "cc44d82844632f0cca4b4eeb868f8c1f2466c526c1d4fb55e1dc59f229934746",
+   "cmp_miou": 0.4619,
+   "cmp_ventana": 0.5954,
+   "ecp_ventana": 0.3159,
+   "tmbud_ventana": 0.414,
+   "tmbud_puerta": 0.2572,
+   "plantas_exactas": 0.288,
+   "plantas_mas_menos_1": 0.65,
+   "ventanas_exactas": 0.067,
+   "ventanas_mas_menos_1": 0.147,
+   "ventanas_error_medio": 0.249,
+   "dice_no": "295/309",
+   "aplica": "148/163"
+  }
  }
 }

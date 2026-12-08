@@ -1,18 +1,18 @@
 {
- "nombre": "segformer_b0_cmp",
- "version": "1 (29/11/2026, época 15)",
- "archivo": "segformer_b0_cmp/model.safetensors",
- "sha256": "cc44d82844632f0cca4b4eeb868f8c1f2466c526c1d4fb55e1dc59f229934746",
- "arquitectura": "SegFormer-B0, 12 clases (fondo, fachada, ventana, puerta, cornisa, antepecho, balcón, persiana, deco, moldura, pilar, local)",
- "partida": "nvidia/segformer-b0-finetuned-ade-512-512",
- "datos": "CMP Facade Database, base + extended (606 imágenes); reparto fijo con semilla 0: 506 entrenamiento, 40 validación, 60 prueba (entrenamiento/comun.py). Ninguna imagen de los edificios de prueba.",
- "entrenamiento": "entrenamiento/entrenar.py: 30 épocas a 384×384, se guarda la de mejor mIoU de validación",
- "publicado_en": "https://huggingface.co/PabloRamon/segformer-b0-fachadas-cmp",
+ "nombre": "segformer_b1_fachadas",
+ "version": "2 (08/12/2026, época 49 de 60)",
+ "archivo": "segformer_b1_fachadas/model.safetensors",
+ "sha256": "3aa33058ccd01a4598bfe12f29881c0f5261d32ff65625c9cc241de09b2e1a8e",
+ "arquitectura": "SegFormer-B1 (13,7 M parámetros), 12 clases (fondo, fachada, ventana, puerta, cornisa, antepecho, balcón, persiana, deco, moldura, pilar, local); pesos guardados en float16 (27 MB), cálculo en float32",
+ "partida": "nvidia/segformer-b1-finetuned-ade-512-512",
+ "datos": "CMP Facade Database, base + extended (606 imágenes); reparto fijo con semilla 0: 506 entrenamiento, 40 validación, 60 prueba (entrenamiento/comun.py). Ninguna foto del examen de fotos reales (ECP, TMBuD) ni de los edificios de prueba.",
+ "entrenamiento": "entrenamiento/entrenar_v3.py con BASE=nvidia/segformer-b1-finetuned-ade-512-512 AUG=fuerte PERDIDA=ce_dice EP=60 (bfloat16, CPU, unos 126 s por época): 384×384, aumento fuerte (escala 0,6–1,6, giro y perspectiva leves, color, desenfoque, ruido), entropía + dice; se guarda la época de mejor mIoU de validación (0,518)",
  "tarjeta": "modelos/TARJETA_MODELO.md",
  "calidad": "evaluaciones/algoritmo.json",
  "retirados": {
   "entrenamiento/ckpt/mejor": "la misma huella que este (copia repetida)",
   "entrenamiento/ckpt_v2/mejor": "c8430ab86895ac5f9731176a59ff444af4189460820a1a61c791b415c89797e1: segunda versión: algo mejor en píxeles, pero contaba peor las plantas (entrenamiento/comparacion_v1_v2.json); queda en el historial de git",
-  "entrenamiento/ckpt_syn/mejor": "59ab8d3d0da69ce60404bb2344828a6c1c00ba46b544ce90e8f0601dca3bc40e: entrenada con imágenes sacadas de la respuesta del examen; no se puede usar en el examen; queda en el historial de git"
+  "entrenamiento/ckpt_syn/mejor": "59ab8d3d0da69ce60404bb2344828a6c1c00ba46b544ce90e8f0601dca3bc40e: entrenada con imágenes sacadas de la respuesta del examen; no se puede usar en el examen; queda en el historial de git",
+  "modelos/segformer_b0_cmp": "cc44d82844632f0cca4b4eeb868f8c1f2466c526c1d4fb55e1dc59f229934746: versión 1 (B0, 29/11/2026); en el examen de fotos reales da menos en todo (ECP ventana 0,316 frente a 0,396; TMBuD puerta 0,257 frente a 0,350); queda en el historial de git y en Hugging Face (PabloRamon/segformer-b0-fachadas-cmp)"
  }
 }

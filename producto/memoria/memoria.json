@@ -288,6 +288,21 @@
     "evaluaciones/"
    ],
    "pregunta_a_pablo": true
+  },
+  {
+   "id": "D20",
+   "fecha": "2026-12-08",
+   "decision": "El algoritmo pasa a SegFormer B1 (segformer_b1_fachadas, pesos en float16, 27 MB), entrenado 60 épocas con aumento fuerte y entropía + dice; se retira el B0. Al contar: lectura en espejo, se parten manchas que juntan huecos, el paso entre plantas se busca entre 2,4 y 5,5 m, inclinación por mediana, dos filas de tres huecos para aplicar, y las ventanas gemelas cuentan como dos.",
+   "por_que": "Prueba con fotos reales que no se usan para entrenar: ECP ventana 0,316 → 0,396; TMBuD ventana 0,414 → 0,468 y puerta 0,257 → 0,350; CMP prueba 0,462 → 0,539 (ventana 0,595 → 0,691); dice que no 295 → 308 de 309. Plantas exactas solo 0,288 → 0,301 y ventanas exactas igual (0,067): contar sigue flojo.",
+   "estado": "vigente",
+   "se_queda": "modelos/segformer_b1_fachadas (registrado con su huella), entrenamiento/entrenar_v3.py, la calidad en evaluaciones/algoritmo.json; los puntos de control, fuera del repositorio.",
+   "afecta": [
+    "modelos/",
+    "proceso/algoritmo.py",
+    "entrenamiento/entrenar_v3.py",
+    "evaluaciones/algoritmo.json"
+   ],
+   "pregunta_a_pablo": false
   }
  ],
  "conocimiento": [
@@ -390,6 +405,11 @@
    "leccion": "No se le pregunta a Pablo lo que decide el método: cuántas fuentes hacen falta depende del dato que se busca (una que lo da, otra independiente que lo comprueba, y toda foto que lo ve, comparada), como en el buscaminas.",
    "prueba": "test_E1_3_pieza_sin_ningun_borde_comparado_falla",
    "de_donde": "Pablo, 07/12 por la tarde"
+  },
+  {
+   "leccion": "Para el algoritmo, añadir LabelMeFacade (fotos de calle con ventanas marcadas a trazos) empeora ventana y puerta en fotos reales; lo que sube es partir de B1, el aumento fuerte y entrenar más. La prueba con fotos reales no sirve para elegir: se elige con validación de CMP y 100 fotos de LabelMeFacade apartadas.",
+   "prueba": "test_A3_6_su_calidad_esta_medida_y_al_dia",
+   "de_donde": "entrenamiento del 07–08/12"
   }
  ],
  "componentes": {
@@ -497,11 +517,11 @@
    "donde": "memoria/"
   },
   "modelos": {
-   "que": "El algoritmo entrenado: SegFormer B0 (ventana, puerta, balcón, cornisa…), sin red",
+   "que": "El algoritmo entrenado: SegFormer B1 (ventana, puerta, balcón, cornisa…), sin red",
    "estado": "vivo",
-   "donde": "modelos/segformer_b0_cmp/",
+   "donde": "modelos/segformer_b1_fachadas/",
    "evaluacion": "evaluaciones/algoritmo.json",
-   "calidad": "CMP: coincidencia media 0,462, ventana 0,595; rejillas dibujadas: plantas y paso exactos en 17 de 17; dice «no aplica» sin ventanas, con ventanas diminutas o la cara sin enderezar (A3). Sin medir con fotos reales."
+   "calidad": "CMP: coincidencia media 0,539, ventana 0,691; prueba con fotos reales: ECP ventana 0,396, TMBuD ventana 0,468 y puerta 0,350, plantas exactas 0,30; rejillas dibujadas: plantas y paso exactos en 17 de 17; dice «no aplica» en 308 de 309 trozos sin huecos (A3)."
   },
   "pantalla": {
    "que": "El visor de Pablo y su empaquetador",

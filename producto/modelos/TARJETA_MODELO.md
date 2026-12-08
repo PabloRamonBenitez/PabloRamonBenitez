@@ -1,11 +1,13 @@
-# Tarjeta del modelo: `segformer_b0_cmp`
+# Tarjeta del modelo: `segformer_b1_fachadas`
 
-- **Vigente:** sí. `modelos/registro.json` lo registra con su huella; se usa siempre a través de `proceso/algoritmo.py` (`leer_fachada`), y su calidad al día está en `evaluaciones/algoritmo.json`.
-- **Publicado en:** <https://huggingface.co/PabloRamon/segformer-b0-fachadas-cmp>
-- **Arquitectura:** SegFormer-B0 (3,7 M parámetros), 12 clases + fondo. Peso: 14,9 MB (`model.safetensors`, 29/11/2026).
-- **Punto de partida:** `nvidia/segformer-b0-finetuned-ade-512-512` (ADE20K); cabeza de clasificación nueva (12 clases).
-- **Datos:** CMP Facade Database, base (378) + extended (228) = 606 imágenes. Reparto fijo (semilla 0): 506 entrenamiento, 40 validación, 60 prueba (`entrenamiento/comun.py`).
-- **Entrenamiento:** 30 épocas en CPU (≈130 s/época), 384×384, lote 8, AdamW con OneCycle (lr 2e-4 cuerpo, 1e-3 cabeza), recorte/escala/espejo/brillo. Se conserva la época con mejor mIoU de validación (la 15). La prueba no se usó para elegir nada.
-- **Resultado en prueba (60 imágenes):** mIoU **0,462**, exactitud de píxel 0,726. Por clase: ventana 0,60 · fachada 0,61 · moldura 0,56 · balcón 0,54 · comisa 0,51 · local 0,48 · puerta 0,46 · antepecho 0,43 · persiana 0,29 · deco 0,24 · pilar 0,14 · fondo 0,69.
-- **Límites:** entrada a 384 px (se deforma al cuadrado); fotos rectificadas de fachadas europeas. Las bandas de ventanas continuas se funden en máscaras, por lo que el contador de huecos por fila no es fiable (el paso entre plantas sí, por perfil vertical). En vistas muy oblicuas, aéreas o de la base no aplica. Pilar y deco son clases débiles.
+- **Vigente:** sí, desde el 08/12/2026. `modelos/registro.json` lo registra con su huella; se usa siempre a través de `proceso/algoritmo.py` (`leer_fachada`), y su calidad al día está en `evaluaciones/algoritmo.json`.
+- **Arquitectura:** SegFormer-B1 (13,7 M parámetros), 12 clases. Pesos guardados en float16: 27,4 MB (`model.safetensors`); `proceso/algoritmo.py` los pasa a float32 al cargarlos (medido: el mismo resultado en CMP).
+- **Punto de partida:** `nvidia/segformer-b1-finetuned-ade-512-512` (ADE20K); cabeza de clasificación nueva.
+- **Datos:** CMP Facade Database, base (378) + extended (228) = 606 imágenes. Reparto fijo (semilla 0): 506 entrenamiento, 40 validación, 60 prueba (`entrenamiento/comun.py`). Ninguna foto del examen de fotos reales (ECP, TMBuD).
+- **Entrenamiento:** `entrenamiento/entrenar_v3.py` con `BASE=nvidia/segformer-b1-finetuned-ade-512-512 AUG=fuerte PERDIDA=ce_dice EP=60`: 60 épocas en CPU con bfloat16 (unos 126 s por época), 384×384, lote 8, AdamW con OneCycle (lr 2e-4 cuerpo, 1e-3 cabeza); aumento fuerte (escala 0,6–1,6, giro ±4°, perspectiva leve, color, blanco y negro, desenfoque, ruido); entropía + dice. Se conserva la época con mejor mIoU de validación (la 49, 0,518). La prueba no se usó para elegir nada.
+- **Cómo se eligió (una variable cada vez, 07–08/12):** contra el mismo entrenamiento con B0, B1 subió la validación de 0,479 a 0,502; el aumento fuerte subió ventana y puerta en fotos reales; LabelMeFacade como datos extra las bajó (ECP ventana 0,345 → 0,292) y se dejó; dice subió la mIoU de CMP; 60 épocas en vez de 30, todo lo demás.
+- **Resultado en CMP prueba (60 imágenes, con espejo, como lo lee el método):** mIoU **0,539** (antes 0,462), ventana **0,691** (antes 0,595), puerta 0,534. Por clase: fondo 0,73 · fachada 0,65 · ventana 0,69 · moldura 0,60 · balcón 0,60 · cornisa 0,58 · puerta 0,53 · persiana 0,53 · local 0,52 · antepecho 0,51 · deco 0,27 · pilar 0,25.
+- **Examen con fotos reales** (`evaluaciones/examen_algoritmo.py`, en `evaluaciones/algoritmo.json`, clave «examen»): ECP ventana 0,396 (antes 0,316); TMBuD ventana 0,468 (0,414) y puerta 0,350 (0,257).
+- **Límites:** entrada a 384 px (se deforma al cuadrado); fotos enderezadas de fachadas europeas. Pilar y deco siguen débiles. En vistas muy oblicuas, aéreas o de la base no aplica.
 - **Licencia de los datos:** CMP Facade (uso de investigación; ver `https://cmp.felk.cvut.cz/~tylecr1/facade/`).
+- **Anterior:** `segformer_b0_cmp` (B0, 29/11/2026), retirado; queda en el historial de git y en <https://huggingface.co/PabloRamon/segformer-b0-fachadas-cmp>. Este no está publicado en Hugging Face.

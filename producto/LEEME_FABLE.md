@@ -28,7 +28,7 @@ El repositorio tiene tres zonas muy distintas. Antes de proponer nada, entiende 
 7. Para el STL final: `DESMONTABLE_1-300.md`, `MOLDE.md` y los `*.stl`.
 
 **C. Lo entrenado y lo medido (`producto/`)**
-8. `modelos/TARJETA_MODELO.md` y `modelos/segformer_b0_cmp/`: el algoritmo entrenado (SegFormer-B0 de fachadas, mIoU 0,462). También en https://huggingface.co/PabloRamon/segformer-b0-fachadas-cmp. Uso: `python3 producto/medir_fachada.py foto.jpg --planta-m 3.1 --json salida.json`.
+8. `modelos/TARJETA_MODELO.md` y `modelos/segformer_b1_fachadas/`: el algoritmo entrenado (SegFormer-B1 de fachadas, mIoU 0,539). El anterior (B0) está en https://huggingface.co/PabloRamon/segformer-b0-fachadas-cmp. Uso: `python3 producto/medir_fachada.py foto.jpg --planta-m 3.1 --json salida.json`.
 9. `medir_fachada.py`, `integracion_revision20.py` y `entrenamiento/`: de la foto a las medidas, y cómo se entrenó y se evaluó. `ckpt_b1/`, `ckpt_v2/` y `ckpt_syn/` son modelos entrenados que NO sustituyen al B0.
 10. `volumen/` (huella y altura → STL automático, IoU 0,22-0,26 frente al modelo verificado; contiene `modelo_salut.py`, que genera la malla verificada del Salut que sirve de verdad para comparar) y `herramientas/visor_stl.html` (visor básico).
 11. `experimentos/`: lo probado y descartado o superado, conservado con sus resultados. `buscador_anterior/` (buscador por parecido), `triaje/`, `sintetico/` (resultado negativo), `asistente/` (interfaz de dos clics, rechazada por Pablo) y `bandas.py` (contador por bandas, rechazado). No se mantiene.

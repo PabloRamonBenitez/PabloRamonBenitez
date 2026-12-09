@@ -21,15 +21,14 @@ FONDO_MEDIO = 11.58    # Google, Pablo: 11,44 / 11,60 / 11,71 (media): tramo ent
                        # (corte del ovni: cuerpo de 11,6 m centrado bajo el disco)
 # El paso de 11,44 a 7,04 m de fondo va justo en el borde NO del disco (S_CAMBIO, abajo): Google ve la franja
 # estrecha hasta s = 31–36 y el corte ve 11,6 m bajo el centro del disco
-# Pico, con las medidas de Pablo en Google (09/12), situando cada esquina por distancias:
-#   testero 13,5 / 13,68; esquina → fin de la diagonal 13,27; diagonal 12,87 → fin de la diagonal a 11,15 y 7,19;
-#   testero trasero → segunda esquina 20,69 → a 19,67 de la esquina; junto al disco, 6,77 de fondo.
-#   Dos anchos: 7,19 hasta s = 19,67 y 6,77 de ahí al disco; luego el ángulo.
-PICO_FONDO = 13.6      # testero (13,5 y 13,68), perpendicular a la fachada
-PICO_LARGO = 11.15     # fin de la diagonal (13,27 desde la esquina, 12,87 desde el testero trasero)
-FONDO_PICO = 7.19      # primer ancho, del fin de la diagonal a la segunda esquina
-S_PASO = (20.69 ** 2 - (PICO_FONDO - FONDO_PICO) ** 2) ** 0.5   # segunda esquina: 19,67
-FONDO_CALLE = 6.77     # segundo ancho, de la segunda esquina al disco (Pablo, junto al disco)
+# Pico (09/12): puntos leídos en la captura de 13,5 m de Pablo, enderezada con la línea 1–2 a 90° de la fachada y
+# girada 1,3° (fachada y testero rectos). Escala: 13,5 m del testero (y) y 35,56 m de Pablo hasta el disco (s:
+# en esa cuadrícula el disco sale a 37,8, así que s × 0,941). La cubierta sigue bajo la sombra hasta el disco.
+PICO_FONDO = 13.5      # testero 1–2, perpendicular a la fachada (Pablo: 13,5 y 13,68)
+PICO_LARGO = 9.9       # fin de la diagonal (punto 3: 10,5 × 0,941)
+FONDO_PICO = 7.6       # primer ancho, del fin de la diagonal al escalón
+S_PASO = 19.3          # escalón (20,5 × 0,941); desde el punto 2 queda a 20,1 (Pablo: 20,69)
+FONDO_CALLE = 6.8      # segundo ancho, del escalón al disco (Pablo: 6,77)
 H_BLOQUE = 11.5        # alzado: +11,500
 PRETIL = (0.25, 0.35)  # Pablo: pollete perimetral de 30-40 cm (grueso, alto), en el bloque y en la torre
 DESNIVEL_A = 1.07      # alzado: el terreno baja 1,07 m en los primeros 22,37 × 0,94 m desde A

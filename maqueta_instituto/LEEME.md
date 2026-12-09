@@ -32,8 +32,8 @@ misma recta).
 
 | Pieza | Medida | Fuente |
 |---|---|---|
-| Pico | testero 13,6 perpendicular; diagonal hasta 11,15 a lo largo y 7,19 de fondo | Pablo en Google: 13,5 / 13,68, 13,27, 12,87 |
-| Tramo del pico, dos anchos | 7,19 m hasta la segunda esquina (19,67 m de la esquina); 6,77 m de ahí al disco | Pablo: 20,69 y 6,77 |
+| Pico | testero 13,5 perpendicular; diagonal hasta 9,9 a lo largo y 7,6 de fondo | puntos leídos en la captura de 13,5 m de Pablo, enderezada y girada 1,3° |
+| Tramo del pico, dos anchos | 7,6 m hasta el escalón (19,3 m de la esquina); 6,8 m de ahí al disco, bajo la sombra | Pablo: 6,77; 20,69 |
 | Tramo del medio | 11,58 m (media de 11,44 / 11,6 / 11,71), de la base hasta el borde NO del disco | Google; corte del ovni (11,6 bajo el disco) |
 | Base de la torre | rectángulo de 23 m de fondo | sección de la torre (5+5+3+5+5); Pablo: ángulo recto |
 | Torre | 38,3 × 13 m, centrada; +60,0 | alzado, Google, planta tipo, sección |

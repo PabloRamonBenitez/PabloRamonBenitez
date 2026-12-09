@@ -16,6 +16,7 @@ import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, "..")); sys.path.insert(0, AQUI)
 S = 384
+TODAS_LAS_ESCENAS = os.environ.get("TODAS_LAS_ESCENAS") == "1"   # ADE20K: cualquier escena con un edificio, no solo las urbanas
 
 
 def ade_fachadas(parquet):
@@ -30,7 +31,8 @@ def ade_fachadas(parquet):
         for r in f.read_row_group(g, columns=["image", "filename", "scene", "objects"]).to_pylist():
             if apartada(r["filename"]): continue                      # la confirmación de la ronda 2 (D34): nunca se entrena con ella
             sc = list(r["scene"])
-            if len(sc) < 2 or sc[:2] != ["outdoor", "urban"]: continue
+            if not TODAS_LAS_ESCENAS and (len(sc) < 2 or sc[:2] != ["outdoor", "urban"]): continue
+            if TODAS_LAS_ESCENAS and not any(o["name"].startswith("building") for o in r["objects"]): continue
             img = np.asarray(Image.open(io.BytesIO(r["image"]["bytes"])).convert("RGB")); H, W = img.shape[:2]
             for e in r["objects"]:
                 if not e["name"].startswith("building") or e["parts"]["part_level"] != 0 or len(e["polygon"]["x"]) < 3: continue

@@ -59,3 +59,17 @@ Lo que queda y por qué:
 - Prueba con fotos reales: **plantas exactas 0,294 → 0,528, ±1 0,638 → 0,828** (ECP 0,135 → 0,538; CMP prueba 0,593 → 0,508). Ventanas sin cambio (exactas 0,067, error 0,211). Dice que no 308/309; CMP 0,539. Dos intentos de tres.
 - En desarrollo (CMP validación) no se ve la mejora (0,55 → 0,50): sus filas perdidas se reparten arriba, abajo y en medio. La escala no era la causa (el examen da m_por_px a todas las fachadas que cuenta).
 - Siguiente línea, si hace falta: entrenar el segmentador con ADE20K (fotos de calle de muchas ciudades); hay copias en Hugging Face (p. ej. 1aurent/ADE20K, licencia BSD en su ficha; la de ADE20K original, uso de investigación); las fotos, fuera del repositorio.
+
+## 09/12 — confirmar contar (D27)
+- Juego nuevo, fijado antes de medir: escenas urbanas de la validación de ADE20K completo (226 escenas, 142 con dos filas de ventanas o más), ventanas = partes de un edificio. Medido una vez.
+- **Plantas exactas 0,113 (±1 0,211)**, frente a 0,528 en el examen: **no se confirma**. 132 de 142 son fotos de calle en perspectiva con varios edificios: dice «no aplica» en 65 y, de las que lee, acierta el 0,20, con errores hacia los dos lados (−2 en 10, +2 en 19). Ventanas exactas 0,063.
+- Lectura: el algoritmo cuenta fachadas enderezadas de un edificio; en fotos de calle no. Enderezar (D25) no mejoró la segmentación, pero aquí haría falta para contar.
+
+## 09/12 — ventanas de menos (D28)
+- En CMP validación el error de ventanas tiene signo: de menos en 28 de 40 fachadas. Causa: el segmentador no ve 176 ventanas (las toma por fachada 93, fondo 32, persiana 14…) y junta 111 de dos en dos. En LabelMeFacade va a los dos lados (15 de menos, 19 de más; 280 huecos sin ventana).
+- Bajar el umbral de ventana o partir más las manchas no lo mueve (±1 0,20 → 0,175–0,225; error 0,174 → 0,168–0,20). No se cambia nada; el arreglo es que el segmentador vea más (ADE20K, D29).
+
+## 09/12 — ADE20K para el segmentador (D29), intento 1 de 3
+- 1805 fotos urbanas de ADE20K (parte de entrenamiento; la de validación es el juego de confirmar), con ventanas, puertas y balcones como partes del edificio. Fotos fuera del repositorio; licencia apuntada en entrenamiento/datos_ade.py.
+- B1 vigente afinado 12 épocas con CMP + ADE (2,5 h). Desarrollo: LabelMeFacade ventana 0,272 → 0,362, puerta 0,155 → 0,222; CMP validación 0,518 → 0,513.
+- Prueba con fotos reales: **plantas exactas 0,528 → 0,429**, ECP ventana 0,396 → 0,369, CMP 0,539 → 0,523; TMBuD puerta 0,350 → 0,357, media 0,572 → 0,649. **No se registra.** Siguiente intento posible: menos ADE (1:1 con CMP).

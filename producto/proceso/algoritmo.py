@@ -64,6 +64,9 @@ PEINE_TOL = 0.2             # una fila a más de esta parte del paso de la líne
 CONTADOR = True             # con contador registrado, él cuenta plantas y ventanas (proceso/contador.py)
 CONTADOR_PLANTAS = "mezcla"  # plantas: «solo» el contador; «media» de la rejilla y el contador; «mezcla»: la rejilla si el contador está a una o menos
 CONTADOR_VENTANAS = False   # las ventanas, de los picos de la densidad del contador (con fotos reales cuenta peor que las manchas: error 0,21 -> 0,27)
+PEINE_SIN_ESCALA = True     # el peine busca también alrededor del paso entre filas: no depende de que la escala dada sea buena
+PLANTAS_SIN_VENTANAS = True # cuenta la planta baja (locales, puertas) y la de cubierta (buhardillas) aunque no sean una fila de ventanas
+BAJA_MIN = 0.15             # parte de la banda de la planta baja que tiene que ser local, puerta o ventana
 CAMPOS = ("aplica", "por_que_no", "plantas", "paso", "forjados_px", "filas", "huecos", "modelo_sha256")
 
 _CACHE = {}
@@ -228,6 +231,9 @@ def _peine(yc, pesos, m_por_px):
     Las filas lejos de toda línea (barandillas, una escalera a media planta) quedan fuera. Devuelve (k de cada fila, dentro) o (None, None)."""
     if len(yc) < 2 or not m_por_px: return None, None
     pmin, pmax = PLANTA_M[0] / m_por_px, PLANTA_M[1] / m_por_px
+    if PEINE_SIN_ESCALA:                                                              # si la escala dada deja fuera el paso de las filas,
+        d = np.diff(np.sort(yc)); d = d[d > 0]                                        # se busca también alrededor de lo que separa las filas
+        if len(d): dm = float(np.median(d)); pmin, pmax = min(pmin, 0.7 * dm), max(pmax, 1.5 * dm)
     if pmax <= pmin: return None, None
     ps = np.exp(np.arange(math.log(pmin), math.log(pmax), 0.005)); mejor = []
     for p in ps:
@@ -374,7 +380,40 @@ def leer_fachada(imagen, m_por_px):
     R["entrada"] = dict(escala=round(float(escala[0]), 4), ventana_px=round(float(np.median([(h["caja_px"][3] - h["caja_px"][1]) * escala[1] for h in V])), 1) if V else None)
     if not R["aplica"]: R.update(plantas=None, paso=None, forjados_px=None)
     elif CONTADOR: _con_el_contador(R, P, escala)
+    if R["aplica"] and PLANTAS_SIN_VENTANAS: _baja_y_cubierta(R, P, escala)
     return R
+
+
+def _baja_y_cubierta(R, P, escala):
+    """Una planta es un nivel del edificio, no solo una fila de ventanas. Con la rejilla ya puesta (paso y filas), se mira una planta más
+    abajo de la última fila y otra más arriba de la primera, en las columnas de los huecos:
+      - abajo, la PLANTA BAJA: cuenta si en esa banda hay local, puerta, escaparate o ventanas (al menos BAJA_MIN de la banda);
+      - arriba, la CUBIERTA: cuenta si en esa banda el segmentador ve huecos (ventana, persiana o balcón: buhardillas, mansarda) en dos
+        sitios separados o más.
+    Si cuentan, se suman a las plantas (y la cuenta dice de dónde sale)."""
+    from scipy import ndimage as ndi
+    M = P.argmax(0); sx, sy = escala; Hh, Ww = M.shape; paso = R["paso"]["px"] * sy
+    if not R["filas"] or paso <= 0: return
+    ys = [f["y_px"] * sy for f in R["filas"]]
+    xs = [h["caja_px"][0] * sx for h in R["huecos"]] + [h["caja_px"][2] * sx for h in R["huecos"]]
+    x0, x1 = max(0, int(min(xs))), min(Ww, int(math.ceil(max(xs))))
+    if x1 - x0 < 4: return
+    def banda(yc):
+        a, b = int(yc - 0.35 * paso), int(yc + 0.35 * paso)
+        if a < 0 or b > Hh: return None
+        return M[a:b, x0:x1]
+    extra = dict(baja=0, cubierta=0)
+    B = banda(max(ys) + paso)
+    if B is not None and np.isin(B, [CLASES.index("local"), PUERTA, VENTANA]).mean() >= BAJA_MIN: extra["baja"] = 1
+    T = banda(min(ys) - paso)
+    if T is not None:
+        hueco = np.isin(T, [VENTANA, CLASES.index("persiana"), BALCON]); L, n = ndi.label(hueco)
+        if n:
+            areas = ndi.sum(hueco, L, range(1, n + 1)); n = int((areas >= max(6, 0.15 * paso * paso * 0.1)).sum())
+        if n >= 2: extra["cubierta"] = 1
+    k = extra["baja"] + extra["cubierta"]
+    if k:
+        R["plantas"] = dict(R["plantas"], n=R["plantas"]["n"] + k, max=max(R["plantas"]["max"], R["plantas"]["n"] + k), sin_ventanas=extra)
 
 
 def _con_el_contador(R, P, escala):

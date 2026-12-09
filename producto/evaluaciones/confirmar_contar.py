@@ -1,8 +1,10 @@
-"""CONFIRMAR CONTAR con un juego que nadie ha tocado (D27): las escenas «building_facade» de la validación de ADE20K (SceneParsing,
-150 clases; copia en Hugging Face merve/scene_parse_150). No están en el entrenamiento (el segmentador parte de pesos entrenados con la
-parte de entrenamiento de ADE20K, no con esta) ni en el examen de D22. El protocolo se fija aquí antes de mirar ningún resultado:
-  - fotos: todas las de validación con scene_category = 203 (building_facade), tal cual (sin enderezar ni recortar);
-  - verdad: las ventanas de su etiqueta (clase 9, windowpane), contadas con la misma definición que el examen (proceso/contador.py:
+"""CONFIRMAR CONTAR con un juego que nadie ha tocado (D27): las escenas urbanas («building_facade» y «street») de la validación de
+ADE20K completo (copia en Hugging Face 1aurent/ADE20K, con las partes de cada objeto). No están en el entrenamiento (el segmentador parte
+de pesos entrenados con la parte de entrenamiento de ADE20K, no con esta) ni en el examen de D22. (La copia de 150 clases no sirve: allí
+las ventanas de una fachada son parte del edificio y no salen.) El protocolo se fija aquí antes de mirar ningún resultado:
+  - fotos: todas las de validación cuya escena es outdoor/urban/building_facade u outdoor/urban/street, tal cual (sin enderezar ni recortar);
+  - verdad: las ventanas que son partes de un edificio (objeto «window» con is_part_of = un «building»), dibujadas desde sus polígonos,
+    contadas con la misma definición que el examen (proceso/contador.py:
     ventanas_verdad y filas_verdad: manchas de ventana, filas de dos o más); solo entran las fotos con dos filas o más;
   - escala: 3 m entre filas de la verdad, como en el examen;
   - se lee con proceso/algoritmo.py leer_fachada tal como está (el modelo registrado) y se cuenta como el examen: plantas exactas y ±1,
@@ -15,20 +17,25 @@ import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, ".."))
 LISTA = os.path.join(AQUI, "contar_confirmacion_lista.json"); SALIDA = os.path.join(AQUI, "algoritmo.json")
-ESCENA, VENTANA_ADE, PASO_M = 203, 9, 3.0
+ESCENAS, PASO_M = [["outdoor", "urban", "building_facade"], ["outdoor", "urban", "street"]], 3.0
 
 
 def muestras(parquet):
     import pyarrow.parquet as pq
-    from PIL import Image
+    from PIL import Image, ImageDraw
     from proceso.contador import ventanas_verdad, filas_verdad
-    T = pq.read_table(parquet, columns=["image", "annotation", "scene_category"]).to_pylist()
+    T = pq.read_table(parquet, columns=["image", "filename", "scene", "objects"]).to_pylist()
     for i, r in enumerate(T):
-        if r["scene_category"] != ESCENA: continue
-        a = np.asarray(Image.open(io.BytesIO(r["annotation"]["bytes"])))
-        lb = np.where(a == VENTANA_ADE, 2, 0); V = ventanas_verdad(lb); F = filas_verdad(V)
-        yield dict(fila=i, ruta=r["image"]["path"], sha256=hashlib.sha256(r["image"]["bytes"]).hexdigest(), ventanas=len(V), plantas=len(F),
-                   m_por_px=round(PASO_M / float(np.median(np.diff([y for y, _ in F]))), 5) if len(F) >= 2 else None), r["image"]["bytes"]
+        if list(r["scene"]) not in ESCENAS: continue
+        b = r["image"]["bytes"]; w, h = Image.open(io.BytesIO(b)).size
+        edificios = {o["id"] for o in r["objects"] if o["name"].startswith("building")}
+        lb = Image.new("L", (w, h), 0); d = ImageDraw.Draw(lb)
+        for o in r["objects"]:
+            if o["name"] == "window" and o["parts"]["is_part_of"] in edificios and len(o["polygon"]["x"]) >= 3:
+                d.polygon(list(zip(o["polygon"]["x"], o["polygon"]["y"])), fill=2)
+        V = ventanas_verdad(np.asarray(lb)); F = filas_verdad(V)
+        yield dict(fila=i, ruta=r["filename"], escena=r["scene"][-1], sha256=hashlib.sha256(b).hexdigest(), ventanas=len(V), plantas=len(F),
+                   m_por_px=round(PASO_M / float(np.median(np.diff([y for y, _ in F]))), 5) if len(F) >= 2 else None), b
 
 
 def medir(parquet):
@@ -43,7 +50,7 @@ def medir(parquet):
                           ventanas_leidas=sum(1 for h in R["huecos"] if h["clase"] == "ventana")))
     F = filas; a = [f for f in F if f["aplica"]]; n = len(F)
     dp = [f["plantas_leidas"] - f["plantas"] for f in a]
-    res = dict(modelo_sha256=sha, fecha=datetime.date.today().isoformat(), fuente="ADE20K validación, escenas building_facade (merve/scene_parse_150)",
+    res = dict(modelo_sha256=sha, fecha=datetime.date.today().isoformat(), fuente="ADE20K validación, escenas urbanas building_facade y street (1aurent/ADE20K); ventanas = partes de un edificio",
                escenas=len(lista), fachadas=n, aplica=len(a),
                plantas_exactas=round(sum(d == 0 for d in dp) / n, 3), plantas_mas_menos_1=round(sum(abs(d) <= 1 for d in dp) / n, 3),
                error_plantas={str(k): int(v) for k, v in zip(*np.unique(dp, return_counts=True))} if dp else {},

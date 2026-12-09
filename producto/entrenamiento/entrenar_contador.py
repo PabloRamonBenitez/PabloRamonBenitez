@@ -46,7 +46,7 @@ def aumenta(P, V):
     H, W = max(24, int(h * sy)), max(24, int(w * sx))
     Pt = F.interpolate(torch.from_numpy(P)[None], size=(H, W), mode="bilinear", align_corners=False)[0].numpy()
     Vt = F.interpolate(torch.from_numpy(V.astype(np.float32))[None, None], size=(H, W), mode="nearest")[0, 0].numpy().astype(np.uint8)
-    if random.random() < 0.6:
+    if random.random() < float(os.environ.get("RECORTE", "0.6")):
         ch, cw = int(H * random.uniform(0.45, 1.0)), int(W * random.uniform(0.45, 1.0)); ch, cw = max(24, ch), max(24, cw)
         y0, x0 = random.randint(0, H - ch), random.randint(0, W - cw); Pt, Vt = Pt[:, y0:y0 + ch, x0:x0 + cw], Vt[y0:y0 + ch, x0:x0 + cw]
     if random.random() < 0.5: Pt, Vt = Pt[:, :, ::-1], Vt[:, ::-1]

@@ -22,6 +22,8 @@ Cómo lo hace:
      columnas de los huecos, comparado consigo mismo desplazado una planta (paso_fino); si no se repite bastante, se queda el de la
      rejilla. Una planta sin huecos entre dos que sí los tienen cuenta (la rejilla la deja ver); por encima, la fachada que queda hasta
      el cielo, y por debajo un bajo comercial, dan el máximo posible.
+  4b. CONTADOR (proceso/contador.py, entrenado): una red pequeña lee las probabilidades y da cuántas filas de ventanas hay. Si está a
+     una o menos de la rejilla, manda la rejilla; si no, el contador (CONTADOR_PLANTAS). En fotos reales, plantas a ±1: 0,58 -> 0,64.
   5. DICE QUE NO: sin huecos, con una sola fila, sin dos filas de FILA_HUECOS_MIN huecos, con filas que bajan o suben o que giran de
      arriba abajo (la cara no está enderezada; la pendiente de cada fila es la mediana entre pares de huecos) o con ventanas de menos de
      HUECO_PX_MIN px en la foto.
@@ -60,8 +62,8 @@ REJILLA_PEINE = True       # el paso entre plantas se busca dentro de lo que mid
 PLANTA_M = (2.4, 5.5)       # metros que puede medir una planta, de forjado a forjado
 PEINE_TOL = 0.2             # una fila a más de esta parte del paso de la línea más cercana no es de esa rejilla
 CONTADOR = True             # con contador registrado, él cuenta plantas y ventanas (proceso/contador.py)
-CONTADOR_MEZCLA = False     # plantas: la rejilla si el contador está a una o menos de ella; si no, el contador
-CONTADOR_VENTANAS = True    # las ventanas, de los picos de la densidad del contador (si no, de las manchas)
+CONTADOR_PLANTAS = "mezcla"  # plantas: «solo» el contador; «media» de la rejilla y el contador; «mezcla»: la rejilla si el contador está a una o menos
+CONTADOR_VENTANAS = False   # las ventanas, de los picos de la densidad del contador (con fotos reales cuenta peor que las manchas: error 0,21 -> 0,27)
 CAMPOS = ("aplica", "por_que_no", "plantas", "paso", "forjados_px", "filas", "huecos", "modelo_sha256")
 
 _CACHE = {}
@@ -91,7 +93,10 @@ def modelo():
         R = registro(); archivo = os.path.join(MODELOS, R["archivo"])
         sha = huella(archivo)
         if sha != R["sha256"]: raise RuntimeError(f"el archivo del modelo ({R['archivo']}) no tiene la huella del registro")
-        _CACHE["modelo"] = (SegformerForSemanticSegmentation.from_pretrained(os.path.dirname(archivo)).float().eval(), sha)   # pesos guardados en float16, cálculo en float32
+        from transformers.utils import logging as _log
+        antes = _log.get_verbosity(); _log.set_verbosity_error()                     # los pesos «contador.*» del mismo archivo no son del segmentador
+        try: _CACHE["modelo"] = (SegformerForSemanticSegmentation.from_pretrained(os.path.dirname(archivo)).float().eval(), sha)   # float16 guardado, float32 al calcular
+        finally: _log.set_verbosity(antes)
     return _CACHE["modelo"]
 
 
@@ -380,7 +385,8 @@ def _con_el_contador(R, P, escala):
     if C.cargar() is None: return
     c = C.contar_mapa(P); sx, sy = escala
     n = max(2, int(round(c["filas"]))); n_rejilla = R["plantas"]["n"]
-    if CONTADOR_MEZCLA and abs(n_rejilla - n) <= 1: n, de = n_rejilla, "rejilla (el contador está a una o menos)"
+    if CONTADOR_PLANTAS == "media": n, de = max(2, int(round((n_rejilla + c["filas"]) / 2))), "media de la rejilla y el contador"
+    elif CONTADOR_PLANTAS == "mezcla" and abs(n_rejilla - n) <= 1: n, de = n_rejilla, "rejilla (el contador está a una o menos)"
     else: de = "contador"
     R["plantas"] = dict(n=n, min=min(n, R["plantas"]["min"]), max=max(n, R["plantas"]["max"]), de=de, contador=round(c["filas"], 2), rejilla=n_rejilla)
     if not CONTADOR_VENTANAS: return

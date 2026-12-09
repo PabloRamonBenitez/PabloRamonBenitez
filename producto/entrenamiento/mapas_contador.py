@@ -25,7 +25,7 @@ def fotos(conjunto):
         sp = comun.split()
         L = sp["val"] if conjunto == "cmp_val" else sp["train"][1::2] if conjunto == "cmp_mitad0" else sp["train"][0::2]
         return [(f, np.clip(np.array(Image.open(f[:-3] + "png")).astype(np.int64) - 1, 0, 11)) for f in L]
-    D = os.path.join(os.environ.get("FACHADAS_DIR", "/tmp/claude-0/s/969827010732/scratchpad/fachadas"), "labelmefacade", "unificado")
+    D = os.path.join(__import__("datos_fachadas").FACHADAS, "labelmefacade", "unificado")
     rep = "train" if conjunto == "lmf_dev" else "test"
     return [(os.path.join(D, x["foto"]), os.path.join(D, x["etiqueta"])) for x in json.load(open(os.path.join(D, "indice.json"))) if x["reparto"] == rep]
 

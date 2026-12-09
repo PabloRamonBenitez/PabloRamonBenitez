@@ -524,6 +524,33 @@
     "evaluaciones/algoritmo.json"
    ],
    "pregunta_a_pablo": false
+  },
+  {
+   "id": "D34",
+   "fecha": "2026-12-09",
+   "decision": "Confirmación nueva de contar para la ronda 2, fijada antes de entrenar (evaluaciones/confirmar_fachadas_r2.py, commit 73cbe6e): un cuarto de las fotos de ADE20K entrenamiento 6, 8 y 9, apartadas por la huella de su nombre, recortadas y enderezadas como la anterior; el entrenamiento las salta. En ADE20K entrenamiento solo las partes 6 a 9 tienen fachadas (las 0 a 5 no tienen ningún edificio con 6 ventanas), así que «todas las partes» son esas tres.",
+   "por_que": "La de ADE20K validación ya tenía dos medidas. Medida una vez al final con el modelo versión 5: plantas exactas 0,354, ±1 0,646, lee 183 de 212.",
+   "estado": "vigente",
+   "se_queda": "evaluaciones/confirmar_fachadas_r2.py y su lista (sin fotos); la medida en evaluaciones/algoritmo.json («contar_confirmacion_r2»).",
+   "afecta": [
+    "evaluaciones/",
+    "entrenamiento/contar_imagen.py"
+   ],
+   "pregunta_a_pablo": false
+  },
+  {
+   "id": "D35",
+   "fecha": "2026-12-09",
+   "decision": "Ronda 2 de la cabeza de plantas: se queda la cabeza congelada sobre el B1, entrenada de nuevo sin las fotos de la confirmación (modelo versión 5, sha256 bc0bd8c5…0a71). Afinar el codificador en multitarea (entrenamiento/afinar_multitarea.py) cuenta algo mejor en LabelMeFacade y dice que no más veces, pero cambia el segmentador y una rejilla dibujada del spec pasa a contar 5 plantas donde hay 4: se descarta. Las ventanas desde la cabeza no se entrenan: ya cuenta peor que las manchas.",
+   "por_que": "Desarrollo (plantas exactas ADE 7 / CMP val / LabelMe; dice que no de 73): versión 4 0,318/0,525/0,359, 60; cabeza nueva 0,312/0,525/0,41, 60; multitarea 0,312/0,50/0,462, 64. Medido una vez: examen 0,540 (±1 0,853), dice que no 304/309; confirmación nueva 0,354 (±1 0,646). Ventanas exactas siguen en 0,067.",
+   "estado": "vigente",
+   "se_queda": "modelos/segformer_b1_fachadas (versión 5), entrenamiento/afinar_multitarea.py y entrenamiento/aumento.py, evaluaciones/algoritmo.json («ronda2_probado»).",
+   "afecta": [
+    "modelos/",
+    "entrenamiento/",
+    "evaluaciones/algoritmo.json"
+   ],
+   "pregunta_a_pablo": false
   }
  ],
  "conocimiento": [

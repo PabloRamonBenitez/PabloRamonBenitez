@@ -95,3 +95,8 @@ Lo que queda y por qué:
 - Cabeza sobre el codificador del B1, entrenada con fachadas de ADE20K entrenamiento + CMP + LabelMeFacade (y trozos sin ventanas como 0). Tres intentos elegidos en desarrollo; se usa cuando las reglas dicen que no por inclinación o pocas filas.
 - Desarrollo: ADE apartada 0,166 → 0,318; CMP val 0,45 → 0,525 (±1 0,90); LabelMe 0,205 → 0,359; trozos sin huecos 65 → 60 de 73.
 - **Examen: plantas exactas 0,528 → 0,540 (±1 0,859); lee 161/163; dice que no 304/309. Confirmación limpia (última medida): 0,079 → 0,25 (±1 0,607), lee 108/140.** Ventanas sin cambio (0,067).
+
+## 09/12 — ronda 2 de contar plantas (D34, D35)
+- Confirmación nueva fijada antes de entrenar: un cuarto de las fotos de ADE20K entrenamiento 6, 8 y 9 (por la huella del nombre), 212 fachadas. Las partes 0–5 no tienen fachadas.
+- Intento 1, cabeza congelada sin esas fotos: elegida. Intento 2, afinar el codificador en multitarea: descartado (rompe una rejilla del spec, A3.2). Intento 3, ventanas desde la cabeza: no se entrenó (ya cuenta peor que las manchas).
+- **Confirmación nueva (una medida): plantas exactas 0,354, ±1 0,646, lee 183/212.** Examen: 0,540 (±1 0,853), dice que no 304/309. Ventanas exactas 0,067 sin cambio. Modelo versión 5.

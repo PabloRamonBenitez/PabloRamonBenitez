@@ -410,7 +410,7 @@
   "modelo_sha256": "2ec86c9103e82b919373ec546ee9f46d1530336c4fa24f96341560fa8c09b4c3",
   "modelo": "registrado",
   "fecha": "2026-12-09",
-  "segundos": 360,
+  "segundos": 395,
   "cmp_prueba": {
    "fotos": 60,
    "miou": 0.5386,
@@ -455,9 +455,9 @@
    "ecp": {
     "fachadas": 104,
     "aplica": 103,
-    "plantas_exactas": 0.144,
-    "plantas_mas_menos_1": 0.567,
-    "plantas_exactas_de_las_que_lee": 0.146,
+    "plantas_exactas": 0.538,
+    "plantas_mas_menos_1": 0.856,
+    "plantas_exactas_de_las_que_lee": 0.544,
     "ventanas_exactas": 0.029,
     "ventanas_mas_menos_1": 0.202,
     "ventanas_error_medio": 0.199
@@ -465,9 +465,9 @@
    "cmp_prueba": {
     "fachadas": 59,
     "aplica": 52,
-    "plantas_exactas": 0.559,
-    "plantas_mas_menos_1": 0.763,
-    "plantas_exactas_de_las_que_lee": 0.635,
+    "plantas_exactas": 0.508,
+    "plantas_mas_menos_1": 0.78,
+    "plantas_exactas_de_las_que_lee": 0.577,
     "ventanas_exactas": 0.136,
     "ventanas_mas_menos_1": 0.237,
     "ventanas_error_medio": 0.231
@@ -475,9 +475,9 @@
    "todas": {
     "fachadas": 163,
     "aplica": 155,
-    "plantas_exactas": 0.294,
-    "plantas_mas_menos_1": 0.638,
-    "plantas_exactas_de_las_que_lee": 0.31,
+    "plantas_exactas": 0.528,
+    "plantas_mas_menos_1": 0.828,
+    "plantas_exactas_de_las_que_lee": 0.555,
     "ventanas_exactas": 0.067,
     "ventanas_mas_menos_1": 0.215,
     "ventanas_error_medio": 0.211
@@ -538,6 +538,23 @@
    "media": {
     "plantas_exactas": 0.258,
     "plantas_mas_menos_1": 0.638
+   }
+  },
+  "antes_de_contar_niveles": {
+   "plantas_exactas": 0.294,
+   "plantas_mas_menos_1": 0.638,
+   "ecp_plantas_exactas": 0.135,
+   "cmp_plantas_exactas": 0.593
+  },
+  "niveles_probado": {
+   "nota": "D26: solo ECP y CMP prueba",
+   "todo_con_filas_fuera": {
+    "plantas_exactas": 0.497,
+    "plantas_mas_menos_1": 0.822
+   },
+   "sin_filas_fuera": {
+    "plantas_exactas": 0.528,
+    "plantas_mas_menos_1": 0.828
    }
   }
  }

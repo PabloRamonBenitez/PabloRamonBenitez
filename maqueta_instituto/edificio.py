@@ -58,8 +58,12 @@ def planta_bloque():
     ]).simplify(0.001)
 
 
-def ventanas_banda(x0, x1, cara=0.0, eje="x", hondo=C.VIDRIO_HONDO, poste=C.MONTANTE):
-    """Huecos de las dos bandas de ventanas en una fachada, con montantes cada MODULO."""
+def ventanas_banda(x0, x1, cara=0.0, eje="x", hondo=C.VIDRIO_HONDO, poste=C.MONTANTE, atras=False):
+    """Huecos de las dos bandas de ventanas en una fachada, con montantes cada MODULO.
+    atras=True: la fachada mira hacia +y (o +x) y el hueco entra hacia −y (o −x)."""
+    if atras:
+        return [h.translate([0, -hondo, 0] if eje == "x" else [-hondo, 0, 0])
+                for h in ventanas_banda(x0, x1, cara, eje, hondo, poste)]
     huecos = []
     n = max(1, round((x1 - x0) / C.MODULO))
     paso = (x1 - x0) / n
@@ -83,10 +87,27 @@ def cuerpo_bajo():
     # Cubierta con pollete perimetral
     g, h = C.PRETIL
     m = m - extruir(planta.buffer(-g, join_style="mitre"), C.H_BLOQUE - h, C.H_BLOQUE + 1)
-    # Ventanas: fachada principal (salvo bajo el ovni) y testero A
+    # Ventanas. Delante: a todo lo largo, también bajo la lente (fotos 109, 111). La base de la torre, con ventanas
+    # todo alrededor (foto de la obra, Pablo). Detrás, las mismas bandas (Pablo: suponerlas), y bajo el disco el
+    # ventanal grande hasta la lente (foto de la parte de atrás).
+    dx = math.sqrt(R ** 2 - (C.FONDO_MEDIO - C.OVNI_Y) ** 2)   # el disco cubre la fachada trasera en OX ± dx
     huecos = []
-    huecos += ventanas_banda(0.5, C.LARGO - 0.5)   # también bajo el ovni: la lente pasa por delante (fotos 109, 111)
-    huecos += ventanas_banda(0.6, C.BASE_FONDO - 0.6, cara=0.0, eje="y")
+    huecos += ventanas_banda(0.5, C.LARGO - 0.5)
+    huecos += ventanas_banda(0.6, C.BASE_FONDO - 0.6, cara=0.0, eje="y")                       # testero A
+    huecos += ventanas_banda(0.6, X_BASE - 0.6, cara=C.BASE_FONDO, atras=True)               # base, detrás
+    huecos += ventanas_banda(C.FONDO_MEDIO + 0.6, C.BASE_FONDO - 0.6, cara=X_BASE, eje="y", atras=True)  # base, NO
+    huecos += ventanas_banda(X_BASE + 0.6, OX - dx - 0.3, cara=C.FONDO_MEDIO, atras=True)   # tramo medio, detrás
+    huecos += ventanas_banda(X_CAMBIO + 0.6, C.LARGO - C.PICO_LARGO - 0.6, cara=C.FONDO_PICO, atras=True)
+    # Ventanal de detrás bajo el disco: paños de 3 × 1,5 m desde 0,5 m hasta la lente
+    n = max(1, round(2 * dx / C.VENTANAL_PASO[0]))
+    pw = 2 * dx / n
+    filas = int((C.H_BLOQUE - 0.5) / C.VENTANAL_PASO[1])
+    for i in range(n):
+        for j in range(filas):
+            z0 = 0.5 + j * C.VENTANAL_PASO[1]
+            huecos.append(caja(OX - dx + i * pw + C.MONTANTE / 2, OX - dx + (i + 1) * pw - C.MONTANTE / 2,
+                               C.FONDO_MEDIO - C.VIDRIO_HONDO, C.FONDO_MEDIO + 0.01,
+                               z0 + C.MONTANTE / 2, z0 + C.VENTANAL_PASO[1] - C.MONTANTE / 2))
     return m - union(huecos)
 
 
@@ -166,9 +187,21 @@ def ovni():
     return m + revolucion(cup, OX, C.OVNI_Y)
 
 
+def sobre_la_lente():
+    """Dentro del disco, el bloque llega solo hasta la cara de abajo de la lente: su cornisa y su pretil acaban
+    en el borde del disco (foto de la parte de atrás) y no tocan el vidrio del anillo."""
+    zc = Z_LENTE_ABAJO + C.R_LENTE
+    n = 40
+    p = [(0.0, Z_LENTE_ABAJO + 0.02)]
+    for k in range(1, n + 1):
+        rr = R * k / n
+        p.append((rr, zc - math.sqrt(C.R_LENTE ** 2 - rr ** 2) + 0.02))
+    p += [(R, 40.0), (0.0, 40.0)]
+    return revolucion(p, OX, C.OVNI_Y)
+
+
 def modelo():
-    # La lente se mete por debajo de la cornisa: el bloque queda entero y la lente se funde con él
-    return cuerpo_bajo() + torre() + ovni()
+    return (cuerpo_bajo() - sobre_la_lente()) + torre() + ovni()
 
 
 def a_trimesh(m):

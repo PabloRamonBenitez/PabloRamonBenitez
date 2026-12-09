@@ -68,13 +68,18 @@ disco = Point(E.OX, cy).buffer(R, 256)
 paso = [(E.X_CAMBIO, C.FONDO_PICO), (E.X_CAMBIO, C.FONDO_MEDIO)]
 si("el cambio de fondo no asoma fuera del disco (queda en su borde)",
    all(disco.buffer(0.05).contains(Point(q)) for q in paso))
-cb = E.a_trimesh(E.cuerpo_bajo())
+cb = E.a_trimesh(E.cuerpo_bajo() - E.sobre_la_lente())
 v = cb.vertices
 dentro = np.hypot(v[:, 0] - E.OX, v[:, 1] - cy) < R
 si("el pretil y la cubierta no suben por encima del arranque del vidrio del ovni",
    v[dentro, 2].max() <= C.Z_ANILLO[0] + 1e-3, f"(máx {v[dentro, 2].max():.2f} ≤ {C.Z_ANILLO[0]})")
-si("la lente se mete bajo la cornisa: su borde a la altura de la cubierta",
-   abs(C.Z_ANILLO[0] - C.H_BLOQUE) < 0.05)
+si("el borde de la lente a la altura de la cornisa", abs(C.Z_ANILLO[0] - C.H_BLOQUE) < 0.05)
+cbc = E.a_trimesh(E.cuerpo_bajo() - E.sobre_la_lente())
+w = cbc.vertices
+den = np.hypot(w[:, 0] - E.OX, w[:, 1] - cy) < R - 0.3
+zl = E.Z_LENTE_ABAJO + C.R_LENTE - np.sqrt(C.R_LENTE ** 2 - np.hypot(w[den, 0] - E.OX, w[den, 1] - cy) ** 2)
+si("dentro del disco, el bloque no sube por encima de la lente (la cornisa acaba en el borde del disco)",
+   (w[den, 2] <= zl + 0.05).all())
 to = E.a_trimesh(E.torre())
 si("la torre arranca en la cubierta de la base", abs(to.bounds[0, 2] - (C.H_BLOQUE - C.PRETIL[1])) < 0.05)
 

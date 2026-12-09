@@ -32,6 +32,7 @@ DESNIVEL_A = 1.07      # alzado: el terreno baja 1,07 m en los primeros 22,37 ×
 VENT_BAJA = (0.8, 4.0)   # planta baja acristalada
 VENT_ALTA = (6.1, 9.4)   # banda de ventanas de arriba; entre medias, el granito; encima, la imposta
 MODULO = 3.26 * K_ALZADO
+VENTANAL_PASO = (3.0, 1.5)  # foto de detrás: ventanal bajo el disco, paños de unos 3 × 1,5 m
 VIDRIO_HONDO = 0.06      # Pablo: el vidrio está al borde de los montantes, casi enrasado
 MONTANTE = 0.12          # montantes finos (fotos)
 
@@ -56,8 +57,8 @@ D_OVNI = 34.28           # corte, planta y texto. Google (cúpula, con la regla 
 OVNI_S = 52.5            # Google enderezado: disco de s = 36 a 70; Pablo: 35,56 por la fachada → 51,8
 OVNI_Y = FONDO_MEDIO / 2 # corte: el disco centrado sobre el cuerpo de debajo
 R_LENTE = 32.0           # corte
-Z_ANILLO = (11.5, 13.3)  # fotos 109, 111, 113: la lente se mete por debajo de la cornisa del bloque (+11,5) y el
-                         # anillo de vidrio arranca ahí, encima de la cubierta (Pablo); 1,8 m de alto (corte)
+Z_ANILLO = (11.5, 13.3)  # fotos 109, 111, 113 y la de detrás: el borde de la lente a la altura de la cornisa (+11,5),
+                         # que acaba justo en el borde del disco; el anillo de vidrio arranca ahí; 1,8 m (corte)
 Z_TOPE = Z_ANILLO[1] + 7.36  # corte: la cúpula sube 7,36 m sobre el anillo (19,66 − 12,3)
 R_ANILLO_COLUMNAS = 15.7 # planta del ovni: el círculo de 15,7 m es el de las 12 columnas, no el del vidrio
 VIDRIO_ANILLO_DENTRO = 0.5  # fotos 109, 111, 113: el vidrio casi al borde, 0,5 m bajo el vuelo de la cúpula

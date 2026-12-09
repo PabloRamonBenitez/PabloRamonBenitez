@@ -57,7 +57,7 @@ def medir(parquet):
         lista.append(m)
         if m["m_por_px"] is None: continue
         R = leer_fachada(np.ascontiguousarray(img), m["m_por_px"])
-        filas.append(dict(m, aplica=R["aplica"], plantas_leidas=R["plantas"]["n"] if R["aplica"] else None,
+        filas.append(dict(m, aplica=R["aplica"], por_que_no=R["por_que_no"], plantas_leidas=R["plantas"]["n"] if R["aplica"] else None,
                           ventanas_leidas=sum(1 for h in R["huecos"] if h["clase"] == "ventana")))
     F = filas; a = [f for f in F if f["aplica"]]; n = len(F); dp = [f["plantas_leidas"] - f["plantas"] for f in a]
     res = dict(modelo_sha256=sha, fecha=datetime.date.today().isoformat(),

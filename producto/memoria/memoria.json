@@ -96,6 +96,12 @@
    "de": "Pablo",
    "cita": "El algoritmo se tiene que entrenar.",
    "que_quiere": "Que el equipo siga entrenando el algoritmo: reconoce mejor (ventanas de fachadas de París 32 % → 40 %), pero contar plantas y ventanas en fotos reales sigue flojo (30 % y 7 % exactas) y eso es lo que importa. Respuesta a la pregunta del equipo «¿sigo por ahí o lo dejamos aquí?»."
+  },
+  {
+   "fecha": "2026-12-09",
+   "de": "Pablo",
+   "cita": "Quiero que hagamos el 3D del edificio que te estoy pasando, como hemos hecho el del Hotel Salut [...] y me lo des en el visor cuanto antes.",
+   "que_quiere": "Una maqueta a mano del Instituto (UkrINTEI), como la del Salut, desde el alzado acotado, la sección y planta de la torre, el corte y planta del ovni y sus medidas en Google; en el visor."
   }
  ],
  "decisiones": [
@@ -822,6 +828,20 @@
    "que": "La maqueta del Salut, la respuesta del examen (solo lectura)",
    "donde": {
     "repositorio": "maqueta_salut"
+   }
+  },
+  {
+   "fecha": "2026-12-09",
+   "que": "Del Instituto: alzado principal A-Б acotado (165,9 m; +11,500; +23,050), sección y planta tipo de la torre (+60,0; 13,0 m), corte y planta del ovni (34,28 m; +19,66; R 32 y 21; radios 15,7 y 17,14), 6 fotos y 7 medidas de Google desde la esquina exterior (13,5; 13,27; 34,87; 35,56; 97,27; 97,42; 98,75 m). Las imágenes no van al repositorio; las cotas leídas, en maqueta_instituto/cotas.py",
+   "donde": {
+    "repositorio": "maqueta_instituto"
+   }
+  },
+  {
+   "fecha": "2026-12-09",
+   "que": "La maqueta a mano del Instituto: respuesta de ese edificio, como la del Salut. Un lector a ciegas no la abre",
+   "donde": {
+    "repositorio": "maqueta_instituto"
    }
   }
  ],

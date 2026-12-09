@@ -107,6 +107,28 @@ def negativos(conjunto, salida):
     np.savez_compressed(salida, X=np.stack(X), Y=np.array(Y)); print(conjunto, len(X), "negativos en", salida)
 
 
+def imagenes(conjunto, carpeta, aumentos=0, negativos_tambien=True):
+    """Las mismas muestras que rasgos(), pero como fotos de 384 × 384 en una carpeta (JPG) con su verdad en indice.json, para afinar
+    el codificador junto con la cabeza (afinar_multitarea.py). Con negativos_tambien, añade el trozo sin ventanas de cada foto (0, 0)."""
+    import cv2
+    from PIL import Image
+    sys.path.insert(0, os.path.join(AQUI, "..", "evaluaciones")); from examen_algoritmo import cuadrado_sin_huecos
+    os.makedirs(carpeta, exist_ok=True); rng = np.random.default_rng(0); ind = []; k = 0
+    def guarda(im, p, v):
+        nonlocal k
+        x = cv2.resize(np.ascontiguousarray(im), (S, S), interpolation=cv2.INTER_AREA); nombre = f"{k:06d}.jpg"; k += 1
+        Image.fromarray(x).save(os.path.join(carpeta, nombre), quality=92); ind.append(dict(foto=nombre, plantas=int(p), ventanas=int(v)))
+    for img, mask in muestras(conjunto):
+        versiones = [(img, mask)] + [(lambda a, b: (a[:, ::-1], b[:, ::-1]) if j % 2 else recorte(a, b, rng))(img, mask) for j in range(aumentos)]
+        for im, mk in versiones:
+            p, v = verdad(mk)
+            if p >= 1: guarda(im, p, v)
+        if negativos_tambien:
+            c = cuadrado_sin_huecos(mask.astype(np.int64) * 2)
+            if c: x0, y0, l = c; guarda(img[y0:y0 + l, x0:x0 + l], 0, 0)
+    json.dump(ind, open(os.path.join(carpeta, "indice.json"), "w")); print(conjunto, len(ind), "fotos en", carpeta)
+
+
 from proceso.contador import red_cabeza as red, perfil_imagen, PLANTAS_MAX, L_PERFIL  # noqa: E402  (la misma red y los mismos rasgos que usa el producto)
 
 
@@ -130,7 +152,12 @@ def entrenar(train, val, salida, ep=60, lr=1e-3, semilla=0):
                 o = m(x); pp = o[:, :PLANTAS_MAX + 1].argmax(1); vv = torch.expm1(o[:, -1]).round()
                 res[k] = dict(n=len(y), plantas_exactas=round(float((pp == y[:, 0]).float().mean()), 3), plantas_1=round(float(((pp - y[:, 0]).abs() <= 1).float().mean()), 3),
                               ventanas_1=round(float(((vv - y[:, 1]).abs() <= 1).float().mean()), 3), ventanas_error=round(float(((vv - y[:, 1]).abs() / y[:, 1].clamp(min=1)).mean()), 3))
-        nota = float(np.mean([r["plantas_exactas"] for r in res.values()])); log.append(dict(ep=e + 1, nota=nota, val=res)); print(json.dumps(log[-1]), flush=True)
+        for k, (x, y) in V.items():                                              # juegos de negativos (neg_*): cuántos ve sin fachada (< 2 plantas)
+            if k.startswith("neg_"):
+                with torch.no_grad(): pp = m(x)[:, :PLANTAS_MAX + 1].argmax(1)
+                res[k] = dict(n=len(y), dice_no=round(float((pp < 2).float().mean()), 3))
+        pos = [r["plantas_exactas"] for k, r in res.items() if not k.startswith("neg_")]; neg = [r["dice_no"] for k, r in res.items() if k.startswith("neg_")]
+        nota = float(np.mean(pos)) + (0.5 * float(np.mean(neg)) if neg else 0.0); log.append(dict(ep=e + 1, nota=nota, val=res)); print(json.dumps(log[-1]), flush=True)
         if nota > mejor: mejor = nota; torch.save(dict(red=m.state_dict(), mu=mu, sd=sd), os.path.join(salida, "cabeza.pt")); json.dump(log[-1], open(os.path.join(salida, "mejor.json"), "w"))
     json.dump(log, open(os.path.join(salida, "curva.json"), "w"), indent=1)
 
@@ -141,4 +168,5 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.orden == "rasgos": rasgos(a.conjunto, a.salida_npz, a.aumentos)
     elif a.orden == "negativos": negativos(a.conjunto, a.salida_npz)
+    elif a.orden == "imagenes": imagenes(a.conjunto, a.salida_npz, a.aumentos)
     else: entrenar(a.train.split(","), a.val.split(","), a.salida, a.ep)

@@ -88,6 +88,21 @@ def rasgos(conjunto, salida, aumentos=0):
     np.savez_compressed(salida, X=np.stack(X), Y=np.array(Y)); print(conjunto, len(X), "muestras en", salida)
 
 
+def negativos(conjunto, salida):
+    """Rasgos de trozos SIN ventanas (el cuadrado más grande sin ventana de cada foto, como en el examen): la cabeza aprende a dar 0
+    plantas donde no hay fachada que contar, para que leer_fachada pueda seguir diciendo «no aplica»."""
+    import torch
+    from proceso.algoritmo import modelo, MEAN, STD
+    sys.path.insert(0, os.path.join(AQUI, "..", "evaluaciones")); from examen_algoritmo import cuadrado_sin_huecos
+    torch.set_num_threads(int(os.environ.get("HILOS", "4")))
+    m, _ = modelo(); enc = m.segformer; X, Y = [], []
+    for img, mask in muestras(conjunto):
+        c = cuadrado_sin_huecos(mask.astype(np.int64) * 2)
+        if not c: continue
+        x0, y0, l = c; X.append(perfil_imagen(enc, img[y0:y0 + l, x0:x0 + l], MEAN, STD).astype(np.float16)); Y.append((0, 0))
+    np.savez_compressed(salida, X=np.stack(X), Y=np.array(Y)); print(conjunto, len(X), "negativos en", salida)
+
+
 from proceso.contador import red_cabeza as red, perfil_imagen, PLANTAS_MAX, L_PERFIL  # noqa: E402  (la misma red y los mismos rasgos que usa el producto)
 
 
@@ -121,4 +136,5 @@ if __name__ == "__main__":
     ap.add_argument("--aumentos", type=int, default=0); ap.add_argument("--train"); ap.add_argument("--val"); ap.add_argument("--salida"); ap.add_argument("--ep", type=int, default=60)
     a = ap.parse_args()
     if a.orden == "rasgos": rasgos(a.conjunto, a.salida_npz, a.aumentos)
+    elif a.orden == "negativos": negativos(a.conjunto, a.salida_npz)
     else: entrenar(a.train.split(","), a.val.split(","), a.salida, a.ep)

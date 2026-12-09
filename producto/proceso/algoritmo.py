@@ -62,7 +62,7 @@ JUNTAR = False              # juntar los trozos de un mismo hueco partido por un
 UMBRAL_VENTANA = None       # si se da, también es ventana el píxel con al menos esta probabilidad de ventana (aunque gane otra clase)
 PARTIR_VALLE = 0.35         # una columna (o fila) con menos de esta parte de la cobertura máxima de la mancha la parte
 FILA_HUECOS_MIN = 3         # hacen falta dos filas con al menos estos huecos (con 2, un trozo sin huecos «aplica» más a menudo)
-PLANTAS_CABEZA = "no"      # «no», «si_aplica» o «amplia» (_con_la_cabeza): contar las plantas desde la imagen con la cabeza entrenada
+PLANTAS_CABEZA = "rescate"   # «no», «si_aplica», «amplia» o «rescate» (solo cuando las reglas dicen que no por inclinación o pocas filas) (_con_la_cabeza): contar las plantas desde la imagen con la cabeza entrenada
 INCLINACION_CORREGIBLE = 0.0  # grados: hasta aquí la inclinación de las filas se corrige antes de contar (0: no se corrige)
 COLUMNAS_ALINEADAS = 4      # con dos filas de menos de FILA_HUECOS_MIN huecos, basta con estos huecos alineados en columnas (0: no)
 INCLINACION_ROBUSTA = True  # la inclinación de cada fila por la mediana de pendientes, y el giro entre filas por su tendencia
@@ -444,13 +444,13 @@ def _con_la_cabeza(R, img, m_por_px):
     alto de la foto entre las plantas."""
     from proceso import contador as C
     motivo = R["por_que_no"] or ""
-    amplia = PLANTAS_CABEZA == "amplia" and not R["aplica"] and (motivo.startswith("la cara no está enderezada") or motivo.startswith("no hay dos filas")
+    amplia = PLANTAS_CABEZA in ("amplia", "rescate") and not R["aplica"] and (motivo.startswith("la cara no está enderezada") or motivo.startswith("no hay dos filas")
                                                                     or motivo.startswith("solo se ve una fila"))
-    if not (R["aplica"] or amplia): return
+    if not ((R["aplica"] and PLANTAS_CABEZA != "rescate") or amplia): return
     m, _ = modelo(); r = C.plantas_imagen(m.segformer, img, MEAN, STD)
     if r is None: return
     n, v = r
-    if n < 1: return
+    if n < 1 or (amplia and n < 2): return                                       # la cabeza no ve fachada que contar: se queda el «no aplica»
     if R["aplica"]:
         R["plantas"] = dict(R["plantas"], n=n, min=min(n, R["plantas"]["min"]), max=max(n, R["plantas"]["max"]), de="cabeza (contar desde la imagen)", rejilla=R["plantas"]["n"])
     else:

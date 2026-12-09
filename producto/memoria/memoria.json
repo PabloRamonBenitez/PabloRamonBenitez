@@ -544,7 +544,7 @@
   },
   {
    "leccion": "No se le piden ideas a Pablo para el algoritmo: las ideas las pone el equipo. Cuando una línea se para, se prueba la siguiente idea propia y se le da el resultado, no la pregunta.",
-   "prueba": null,
+   "prueba": "peticiones_a_pablo",
    "de_donde": "Pablo, 09/12: «No tengo más ideas», cuando se le dijo que hacía falta una idea distinta para contar"
   },
   {

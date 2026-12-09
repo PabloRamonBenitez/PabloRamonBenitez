@@ -90,6 +90,12 @@
    "de": "Pablo",
    "cita": "Dame una lista de funcionalidades a desarrollar como si fuera un producto con el que vamos a utilizar todas las funcionalidades que hemos estado viendo en todas las conversaciones sobre los edificios.",
    "que_quiere": "Una hoja de ruta de producto completa, que recoja todo lo hablado sobre los edificios y no solo la pantalla."
+  },
+  {
+   "fecha": "2026-12-09",
+   "de": "Pablo",
+   "cita": "El algoritmo se tiene que entrenar.",
+   "que_quiere": "Que el equipo siga entrenando el algoritmo: reconoce mejor (ventanas de fachadas de París 32 % → 40 %), pero contar plantas y ventanas en fotos reales sigue flojo (30 % y 7 % exactas) y eso es lo que importa. Respuesta a la pregunta del equipo «¿sigo por ahí o lo dejamos aquí?»."
   }
  ],
  "decisiones": [
@@ -377,6 +383,20 @@
     "modelos/",
     "proceso/algoritmo.py",
     "entrenamiento/entrenar_v3.py",
+    "evaluaciones/algoritmo.json"
+   ],
+   "pregunta_a_pablo": false
+  },
+  {
+   "id": "D24",
+   "fecha": "2026-12-09",
+   "decision": "El algoritmo se sigue entrenando (Pablo, 09/12: «El algoritmo se tiene que entrenar»). La meta es contar plantas y ventanas bien en fotos reales, no solo reconocerlas. La línea de contar de D23, parada por la regla 5, se reabre con una idea distinta a las tres ya probadas (reglas sobre las manchas de ventana): cada idea nueva es una línea nueva, con sus tres intentos, y se mide con el examen de D22.",
+   "por_que": "Con el B1 de D23, plantas exactas 0,301 y ventanas exactas 0,067 en las fotos reales de prueba; el equipo preguntó si seguir o dejarlo, y Pablo dijo que se tiene que entrenar.",
+   "estado": "vigente",
+   "se_queda": "El examen con fotos reales de D22, el modelo B1 de D23 y la regla de los tres intentos (CLAUDE.md, regla 5).",
+   "afecta": [
+    "proceso/algoritmo.py",
+    "entrenamiento/",
     "evaluaciones/algoritmo.json"
    ],
    "pregunta_a_pablo": false

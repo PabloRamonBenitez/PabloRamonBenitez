@@ -48,3 +48,8 @@ Lo que queda y por qué:
 ## 08/12 — algoritmo
 - Unido el B1 (D23). En fotos reales: ventana ECP 0,316→0,396, TMBuD ventana 0,414→0,468, puerta 0,257→0,350; CMP 0,539. Contar plantas: exactas 0,288→0,301, ±1 0,65→0,58; ventanas exactas 0,067 igual. Línea de contar parada por la regla 5 y dicho a Pablo.
 - `test_generalidad` fallaba porque la prueba de la Mesa (`pantalla/preparar_prueba_mesa.py`, `pantalla/prueba_mesa.js`) nombraba edificios reales. Arreglado el 08/12 por la sesión de la Mesa: sus edificios inventados son «Edificio A» y «Edificio B»; la prueba (113 comprobaciones) sigue pasando.
+
+## 09/12 — algoritmo, ronda 2 (D24, D25)
+- Pablo (09/12): «El algoritmo se tiene que entrenar». El equipo probó dos ideas: un contador entrenado sobre los mapas del B1 (plantas ±1 0,577 → 0,638; exactas 0,301 → 0,294) y enderezar la perspectiva (sin mejora, queda sin usar). Las dos, paradas por la regla 5.
+- El equipo pidió las etiquetas de la Mesa (ventanas y puertas marcadas sobre fotos reales). **No hay:** la colección `edificios` tiene 2 documentos con 1 foto de alzado cada uno y 0 huecos, 0 piezas, 0 plantas (leído el 09/12 a las 07:00). Pablo aún no ha usado la herramienta Hueco.
+- **Bloqueo (09/12, desde las 05:00):** los mensajes entre sesiones piden el permiso de Pablo en vivo. El envío del equipo hacia aquí (su informe de la ronda 2 y esa petición) está esperando su aprobación en la sesión «Equipo Opus», y mi respuesta (no hay etiquetas; opciones: un lector marca N fotos de los casos, o datos públicos) no llegó a enviarse porque su petición de permiso se cerró. Si aparece «Enviar mensaje» pendiente: mirar el registro del equipo (`list_events`, tipos `assistant` y `control_request`) para leer lo que quiere decir, y contestar.

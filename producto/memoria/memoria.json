@@ -656,7 +656,7 @@
    "de_donde": "líneas D30 y D31, 09/12"
   },
   {
-   "leccion": "Una captura oblicua de Google no se mide con los ejes de otra planta enderezada: los puntos no caen en las esquinas que se ven. Se endereza la propia captura con la línea que Pablo mide a 90° de la fachada (en el pico del Instituto, la de 13,5 m: esquina de la calle → esquina de atrás) y la fachada como eje perpendicular; los puntos se leen sobre esa cuadrícula y las distancias medidas se usan como comprobación, no para colocarlos.",
+   "leccion": "Una captura oblicua de Google no se mide con los ejes de otra planta enderezada: los puntos no caen en las esquinas que se ven. Se endereza la propia captura con la línea que Pablo mide a 90° de la fachada (en el pico del Instituto, la de 13,5 m: esquina de la calle → esquina de atrás) y la fachada como eje perpendicular; los puntos se leen sobre esa cuadrícula y las distancias medidas se usan como comprobación, no para colocarlos. Pablo dio por buenos los puntos del pico así colocados (09/12): lo que no cuadra con sus medidas (diagonal 12,87 frente a 11,5; 20,69 frente a 20,1) es ruido de medir en Google, no error de colocación.",
    "prueba": "test_maqueta_instituto_pasa_su_comprobador",
    "de_donde": "Pablo, 09/12: «TODOS los puntos menos el 1 están descolocados»"
   }

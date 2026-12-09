@@ -4,45 +4,50 @@ Hecha a mano el 09/12/2026, como la del Salut, a petición de Pablo. Es la respu
 **un lector a ciegas no abre esta carpeta.**
 
 - `cotas.py`: cada medida en metros y de dónde sale.
-- `edificio.py`: el volumen. `python3 edificio.py [salida.stl]` → STL estanco en milímetros a 1:300 (503 × 121 × 204 mm).
+- `edificio.py`: el volumen. `python3 edificio.py [salida.stl]` → STL estanco en milímetros a 1:300 (507 × 115 × 204 mm).
+- `comprobar.py`: comprueba el volumen contra cada medida de Pablo, la sección, el alzado y las juntas; sale con error
+  si algo no pasa. Con la vista de Google enderezada (`r121.png`, fuera del repositorio) dibuja encima la planta del
+  volumen: `python3 comprobar.py x CARPETA`.
 
 Las imágenes que dio Pablo (alzado, láminas de la torre y del ovni, fotos y medidas de Google) no están en el
 repositorio, porque es público.
 
-## Marco
+## Cómo se sacó la planta (método de Pablo, 09/12)
 
-- La esquina de las medidas de Google es la del **pico** (extremo Б), no la de la torre (corrección de Pablo, 09/12).
-- x a lo largo, desde el extremo A (torre) hasta Б (pico); y, fondo desde la fachada principal; z hacia arriba.
-- El alzado está dibujado 1,1 veces grande: se multiplica por 0,91. Tres comprobaciones lo confirman:
-  - largo: 150,9 / 165,9 = 0,910;
-  - ovni: 34,28 / 37,44 = 0,916;
-  - torre: 60 / 65,4 = 0,917.
+La vista de Google, girada para que la fachada quede horizontal y escalada a 8 px/m con su medida de 98,75 m, sobre
+una cuadrícula de metros; encima, el alzado A-Б a la misma escala. Con el alzado × 0,94 coinciden:
+
+| Pieza | Google enderezado | Alzado × 0,94 | Volumen |
+|---|---|---|---|
+| Torre (a lo largo, desde la esquina del pico) | 103–141 | 103–140 | 101,6–139,9 |
+| Ovni | 36–70 | 36–71 | 35,4–69,6 |
+| Borde NO de la base | 98,5 (Pablo 97,27–98,75) | — | 98,5 |
+| Testero A | 156 (borde exterior) | 152 | 152 |
+
+El fondo de cada parte sale de la sección y de las medidas de Pablo: en Google los saltos de fondo entre partes
+alejadas no son de fiar (la base sale 12 m por delante de la fachada del pico; las fotos y el alzado la dan en la
+misma recta).
 
 ## Qué sale de cada fuente
 
-| Pieza | Medida | Fuente principal | Segunda referencia |
-|---|---|---|---|
-| Cuerpo bajo | largo 150,9 m | Google | alzado 165,9 × 0,91 |
-| | alto 11,5 m | alzado (+11,500) | sección de la torre |
-| | base de la torre: cuadrilátero de 25,3 m de fondo, lado NO inclinado | Google | sobresale 2,3 m (delante) y unos 6 m (detrás) de la torre: Pablo, «2 o 3 metros» |
-| | fondo 11,44 m hasta el centro del ovni | Google | — |
-| | fondo 7,1 m del ovni al pico | Google (franja de 6,45–7,19 m) | — |
-| | pico: testero de 13,5 m perpendicular, diagonal hasta 11,2 m de la esquina | Google (13,5 y 13,27 m) | foto aérea antigua |
-| | pretil de 0,35 m alto y 0,25 m grueso | Pablo («30 o 40 cm») | — |
-| | desnivel 1,07 m en el extremo A | alzado | — |
-| Torre | de x = 11,4 a 47,0 m (35,6 m) | Google (planta) | alzado 40,3 × 0,91 = 36,7 |
-| | 13 m de fondo, de y = 5 a 18 | planta tipo | sección (5+3+5) |
-| | alto +60,0 m | sección (rótulo) | alzado 65,4 × 0,91 = 59,8 |
-| | letras УКРІНТЕІ en vertical, 1,8 m, salen 0,4 | fotos de Pablo | — |
-| Ovni | Ø 34,28 m | corte, planta y texto | Google 34,1 |
-| | centro a 52,4 m de la esquina, 6,05 m detrás de la fachada | Google; corte | Google con mejor dirección de fachada: 5,6 m |
-| | lente a +5,5, anillo 10,5–12,3, tope +19,66 | corte (R 32) | fotos |
+| Pieza | Medida | Fuente |
+|---|---|---|
+| Pico | testero 13,5 perpendicular; diagonal hasta 11,2 a lo largo y 7,04 de fondo | Google (13,5 y 13,27) |
+| Tramo del pico | 7,04 m de fondo, hasta el borde del disco | Google (franja de 6,45–7,19) |
+| Tramo del medio | 11,44 m, de la base hasta el borde NO del disco | Google; corte del ovni (11,6 bajo el disco) |
+| Base de la torre | rectángulo de 23 m de fondo | sección de la torre (5+5+3+5+5); Pablo: ángulo recto |
+| Torre | 38,3 × 13 m, centrada; +60,0 | alzado, Google, planta tipo, sección |
+| Ovni | Ø 34,28; centro a 52,5 m de la esquina y 5,72 m detrás de la fachada | corte, Google |
+| Junta ovni–bloque | la lente se mete bajo la cornisa (+11,5); el anillo de vidrio arranca ahí | fotos; Pablo |
+| Pollete | 0,35 m de alto y 0,25 m de grueso | Pablo («30 o 40 cm») |
+| Ventanas | bandas de 0,8–4,0 y 6,1–9,4 m; vidrio a 6 cm de la cara, montantes de 12 cm | foto 109 y alzado; Pablo |
 
 ## Dudas, con números
 
-1. **El cambio de fondo bajo el ovni** (11,44 → 7,1 m) se pone en el centro del disco: queda tapado. El corte dibuja 12,1 m
-   bajo el disco; Google no ve debajo.
-2. **Fondo del ovni:** corte 6,05 m, Google 5,6 m. Se usa el corte.
-3. **«Un área rectangular un trozo»** entre el ovni y el pico: en Google no se distingue de la franja de 7,1 m.
+1. **Testero A:** el alzado da 152 m desde la esquina del pico y el borde exterior de Google 156. Se usa 152.
+2. **Dónde cambia el fondo (11,44 → 7,04 m):** queda debajo del disco, así que no se ve. Google ve la franja estrecha
+   hasta 31–36 m y el corte ve 11,6 m bajo el centro del disco. Se pone en el borde NO del disco, a 36,3 m.
+3. **Fondo del ovni:** se toma el corte, con el disco centrado sobre el cuerpo de 11,44 m. En Google sale 2–4 m más
+   adelante, pero eso entra en lo que mueve el mosaico.
 4. **Las letras de la fachada del cuerpo bajo** (foto histórica) no se leen: no están.
 5. **Fachadas traseras:** sin fuente; lisas.

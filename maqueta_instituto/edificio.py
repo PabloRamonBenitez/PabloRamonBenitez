@@ -19,6 +19,10 @@ ESCALA = 1000.0 / 300.0   # m -> mm a 1:300
 SEG = 128                 # segmentos de las piezas redondas
 R = C.D_OVNI / 2
 OX = C.LARGO - C.OVNI_S   # centro del ovni en x
+Z_LENTE_ABAJO = C.Z_ANILLO[0] - (C.R_LENTE - math.sqrt(C.R_LENTE ** 2 - R ** 2))
+X_BASE = C.LARGO - C.S_BASE
+X_CAMBIO = C.LARGO - C.S_CAMBIO
+TORRE_X = (C.LARGO - C.S_TORRE[1], C.LARGO - C.S_TORRE[0])
 
 
 def caja(x0, x1, y0, y1, z0, z1):
@@ -47,13 +51,14 @@ def revolucion(perfil, cx, cy):
 def planta_bloque():
     xp = C.LARGO - C.PICO_LARGO
     return unary_union([
-        Polygon(C.BASE),
-        box(40.0, 0, OX, C.FONDO_A_OVNI),          # de la base al centro del ovni; de ahí al pico, FONDO_PICO
-        Polygon([(OX, 0), (C.LARGO, 0), (C.LARGO, C.PICO_FONDO), (xp, C.FONDO_PICO), (OX, C.FONDO_PICO)]),
-    ])
+        box(0, 0, X_BASE, C.BASE_FONDO),                       # base de la torre, rectangular
+        box(X_BASE - 0.01, 0, X_CAMBIO, C.FONDO_MEDIO),        # de la base al borde NO del disco
+        Polygon([(X_CAMBIO - 0.01, 0), (C.LARGO, 0), (C.LARGO, C.PICO_FONDO), (xp, C.FONDO_PICO),
+                 (X_CAMBIO - 0.01, C.FONDO_PICO)]),
+    ]).simplify(0.001)
 
 
-def ventanas_banda(x0, x1, cara=0.0, eje="x", hondo=0.2, poste=0.2):
+def ventanas_banda(x0, x1, cara=0.0, eje="x", hondo=C.VIDRIO_HONDO, poste=C.MONTANTE):
     """Huecos de las dos bandas de ventanas en una fachada, con montantes cada MODULO."""
     huecos = []
     n = max(1, round((x1 - x0) / C.MODULO))
@@ -73,8 +78,8 @@ def cuerpo_bajo():
     m = extruir(planta, 0, C.H_BLOQUE)
     # Desnivel en el extremo A: el zócalo baja con el terreno
     largo_cuna = 22.37 * C.K_ALZADO
-    cuna = Manifold.extrude(CrossSection([[(0, 0), (0, -C.DESNIVEL_A), (largo_cuna, 0)]]), 24.1)
-    m = m + cuna.rotate([90, 0, 0]).translate([0, 24.1, 0])
+    cuna = Manifold.extrude(CrossSection([[(0, 0), (0, -C.DESNIVEL_A), (largo_cuna, 0)]]), C.BASE_FONDO)
+    m = m + cuna.rotate([90, 0, 0]).translate([0, C.BASE_FONDO, 0])
     # Cubierta con pollete perimetral
     g, h = C.PRETIL
     m = m - extruir(planta.buffer(-g, join_style="mitre"), C.H_BLOQUE - h, C.H_BLOQUE + 1)
@@ -82,7 +87,7 @@ def cuerpo_bajo():
     huecos = []
     for a, b in ((0.5, OX - R - 0.3), (OX + R + 0.3, C.LARGO - 0.5)):
         huecos += ventanas_banda(a, b)
-    huecos += ventanas_banda(0.6, 23.5, cara=0.0, eje="y")
+    huecos += ventanas_banda(0.6, C.BASE_FONDO - 0.6, cara=0.0, eje="y")
     return m - union(huecos)
 
 
@@ -90,7 +95,7 @@ def cuerpo_bajo():
 def letras():
     fp = FontProperties(fname="/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf")
     piezas = []
-    x_centro = C.TORRE_X[1] - C.TORRE_MACIZO + 1.6
+    x_centro = TORRE_X[1] - C.TORRE_MACIZO + 1.6
     z = C.H_TORRE - C.TORRE_BANDA_ARRIBA - 0.4
     for ch in C.LETRAS:
         tp = TextPath((0, 0), ch, size=1.0, prop=fp)
@@ -107,7 +112,7 @@ def letras():
 
 
 def torre():
-    x0, x1 = C.TORRE_X
+    x0, x1 = TORRE_X
     y0, y1 = C.TORRE_Y
     g, h = C.PRETIL
     m = caja(x0, x1, y0, y1, C.H_BLOQUE - h - 0.01, C.H_TORRE)
@@ -119,23 +124,24 @@ def torre():
     gy0, gy1 = y0 + C.TORRE_BORDE, y1 - C.TORRE_BORDE
     pt = (gy1 - gy0) / C.TORRE_COLUMNAS_TESTERO
     huecos = []
+    m2, hv = C.MONTANTE / 2, C.VIDRIO_HONDO
     for j in range(C.TORRE_FILAS):
-        c, d = gz0 + j * ph + 0.1, gz0 + (j + 1) * ph - 0.1
+        c, d = gz0 + j * ph + m2, gz0 + (j + 1) * ph - m2
         for i in range(C.TORRE_COLUMNAS):
-            a, b = gx0 + i * pw + 0.15, gx0 + (i + 1) * pw - 0.15
-            huecos.append(caja(a, b, y0 - 0.01, y0 + 0.3, c, d))
-            huecos.append(caja(a, b, y1 - 0.3, y1 + 0.01, c, d))
+            a, b = gx0 + i * pw + m2, gx0 + (i + 1) * pw - m2
+            huecos.append(caja(a, b, y0 - 0.01, y0 + hv, c, d))
+            huecos.append(caja(a, b, y1 - hv, y1 + 0.01, c, d))
         for i in range(C.TORRE_COLUMNAS_TESTERO):
-            a, b = gy0 + i * pt + 0.15, gy0 + (i + 1) * pt - 0.15
-            huecos.append(caja(x0 - 0.01, x0 + 0.3, a, b, c, d))
+            a, b = gy0 + i * pt + m2, gy0 + (i + 1) * pt - m2
+            huecos.append(caja(x0 - 0.01, x0 + hv, a, b, c, d))
     return m - union(huecos) + letras()
 
 
 # --- Ovni --------------------------------------------------------------------------------
 def ovni():
-    zc = C.Z_LENTE_ABAJO + C.R_LENTE
+    zc = Z_LENTE_ABAJO + C.R_LENTE
     n = 40
-    lente = [(0.0, C.Z_LENTE_ABAJO)]
+    lente = [(0.0, Z_LENTE_ABAJO)]
     for k in range(1, n + 1):
         rr = R * k / n
         lente.append((rr, zc - math.sqrt(C.R_LENTE ** 2 - rr ** 2)))
@@ -159,20 +165,9 @@ def ovni():
     return m + revolucion(cup, OX, C.OVNI_Y)
 
 
-def sobre_la_lente():
-    """Lo que queda por encima de la cara de abajo de la lente, dentro del disco: el bloque no entra ahí."""
-    zc = C.Z_LENTE_ABAJO + C.R_LENTE
-    n = 40
-    p = [(0.0, C.Z_LENTE_ABAJO + 0.05)]
-    for k in range(1, n + 1):
-        rr = R * k / n
-        p.append((rr, zc - math.sqrt(C.R_LENTE ** 2 - rr ** 2) + 0.05))
-    p += [(R, 40.0), (0.0, 40.0)]
-    return revolucion(p, OX, C.OVNI_Y)
-
-
 def modelo():
-    return (cuerpo_bajo() - sobre_la_lente()) + torre() + ovni()
+    # La lente se mete por debajo de la cornisa: el bloque queda entero y la lente se funde con él
+    return cuerpo_bajo() + torre() + ovni()
 
 
 def a_trimesh(m):

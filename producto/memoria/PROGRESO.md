@@ -84,4 +84,4 @@ Lo que queda y por qué:
 - **Plantas exactas 0,079 (±1 0,257)**; solo lee 47 de 140 (de esas, 0,234 exactas; −1 en 14, +1 en 11). Ventanas exactas 0,057. **No confirma el 0,528 del examen.**
 
 ## 09/12 — para la sesión principal (memoria)
-- Fallan dos pruebas de la memoria por cambios del Instituto: M2_3 (la lección «Para sacar y comprobar una planta…» cita `maqueta_instituto/comprobar.py`, que no es una prueba ni una comprobación) y M4 (el aporte «Tres fotos del Instituto por detrás…» no tiene `fuera` con su huella). No se tocan desde la línea del algoritmo.
+- Fallaban dos pruebas de la memoria por cambios del Instituto (M2_3 y M2_4). Arreglado el 09/12: la lección cita `test_maqueta_instituto_pasa_su_comprobador` y las fotos están en Drive con su huella. M1 (la rama principal) falla aparte.

@@ -24,6 +24,10 @@ Cómo lo hace:
      el cielo, y por debajo un bajo comercial, dan el máximo posible.
   4b. CONTADOR (proceso/contador.py, entrenado): una red pequeña lee las probabilidades y da cuántas filas de ventanas hay. Si está a
      una o menos de la rejilla, manda la rejilla; si no, el contador (CONTADOR_PLANTAS). En fotos reales, plantas a ±1: 0,58 -> 0,64.
+  4c. UNA PLANTA ES UN NIVEL, no solo una fila de ventanas (_baja_y_cubierta): una planta más abajo de la última fila cuenta si el
+     segmentador ve allí local, puerta o ventanas (la planta baja con escaparates); una más arriba de la primera, si ve huecos en dos sitios
+     o más (buhardillas, mansarda). El paso se busca también alrededor de lo que separan las filas (PEINE_SIN_ESCALA), así que una
+     escala mal dada no deja fuera el paso de verdad. En fotos reales: plantas exactas 0,294 -> 0,528, a ±1 0,638 -> 0,828.
   5. DICE QUE NO: sin huecos, con una sola fila, sin dos filas de FILA_HUECOS_MIN huecos, con filas que bajan o suben o que giran de
      arriba abajo (la cara no está enderezada; la pendiente de cada fila es la mediana entre pares de huecos) o con ventanas de menos de
      HUECO_PX_MIN px en la foto.
@@ -64,8 +68,11 @@ PEINE_TOL = 0.2             # una fila a más de esta parte del paso de la líne
 CONTADOR = True             # con contador registrado, él cuenta plantas y ventanas (proceso/contador.py)
 CONTADOR_PLANTAS = "mezcla"  # plantas: «solo» el contador; «media» de la rejilla y el contador; «mezcla»: la rejilla si el contador está a una o menos
 CONTADOR_VENTANAS = False   # las ventanas, de los picos de la densidad del contador (con fotos reales cuenta peor que las manchas: error 0,21 -> 0,27)
+FILAS_FUERA = False         # las filas de huecos que no caen en la rejilla, lejos de ella, cuentan como plantas (desarrollo: 0,55 -> 0,525; no se usa)
 PEINE_SIN_ESCALA = True     # el peine busca también alrededor del paso entre filas: no depende de que la escala dada sea buena
 PLANTAS_SIN_VENTANAS = True # cuenta la planta baja (locales, puertas) y la de cubierta (buhardillas) aunque no sean una fila de ventanas
+CONTAR_BAJA = True          # la planta baja (en _baja_y_cubierta)
+CONTAR_CUBIERTA = True      # la de cubierta (en _baja_y_cubierta)
 BAJA_MIN = 0.15             # parte de la banda de la planta baja que tiene que ser local, puerta o ventana
 CAMPOS = ("aplica", "por_que_no", "plantas", "paso", "forjados_px", "filas", "huecos", "modelo_sha256")
 
@@ -286,9 +293,11 @@ def contar(huecos, m_por_px, alto_cara=None, img=None):
                            f"(se admiten {INCLINACION_MAX:.0f}°)"); return R
     # la rejilla: y = a + paso·k, por mínimos cuadrados con el centro de cada hueco
     yc = np.array([np.mean([_centro(h)[1] for h in f]) for f in filas]); d = np.diff(yc)
+    fuera = []
     if REJILLA_PEINE:
         k_fila, dentro = _peine(yc, np.array([len(f) for f in filas], float), m_por_px)
         if k_fila is not None and len(set(k_fila[dentro].tolist())) >= 2:
+            fuera = [(float(y), len(f)) for f, y, ok in zip(filas, yc, dentro) if not ok]
             filas = [f for f, ok in zip(filas, dentro) if ok]; yc = yc[dentro]; k_fila = k_fila[dentro]; k_fila = k_fila - k_fila[0]
             p0 = None
         else: k_fila = None
@@ -303,6 +312,12 @@ def contar(huecos, m_por_px, alto_cara=None, img=None):
             paso, de = pf, "la foto, fila contra fila"; a = float(np.mean(ys - paso * ks))
     resto = yc - (a + paso * k_fila); R["regular"] = bool(np.max(np.abs(resto)) <= 0.15 * paso)
     n = int(k_fila[-1]) + 1; vistas = len(filas)
+    if FILAS_FUERA and REJILLA_PEINE and p0 is None and fuera:
+        # una fila de huecos que no cae en la rejilla (entreplanta, buhardillas, una planta más baja) es otra planta si tiene huecos
+        # bastantes y queda lejos de las filas de la rejilla; si no, era una barandilla o un trozo de la misma planta
+        otras = [y for y, k in fuera if k >= FILA_HUECOS_MIN and min(abs(y - z) for z in yc) >= 0.45 * paso]
+        otras = [y for i, y in enumerate(sorted(otras)) if i == 0 or y - sorted(otras)[i - 1] >= 0.45 * paso]
+        n += len(otras); vistas += len(otras)
     forjados = [a + paso * (k - 0.5) for k in range(n + 1)]                          # a media altura entre filas (arriba → abajo)
     extra = 0
     if alto_cara is not None:                                                         # plantas sin huecos que caben en la fachada que queda
@@ -403,9 +418,9 @@ def _baja_y_cubierta(R, P, escala):
         if a < 0 or b > Hh: return None
         return M[a:b, x0:x1]
     extra = dict(baja=0, cubierta=0)
-    B = banda(max(ys) + paso)
+    B = banda(max(ys) + paso) if CONTAR_BAJA else None
     if B is not None and np.isin(B, [CLASES.index("local"), PUERTA, VENTANA]).mean() >= BAJA_MIN: extra["baja"] = 1
-    T = banda(min(ys) - paso)
+    T = banda(min(ys) - paso) if CONTAR_CUBIERTA else None
     if T is not None:
         hueco = np.isin(T, [VENTANA, CLASES.index("persiana"), BALCON]); L, n = ndi.label(hueco)
         if n:

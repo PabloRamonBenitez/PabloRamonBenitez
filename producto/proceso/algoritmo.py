@@ -325,6 +325,23 @@ def _alto_de_la_cara(P, escala, huecos):
 # ---------------------------------------------------------------------------------------------------------------------------------
 # La entrada única
 # ---------------------------------------------------------------------------------------------------------------------------------
+def mapa(img, m_por_px):
+    """Las probabilidades del modelo a la escala de entrada (pasos 2 y 3): la cara reescalada para que un píxel mida M_ENTRADA metros y,
+    tras una primera pasada, para que la ventana mediana llegue con VENTANA_ENTRADA px. Devuelve (P (12, alto, ancho), escala (sx, sy)
+    de la foto a la entrada, huecos en px de la foto)."""
+    s = min(AMPLIAR_MAX, m_por_px / M_ENTRADA)
+    for vuelta in range(2):
+        E, escala = _reescala(img, s); P = probabilidades(E); H = huecos_de(P, escala); H = _juntar_trozos(H) if JUNTAR else H
+        V = [h for h in H if h["clase"] == "ventana"]
+        if vuelta or len(V) < 3: break
+        h_in = float(np.median([h["caja_px"][3] - h["caja_px"][1] for h in V])) * escala[1]
+        if RANGO_ENTRADA[0] <= h_in <= RANGO_ENTRADA[1]: break
+        s2 = min(AMPLIAR_MAX, s * VENTANA_ENTRADA / h_in)
+        if abs(s2 - s) < 0.05 * s: break
+        s = s2
+    return P, escala, H
+
+
 def leer_fachada(imagen, m_por_px):
     """Lo que el modelo registrado ve en la cara enderezada de una fachada. imagen: ruta o RGB uint8 (alto, ancho, 3). m_por_px: metros
     que mide un píxel de esa cara. Devuelve {aplica, por_que_no, plantas {n, min, max}, paso {px, m}, forjados_px, filas, huecos,
@@ -342,16 +359,7 @@ def leer_fachada(imagen, m_por_px):
     if 1.0 / m_por_px < PX_POR_M_MIN:
         return dict(vacio, por_que_no=f"la foto no tiene detalle: un metro de fachada mide {1.0 / m_por_px:.1f} px y hacen falta al menos "
                                       f"{PX_POR_M_MIN:.0f} para ver una ventana (ampliarla no lo da)")
-    s = min(AMPLIAR_MAX, m_por_px / M_ENTRADA)
-    for vuelta in range(2):
-        E, escala = _reescala(img, s); P = probabilidades(E); H = huecos_de(P, escala); H = _juntar_trozos(H) if JUNTAR else H
-        V = [h for h in H if h["clase"] == "ventana"]
-        if vuelta or len(V) < 3: break
-        h_in = float(np.median([h["caja_px"][3] - h["caja_px"][1] for h in V])) * escala[1]
-        if RANGO_ENTRADA[0] <= h_in <= RANGO_ENTRADA[1]: break
-        s2 = min(AMPLIAR_MAX, s * VENTANA_ENTRADA / h_in)
-        if abs(s2 - s) < 0.05 * s: break
-        s = s2
+    P, escala, H = mapa(img, m_por_px)
     V = [h for h in H if h["clase"] in ("ventana", "balcón")]
     R = contar(H, m_por_px, _alto_de_la_cara(P, escala, V) if V else None, img=img)
     R["modelo_sha256"] = sha

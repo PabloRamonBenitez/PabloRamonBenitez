@@ -8,6 +8,8 @@ medirlas de una en una contra la línea base. Todo por variables de entorno:
             0..11, 100 = edificio sin distinguir, 101 = no ventana, 255 = ignorar). Se niega si alguna foto está en la lista del examen
             (EXAMEN_LISTA, por defecto evaluaciones/examen_algoritmo_lista.json)
   BF16      1 = cálculo en bfloat16 (CPU con AMX: unas tres veces más rápido)
+  EXTRA_MEZCLA  x: en cada época, x × (fotos de CMP) fotos extra al azar (1 = mitad y mitad)
+  EXTRA_SOLO_EDIFICIO 1: de las extra solo cuentan el edificio y sus partes (el fondo se ignora)
   MITAD     0 | 1: solo la mitad par o impar de las fotos de entrenamiento de CMP (el contador aprende con mapas de fotos no vistas)
   SALIDA    carpeta de los puntos de control (fuera del repositorio: aquí no puede quedar ningún peso)
 Se guarda la época de mejor mIoU de validación (SALIDA/mejor) y la curva (SALIDA/curva.json). Reanuda desde SALIDA/last.pt.
@@ -48,7 +50,9 @@ def huellas_prohibidas():
 sp = split()
 MITAD = os.environ.get("MITAD")                         # «0» o «1»: entrenar con una mitad de CMP (para leer la otra sin haberla visto)
 if MITAD: sp["train"] = sp["train"][int(MITAD)::2]
-datos = [lado_pre(*carga(f), R) for f in sp["train"]]
+datos = [lado_pre(*carga(f), R) for f in sp["train"]]; N_CMP = len(datos)
+EXTRA_MEZCLA = float(os.environ.get("EXTRA_MEZCLA", "0"))   # >0: en cada época, tantas fotos extra (al azar) como esto × las de CMP
+EXTRA_SOLO_EDIFICIO = os.environ.get("EXTRA_SOLO_EDIFICIO") == "1"   # de las extra, solo edificio y sus partes: el resto (fondo) se ignora
 PROHIBIDAS = huellas_prohibidas()
 for c in EXTRA:                                   # formato unificado: indice.json + <id>.jpg + <id>.png (0..11, EDIFICIO, NO_VENTANA, 255)
     L = json.load(open(os.path.join(c, "indice.json")))
@@ -58,6 +62,7 @@ for c in EXTRA:                                   # formato unificado: indice.js
     L = [x for x in L if x.get("reparto") != DEV_REPARTO]      # una parte queda para elegir entre candidatos (no es el examen)
     for x in L:
         im = Image.open(os.path.join(c, x["foto"])).convert("RGB"); lb = np.array(Image.open(os.path.join(c, x["etiqueta"]))).astype(np.int64)
+        if EXTRA_SOLO_EDIFICIO: lb = np.where(lb == 0, IGN, lb)
         datos.append(lado_pre(im, lb, R))
     print("extra", c, len(L), flush=True)
 print("entrenamiento", len(datos), "validación", len(sp["val"]), flush=True)
@@ -69,7 +74,15 @@ m = SegformerForSemanticSegmentation.from_pretrained(BASE, num_labels=NC, ignore
     id2label={i: c for i, c in enumerate(CLASES)}, label2id={c: i for i, c in enumerate(CLASES)})
 enc = [p for n, p in m.named_parameters() if n.startswith("segformer")]; dec = [p for n, p in m.named_parameters() if not n.startswith("segformer")]
 opt = torch.optim.AdamW([dict(params=enc, lr=LR), dict(params=dec, lr=5 * LR)], weight_decay=0.01)
-nb = len(datos) // BS
+def orden_epoca():
+    """Las fotos de una época: todas las de CMP y, con EXTRA_MEZCLA, solo una muestra al azar de las extra."""
+    if EXTRA_MEZCLA > 0 and len(datos) > N_CMP:
+        k = min(len(datos) - N_CMP, int(EXTRA_MEZCLA * N_CMP))
+        return np.random.permutation(np.r_[np.arange(N_CMP), N_CMP + np.random.choice(len(datos) - N_CMP, k, replace=False)])
+    return np.random.permutation(len(datos))
+
+
+nb = len(orden_epoca()) // BS
 sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[LR, 5 * LR], total_steps=EP * nb, pct_start=0.1)
 ep0, log = 0, []
 if os.path.exists(f"{SAL}/last.pt"):
@@ -148,7 +161,7 @@ def perdida(lg, y):
 
 
 for ep in range(ep0, EP):
-    m.train(); t0 = time.time(); perm = np.random.permutation(len(datos)); ls = []
+    m.train(); t0 = time.time(); perm = orden_epoca(); ls = []
     for b in range(nb):
         X, Y = zip(*[muestra(*datos[i]) for i in perm[b * BS:(b + 1) * BS]])
         x = torch.from_numpy(np.stack([n255(a) for a in X]).astype(np.float32)); y = torch.from_numpy(np.stack([a.copy() for a in Y]))

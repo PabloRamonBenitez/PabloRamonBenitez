@@ -634,6 +634,67 @@
    "plantas_exactas": 0.429,
    "plantas_mas_menos_1": 0.798,
    "ventanas_error_medio": 0.237
+  },
+  "intentos_2_y_3": {
+   "nota": "Meta: que el segmentador deje de perder ventanas, medido en desarrollo (ventanas de la verdad sin hueco leído y ventanas juntadas en un hueco)",
+   "registrado": {
+    "cmp_val_perdidas": 176,
+    "cmp_val_juntadas": 111,
+    "lmf_perdidas": 217,
+    "lmf_juntadas": 20,
+    "cmp_val_miou": 0.518,
+    "lmf_ventana": 0.272,
+    "lmf_puerta": 0.155
+   },
+   "mezcla_1_1": {
+    "cmp_val_perdidas": 178,
+    "cmp_val_juntadas": 103,
+    "lmf_perdidas": 260,
+    "lmf_juntadas": 11,
+    "cmp_val_miou": 0.515,
+    "lmf_ventana": 0.313,
+    "lmf_puerta": 0.207
+   },
+   "solo_edificio": {
+    "cmp_val_perdidas": 170,
+    "cmp_val_juntadas": 110,
+    "lmf_perdidas": 232,
+    "lmf_juntadas": 9,
+    "cmp_val_miou": 0.516,
+    "lmf_ventana": 0.316,
+    "lmf_puerta": 0.2
+   },
+   "resultado": "ninguno deja de perder ventanas: no se mide en el examen ni se registra; la línea se para (regla 5)"
   }
+ },
+ "contar_confirmacion_fachadas": {
+  "modelo_sha256": "2ec86c9103e82b919373ec546ee9f46d1530336c4fa24f96341560fa8c09b4c3",
+  "fecha": "2026-12-09",
+  "fuente": "ADE20K validación, escenas urbanas: cada edificio con 6 ventanas o más y 15 % de la foto, recortado por su polígono y enderezado",
+  "edificios": 146,
+  "fachadas": 140,
+  "aplica": 47,
+  "plantas_exactas": 0.079,
+  "plantas_mas_menos_1": 0.257,
+  "plantas_exactas_de_las_que_lee": 0.234,
+  "error_plantas": {
+   "-9": 2,
+   "-6": 1,
+   "-4": 1,
+   "-3": 1,
+   "-2": 2,
+   "-1": 14,
+   "0": 11,
+   "1": 11,
+   "2": 2,
+   "3": 1,
+   "6": 1
+  },
+  "ventanas_exactas": 0.057,
+  "ventanas_mas_menos_1": 0.143,
+  "ventanas_error_medio": 0.529,
+  "programa": "evaluaciones/confirmar_fachadas.py",
+  "lista": "evaluaciones/contar_confirmacion_fachadas_lista.json",
+  "nota": "Medido una vez con el protocolo fijado antes (commit b7496bd), con el modelo registrado. No confirma el 0,528 del examen: solo lee 47 de 140 fachadas y de esas acierta el 0,234; el error va a los dos lados (−1 en 14, +1 en 11)."
  }
 }

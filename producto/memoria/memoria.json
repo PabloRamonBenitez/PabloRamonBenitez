@@ -654,6 +654,11 @@
    "leccion": "Más fotos de calle no enseñan al segmentador a ver las ventanas que pierde en una fachada enderezada; y contar plantas, medido limpio, está muy por debajo de lo que decía el examen (0,079 frente a 0,528).",
    "prueba": "test_A3_6_su_calidad_esta_medida_y_al_dia",
    "de_donde": "líneas D30 y D31, 09/12"
+  },
+  {
+   "leccion": "Una captura oblicua de Google no se mide con los ejes de otra planta enderezada: los puntos no caen en las esquinas que se ven. Se endereza la propia captura con la línea que Pablo mide a 90° de la fachada (en el pico del Instituto, la de 13,5 m: esquina de la calle → esquina de atrás) y la fachada como eje perpendicular; los puntos se leen sobre esa cuadrícula y las distancias medidas se usan como comprobación, no para colocarlos.",
+   "prueba": "test_maqueta_instituto_pasa_su_comprobador",
+   "de_donde": "Pablo, 09/12: «TODOS los puntos menos el 1 están descolocados»"
   }
  ],
  "componentes": {

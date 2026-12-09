@@ -429,6 +429,18 @@
     "evaluaciones/algoritmo.json"
    ],
    "pregunta_a_pablo": false
+  },
+  {
+   "id": "D27",
+   "fecha": "2026-12-09",
+   "decision": "Contar plantas tiene un juego de confirmación que nadie había tocado: las escenas urbanas (building_facade y street) de la validación de ADE20K completo, con las ventanas que son partes de un edificio (evaluaciones/confirmar_contar.py, protocolo fijado en un commit antes de medir). Se midió una vez: plantas exactas 0,113 (±1 0,211) en 142 fachadas, frente al 0,528 del examen. No se cambia nada del algoritmo por este número.",
+   "por_que": "El 0,528 de D26 se eligió mirando el examen y había que confirmarlo con otro juego. No se confirma: en fotos de calle en perspectiva con varios edificios, el algoritmo dice «no aplica» en 65 de 142 (no endereza) y entre las que lee acierta el 0,20. Es otra tarea (sin enderezar, varios edificios por foto), así que el número limpio para fachadas enderezadas sigue sin existir.",
+   "estado": "vigente",
+   "se_queda": "evaluaciones/confirmar_contar.py, evaluaciones/contar_confirmacion_lista.json (rutas y huellas, sin fotos), la medida en evaluaciones/algoritmo.json («contar_confirmacion»).",
+   "afecta": [
+    "evaluaciones/"
+   ],
+   "pregunta_a_pablo": false
   }
  ],
  "conocimiento": [
@@ -556,6 +568,11 @@
    "leccion": "Contar plantas es contar niveles, no filas de ventanas: la planta baja con escaparates y la cubierta con buhardillas son plantas aunque el segmentador no vea allí una fila de ventanas. Cuando un error es siempre del mismo signo, la causa es una definición, no el modelo.",
    "prueba": "test_A3_2_en_rejillas_dentro_del_rango_cuenta_bien",
    "de_donde": "Pablo, 09/12: «¿el algoritmo no sabe contar plantas?»"
+  },
+  {
+   "leccion": "Un número elegido mirando el examen se confirma con un juego nuevo fijado antes de medir. El de contar plantas no se confirmó (0,528 en el examen, 0,113 en las calles de ADE20K): el algoritmo solo sabe contar fachadas enderezadas de un edificio.",
+   "prueba": "test_A3_6_su_calidad_esta_medida_y_al_dia",
+   "de_donde": "coordinación, 09/12: «el 0,528 ya no es un número limpio»"
   }
  ],
  "componentes": {

@@ -557,5 +557,54 @@
     "plantas_mas_menos_1": 0.828
    }
   }
+ },
+ "contar_confirmacion": {
+  "modelo_sha256": "2ec86c9103e82b919373ec546ee9f46d1530336c4fa24f96341560fa8c09b4c3",
+  "fecha": "2026-12-09",
+  "fuente": "ADE20K validación, escenas urbanas building_facade y street (1aurent/ADE20K); ventanas = partes de un edificio",
+  "escenas": 226,
+  "fachadas": 142,
+  "aplica": 77,
+  "plantas_exactas": 0.113,
+  "plantas_mas_menos_1": 0.211,
+  "error_plantas": {
+   "-18": 1,
+   "-8": 1,
+   "-7": 2,
+   "-6": 2,
+   "-5": 2,
+   "-4": 3,
+   "-3": 3,
+   "-2": 10,
+   "-1": 6,
+   "0": 16,
+   "1": 8,
+   "2": 19,
+   "3": 2,
+   "4": 1,
+   "7": 1
+  },
+  "ventanas_exactas": 0.063,
+  "ventanas_mas_menos_1": 0.155,
+  "ventanas_error_medio": 0.781,
+  "programa": "evaluaciones/confirmar_contar.py",
+  "lista": "evaluaciones/contar_confirmacion_lista.json",
+  "por_escena": {
+   "building_facade": {
+    "fachadas": 10,
+    "aplica": 3,
+    "plantas_exactas": 0.1,
+    "plantas_mas_menos_1": 0.1,
+    "plantas_exactas_de_las_que_lee": 0.333
+   },
+   "street": {
+    "fachadas": 132,
+    "aplica": 74,
+    "plantas_exactas": 0.114,
+    "plantas_mas_menos_1": 0.22,
+    "plantas_exactas_de_las_que_lee": 0.203
+   }
+  },
+  "nota": "Medido una vez con el protocolo fijado antes (commit 7f00d4e). Da mucho menos que el 0,528 del examen: casi todas son fotos de calle en perspectiva con varios edificios (en 65 de 142 dice «no aplica» porque la cara no está enderezada) y la verdad cuenta filas de todos los edificios de la foto a la vez (hasta 35). Entre las que lee, acierta el 0,20; y no se queda corto siempre: también cuenta de más (+2 en 19)."
  }
 }

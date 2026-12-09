@@ -1,6 +1,6 @@
 # Edificios de desarrollo y de prueba del proceso (buscaminas)
 
-Fijado el 01/12/2026, **antes** de escribir el código del proceso (ver `docs/PROCESO_BUSCAMINAS.md`, apartado 9). Este archivo no se cambia después de congelar el código, salvo para añadir edificios de prueba nuevos.
+Fijado el 01/12/2026, **antes** de escribir el código del proceso (ver `docs/historico/PROCESO_BUSCAMINAS.md`, apartado 9). Este archivo no se cambia después de congelar el código, salvo para añadir edificios de prueba nuevos.
 
 ## Desarrollo: se puede mirar todo
 

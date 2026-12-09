@@ -468,19 +468,6 @@
    "epoca": null
   },
   {
-   "id": "1909899375c199:sala_sur.H:objetos",
-   "pieza": "sala_sur",
-   "variable": "H",
-   "valor": 20.23,
-   "margen": 1.32,
-   "fuente": "1909899375c199",
-   "metodo": "objeto_de_tamano_conocido",
-   "lector": "objetos",
-   "mecanismo": "objeto@1909899375c199",
-   "epoca": null,
-   "nota": "furgoneta_techo_alto, persona_adulta"
-  },
-  {
    "id": "google_earth:plataforma.W:0",
    "pieza": "plataforma",
    "variable": "W",
@@ -518,6 +505,23 @@
    "mecanismo": "google_earth",
    "epoca": "hoy",
    "nota": "la mitad del ancho de lado a lado, 21,1 m, medido perpendicular a su eje"
+  },
+  {
+   "id": "tres_vistas:sala_sur.H",
+   "pieza": "sala_sur",
+   "variable": "H",
+   "valor": 18.49,
+   "min": 17.69,
+   "max": 19.29,
+   "fuente": "6aa35df01b134b",
+   "metodo": "tres_vistas",
+   "lector": "tres_vistas",
+   "mecanismo": "tres_vistas@6aa35df01b134b+7fd6101bd77b2e+0c6c71222ef914",
+   "apoyada_en": [
+    "google_earth"
+   ],
+   "epoca": null,
+   "nota": "altura de la cima del arco inclinado sobre el pie de la fachada: la boca mide 14,15 m con la escala de la planta, y la foto de lado dice cuánto sube la cima por encima de la boca"
   }
  ],
  "reglas": [
@@ -738,7 +742,8 @@
   "sala_norte.z1: supuesto (C06 + IGUAL_N * C04)",
   "sala_norte.a: supuesto (IGUAL_N * C07 / 2)",
   "sala_norte.b: supuesto (IGUAL_N * C04)",
-  "sala_norte.L: supuesto (L_S)"
+  "sala_norte.L: supuesto (L_S)",
+  "objetos.json no se usa: hay medidas de Google Earth y la escala sale de ellas, no de personas ni coches"
  ],
  "rechazadas": []
 }

@@ -1,0 +1,34 @@
+[
+ {
+  "fecha": "2026-12-07T02:53",
+  "version": "0de93bf",
+  "solape": 0.599,
+  "distancia_media": 1.55,
+  "alto_metodo": 45.94,
+  "aprobado": false,
+  "nota": "primera entrega del lector a ciegas (examinada antes del commit; mismo contenido)",
+  "huella": "2ccbf969c9e2"
+ },
+ {
+  "fecha": "2026-12-07T03:27",
+  "version": "af42c74",
+  "solape": 0.599,
+  "distancia_media": 1.55,
+  "alto_metodo": 45.94,
+  "aprobado": false,
+  "huella": "25103c2c3f27",
+  "nota": "segunda vuelta del lector a ciegas: partes, vuelos y F02 con escala propia; el volumen no cambia (no pudo usar fotos desde otro sitio: la cámara del método no admitía inclinación)"
+ },
+ {
+  "fecha": "2026-12-07T05:02",
+  "version": "87ae510",
+  "solape": 0.599,
+  "distancia_media": 1.55,
+  "alto_metodo": 45.94,
+  "aprobado": false,
+  "huella": "b27fe56e12cc",
+  "nota": "tercera vuelta del lector a ciegas: F14 situada por anillos (foto desde otro sitio, 1,9 % más alta que F70); el volumen no cambia. Tercer intento sin mejorar: se para la línea de lectores (regla 5)",
+  "huella_archivo": "d59a668f39fb",
+  "repasado": "2026-12-07T15:43"
+ }
+]

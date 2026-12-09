@@ -40,7 +40,7 @@ def test_con_error_al_senalar_la_verdad_cae_dentro_y_si_la_referencia_no_encaja_
 
 def test_en_un_proyecto_lo_senalado_entra_en_el_tablero_y_la_pasada_lo_propone(tmp_path):
     import json
-    from proceso.proyecto import ejecutar, que_toca
+    from legado.proceso_antiguo.proyecto import ejecutar, que_toca
     m = lambda p, k, v, f="plano": dict(id=f"{f}:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.05, fuente=f, metodo="medida")
     rd = {"radio": {"eje": "XY"}}; P = [dict(id="fuste", nombre="Fuste", forma="cilindro", variables=rd), dict(id="tambor", nombre="Tambor", forma="cilindro", variables=rd)]
     json.dump(dict(formato=1, piezas=P, medidas_declaradas=[m("fuste", "radio", 8.0), m("fuste", "z", 10.0), m("fuste", "zt", 34.0)], reglas=[]), open(tmp_path / "tablero_base.json", "w"))
@@ -73,7 +73,7 @@ def test_el_cilindro_es_el_mismo_caso_dos_anillos_del_mismo_radio():
 
 def test_en_un_proyecto_una_plaza_de_radio_conocido_da_la_altura_de_lo_que_tiene_encima(tmp_path):
     import json
-    from proceso.proyecto import ejecutar, que_toca
+    from legado.proceso_antiguo.proyecto import ejecutar, que_toca
     rd = {"radio": {"eje": "XY"}}; P = [dict(id="plaza", nombre="Plaza", forma="cilindro", variables=rd), dict(id="plataforma", nombre="Plataforma", forma="cilindro", variables=rd)]
     m = lambda p, k, v: dict(id=f"sat:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.05, fuente="satelite", metodo="medida")
     json.dump(dict(formato=1, piezas=P, medidas_declaradas=[m("plaza", "radio", 38.0), m("plataforma", "radio", 22.6)], reglas=[]), open(tmp_path / "tablero_base.json", "w"))

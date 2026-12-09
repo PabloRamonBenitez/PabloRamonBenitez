@@ -83,7 +83,7 @@
    ]
   },
   {
-   "fecha": "2026-12-05T23:22:01",
+   "fecha": "2026-12-07T01:12:37",
    "disparador": "proyecto",
    "frases": [
     "Nada nuevo: el tablero sigue igual."
@@ -102,6 +102,7 @@
   "seleccion.json": "88e97b4c527c",
   "tablero_base.json": "cf89964536f9",
   "textos.json": "0df6a085c161",
+  "tres_vistas.json": "f58ce36b129b",
   "vistas_arriba.json": "87afe4055569",
   "vistas_arriba_lecturas.json": "85b63c32e889"
  }

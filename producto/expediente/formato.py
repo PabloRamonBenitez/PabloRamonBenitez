@@ -39,7 +39,7 @@ def cargar(carpeta):
         if d.get("formato") != FORMATO:
             raise ValueError(f"{ruta}: formato {d.get('formato')!r}, se esperaba {FORMATO}")
         setattr(ex, nombre, {k: x for k, x in d.items() if k != "formato"} if nombre in ARCHIVOS_DICT else d.get(nombre, []))
-    ruta = os.path.join(carpeta, "lecturas_proceso.json")          # lecturas que saca el ciclo (proceso/ciclo.py), marcadas origen="proceso"
+    ruta = os.path.join(carpeta, "lecturas_proceso.json")          # lecturas que sacaba el ciclo antiguo (retirado el 06/12), marcadas origen="proceso"
     if os.path.exists(ruta): ex.lecturas = ex.lecturas + json.load(open(ruta, encoding="utf-8")).get("lecturas", [])
     return ex
 

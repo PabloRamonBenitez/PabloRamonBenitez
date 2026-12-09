@@ -1,9 +1,9 @@
 {
  "formato": 1,
  "resumen": {
-  "acotada": 28,
+  "acotada": 27,
   "supuesta": 10,
-  "cerrada": 6
+  "cerrada": 7
  },
  "libres": {
   "niebla": {},
@@ -141,12 +141,18 @@
    "variable": "H",
    "eje": "Z",
    "estado": "supuesta",
-   "min": -1.0,
-   "max": 3.0,
+   "min": -0.598,
+   "max": 2.174,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [],
-   "fuentes": [],
+   "mecanismos": [
+    "evidencia@Fa37b6c",
+    "tres_vistas@6aa35df01b134b+7fd6101bd77b2e+0c6c71222ef914"
+   ],
+   "fuentes": [
+    "6aa35df01b134b",
+    "Fa37b6c"
+   ],
    "medidas": [],
    "discordantes": [],
    "deducida_de": [
@@ -160,16 +166,25 @@
    "variable": "zt",
    "eje": "Z",
    "estado": "supuesta",
-   "min": -0.5,
-   "max": 2.5,
+   "min": -0.098,
+   "max": 1.674,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [],
-   "fuentes": [],
-   "medidas": [],
+   "mecanismos": [
+    "evidencia@Fa37b6c",
+    "tres_vistas@6aa35df01b134b+7fd6101bd77b2e+0c6c71222ef914"
+   ],
+   "fuentes": [
+    "6aa35df01b134b",
+    "Fa37b6c"
+   ],
+   "medidas": [
+    "C06>plaza.zt"
+   ],
    "discordantes": [],
    "deducida_de": [
-    "Plataforma de las salas apoya sobre Plaza (podio)"
+    "Sala sur apoya sobre Plaza (podio)",
+    "Sala norte apoya sobre Plaza (podio)"
    ],
    "por_relacion_sin_comprobar": true,
    "de_otra_epoca": false
@@ -306,18 +321,27 @@
    "variable": "z",
    "eje": "Z",
    "estado": "supuesta",
-   "min": -0.5,
-   "max": 2.5,
+   "min": -0.098,
+   "max": 1.674,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [],
-   "fuentes": [],
+   "mecanismos": [
+    "evidencia@Fa37b6c",
+    "tres_vistas@6aa35df01b134b+7fd6101bd77b2e+0c6c71222ef914"
+   ],
+   "fuentes": [
+    "6aa35df01b134b",
+    "Fa37b6c"
+   ],
    "medidas": [
     "C06>plataforma.z"
    ],
    "discordantes": [],
-   "deducida_de": [],
-   "por_relacion_sin_comprobar": false,
+   "deducida_de": [
+    "Plataforma de las salas y Sala sur tienen igual cota de la base",
+    "Plataforma de las salas y Sala norte tienen igual cota de la base"
+   ],
+   "por_relacion_sin_comprobar": true,
    "de_otra_epoca": false
   },
   {
@@ -381,18 +405,24 @@
    "variable": "H",
    "eje": "Z",
    "estado": "supuesta",
-   "min": -1.55,
-   "max": 2.45,
+   "min": -0.724,
+   "max": 2.048,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [],
-   "fuentes": [],
+   "mecanismos": [
+    "evidencia@Fa37b6c",
+    "tres_vistas@6aa35df01b134b+7fd6101bd77b2e+0c6c71222ef914"
+   ],
+   "fuentes": [
+    "6aa35df01b134b",
+    "Fa37b6c"
+   ],
    "medidas": [],
    "discordantes": [],
    "deducida_de": [
     "cota superior = base + alto (Plataforma de las salas)"
    ],
-   "por_relacion_sin_comprobar": false,
+   "por_relacion_sin_comprobar": true,
    "de_otra_epoca": false
   },
   {
@@ -547,16 +577,25 @@
    "variable": "z",
    "eje": "Z",
    "estado": "supuesta",
-   "min": -0.5,
-   "max": 2.5,
+   "min": -0.098,
+   "max": 1.674,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [],
-   "fuentes": [],
-   "medidas": [],
+   "mecanismos": [
+    "evidencia@Fa37b6c",
+    "tres_vistas@6aa35df01b134b+7fd6101bd77b2e+0c6c71222ef914"
+   ],
+   "fuentes": [
+    "6aa35df01b134b",
+    "Fa37b6c"
+   ],
+   "medidas": [
+    "C06>sala_sur.z"
+   ],
    "discordantes": [],
    "deducida_de": [
-    "Sala sur apoya sobre Plaza (podio)"
+    "cota superior = base + alto (Sala sur)",
+    "Sala sur y Sala norte tienen igual cota de la base"
    ],
    "por_relacion_sin_comprobar": true,
    "de_otra_epoca": false
@@ -613,22 +652,22 @@
    "pieza": "sala_sur",
    "variable": "H",
    "eje": "Z",
-   "estado": "acotada",
-   "min": 18.91,
-   "max": 19.34,
+   "estado": "cerrada",
+   "min": 17.69,
+   "max": 19.29,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@Fa37b6c",
-    "objeto@1909899375c199"
+    "tres_vistas@6aa35df01b134b+7fd6101bd77b2e+0c6c71222ef914"
    ],
    "fuentes": [
-    "1909899375c199",
+    "6aa35df01b134b",
     "Fa37b6c"
    ],
    "medidas": [
     "C04-L1>sala_sur.H",
-    "1909899375c199:sala_sur.H:objetos"
+    "tres_vistas:sala_sur.H"
    ],
    "discordantes": [],
    "deducida_de": [],
@@ -640,24 +679,18 @@
    "variable": "zt",
    "eje": "Z",
    "estado": "supuesta",
-   "min": 18.41,
-   "max": 21.84,
+   "min": 18.236,
+   "max": 19.364,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [
-    "evidencia@Fa37b6c",
-    "objeto@1909899375c199"
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>sala_sur.zt"
    ],
-   "fuentes": [
-    "1909899375c199",
-    "Fa37b6c"
-   ],
-   "medidas": [],
    "discordantes": [],
-   "deducida_de": [
-    "cota superior = base + alto (Sala sur)"
-   ],
-   "por_relacion_sin_comprobar": true,
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
    "de_otra_epoca": false
   },
   {
@@ -835,15 +868,24 @@
    "variable": "z",
    "eje": "Z",
    "estado": "supuesta",
-   "min": -0.5,
-   "max": 2.5,
+   "min": -0.098,
+   "max": 1.674,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [],
-   "fuentes": [],
-   "medidas": [],
+   "mecanismos": [
+    "evidencia@Fa37b6c",
+    "tres_vistas@6aa35df01b134b+7fd6101bd77b2e+0c6c71222ef914"
+   ],
+   "fuentes": [
+    "6aa35df01b134b",
+    "Fa37b6c"
+   ],
+   "medidas": [
+    "C06>sala_norte.z"
+   ],
    "discordantes": [],
    "deducida_de": [
+    "cota superior = base + alto (Sala norte)",
     "Sala norte apoya sobre Plaza (podio)"
    ],
    "por_relacion_sin_comprobar": true,
@@ -902,19 +944,21 @@
    "variable": "H",
    "eje": "Z",
    "estado": "acotada",
-   "min": 18.91,
-   "max": 19.34,
+   "min": 17.69,
+   "max": 19.29,
    "al_menos": null,
    "como_mucho": null,
    "mecanismos": [
     "evidencia@Fa37b6c",
-    "objeto@1909899375c199"
+    "tres_vistas@6aa35df01b134b+7fd6101bd77b2e+0c6c71222ef914"
    ],
    "fuentes": [
-    "1909899375c199",
+    "6aa35df01b134b",
     "Fa37b6c"
    ],
-   "medidas": [],
+   "medidas": [
+    "modelo>sala_norte.H"
+   ],
    "discordantes": [],
    "deducida_de": [
     "Sala norte y Sala sur tienen igual alto"
@@ -927,24 +971,18 @@
    "variable": "zt",
    "eje": "Z",
    "estado": "supuesta",
-   "min": 18.41,
-   "max": 21.84,
+   "min": 18.236,
+   "max": 19.364,
    "al_menos": null,
    "como_mucho": null,
-   "mecanismos": [
-    "evidencia@Fa37b6c",
-    "objeto@1909899375c199"
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>sala_norte.zt"
    ],
-   "fuentes": [
-    "1909899375c199",
-    "Fa37b6c"
-   ],
-   "medidas": [],
    "discordantes": [],
-   "deducida_de": [
-    "cota superior = base + alto (Sala norte)"
-   ],
-   "por_relacion_sin_comprobar": true,
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
    "de_otra_epoca": false
   },
   {
@@ -1259,39 +1297,22 @@
  "epoca_del_proyecto": null,
  "cambios_entre_epocas": [],
  "lecturas_discordantes": [],
- "supuestos_descartados": [
+ "supuestos_descartados": [],
+ "cascada": [
   {
    "pieza": "plaza",
-   "variable": "zt",
-   "texto": "Plaza (podio), cota superior: el supuesto de -0.50–2.50 m no cuadra con las medidas y se descarta"
-  },
-  {
-   "pieza": "sala_norte",
    "variable": "H",
-   "texto": "Sala norte, alto: el supuesto de 17.27–18.33 m no cuadra con las medidas y se descarta"
+   "regla": "cota superior = base + alto (Plaza (podio))",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -1.0,
+    3.0
+   ],
+   "texto": "Plaza (podio), alto: sale -1.00–3.00 m por «cota superior = base + alto (Plaza (podio))»"
   },
-  {
-   "pieza": "sala_norte",
-   "variable": "z",
-   "texto": "Sala norte, cota de la base: el supuesto de -0.50–2.50 m no cuadra con las medidas y se descarta"
-  },
-  {
-   "pieza": "sala_norte",
-   "variable": "zt",
-   "texto": "Sala norte, cota superior: el supuesto de 18.24–19.36 m no cuadra con las medidas y se descarta"
-  },
-  {
-   "pieza": "sala_sur",
-   "variable": "z",
-   "texto": "Sala sur, cota de la base: el supuesto de -0.50–2.50 m no cuadra con las medidas y se descarta"
-  },
-  {
-   "pieza": "sala_sur",
-   "variable": "zt",
-   "texto": "Sala sur, cota superior: el supuesto de 18.24–19.36 m no cuadra con las medidas y se descarta"
-  }
- ],
- "cascada": [
   {
    "pieza": "plaza",
    "variable": "x",
@@ -1420,6 +1441,20 @@
   },
   {
    "pieza": "sala_sur",
+   "variable": "z",
+   "regla": "cota superior = base + alto (Sala sur)",
+   "antes": [
+    -0.5,
+    2.5
+   ],
+   "despues": [
+    -0.5,
+    1.6739999999999995
+   ],
+   "texto": "Sala sur, cota de la base: se estrecha a -0.50–1.67 m por «cota superior = base + alto (Sala sur)»"
+  },
+  {
+   "pieza": "sala_sur",
    "variable": "W",
    "regla": "ancho = 2 × mitad del ancho (Sala sur)",
    "antes": [
@@ -1445,6 +1480,20 @@
     22.22
    ],
    "texto": "Sala sur, fondo: sale 20.22–22.22 m por «fondo = 1 × largo (Sala sur)»"
+  },
+  {
+   "pieza": "sala_norte",
+   "variable": "z",
+   "regla": "cota superior = base + alto (Sala norte)",
+   "antes": [
+    -0.5,
+    2.5
+   ],
+   "despues": [
+    -0.09799999999999898,
+    2.097999999999999
+   ],
+   "texto": "Sala norte, cota de la base: se estrecha a -0.10–2.10 m por «cota superior = base + alto (Sala norte)»"
   },
   {
    "pieza": "sala_norte",
@@ -1589,44 +1638,86 @@
   {
    "pieza": "plaza",
    "variable": "zt",
-   "regla": "Plataforma de las salas apoya sobre Plaza (podio)",
-   "antes": [
-    -Infinity,
-    Infinity
-   ],
-   "despues": [
-    -0.5,
-    2.5
-   ],
-   "texto": "Plaza (podio), cota superior: sale -0.50–2.50 m por «Plataforma de las salas apoya sobre Plaza (podio)»"
-  },
-  {
-   "pieza": "sala_sur",
-   "variable": "z",
    "regla": "Sala sur apoya sobre Plaza (podio)",
    "antes": [
-    -Infinity,
-    Infinity
-   ],
-   "despues": [
     -0.5,
     2.5
    ],
-   "texto": "Sala sur, cota de la base: sale -0.50–2.50 m por «Sala sur apoya sobre Plaza (podio)»"
+   "despues": [
+    -0.5,
+    1.6739999999999995
+   ],
+   "texto": "Plaza (podio), cota superior: se estrecha a -0.50–1.67 m por «Sala sur apoya sobre Plaza (podio)»"
   },
   {
    "pieza": "sala_norte",
    "variable": "z",
    "regla": "Sala norte apoya sobre Plaza (podio)",
    "antes": [
-    -Infinity,
-    Infinity
+    -0.09799999999999898,
+    2.097999999999999
    ],
    "despues": [
+    -0.09799999999999898,
+    1.6739999999999995
+   ],
+   "texto": "Sala norte, cota de la base: se estrecha a -0.10–1.67 m por «Sala norte apoya sobre Plaza (podio)»"
+  },
+  {
+   "pieza": "plaza",
+   "variable": "zt",
+   "regla": "Sala norte apoya sobre Plaza (podio)",
+   "antes": [
+    -0.5,
+    1.6739999999999995
+   ],
+   "despues": [
+    -0.09799999999999898,
+    1.6739999999999995
+   ],
+   "texto": "Plaza (podio), cota superior: se estrecha a -0.10–1.67 m por «Sala norte apoya sobre Plaza (podio)»"
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "z",
+   "regla": "Plataforma de las salas y Sala sur tienen igual cota de la base",
+   "antes": [
     -0.5,
     2.5
    ],
-   "texto": "Sala norte, cota de la base: sale -0.50–2.50 m por «Sala norte apoya sobre Plaza (podio)»"
+   "despues": [
+    -0.5,
+    1.6739999999999995
+   ],
+   "texto": "Plataforma de las salas, cota de la base: se estrecha a -0.50–1.67 m por «Plataforma de las salas y Sala sur tienen igual cota de la base»"
+  },
+  {
+   "pieza": "plataforma",
+   "variable": "z",
+   "regla": "Plataforma de las salas y Sala norte tienen igual cota de la base",
+   "antes": [
+    -0.5,
+    1.6739999999999995
+   ],
+   "despues": [
+    -0.09799999999999898,
+    1.6739999999999995
+   ],
+   "texto": "Plataforma de las salas, cota de la base: se estrecha a -0.10–1.67 m por «Plataforma de las salas y Sala norte tienen igual cota de la base»"
+  },
+  {
+   "pieza": "sala_sur",
+   "variable": "z",
+   "regla": "Sala sur y Sala norte tienen igual cota de la base",
+   "antes": [
+    -0.5,
+    1.6739999999999995
+   ],
+   "despues": [
+    -0.09799999999999898,
+    1.6739999999999995
+   ],
+   "texto": "Sala sur, cota de la base: se estrecha a -0.10–1.67 m por «Sala sur y Sala norte tienen igual cota de la base»"
   },
   {
    "pieza": "sala_norte",
@@ -1661,14 +1752,14 @@
    "variable": "H",
    "regla": "Sala norte y Sala sur tienen igual alto",
    "antes": [
-    -Infinity,
-    Infinity
+    17.266000000000002,
+    18.334
    ],
    "despues": [
-    18.91,
-    19.34
+    17.69,
+    19.29
    ],
-   "texto": "Sala norte, alto: sale 18.91–19.34 m por «Sala norte y Sala sur tienen igual alto»"
+   "texto": "Sala norte, alto: 17.69–19.29 m por «Sala norte y Sala sur tienen igual alto», en lugar del supuesto de 17.27–18.33 m"
   },
   {
    "pieza": "sala_norte",
@@ -1703,42 +1794,28 @@
    "variable": "H",
    "regla": "cota superior = base + alto (Plaza (podio))",
    "antes": [
-    -Infinity,
-    Infinity
-   ],
-   "despues": [
     -1.0,
     3.0
    ],
-   "texto": "Plaza (podio), alto: sale -1.00–3.00 m por «cota superior = base + alto (Plaza (podio))»"
+   "despues": [
+    -0.597999999999999,
+    2.1739999999999995
+   ],
+   "texto": "Plaza (podio), alto: se estrecha a -0.60–2.17 m por «cota superior = base + alto (Plaza (podio))»"
   },
   {
-   "pieza": "sala_sur",
-   "variable": "zt",
-   "regla": "cota superior = base + alto (Sala sur)",
+   "pieza": "plataforma",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Plataforma de las salas)",
    "antes": [
-    -Infinity,
-    Infinity
+    -1.55,
+    2.45
    ],
    "despues": [
-    18.41,
-    21.84
+    -0.7239999999999995,
+    2.047999999999999
    ],
-   "texto": "Sala sur, cota superior: sale 18.41–21.84 m por «cota superior = base + alto (Sala sur)»"
-  },
-  {
-   "pieza": "sala_norte",
-   "variable": "zt",
-   "regla": "cota superior = base + alto (Sala norte)",
-   "antes": [
-    -Infinity,
-    Infinity
-   ],
-   "despues": [
-    18.41,
-    21.84
-   ],
-   "texto": "Sala norte, cota superior: sale 18.41–21.84 m por «cota superior = base + alto (Sala norte)»"
+   "texto": "Plataforma de las salas, alto: se estrecha a -0.72–2.05 m por «cota superior = base + alto (Plataforma de las salas)»"
   },
   {
    "pieza": "sala_norte",
@@ -1918,12 +1995,11 @@
    "pieza": "sala_sur",
    "eje": "Z",
    "variables": [
-    "H",
     "razon_trasera"
    ],
    "nivel": 1,
    "espera_a": null,
-   "texto": "Sala sur: alto y cuánto baja hacia atrás: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+   "texto": "Sala sur: cuánto baja hacia atrás: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
   },
   {
    "prioridad": 3,

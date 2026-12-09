@@ -1,14 +1,25 @@
 # Relevo: cómo seguir este trabajo
 
+> **Desfasado desde el 07/12/2026.** Cómo es el producto hoy está en `docs/ARQUITECTURA.md`, que se carga solo en cada sesión. De este documento solo sigue en pie el apartado 2, las reglas de Pablo. El «diagrama manda» del apartado 0 y los «dos motores» del apartado 4 ya no mandan: el motor de forma está congelado desde el 06/12 y el tablero es legado.
+
 Para quien continúe (otra sesión, otro modelo). Léelo entero antes de tocar nada. Fecha: 05/12/2026.
 
 ## 0. El diagrama manda
 
-El **diagrama de arquitectura** (`docs/MAPA_PRODUCTO_05DIC.html`, imagen en `docs/ARQUITECTURA.png`) es la referencia principal. Antes de
+El **diagrama de arquitectura** (`docs/historico/MAPA_PRODUCTO_05DIC.html`, imagen en `docs/historico/ARQUITECTURA.png`) es la referencia principal. Antes de
 empezar cualquier trabajo, di en qué caja o flecha del diagrama está. Si no está en ninguna, para y pregunta a Pablo. Al acabar cada
 bloque, copia el diagrama con la fecha nueva y actualiza el color de las cajas; nunca dibujes otro distinto. El estado caja por caja y la
-auditoría de cuánto nos desviamos están en `docs/ESTADO_Y_ROADMAP.md`, sección 2c. **Salirse del diagrama es como se pierde el rumbo:**
+auditoría de cuánto nos desviamos están en `docs/historico/ESTADO_Y_ROADMAP.md`, sección 2c. **Salirse del diagrama es como se pierde el rumbo:**
 ya pasó (lectores de más, un motor de forma construido sin unir a nada, la pantalla y el buscador parados).
+
+## 0a. Antes de enseñar nada: la puerta (desde el 07/12)
+
+Pablo no es el control de calidad (CLAUDE.md en la raíz). Antes de enseñarle un volumen, una lámina o una comparación:
+`python -m proceso.puerta` (desde producto/). Pasa el EXAMEN de cada edificio con respuesta conocida (proceso/examen.py: el Salut contra
+la maqueta hecha a mano; el número es el solape, y aprueba con 85 %, distancia media ≤ 0,5 m y alto a ±2 %) y las COMPROBACIONES de
+todos (proceso/comprobaciones.py: el volumen devuelve sus alzados, no se inventa superficie entre vistas, formas inventadas, bordes de
+las fotos, escala de Google y no de personas). Lo que no pase se dice con el número y el sitio. Cada error que señale Pablo se convierte
+en una comprobación más (proceso/correcciones.json dice de dónde sale cada una). Si en tres intentos el examen no mejora, se para.
 
 ## 0b. Descubrir un poco, comprobar, y otra vez
 
@@ -38,23 +49,41 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 - Rama `ccr-3578fcb9-cjje54`; otra sesión también sube a ella: `git pull --rebase` antes de subir. Un commit por punto, con las pruebas pasando.
 - `maqueta_salut/` es de solo lectura.
 
+## 2b. La visión de conjunto (auditoría del 06/12)
+
+**Aprobado por Pablo (06/12):** retirar y congelar lo que propone la auditoría (punto 7) y cambiar el código para mejorar el producto. Encargo completo: `docs/historico/PROMPT_REVISION_COMPLETA.md`.
+
+**Regla de Pablo (06/12): donde hay metros de Google Earth, la escala sale de ahí.** Personas, coches y furgonetas solo se usan cuando no hay ninguna medida en metros; no se usan para «comprobar» lo que ya tiene cota.
+
+`docs/historico/AUDITORIA_5_2026-12-06.md`. Lo esencial: **el producto son dibujos de arquitecto (planta de cubiertas, alzado frontal, alzado
+lateral) y el volumen que sale de ellos**; el tablero es la contabilidad que va debajo. El método de Pablo: «con un alzado lateral, un
+alzado frontal y una planta de cubiertas, yo no necesito más como arquitecto para sacar un volumen», por piezas y de lo grande a lo
+pequeño; el abatimiento convierte una perspectiva en alzado; el buscaminas coloca después los detalles. Se trabaja como él pide: «darte
+una foto, pedirte un alzado… y pedirte un volumen».
+
+**Regla:** antes de hacer algo nuevo, mirar si ya existe en `maqueta_salut/` (130 programas: alzados desde foto, fotos superpuestas al
+modelo, normas de representación) o en la galería de artefactos de Pablo. El visor ya existía y se rehízo peor.
+
 ## 3. Dónde está cada cosa
 
 | Qué | Dónde |
 |---|---|
-| **Diagrama de arquitectura: la referencia principal** | `docs/MAPA_PRODUCTO_06DIC.html` (imagen en `docs/ARQUITECTURA.png`). Se actualiza copiando el anterior; nunca se dibuja otro |
-| **Estado caja por caja y lo siguiente (la única lista de «lo siguiente»)** | `docs/ESTADO_Y_ROADMAP.md`, sección 2c |
+| **Diagrama de arquitectura: la referencia principal** | `docs/historico/MAPA_PRODUCTO_06DIC.html` (imagen en `docs/historico/ARQUITECTURA.png`). Se actualiza copiando el anterior; nunca se dibuja otro |
+| **Estado caja por caja y lo siguiente (la única lista de «lo siguiente»)** | `docs/historico/ESTADO_Y_ROADMAP.md`, sección 2c |
 | Referencia del producto (larga; fíate antes del código) | `docs/DOCUMENTACION_PRODUCTO.md` |
-| Diario de todo lo hecho, punto a punto, con lo que falló | `docs/COLA_DE_TRABAJO.md` |
-| Auditorías: tablero (1.ª), motor de forma por dentro (2.ª), encaje con la arquitectura y código (3.ª), buscaminas sin vídeo y abatimientos (4.ª), con el estado de cada hallazgo | `docs/AUDITORIA_2026-12-05.md`, `docs/AUDITORIA_2_2026-12-05.md`, `docs/AUDITORIA_3_2026-12-05.md`, `docs/AUDITORIA_4_2026-12-05.md` |
-| **El cerebro del buscaminas** (qué toca para cada dato; de ahí salen la pasada, las peticiones y los encargos) | `proceso/buscaminas.py` |
+| Diario de todo lo hecho, punto a punto, con lo que falló | `docs/historico/COLA_DE_TRABAJO.md` |
+| Auditorías: tablero (1.ª), motor de forma por dentro (2.ª), encaje con la arquitectura y código (3.ª), buscaminas sin vídeo y abatimientos (4.ª), con el estado de cada hallazgo | `docs/historico/AUDITORIA_2026-12-05.md`, `docs/historico/AUDITORIA_2_2026-12-05.md`, `docs/historico/AUDITORIA_3_2026-12-05.md`, `docs/historico/AUDITORIA_4_2026-12-05.md` |
+| **El cerebro del buscaminas** (qué toca para cada dato; de ahí salen la pasada, las peticiones y los encargos) | `legado/proceso_antiguo/buscaminas.py` |
 | Un comando por proyecto | `python -m proceso.proyecto casos/<x> [imágenes] [salida] [--forma <carpeta de trabajo>] [--video <archivos>]`; `--que-toca`; `--comprobar`; `--si-hay-cambios` (lanza la vuelta solo si ha llegado algo); `--vigilar [segundos]` (se queda mirando y la lanza cada vez que llega algo) |
-| **Leer una foto como un alzado** (el método de Pablo: planta + alzado frontal + alzado lateral, que comparten medidas) | `proceso/alzado.py`; encargo «leer_alzado», respuesta en `alzados.json`. El buscaminas lo propone solo cuando hay una foto de frente o de lado y la planta da la medida que hace de escala |
+| **El suelo por sus circunferencias** (dos circunferencias concéntricas del suelo de radio conocido, vistas como elipses en una foto o un fotograma, dan los metros sobre el suelo sin saber nada de la cámara) | `proceso/abatir.py: plano_por_circulos`; en tres vistas, una vista con `"suelo": {"circulos": [...]}`. En el Crematorio, la plataforma: 23,46 m el borde de fuera y 21,0 m el de dentro de la banda clara (medidos en la captura de Google) |
+| **La cadena de mando** (qué fuente y qué método para cada vista de cada pieza, el modo de volumen, de lo grande a lo pequeño, y la comprobación con el tablero; se lanza en cada vuelta del proyecto) | `proceso/cadena.py` → `casos/<edificio>/cadena.json`; `python -m proceso.cadena casos/<edificio>` la cuenta en palabras |
+| **Tres vistas → volumen** (la operación principal; órdenes `volumen`, `vista`, `extruir`, `contorno`; abatimiento, huecos, piezas situadas, copias, sección. Casos: `casos/crematorio/` y `casos/instituto/`, cada uno con su `trazar_tres_vistas.py`; planta de cubiertas + alzado frontal + alzado lateral, por piezas) | `proceso/tres_vistas.py`; los trazos de cada edificio en `casos/<edificio>/tres_vistas.json`. Saca la lámina acotada, un STL por pieza, las comprobaciones con otras fuentes y, con `--fotos`, el volumen dibujado sobre cada foto. Lo que mide entra en el tablero por `tres_vistas_lecturas.json`. Al visor: `python -m pantalla.empaquetar_stl SALIDA --tres-vistas casos/<edificio>` |
+| **Leer una foto como un alzado** (el método de Pablo: planta + alzado frontal + alzado lateral, que comparten medidas) | `legado/proceso_antiguo/alzado.py`; encargo «leer_alzado», respuesta en `alzados.json`. El buscaminas lo propone solo cuando hay una foto de frente o de lado y la planta da la medida que hace de escala |
 | **El 3D por piezas, con su estado** (el que enseña el visor; las piezas giradas, giradas) | `python -m proceso.modelo3d casos/<x> [SALIDA.stl]` |
 | **Qué le queda a un edificio** (números y, pieza a pieza, lo siguiente y quién puede conseguirlo) | `python -m proceso.que_le_queda casos/<x>` |
-| **El visor** (pantalla nueva: 3D, planta, alzado y sección con corte, medir, qué le queda, medidas de Google Earth) y **recoger lo escrito en él** | `python -m pantalla.visor SALIDA casos/salut casos/crematorio casos/instituto`; las medidas que escribe Pablo se leen de la base de datos del artefacto y se pasan al proyecto con `python -m pantalla.recoger FILAS.json casos/` |
-| Diseño por decidir: piezas giradas y plantas de polígono | `docs/DISENO_PIEZAS_GIRADAS.md` |
-| Aparcado: la cámara por trozos de arco | `experimentos/arcos/` |
+| **El visor STL** (el del proyecto del Salut, incorporado tal cual; la lista de modelos y la unidad vienen de los datos) | `pantalla/visor_stl.html`; se empaqueta con `python -m pantalla.empaquetar_stl SALIDA --tablero casos/<x> … --stl …`. Publicado (privado): https://claude.ai/artifact/GnGzMGbqNaVDVfRFpCcpDE. **Antes de hacer algo nuevo, mirar si ya existe en `maqueta_salut/`** (el visor estaba ahí y se rehízo peor) |
+| Diseño por decidir: piezas giradas y plantas de polígono | `docs/historico/DISENO_PIEZAS_GIRADAS.md` |
+| Retirado el 06/12 (está en la historia de git): la cámara por círculos del suelo y por trozos de arco, el ciclo antiguo, la comparación de vistas antigua y la planta por hechos. Congelados: el motor de vídeo (`legado/proceso_antiguo/forma.py`, `legado/proceso_antiguo/levantar_forma.py`), la pantalla antigua (`pantalla/empaquetar.py`), situar por una caja (`legado/proceso_antiguo/situar.py`) y las sombras (`legado/proceso_antiguo/sombras.py`) | — |
 | Contestar un encargo | En el archivo que dice el propio encargo (`responde_en`), con la forma de `respuesta`; si ahí no se puede, en `no_se_puede.json` con el motivo. Las imágenes, fuera del repositorio |
 | Pruebas (287; tardan unos 3 min, una de ellas coloca cámaras de verdad) | `python -m pytest -q curador/tests proceso/tests expediente/tests representador/tests pantalla` desde `producto/` |
 
@@ -62,12 +91,12 @@ vídeos y planos. **No se resuelve un edificio: se construye un método que valg
 
 Hay **dos motores**, unidos por una flecha en los dos sentidos, y un reparto de trabajo.
 
-- **El tablero** (`proceso/tablero.py`): guarda lo que se sabe de cada pieza del edificio en cada eje, como rango con su fuente. Cierra un
+- **El tablero** (`legado/proceso_antiguo/tablero.py`): guarda lo que se sabe de cada pieza del edificio en cada eje, como rango con su fuente. Cierra un
   dato con dos fuentes de verdad independientes, marca lo que se contradice, trabaja de lo grande a lo pequeño (volumen → huecos →
   ventanas) y dice qué falta. De él salen planos y un volumen de piezas simples. Da **escala, verdad y planos**.
-- **El motor de forma** (`proceso/fotogrametria.py`: vídeo → tomas → fotos → cámaras; `proceso/forma.py`: superficie, malla, de pie,
+- **El motor de forma** (`legado/proceso_antiguo/fotogrametria.py`: vídeo → tomas → fotos → cámaras; `legado/proceso_antiguo/forma.py`: superficie, malla, de pie,
   medir, crecer por pasos): saca la **superficie real** de un vídeo o de una serie de fotos seguidas. Da la forma, sin escala.
-- **La flecha** (`proceso/levantar_forma.py`): el tablero le da a la forma lo que sabe (alto del conjunto, largo y ancho en planta); la
+- **La flecha** (`legado/proceso_antiguo/levantar_forma.py`): el tablero le da a la forma lo que sabe (alto del conjunto, largo y ancho en planta); la
   forma toma la escala de lo mejor conocido, contrasta lo demás y, si algo corresponde a una variable, entra en el tablero como medida
   con su fuente (el vídeo) y apoyada en la medida que le dio la escala. Si no cuadra, no entra nada y se pide resolver.
 - **Agente y algoritmo**: el algoritmo decide qué hace falta y lo pide como encargo concreto; un modelo que mira la foto (o una persona)
@@ -107,7 +136,7 @@ Aquí, el detalle técnico de los puntos que dependen del vídeo:
 
 1. **De la malla a los planos** (caja PLANOS Y VOLUMEN): `forma.corte` ya corta la malla; falta elegir los cortes (planta a varias
    alturas, secciones por los ejes del edificio), limpiar los trozos sueltos y dibujarlos con el mismo criterio de trazo que
-   `proceso/planos_tablero.py`, en metros con la escala que da `levantar_forma`. Prueba primero con la cúpula inventada de
+   `legado/proceso_antiguo/planos_tablero.py`, en metros con la escala que da `levantar_forma`. Prueba primero con la cúpula inventada de
    `test_levantar_forma.py` (sus cortes se conocen: círculos).
 2. **La pantalla** (caja PANTALLA): enseñar la malla en metros (`levantar_forma.guardar_malla` ya la escribe) junto al volumen del tablero,
    y lo que dice `forma_lecturas.json` (contraste, tomas apartadas). Y la lista de proyectos en su mínimo (etapa P).
@@ -124,6 +153,17 @@ Aquí, el detalle técnico de los puntos que dependen del vídeo:
 - **Preparar mal el material.** Recortar de más, una cámara por fotograma, mezclar planos. El material manda más que el algoritmo.
 - **Dar por cerrado lo que no lo estaba.** La primera auditoría bajó los datos cerrados del primer edificio de 19 a 10.
 - **Las auditorías independientes encuentran lo que el autor no ve.** Las dos lo hicieron. Encargar una tras cada bloque grande.
+- **Mirar dos imágenes una al lado de la otra y decir «se parecen».** No se ve que un borde es recto y el otro curvo. Hay que poner el
+  volumen en la cámara de la foto y leer los bordes uno a uno (proceso/bordes.py, proceso/comparar_foto.py). Una recta en el espacio
+  sale recta en cualquier foto: si en el volumen sale curva, el volumen está mal (AUDITORIA_5 §10).
+- **Inventar una forma y no decirlo en cada vuelta.** Un trazo «construido» no se dibuja sobre su foto y nada lo comprueba; la cadena
+  ahora lo dice pieza a pieza. Un barrido entre dos secciones distintas dobla las rectas: para una concha con un borde recto, `cono`.
+- **Retirar herramientas sin probar si hacían falta.** La cámara por circunferencia y la comparación de tramos con los bordes se
+  retiraron el 06/12 y eran justo lo que faltaba; la cámara está recuperada en proceso/camara.py.
+- **Comprobar con una foto que depende de la primera.** El primer Salut a ciegas (60 %) sacó todas las alturas de una postal. La «otra
+  foto» tomaba la escala de esa postal y estaba hecha desde el mismo sitio, así que nada podía fallar. Además, el volumen se dibujaba
+  sobre la foto pieza a pieza, entero, sin tapar lo que tapan un peto o una visera. Ahora lo dicen `fotos_independientes` y `lo_que_se_ve`
+  (docs/CORRECCIONES_PABLO.md, X1–X4). Un examen que suspende sin que falle ninguna comprobación quiere decir que faltan comprobaciones.
 
 ## 8. Lo que Pablo tiene pendiente de decidir o aportar
 
@@ -132,7 +172,7 @@ Aquí, el detalle técnico de los puntos que dependen del vídeo:
   izquierda); y si el disco apoya sobre el bloque o está encajado 3 m.
 - Si se lanza el buscador con las peticiones del tablero (consume cuota de pago).
 - En el primer edificio: las cuatro relaciones «apoya sobre» de la torre (remate sobre visera, visera sobre banda…) que asignó Claude al
-  leer las fotos, sin medir (`casos/salut/zonas.json`, «juntas»). Si Pablo las da por buenas, entran como relaciones declaradas y tres
+  leer las fotos, sin medir (`examen/salut/zonas.json`, «juntas»). Si Pablo las da por buenas, entran como relaciones declaradas y tres
   supuestos pasan a medidos.
 - Límite honrado ya dicho: de un edificio demolido con solo fotos de archivo sueltas saldrá un volumen acotado con márgenes (tablero),
   no una superficie medida (motor de forma), salvo que aparezca vídeo o una serie de fotos seguidas.

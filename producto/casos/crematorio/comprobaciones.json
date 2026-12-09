@@ -1,0 +1,364 @@
+{
+ "hallazgos": [
+  {
+   "comprobacion": "alzados_devueltos",
+   "correcciones": "C28 C13 C50",
+   "que": "no llega a lo trazado por 2.25 m (en [-10.5, 12.3]); solape 90 %",
+   "gravedad": "falla",
+   "pieza": "cuerpo",
+   "vista": "planta",
+   "numero": 2.25,
+   "trazos": [
+    "planta_cuerpo"
+   ]
+  },
+  {
+   "comprobacion": "alzados_devueltos",
+   "correcciones": "C28 C13 C50",
+   "que": "no llega a lo trazado por 0.58 m (en [18.75, 10.8]); solape 95 %",
+   "gravedad": "falla",
+   "pieza": "vela",
+   "vista": "lateral",
+   "numero": 0.58,
+   "trazos": [
+    "perfil_vela"
+   ]
+  },
+  {
+   "comprobacion": "alzados_devueltos",
+   "correcciones": "C28 C13 C50",
+   "que": "no llega a lo trazado por 0.93 m (en [-12.41, 7.26]); solape 95 %",
+   "gravedad": "falla",
+   "pieza": "vela",
+   "vista": "planta",
+   "numero": 0.93,
+   "trazos": [
+    "planta_vela"
+   ]
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: perfil_cuerpo",
+   "gravedad": "aviso",
+   "pieza": "cuerpo"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: arco_forma, caja_arco, planta_arco",
+   "gravedad": "aviso",
+   "pieza": "arco"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: arco_forma",
+   "gravedad": "aviso",
+   "pieza": "vela"
+  },
+  {
+   "comprobacion": "partes_sin_volumen",
+   "correcciones": "C04",
+   "que": "las fotos enseñan 2 parte(s) que no están en el volumen: centro, plaza",
+   "gravedad": "falla",
+   "numero": 2
+  },
+  {
+   "comprobacion": "escalones_dudosos",
+   "correcciones": "C55",
+   "que": "302 m de bordes con saltos de entre 5 y 16 cm entre superficies que se tocan (alrededor de [13.7, 19.3])",
+   "gravedad": "aviso",
+   "numero": 301.8
+  },
+  {
+   "comprobacion": "angulos_por_defecto",
+   "correcciones": "C26",
+   "que": "2 ángulo(s) exactos (90°, 45° o 60°) en «planta_cuerpo» sin ninguna medida de ángulo que los apoye",
+   "gravedad": "aviso",
+   "vista": "planta",
+   "numero": 2
+  },
+  {
+   "comprobacion": "angulos_por_defecto",
+   "correcciones": "C26",
+   "que": "2 ángulo(s) exactos (90°, 45° o 60°) en «planta_arco» sin ninguna medida de ángulo que los apoye",
+   "gravedad": "aviso",
+   "vista": "planta",
+   "numero": 2
+  },
+  {
+   "comprobacion": "bordes_de_fotos",
+   "correcciones": "C18 C49",
+   "que": "borde «rojo» de dron_v02_1: el volumen solo tiene esa arista en el 53 % del largo del borde de la foto (en el resto, el volumen no llega o va por otro sitio)",
+   "gravedad": "falla",
+   "vista": "dron_v02_1"
+  },
+  {
+   "comprobacion": "bordes_de_fotos",
+   "correcciones": "C18 C49",
+   "que": "borde «azul» de dron_v02_1: el volumen no tiene ninguna arista a menos de 18 px de este borde en buena parte de su largo (10 % cubierto)",
+   "gravedad": "falla",
+   "vista": "dron_v02_1"
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 0 de las 18 fotos que la ven (0 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "plataforma",
+   "numero": 0.0
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 2 de las 30 fotos que la ven (7 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "sala_norte",
+   "numero": 0.07
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 2 de las 30 fotos que la ven (7 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "sala_sur",
+   "numero": 0.07
+  },
+  {
+   "comprobacion": "piezas_que_se_cruzan",
+   "correcciones": "C09",
+   "que": "«arco» y «vela» se meten una en otra 309 m³ (93 % de la menor): su línea de encuentro tiene que salir de una foto",
+   "gravedad": "aviso",
+   "pieza": "arco+vela",
+   "numero": 0.93
+  },
+  {
+   "comprobacion": "piezas_que_se_cruzan",
+   "correcciones": "C09",
+   "que": "«arco_n» y «vela_n» se meten una en otra 312 m³ (93 % de la menor): su línea de encuentro tiene que salir de una foto",
+   "gravedad": "aviso",
+   "pieza": "arco_n+vela_n",
+   "numero": 0.93
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "no ha mirado nada: hay 1 foto(s) con cámara (frontal) y ningún trazo marcado en ellas que comparar con el volumen",
+   "gravedad": "falla"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: 1 foto(s) con cámara la ven (frontal) y en ninguna hay un borde suyo medido",
+   "gravedad": "falla",
+   "pieza": "cuerpo",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: 1 foto(s) con cámara la ven (frontal) y en ninguna hay un borde suyo medido",
+   "gravedad": "falla",
+   "pieza": "arco",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: 1 foto(s) con cámara la ven (frontal) y en ninguna hay un borde suyo medido",
+   "gravedad": "falla",
+   "pieza": "vela",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: 1 foto(s) con cámara la ven (frontal) y en ninguna hay un borde suyo medido",
+   "gravedad": "falla",
+   "pieza": "plataforma",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "supuestos_que_pesan",
+   "correcciones": "C02 C62 X4",
+   "que": "el supuesto «contrahuella» (0.16, entre 0.15 y 0.19: el alto de cada escalón de la grada: ninguna foto lo mide todavía; el rango es el de una contrahuella bien hecha (Pablo, C44: entre 0,15 y 0,19 m)) mueve el volumen de 9659 a 9737 m³: un 1 % del total (9718 m³)",
+   "gravedad": "aviso",
+   "numero": 0.008
+  },
+  {
+   "comprobacion": "comprobaciones_del_documento",
+   "correcciones": "C54 X2",
+   "que": "«Del frente a la punta de atrás» se sale del margen: aquí 20.18 m y Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente) dice 21.22 m (-1.04 m; se admiten 0.42)",
+   "gravedad": "falla",
+   "numero": 1.04
+  },
+  {
+   "comprobacion": "misma_profundidad",
+   "correcciones": "C13 C28 X5",
+   "que": "la foto «lateral» se usa como alzado sin decir desde dónde está hecha y construye piezas cuyo frente difiere 1.0 m: necesita cámara («distancia» y «ojo»), porque lo que está más cerca sale más grande",
+   "gravedad": "falla",
+   "vista": "lateral"
+  },
+  {
+   "comprobacion": "alturas_libres",
+   "correcciones": "C10",
+   "que": "40 m² bajo una cara a 0.50 m con solo 0.50 a 0.50 m libres hasta lo de debajo (alrededor de [7.2, 8.7]): ni macizo ni se puede pasar",
+   "gravedad": "aviso",
+   "numero": 0.5
+  },
+  {
+   "comprobacion": "fotos_independientes",
+   "correcciones": "C54 X2",
+   "que": "«lateral» no comprueba a «frontal»: toma el cero de 6aa35df01b134b",
+   "gravedad": "aviso",
+   "vista": "lateral"
+  },
+  {
+   "comprobacion": "fotos_independientes",
+   "correcciones": "C54 X2",
+   "que": "las medidas de «frontal» (6aa35df01b134b) salen de una sola foto: ninguna otra foto, hecha desde otro sitio y con su propia escala, las comprueba («lateral» no vale: toma el cero de 6aa35df01b134b)",
+   "gravedad": "falla",
+   "vista": "frontal"
+  }
+ ],
+ "alzados": [
+  {
+   "pieza": "cuerpo",
+   "vista": "lateral",
+   "trazos": [
+    "corte_cuerpo"
+   ],
+   "solape": 0.996,
+   "se_sale_m": 0.05,
+   "no_llega_m": 0.05
+  },
+  {
+   "pieza": "cuerpo",
+   "vista": "planta",
+   "trazos": [
+    "planta_cuerpo"
+   ],
+   "solape": 0.899,
+   "se_sale_m": 0.05,
+   "no_llega_m": 2.25
+  },
+  {
+   "pieza": "arco",
+   "vista": "lateral",
+   "trazos": [
+    "banda_arco"
+   ],
+   "solape": 0.967,
+   "se_sale_m": 0.05,
+   "no_llega_m": 0.05
+  },
+  {
+   "pieza": "vela",
+   "vista": "lateral",
+   "trazos": [
+    "perfil_vela"
+   ],
+   "solape": 0.948,
+   "se_sale_m": 0.05,
+   "no_llega_m": 0.58
+  },
+  {
+   "pieza": "vela",
+   "vista": "planta",
+   "trazos": [
+    "planta_vela"
+   ],
+   "solape": 0.948,
+   "se_sale_m": 0.14,
+   "no_llega_m": 0.93
+  },
+  {
+   "pieza": "plataforma",
+   "vista": "planta",
+   "trazos": [
+    "plataforma"
+   ],
+   "solape": 1.0,
+   "se_sale_m": 0.05,
+   "no_llega_m": 0.0
+  }
+ ],
+ "examinados": {
+  "alzados_devueltos": 6,
+  "apoyo": 11,
+  "cuerpos_sueltos": 11,
+  "escalones_dudosos": 11,
+  "vistas_sin_escala": 6,
+  "cobertura_de_fotos": 3,
+  "piezas_que_se_cruzan": 11,
+  "lo_que_se_ve": 0,
+  "piezas_comparadas_con_fotos": 4,
+  "comprobaciones_del_documento": 2,
+  "misma_profundidad": 10,
+  "foto_deformada": 6,
+  "trazos_en_el_borde": 33,
+  "supuestos_sin_declarar": 15,
+  "esquema": 1
+ },
+ "informe_del_proceso": [
+  {
+   "comprobacion": "bordes_a_ojo",
+   "correcciones": "C19",
+   "que": "la comparación con esta foto se hace con una cámara puesta a ojo, sin situar: vale para recto contra curvo, no para medir",
+   "gravedad": "aviso",
+   "vista": "dron_v02_1"
+  },
+  {
+   "comprobacion": "valores_sin_fuente",
+   "correcciones": "C62",
+   "que": "4 número(s) sin fuente ni método: xc, yc, z, zt",
+   "gravedad": "falla",
+   "pieza": "plataforma",
+   "numero": 4
+  },
+  {
+   "comprobacion": "valores_sin_fuente",
+   "correcciones": "C62",
+   "que": "2 número(s) sin fuente ni método: z, zt",
+   "gravedad": "falla",
+   "pieza": "plaza",
+   "numero": 2
+  },
+  {
+   "comprobacion": "valores_sin_fuente",
+   "correcciones": "C62",
+   "que": "7 número(s) sin fuente ni método: H, largo, semiancho, xc, yc, z, zt",
+   "gravedad": "falla",
+   "pieza": "sala_norte",
+   "numero": 7
+  },
+  {
+   "comprobacion": "valores_sin_fuente",
+   "correcciones": "C62",
+   "que": "5 número(s) sin fuente ni método: largo, xc, yc, z, zt",
+   "gravedad": "falla",
+   "pieza": "sala_sur",
+   "numero": 5
+  },
+  {
+   "comprobacion": "cerradas",
+   "correcciones": "C54",
+   "que": "solo 7 de 44 variables (16 %) están cerradas con dos fuentes independientes",
+   "gravedad": "aviso",
+   "numero": 0.16
+  },
+  {
+   "comprobacion": "fuente_elegida",
+   "correcciones": "C39",
+   "que": "la vista lateral se trazó con «7fd6101bd77b2e» y la mejor fuente según la cadena es «fe89db13e8f15e» (alzado casi de frente)",
+   "gravedad": "aviso",
+   "pieza": "sala_sur",
+   "vista": "lateral"
+  }
+ ],
+ "resumen": {
+  "fallan": 17,
+  "avisos": 11
+ }
+}

@@ -1,0 +1,450 @@
+{
+ "formato": 1,
+ "lugar": {
+  "fuente": "google_earth",
+  "metodo": "captura de Google Earth con medidas",
+  "porque": "3 medidas de Google Earth hechas sobre la vista desde arriba: dan la escala"
+ },
+ "piezas": [
+  {
+   "id": "plataforma",
+   "nivel_de_detalle": 3,
+   "nivel_dicho": "huecos y salientes",
+   "siguiente_nivel": "ventanas y puertas",
+   "forma": "cilindro",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "google_earth",
+      "metodo": "captura de Google Earth con medidas",
+      "porque": "3 medidas de Google Earth hechas sobre la vista desde arriba: dan la escala"
+     },
+     "otras": [
+      "ortofoto_bing"
+     ],
+     "para_comprobar": "ortofoto"
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "c1ad498b9c667f",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «c1ad498b9c667f»: está hecha desde delante: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "33f8f281859b4e",
+      "baa2d4c03a060c",
+      "f8291ed7eff833"
+     ],
+     "para_comprobar": "33f8f281859b4e"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "0693284ef5d34c",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «0693284ef5d34c»: está hecha desde el costado: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "a37b6c82662557",
+      "15ddceeb9607b6",
+      "1909899375c199"
+     ],
+     "para_comprobar": "a37b6c82662557"
+    }
+   },
+   "modo": "barrido por la altura",
+   "porque_modo": "es redonda: la planta da la forma (un círculo) y el alzado, cuánto mide a cada altura",
+   "estado": "trazada",
+   "trazada": {
+    "piezas": [
+     "Plataforma"
+    ],
+    "vistas": {
+     "planta": "captura de Google Earth hecha por Pablo, con su medida de 27,55 m (imagen del 28/9/2023)"
+    }
+   },
+   "comprobaciones": [
+    {
+     "que": "ancho",
+     "tres_vistas": 46.9,
+     "tablero": [
+      45.3,
+      46.45
+     ],
+     "cuadra": true
+    },
+    {
+     "que": "fondo",
+     "tres_vistas": 46.9,
+     "tablero": [
+      45.3,
+      46.45
+     ],
+     "cuadra": true
+    }
+   ],
+   "falta": [],
+   "siguiente": "Plataforma de las salas: medir alto leyendo la foto «baa2d4c03a060c» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto)."
+  },
+  {
+   "id": "plaza",
+   "nivel_de_detalle": 0,
+   "nivel_dicho": "sin volumen",
+   "siguiente_nivel": "volumen fundamental",
+   "forma": "cilindro",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "google_earth",
+      "metodo": "captura de Google Earth con medidas",
+      "porque": "3 medidas de Google Earth hechas sobre la vista desde arriba: dan la escala"
+     },
+     "otras": [
+      "ortofoto_bing"
+     ],
+     "para_comprobar": "ortofoto"
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "a37b6c82662557",
+      "metodo": "abatimiento",
+      "finura_m": 1.67,
+      "de_la_epoca": false,
+      "porque": "vista aérea en escorzo «a37b6c82662557»: ve la fachada en escorzo: se abate un rectángulo de ella con su ancho de la planta, y su alto sale de la perspectiva"
+     },
+     "otras": [
+      "15ddceeb9607b6",
+      "1909899375c199"
+     ],
+     "para_comprobar": "15ddceeb9607b6"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "a37b6c82662557",
+      "metodo": "abatimiento",
+      "finura_m": 1.67,
+      "de_la_epoca": false,
+      "porque": "vista aérea en escorzo «a37b6c82662557»: ve la fachada en escorzo: se abate un rectángulo de ella con su ancho de la planta, y su alto sale de la perspectiva"
+     },
+     "otras": [
+      "15ddceeb9607b6",
+      "1909899375c199"
+     ],
+     "para_comprobar": "15ddceeb9607b6"
+    }
+   },
+   "modo": "barrido por la altura",
+   "porque_modo": "es redonda: la planta da la forma (un círculo) y el alzado, cuánto mide a cada altura",
+   "estado": "por trazar",
+   "trazada": null,
+   "comprobaciones": [],
+   "falta": [],
+   "siguiente": "Plaza (podio): falta cota de la base y alto. La mejor fuente es «sm_mpk1», pero no hay herramienta para medirlo ahí: ya se intentó en esa foto: no se puede según quien la miró, es la maqueta del parque entero: las salas y la plaza salen diminutas (unas decenas de píxeles) y sus bordes no se distinguen con la precisión que hace falta para medir por el contorno. Se puede pasar a otra foto (con una persona o un coche a su lado) o medirlo en Google Earth."
+  },
+  {
+   "id": "sala_norte",
+   "nivel_de_detalle": 3,
+   "nivel_dicho": "huecos y salientes",
+   "siguiente_nivel": "ventanas y puertas",
+   "forma": "tronco_arcos",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "google_earth",
+      "metodo": "captura de Google Earth con medidas",
+      "porque": "3 medidas de Google Earth hechas sobre la vista desde arriba: dan la escala"
+     },
+     "otras": [
+      "ortofoto_bing"
+     ],
+     "para_comprobar": "ortofoto"
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "6aa35df01b134b",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «6aa35df01b134b»: está hecha desde delante: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "c1ad498b9c667f",
+      "7fa4b936572a2a",
+      "9a2d77b7447d29"
+     ],
+     "para_comprobar": "c1ad498b9c667f"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "fe89db13e8f15e",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «fe89db13e8f15e»: está hecha desde el costado: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "0693284ef5d34c",
+      "4ee596c1b5ba97",
+      "8a52a1753297a6"
+     ],
+     "para_comprobar": "0693284ef5d34c"
+    }
+   },
+   "modo": "barrido a lo largo del fondo",
+   "porque_modo": "su sección cambia de delante a atrás: el frontal da la forma, la planta el ancho y el lateral la altura en cada sitio",
+   "estado": "trazada",
+   "trazada": {
+    "piezas": [
+     "Otra sala: cuerpo delantero",
+     "Otra sala: arco inclinado",
+     "Otra sala: vela de atrás"
+    ],
+    "vistas": {}
+   },
+   "comprobaciones": [
+    {
+     "que": "ancho",
+     "tres_vistas": 23.0,
+     "tablero": [
+      20.75,
+      22.1
+     ],
+     "cuadra": true
+    },
+    {
+     "que": "fondo",
+     "tres_vistas": 20.2,
+     "tablero": [
+      20.22,
+      22.22
+     ],
+     "cuadra": true
+    },
+    {
+     "que": "alto",
+     "tres_vistas": 18.5,
+     "tablero": [
+      17.69,
+      19.29
+     ],
+     "cuadra": true
+    }
+   ],
+   "falta": [],
+   "siguiente": "Sala norte: medir alto y cuánto baja hacia atrás leyendo la foto «baa2d4c03a060c» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto). Es la segunda fuente, independiente, que hace falta para cerrarlo."
+  },
+  {
+   "id": "sala_sur",
+   "nivel_de_detalle": 3,
+   "nivel_dicho": "huecos y salientes",
+   "siguiente_nivel": "ventanas y puertas",
+   "forma": "tronco_arcos",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "google_earth",
+      "metodo": "captura de Google Earth con medidas",
+      "porque": "3 medidas de Google Earth hechas sobre la vista desde arriba: dan la escala"
+     },
+     "otras": [
+      "ortofoto_bing"
+     ],
+     "para_comprobar": "ortofoto"
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "6aa35df01b134b",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «6aa35df01b134b»: está hecha desde delante: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "c1ad498b9c667f",
+      "7fa4b936572a2a",
+      "9a2d77b7447d29"
+     ],
+     "para_comprobar": "c1ad498b9c667f"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "fe89db13e8f15e",
+      "metodo": "alzado casi de frente",
+      "finura_m": 1.0,
+      "de_la_epoca": false,
+      "porque": "foto desde el suelo «fe89db13e8f15e»: está hecha desde el costado: se lee como alzado, con la escala de la planta"
+     },
+     "otras": [
+      "0693284ef5d34c",
+      "4ee596c1b5ba97",
+      "8a52a1753297a6"
+     ],
+     "para_comprobar": "0693284ef5d34c"
+    }
+   },
+   "modo": "barrido a lo largo del fondo",
+   "porque_modo": "su sección cambia de delante a atrás: el frontal da la forma, la planta el ancho y el lateral la altura en cada sitio",
+   "estado": "trazada",
+   "trazada": {
+    "piezas": [
+     "Cuerpo delantero",
+     "Arco inclinado",
+     "Vela de atrás"
+    ],
+    "vistas": {
+     "planta": "captura de Google Earth hecha por Pablo, con su medida de 27,55 m (imagen del 28/9/2023)",
+     "lateral": "7fd6101bd77b2e",
+     "frontal": "6aa35df01b134b"
+    }
+   },
+   "comprobaciones": [
+    {
+     "que": "ancho",
+     "tres_vistas": 22.99,
+     "tablero": [
+      20.75,
+      22.1
+     ],
+     "cuadra": true
+    },
+    {
+     "que": "fondo",
+     "tres_vistas": 20.2,
+     "tablero": [
+      20.22,
+      22.22
+     ],
+     "cuadra": true
+    },
+    {
+     "que": "alto",
+     "tres_vistas": 18.5,
+     "tablero": [
+      17.69,
+      19.29
+     ],
+     "cuadra": true
+    }
+   ],
+   "falta": [],
+   "siguiente": "Sala sur: medir cuánto baja hacia atrás leyendo la foto «baa2d4c03a060c» como un alzado (sus dos pies, que la planta ya mide, dan la escala; hay que señalarlos y lo más alto). Es la segunda fuente, independiente, que hace falta para cerrarlo."
+  }
+ ],
+ "sin_tablero": [],
+ "aviso": null,
+ "formas_inventadas": [
+  {
+   "pieza": "cuerpo",
+   "trazos": [
+    "perfil_cuerpo"
+   ],
+   "notas": {
+    "perfil_cuerpo": "el cuerpo delantero de lado: borde de la boca y línea de arriba, vistos; el fondo y el suelo, CONSTRUIDOS (el suelo no se ve en el plano del eje: sale de la altura de la boca)"
+   },
+   "que_hacer": "leer ese borde de una foto que lo vea de frente o de perfil, o situar la cámara de una foto que lo vea y abatirlo sobre su plano"
+  },
+  {
+   "pieza": "arco",
+   "trazos": [
+    "arco_forma",
+    "caja_arco",
+    "planta_arco"
+   ],
+   "notas": {
+    "arco_forma": "CONSTRUIDO: media elipse con el ancho que da la planta y el alto que da el lateral. En la foto de frente el arco inclinado queda tapado por arriba; su forma sale de la U que dibuja en la planta",
+    "caja_arco": "CONSTRUIDO: la caja en la que se mueve el arco",
+    "planta_arco": "CONSTRUIDO: la franja de planta que ocupa el arco inclinado, con el ancho de la banda blanca"
+   },
+   "que_hacer": "leer ese borde de una foto que lo vea de frente o de perfil, o situar la cámara de una foto que lo vea y abatirlo sobre su plano"
+  },
+  {
+   "pieza": "vela",
+   "trazos": [
+    "arco_forma"
+   ],
+   "notas": {
+    "arco_forma": "CONSTRUIDO: media elipse con el ancho que da la planta y el alto que da el lateral. En la foto de frente el arco inclinado queda tapado por arriba; su forma sale de la U que dibuja en la planta"
+   },
+   "que_hacer": "leer ese borde de una foto que lo vea de frente o de perfil, o situar la cámara de una foto que lo vea y abatirlo sobre su plano"
+  }
+ ],
+ "bordes": [
+  {
+   "foto": "dron_v02_1",
+   "borde": "rojo",
+   "de": "Pablo, 06/12",
+   "camara": "cámara A OJO (la de la comparación que marcó Pablo): las circunferencias de este fotograma solo se ven por un lado y no fijan la focal; las rectas sí se pueden comparar (una recta sale recta en cualquier cámara)",
+   "foto_dice": "recta de 168 px",
+   "volumen_dice": "curva de 5 px (se sale un 8 % hacia la derecha) + curva de 6 px (se sale un 14 % hacia la izquierda) + recta de 80 px · esquina de 56°",
+   "diferencias": [
+    "el volumen solo tiene esa arista en el 53 % del largo del borde de la foto (en el resto, el volumen no llega o va por otro sitio)"
+   ]
+  },
+  {
+   "foto": "dron_v02_1",
+   "borde": "azul",
+   "de": "Pablo, 06/12",
+   "camara": "cámara A OJO (la de la comparación que marcó Pablo): las circunferencias de este fotograma solo se ven por un lado y no fijan la focal; las rectas sí se pueden comparar (una recta sale recta en cualquier cámara)",
+   "foto_dice": "curva de 197 px (se sale un 10 % hacia la derecha) + curva de 21 px (se sale un 11 % hacia la derecha) · esquina de 52°",
+   "volumen_dice": "sin arista al lado",
+   "diferencias": [
+    "el volumen no tiene ninguna arista a menos de 18 px de este borde en buena parte de su largo (10 % cubierto)"
+   ]
+  }
+ ],
+ "no_devuelve_alzados": [
+  {
+   "comprobacion": "alzados_devueltos",
+   "que": "no llega a lo trazado por 2.25 m (en [-10.5, 12.3]); solape 90 %",
+   "gravedad": "falla",
+   "pieza": "cuerpo",
+   "vista": "planta",
+   "numero": 2.25,
+   "trazos": [
+    "planta_cuerpo"
+   ]
+  },
+  {
+   "comprobacion": "alzados_devueltos",
+   "que": "no llega a lo trazado por 0.58 m (en [18.75, 10.8]); solape 95 %",
+   "gravedad": "falla",
+   "pieza": "vela",
+   "vista": "lateral",
+   "numero": 0.58,
+   "trazos": [
+    "perfil_vela"
+   ]
+  },
+  {
+   "comprobacion": "alzados_devueltos",
+   "que": "no llega a lo trazado por 0.93 m (en [-12.41, 7.26]); solape 95 %",
+   "gravedad": "falla",
+   "pieza": "vela",
+   "vista": "planta",
+   "numero": 0.93,
+   "trazos": [
+    "planta_vela"
+   ]
+  }
+ ],
+ "resumen": {
+  "piezas": 4,
+  "trazadas": 3,
+  "por_trazar": 1,
+  "detalles": 0,
+  "sin_vista": 0,
+  "comprobaciones": 8,
+  "no_cuadran": 0
+ }
+}

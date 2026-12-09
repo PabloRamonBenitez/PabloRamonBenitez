@@ -179,15 +179,36 @@
    "frases": [
     "No se puede, según Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada): sala_norte en «33f8f281859b4e» (en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve); sala_sur en «33f8f281859b4e» (en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve); plataforma en «33f8f281859b4e» (la plataforma solo asoma como un bordillo bajo las salas: no se ven los extremos de su diámetro, que harían de escala); plaza en «a37b6c82662557» (la plaza no cabe entera en la foto (la cortan el seto y el borde de la imagen): no se ven los extremos de su ancho, y su borde está mucho más cerca de la cámara que el resto); y 5 más."
    ]
+  },
+  {
+   "fecha": "2026-12-06T08:30:22",
+   "disparador": "proyecto",
+   "frases": [
+    "Medidas nuevas: 1 de tres_vistas."
+   ]
+  },
+  {
+   "fecha": "2026-12-06T21:19:46",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
+  },
+  {
+   "fecha": "2026-12-06T21:40:57",
+   "disparador": "proyecto",
+   "frases": [
+    "Clasificación de Claude, mirando cada imagen (05/12, noche): 37 fuentes clasificadas."
+   ]
   }
  ],
  "entradas": {
-  "clasificacion.json": "f514435c9da2",
+  "clasificacion.json": "2bc2ddae6d88",
   "cotas.json": "107fbfed5be0",
   "edificio.json": "d0a070133356",
   "evidencias.json": "655d82176ce9",
   "forma.json": "0ab8722e23cd",
-  "fuentes.json": "77e6bed78830",
+  "fuentes.json": "f06841dad0c5",
   "google_earth.json": "eee8a2ff1d65",
   "lecturas.json": "b69ec54f7c0a",
   "lecturas_proceso.json": "6b4b210fc071",
@@ -195,6 +216,7 @@
   "objetos.json": "b1fdca7ab409",
   "representacion.json": "479e121c89a3",
   "seleccion.json": "10d547aec91d",
+  "tres_vistas.json": "23c1ac3ba309",
   "vistas_arriba.json": "e7bdf61ef265"
  }
 }

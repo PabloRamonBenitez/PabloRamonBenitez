@@ -2,7 +2,7 @@
 import glob, os, random
 import numpy as np
 from PIL import Image
-CMP = os.environ.get("CMP_DIR", "/tmp/cmp/raw")
+CMP = os.environ.get("CMP_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos_cmp"))   # CMP Facade (base/ y extended/), fuera de git
 CLASES = ["fondo", "fachada", "ventana", "puerta", "comisa", "antepecho", "balcón", "persiana", "deco", "moldura", "pilar", "local"]
 NC = len(CLASES)
 MEAN = np.array([0.485, 0.456, 0.406], np.float32); STD = np.array([0.229, 0.224, 0.225], np.float32)

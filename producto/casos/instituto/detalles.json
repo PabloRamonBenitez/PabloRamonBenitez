@@ -1,0 +1,10883 @@
+{
+ "formato": 2,
+ "nota": "Detalles (huecos leídos de una fachada) del documento de tres vistas de esta carpeta: van aparte para que regenerar tres_vistas.json no los pierda.",
+ "vistas": {
+  "det_frontal": {
+   "tipo": "frontal",
+   "en_metros": true,
+   "fuente": "plano_alzado_principal",
+   "detalle_de": "frontal"
+  }
+ },
+ "trazos": {
+  "det_frontal_0": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     71.8,
+     9.58
+    ],
+    [
+     79.35,
+     9.58
+    ],
+    [
+     79.35,
+     10.78
+    ],
+    [
+     71.8,
+     10.78
+    ],
+    [
+     71.8,
+     9.58
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_1": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     79.45,
+     9.58
+    ],
+    [
+     84.65,
+     9.58
+    ],
+    [
+     84.65,
+     10.78
+    ],
+    [
+     79.45,
+     10.78
+    ],
+    [
+     79.45,
+     9.58
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_2": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     0.85,
+     7.08
+    ],
+    [
+     3.85,
+     7.08
+    ],
+    [
+     3.85,
+     9.13
+    ],
+    [
+     0.85,
+     9.13
+    ],
+    [
+     0.85,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_3": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     4.05,
+     7.08
+    ],
+    [
+     7.1,
+     7.08
+    ],
+    [
+     7.1,
+     9.13
+    ],
+    [
+     4.05,
+     9.13
+    ],
+    [
+     4.05,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_4": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     7.4,
+     7.08
+    ],
+    [
+     10.4,
+     7.08
+    ],
+    [
+     10.4,
+     9.13
+    ],
+    [
+     7.4,
+     9.13
+    ],
+    [
+     7.4,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_5": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     10.65,
+     7.08
+    ],
+    [
+     13.65,
+     7.08
+    ],
+    [
+     13.65,
+     9.13
+    ],
+    [
+     10.65,
+     9.13
+    ],
+    [
+     10.65,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_6": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     13.95,
+     7.08
+    ],
+    [
+     17.0,
+     7.08
+    ],
+    [
+     17.0,
+     9.13
+    ],
+    [
+     13.95,
+     9.13
+    ],
+    [
+     13.95,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_7": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.2,
+     7.08
+    ],
+    [
+     20.2,
+     7.08
+    ],
+    [
+     20.2,
+     9.13
+    ],
+    [
+     17.2,
+     9.13
+    ],
+    [
+     17.2,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_8": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     20.5,
+     7.08
+    ],
+    [
+     23.5,
+     7.08
+    ],
+    [
+     23.5,
+     9.13
+    ],
+    [
+     20.5,
+     9.13
+    ],
+    [
+     20.5,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_9": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.7,
+     7.08
+    ],
+    [
+     26.75,
+     7.08
+    ],
+    [
+     26.75,
+     9.13
+    ],
+    [
+     23.7,
+     9.13
+    ],
+    [
+     23.7,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_10": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     27.05,
+     7.08
+    ],
+    [
+     30.05,
+     7.08
+    ],
+    [
+     30.05,
+     9.13
+    ],
+    [
+     27.05,
+     9.13
+    ],
+    [
+     27.05,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_11": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.25,
+     7.08
+    ],
+    [
+     33.3,
+     7.08
+    ],
+    [
+     33.3,
+     9.13
+    ],
+    [
+     30.25,
+     9.13
+    ],
+    [
+     30.25,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_12": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.6,
+     7.08
+    ],
+    [
+     36.6,
+     7.08
+    ],
+    [
+     36.6,
+     9.13
+    ],
+    [
+     33.6,
+     9.13
+    ],
+    [
+     33.6,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_13": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.8,
+     7.08
+    ],
+    [
+     39.85,
+     7.08
+    ],
+    [
+     39.85,
+     9.13
+    ],
+    [
+     36.8,
+     9.13
+    ],
+    [
+     36.8,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_14": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.1,
+     7.08
+    ],
+    [
+     43.2,
+     7.08
+    ],
+    [
+     43.2,
+     9.13
+    ],
+    [
+     40.1,
+     9.13
+    ],
+    [
+     40.1,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_15": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.35,
+     7.08
+    ],
+    [
+     46.4,
+     7.08
+    ],
+    [
+     46.4,
+     9.13
+    ],
+    [
+     43.35,
+     9.13
+    ],
+    [
+     43.35,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_16": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     46.7,
+     7.08
+    ],
+    [
+     49.75,
+     7.08
+    ],
+    [
+     49.75,
+     9.13
+    ],
+    [
+     46.7,
+     9.13
+    ],
+    [
+     46.7,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_17": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     49.9,
+     7.08
+    ],
+    [
+     52.95,
+     7.08
+    ],
+    [
+     52.95,
+     9.13
+    ],
+    [
+     49.9,
+     9.13
+    ],
+    [
+     49.9,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_18": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     53.25,
+     7.08
+    ],
+    [
+     56.35,
+     7.08
+    ],
+    [
+     56.35,
+     9.13
+    ],
+    [
+     53.25,
+     9.13
+    ],
+    [
+     53.25,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_19": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     56.55,
+     7.08
+    ],
+    [
+     59.7,
+     7.08
+    ],
+    [
+     59.7,
+     9.13
+    ],
+    [
+     56.55,
+     9.13
+    ],
+    [
+     56.55,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_20": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     60.0,
+     7.08
+    ],
+    [
+     62.0,
+     7.08
+    ],
+    [
+     62.0,
+     9.13
+    ],
+    [
+     60.0,
+     9.13
+    ],
+    [
+     60.0,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_21": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     62.15,
+     7.08
+    ],
+    [
+     63.15,
+     7.08
+    ],
+    [
+     63.15,
+     9.13
+    ],
+    [
+     62.15,
+     9.13
+    ],
+    [
+     62.15,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_22": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     63.3,
+     7.08
+    ],
+    [
+     66.45,
+     7.08
+    ],
+    [
+     66.45,
+     9.13
+    ],
+    [
+     63.3,
+     9.13
+    ],
+    [
+     63.3,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_23": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     66.75,
+     7.08
+    ],
+    [
+     69.8,
+     7.08
+    ],
+    [
+     69.8,
+     9.13
+    ],
+    [
+     66.75,
+     9.13
+    ],
+    [
+     66.75,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_24": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     70.0,
+     7.08
+    ],
+    [
+     71.65,
+     7.08
+    ],
+    [
+     71.65,
+     9.13
+    ],
+    [
+     70.0,
+     9.13
+    ],
+    [
+     70.0,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_25": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     71.8,
+     7.08
+    ],
+    [
+     73.05,
+     7.08
+    ],
+    [
+     73.05,
+     9.13
+    ],
+    [
+     71.8,
+     9.13
+    ],
+    [
+     71.8,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_26": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     73.3,
+     7.08
+    ],
+    [
+     76.35,
+     7.08
+    ],
+    [
+     76.35,
+     9.13
+    ],
+    [
+     73.3,
+     9.13
+    ],
+    [
+     73.3,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_27": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     76.5,
+     7.08
+    ],
+    [
+     79.6,
+     7.08
+    ],
+    [
+     79.6,
+     9.13
+    ],
+    [
+     76.5,
+     9.13
+    ],
+    [
+     76.5,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_28": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     79.9,
+     7.08
+    ],
+    [
+     82.9,
+     7.08
+    ],
+    [
+     82.9,
+     9.13
+    ],
+    [
+     79.9,
+     9.13
+    ],
+    [
+     79.9,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_29": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     83.1,
+     7.08
+    ],
+    [
+     84.65,
+     7.08
+    ],
+    [
+     84.65,
+     9.13
+    ],
+    [
+     83.1,
+     9.13
+    ],
+    [
+     83.1,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_30": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     84.9,
+     7.08
+    ],
+    [
+     86.15,
+     7.08
+    ],
+    [
+     86.15,
+     9.13
+    ],
+    [
+     84.9,
+     9.13
+    ],
+    [
+     84.9,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_31": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     86.45,
+     7.08
+    ],
+    [
+     89.45,
+     7.08
+    ],
+    [
+     89.45,
+     9.13
+    ],
+    [
+     86.45,
+     9.13
+    ],
+    [
+     86.45,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_32": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     89.65,
+     7.08
+    ],
+    [
+     92.65,
+     7.08
+    ],
+    [
+     92.65,
+     9.13
+    ],
+    [
+     89.65,
+     9.13
+    ],
+    [
+     89.65,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_33": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     92.95,
+     7.08
+    ],
+    [
+     96.0,
+     7.08
+    ],
+    [
+     96.0,
+     9.13
+    ],
+    [
+     92.95,
+     9.13
+    ],
+    [
+     92.95,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_34": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     115.85,
+     7.08
+    ],
+    [
+     118.85,
+     7.08
+    ],
+    [
+     118.85,
+     9.13
+    ],
+    [
+     115.85,
+     9.13
+    ],
+    [
+     115.85,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_35": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     119.15,
+     7.08
+    ],
+    [
+     122.3,
+     7.08
+    ],
+    [
+     122.3,
+     9.13
+    ],
+    [
+     119.15,
+     9.13
+    ],
+    [
+     119.15,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_36": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     122.45,
+     7.08
+    ],
+    [
+     125.6,
+     7.08
+    ],
+    [
+     125.6,
+     9.13
+    ],
+    [
+     122.45,
+     9.13
+    ],
+    [
+     122.45,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_37": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     125.9,
+     7.08
+    ],
+    [
+     129.05,
+     7.08
+    ],
+    [
+     129.05,
+     9.13
+    ],
+    [
+     125.9,
+     9.13
+    ],
+    [
+     125.9,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_38": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     129.2,
+     7.08
+    ],
+    [
+     132.4,
+     7.08
+    ],
+    [
+     132.4,
+     9.13
+    ],
+    [
+     129.2,
+     9.13
+    ],
+    [
+     129.2,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_39": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     132.7,
+     7.08
+    ],
+    [
+     135.7,
+     7.08
+    ],
+    [
+     135.7,
+     9.13
+    ],
+    [
+     132.7,
+     9.13
+    ],
+    [
+     132.7,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_40": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     135.9,
+     7.08
+    ],
+    [
+     137.85,
+     7.08
+    ],
+    [
+     137.85,
+     9.13
+    ],
+    [
+     135.9,
+     9.13
+    ],
+    [
+     135.9,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_41": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     138.0,
+     7.08
+    ],
+    [
+     138.95,
+     7.08
+    ],
+    [
+     138.95,
+     9.13
+    ],
+    [
+     138.0,
+     9.13
+    ],
+    [
+     138.0,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_42": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     139.25,
+     7.08
+    ],
+    [
+     142.3,
+     7.08
+    ],
+    [
+     142.3,
+     9.13
+    ],
+    [
+     139.25,
+     9.13
+    ],
+    [
+     139.25,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_43": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     142.45,
+     7.08
+    ],
+    [
+     145.5,
+     7.08
+    ],
+    [
+     145.5,
+     9.13
+    ],
+    [
+     142.45,
+     9.13
+    ],
+    [
+     142.45,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_44": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     145.8,
+     7.08
+    ],
+    [
+     148.85,
+     7.08
+    ],
+    [
+     148.85,
+     9.13
+    ],
+    [
+     145.8,
+     9.13
+    ],
+    [
+     145.8,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_45": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     149.0,
+     7.08
+    ],
+    [
+     152.05,
+     7.08
+    ],
+    [
+     152.05,
+     9.13
+    ],
+    [
+     149.0,
+     9.13
+    ],
+    [
+     149.0,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_46": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     152.35,
+     7.08
+    ],
+    [
+     155.4,
+     7.08
+    ],
+    [
+     155.4,
+     9.13
+    ],
+    [
+     152.35,
+     9.13
+    ],
+    [
+     152.35,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_47": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     155.55,
+     7.08
+    ],
+    [
+     158.6,
+     7.08
+    ],
+    [
+     158.6,
+     9.13
+    ],
+    [
+     155.55,
+     9.13
+    ],
+    [
+     155.55,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_48": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     158.9,
+     7.08
+    ],
+    [
+     161.9,
+     7.08
+    ],
+    [
+     161.9,
+     9.13
+    ],
+    [
+     158.9,
+     9.13
+    ],
+    [
+     158.9,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_49": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     162.1,
+     7.08
+    ],
+    [
+     165.15,
+     7.08
+    ],
+    [
+     165.15,
+     9.13
+    ],
+    [
+     162.1,
+     9.13
+    ],
+    [
+     162.1,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_50": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     102.7,
+     7.08
+    ],
+    [
+     105.75,
+     7.08
+    ],
+    [
+     105.75,
+     7.58
+    ],
+    [
+     102.7,
+     7.58
+    ],
+    [
+     102.7,
+     7.08
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_51": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     119.7,
+     4.78
+    ],
+    [
+     123.35,
+     4.78
+    ],
+    [
+     123.35,
+     5.48
+    ],
+    [
+     119.7,
+     5.48
+    ],
+    [
+     119.7,
+     4.78
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_52": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     2.05,
+     2.13
+    ],
+    [
+     3.95,
+     2.13
+    ],
+    [
+     3.95,
+     4.18
+    ],
+    [
+     2.05,
+     4.18
+    ],
+    [
+     2.05,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_53": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     4.1,
+     2.13
+    ],
+    [
+     7.15,
+     2.13
+    ],
+    [
+     7.15,
+     4.18
+    ],
+    [
+     4.1,
+     4.18
+    ],
+    [
+     4.1,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_54": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     7.35,
+     2.13
+    ],
+    [
+     10.5,
+     2.13
+    ],
+    [
+     10.5,
+     4.18
+    ],
+    [
+     7.35,
+     4.18
+    ],
+    [
+     7.35,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_55": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     10.65,
+     2.13
+    ],
+    [
+     13.7,
+     2.13
+    ],
+    [
+     13.7,
+     4.18
+    ],
+    [
+     10.65,
+     4.18
+    ],
+    [
+     10.65,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_56": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     13.9,
+     2.13
+    ],
+    [
+     17.05,
+     2.13
+    ],
+    [
+     17.05,
+     4.18
+    ],
+    [
+     13.9,
+     4.18
+    ],
+    [
+     13.9,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_57": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.25,
+     2.13
+    ],
+    [
+     19.3,
+     2.13
+    ],
+    [
+     19.3,
+     4.18
+    ],
+    [
+     17.25,
+     4.18
+    ],
+    [
+     17.25,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_58": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     21.4,
+     2.13
+    ],
+    [
+     23.55,
+     2.13
+    ],
+    [
+     23.55,
+     4.18
+    ],
+    [
+     21.4,
+     4.18
+    ],
+    [
+     21.4,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_59": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.75,
+     2.13
+    ],
+    [
+     26.8,
+     2.13
+    ],
+    [
+     26.8,
+     4.18
+    ],
+    [
+     23.75,
+     4.18
+    ],
+    [
+     23.75,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_60": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     27.0,
+     2.13
+    ],
+    [
+     30.1,
+     2.13
+    ],
+    [
+     30.1,
+     4.18
+    ],
+    [
+     27.0,
+     4.18
+    ],
+    [
+     27.0,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_61": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.3,
+     2.13
+    ],
+    [
+     33.4,
+     2.13
+    ],
+    [
+     33.4,
+     4.18
+    ],
+    [
+     30.3,
+     4.18
+    ],
+    [
+     30.3,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_62": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.55,
+     2.13
+    ],
+    [
+     34.3,
+     2.13
+    ],
+    [
+     34.3,
+     4.18
+    ],
+    [
+     33.55,
+     4.18
+    ],
+    [
+     33.55,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_63": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     45.7,
+     3.23
+    ],
+    [
+     46.45,
+     3.23
+    ],
+    [
+     46.45,
+     4.18
+    ],
+    [
+     45.7,
+     4.18
+    ],
+    [
+     45.7,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_64": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     46.65,
+     3.23
+    ],
+    [
+     49.75,
+     3.23
+    ],
+    [
+     49.75,
+     4.18
+    ],
+    [
+     46.65,
+     4.18
+    ],
+    [
+     46.65,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_65": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     49.9,
+     3.23
+    ],
+    [
+     53.0,
+     3.23
+    ],
+    [
+     53.0,
+     4.18
+    ],
+    [
+     49.9,
+     4.18
+    ],
+    [
+     49.9,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_66": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     53.2,
+     3.23
+    ],
+    [
+     56.3,
+     3.23
+    ],
+    [
+     56.3,
+     4.18
+    ],
+    [
+     53.2,
+     4.18
+    ],
+    [
+     53.2,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_67": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     56.5,
+     3.23
+    ],
+    [
+     58.8,
+     3.23
+    ],
+    [
+     58.8,
+     4.18
+    ],
+    [
+     56.5,
+     4.18
+    ],
+    [
+     56.5,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_68": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     60.9,
+     3.23
+    ],
+    [
+     62.0,
+     3.23
+    ],
+    [
+     62.0,
+     4.18
+    ],
+    [
+     60.9,
+     4.18
+    ],
+    [
+     60.9,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_69": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     62.15,
+     3.23
+    ],
+    [
+     63.2,
+     3.23
+    ],
+    [
+     63.2,
+     4.18
+    ],
+    [
+     62.15,
+     4.18
+    ],
+    [
+     62.15,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_70": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     63.4,
+     3.23
+    ],
+    [
+     66.5,
+     3.23
+    ],
+    [
+     66.5,
+     4.18
+    ],
+    [
+     63.4,
+     4.18
+    ],
+    [
+     63.4,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_71": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     66.7,
+     3.23
+    ],
+    [
+     69.85,
+     3.23
+    ],
+    [
+     69.85,
+     4.18
+    ],
+    [
+     66.7,
+     4.18
+    ],
+    [
+     66.7,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_72": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     70.05,
+     3.23
+    ],
+    [
+     71.65,
+     3.23
+    ],
+    [
+     71.65,
+     4.18
+    ],
+    [
+     70.05,
+     4.18
+    ],
+    [
+     70.05,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_73": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     71.8,
+     3.23
+    ],
+    [
+     73.05,
+     3.23
+    ],
+    [
+     73.05,
+     4.18
+    ],
+    [
+     71.8,
+     4.18
+    ],
+    [
+     71.8,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_74": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     73.25,
+     3.23
+    ],
+    [
+     76.4,
+     3.23
+    ],
+    [
+     76.4,
+     4.18
+    ],
+    [
+     73.25,
+     4.18
+    ],
+    [
+     73.25,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_75": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     76.55,
+     3.23
+    ],
+    [
+     78.7,
+     3.23
+    ],
+    [
+     78.7,
+     4.18
+    ],
+    [
+     76.55,
+     4.18
+    ],
+    [
+     76.55,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_76": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     80.75,
+     2.13
+    ],
+    [
+     82.95,
+     2.13
+    ],
+    [
+     82.95,
+     4.18
+    ],
+    [
+     80.75,
+     4.18
+    ],
+    [
+     80.75,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_77": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     83.15,
+     2.13
+    ],
+    [
+     86.2,
+     2.13
+    ],
+    [
+     86.2,
+     4.18
+    ],
+    [
+     83.15,
+     4.18
+    ],
+    [
+     83.15,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_78": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     86.35,
+     2.13
+    ],
+    [
+     89.5,
+     2.13
+    ],
+    [
+     89.5,
+     4.18
+    ],
+    [
+     86.35,
+     4.18
+    ],
+    [
+     86.35,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_79": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     89.7,
+     2.13
+    ],
+    [
+     90.6,
+     2.13
+    ],
+    [
+     90.6,
+     4.18
+    ],
+    [
+     89.7,
+     4.18
+    ],
+    [
+     89.7,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_80": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     97.05,
+     2.13
+    ],
+    [
+     99.3,
+     2.13
+    ],
+    [
+     99.3,
+     4.18
+    ],
+    [
+     97.05,
+     4.18
+    ],
+    [
+     97.05,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_81": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     99.45,
+     2.13
+    ],
+    [
+     102.6,
+     2.13
+    ],
+    [
+     102.6,
+     4.18
+    ],
+    [
+     99.45,
+     4.18
+    ],
+    [
+     99.45,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_82": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     102.75,
+     2.13
+    ],
+    [
+     105.8,
+     2.13
+    ],
+    [
+     105.8,
+     4.18
+    ],
+    [
+     102.75,
+     4.18
+    ],
+    [
+     102.75,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_83": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     106.0,
+     2.13
+    ],
+    [
+     109.15,
+     2.13
+    ],
+    [
+     109.15,
+     4.18
+    ],
+    [
+     106.0,
+     4.18
+    ],
+    [
+     106.0,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_84": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     109.35,
+     2.13
+    ],
+    [
+     112.4,
+     2.13
+    ],
+    [
+     112.4,
+     4.18
+    ],
+    [
+     109.35,
+     4.18
+    ],
+    [
+     109.35,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_85": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     112.55,
+     2.13
+    ],
+    [
+     114.85,
+     2.13
+    ],
+    [
+     114.85,
+     4.18
+    ],
+    [
+     112.55,
+     4.18
+    ],
+    [
+     112.55,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_86": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     121.3,
+     2.13
+    ],
+    [
+     122.25,
+     2.13
+    ],
+    [
+     122.25,
+     4.18
+    ],
+    [
+     121.3,
+     4.18
+    ],
+    [
+     121.3,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_87": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     124.15,
+     2.13
+    ],
+    [
+     125.65,
+     2.13
+    ],
+    [
+     125.65,
+     4.18
+    ],
+    [
+     124.15,
+     4.18
+    ],
+    [
+     124.15,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_88": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     125.85,
+     2.13
+    ],
+    [
+     129.1,
+     2.13
+    ],
+    [
+     129.1,
+     4.18
+    ],
+    [
+     125.85,
+     4.18
+    ],
+    [
+     125.85,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_89": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     129.3,
+     2.13
+    ],
+    [
+     132.45,
+     2.13
+    ],
+    [
+     132.45,
+     4.18
+    ],
+    [
+     129.3,
+     4.18
+    ],
+    [
+     129.3,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_90": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     132.65,
+     2.13
+    ],
+    [
+     133.75,
+     2.13
+    ],
+    [
+     133.75,
+     4.18
+    ],
+    [
+     132.65,
+     4.18
+    ],
+    [
+     132.65,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_91": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     136.9,
+     2.13
+    ],
+    [
+     139.0,
+     2.13
+    ],
+    [
+     139.0,
+     4.18
+    ],
+    [
+     136.9,
+     4.18
+    ],
+    [
+     136.9,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_92": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     139.2,
+     2.13
+    ],
+    [
+     142.3,
+     2.13
+    ],
+    [
+     142.3,
+     4.18
+    ],
+    [
+     139.2,
+     4.18
+    ],
+    [
+     139.2,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_93": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     142.55,
+     2.13
+    ],
+    [
+     145.55,
+     2.13
+    ],
+    [
+     145.55,
+     4.18
+    ],
+    [
+     142.55,
+     4.18
+    ],
+    [
+     142.55,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_94": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     145.7,
+     2.13
+    ],
+    [
+     148.9,
+     2.13
+    ],
+    [
+     148.9,
+     4.18
+    ],
+    [
+     145.7,
+     4.18
+    ],
+    [
+     145.7,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_95": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     149.1,
+     2.13
+    ],
+    [
+     152.1,
+     2.13
+    ],
+    [
+     152.1,
+     4.18
+    ],
+    [
+     149.1,
+     4.18
+    ],
+    [
+     149.1,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_96": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     152.3,
+     2.13
+    ],
+    [
+     155.45,
+     2.13
+    ],
+    [
+     155.45,
+     4.18
+    ],
+    [
+     152.3,
+     4.18
+    ],
+    [
+     152.3,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_97": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     155.55,
+     2.13
+    ],
+    [
+     157.7,
+     2.13
+    ],
+    [
+     157.7,
+     4.18
+    ],
+    [
+     155.55,
+     4.18
+    ],
+    [
+     155.55,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_98": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     159.8,
+     2.13
+    ],
+    [
+     161.95,
+     2.13
+    ],
+    [
+     161.95,
+     4.18
+    ],
+    [
+     159.8,
+     4.18
+    ],
+    [
+     159.8,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_99": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     162.15,
+     2.13
+    ],
+    [
+     164.95,
+     2.13
+    ],
+    [
+     164.95,
+     4.18
+    ],
+    [
+     162.15,
+     4.18
+    ],
+    [
+     162.15,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_100": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     165.2,
+     2.13
+    ],
+    [
+     165.7,
+     2.13
+    ],
+    [
+     165.7,
+     4.18
+    ],
+    [
+     165.2,
+     4.18
+    ],
+    [
+     165.2,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_101": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     19.5,
+     3.33
+    ],
+    [
+     21.2,
+     3.33
+    ],
+    [
+     21.2,
+     4.13
+    ],
+    [
+     19.5,
+     4.13
+    ],
+    [
+     19.5,
+     3.33
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_102": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     39.15,
+     3.33
+    ],
+    [
+     40.8,
+     3.33
+    ],
+    [
+     40.8,
+     4.13
+    ],
+    [
+     39.15,
+     4.13
+    ],
+    [
+     39.15,
+     3.33
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_103": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     79.55,
+     3.33
+    ],
+    [
+     80.55,
+     3.33
+    ],
+    [
+     80.55,
+     4.13
+    ],
+    [
+     79.55,
+     4.13
+    ],
+    [
+     79.55,
+     3.33
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_104": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     95.25,
+     3.33
+    ],
+    [
+     96.8,
+     3.33
+    ],
+    [
+     96.8,
+     4.13
+    ],
+    [
+     95.25,
+     4.13
+    ],
+    [
+     95.25,
+     3.33
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_105": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     115.05,
+     3.33
+    ],
+    [
+     116.65,
+     3.33
+    ],
+    [
+     116.65,
+     4.13
+    ],
+    [
+     115.05,
+     4.13
+    ],
+    [
+     115.05,
+     3.33
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_106": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     135.05,
+     3.33
+    ],
+    [
+     136.7,
+     3.33
+    ],
+    [
+     136.7,
+     4.13
+    ],
+    [
+     135.05,
+     4.13
+    ],
+    [
+     135.05,
+     3.33
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_107": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     34.6,
+     3.28
+    ],
+    [
+     35.3,
+     3.28
+    ],
+    [
+     35.3,
+     4.03
+    ],
+    [
+     34.6,
+     4.03
+    ],
+    [
+     34.6,
+     3.28
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_108": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     35.6,
+     3.28
+    ],
+    [
+     36.3,
+     3.28
+    ],
+    [
+     36.3,
+     4.03
+    ],
+    [
+     35.6,
+     4.03
+    ],
+    [
+     35.6,
+     3.28
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_109": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.75,
+     3.28
+    ],
+    [
+     37.5,
+     3.28
+    ],
+    [
+     37.5,
+     4.03
+    ],
+    [
+     36.75,
+     4.03
+    ],
+    [
+     36.75,
+     3.28
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_110": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     37.8,
+     3.23
+    ],
+    [
+     38.55,
+     3.23
+    ],
+    [
+     38.55,
+     4.03
+    ],
+    [
+     37.8,
+     4.03
+    ],
+    [
+     37.8,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_111": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     41.45,
+     3.28
+    ],
+    [
+     42.2,
+     3.28
+    ],
+    [
+     42.2,
+     4.03
+    ],
+    [
+     41.45,
+     4.03
+    ],
+    [
+     41.45,
+     3.28
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_112": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     42.5,
+     3.28
+    ],
+    [
+     43.2,
+     3.28
+    ],
+    [
+     43.2,
+     4.03
+    ],
+    [
+     42.5,
+     4.03
+    ],
+    [
+     42.5,
+     3.28
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_113": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.65,
+     3.28
+    ],
+    [
+     44.35,
+     3.28
+    ],
+    [
+     44.35,
+     4.03
+    ],
+    [
+     43.65,
+     4.03
+    ],
+    [
+     43.65,
+     3.28
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_114": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     44.65,
+     3.28
+    ],
+    [
+     45.4,
+     3.28
+    ],
+    [
+     45.4,
+     4.03
+    ],
+    [
+     44.65,
+     4.03
+    ],
+    [
+     44.65,
+     3.28
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_115": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     90.9,
+     3.23
+    ],
+    [
+     91.6,
+     3.23
+    ],
+    [
+     91.6,
+     4.03
+    ],
+    [
+     90.9,
+     4.03
+    ],
+    [
+     90.9,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_116": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     93.0,
+     3.23
+    ],
+    [
+     93.75,
+     3.23
+    ],
+    [
+     93.75,
+     4.03
+    ],
+    [
+     93.0,
+     4.03
+    ],
+    [
+     93.0,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_117": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     94.1,
+     3.28
+    ],
+    [
+     94.85,
+     3.28
+    ],
+    [
+     94.85,
+     4.03
+    ],
+    [
+     94.1,
+     4.03
+    ],
+    [
+     94.1,
+     3.28
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_118": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     117.1,
+     3.23
+    ],
+    [
+     117.8,
+     3.23
+    ],
+    [
+     117.8,
+     4.03
+    ],
+    [
+     117.1,
+     4.03
+    ],
+    [
+     117.1,
+     3.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_119": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     118.15,
+     3.28
+    ],
+    [
+     118.75,
+     3.28
+    ],
+    [
+     118.75,
+     4.03
+    ],
+    [
+     118.15,
+     4.03
+    ],
+    [
+     118.15,
+     3.28
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_120": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     120.25,
+     3.28
+    ],
+    [
+     121.0,
+     3.28
+    ],
+    [
+     121.0,
+     4.03
+    ],
+    [
+     120.25,
+     4.03
+    ],
+    [
+     120.25,
+     3.28
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_121": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     34.6,
+     2.18
+    ],
+    [
+     35.3,
+     2.18
+    ],
+    [
+     35.3,
+     3.13
+    ],
+    [
+     34.6,
+     3.13
+    ],
+    [
+     34.6,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_122": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.75,
+     2.18
+    ],
+    [
+     37.5,
+     2.18
+    ],
+    [
+     37.5,
+     3.13
+    ],
+    [
+     36.75,
+     3.13
+    ],
+    [
+     36.75,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_123": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     37.8,
+     2.18
+    ],
+    [
+     38.55,
+     2.18
+    ],
+    [
+     38.55,
+     3.13
+    ],
+    [
+     37.8,
+     3.13
+    ],
+    [
+     37.8,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_124": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     45.7,
+     2.13
+    ],
+    [
+     46.45,
+     2.13
+    ],
+    [
+     46.45,
+     3.13
+    ],
+    [
+     45.7,
+     3.13
+    ],
+    [
+     45.7,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_125": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     46.65,
+     2.13
+    ],
+    [
+     49.75,
+     2.13
+    ],
+    [
+     49.75,
+     3.13
+    ],
+    [
+     46.65,
+     3.13
+    ],
+    [
+     46.65,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_126": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     49.9,
+     2.13
+    ],
+    [
+     53.0,
+     2.13
+    ],
+    [
+     53.0,
+     3.13
+    ],
+    [
+     49.9,
+     3.13
+    ],
+    [
+     49.9,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_127": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     53.2,
+     2.13
+    ],
+    [
+     56.3,
+     2.13
+    ],
+    [
+     56.3,
+     3.13
+    ],
+    [
+     53.2,
+     3.13
+    ],
+    [
+     53.2,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_128": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     56.5,
+     2.13
+    ],
+    [
+     58.8,
+     2.13
+    ],
+    [
+     58.8,
+     3.13
+    ],
+    [
+     56.5,
+     3.13
+    ],
+    [
+     56.5,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_129": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     60.9,
+     2.13
+    ],
+    [
+     62.0,
+     2.13
+    ],
+    [
+     62.0,
+     3.13
+    ],
+    [
+     60.9,
+     3.13
+    ],
+    [
+     60.9,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_130": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     62.15,
+     2.13
+    ],
+    [
+     63.2,
+     2.13
+    ],
+    [
+     63.2,
+     3.13
+    ],
+    [
+     62.15,
+     3.13
+    ],
+    [
+     62.15,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_131": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     63.4,
+     2.13
+    ],
+    [
+     66.5,
+     2.13
+    ],
+    [
+     66.5,
+     3.13
+    ],
+    [
+     63.4,
+     3.13
+    ],
+    [
+     63.4,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_132": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     66.7,
+     2.13
+    ],
+    [
+     69.85,
+     2.13
+    ],
+    [
+     69.85,
+     3.13
+    ],
+    [
+     66.7,
+     3.13
+    ],
+    [
+     66.7,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_133": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     70.05,
+     2.13
+    ],
+    [
+     71.65,
+     2.13
+    ],
+    [
+     71.65,
+     3.13
+    ],
+    [
+     70.05,
+     3.13
+    ],
+    [
+     70.05,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_134": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     71.8,
+     2.13
+    ],
+    [
+     73.05,
+     2.13
+    ],
+    [
+     73.05,
+     3.13
+    ],
+    [
+     71.8,
+     3.13
+    ],
+    [
+     71.8,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_135": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     73.25,
+     2.13
+    ],
+    [
+     76.4,
+     2.13
+    ],
+    [
+     76.4,
+     3.13
+    ],
+    [
+     73.25,
+     3.13
+    ],
+    [
+     73.25,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_136": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     76.55,
+     2.13
+    ],
+    [
+     78.7,
+     2.13
+    ],
+    [
+     78.7,
+     3.13
+    ],
+    [
+     76.55,
+     3.13
+    ],
+    [
+     76.55,
+     2.13
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_137": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     90.9,
+     2.18
+    ],
+    [
+     91.6,
+     2.18
+    ],
+    [
+     91.6,
+     3.13
+    ],
+    [
+     90.9,
+     3.13
+    ],
+    [
+     90.9,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_138": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     93.0,
+     2.18
+    ],
+    [
+     93.75,
+     2.18
+    ],
+    [
+     93.75,
+     3.13
+    ],
+    [
+     93.0,
+     3.13
+    ],
+    [
+     93.0,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_139": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     94.1,
+     2.18
+    ],
+    [
+     94.85,
+     2.18
+    ],
+    [
+     94.85,
+     3.13
+    ],
+    [
+     94.1,
+     3.13
+    ],
+    [
+     94.1,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_140": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     117.1,
+     2.18
+    ],
+    [
+     117.8,
+     2.18
+    ],
+    [
+     117.8,
+     3.13
+    ],
+    [
+     117.1,
+     3.13
+    ],
+    [
+     117.1,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_141": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     118.15,
+     2.18
+    ],
+    [
+     118.75,
+     2.18
+    ],
+    [
+     118.75,
+     3.13
+    ],
+    [
+     118.15,
+     3.13
+    ],
+    [
+     118.15,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_142": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     120.25,
+     2.18
+    ],
+    [
+     121.0,
+     2.18
+    ],
+    [
+     121.0,
+     3.13
+    ],
+    [
+     120.25,
+     3.13
+    ],
+    [
+     120.25,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_143": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     41.45,
+     2.18
+    ],
+    [
+     42.2,
+     2.18
+    ],
+    [
+     42.2,
+     3.08
+    ],
+    [
+     41.45,
+     3.08
+    ],
+    [
+     41.45,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_144": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     42.5,
+     2.18
+    ],
+    [
+     43.2,
+     2.18
+    ],
+    [
+     43.2,
+     3.08
+    ],
+    [
+     42.5,
+     3.08
+    ],
+    [
+     42.5,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_145": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.65,
+     2.18
+    ],
+    [
+     44.35,
+     2.18
+    ],
+    [
+     44.35,
+     3.08
+    ],
+    [
+     43.65,
+     3.08
+    ],
+    [
+     43.65,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_146": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     44.65,
+     2.18
+    ],
+    [
+     45.4,
+     2.18
+    ],
+    [
+     45.4,
+     3.08
+    ],
+    [
+     44.65,
+     3.08
+    ],
+    [
+     44.65,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_147": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     19.5,
+     2.23
+    ],
+    [
+     21.15,
+     2.23
+    ],
+    [
+     21.15,
+     3.03
+    ],
+    [
+     19.5,
+     3.03
+    ],
+    [
+     19.5,
+     2.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_148": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     39.15,
+     2.23
+    ],
+    [
+     40.8,
+     2.23
+    ],
+    [
+     40.8,
+     3.03
+    ],
+    [
+     39.15,
+     3.03
+    ],
+    [
+     39.15,
+     2.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_149": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     115.05,
+     2.23
+    ],
+    [
+     116.65,
+     2.23
+    ],
+    [
+     116.65,
+     3.03
+    ],
+    [
+     115.05,
+     3.03
+    ],
+    [
+     115.05,
+     2.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_150": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     135.05,
+     2.23
+    ],
+    [
+     136.7,
+     2.23
+    ],
+    [
+     136.7,
+     3.03
+    ],
+    [
+     135.05,
+     3.03
+    ],
+    [
+     135.05,
+     2.23
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_151": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     59.05,
+     2.28
+    ],
+    [
+     60.65,
+     2.28
+    ],
+    [
+     60.65,
+     2.98
+    ],
+    [
+     59.05,
+     2.98
+    ],
+    [
+     59.05,
+     2.28
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_152": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     119.2,
+     2.18
+    ],
+    [
+     119.95,
+     2.18
+    ],
+    [
+     119.95,
+     2.83
+    ],
+    [
+     119.2,
+     2.83
+    ],
+    [
+     119.2,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_153": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     91.95,
+     2.18
+    ],
+    [
+     92.55,
+     2.18
+    ],
+    [
+     92.55,
+     2.73
+    ],
+    [
+     91.95,
+     2.73
+    ],
+    [
+     91.95,
+     2.18
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_154": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     34.5,
+     0.43
+    ],
+    [
+     37.2,
+     0.43
+    ],
+    [
+     37.2,
+     1.43
+    ],
+    [
+     34.5,
+     1.43
+    ],
+    [
+     34.5,
+     0.43
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_155": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     60.77
+    ],
+    [
+     20.15,
+     60.77
+    ],
+    [
+     20.15,
+     61.82
+    ],
+    [
+     17.3,
+     61.82
+    ],
+    [
+     17.3,
+     60.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_156": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     60.77
+    ],
+    [
+     26.7,
+     60.77
+    ],
+    [
+     26.7,
+     61.82
+    ],
+    [
+     23.8,
+     61.82
+    ],
+    [
+     23.8,
+     60.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_157": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     60.77
+    ],
+    [
+     33.25,
+     60.77
+    ],
+    [
+     33.25,
+     61.82
+    ],
+    [
+     30.35,
+     61.82
+    ],
+    [
+     30.35,
+     60.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_158": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     60.77
+    ],
+    [
+     36.5,
+     60.77
+    ],
+    [
+     36.5,
+     61.82
+    ],
+    [
+     33.65,
+     61.82
+    ],
+    [
+     33.65,
+     60.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_159": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     60.77
+    ],
+    [
+     39.8,
+     60.77
+    ],
+    [
+     39.8,
+     61.82
+    ],
+    [
+     36.9,
+     61.82
+    ],
+    [
+     36.9,
+     60.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_160": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     60.77
+    ],
+    [
+     43.05,
+     60.77
+    ],
+    [
+     43.05,
+     61.82
+    ],
+    [
+     40.2,
+     61.82
+    ],
+    [
+     40.2,
+     60.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_161": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     60.77
+    ],
+    [
+     46.3,
+     60.77
+    ],
+    [
+     46.3,
+     61.82
+    ],
+    [
+     43.45,
+     61.82
+    ],
+    [
+     43.45,
+     60.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_162": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     59.47
+    ],
+    [
+     20.15,
+     59.47
+    ],
+    [
+     20.15,
+     60.52
+    ],
+    [
+     17.3,
+     60.52
+    ],
+    [
+     17.3,
+     59.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_163": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     59.47
+    ],
+    [
+     26.7,
+     59.47
+    ],
+    [
+     26.7,
+     60.52
+    ],
+    [
+     23.8,
+     60.52
+    ],
+    [
+     23.8,
+     59.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_164": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     59.47
+    ],
+    [
+     33.25,
+     59.47
+    ],
+    [
+     33.25,
+     60.52
+    ],
+    [
+     30.35,
+     60.52
+    ],
+    [
+     30.35,
+     59.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_165": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     59.47
+    ],
+    [
+     36.5,
+     59.47
+    ],
+    [
+     36.5,
+     60.52
+    ],
+    [
+     33.65,
+     60.52
+    ],
+    [
+     33.65,
+     59.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_166": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     59.42
+    ],
+    [
+     39.8,
+     59.42
+    ],
+    [
+     39.8,
+     60.52
+    ],
+    [
+     36.9,
+     60.52
+    ],
+    [
+     36.9,
+     59.42
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_167": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     59.42
+    ],
+    [
+     43.05,
+     59.42
+    ],
+    [
+     43.05,
+     60.52
+    ],
+    [
+     40.2,
+     60.52
+    ],
+    [
+     40.2,
+     59.42
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_168": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     59.47
+    ],
+    [
+     46.3,
+     59.47
+    ],
+    [
+     46.3,
+     60.52
+    ],
+    [
+     43.45,
+     60.52
+    ],
+    [
+     43.45,
+     59.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_169": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     58.12
+    ],
+    [
+     20.15,
+     58.12
+    ],
+    [
+     20.15,
+     59.22
+    ],
+    [
+     17.3,
+     59.22
+    ],
+    [
+     17.3,
+     58.12
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_170": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     58.12
+    ],
+    [
+     26.7,
+     58.12
+    ],
+    [
+     26.7,
+     59.22
+    ],
+    [
+     23.8,
+     59.22
+    ],
+    [
+     23.8,
+     58.12
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_171": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     58.12
+    ],
+    [
+     33.25,
+     58.12
+    ],
+    [
+     33.25,
+     59.22
+    ],
+    [
+     30.35,
+     59.22
+    ],
+    [
+     30.35,
+     58.12
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_172": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     58.12
+    ],
+    [
+     36.5,
+     58.12
+    ],
+    [
+     36.5,
+     59.22
+    ],
+    [
+     33.65,
+     59.22
+    ],
+    [
+     33.65,
+     58.12
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_173": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     58.12
+    ],
+    [
+     39.8,
+     58.12
+    ],
+    [
+     39.8,
+     59.22
+    ],
+    [
+     36.9,
+     59.22
+    ],
+    [
+     36.9,
+     58.12
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_174": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     58.12
+    ],
+    [
+     43.05,
+     58.12
+    ],
+    [
+     43.05,
+     59.22
+    ],
+    [
+     40.2,
+     59.22
+    ],
+    [
+     40.2,
+     58.12
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_175": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     58.12
+    ],
+    [
+     46.3,
+     58.12
+    ],
+    [
+     46.3,
+     59.22
+    ],
+    [
+     43.45,
+     59.22
+    ],
+    [
+     43.45,
+     58.12
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_176": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     56.82
+    ],
+    [
+     20.15,
+     56.82
+    ],
+    [
+     20.15,
+     57.92
+    ],
+    [
+     17.3,
+     57.92
+    ],
+    [
+     17.3,
+     56.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_177": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     56.82
+    ],
+    [
+     26.7,
+     56.82
+    ],
+    [
+     26.7,
+     57.92
+    ],
+    [
+     23.8,
+     57.92
+    ],
+    [
+     23.8,
+     56.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_178": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     56.82
+    ],
+    [
+     33.25,
+     56.82
+    ],
+    [
+     33.25,
+     57.92
+    ],
+    [
+     30.35,
+     57.92
+    ],
+    [
+     30.35,
+     56.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_179": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     56.82
+    ],
+    [
+     36.5,
+     56.82
+    ],
+    [
+     36.5,
+     57.92
+    ],
+    [
+     33.65,
+     57.92
+    ],
+    [
+     33.65,
+     56.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_180": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     56.82
+    ],
+    [
+     39.8,
+     56.82
+    ],
+    [
+     39.8,
+     57.92
+    ],
+    [
+     36.9,
+     57.92
+    ],
+    [
+     36.9,
+     56.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_181": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     56.82
+    ],
+    [
+     43.05,
+     56.82
+    ],
+    [
+     43.05,
+     57.92
+    ],
+    [
+     40.2,
+     57.92
+    ],
+    [
+     40.2,
+     56.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_182": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     56.82
+    ],
+    [
+     46.3,
+     56.82
+    ],
+    [
+     46.3,
+     57.92
+    ],
+    [
+     43.45,
+     57.92
+    ],
+    [
+     43.45,
+     56.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_183": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     55.52
+    ],
+    [
+     20.15,
+     55.52
+    ],
+    [
+     20.15,
+     56.57
+    ],
+    [
+     17.3,
+     56.57
+    ],
+    [
+     17.3,
+     55.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_184": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     55.52
+    ],
+    [
+     26.7,
+     55.52
+    ],
+    [
+     26.7,
+     56.57
+    ],
+    [
+     23.8,
+     56.57
+    ],
+    [
+     23.8,
+     55.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_185": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     55.52
+    ],
+    [
+     33.25,
+     55.52
+    ],
+    [
+     33.25,
+     56.57
+    ],
+    [
+     30.35,
+     56.57
+    ],
+    [
+     30.35,
+     55.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_186": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     55.52
+    ],
+    [
+     36.5,
+     55.52
+    ],
+    [
+     36.5,
+     56.57
+    ],
+    [
+     33.65,
+     56.57
+    ],
+    [
+     33.65,
+     55.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_187": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     55.52
+    ],
+    [
+     39.8,
+     55.52
+    ],
+    [
+     39.8,
+     56.57
+    ],
+    [
+     36.9,
+     56.57
+    ],
+    [
+     36.9,
+     55.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_188": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     55.52
+    ],
+    [
+     43.05,
+     55.52
+    ],
+    [
+     43.05,
+     56.57
+    ],
+    [
+     40.2,
+     56.57
+    ],
+    [
+     40.2,
+     55.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_189": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     55.52
+    ],
+    [
+     46.3,
+     55.52
+    ],
+    [
+     46.3,
+     56.57
+    ],
+    [
+     43.45,
+     56.57
+    ],
+    [
+     43.45,
+     55.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_190": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     54.22
+    ],
+    [
+     20.15,
+     54.22
+    ],
+    [
+     20.15,
+     55.27
+    ],
+    [
+     17.3,
+     55.27
+    ],
+    [
+     17.3,
+     54.22
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_191": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     54.22
+    ],
+    [
+     26.7,
+     54.22
+    ],
+    [
+     26.7,
+     55.27
+    ],
+    [
+     23.8,
+     55.27
+    ],
+    [
+     23.8,
+     54.22
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_192": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     54.22
+    ],
+    [
+     36.5,
+     54.22
+    ],
+    [
+     36.5,
+     55.27
+    ],
+    [
+     33.65,
+     55.27
+    ],
+    [
+     33.65,
+     54.22
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_193": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     54.22
+    ],
+    [
+     39.8,
+     54.22
+    ],
+    [
+     39.8,
+     55.27
+    ],
+    [
+     36.9,
+     55.27
+    ],
+    [
+     36.9,
+     54.22
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_194": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     54.22
+    ],
+    [
+     43.05,
+     54.22
+    ],
+    [
+     43.05,
+     55.27
+    ],
+    [
+     40.2,
+     55.27
+    ],
+    [
+     40.2,
+     54.22
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_195": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     54.22
+    ],
+    [
+     46.3,
+     54.22
+    ],
+    [
+     46.3,
+     55.27
+    ],
+    [
+     43.45,
+     55.27
+    ],
+    [
+     43.45,
+     54.22
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_196": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     52.87
+    ],
+    [
+     20.15,
+     52.87
+    ],
+    [
+     20.15,
+     53.97
+    ],
+    [
+     17.3,
+     53.97
+    ],
+    [
+     17.3,
+     52.87
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_197": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     52.87
+    ],
+    [
+     26.7,
+     52.87
+    ],
+    [
+     26.7,
+     53.97
+    ],
+    [
+     23.8,
+     53.97
+    ],
+    [
+     23.8,
+     52.87
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_198": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     52.87
+    ],
+    [
+     36.5,
+     52.87
+    ],
+    [
+     36.5,
+     53.97
+    ],
+    [
+     33.65,
+     53.97
+    ],
+    [
+     33.65,
+     52.87
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_199": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     52.87
+    ],
+    [
+     39.8,
+     52.87
+    ],
+    [
+     39.8,
+     53.97
+    ],
+    [
+     36.9,
+     53.97
+    ],
+    [
+     36.9,
+     52.87
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_200": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     52.87
+    ],
+    [
+     43.05,
+     52.87
+    ],
+    [
+     43.05,
+     53.97
+    ],
+    [
+     40.2,
+     53.97
+    ],
+    [
+     40.2,
+     52.87
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_201": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     51.57
+    ],
+    [
+     20.15,
+     51.57
+    ],
+    [
+     20.15,
+     52.67
+    ],
+    [
+     17.3,
+     52.67
+    ],
+    [
+     17.3,
+     51.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_202": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     51.57
+    ],
+    [
+     26.7,
+     51.57
+    ],
+    [
+     26.7,
+     52.67
+    ],
+    [
+     23.8,
+     52.67
+    ],
+    [
+     23.8,
+     51.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_203": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     51.57
+    ],
+    [
+     33.25,
+     51.57
+    ],
+    [
+     33.25,
+     52.67
+    ],
+    [
+     30.35,
+     52.67
+    ],
+    [
+     30.35,
+     51.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_204": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     51.57
+    ],
+    [
+     36.5,
+     51.57
+    ],
+    [
+     36.5,
+     52.67
+    ],
+    [
+     33.65,
+     52.67
+    ],
+    [
+     33.65,
+     51.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_205": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     51.57
+    ],
+    [
+     39.8,
+     51.57
+    ],
+    [
+     39.8,
+     52.67
+    ],
+    [
+     36.9,
+     52.67
+    ],
+    [
+     36.9,
+     51.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_206": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     51.57
+    ],
+    [
+     43.05,
+     51.57
+    ],
+    [
+     43.05,
+     52.67
+    ],
+    [
+     40.2,
+     52.67
+    ],
+    [
+     40.2,
+     51.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_207": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     50.27
+    ],
+    [
+     20.15,
+     50.27
+    ],
+    [
+     20.15,
+     51.32
+    ],
+    [
+     17.3,
+     51.32
+    ],
+    [
+     17.3,
+     50.27
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_208": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     50.27
+    ],
+    [
+     26.7,
+     50.27
+    ],
+    [
+     26.7,
+     51.32
+    ],
+    [
+     23.8,
+     51.32
+    ],
+    [
+     23.8,
+     50.27
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_209": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     50.27
+    ],
+    [
+     33.25,
+     50.27
+    ],
+    [
+     33.25,
+     51.32
+    ],
+    [
+     30.35,
+     51.32
+    ],
+    [
+     30.35,
+     50.27
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_210": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     50.27
+    ],
+    [
+     36.5,
+     50.27
+    ],
+    [
+     36.5,
+     51.32
+    ],
+    [
+     33.65,
+     51.32
+    ],
+    [
+     33.65,
+     50.27
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_211": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     50.27
+    ],
+    [
+     39.8,
+     50.27
+    ],
+    [
+     39.8,
+     51.32
+    ],
+    [
+     36.9,
+     51.32
+    ],
+    [
+     36.9,
+     50.27
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_212": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     50.27
+    ],
+    [
+     43.05,
+     50.27
+    ],
+    [
+     43.05,
+     51.32
+    ],
+    [
+     40.2,
+     51.32
+    ],
+    [
+     40.2,
+     50.27
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_213": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     50.27
+    ],
+    [
+     46.3,
+     50.27
+    ],
+    [
+     46.3,
+     51.32
+    ],
+    [
+     43.45,
+     51.32
+    ],
+    [
+     43.45,
+     50.27
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_214": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     48.97
+    ],
+    [
+     20.15,
+     48.97
+    ],
+    [
+     20.15,
+     50.07
+    ],
+    [
+     17.3,
+     50.07
+    ],
+    [
+     17.3,
+     48.97
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_215": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     48.97
+    ],
+    [
+     26.7,
+     48.97
+    ],
+    [
+     26.7,
+     50.07
+    ],
+    [
+     23.8,
+     50.07
+    ],
+    [
+     23.8,
+     48.97
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_216": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     48.97
+    ],
+    [
+     33.25,
+     48.97
+    ],
+    [
+     33.25,
+     50.07
+    ],
+    [
+     30.35,
+     50.07
+    ],
+    [
+     30.35,
+     48.97
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_217": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     48.97
+    ],
+    [
+     36.5,
+     48.97
+    ],
+    [
+     36.5,
+     50.07
+    ],
+    [
+     33.65,
+     50.07
+    ],
+    [
+     33.65,
+     48.97
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_218": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     48.97
+    ],
+    [
+     39.8,
+     48.97
+    ],
+    [
+     39.8,
+     50.07
+    ],
+    [
+     36.9,
+     50.07
+    ],
+    [
+     36.9,
+     48.97
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_219": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     48.97
+    ],
+    [
+     43.05,
+     48.97
+    ],
+    [
+     43.05,
+     50.07
+    ],
+    [
+     40.2,
+     50.07
+    ],
+    [
+     40.2,
+     48.97
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_220": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     47.67
+    ],
+    [
+     20.15,
+     47.67
+    ],
+    [
+     20.15,
+     48.72
+    ],
+    [
+     17.3,
+     48.72
+    ],
+    [
+     17.3,
+     47.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_221": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     47.67
+    ],
+    [
+     26.7,
+     47.67
+    ],
+    [
+     26.7,
+     48.72
+    ],
+    [
+     23.8,
+     48.72
+    ],
+    [
+     23.8,
+     47.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_222": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     47.67
+    ],
+    [
+     33.25,
+     47.67
+    ],
+    [
+     33.25,
+     48.72
+    ],
+    [
+     30.35,
+     48.72
+    ],
+    [
+     30.35,
+     47.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_223": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     47.67
+    ],
+    [
+     36.5,
+     47.67
+    ],
+    [
+     36.5,
+     48.72
+    ],
+    [
+     33.65,
+     48.72
+    ],
+    [
+     33.65,
+     47.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_224": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     47.67
+    ],
+    [
+     39.8,
+     47.67
+    ],
+    [
+     39.8,
+     48.72
+    ],
+    [
+     36.9,
+     48.72
+    ],
+    [
+     36.9,
+     47.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_225": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     47.67
+    ],
+    [
+     43.05,
+     47.67
+    ],
+    [
+     43.05,
+     48.72
+    ],
+    [
+     40.2,
+     48.72
+    ],
+    [
+     40.2,
+     47.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_226": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     47.67
+    ],
+    [
+     46.3,
+     47.67
+    ],
+    [
+     46.3,
+     48.72
+    ],
+    [
+     43.45,
+     48.72
+    ],
+    [
+     43.45,
+     47.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_227": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     46.32
+    ],
+    [
+     20.15,
+     46.32
+    ],
+    [
+     20.15,
+     47.42
+    ],
+    [
+     17.3,
+     47.42
+    ],
+    [
+     17.3,
+     46.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_228": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     46.32
+    ],
+    [
+     26.7,
+     46.32
+    ],
+    [
+     26.7,
+     47.42
+    ],
+    [
+     23.8,
+     47.42
+    ],
+    [
+     23.8,
+     46.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_229": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     46.32
+    ],
+    [
+     33.25,
+     46.32
+    ],
+    [
+     33.25,
+     47.42
+    ],
+    [
+     30.35,
+     47.42
+    ],
+    [
+     30.35,
+     46.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_230": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     46.32
+    ],
+    [
+     36.5,
+     46.32
+    ],
+    [
+     36.5,
+     47.42
+    ],
+    [
+     33.65,
+     47.42
+    ],
+    [
+     33.65,
+     46.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_231": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     46.32
+    ],
+    [
+     39.8,
+     46.32
+    ],
+    [
+     39.8,
+     47.42
+    ],
+    [
+     36.9,
+     47.42
+    ],
+    [
+     36.9,
+     46.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_232": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     46.32
+    ],
+    [
+     43.05,
+     46.32
+    ],
+    [
+     43.05,
+     47.42
+    ],
+    [
+     40.2,
+     47.42
+    ],
+    [
+     40.2,
+     46.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_233": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     46.32
+    ],
+    [
+     46.3,
+     46.32
+    ],
+    [
+     46.3,
+     47.42
+    ],
+    [
+     43.45,
+     47.42
+    ],
+    [
+     43.45,
+     46.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_234": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     45.02
+    ],
+    [
+     20.15,
+     45.02
+    ],
+    [
+     20.15,
+     46.07
+    ],
+    [
+     17.3,
+     46.07
+    ],
+    [
+     17.3,
+     45.02
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_235": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     45.02
+    ],
+    [
+     26.7,
+     45.02
+    ],
+    [
+     26.7,
+     46.07
+    ],
+    [
+     23.8,
+     46.07
+    ],
+    [
+     23.8,
+     45.02
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_236": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     45.02
+    ],
+    [
+     36.5,
+     45.02
+    ],
+    [
+     36.5,
+     46.07
+    ],
+    [
+     33.65,
+     46.07
+    ],
+    [
+     33.65,
+     45.02
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_237": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     45.02
+    ],
+    [
+     39.8,
+     45.02
+    ],
+    [
+     39.8,
+     46.07
+    ],
+    [
+     36.9,
+     46.07
+    ],
+    [
+     36.9,
+     45.02
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_238": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     45.02
+    ],
+    [
+     43.05,
+     45.02
+    ],
+    [
+     43.05,
+     46.07
+    ],
+    [
+     40.2,
+     46.07
+    ],
+    [
+     40.2,
+     45.02
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_239": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     45.02
+    ],
+    [
+     46.3,
+     45.02
+    ],
+    [
+     46.3,
+     46.07
+    ],
+    [
+     43.45,
+     46.07
+    ],
+    [
+     43.45,
+     45.02
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_240": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     43.72
+    ],
+    [
+     20.15,
+     43.72
+    ],
+    [
+     20.15,
+     44.82
+    ],
+    [
+     17.3,
+     44.82
+    ],
+    [
+     17.3,
+     43.72
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_241": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     43.72
+    ],
+    [
+     26.7,
+     43.72
+    ],
+    [
+     26.7,
+     44.82
+    ],
+    [
+     23.8,
+     44.82
+    ],
+    [
+     23.8,
+     43.72
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_242": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     43.72
+    ],
+    [
+     33.25,
+     43.72
+    ],
+    [
+     33.25,
+     44.82
+    ],
+    [
+     30.35,
+     44.82
+    ],
+    [
+     30.35,
+     43.72
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_243": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     43.72
+    ],
+    [
+     36.5,
+     43.72
+    ],
+    [
+     36.5,
+     44.82
+    ],
+    [
+     33.65,
+     44.82
+    ],
+    [
+     33.65,
+     43.72
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_244": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     43.72
+    ],
+    [
+     39.8,
+     43.72
+    ],
+    [
+     39.8,
+     44.82
+    ],
+    [
+     36.9,
+     44.82
+    ],
+    [
+     36.9,
+     43.72
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_245": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     43.72
+    ],
+    [
+     43.05,
+     43.72
+    ],
+    [
+     43.05,
+     44.82
+    ],
+    [
+     40.2,
+     44.82
+    ],
+    [
+     40.2,
+     43.72
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_246": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     42.42
+    ],
+    [
+     20.15,
+     42.42
+    ],
+    [
+     20.15,
+     43.52
+    ],
+    [
+     17.3,
+     43.52
+    ],
+    [
+     17.3,
+     42.42
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_247": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     42.42
+    ],
+    [
+     26.7,
+     42.42
+    ],
+    [
+     26.7,
+     43.52
+    ],
+    [
+     23.8,
+     43.52
+    ],
+    [
+     23.8,
+     42.42
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_248": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     42.42
+    ],
+    [
+     33.25,
+     42.42
+    ],
+    [
+     33.25,
+     43.52
+    ],
+    [
+     30.35,
+     43.52
+    ],
+    [
+     30.35,
+     42.42
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_249": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     42.42
+    ],
+    [
+     36.5,
+     42.42
+    ],
+    [
+     36.5,
+     43.52
+    ],
+    [
+     33.65,
+     43.52
+    ],
+    [
+     33.65,
+     42.42
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_250": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     42.42
+    ],
+    [
+     39.8,
+     42.42
+    ],
+    [
+     39.8,
+     43.52
+    ],
+    [
+     36.9,
+     43.52
+    ],
+    [
+     36.9,
+     42.42
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_251": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     42.42
+    ],
+    [
+     43.05,
+     42.42
+    ],
+    [
+     43.05,
+     43.52
+    ],
+    [
+     40.2,
+     43.52
+    ],
+    [
+     40.2,
+     42.42
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_252": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     42.42
+    ],
+    [
+     46.3,
+     42.42
+    ],
+    [
+     46.3,
+     43.52
+    ],
+    [
+     43.45,
+     43.52
+    ],
+    [
+     43.45,
+     42.42
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_253": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     41.07
+    ],
+    [
+     20.15,
+     41.07
+    ],
+    [
+     20.15,
+     42.17
+    ],
+    [
+     17.3,
+     42.17
+    ],
+    [
+     17.3,
+     41.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_254": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     41.07
+    ],
+    [
+     26.7,
+     41.07
+    ],
+    [
+     26.7,
+     42.17
+    ],
+    [
+     23.8,
+     42.17
+    ],
+    [
+     23.8,
+     41.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_255": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     41.07
+    ],
+    [
+     33.25,
+     41.07
+    ],
+    [
+     33.25,
+     42.17
+    ],
+    [
+     30.35,
+     42.17
+    ],
+    [
+     30.35,
+     41.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_256": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     41.07
+    ],
+    [
+     36.5,
+     41.07
+    ],
+    [
+     36.5,
+     42.17
+    ],
+    [
+     33.65,
+     42.17
+    ],
+    [
+     33.65,
+     41.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_257": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     41.07
+    ],
+    [
+     39.8,
+     41.07
+    ],
+    [
+     39.8,
+     42.17
+    ],
+    [
+     36.9,
+     42.17
+    ],
+    [
+     36.9,
+     41.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_258": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     41.07
+    ],
+    [
+     43.05,
+     41.07
+    ],
+    [
+     43.05,
+     42.17
+    ],
+    [
+     40.2,
+     42.17
+    ],
+    [
+     40.2,
+     41.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_259": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     41.07
+    ],
+    [
+     46.3,
+     41.07
+    ],
+    [
+     46.3,
+     42.17
+    ],
+    [
+     43.45,
+     42.17
+    ],
+    [
+     43.45,
+     41.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_260": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     39.82
+    ],
+    [
+     20.15,
+     39.82
+    ],
+    [
+     20.15,
+     40.87
+    ],
+    [
+     17.3,
+     40.87
+    ],
+    [
+     17.3,
+     39.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_261": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     39.82
+    ],
+    [
+     26.7,
+     39.82
+    ],
+    [
+     26.7,
+     40.87
+    ],
+    [
+     23.8,
+     40.87
+    ],
+    [
+     23.8,
+     39.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_262": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     39.82
+    ],
+    [
+     33.25,
+     39.82
+    ],
+    [
+     33.25,
+     40.87
+    ],
+    [
+     30.35,
+     40.87
+    ],
+    [
+     30.35,
+     39.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_263": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     39.82
+    ],
+    [
+     36.5,
+     39.82
+    ],
+    [
+     36.5,
+     40.87
+    ],
+    [
+     33.65,
+     40.87
+    ],
+    [
+     33.65,
+     39.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_264": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     39.82
+    ],
+    [
+     39.8,
+     39.82
+    ],
+    [
+     39.8,
+     40.87
+    ],
+    [
+     36.9,
+     40.87
+    ],
+    [
+     36.9,
+     39.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_265": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     39.82
+    ],
+    [
+     43.05,
+     39.82
+    ],
+    [
+     43.05,
+     40.87
+    ],
+    [
+     40.2,
+     40.87
+    ],
+    [
+     40.2,
+     39.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_266": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     39.82
+    ],
+    [
+     46.3,
+     39.82
+    ],
+    [
+     46.3,
+     40.87
+    ],
+    [
+     43.45,
+     40.87
+    ],
+    [
+     43.45,
+     39.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_267": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     38.47
+    ],
+    [
+     20.15,
+     38.47
+    ],
+    [
+     20.15,
+     39.57
+    ],
+    [
+     17.3,
+     39.57
+    ],
+    [
+     17.3,
+     38.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_268": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     38.47
+    ],
+    [
+     26.7,
+     38.47
+    ],
+    [
+     26.7,
+     39.57
+    ],
+    [
+     23.8,
+     39.57
+    ],
+    [
+     23.8,
+     38.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_269": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     38.47
+    ],
+    [
+     33.25,
+     38.47
+    ],
+    [
+     33.25,
+     39.57
+    ],
+    [
+     30.35,
+     39.57
+    ],
+    [
+     30.35,
+     38.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_270": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     38.47
+    ],
+    [
+     36.5,
+     38.47
+    ],
+    [
+     36.5,
+     39.57
+    ],
+    [
+     33.65,
+     39.57
+    ],
+    [
+     33.65,
+     38.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_271": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     38.47
+    ],
+    [
+     39.8,
+     38.47
+    ],
+    [
+     39.8,
+     39.57
+    ],
+    [
+     36.9,
+     39.57
+    ],
+    [
+     36.9,
+     38.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_272": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     38.47
+    ],
+    [
+     43.05,
+     38.47
+    ],
+    [
+     43.05,
+     39.57
+    ],
+    [
+     40.2,
+     39.57
+    ],
+    [
+     40.2,
+     38.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_273": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     38.47
+    ],
+    [
+     46.3,
+     38.47
+    ],
+    [
+     46.3,
+     39.57
+    ],
+    [
+     43.45,
+     39.57
+    ],
+    [
+     43.45,
+     38.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_274": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     37.17
+    ],
+    [
+     20.15,
+     37.17
+    ],
+    [
+     20.15,
+     38.27
+    ],
+    [
+     17.3,
+     38.27
+    ],
+    [
+     17.3,
+     37.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_275": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     37.17
+    ],
+    [
+     26.7,
+     37.17
+    ],
+    [
+     26.7,
+     38.27
+    ],
+    [
+     23.8,
+     38.27
+    ],
+    [
+     23.8,
+     37.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_276": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     37.17
+    ],
+    [
+     33.25,
+     37.17
+    ],
+    [
+     33.25,
+     38.27
+    ],
+    [
+     30.35,
+     38.27
+    ],
+    [
+     30.35,
+     37.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_277": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     37.17
+    ],
+    [
+     36.5,
+     37.17
+    ],
+    [
+     36.5,
+     38.27
+    ],
+    [
+     33.65,
+     38.27
+    ],
+    [
+     33.65,
+     37.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_278": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     37.17
+    ],
+    [
+     39.8,
+     37.17
+    ],
+    [
+     39.8,
+     38.27
+    ],
+    [
+     36.9,
+     38.27
+    ],
+    [
+     36.9,
+     37.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_279": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     37.17
+    ],
+    [
+     43.05,
+     37.17
+    ],
+    [
+     43.05,
+     38.27
+    ],
+    [
+     40.2,
+     38.27
+    ],
+    [
+     40.2,
+     37.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_280": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     37.17
+    ],
+    [
+     46.3,
+     37.17
+    ],
+    [
+     46.3,
+     38.27
+    ],
+    [
+     43.45,
+     38.27
+    ],
+    [
+     43.45,
+     37.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_281": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     35.82
+    ],
+    [
+     20.15,
+     35.82
+    ],
+    [
+     20.15,
+     36.92
+    ],
+    [
+     17.3,
+     36.92
+    ],
+    [
+     17.3,
+     35.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_282": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     35.87
+    ],
+    [
+     26.7,
+     35.87
+    ],
+    [
+     26.7,
+     36.92
+    ],
+    [
+     23.8,
+     36.92
+    ],
+    [
+     23.8,
+     35.87
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_283": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     35.82
+    ],
+    [
+     33.25,
+     35.82
+    ],
+    [
+     33.25,
+     36.92
+    ],
+    [
+     30.35,
+     36.92
+    ],
+    [
+     30.35,
+     35.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_284": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     35.82
+    ],
+    [
+     36.5,
+     35.82
+    ],
+    [
+     36.5,
+     36.92
+    ],
+    [
+     33.65,
+     36.92
+    ],
+    [
+     33.65,
+     35.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_285": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     35.82
+    ],
+    [
+     39.8,
+     35.82
+    ],
+    [
+     39.8,
+     36.92
+    ],
+    [
+     36.9,
+     36.92
+    ],
+    [
+     36.9,
+     35.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_286": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     35.87
+    ],
+    [
+     43.05,
+     35.87
+    ],
+    [
+     43.05,
+     36.92
+    ],
+    [
+     40.2,
+     36.92
+    ],
+    [
+     40.2,
+     35.87
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_287": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     34.57
+    ],
+    [
+     20.15,
+     34.57
+    ],
+    [
+     20.15,
+     35.62
+    ],
+    [
+     17.3,
+     35.62
+    ],
+    [
+     17.3,
+     34.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_288": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     34.57
+    ],
+    [
+     26.7,
+     34.57
+    ],
+    [
+     26.7,
+     35.62
+    ],
+    [
+     23.8,
+     35.62
+    ],
+    [
+     23.8,
+     34.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_289": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     34.57
+    ],
+    [
+     33.25,
+     34.57
+    ],
+    [
+     33.25,
+     35.62
+    ],
+    [
+     30.35,
+     35.62
+    ],
+    [
+     30.35,
+     34.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_290": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     34.57
+    ],
+    [
+     36.5,
+     34.57
+    ],
+    [
+     36.5,
+     35.62
+    ],
+    [
+     33.65,
+     35.62
+    ],
+    [
+     33.65,
+     34.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_291": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     34.57
+    ],
+    [
+     39.8,
+     34.57
+    ],
+    [
+     39.8,
+     35.62
+    ],
+    [
+     36.9,
+     35.62
+    ],
+    [
+     36.9,
+     34.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_292": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     34.57
+    ],
+    [
+     43.05,
+     34.57
+    ],
+    [
+     43.05,
+     35.62
+    ],
+    [
+     40.2,
+     35.62
+    ],
+    [
+     40.2,
+     34.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_293": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     34.57
+    ],
+    [
+     46.3,
+     34.57
+    ],
+    [
+     46.3,
+     35.62
+    ],
+    [
+     43.45,
+     35.62
+    ],
+    [
+     43.45,
+     34.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_294": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     33.22
+    ],
+    [
+     20.15,
+     33.22
+    ],
+    [
+     20.15,
+     34.32
+    ],
+    [
+     17.3,
+     34.32
+    ],
+    [
+     17.3,
+     33.22
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_295": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     33.22
+    ],
+    [
+     26.7,
+     33.22
+    ],
+    [
+     26.7,
+     34.32
+    ],
+    [
+     23.8,
+     34.32
+    ],
+    [
+     23.8,
+     33.22
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_296": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     33.22
+    ],
+    [
+     33.25,
+     33.22
+    ],
+    [
+     33.25,
+     34.32
+    ],
+    [
+     30.35,
+     34.32
+    ],
+    [
+     30.35,
+     33.22
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_297": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     33.22
+    ],
+    [
+     36.5,
+     33.22
+    ],
+    [
+     36.5,
+     34.32
+    ],
+    [
+     33.65,
+     34.32
+    ],
+    [
+     33.65,
+     33.22
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_298": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     33.27
+    ],
+    [
+     39.8,
+     33.27
+    ],
+    [
+     39.8,
+     34.32
+    ],
+    [
+     36.9,
+     34.32
+    ],
+    [
+     36.9,
+     33.27
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_299": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     33.27
+    ],
+    [
+     43.05,
+     33.27
+    ],
+    [
+     43.05,
+     34.32
+    ],
+    [
+     40.2,
+     34.32
+    ],
+    [
+     40.2,
+     33.27
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_300": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     33.22
+    ],
+    [
+     46.3,
+     33.22
+    ],
+    [
+     46.3,
+     34.32
+    ],
+    [
+     43.45,
+     34.32
+    ],
+    [
+     43.45,
+     33.22
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_301": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     14.0,
+     31.92
+    ],
+    [
+     16.9,
+     31.92
+    ],
+    [
+     16.9,
+     33.02
+    ],
+    [
+     14.0,
+     33.02
+    ],
+    [
+     14.0,
+     31.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_302": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     31.92
+    ],
+    [
+     20.15,
+     31.92
+    ],
+    [
+     20.15,
+     33.02
+    ],
+    [
+     17.3,
+     33.02
+    ],
+    [
+     17.3,
+     31.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_303": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     31.92
+    ],
+    [
+     26.7,
+     31.92
+    ],
+    [
+     26.7,
+     33.02
+    ],
+    [
+     23.8,
+     33.02
+    ],
+    [
+     23.8,
+     31.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_304": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     31.92
+    ],
+    [
+     33.25,
+     31.92
+    ],
+    [
+     33.25,
+     33.02
+    ],
+    [
+     30.35,
+     33.02
+    ],
+    [
+     30.35,
+     31.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_305": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     31.92
+    ],
+    [
+     36.5,
+     31.92
+    ],
+    [
+     36.5,
+     33.02
+    ],
+    [
+     33.65,
+     33.02
+    ],
+    [
+     33.65,
+     31.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_306": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     31.92
+    ],
+    [
+     39.8,
+     31.92
+    ],
+    [
+     39.8,
+     33.02
+    ],
+    [
+     36.9,
+     33.02
+    ],
+    [
+     36.9,
+     31.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_307": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     31.92
+    ],
+    [
+     43.05,
+     31.92
+    ],
+    [
+     43.05,
+     33.02
+    ],
+    [
+     40.2,
+     33.02
+    ],
+    [
+     40.2,
+     31.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_308": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.25,
+     30.57
+    ],
+    [
+     20.15,
+     30.57
+    ],
+    [
+     20.15,
+     31.67
+    ],
+    [
+     17.25,
+     31.67
+    ],
+    [
+     17.25,
+     30.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_309": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     30.57
+    ],
+    [
+     26.7,
+     30.57
+    ],
+    [
+     26.7,
+     31.67
+    ],
+    [
+     23.8,
+     31.67
+    ],
+    [
+     23.8,
+     30.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_310": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     30.57
+    ],
+    [
+     33.25,
+     30.57
+    ],
+    [
+     33.25,
+     31.67
+    ],
+    [
+     30.35,
+     31.67
+    ],
+    [
+     30.35,
+     30.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_311": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     30.57
+    ],
+    [
+     36.5,
+     30.57
+    ],
+    [
+     36.5,
+     31.67
+    ],
+    [
+     33.65,
+     31.67
+    ],
+    [
+     33.65,
+     30.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_312": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     30.57
+    ],
+    [
+     39.8,
+     30.57
+    ],
+    [
+     39.8,
+     31.67
+    ],
+    [
+     36.9,
+     31.67
+    ],
+    [
+     36.9,
+     30.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_313": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     30.57
+    ],
+    [
+     43.05,
+     30.57
+    ],
+    [
+     43.05,
+     31.67
+    ],
+    [
+     40.2,
+     31.67
+    ],
+    [
+     40.2,
+     30.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_314": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     30.57
+    ],
+    [
+     46.3,
+     30.57
+    ],
+    [
+     46.3,
+     31.67
+    ],
+    [
+     43.45,
+     31.67
+    ],
+    [
+     43.45,
+     30.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_315": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.25,
+     29.32
+    ],
+    [
+     20.15,
+     29.32
+    ],
+    [
+     20.15,
+     30.42
+    ],
+    [
+     17.25,
+     30.42
+    ],
+    [
+     17.25,
+     29.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_316": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     29.32
+    ],
+    [
+     26.7,
+     29.32
+    ],
+    [
+     26.7,
+     30.42
+    ],
+    [
+     23.8,
+     30.42
+    ],
+    [
+     23.8,
+     29.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_317": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     29.32
+    ],
+    [
+     33.25,
+     29.32
+    ],
+    [
+     33.25,
+     30.42
+    ],
+    [
+     30.35,
+     30.42
+    ],
+    [
+     30.35,
+     29.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_318": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     29.32
+    ],
+    [
+     36.5,
+     29.32
+    ],
+    [
+     36.5,
+     30.42
+    ],
+    [
+     33.65,
+     30.42
+    ],
+    [
+     33.65,
+     29.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_319": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     29.32
+    ],
+    [
+     39.8,
+     29.32
+    ],
+    [
+     39.8,
+     30.42
+    ],
+    [
+     36.9,
+     30.42
+    ],
+    [
+     36.9,
+     29.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_320": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     29.32
+    ],
+    [
+     43.05,
+     29.32
+    ],
+    [
+     43.05,
+     30.42
+    ],
+    [
+     40.2,
+     30.42
+    ],
+    [
+     40.2,
+     29.32
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_321": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     28.02
+    ],
+    [
+     20.15,
+     28.02
+    ],
+    [
+     20.15,
+     29.07
+    ],
+    [
+     17.3,
+     29.07
+    ],
+    [
+     17.3,
+     28.02
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_322": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     28.02
+    ],
+    [
+     26.7,
+     28.02
+    ],
+    [
+     26.7,
+     29.07
+    ],
+    [
+     23.8,
+     29.07
+    ],
+    [
+     23.8,
+     28.02
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_323": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     28.02
+    ],
+    [
+     33.25,
+     28.02
+    ],
+    [
+     33.25,
+     29.07
+    ],
+    [
+     30.35,
+     29.07
+    ],
+    [
+     30.35,
+     28.02
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_324": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     28.02
+    ],
+    [
+     36.5,
+     28.02
+    ],
+    [
+     36.5,
+     29.07
+    ],
+    [
+     33.65,
+     29.07
+    ],
+    [
+     33.65,
+     28.02
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_325": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     28.02
+    ],
+    [
+     39.8,
+     28.02
+    ],
+    [
+     39.8,
+     29.07
+    ],
+    [
+     36.9,
+     29.07
+    ],
+    [
+     36.9,
+     28.02
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_326": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     28.02
+    ],
+    [
+     46.3,
+     28.02
+    ],
+    [
+     46.3,
+     29.07
+    ],
+    [
+     43.45,
+     29.07
+    ],
+    [
+     43.45,
+     28.02
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_327": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     26.67
+    ],
+    [
+     20.15,
+     26.67
+    ],
+    [
+     20.15,
+     27.77
+    ],
+    [
+     17.3,
+     27.77
+    ],
+    [
+     17.3,
+     26.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_328": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     26.67
+    ],
+    [
+     26.7,
+     26.67
+    ],
+    [
+     26.7,
+     27.77
+    ],
+    [
+     23.8,
+     27.77
+    ],
+    [
+     23.8,
+     26.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_329": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     26.67
+    ],
+    [
+     33.25,
+     26.67
+    ],
+    [
+     33.25,
+     27.77
+    ],
+    [
+     30.35,
+     27.77
+    ],
+    [
+     30.35,
+     26.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_330": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     26.67
+    ],
+    [
+     36.5,
+     26.67
+    ],
+    [
+     36.5,
+     27.77
+    ],
+    [
+     33.65,
+     27.77
+    ],
+    [
+     33.65,
+     26.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_331": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     26.67
+    ],
+    [
+     39.8,
+     26.67
+    ],
+    [
+     39.8,
+     27.77
+    ],
+    [
+     36.9,
+     27.77
+    ],
+    [
+     36.9,
+     26.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_332": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     26.67
+    ],
+    [
+     43.05,
+     26.67
+    ],
+    [
+     43.05,
+     27.77
+    ],
+    [
+     40.2,
+     27.77
+    ],
+    [
+     40.2,
+     26.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_333": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     26.67
+    ],
+    [
+     46.3,
+     26.67
+    ],
+    [
+     46.3,
+     27.77
+    ],
+    [
+     43.45,
+     27.77
+    ],
+    [
+     43.45,
+     26.67
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_334": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     25.37
+    ],
+    [
+     20.15,
+     25.37
+    ],
+    [
+     20.15,
+     26.47
+    ],
+    [
+     17.3,
+     26.47
+    ],
+    [
+     17.3,
+     25.37
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_335": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     25.37
+    ],
+    [
+     26.7,
+     25.37
+    ],
+    [
+     26.7,
+     26.47
+    ],
+    [
+     23.8,
+     26.47
+    ],
+    [
+     23.8,
+     25.37
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_336": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     25.37
+    ],
+    [
+     33.25,
+     25.37
+    ],
+    [
+     33.25,
+     26.47
+    ],
+    [
+     30.35,
+     26.47
+    ],
+    [
+     30.35,
+     25.37
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_337": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     25.37
+    ],
+    [
+     36.5,
+     25.37
+    ],
+    [
+     36.5,
+     26.47
+    ],
+    [
+     33.65,
+     26.47
+    ],
+    [
+     33.65,
+     25.37
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_338": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     25.37
+    ],
+    [
+     39.8,
+     25.37
+    ],
+    [
+     39.8,
+     26.47
+    ],
+    [
+     36.9,
+     26.47
+    ],
+    [
+     36.9,
+     25.37
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_339": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     25.37
+    ],
+    [
+     43.05,
+     25.37
+    ],
+    [
+     43.05,
+     26.47
+    ],
+    [
+     40.2,
+     26.47
+    ],
+    [
+     40.2,
+     25.37
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_340": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     25.37
+    ],
+    [
+     46.3,
+     25.37
+    ],
+    [
+     46.3,
+     26.47
+    ],
+    [
+     43.45,
+     26.47
+    ],
+    [
+     43.45,
+     25.37
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_341": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     24.07
+    ],
+    [
+     20.15,
+     24.07
+    ],
+    [
+     20.15,
+     25.17
+    ],
+    [
+     17.3,
+     25.17
+    ],
+    [
+     17.3,
+     24.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_342": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     24.07
+    ],
+    [
+     26.7,
+     24.07
+    ],
+    [
+     26.7,
+     25.17
+    ],
+    [
+     23.8,
+     25.17
+    ],
+    [
+     23.8,
+     24.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_343": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     24.07
+    ],
+    [
+     33.25,
+     24.07
+    ],
+    [
+     33.25,
+     25.17
+    ],
+    [
+     30.35,
+     25.17
+    ],
+    [
+     30.35,
+     24.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_344": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     24.07
+    ],
+    [
+     36.5,
+     24.07
+    ],
+    [
+     36.5,
+     25.17
+    ],
+    [
+     33.65,
+     25.17
+    ],
+    [
+     33.65,
+     24.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_345": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     24.07
+    ],
+    [
+     39.75,
+     24.07
+    ],
+    [
+     39.75,
+     25.17
+    ],
+    [
+     36.9,
+     25.17
+    ],
+    [
+     36.9,
+     24.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_346": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     24.07
+    ],
+    [
+     43.05,
+     24.07
+    ],
+    [
+     43.05,
+     25.17
+    ],
+    [
+     40.2,
+     25.17
+    ],
+    [
+     40.2,
+     24.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_347": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     24.07
+    ],
+    [
+     46.3,
+     24.07
+    ],
+    [
+     46.3,
+     25.17
+    ],
+    [
+     43.45,
+     25.17
+    ],
+    [
+     43.45,
+     24.07
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_348": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     22.77
+    ],
+    [
+     20.15,
+     22.77
+    ],
+    [
+     20.15,
+     23.87
+    ],
+    [
+     17.3,
+     23.87
+    ],
+    [
+     17.3,
+     22.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_349": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     22.77
+    ],
+    [
+     26.7,
+     22.77
+    ],
+    [
+     26.7,
+     23.87
+    ],
+    [
+     23.8,
+     23.87
+    ],
+    [
+     23.8,
+     22.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_350": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     22.77
+    ],
+    [
+     33.25,
+     22.77
+    ],
+    [
+     33.25,
+     23.87
+    ],
+    [
+     30.35,
+     23.87
+    ],
+    [
+     30.35,
+     22.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_351": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     22.77
+    ],
+    [
+     36.5,
+     22.77
+    ],
+    [
+     36.5,
+     23.87
+    ],
+    [
+     33.65,
+     23.87
+    ],
+    [
+     33.65,
+     22.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_352": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     22.77
+    ],
+    [
+     39.8,
+     22.77
+    ],
+    [
+     39.8,
+     23.87
+    ],
+    [
+     36.9,
+     23.87
+    ],
+    [
+     36.9,
+     22.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_353": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     22.77
+    ],
+    [
+     43.05,
+     22.77
+    ],
+    [
+     43.05,
+     23.87
+    ],
+    [
+     40.2,
+     23.87
+    ],
+    [
+     40.2,
+     22.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_354": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     22.77
+    ],
+    [
+     46.3,
+     22.77
+    ],
+    [
+     46.3,
+     23.87
+    ],
+    [
+     43.45,
+     23.87
+    ],
+    [
+     43.45,
+     22.77
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_355": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     21.47
+    ],
+    [
+     20.15,
+     21.47
+    ],
+    [
+     20.15,
+     22.52
+    ],
+    [
+     17.3,
+     22.52
+    ],
+    [
+     17.3,
+     21.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_356": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     21.47
+    ],
+    [
+     26.7,
+     21.47
+    ],
+    [
+     26.7,
+     22.52
+    ],
+    [
+     23.8,
+     22.52
+    ],
+    [
+     23.8,
+     21.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_357": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     21.47
+    ],
+    [
+     33.25,
+     21.47
+    ],
+    [
+     33.25,
+     22.52
+    ],
+    [
+     30.35,
+     22.52
+    ],
+    [
+     30.35,
+     21.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_358": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     21.47
+    ],
+    [
+     36.5,
+     21.47
+    ],
+    [
+     36.5,
+     22.52
+    ],
+    [
+     33.65,
+     22.52
+    ],
+    [
+     33.65,
+     21.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_359": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     21.47
+    ],
+    [
+     39.8,
+     21.47
+    ],
+    [
+     39.8,
+     22.52
+    ],
+    [
+     36.9,
+     22.52
+    ],
+    [
+     36.9,
+     21.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_360": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     21.47
+    ],
+    [
+     43.05,
+     21.47
+    ],
+    [
+     43.05,
+     22.52
+    ],
+    [
+     40.2,
+     22.52
+    ],
+    [
+     40.2,
+     21.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_361": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     21.47
+    ],
+    [
+     46.3,
+     21.47
+    ],
+    [
+     46.3,
+     22.52
+    ],
+    [
+     43.45,
+     22.52
+    ],
+    [
+     43.45,
+     21.47
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_362": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     20.17
+    ],
+    [
+     20.15,
+     20.17
+    ],
+    [
+     20.15,
+     21.22
+    ],
+    [
+     17.3,
+     21.22
+    ],
+    [
+     17.3,
+     20.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_363": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     20.17
+    ],
+    [
+     26.7,
+     20.17
+    ],
+    [
+     26.7,
+     21.22
+    ],
+    [
+     23.8,
+     21.22
+    ],
+    [
+     23.8,
+     20.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_364": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     20.17
+    ],
+    [
+     36.5,
+     20.17
+    ],
+    [
+     36.5,
+     21.22
+    ],
+    [
+     33.65,
+     21.22
+    ],
+    [
+     33.65,
+     20.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_365": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     20.17
+    ],
+    [
+     39.8,
+     20.17
+    ],
+    [
+     39.8,
+     21.22
+    ],
+    [
+     36.9,
+     21.22
+    ],
+    [
+     36.9,
+     20.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_366": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     20.17
+    ],
+    [
+     43.05,
+     20.17
+    ],
+    [
+     43.05,
+     21.22
+    ],
+    [
+     40.2,
+     21.22
+    ],
+    [
+     40.2,
+     20.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_367": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     20.17
+    ],
+    [
+     46.3,
+     20.17
+    ],
+    [
+     46.3,
+     21.22
+    ],
+    [
+     43.45,
+     21.22
+    ],
+    [
+     43.45,
+     20.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_368": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     18.82
+    ],
+    [
+     20.15,
+     18.82
+    ],
+    [
+     20.15,
+     19.92
+    ],
+    [
+     17.3,
+     19.92
+    ],
+    [
+     17.3,
+     18.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_369": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     18.82
+    ],
+    [
+     26.7,
+     18.82
+    ],
+    [
+     26.7,
+     19.92
+    ],
+    [
+     23.8,
+     19.92
+    ],
+    [
+     23.8,
+     18.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_370": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     18.82
+    ],
+    [
+     33.25,
+     18.82
+    ],
+    [
+     33.25,
+     19.92
+    ],
+    [
+     30.35,
+     19.92
+    ],
+    [
+     30.35,
+     18.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_371": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     18.82
+    ],
+    [
+     36.5,
+     18.82
+    ],
+    [
+     36.5,
+     19.92
+    ],
+    [
+     33.65,
+     19.92
+    ],
+    [
+     33.65,
+     18.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_372": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     18.82
+    ],
+    [
+     39.8,
+     18.82
+    ],
+    [
+     39.8,
+     19.92
+    ],
+    [
+     36.9,
+     19.92
+    ],
+    [
+     36.9,
+     18.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_373": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     18.82
+    ],
+    [
+     43.05,
+     18.82
+    ],
+    [
+     43.05,
+     19.92
+    ],
+    [
+     40.2,
+     19.92
+    ],
+    [
+     40.2,
+     18.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_374": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     18.82
+    ],
+    [
+     46.3,
+     18.82
+    ],
+    [
+     46.3,
+     19.92
+    ],
+    [
+     43.45,
+     19.92
+    ],
+    [
+     43.45,
+     18.82
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_375": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     17.52
+    ],
+    [
+     20.15,
+     17.52
+    ],
+    [
+     20.15,
+     18.57
+    ],
+    [
+     17.3,
+     18.57
+    ],
+    [
+     17.3,
+     17.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_376": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     17.52
+    ],
+    [
+     26.7,
+     17.52
+    ],
+    [
+     26.7,
+     18.57
+    ],
+    [
+     23.8,
+     18.57
+    ],
+    [
+     23.8,
+     17.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_377": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     17.52
+    ],
+    [
+     33.25,
+     17.52
+    ],
+    [
+     33.25,
+     18.57
+    ],
+    [
+     30.35,
+     18.57
+    ],
+    [
+     30.35,
+     17.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_378": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     17.52
+    ],
+    [
+     36.5,
+     17.52
+    ],
+    [
+     36.5,
+     18.57
+    ],
+    [
+     33.65,
+     18.57
+    ],
+    [
+     33.65,
+     17.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_379": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     17.52
+    ],
+    [
+     39.8,
+     17.52
+    ],
+    [
+     39.8,
+     18.57
+    ],
+    [
+     36.9,
+     18.57
+    ],
+    [
+     36.9,
+     17.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_380": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     17.52
+    ],
+    [
+     43.05,
+     17.52
+    ],
+    [
+     43.05,
+     18.57
+    ],
+    [
+     40.2,
+     18.57
+    ],
+    [
+     40.2,
+     17.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_381": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     17.52
+    ],
+    [
+     46.3,
+     17.52
+    ],
+    [
+     46.3,
+     18.57
+    ],
+    [
+     43.45,
+     18.57
+    ],
+    [
+     43.45,
+     17.52
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_382": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     16.17
+    ],
+    [
+     20.15,
+     16.17
+    ],
+    [
+     20.15,
+     17.27
+    ],
+    [
+     17.3,
+     17.27
+    ],
+    [
+     17.3,
+     16.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_383": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     16.17
+    ],
+    [
+     26.7,
+     16.17
+    ],
+    [
+     26.7,
+     17.27
+    ],
+    [
+     23.8,
+     17.27
+    ],
+    [
+     23.8,
+     16.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_384": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     16.17
+    ],
+    [
+     36.5,
+     16.17
+    ],
+    [
+     36.5,
+     17.27
+    ],
+    [
+     33.65,
+     17.27
+    ],
+    [
+     33.65,
+     16.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_385": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     16.17
+    ],
+    [
+     39.8,
+     16.17
+    ],
+    [
+     39.8,
+     17.27
+    ],
+    [
+     36.9,
+     17.27
+    ],
+    [
+     36.9,
+     16.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_386": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     16.17
+    ],
+    [
+     43.05,
+     16.17
+    ],
+    [
+     43.05,
+     17.27
+    ],
+    [
+     40.2,
+     17.27
+    ],
+    [
+     40.2,
+     16.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_387": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     16.17
+    ],
+    [
+     46.3,
+     16.17
+    ],
+    [
+     46.3,
+     17.27
+    ],
+    [
+     43.45,
+     17.27
+    ],
+    [
+     43.45,
+     16.17
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_388": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.3,
+     14.92
+    ],
+    [
+     20.15,
+     14.92
+    ],
+    [
+     20.15,
+     15.97
+    ],
+    [
+     17.3,
+     15.97
+    ],
+    [
+     17.3,
+     14.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_389": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     14.92
+    ],
+    [
+     26.7,
+     14.92
+    ],
+    [
+     26.7,
+     15.97
+    ],
+    [
+     23.8,
+     15.97
+    ],
+    [
+     23.8,
+     14.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_390": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     14.92
+    ],
+    [
+     33.25,
+     14.92
+    ],
+    [
+     33.25,
+     15.97
+    ],
+    [
+     30.35,
+     15.97
+    ],
+    [
+     30.35,
+     14.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_391": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     14.92
+    ],
+    [
+     36.5,
+     14.92
+    ],
+    [
+     36.5,
+     15.97
+    ],
+    [
+     33.65,
+     15.97
+    ],
+    [
+     33.65,
+     14.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_392": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     14.92
+    ],
+    [
+     39.8,
+     14.92
+    ],
+    [
+     39.8,
+     15.97
+    ],
+    [
+     36.9,
+     15.97
+    ],
+    [
+     36.9,
+     14.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_393": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     14.92
+    ],
+    [
+     43.05,
+     14.92
+    ],
+    [
+     43.05,
+     15.97
+    ],
+    [
+     40.2,
+     15.97
+    ],
+    [
+     40.2,
+     14.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_394": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     14.92
+    ],
+    [
+     46.3,
+     14.92
+    ],
+    [
+     46.3,
+     15.97
+    ],
+    [
+     43.45,
+     15.97
+    ],
+    [
+     43.45,
+     14.92
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_395": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     17.25,
+     13.57
+    ],
+    [
+     20.15,
+     13.57
+    ],
+    [
+     20.15,
+     14.67
+    ],
+    [
+     17.25,
+     14.67
+    ],
+    [
+     17.25,
+     13.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_396": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     23.8,
+     13.57
+    ],
+    [
+     26.7,
+     13.57
+    ],
+    [
+     26.7,
+     14.67
+    ],
+    [
+     23.8,
+     14.67
+    ],
+    [
+     23.8,
+     13.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_397": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     30.35,
+     13.57
+    ],
+    [
+     33.25,
+     13.57
+    ],
+    [
+     33.25,
+     14.67
+    ],
+    [
+     30.35,
+     14.67
+    ],
+    [
+     30.35,
+     13.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_398": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     33.65,
+     13.57
+    ],
+    [
+     36.5,
+     13.57
+    ],
+    [
+     36.5,
+     14.67
+    ],
+    [
+     33.65,
+     14.67
+    ],
+    [
+     33.65,
+     13.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_399": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     36.9,
+     13.57
+    ],
+    [
+     39.8,
+     13.57
+    ],
+    [
+     39.8,
+     14.67
+    ],
+    [
+     36.9,
+     14.67
+    ],
+    [
+     36.9,
+     13.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_400": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     40.2,
+     13.57
+    ],
+    [
+     43.05,
+     13.57
+    ],
+    [
+     43.05,
+     14.67
+    ],
+    [
+     40.2,
+     14.67
+    ],
+    [
+     40.2,
+     13.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  },
+  "det_frontal_401": {
+   "vista": "det_frontal",
+   "puntos": [
+    [
+     43.45,
+     13.57
+    ],
+    [
+     46.3,
+     13.57
+    ],
+    [
+     46.3,
+     14.67
+    ],
+    [
+     43.45,
+     14.67
+    ],
+    [
+     43.45,
+     13.57
+    ]
+   ],
+   "nota": "hueco leído por el lector de rectángulos"
+  }
+ },
+ "lineas": [
+  "det_frontal_0",
+  "det_frontal_1",
+  "det_frontal_2",
+  "det_frontal_3",
+  "det_frontal_4",
+  "det_frontal_5",
+  "det_frontal_6",
+  "det_frontal_7",
+  "det_frontal_8",
+  "det_frontal_9",
+  "det_frontal_10",
+  "det_frontal_11",
+  "det_frontal_12",
+  "det_frontal_13",
+  "det_frontal_14",
+  "det_frontal_15",
+  "det_frontal_16",
+  "det_frontal_17",
+  "det_frontal_18",
+  "det_frontal_19",
+  "det_frontal_20",
+  "det_frontal_21",
+  "det_frontal_22",
+  "det_frontal_23",
+  "det_frontal_24",
+  "det_frontal_25",
+  "det_frontal_26",
+  "det_frontal_27",
+  "det_frontal_28",
+  "det_frontal_29",
+  "det_frontal_30",
+  "det_frontal_31",
+  "det_frontal_32",
+  "det_frontal_33",
+  "det_frontal_34",
+  "det_frontal_35",
+  "det_frontal_36",
+  "det_frontal_37",
+  "det_frontal_38",
+  "det_frontal_39",
+  "det_frontal_40",
+  "det_frontal_41",
+  "det_frontal_42",
+  "det_frontal_43",
+  "det_frontal_44",
+  "det_frontal_45",
+  "det_frontal_46",
+  "det_frontal_47",
+  "det_frontal_48",
+  "det_frontal_49",
+  "det_frontal_50",
+  "det_frontal_51",
+  "det_frontal_52",
+  "det_frontal_53",
+  "det_frontal_54",
+  "det_frontal_55",
+  "det_frontal_56",
+  "det_frontal_57",
+  "det_frontal_58",
+  "det_frontal_59",
+  "det_frontal_60",
+  "det_frontal_61",
+  "det_frontal_62",
+  "det_frontal_63",
+  "det_frontal_64",
+  "det_frontal_65",
+  "det_frontal_66",
+  "det_frontal_67",
+  "det_frontal_68",
+  "det_frontal_69",
+  "det_frontal_70",
+  "det_frontal_71",
+  "det_frontal_72",
+  "det_frontal_73",
+  "det_frontal_74",
+  "det_frontal_75",
+  "det_frontal_76",
+  "det_frontal_77",
+  "det_frontal_78",
+  "det_frontal_79",
+  "det_frontal_80",
+  "det_frontal_81",
+  "det_frontal_82",
+  "det_frontal_83",
+  "det_frontal_84",
+  "det_frontal_85",
+  "det_frontal_86",
+  "det_frontal_87",
+  "det_frontal_88",
+  "det_frontal_89",
+  "det_frontal_90",
+  "det_frontal_91",
+  "det_frontal_92",
+  "det_frontal_93",
+  "det_frontal_94",
+  "det_frontal_95",
+  "det_frontal_96",
+  "det_frontal_97",
+  "det_frontal_98",
+  "det_frontal_99",
+  "det_frontal_100",
+  "det_frontal_101",
+  "det_frontal_102",
+  "det_frontal_103",
+  "det_frontal_104",
+  "det_frontal_105",
+  "det_frontal_106",
+  "det_frontal_107",
+  "det_frontal_108",
+  "det_frontal_109",
+  "det_frontal_110",
+  "det_frontal_111",
+  "det_frontal_112",
+  "det_frontal_113",
+  "det_frontal_114",
+  "det_frontal_115",
+  "det_frontal_116",
+  "det_frontal_117",
+  "det_frontal_118",
+  "det_frontal_119",
+  "det_frontal_120",
+  "det_frontal_121",
+  "det_frontal_122",
+  "det_frontal_123",
+  "det_frontal_124",
+  "det_frontal_125",
+  "det_frontal_126",
+  "det_frontal_127",
+  "det_frontal_128",
+  "det_frontal_129",
+  "det_frontal_130",
+  "det_frontal_131",
+  "det_frontal_132",
+  "det_frontal_133",
+  "det_frontal_134",
+  "det_frontal_135",
+  "det_frontal_136",
+  "det_frontal_137",
+  "det_frontal_138",
+  "det_frontal_139",
+  "det_frontal_140",
+  "det_frontal_141",
+  "det_frontal_142",
+  "det_frontal_143",
+  "det_frontal_144",
+  "det_frontal_145",
+  "det_frontal_146",
+  "det_frontal_147",
+  "det_frontal_148",
+  "det_frontal_149",
+  "det_frontal_150",
+  "det_frontal_151",
+  "det_frontal_152",
+  "det_frontal_153",
+  "det_frontal_154",
+  "det_frontal_155",
+  "det_frontal_156",
+  "det_frontal_157",
+  "det_frontal_158",
+  "det_frontal_159",
+  "det_frontal_160",
+  "det_frontal_161",
+  "det_frontal_162",
+  "det_frontal_163",
+  "det_frontal_164",
+  "det_frontal_165",
+  "det_frontal_166",
+  "det_frontal_167",
+  "det_frontal_168",
+  "det_frontal_169",
+  "det_frontal_170",
+  "det_frontal_171",
+  "det_frontal_172",
+  "det_frontal_173",
+  "det_frontal_174",
+  "det_frontal_175",
+  "det_frontal_176",
+  "det_frontal_177",
+  "det_frontal_178",
+  "det_frontal_179",
+  "det_frontal_180",
+  "det_frontal_181",
+  "det_frontal_182",
+  "det_frontal_183",
+  "det_frontal_184",
+  "det_frontal_185",
+  "det_frontal_186",
+  "det_frontal_187",
+  "det_frontal_188",
+  "det_frontal_189",
+  "det_frontal_190",
+  "det_frontal_191",
+  "det_frontal_192",
+  "det_frontal_193",
+  "det_frontal_194",
+  "det_frontal_195",
+  "det_frontal_196",
+  "det_frontal_197",
+  "det_frontal_198",
+  "det_frontal_199",
+  "det_frontal_200",
+  "det_frontal_201",
+  "det_frontal_202",
+  "det_frontal_203",
+  "det_frontal_204",
+  "det_frontal_205",
+  "det_frontal_206",
+  "det_frontal_207",
+  "det_frontal_208",
+  "det_frontal_209",
+  "det_frontal_210",
+  "det_frontal_211",
+  "det_frontal_212",
+  "det_frontal_213",
+  "det_frontal_214",
+  "det_frontal_215",
+  "det_frontal_216",
+  "det_frontal_217",
+  "det_frontal_218",
+  "det_frontal_219",
+  "det_frontal_220",
+  "det_frontal_221",
+  "det_frontal_222",
+  "det_frontal_223",
+  "det_frontal_224",
+  "det_frontal_225",
+  "det_frontal_226",
+  "det_frontal_227",
+  "det_frontal_228",
+  "det_frontal_229",
+  "det_frontal_230",
+  "det_frontal_231",
+  "det_frontal_232",
+  "det_frontal_233",
+  "det_frontal_234",
+  "det_frontal_235",
+  "det_frontal_236",
+  "det_frontal_237",
+  "det_frontal_238",
+  "det_frontal_239",
+  "det_frontal_240",
+  "det_frontal_241",
+  "det_frontal_242",
+  "det_frontal_243",
+  "det_frontal_244",
+  "det_frontal_245",
+  "det_frontal_246",
+  "det_frontal_247",
+  "det_frontal_248",
+  "det_frontal_249",
+  "det_frontal_250",
+  "det_frontal_251",
+  "det_frontal_252",
+  "det_frontal_253",
+  "det_frontal_254",
+  "det_frontal_255",
+  "det_frontal_256",
+  "det_frontal_257",
+  "det_frontal_258",
+  "det_frontal_259",
+  "det_frontal_260",
+  "det_frontal_261",
+  "det_frontal_262",
+  "det_frontal_263",
+  "det_frontal_264",
+  "det_frontal_265",
+  "det_frontal_266",
+  "det_frontal_267",
+  "det_frontal_268",
+  "det_frontal_269",
+  "det_frontal_270",
+  "det_frontal_271",
+  "det_frontal_272",
+  "det_frontal_273",
+  "det_frontal_274",
+  "det_frontal_275",
+  "det_frontal_276",
+  "det_frontal_277",
+  "det_frontal_278",
+  "det_frontal_279",
+  "det_frontal_280",
+  "det_frontal_281",
+  "det_frontal_282",
+  "det_frontal_283",
+  "det_frontal_284",
+  "det_frontal_285",
+  "det_frontal_286",
+  "det_frontal_287",
+  "det_frontal_288",
+  "det_frontal_289",
+  "det_frontal_290",
+  "det_frontal_291",
+  "det_frontal_292",
+  "det_frontal_293",
+  "det_frontal_294",
+  "det_frontal_295",
+  "det_frontal_296",
+  "det_frontal_297",
+  "det_frontal_298",
+  "det_frontal_299",
+  "det_frontal_300",
+  "det_frontal_301",
+  "det_frontal_302",
+  "det_frontal_303",
+  "det_frontal_304",
+  "det_frontal_305",
+  "det_frontal_306",
+  "det_frontal_307",
+  "det_frontal_308",
+  "det_frontal_309",
+  "det_frontal_310",
+  "det_frontal_311",
+  "det_frontal_312",
+  "det_frontal_313",
+  "det_frontal_314",
+  "det_frontal_315",
+  "det_frontal_316",
+  "det_frontal_317",
+  "det_frontal_318",
+  "det_frontal_319",
+  "det_frontal_320",
+  "det_frontal_321",
+  "det_frontal_322",
+  "det_frontal_323",
+  "det_frontal_324",
+  "det_frontal_325",
+  "det_frontal_326",
+  "det_frontal_327",
+  "det_frontal_328",
+  "det_frontal_329",
+  "det_frontal_330",
+  "det_frontal_331",
+  "det_frontal_332",
+  "det_frontal_333",
+  "det_frontal_334",
+  "det_frontal_335",
+  "det_frontal_336",
+  "det_frontal_337",
+  "det_frontal_338",
+  "det_frontal_339",
+  "det_frontal_340",
+  "det_frontal_341",
+  "det_frontal_342",
+  "det_frontal_343",
+  "det_frontal_344",
+  "det_frontal_345",
+  "det_frontal_346",
+  "det_frontal_347",
+  "det_frontal_348",
+  "det_frontal_349",
+  "det_frontal_350",
+  "det_frontal_351",
+  "det_frontal_352",
+  "det_frontal_353",
+  "det_frontal_354",
+  "det_frontal_355",
+  "det_frontal_356",
+  "det_frontal_357",
+  "det_frontal_358",
+  "det_frontal_359",
+  "det_frontal_360",
+  "det_frontal_361",
+  "det_frontal_362",
+  "det_frontal_363",
+  "det_frontal_364",
+  "det_frontal_365",
+  "det_frontal_366",
+  "det_frontal_367",
+  "det_frontal_368",
+  "det_frontal_369",
+  "det_frontal_370",
+  "det_frontal_371",
+  "det_frontal_372",
+  "det_frontal_373",
+  "det_frontal_374",
+  "det_frontal_375",
+  "det_frontal_376",
+  "det_frontal_377",
+  "det_frontal_378",
+  "det_frontal_379",
+  "det_frontal_380",
+  "det_frontal_381",
+  "det_frontal_382",
+  "det_frontal_383",
+  "det_frontal_384",
+  "det_frontal_385",
+  "det_frontal_386",
+  "det_frontal_387",
+  "det_frontal_388",
+  "det_frontal_389",
+  "det_frontal_390",
+  "det_frontal_391",
+  "det_frontal_392",
+  "det_frontal_393",
+  "det_frontal_394",
+  "det_frontal_395",
+  "det_frontal_396",
+  "det_frontal_397",
+  "det_frontal_398",
+  "det_frontal_399",
+  "det_frontal_400",
+  "det_frontal_401"
+ ],
+ "piezas": [],
+ "detalles": {
+  "frontal": {
+   "huecos": 402,
+   "plantas": 43,
+   "metodo": "lineas",
+   "profundidad": null,
+   "piezas": [
+    "bloque",
+    "torre"
+   ]
+  }
+ }
+}

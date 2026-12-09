@@ -1,0 +1,469 @@
+{
+ "hallazgos": [
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: fuste_frente, fuste_planta",
+   "gravedad": "aviso",
+   "pieza": "fuste"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: tinf_frente, tinf_planta",
+   "gravedad": "aviso",
+   "pieza": "tambor_bajo"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: balcones_frente, balcones_planta",
+   "gravedad": "aviso",
+   "pieza": "balcones"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: ojos_frente, ojos_planta",
+   "gravedad": "aviso",
+   "pieza": "ojos"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: vidrio_frente, vidrio_planta",
+   "gravedad": "aviso",
+   "pieza": "vidrio"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: visera_frente, visera_planta",
+   "gravedad": "aviso",
+   "pieza": "visera"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: tambor_frente, tambor_planta",
+   "gravedad": "aviso",
+   "pieza": "tambor_alto"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: ala_izq_frente",
+   "gravedad": "aviso",
+   "pieza": "ala_izq"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: caja_izq_frente",
+   "gravedad": "aviso",
+   "pieza": "caja_izq"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: ala_der_frente",
+   "gravedad": "aviso",
+   "pieza": "ala_der"
+  },
+  {
+   "comprobacion": "formas_inventadas",
+   "correcciones": "C02",
+   "que": "usa formas que ninguna foto ha visto: bloque_frente, bloque_planta",
+   "gravedad": "aviso",
+   "pieza": "bloque"
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 11 fotos que la ven (27 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "banda",
+   "numero": 0.27
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 15 fotos que la ven (20 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "barril",
+   "numero": 0.2
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 14 fotos que la ven (21 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "base",
+   "numero": 0.21
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 10 fotos que la ven (30 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "columna",
+   "numero": 0.3
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 14 fotos que la ven (21 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "cuello",
+   "numero": 0.21
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 9 fotos que la ven (33 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "remate",
+   "numero": 0.33
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 11 fotos que la ven (27 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "tambor",
+   "numero": 0.27
+  },
+  {
+   "comprobacion": "cobertura_de_fotos",
+   "correcciones": "C01 C54",
+   "que": "comparada con 3 de las 12 fotos que la ven (25 %); tiene que ser con todas",
+   "gravedad": "falla",
+   "pieza": "visera",
+   "numero": 0.25
+  },
+  {
+   "comprobacion": "piezas_que_se_cruzan",
+   "correcciones": "C09",
+   "que": "«fuste» y «ala_der» se meten una en otra 126 m³ (21 % de la menor): su línea de encuentro tiene que salir de una foto",
+   "gravedad": "aviso",
+   "pieza": "fuste+ala_der",
+   "numero": 0.21
+  },
+  {
+   "comprobacion": "piezas_que_se_cruzan",
+   "correcciones": "C09",
+   "que": "«ala_izq» y «caja_izq» se meten una en otra 352 m³ (38 % de la menor): su línea de encuentro tiene que salir de una foto",
+   "gravedad": "aviso",
+   "pieza": "ala_izq+caja_izq",
+   "numero": 0.38
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f70_visera_canto_izq»: en la foto es curvo y en el volumen sale recto",
+   "gravedad": "falla",
+   "pieza": "visera",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f70_visera_canto_der» tiene solo el 88 % de sus puntos dentro del margen (6.1 px; se pide el 90 %): queda a 4.1 px de media (hasta 6) del borde de «visera» del volumen que se ve desde esa cámara",
+   "gravedad": "falla",
+   "pieza": "visera",
+   "vista": "frontal",
+   "numero": 4.1
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f70_ojos_lado_izq» tiene solo el 82 % de sus puntos dentro del margen (6.1 px; se pide el 90 %): queda a 3.9 px de media (hasta 9) del borde de «ojos» del volumen que se ve desde esa cámara",
+   "gravedad": "falla",
+   "pieza": "ojos",
+   "vista": "frontal",
+   "numero": 3.9
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f02_visera_canto_izq» tiene solo el 0 % de sus puntos dentro del margen (8.6 px; se pide el 90 %): queda a 11.6 px de media (hasta 13) del borde de «visera» del volumen que se ve desde esa cámara",
+   "gravedad": "falla",
+   "pieza": "visera",
+   "vista": "frontal_f02",
+   "numero": 11.6
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f02_tinf_der» tiene solo el 0 % de sus puntos dentro del margen (8.6 px; se pide el 90 %): queda a 9.0 px de media (hasta 9) del borde de «tambor_bajo» del volumen que se ve desde esa cámara",
+   "gravedad": "falla",
+   "pieza": "tambor_bajo",
+   "vista": "frontal_f02",
+   "numero": 9.0
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f14_visera_canto» tiene solo el 33 % de sus puntos dentro del margen (8.4 px; se pide el 90 %): queda a 8.5 px de media (hasta 10) del borde de «visera» del volumen que se ve desde esa cámara",
+   "gravedad": "falla",
+   "pieza": "visera",
+   "vista": "foto_f14",
+   "numero": 8.5
+  },
+  {
+   "comprobacion": "lo_que_se_ve",
+   "correcciones": "C28 C13 X1",
+   "que": "el trazo «f14_tinf_izq» tiene solo el 0 % de sus puntos dentro del margen (3.0 px; se pide el 90 %): queda a 3.7 px de media (hasta 4) del borde de «tambor_bajo» del volumen que se ve desde esa cámara",
+   "gravedad": "falla",
+   "pieza": "tambor_bajo",
+   "vista": "foto_f14",
+   "numero": 3.7
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal, frontal_f02)",
+   "gravedad": "aviso",
+   "pieza": "fuste",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal, frontal_f02)",
+   "gravedad": "aviso",
+   "pieza": "ojos",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "ningún borde de foto comparado: 3 foto(s) con cámara la ven (frontal, frontal_f02, foto_f14) y en ninguna hay un borde suyo medido",
+   "gravedad": "falla",
+   "pieza": "vidrio",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
+   "pieza": "ala_izq",
+   "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
+   "pieza": "ala_izq",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
+   "pieza": "caja_izq",
+   "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
+   "pieza": "caja_izq",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
+   "pieza": "ala_der",
+   "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
+   "pieza": "ala_der",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «frontal_f02» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
+   "pieza": "bloque",
+   "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "piezas_comparadas_con_fotos",
+   "correcciones": "C01 C28",
+   "que": "la foto «foto_f14» ve la pieza y no hay ningún borde suyo medido en ella (sí en frontal)",
+   "gravedad": "aviso",
+   "pieza": "bloque",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "supuestos_que_pesan",
+   "correcciones": "C02 C62 X4",
+   "que": "el 6 % del volumen cuelga de algo supuesto: «tambor_bajo» (tinf_planta; 1214 m³); «vidrio» (vidrio_planta; 371 m³)",
+   "gravedad": "aviso",
+   "numero": 0.056
+  },
+  {
+   "comprobacion": "supuestos_que_pesan",
+   "correcciones": "C02 C62 X4",
+   "que": "el supuesto «fondo_alas» (10.0, entre 7.0 y 13.0: en el satélite las tapa la torre, que se ve inclinada encima, y F01 no da una cámara con la que abatirlo con menos de ±3 m (notas de trabajo); vale para las dos alas y la caja alta) mueve el volumen de 27875 a 29213 m³: un 5 % del total (28534 m³)",
+   "gravedad": "aviso",
+   "numero": 0.047
+  },
+  {
+   "comprobacion": "comprobaciones_del_documento",
+   "correcciones": "C54 X2",
+   "que": "«Visera, diámetro: Google Earth (volumen) / satélite» se sale del margen: aquí 24.35 m y satélite dice 25.06 m (-0.71 m; se admiten 0.50)",
+   "gravedad": "falla",
+   "numero": 0.71
+  },
+  {
+   "comprobacion": "comprobaciones_del_documento",
+   "correcciones": "C54 X2",
+   "que": "«Tambor alto, diámetro: F70 / satélite» se sale del margen: aquí 10.14 m y satélite dice 9.62 m (+0.52 m; se admiten 0.30)",
+   "gravedad": "falla",
+   "numero": 0.52
+  },
+  {
+   "comprobacion": "comprobaciones_del_documento",
+   "correcciones": "C54 X2",
+   "que": "«Fuste, diámetro: F70 y F01/F23 / F02» se sale del margen: aquí 8.45 m y F02 dice 8.84 m (-0.39 m; se admiten 0.30)",
+   "gravedad": "falla",
+   "numero": 0.39
+  },
+  {
+   "comprobacion": "comprobaciones_del_documento",
+   "correcciones": "C54 X2",
+   "que": "«Ala izquierda, alto: F70 / F02» se sale del margen: aquí 7.78 m y F02 dice 8.09 m (-0.31 m; se admiten 0.30)",
+   "gravedad": "falla",
+   "numero": 0.31
+  },
+  {
+   "comprobacion": "comprobaciones_del_documento",
+   "correcciones": "C54 X2",
+   "que": "«Bloque largo, alto: F70 / F02» se sale del margen: aquí 9.78 m y F02 dice 9.37 m (+0.41 m; se admiten 0.30)",
+   "gravedad": "falla",
+   "numero": 0.41
+  },
+  {
+   "comprobacion": "alturas_libres",
+   "correcciones": "C10",
+   "que": "60 m² bajo una cara a 10.70 m con solo 1.90 a 1.90 m libres hasta lo de debajo (alrededor de [6.4, 0.1]): ni macizo ni se puede pasar",
+   "gravedad": "aviso",
+   "numero": 1.9
+  },
+  {
+   "comprobacion": "alturas_libres",
+   "correcciones": "C10",
+   "que": "112 m² bajo una cara a 37.24 m con solo 1.60 a 1.60 m libres hasta lo de debajo (alrededor de [-4.6, -6.9]): ni macizo ni se puede pasar",
+   "gravedad": "aviso",
+   "numero": 1.6
+  },
+  {
+   "comprobacion": "fotos_independientes",
+   "correcciones": "C54 X2",
+   "que": "«foto_f14» no comprueba a «frontal»: toma el cero de F70",
+   "gravedad": "aviso",
+   "vista": "foto_f14"
+  },
+  {
+   "comprobacion": "fotos_independientes",
+   "correcciones": "C54 X2",
+   "que": "«frontal_f02» no comprueba a «frontal»: está hecha desde el mismo sitio",
+   "gravedad": "aviso",
+   "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "fotos_independientes",
+   "correcciones": "C54 X2",
+   "que": "las medidas de «frontal» (F70) salen de una sola foto: ninguna otra foto, hecha desde otro sitio y con su propia escala, las comprueba («foto_f14» no vale: toma el cero de F70)",
+   "gravedad": "falla",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "trazos_en_el_borde",
+   "correcciones": "C02 X3",
+   "que": "el trazo «caja_izq_frente» llega al borde izquierdo de la imagen (918×1214 px): la pieza puede seguir fuera y ese final no está medido; dice que ese final se ve: F70: la caja acaba en su esquina de ladrillo, que se ve entera entre x = 15 y 45 (a la izquierda ya no hay edificio, solo el borde blanco de la postal); F01, desde arriba, enseña ese mismo final de ladrillo del ala",
+   "gravedad": "aviso",
+   "pieza": "caja_izq",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "trazos_en_el_borde",
+   "correcciones": "C02 X3",
+   "que": "el trazo «bloque_frente» llega al borde derecho de la imagen (918×1214 px): la pieza puede seguir fuera y ese final no está medido; dice que el final sale de: la planta del satélite (bloque_planta): el bloque sigue unos 65 m hacia el nordeste, fuera de la foto",
+   "gravedad": "aviso",
+   "pieza": "bloque",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "fuentes_sin_fecha",
+   "correcciones": "C57",
+   "que": "sale de satélite, que no dice de qué año es: si es de otra época que la modelada, no puede dar forma",
+   "gravedad": "aviso",
+   "vista": "planta"
+  },
+  {
+   "comprobacion": "fuentes_sin_fecha",
+   "correcciones": "C57",
+   "que": "sale de satélite, que no dice de qué año es: si es de otra época que la modelada, no puede dar forma",
+   "gravedad": "aviso",
+   "vista": "planta_f02"
+  },
+  {
+   "comprobacion": "fuentes_sin_fecha",
+   "correcciones": "C57",
+   "que": "sale de F70, que no dice de qué año es: si es de otra época que la modelada, no puede dar forma",
+   "gravedad": "aviso",
+   "vista": "frontal"
+  },
+  {
+   "comprobacion": "fuentes_sin_fecha",
+   "correcciones": "C57",
+   "que": "sale de F02, que no dice de qué año es: si es de otra época que la modelada, no puede dar forma",
+   "gravedad": "aviso",
+   "vista": "frontal_f02"
+  },
+  {
+   "comprobacion": "fuentes_sin_fecha",
+   "correcciones": "C57",
+   "que": "sale de F14, que no dice de qué año es: si es de otra época que la modelada, no puede dar forma",
+   "gravedad": "aviso",
+   "vista": "foto_f14"
+  }
+ ],
+ "alzados": [],
+ "examinados": {
+  "alzados_devueltos": 0,
+  "apoyo": 11,
+  "cuerpos_sueltos": 11,
+  "escalones_dudosos": 11,
+  "vistas_sin_escala": 6,
+  "cobertura_de_fotos": 8,
+  "piezas_que_se_cruzan": 11,
+  "lo_que_se_ve": 41,
+  "piezas_comparadas_con_fotos": 33,
+  "comprobaciones_del_documento": 11,
+  "misma_profundidad": 11,
+  "foto_deformada": 6,
+  "trazos_en_el_borde": 63,
+  "supuestos_sin_declarar": 11,
+  "esquema": 1
+ },
+ "informe_del_proceso": [],
+ "resumen": {
+  "fallan": 22,
+  "avisos": 36
+ }
+}

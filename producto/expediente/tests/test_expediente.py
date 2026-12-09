@@ -6,7 +6,7 @@ from expediente.formato import cargar, validar
 from expediente.verificador import estado, revisar, texto_estado, FALTA, OK, NO
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-SALUT = os.path.join(AQUI, "..", "..", "casos", "salut")
+SALUT = os.path.join(AQUI, "..", "..", "examen", "salut")
 REVISION_MANUAL = os.path.join(AQUI, "..", "..", "..", "maqueta_salut", "REVISION_20.md")
 
 

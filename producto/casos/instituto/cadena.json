@@ -1,0 +1,419 @@
+{
+ "formato": 1,
+ "lugar": {
+  "fuente": "google_earth",
+  "metodo": "captura de Google Earth con medidas",
+  "porque": "2 medidas de Google Earth hechas sobre la vista desde arriba: dan la escala"
+ },
+ "piezas": [
+  {
+   "id": "bloque_bajo",
+   "nivel_de_detalle": 4,
+   "nivel_dicho": "ventanas y puertas",
+   "siguiente_nivel": "carpinterías",
+   "forma": "prisma",
+   "dentro_de": null,
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "google_earth",
+      "metodo": "captura de Google Earth con medidas",
+      "porque": "2 medidas de Google Earth hechas sobre la vista desde arriba: dan la escala"
+     },
+     "otras": [
+      "huella_osm"
+     ],
+     "para_comprobar": "satelite_bing"
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "alzado_principal",
+      "metodo": "plano acotado",
+      "finura_m": 0.05,
+      "porque": "el plano «Alzado principal A–Б, propuesta, 1:450» dibuja esa vista con sus cotas: la escala sale de ellas"
+     },
+     "otras": [
+      "aerea_epoca",
+      "inst3",
+      "inst4"
+     ],
+     "para_comprobar": "aerea_epoca"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "aerea_epoca",
+      "metodo": "abatimiento",
+      "finura_m": 1.67,
+      "de_la_epoca": true,
+      "porque": "vista aérea en escorzo «aerea_epoca»: ve la fachada en escorzo: se abate un rectángulo de ella con su ancho de la planta, y su alto sale de la perspectiva"
+     },
+     "otras": [
+      "inst3",
+      "inst4",
+      "aerea_bn_aportada_por_pablo"
+     ],
+     "para_comprobar": "inst3"
+    }
+   },
+   "modo": "intersección de las tres vistas",
+   "porque_modo": "lo que las tres vistas permiten a la vez",
+   "estado": "trazada",
+   "trazada": {
+    "piezas": [
+     "Bloque bajo"
+    ],
+    "vistas": {
+     "planta": null,
+     "frontal": "plano_alzado_principal"
+    }
+   },
+   "comprobaciones": [
+    {
+     "que": "ancho",
+     "tres_vistas": 165.9,
+     "tablero": [
+      165.88,
+      165.92
+     ],
+     "cuadra": true
+    },
+    {
+     "que": "fondo",
+     "tres_vistas": 13.41,
+     "tablero": [
+      10.74,
+      12.14
+     ],
+     "cuadra": false
+    },
+    {
+     "que": "alto",
+     "tres_vistas": 10.71,
+     "tablero": [
+      10.54,
+      10.93
+     ],
+     "cuadra": true
+    }
+   ],
+   "falta": [],
+   "siguiente": "Bloque bajo: falta fondo. La mejor fuente es «aerea_epoca», pero no hay herramienta para medirlo ahí: ya se intentó en esa foto y el algoritmo rechazó la respuesta (hay pocas líneas dentro de la cara para fijar su fuga). Hay que leerlo de las medidas de Google Earth que ya se dieron de esta pieza, o pasar a otra foto."
+  },
+  {
+   "id": "banda_entre_plantas",
+   "nivel_de_detalle": 0,
+   "nivel_dicho": "sin volumen",
+   "siguiente_nivel": "volumen fundamental",
+   "forma": "prisma",
+   "dentro_de": "bloque_bajo",
+   "cara": "frente",
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "google_earth",
+      "metodo": "captura de Google Earth con medidas",
+      "porque": "2 medidas de Google Earth hechas sobre la vista desde arriba: dan la escala"
+     },
+     "otras": [],
+     "para_comprobar": null
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "alzado_principal",
+      "metodo": "plano acotado",
+      "finura_m": 0.05,
+      "porque": "el plano «Alzado principal A–Б, propuesta, 1:450» dibuja esa vista con sus cotas: la escala sale de ellas"
+     },
+     "otras": [
+      "aerea_bn_aportada_por_pablo"
+     ],
+     "para_comprobar": "aerea_bn_aportada_por_pablo"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "aerea_bn_aportada_por_pablo",
+      "metodo": "abatimiento",
+      "finura_m": 1.67,
+      "de_la_epoca": false,
+      "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: ve la fachada en escorzo: se abate un rectángulo de ella con su ancho de la planta, y su alto sale de la perspectiva"
+     },
+     "otras": [],
+     "para_comprobar": null
+    }
+   },
+   "modo": "hueco o detalle en el alzado de su pieza madre",
+   "porque_modo": "está en la cara frente de bloque_bajo: se coloca por referencia sobre ese alzado (buscaminas y medidor de fachadas)",
+   "estado": "detalle por colocar",
+   "trazada": null,
+   "comprobaciones": [],
+   "falta": [],
+   "siguiente": "Banda entre plantas: falta posición a lo ancho y ancho. La mejor fuente es «aerea_bn_aportada_por_pablo», pero no hay herramienta para medirlo ahí: lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal), así que no sería una segunda fuente independiente. Se puede pasar a otra foto."
+  },
+  {
+   "id": "entrada",
+   "nivel_de_detalle": 0,
+   "nivel_dicho": "sin volumen",
+   "siguiente_nivel": "volumen fundamental",
+   "forma": "prisma",
+   "dentro_de": "bloque_bajo",
+   "cara": "frente",
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "google_earth",
+      "metodo": "captura de Google Earth con medidas",
+      "porque": "2 medidas de Google Earth hechas sobre la vista desde arriba: dan la escala"
+     },
+     "otras": [],
+     "para_comprobar": null
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "alzado_principal",
+      "metodo": "plano acotado",
+      "finura_m": 0.05,
+      "porque": "el plano «Alzado principal A–Б, propuesta, 1:450» dibuja esa vista con sus cotas: la escala sale de ellas"
+     },
+     "otras": [
+      "aerea_bn_aportada_por_pablo"
+     ],
+     "para_comprobar": "aerea_bn_aportada_por_pablo"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "aerea_bn_aportada_por_pablo",
+      "metodo": "abatimiento",
+      "finura_m": 1.67,
+      "de_la_epoca": false,
+      "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: ve la fachada en escorzo: se abate un rectángulo de ella con su ancho de la planta, y su alto sale de la perspectiva"
+     },
+     "otras": [],
+     "para_comprobar": null
+    }
+   },
+   "modo": "hueco o detalle en el alzado de su pieza madre",
+   "porque_modo": "está en la cara frente de bloque_bajo: se coloca por referencia sobre ese alzado (buscaminas y medidor de fachadas)",
+   "estado": "detalle por colocar",
+   "trazada": null,
+   "comprobaciones": [],
+   "falta": [],
+   "siguiente": "Entrada principal: falta posición a lo ancho y ancho. La mejor fuente es «aerea_bn_aportada_por_pablo», pero no hay herramienta para medirlo ahí: lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal), así que no sería una segunda fuente independiente. Se puede pasar a otra foto."
+  },
+  {
+   "id": "platillo",
+   "nivel_de_detalle": 1,
+   "nivel_dicho": "volumen fundamental",
+   "siguiente_nivel": "volúmenes secundarios",
+   "forma": "revolucion",
+   "dentro_de": "bloque_bajo",
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "google_earth",
+      "metodo": "captura de Google Earth con medidas",
+      "porque": "2 medidas de Google Earth hechas sobre la vista desde arriba: dan la escala"
+     },
+     "otras": [
+      "huella_osm"
+     ],
+     "para_comprobar": "satelite_bing"
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "alzado_principal",
+      "metodo": "plano acotado",
+      "finura_m": 0.05,
+      "porque": "el plano «Alzado principal A–Б, propuesta, 1:450» dibuja esa vista con sus cotas: la escala sale de ellas"
+     },
+     "otras": [
+      "aerea_epoca",
+      "inst3",
+      "inst4"
+     ],
+     "para_comprobar": "aerea_epoca"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "aerea_epoca",
+      "metodo": "abatimiento",
+      "finura_m": 1.67,
+      "de_la_epoca": true,
+      "porque": "vista aérea en escorzo «aerea_epoca»: ve la fachada en escorzo: se abate un rectángulo de ella con su ancho de la planta, y su alto sale de la perspectiva"
+     },
+     "otras": [
+      "inst3",
+      "inst4",
+      "aerea_bn_aportada_por_pablo"
+     ],
+     "para_comprobar": "inst3"
+    }
+   },
+   "modo": "barrido por la altura",
+   "porque_modo": "es redonda: la planta da la forma (un círculo) y el alzado, cuánto mide a cada altura",
+   "estado": "trazada",
+   "trazada": {
+    "piezas": [
+     "Disco"
+    ],
+    "vistas": {
+     "frontal": "plano_alzado_principal",
+     "lateral": null,
+     "planta": null
+    }
+   },
+   "comprobaciones": [
+    {
+     "que": "ancho",
+     "tres_vistas": 37.42,
+     "tablero": [
+      37.42,
+      37.46
+     ],
+     "cuadra": true
+    },
+    {
+     "que": "fondo",
+     "tres_vistas": 37.4,
+     "tablero": [
+      37.42,
+      37.46
+     ],
+     "cuadra": true
+    },
+    {
+     "que": "coronación",
+     "tres_vistas": 22.47,
+     "tablero": [
+      23.0,
+      23.1
+     ],
+     "cuadra": true
+    }
+   ],
+   "falta": [],
+   "siguiente": "Sala en forma de disco: falta posición en fondo. La mejor fuente es «aerea_epoca», pero no hay herramienta para medirlo ahí: es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene. Se puede pasar a otra foto o medirlo en Google Earth."
+  },
+  {
+   "id": "torre",
+   "nivel_de_detalle": 4,
+   "nivel_dicho": "ventanas y puertas",
+   "siguiente_nivel": "carpinterías",
+   "forma": "prisma",
+   "dentro_de": "bloque_bajo",
+   "cara": null,
+   "vistas": {
+    "planta": {
+     "elegida": {
+      "fuente": "google_earth",
+      "metodo": "captura de Google Earth con medidas",
+      "porque": "2 medidas de Google Earth hechas sobre la vista desde arriba: dan la escala"
+     },
+     "otras": [
+      "huella_osm"
+     ],
+     "para_comprobar": "satelite_bing"
+    },
+    "frontal": {
+     "elegida": {
+      "fuente": "alzado_principal",
+      "metodo": "plano acotado",
+      "finura_m": 0.05,
+      "porque": "el plano «Alzado principal A–Б, propuesta, 1:450» dibuja esa vista con sus cotas: la escala sale de ellas"
+     },
+     "otras": [
+      "aerea_epoca",
+      "inst4",
+      "aerea_bn_aportada_por_pablo"
+     ],
+     "para_comprobar": "aerea_epoca"
+    },
+    "lateral": {
+     "elegida": {
+      "fuente": "aerea_epoca",
+      "metodo": "abatimiento",
+      "finura_m": 1.67,
+      "de_la_epoca": true,
+      "porque": "vista aérea en escorzo «aerea_epoca»: ve la fachada en escorzo: se abate un rectángulo de ella con su ancho de la planta, y su alto sale de la perspectiva"
+     },
+     "otras": [
+      "inst4",
+      "aerea_bn_aportada_por_pablo",
+      "inst10"
+     ],
+     "para_comprobar": "inst4"
+    }
+   },
+   "modo": "intersección de las tres vistas",
+   "porque_modo": "lo que las tres vistas permiten a la vez",
+   "estado": "trazada",
+   "trazada": {
+    "piezas": [
+     "Torre"
+    ],
+    "vistas": {
+     "frontal": "plano_alzado_principal"
+    }
+   },
+   "comprobaciones": [
+    {
+     "que": "ancho",
+     "tres_vistas": 40.17,
+     "tablero": [
+      39.91,
+      40.42
+     ],
+     "cuadra": true
+    },
+    {
+     "que": "fondo",
+     "tres_vistas": 17.0,
+     "tablero": [
+      15.42,
+      18.51
+     ],
+     "cuadra": true
+    },
+    {
+     "que": "coronación",
+     "tres_vistas": 65.92,
+     "tablero": [
+      66.01,
+      66.67
+     ],
+     "cuadra": true
+    }
+   ],
+   "falta": [],
+   "siguiente": "Torre: situarla respecto a Bloque bajo en la foto «aerea_bn_aportada_por_pablo»."
+  }
+ ],
+ "sin_tablero": [],
+ "aviso": null,
+ "formas_inventadas": [
+  {
+   "pieza": "disco",
+   "trazos": [
+    "disco",
+    "lente_lado"
+   ],
+   "notas": {
+    "disco": "el disco en planta: un círculo de 37,44 m (la cota del plano); su centro, a 9,5 m de la fachada (tablero)",
+    "lente_lado": "CONSTRUIDO: el disco es redondo, así que de lado es la misma lente"
+   },
+   "que_hacer": "leer ese borde de una foto que lo vea de frente o de perfil, o situar la cámara de una foto que lo vea y abatirlo sobre su plano"
+  }
+ ],
+ "bordes": [],
+ "no_devuelve_alzados": [],
+ "resumen": {
+  "piezas": 5,
+  "trazadas": 3,
+  "por_trazar": 0,
+  "detalles": 2,
+  "sin_vista": 0,
+  "comprobaciones": 9,
+  "no_cuadran": 1
+ }
+}

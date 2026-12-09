@@ -4,7 +4,9 @@
 Uso:  python medir_fachada.py foto.jpg [--planta-m 3.10] [--modelo DIR] [--mascara salida.png] [--recorte x0,y0,x1,y1]
 Salida (stdout y, con --json, fichero): plantas, paso entre forjados (px y m), huecos por fila, ancho y ritmo, hueco/macizo.
 Con la regla de las dos referencias (M9): el paso en px ÷ la planta conocida da m/px; sin referencia solo salen proporciones.
-La función `medir(mask)` también se puede llamar con una máscara ya hecha (p. ej. la de verdad de CMP)."""
+La función `medir(mask)` también se puede llamar con una máscara ya hecha (p. ej. la de verdad de CMP).
+Para contar plantas, paso y huecos en una cara enderezada, la entrada del camino es proceso/algoritmo.py (leer_fachada): dice «no
+aplica» cuando no puede y cuenta por rejilla; el contador de aquí (_paso_perfil) fallaba en 3 de 7 rejillas dibujadas (specs/A3)."""
 import argparse, json, os, sys
 import numpy as np
 from PIL import Image
@@ -23,7 +25,10 @@ def _modelo(ruta):
     import torch
     from transformers import SegformerForSemanticSegmentation
     torch.set_num_threads(4)
-    ruta = ruta or os.path.join(AQUI, "modelos", "segformer_b0_cmp")
+    if not ruta:                                                   # el modelo vigente, el del registro, con su huella comprobada
+        sys.path.insert(0, AQUI)
+        from proceso.algoritmo import modelo
+        return modelo()[0]
     if ruta not in _MODELOS: _MODELOS[ruta] = SegformerForSemanticSegmentation.from_pretrained(ruta).eval()
     return _MODELOS[ruta]
 

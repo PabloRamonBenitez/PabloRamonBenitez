@@ -1,0 +1,210 @@
+{
+ "dron_v02_1": {
+  "archivo": "c_v02_1.jpg",
+  "de_donde": "fotograma de uno de los vídeos de Pablo (dron, por detrás de las salas); la imagen no se guarda en el repositorio",
+  "tamano": [
+   540,
+   620
+  ],
+  "P": [
+   [
+    -332.561273,
+    331.563533,
+    -197.465499,
+    6914.86064
+   ],
+   [
+    96.914177,
+    39.155869,
+    -521.342939,
+    17176.231483
+   ],
+   [
+    -0.632338,
+    -0.255481,
+    -0.731354,
+    54.195257
+   ]
+  ],
+  "camara_dicha": "cámara A OJO (la de la comparación que marcó Pablo): las circunferencias de este fotograma solo se ven por un lado y no fijan la focal; las rectas sí se pueden comparar (una recta sale recta en cualquier cámara)",
+  "bordes": {
+   "rojo": {
+    "puntos": [
+     [
+      281.1,
+      331.9
+     ],
+     [
+      269.0,
+      299.8
+     ],
+     [
+      262.7,
+      281.1
+     ],
+     [
+      256.9,
+      262.2
+     ],
+     [
+      251.5,
+      243.3
+     ],
+     [
+      246.1,
+      224.3
+     ],
+     [
+      241.5,
+      205.1
+     ],
+     [
+      237.5,
+      185.9
+     ],
+     [
+      234.9,
+      170.9
+     ]
+    ],
+    "en_la_foto": [
+     [
+      372.9,
+      278.2
+     ],
+     [
+      354.5,
+      246.0
+     ],
+     [
+      344.8,
+      227.4
+     ],
+     [
+      335.8,
+      208.4
+     ],
+     [
+      327.4,
+      189.1
+     ],
+     [
+      319.4,
+      169.6
+     ],
+     [
+      310.8,
+      148.1
+     ]
+    ],
+    "de": "Pablo, 06/12",
+    "nota": "el borde de la vela que baja de la punta hacia el centro: RECTO"
+   },
+   "azul": {
+    "puntos": [
+     [
+      201.2,
+      185.5
+     ],
+     [
+      175.6,
+      206.6
+     ],
+     [
+      164.3,
+      222.1
+     ],
+     [
+      154.3,
+      238.6
+     ],
+     [
+      144.9,
+      255.4
+     ],
+     [
+      136.1,
+      272.3
+     ],
+     [
+      127.7,
+      289.4
+     ],
+     [
+      120.8,
+      307.3
+     ],
+     [
+      116.3,
+      325.8
+     ],
+     [
+      114.4,
+      344.9
+     ],
+     [
+      114.5,
+      365.8
+     ],
+     [
+      133.0,
+      372.9
+     ]
+    ],
+    "en_la_foto": [
+     [
+      168.3,
+      386.0
+     ],
+     [
+      177.3,
+      348.7
+     ],
+     [
+      185.0,
+      327.8
+     ],
+     [
+      193.1,
+      307.1
+     ],
+     [
+      202.6,
+      287.0
+     ],
+     [
+      213.9,
+      267.6
+     ],
+     [
+      226.7,
+      249.5
+     ],
+     [
+      240.4,
+      231.7
+     ],
+     [
+      253.9,
+      214.0
+     ],
+     [
+      267.8,
+      196.6
+     ],
+     [
+      287.8,
+      187.1
+     ],
+     [
+      303.7,
+      182.3
+     ]
+    ],
+    "de": "Pablo, 06/12",
+    "nota": "el borde de la vela que sube del suelo a la punta: CURVO"
+   }
+  },
+  "anillos_leidos": "borde de la plataforma (23,46 m) y cuatro escalones (21,0 / 19,3 / 17,5 / 15,9 m) leídos por perfiles de brillo; los puntos no se guardaron; no fijan la cámara"
+ }
+}

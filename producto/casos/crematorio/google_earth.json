@@ -1,9 +1,10 @@
 {
- "formato": 1,
+ "formato": 2,
  "quien": "Pablo, con la regla de Google Maps (imagen del 28/09/2023)",
  "nota": "Medidas de Pablo en la vista desde arriba de Google Maps, contestando los encargos de la pasada. Leídas así (confirmadas por su posición en las capturas): 46 m, el diámetro de la plataforma redonda por su borde de fuera; 43 m, el mismo por el borde de dentro del anillo claro (el anillo mide 1,5 m: no es una variable del tablero); 21,22 m, el largo de la sala sur, de su frente a la punta de atrás, en el centro; 21,1 m, el ancho de la sala sur, de lado a lado. Las otras dos, vistas en sus capturas: 27,55 m es el largo de la aleta de hormigón en punta que sale hacia el sureste (de la esquina de la cubierta a la punta) y 11,55 m va del borde del triángulo central al borde norte del óvalo de la sala de arriba. Ninguna de las dos partes es todavía una pieza del tablero; se guardan aquí para cuando lo sean.",
  "medidas": [
   {
+   "id": "plataforma_diametro",
    "pieza": "plataforma",
    "variable": "W",
    "valor": 46.0,
@@ -11,6 +12,7 @@
    "como": "diámetro por el borde de fuera, pasando por el centro (regla de Google Maps)"
   },
   {
+   "id": "sala_sur_largo",
    "pieza": "sala_sur",
    "variable": "largo",
    "valor": 21.22,
@@ -18,11 +20,20 @@
    "como": "del frente de la sala a la punta de atrás, en el centro del conjunto"
   },
   {
+   "id": "sala_sur_semiancho",
    "pieza": "sala_sur",
    "variable": "semiancho",
    "valor": 10.55,
    "margen": 0.5,
    "como": "la mitad del ancho de lado a lado, 21,1 m, medido perpendicular a su eje"
+  },
+  {
+   "id": "aleta_sureste",
+   "pieza": null,
+   "variable": "largo",
+   "valor": 27.55,
+   "margen": null,
+   "como": "largo de la aleta de hormigón en punta que sale hacia el sureste, de la esquina de la cubierta a la punta (captura crem_ge_5); es la escala de la planta. Sin margen: no es una pieza del tablero"
   }
  ]
 }

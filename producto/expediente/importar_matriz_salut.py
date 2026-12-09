@@ -1,4 +1,4 @@
-"""Importa la matriz zonas × fotos del Hotel Salut (maqueta_salut/MATRIZ_ZONAS_FOTOS_v2.xlsx, solo lectura) al expediente casos/salut/.
+"""Importa la matriz zonas × fotos del Hotel Salut (maqueta_salut/MATRIZ_ZONAS_FOTOS_v2.xlsx, solo lectura) al expediente examen/salut/.
 La matriz es del 27/11; el modelo cambió el 28/11. Para saber qué celdas ya no valen se recuperan los valores que tenían las 40 medidas
 el día de la matriz: se ejecuta revision_20.py actual sobre el modelo de esa fecha, en un worktree temporal de git.
 Antes: python -m expediente.exportar_salut.   Uso (desde producto/): python -m expediente.importar_matriz_salut"""
@@ -8,7 +8,7 @@ from .formato import cargar, guardar, validar
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 XLSX = os.path.join(RAIZ, "maqueta_salut", "MATRIZ_ZONAS_FOTOS_v2.xlsx")
-CARPETA = os.path.join(RAIZ, "producto", "casos", "salut")
+CARPETA = os.path.join(RAIZ, "producto", "examen", "salut")
 COMMIT_MATRIZ = "d355f20"          # último commit que tocó la hoja: 27/11/2026 05:03
 FECHA_BASE = "2026-11-27"
 

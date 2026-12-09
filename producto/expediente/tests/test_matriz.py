@@ -7,7 +7,7 @@ from expediente.formato import cargar, validar
 from expediente.matriz import estado_vivo, resumen, caducadas, contrastar, sin_vinculo, cambios
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-SALUT = os.path.join(AQUI, "..", "..", "casos", "salut")
+SALUT = os.path.join(AQUI, "..", "..", "examen", "salut")
 XLSX = os.path.join(AQUI, "..", "..", "..", "maqueta_salut", "MATRIZ_ZONAS_FOTOS_v2.xlsx")
 
 

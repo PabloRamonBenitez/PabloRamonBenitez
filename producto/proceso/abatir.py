@@ -209,7 +209,7 @@ def punto_de_fuga(segmentos):
     return v[:2] / v[2]
 
 
-def centro_optico(v1, v2, v3):
+def punto_principal_por_fugas(v1, v2, v3):
     """El punto de la foto por donde pasaba el eje de la cámara: el ortocentro del triángulo de tres puntos de fuga de direcciones
     perpendiculares entre sí (ancho, fondo y vertical de una caja). Devuelve (punto, focal en px)."""
     v1, v2, v3 = (np.asarray(v, float) for v in (v1, v2, v3))
@@ -229,7 +229,7 @@ def proporcion_de_rectangulo(esquinas_px, tamano_imagen, centro=None):
     """Proporción lado1 / lado2 de un rectángulo visto en perspectiva, a partir de sus cuatro esquinas en la foto.
     Orden de las esquinas: A, B, C, D recorriendo el contorno; lado1 = AB (la arista conocida), lado2 = BC.
     Se apoya en que el rectángulo tiene ángulos rectos y en que la foto no está recortada ni deformada (el eje de la cámara pasa por el
-    centro de la imagen). Si la foto es un recorte, el resultado no vale salvo que se dé el `centro` verdadero (ver centro_optico).
+    centro de la imagen). Si la foto es un recorte, el resultado no vale salvo que se dé el `centro` verdadero (ver punto_principal_por_fugas).
     Devuelve (proporción, focal en px)."""
     W, H = tamano_imagen; cx, cy = (W / 2, H / 2) if centro is None else centro      # `centro`: el eje de la cámara, si se ha podido calcular
     A, B, C, D = [np.array([p[0] - cx, p[1] - cy, 1.0]) for p in esquinas_px]
@@ -250,7 +250,7 @@ def lado_por_charnela(esquinas_px, tamano_imagen, largo_conocido_m, margen_largo
     el eje de la cámara: se sabe si la foto está recortada y, si lo está, se corrige. Sin ellas se supone que no lo está, y se dice."""
     P = np.asarray(esquinas_px, float); rng = np.random.default_rng(semilla); info = dict(recorte="sin comprobar: faltan aristas verticales señaladas"); c0 = None
     def centro_de(Q, Vs):
-        v1 = punto_de_fuga([[Q[0], Q[1]], [Q[3], Q[2]]]); v2 = punto_de_fuga([[Q[1], Q[2]], [Q[0], Q[3]]]); return centro_optico(v1, v2, punto_de_fuga(Vs))[0]
+        v1 = punto_de_fuga([[Q[0], Q[1]], [Q[3], Q[2]]]); v2 = punto_de_fuga([[Q[1], Q[2]], [Q[0], Q[3]]]); return punto_principal_por_fugas(v1, v2, punto_de_fuga(Vs))[0]
     if verticales is not None and len(verticales) >= 2:
         V = np.asarray(verticales, float)
         try:
@@ -343,7 +343,7 @@ def camara_de_caja(frente_px, lado_px, tamano_imagen, paralelas_grados=0.6):
         d = (v2 - v1) / np.linalg.norm(v2 - v1); c = np.array([tamano_imagen[0] / 2.0, tamano_imagen[1] / 2.0]); p = v1 + ((c - v1) @ d) * d; f2 = -((v1 - p) @ (v2 - p))
         if f2 <= 0: raise ValueError("los dos puntos de fuga caen al mismo lado del centro: esas dos caras no pueden ser perpendiculares en una foto sin recortar")
         return dict(centro=p, focal=float(np.sqrt(f2)), tipo="dos puntos de fuga (verticales paralelas)", horizonte_y=float(p[1]))
-    p, f = centro_optico(v1, v2, punto_de_fuga(V)); return dict(centro=p, focal=f, tipo="tres puntos de fuga", horizonte_y=None)
+    p, f = punto_principal_por_fugas(v1, v2, punto_de_fuga(V)); return dict(centro=p, focal=f, tipo="tres puntos de fuga", horizonte_y=None)
 
 
 def medir_caja(frente_px, lado_px, tamano_imagen, ancho_m, margen_ancho_m=0.0, ruido_px=1.5, n=400, semilla=0, holgura_centro=0.05):
@@ -400,7 +400,7 @@ def medir_caja_con_lineas(gris, frente_px, lado_px, ancho_m, margen_ancho_m=0.0,
             yh = (v1[1] + v2[1]) / 2; v1, v2 = np.array([v1[0], yh]), np.array([v2[0], yh]); p = np.array([tam[0] / 2 + corr, yh]); f2 = -((v1 - p) @ (v2 - p))
             if f2 <= 0: raise ValueError
             f = math.sqrt(f2)
-        else: p, f = centro_optico(v1, v2, punto_de_fuga([V[i] for i in rng.integers(0, len(V), len(V))]) if corr else v3)
+        else: p, f = punto_principal_por_fugas(v1, v2, punto_de_fuga([V[i] for i in rng.integers(0, len(V), len(V))]) if corr else v3)
         H = W / _proporcion_con_camara(F, p, f); D = H / _proporcion_con_camara(_arista_comun(F, L)[0], p, f); return H, D, f, p, v1, v2
     H0, D0, f0, p0, a1, a2 = una(F0, L0, ancho_m, s1, s2, 0.0); S = []
     for _ in range(n):
@@ -414,3 +414,40 @@ def medir_caja_con_lineas(gris, frente_px, lado_px, ancho_m, margen_ancho_m=0.0,
     return dict(alto=dict(valor=H0, min=q(0, 2.5), max=q(0, 97.5)), fondo=dict(valor=D0, min=q(1, 2.5), max=q(1, 97.5)), fondo_por_alto=dict(valor=D0 / H0, min=float(np.percentile(R, 2.5)), max=float(np.percentile(R, 97.5))),
                 focal_px=f0, tipo="dos puntos de fuga (verticales paralelas)" if dos else "tres puntos de fuga",
                 eje_de_camara_px=[round(float(p0[0]), 1), round(float(p0[1]), 1)], fugas_px=[np.round(a1, 1).tolist(), np.round(a2, 1).tolist()], lineas=[len(s1), len(s2)], validas=len(S))
+
+
+# ---------- el suelo por sus circunferencias: un círculo de radio conocido da los metros en cualquier foto ----------
+def conica(puntos_px):
+    """La cónica (matriz 3×3 simétrica) que pasa por cinco o más puntos de una elipse de la foto, por mínimos cuadrados."""
+    P = np.asarray(puntos_px, float)
+    if len(P) < 5: raise ValueError("hacen falta al menos cinco puntos del borde para fijar la elipse")
+    s = np.abs(P).max(); x, y = P[:, 0] / s, P[:, 1] / s
+    A = np.c_[x * x, x * y, y * y, x, y, np.ones_like(x)]; _, _, vt = np.linalg.svd(A); a, b, c, d, e, f = vt[-1]
+    C = np.array([[a, b / 2, d / 2], [b / 2, c, e / 2], [d / 2, e / 2, f]]); N = np.diag([1 / s, 1 / s, 1.0])
+    return N.T @ C @ N
+
+
+def plano_por_circulos(bordes_px, radios_m, eje_px=None):
+    """La correspondencia foto → suelo en metros a partir de dos circunferencias CONCÉNTRICAS del suelo (los anillos de una plataforma,
+    los bordes de una plaza), de radios conocidos, vistas como elipses. No hace falta saber nada de la cámara.
+    El centro común de las dos circunferencias es el punto de la foto que tiene la misma polar respecto de las dos elipses; esa polar es
+    la recta del horizonte del suelo. Con ella se quita la perspectiva; lo que queda es una elipse, que se vuelve círculo; el radio
+    conocido da la escala. eje_px: dos puntos de la foto, en el suelo, que dan la dirección del primer eje (si no, una cualquiera).
+    Devuelve (matriz foto → metros con el origen en el centro común, error en metros del ajuste del segundo radio)."""
+    C1, C2 = conica(bordes_px[0]), conica(bordes_px[1]); r1, r2 = float(radios_m[0]), float(radios_m[1])
+    w, V = np.linalg.eig(np.linalg.solve(C2, C1)); w, V = np.real(w), np.real(V)
+    k = int(np.argmax([min(abs(w[i] - w[j]) for j in range(3) if j != i) for i in range(3)]))      # el autovalor distinto: el centro común
+    c = V[:, k]; l = C1 @ c; l = l / np.linalg.norm(l[:2])                                          # su polar: el horizonte del suelo
+    Ha = np.array([[1, 0, 0], [0, 1, 0], l / l[2] if abs(l[2]) > 1e-12 else l])                    # lleva el horizonte al infinito
+    def lleva(H, C): Hi = np.linalg.inv(H); return Hi.T @ C @ Hi
+    A1 = lleva(Ha, C1); A1 = A1 / A1[2, 2]
+    cc = np.linalg.solve(A1[:2, :2], -A1[:2, 2])                                                    # centro de la elipse ya sin perspectiva
+    T = np.array([[1, 0, -cc[0]], [0, 1, -cc[1]], [0, 0, 1]]); A1 = lleva(T @ Ha, C1); A1 = A1 / A1[2, 2]
+    M = -A1[:2, :2]                                                                                 # x' M x = 1 en el borde
+    if np.linalg.eigvalsh(M).min() <= 0: M = -M
+    ev, R = np.linalg.eigh(M); S = R @ np.diag(np.sqrt(np.abs(ev))) @ R.T * r1                     # la elipse pasa a círculo de radio r1
+    H = np.eye(3); H[:2, :2] = S; H = H @ T @ Ha
+    if eje_px is not None:
+        a, b = a_plano(H, eje_px); g = math.atan2(b[1] - a[1], b[0] - a[0]); G = np.array([[math.cos(-g), -math.sin(-g), 0], [math.sin(-g), math.cos(-g), 0], [0, 0, 1]]); H = G @ H
+    r2_visto = float(np.median(np.linalg.norm(a_plano(H, bordes_px[1]), axis=1)))
+    return H, abs(r2_visto - r2)

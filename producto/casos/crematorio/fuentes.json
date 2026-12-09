@@ -24,8 +24,8 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur",
-    "sala_norte"
+    "sala_norte",
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -42,7 +42,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": "las dos salas desde lejos; el curador la tomó por detalle"
+   "nota": "las dos salas desde lejos; el curador la tomó por detalle",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "costado"
   },
   {
    "id": "f1b069c22c29d4",
@@ -77,9 +79,9 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur",
+    "centro",
     "sala_norte",
-    "centro"
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -93,7 +95,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": "la parte de en medio, entre las dos salas"
+   "nota": "la parte de en medio, entre las dos salas",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
   },
   {
    "id": "8a52a1753297a6",
@@ -110,8 +114,8 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur",
-    "sala_norte"
+    "sala_norte",
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -125,7 +129,9 @@
      "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
     }
    ],
-   "nota": "una sala de frente y la aleta de la otra"
+   "nota": "una sala de frente y la aleta de la otra",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
   },
   {
    "id": "a65638b73afec9",
@@ -190,8 +196,8 @@
    "es_el_edificio": "si",
    "vista": "aerea_oblicua",
    "partes": [
-    "sala_sur",
-    "sala_norte"
+    "sala_norte",
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -213,7 +219,9 @@
      "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
     }
    ],
-   "nota": "las dos salas desde atrás y algo alto"
+   "nota": "las dos salas desde atrás y algo alto",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "costado"
   },
   {
    "id": "a37b6c82662557",
@@ -454,11 +462,13 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur",
-    "sala_norte"
+    "sala_norte",
+    "sala_sur"
    ],
    "hechos": [],
-   "nota": "muy lejos, detrás de tumbas"
+   "nota": "muy lejos, detrás de tumbas",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
   },
   {
    "id": "c1ad498b9c667f",
@@ -475,11 +485,13 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur|sala_norte",
-    "plataforma"
+    "plataforma",
+    "sala_sur|sala_norte"
    ],
    "hechos": [],
-   "nota": "portón de frente"
+   "nota": "portón de frente",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente"
   },
   {
    "id": "cb08ef61211d84",
@@ -496,9 +508,9 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur",
+    "centro",
     "sala_norte",
-    "centro"
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -520,7 +532,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": "las dos salas desde atrás, por encima del cementerio"
+   "nota": "las dos salas desde atrás, por encima del cementerio",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
   },
   {
    "id": "33f8f281859b4e",
@@ -606,9 +620,9 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur",
+    "centro",
     "sala_norte",
-    "centro"
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -622,7 +636,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": "atrás y en medio"
+   "nota": "atrás y en medio",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
   },
   {
    "id": "f11fbc7766438e",
@@ -653,7 +669,9 @@
      "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
     }
    ],
-   "nota": ""
+   "nota": "",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
   },
   {
    "id": "63886a596b7e77",
@@ -684,7 +702,9 @@
      "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
     }
    ],
-   "nota": ""
+   "nota": "",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
   },
   {
    "id": "0402fd4518daae",
@@ -761,8 +781,8 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur|sala_norte",
-    "plataforma"
+    "plataforma",
+    "sala_sur|sala_norte"
    ],
    "hechos": [
     {
@@ -776,7 +796,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": "nieve; se ven las gradas"
+   "nota": "nieve; se ven las gradas",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "costado"
   },
   {
    "id": "f8c0f60dde9576",
@@ -820,8 +842,8 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur",
-    "sala_norte"
+    "sala_norte",
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -833,7 +855,9 @@
      ]
     }
    ],
-   "nota": "silueta al atardecer"
+   "nota": "silueta al atardecer",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "costado"
   },
   {
    "id": "cb18dd79d7f75c",
@@ -1042,7 +1066,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": "lejos"
+   "nota": "lejos",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
   },
   {
    "id": "4308e3e1f4e281",
@@ -1342,7 +1368,9 @@
     "sala_sur|sala_norte"
    ],
    "hechos": [],
-   "nota": "portón de frente, 1982"
+   "nota": "portón de frente, 1982",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente"
   },
   {
    "id": "9efb27532e6864",
@@ -1407,9 +1435,9 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur",
+    "centro",
     "sala_norte",
-    "centro"
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -1431,7 +1459,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": "1975, recién acabadas"
+   "nota": "1975, recién acabadas",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
   },
   {
    "id": "02b311a5a12210",
@@ -1494,10 +1524,10 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur",
-    "sala_norte",
     "centro",
-    "plataforma"
+    "plataforma",
+    "sala_norte",
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -1511,7 +1541,9 @@
      "que": "gradas concéntricas alrededor de las salas"
     }
    ],
-   "nota": "desde abajo de las gradas, 1985"
+   "nota": "desde abajo de las gradas, 1985",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
   },
   {
    "id": "2137d21f59031c",
@@ -1855,9 +1887,9 @@
    "es_el_edificio": "si",
    "vista": "suelo",
    "partes": [
-    "sala_sur",
+    "centro",
     "sala_norte",
-    "centro"
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -1871,7 +1903,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": ""
+   "nota": "",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
   },
   {
    "id": "2da1a0dbf2e4f6",
@@ -1934,7 +1968,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": "lado de una sala"
+   "nota": "lado de una sala",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
   },
   {
    "id": "0cce762d195103",
@@ -2006,7 +2042,9 @@
      "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
     }
    ],
-   "nota": "lado y portón"
+   "nota": "lado y portón",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
   },
   {
    "id": "1e8dac36dd1695",
@@ -2066,7 +2104,9 @@
     "sala_sur|sala_norte"
    ],
    "hechos": [],
-   "nota": "portón de frente"
+   "nota": "portón de frente",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente"
   },
   {
    "id": "1c7ad9e7d6c515",
@@ -2084,8 +2124,8 @@
    "vista": "suelo",
    "partes": [
     "centro",
-    "sala_sur",
-    "sala_norte"
+    "sala_norte",
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -2104,7 +2144,9 @@
      "que": "gradas concéntricas alrededor de las salas"
     }
    ],
-   "nota": "gran angular en el centro"
+   "nota": "gran angular en el centro",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
   },
   {
    "id": "72b0742874a747",
@@ -2174,8 +2216,8 @@
    "partes": [
     "centro",
     "plataforma",
-    "sala_sur",
-    "sala_norte"
+    "sala_norte",
+    "sala_sur"
    ],
    "hechos": [
     {
@@ -2194,7 +2236,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": "gran angular; gradas concéntricas"
+   "nota": "gran angular; gradas concéntricas",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
   },
   {
    "id": "11d891059bdcd3",
@@ -2284,7 +2328,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": "lado de una sala"
+   "nota": "lado de una sala",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
   },
   {
    "id": "6291c75540a4bd",
@@ -2316,7 +2362,9 @@
      "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
     }
    ],
-   "nota": "la misma toma que la anterior, en gris"
+   "nota": "la misma toma que la anterior, en gris",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
   },
   {
    "id": "e10e92e5d142af",

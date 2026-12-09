@@ -1,0 +1,2814 @@
+{
+ "formato": 2,
+ "nombre": "Las dos salas y la plataforma",
+ "nota": "La vela es un cono: de la punta de atrás al arco, todo rectas, como la ven la planta, el lateral y el dron. El arco todavía es una forma inventada (media elipse): falta leerlo de una foto que lo vea. La otra sala es una copia de la primera girada sobre su eje (las fotos dicen que son iguales; su sitio sale de la captura). Las aletas y la capilla pequeña del centro todavía no están: lo que había de ellas no casaba con el vídeo y se quitó. La plataforma, con la grada de seis escalones que baja hacia el centro (radios leídos en la captura; el alto de cada escalón, 0,16 m, supuesto; la plataforma va de -1,3 a 0 para que quepa la grada). Faltan los vidrios, los nervios y la plaza.",
+ "vistas": {
+  "planta": {
+   "tipo": "planta",
+   "fuente": "captura de Google Earth hecha por Pablo, con su medida de 27,55 m (imagen del 28/9/2023)",
+   "archivo": "crem_ge_5.png",
+   "tamano": [
+    1346,
+    1240
+   ],
+   "escala": {
+    "de": "google:aleta_sureste",
+    "puntos": [
+     [
+      985,
+      430
+     ],
+     [
+      793,
+      990
+     ]
+    ],
+    "metros": 27.55,
+    "nota": "medida de Pablo en Google Earth",
+    "mecanismo": "google_earth"
+   },
+   "eje": {
+    "de": [
+     236,
+     795
+    ],
+    "a": [
+     472,
+     1048
+    ],
+    "nota": "el frente recto de la sala: la línea roja de Pablo"
+   },
+   "ancla": {
+    "punto": [
+     354,
+     921.5
+    ],
+    "vale": [
+     0,
+     0
+    ]
+   }
+  },
+  "planta_norte": {
+   "tipo": "planta",
+   "fuente": "captura de Google Earth hecha por Pablo, con su medida de 27,55 m (imagen del 28/9/2023)",
+   "archivo": "crem_ge_5.png",
+   "tamano": [
+    1346,
+    1240
+   ],
+   "escala": {
+    "de": "google:aleta_sureste",
+    "puntos": [
+     [
+      985,
+      430
+     ],
+     [
+      793,
+      990
+     ]
+    ],
+    "metros": 27.55,
+    "nota": "medida de Pablo en Google Earth",
+    "mecanismo": "google_earth"
+   },
+   "eje": {
+    "de": [
+     585.4,
+     197.5
+    ],
+    "a": [
+     487.6,
+     218.4
+    ],
+    "nota": "la otra sala: su eje va de la punta común de las dos velas al centro de su cubierta, que se ve en la captura"
+   },
+   "ancla": {
+    "punto": [
+     585.4,
+     197.5
+    ],
+    "vale": [
+     0,
+     0
+    ]
+   }
+  },
+  "planta_aletas": {
+   "tipo": "planta",
+   "fuente": "captura de Google Earth hecha por Pablo, con su medida de 27,55 m (imagen del 28/9/2023)",
+   "archivo": "crem_ge_5.png",
+   "tamano": [
+    1346,
+    1240
+   ],
+   "escala": {
+    "de": "google:aleta_sureste",
+    "puntos": [
+     [
+      985,
+      430
+     ],
+     [
+      793,
+      990
+     ]
+    ],
+    "metros": 27.55,
+    "nota": "medida de Pablo en Google Earth",
+    "mecanismo": "google_earth"
+   },
+   "eje": {
+    "de": [
+     785,
+     975
+    ],
+    "a": [
+     881.5,
+     1001.2
+    ],
+    "nota": "su eje va a lo largo de la pieza, desde su punta sur"
+   },
+   "ancla": {
+    "punto": [
+     785,
+     975
+    ],
+    "vale": [
+     0,
+     0
+    ]
+   }
+  },
+  "frontal": {
+   "tipo": "frontal",
+   "fuente": "6aa35df01b134b",
+   "archivo": "6aa35df01b134b.jpg",
+   "tamano": [
+    1024,
+    682
+   ],
+   "escala": {
+    "de": "vista:planta",
+    "puntos": [
+     [
+      296.5,
+      450
+     ],
+     [
+      752.5,
+      450
+     ]
+    ],
+    "metros": 16.1,
+    "nota": "el ancho de la boca es el frente recto medido en la planta"
+   },
+   "eje": {
+    "de": [
+     524.5,
+     618.5
+    ],
+    "a": [
+     752.5,
+     618.5
+    ]
+   },
+   "ancla": {
+    "punto": [
+     524.5,
+     618.5
+    ],
+    "vale": [
+     0,
+     0
+    ]
+   },
+   "distancia": 39.0,
+   "ojo": [
+    -2.3,
+    0.5
+   ],
+   "nota_distancia": "la foto está hecha desde cerca: lo que queda detrás de la boca sale más pequeño (solo para dibujar el volumen encima de la foto)"
+  },
+  "lateral": {
+   "tipo": "lateral",
+   "fuente": "7fd6101bd77b2e",
+   "archivo": "7fd6101bd77b2e.jpg",
+   "tamano": [
+    1024,
+    768
+   ],
+   "escala": {
+    "de": "vista:planta",
+    "puntos": [
+     [
+      151,
+      343
+     ],
+     [
+      483.3,
+      343
+     ]
+    ],
+    "metros": 20.2,
+    "nota": "el fondo, del frente a la punta de atrás, medido en la planta"
+   },
+   "eje": {
+    "de": [
+     151,
+     343
+    ],
+    "a": [
+     483.3,
+     343
+    ]
+   },
+   "ancla": {
+    "punto": [
+     151,
+     343
+    ],
+    "vale": [
+     0,
+     14.15
+    ]
+   },
+   "cero": {
+    "de": "vista:frontal",
+    "nota": "el punto más alto de la boca, que da el alzado frontal"
+   }
+  },
+  "frontal_aletas": {
+   "tipo": "frontal",
+   "fuente": "0c6c71222ef914",
+   "archivo": "0c6c71222ef914.jpg",
+   "tamano": [
+    1024,
+    768
+   ],
+   "marco": "planta_aletas",
+   "escala": {
+    "de": "vista:planta_aletas",
+    "puntos": [
+     [
+      688,
+      603
+     ],
+     [
+      848,
+      603
+     ]
+    ],
+    "metros": 5.82,
+    "nota": "el ancho mayor de la pieza en la captura de arriba"
+   },
+   "eje": {
+    "de": [
+     768,
+     603
+    ],
+    "a": [
+     868,
+     603
+    ]
+   },
+   "ancla": {
+    "punto": [
+     768,
+     603
+    ],
+    "vale": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "trazos": {
+  "boca": {
+   "vista": "frontal",
+   "simetrico": true,
+   "puntos": [
+    [
+     739.0,
+     618.5
+    ],
+    [
+     742.5,
+     590.5
+    ],
+    [
+     746.5,
+     563.5
+    ],
+    [
+     749.0,
+     547.5
+    ],
+    [
+     752.5,
+     500.0
+    ],
+    [
+     752.5,
+     450.0
+    ],
+    [
+     749.0,
+     402.5
+    ],
+    [
+     746.0,
+     388.0
+    ],
+    [
+     741.0,
+     372.0
+    ],
+    [
+     734.0,
+     355.0
+    ],
+    [
+     727.5,
+     345.0
+    ],
+    [
+     718.3,
+     331.7
+    ],
+    [
+     710.0,
+     318.3
+    ],
+    [
+     700.0,
+     303.3
+    ],
+    [
+     690.0,
+     290.8
+    ],
+    [
+     680.0,
+     280.8
+    ],
+    [
+     660.0,
+     263.3
+    ],
+    [
+     640.0,
+     249.7
+    ],
+    [
+     620.0,
+     240.8
+    ],
+    [
+     600.0,
+     231.7
+    ],
+    [
+     590.0,
+     228.2
+    ],
+    [
+     570.0,
+     223.0
+    ],
+    [
+     550.0,
+     219.3
+    ],
+    [
+     524.5,
+     217.7
+    ]
+   ],
+   "nota": "borde de fuera de la boca (el labio de la concha delantera), la mitad derecha; de la base a la clave"
+  },
+  "muro": {
+   "vista": "frontal",
+   "simetrico": true,
+   "puntos": [
+    [
+     722.0,
+     542.5
+    ],
+    [
+     722.0,
+     500.0
+    ],
+    [
+     722.0,
+     450.0
+    ],
+    [
+     721.7,
+     405.0
+    ],
+    [
+     719.2,
+     393.3
+    ],
+    [
+     714.2,
+     375.0
+    ],
+    [
+     706.7,
+     355.0
+    ],
+    [
+     696.7,
+     336.7
+    ],
+    [
+     683.3,
+     316.7
+    ],
+    [
+     670.0,
+     301.7
+    ],
+    [
+     650.0,
+     283.3
+    ],
+    [
+     630.0,
+     270.8
+    ],
+    [
+     610.0,
+     261.7
+    ],
+    [
+     590.0,
+     255.0
+    ],
+    [
+     550.0,
+     244.5
+    ],
+    [
+     524.5,
+     243.0
+    ]
+   ],
+   "nota": "borde del muro de fachada, por dentro de la banda de vidrio"
+  },
+  "puerta_banda": {
+   "vista": "frontal",
+   "puntos": [
+    [
+     403.2,
+     542.3
+    ],
+    [
+     403.2,
+     512.7
+    ],
+    [
+     406.6,
+     483.2
+    ],
+    [
+     419.1,
+     455.9
+    ],
+    [
+     450.9,
+     419.5
+    ],
+    [
+     490.0,
+     396.5
+    ],
+    [
+     530.5,
+     388.9
+    ],
+    [
+     571.0,
+     396.5
+    ],
+    [
+     610.0,
+     421.8
+    ],
+    [
+     635.0,
+     455.9
+    ],
+    [
+     646.4,
+     483.2
+    ],
+    [
+     650.9,
+     512.7
+    ],
+    [
+     650.5,
+     544.5
+    ]
+   ],
+   "nota": "borde de fuera de la banda oscura que rodea el portón"
+  },
+  "puerta_marco": {
+   "vista": "frontal",
+   "puntos": [
+    [
+     440.7,
+     618.5
+    ],
+    [
+     437.7,
+     569.5
+    ],
+    [
+     437.7,
+     512.7
+    ],
+    [
+     444.0,
+     474.0
+    ],
+    [
+     460.0,
+     440.0
+    ],
+    [
+     487.3,
+     419.5
+    ],
+    [
+     530.5,
+     410.5
+    ],
+    [
+     579.7,
+     419.5
+    ],
+    [
+     607.0,
+     440.0
+    ],
+    [
+     623.0,
+     474.0
+    ],
+    [
+     629.3,
+     512.7
+    ],
+    [
+     626.0,
+     569.5
+    ],
+    [
+     619.0,
+     618.5
+    ]
+   ],
+   "nota": "marco claro del portón"
+  },
+  "puerta_vidrio": {
+   "vista": "frontal",
+   "puntos": [
+    [
+     453.2,
+     618.5
+    ],
+    [
+     446.4,
+     512.7
+    ],
+    [
+     452.0,
+     476.0
+    ],
+    [
+     468.0,
+     446.0
+    ],
+    [
+     492.0,
+     428.0
+    ],
+    [
+     530.5,
+     420.7
+    ],
+    [
+     571.0,
+     428.0
+    ],
+    [
+     595.0,
+     446.0
+    ],
+    [
+     615.0,
+     476.0
+    ],
+    [
+     621.4,
+     512.7
+    ],
+    [
+     610.0,
+     618.5
+    ]
+   ],
+   "nota": "hueco acristalado del portón"
+  },
+  "mastil": {
+   "vista": "frontal",
+   "puntos": [
+    [
+     524.0,
+     389.0
+    ],
+    [
+     524.0,
+     246.0
+    ],
+    [
+     537.0,
+     246.0
+    ],
+    [
+     537.0,
+     389.0
+    ]
+   ],
+   "nota": "nervio vertical del eje, de la clave del portón al borde del muro"
+  },
+  "arco_forma": {
+   "construido": true,
+   "vista": "frontal",
+   "simetrico": true,
+   "puntos": [
+    [
+     850.2,
+     618.5
+    ],
+    [
+     849.5,
+     584.2
+    ],
+    [
+     847.4,
+     550.1
+    ],
+    [
+     843.9,
+     516.3
+    ],
+    [
+     839.1,
+     482.9
+    ],
+    [
+     832.9,
+     450.1
+    ],
+    [
+     825.4,
+     418.0
+    ],
+    [
+     816.6,
+     386.8
+    ],
+    [
+     806.6,
+     356.6
+    ],
+    [
+     795.3,
+     327.4
+    ],
+    [
+     782.9,
+     299.6
+    ],
+    [
+     769.4,
+     273.1
+    ],
+    [
+     754.8,
+     248.1
+    ],
+    [
+     739.2,
+     224.6
+    ],
+    [
+     722.8,
+     202.9
+    ],
+    [
+     705.4,
+     182.9
+    ],
+    [
+     687.3,
+     164.8
+    ],
+    [
+     668.5,
+     148.6
+    ],
+    [
+     649.1,
+     134.5
+    ],
+    [
+     629.2,
+     122.4
+    ],
+    [
+     608.8,
+     112.5
+    ],
+    [
+     588.0,
+     104.7
+    ],
+    [
+     567.0,
+     99.1
+    ],
+    [
+     545.8,
+     95.7
+    ],
+    [
+     524.5,
+     94.6
+    ]
+   ],
+   "nota": "CONSTRUIDO: media elipse con el ancho que da la planta y el alto que da el lateral. En la foto de frente el arco inclinado queda tapado por arriba; su forma sale de la U que dibuja en la planta"
+  },
+  "triangulo": {
+   "construido": true,
+   "vista": "frontal",
+   "simetrico": true,
+   "puntos": [
+    [
+     850.2,
+     618.5
+    ],
+    [
+     524.5,
+     94.6
+    ]
+   ],
+   "nota": "SUPUESTO por las fotos de detrás: al final la vela son dos caras casi planas que se juntan en la cumbrera"
+  },
+  "planta_cuerpo": {
+   "vista": "planta",
+   "simetrico": true,
+   "puntos": [
+    [
+     472.0,
+     1048.0
+    ],
+    [
+     506.0,
+     1055.0
+    ],
+    [
+     535.0,
+     1050.0
+    ],
+    [
+     555.0,
+     1042.5
+    ],
+    [
+     701.2,
+     906.2
+    ],
+    [
+     547.3,
+     741.2
+    ]
+   ],
+   "nota": "mitad derecha: del extremo del frente por el costado; los tres últimos puntos son CONSTRUIDOS: el cuerpo sigue con el mismo ancho hasta el arco inclinado"
+  },
+  "planta_vela": {
+   "vista": "planta",
+   "simetrico": true,
+   "puntos": [
+    [
+     650.0,
+     1010.0
+    ],
+    [
+     658.0,
+     900.0
+    ],
+    [
+     665.0,
+     800.0
+    ],
+    [
+     672.0,
+     700.0
+    ],
+    [
+     680.0,
+     640.0
+    ],
+    [
+     671.4,
+     625.4
+    ]
+   ],
+   "nota": "mitad derecha de la vela de atrás: de la esquina de la aleta a la punta"
+  },
+  "planta_arco": {
+   "construido": true,
+   "vista": "planta",
+   "simetrico": true,
+   "puntos": [
+    [
+     626.3,
+     1005.5
+    ],
+    [
+     758.3,
+     882.3
+    ],
+    [
+     589.7,
+     701.6
+    ]
+   ],
+   "nota": "CONSTRUIDO: la franja de planta que ocupa el arco inclinado, con el ancho de la banda blanca"
+  },
+  "u_arco": {
+   "vista": "planta",
+   "puntos": [
+    [
+     628.0,
+     960.0
+    ],
+    [
+     628.0,
+     930.0
+    ],
+    [
+     620.0,
+     900.0
+    ],
+    [
+     605.0,
+     860.0
+    ],
+    [
+     585.0,
+     820.0
+    ],
+    [
+     560.0,
+     780.0
+    ],
+    [
+     530.0,
+     745.0
+    ],
+    [
+     500.0,
+     715.0
+    ],
+    [
+     460.0,
+     680.0
+    ],
+    [
+     420.0,
+     650.0
+    ],
+    [
+     380.0,
+     628.0
+    ],
+    [
+     340.0,
+     615.0
+    ],
+    [
+     300.0,
+     620.0
+    ],
+    [
+     270.0,
+     650.0
+    ],
+    [
+     250.0,
+     690.0
+    ],
+    [
+     235.0,
+     740.0
+    ]
+   ],
+   "nota": "la banda blanca en U que se ve desde arriba (borde de fuera): es el arco inclinado visto en planta. Solo se dibuja, para compararlo con el arco del volumen"
+  },
+  "costado_visto": {
+   "vista": "planta",
+   "puntos": [
+    [
+     540.0,
+     1048.0
+    ],
+    [
+     575.0,
+     1035.0
+    ],
+    [
+     600.0,
+     1015.0
+    ],
+    [
+     618.0,
+     990.0
+    ],
+    [
+     628.0,
+     960.0
+    ]
+   ],
+   "nota": "costado derecho tal como se ve en la planta (borde de fuera de la banda clara). Solo se dibuja"
+  },
+  "aletas_planta": {
+   "vista": "planta_aletas",
+   "puntos": [
+    [
+     780,
+     975
+    ],
+    [
+     760,
+     880
+    ],
+    [
+     752,
+     800
+    ],
+    [
+     760,
+     720
+    ],
+    [
+     775,
+     640
+    ],
+    [
+     805,
+     570
+    ],
+    [
+     850,
+     505
+    ],
+    [
+     905,
+     455
+    ],
+    [
+     950,
+     425
+    ],
+    [
+     965,
+     440
+    ],
+    [
+     935,
+     500
+    ],
+    [
+     900,
+     560
+    ],
+    [
+     890,
+     650
+    ],
+    [
+     870,
+     740
+    ],
+    [
+     845,
+     800
+    ],
+    [
+     820,
+     860
+    ],
+    [
+     805,
+     920
+    ],
+    [
+     795,
+     970
+    ]
+   ],
+   "nota": "la pieza de las aletas vista desde arriba: entre la sombra de la vela y la curva oscura de su borde de fuera"
+  },
+  "aletas_frente": {
+   "vista": "frontal_aletas",
+   "puntos": [
+    [
+     688,
+     603
+    ],
+    [
+     848,
+     603
+    ],
+    [
+     835,
+     500
+    ],
+    [
+     820,
+     400
+    ],
+    [
+     806,
+     320
+    ],
+    [
+     790,
+     262
+    ],
+    [
+     778,
+     300
+    ],
+    [
+     765,
+     340
+    ],
+    [
+     756,
+     300
+    ],
+    [
+     748,
+     282
+    ],
+    [
+     735,
+     310
+    ],
+    [
+     715,
+     360
+    ],
+    [
+     700,
+     410
+    ],
+    [
+     690,
+     470
+    ]
+   ],
+   "nota": "las dos aletas vistas casi a lo largo de la pieza, desde el sur (foto 0c6c71222ef914)"
+  },
+  "grada_1": {
+   "vista": "planta",
+   "puntos": [
+    [
+     649.1,
+     635.5
+    ],
+    [
+     1073.1,
+     481.2
+    ],
+    [
+     1085.0,
+     518.7
+    ],
+    [
+     1093.5,
+     557.1
+    ],
+    [
+     1098.6,
+     596.2
+    ],
+    [
+     1100.4,
+     635.5
+    ],
+    [
+     1098.6,
+     674.8
+    ],
+    [
+     1093.5,
+     713.9
+    ],
+    [
+     1085.0,
+     752.3
+    ],
+    [
+     1073.1,
+     789.8
+    ],
+    [
+     1058.1,
+     826.2
+    ],
+    [
+     1039.9,
+     861.1
+    ],
+    [
+     1018.7,
+     894.3
+    ],
+    [
+     994.8,
+     925.6
+    ],
+    [
+     968.2,
+     954.6
+    ],
+    [
+     939.2,
+     981.2
+    ],
+    [
+     907.9,
+     1005.1
+    ],
+    [
+     874.7,
+     1026.3
+    ],
+    [
+     839.8,
+     1044.5
+    ],
+    [
+     803.4,
+     1059.5
+    ],
+    [
+     765.9,
+     1071.4
+    ],
+    [
+     727.5,
+     1079.9
+    ],
+    [
+     688.4,
+     1085.0
+    ],
+    [
+     649.1,
+     1086.8
+    ],
+    [
+     609.8,
+     1085.0
+    ],
+    [
+     570.7,
+     1079.9
+    ],
+    [
+     532.3,
+     1071.4
+    ],
+    [
+     494.8,
+     1059.5
+    ]
+   ],
+   "nota": "escalón 1 de la grada que baja hacia el centro: anillo de 21.0 m de radio, leído en la captura de arriba (borde oscuro del escalón, en rayos desde el centro de la plataforma entre -20° y 110°)"
+  },
+  "grada_2": {
+   "vista": "planta",
+   "puntos": [
+    [
+     649.1,
+     635.5
+    ],
+    [
+     1038.8,
+     493.7
+    ],
+    [
+     1049.7,
+     528.2
+    ],
+    [
+     1057.5,
+     563.5
+    ],
+    [
+     1062.2,
+     599.4
+    ],
+    [
+     1063.8,
+     635.5
+    ],
+    [
+     1062.2,
+     671.6
+    ],
+    [
+     1057.5,
+     707.5
+    ],
+    [
+     1049.7,
+     742.8
+    ],
+    [
+     1038.8,
+     777.3
+    ],
+    [
+     1025.0,
+     810.8
+    ],
+    [
+     1008.3,
+     842.9
+    ],
+    [
+     988.8,
+     873.4
+    ],
+    [
+     966.8,
+     902.1
+    ],
+    [
+     942.4,
+     928.8
+    ],
+    [
+     915.7,
+     953.2
+    ],
+    [
+     887.0,
+     975.2
+    ],
+    [
+     856.5,
+     994.7
+    ],
+    [
+     824.4,
+     1011.4
+    ],
+    [
+     790.9,
+     1025.2
+    ],
+    [
+     756.4,
+     1036.1
+    ],
+    [
+     721.1,
+     1043.9
+    ],
+    [
+     685.2,
+     1048.6
+    ],
+    [
+     649.1,
+     1050.2
+    ],
+    [
+     613.0,
+     1048.6
+    ],
+    [
+     577.1,
+     1043.9
+    ],
+    [
+     541.8,
+     1036.1
+    ],
+    [
+     507.3,
+     1025.2
+    ]
+   ],
+   "nota": "escalón 2 de la grada que baja hacia el centro: anillo de 19.3 m de radio, leído en la captura de arriba (borde oscuro del escalón, en rayos desde el centro de la plataforma entre -20° y 110°)"
+  },
+  "grada_3": {
+   "vista": "planta",
+   "puntos": [
+    [
+     649.1,
+     635.5
+    ],
+    [
+     1002.5,
+     506.9
+    ],
+    [
+     1012.3,
+     538.2
+    ],
+    [
+     1019.4,
+     570.2
+    ],
+    [
+     1023.7,
+     602.7
+    ],
+    [
+     1025.1,
+     635.5
+    ],
+    [
+     1023.7,
+     668.3
+    ],
+    [
+     1019.4,
+     700.8
+    ],
+    [
+     1012.3,
+     732.8
+    ],
+    [
+     1002.5,
+     764.1
+    ],
+    [
+     989.9,
+     794.4
+    ],
+    [
+     974.8,
+     823.5
+    ],
+    [
+     957.1,
+     851.2
+    ],
+    [
+     937.2,
+     877.2
+    ],
+    [
+     915.0,
+     901.4
+    ],
+    [
+     890.8,
+     923.6
+    ],
+    [
+     864.8,
+     943.5
+    ],
+    [
+     837.1,
+     961.2
+    ],
+    [
+     808.0,
+     976.3
+    ],
+    [
+     777.7,
+     988.9
+    ],
+    [
+     746.4,
+     998.7
+    ],
+    [
+     714.4,
+     1005.8
+    ],
+    [
+     681.9,
+     1010.1
+    ],
+    [
+     649.1,
+     1011.5
+    ],
+    [
+     616.3,
+     1010.1
+    ],
+    [
+     583.8,
+     1005.8
+    ],
+    [
+     551.8,
+     998.7
+    ],
+    [
+     520.5,
+     988.9
+    ]
+   ],
+   "nota": "escalón 3 de la grada que baja hacia el centro: anillo de 17.5 m de radio, leído en la captura de arriba (borde oscuro del escalón, en rayos desde el centro de la plataforma entre -20° y 110°)"
+  },
+  "grada_4": {
+   "vista": "planta",
+   "puntos": [
+    [
+     649.1,
+     635.5
+    ],
+    [
+     970.2,
+     518.6
+    ],
+    [
+     979.1,
+     547.1
+    ],
+    [
+     985.6,
+     576.2
+    ],
+    [
+     989.5,
+     605.7
+    ],
+    [
+     990.8,
+     635.5
+    ],
+    [
+     989.5,
+     665.3
+    ],
+    [
+     985.6,
+     694.8
+    ],
+    [
+     979.1,
+     723.9
+    ],
+    [
+     970.2,
+     752.4
+    ],
+    [
+     958.8,
+     779.9
+    ],
+    [
+     945.0,
+     806.3
+    ],
+    [
+     929.0,
+     831.5
+    ],
+    [
+     910.8,
+     855.1
+    ],
+    [
+     890.7,
+     877.1
+    ],
+    [
+     868.7,
+     897.2
+    ],
+    [
+     845.1,
+     915.4
+    ],
+    [
+     819.9,
+     931.4
+    ],
+    [
+     793.5,
+     945.2
+    ],
+    [
+     766.0,
+     956.6
+    ],
+    [
+     737.5,
+     965.5
+    ],
+    [
+     708.4,
+     972.0
+    ],
+    [
+     678.9,
+     975.9
+    ],
+    [
+     649.1,
+     977.2
+    ],
+    [
+     619.3,
+     975.9
+    ],
+    [
+     589.8,
+     972.0
+    ],
+    [
+     560.7,
+     965.5
+    ],
+    [
+     532.2,
+     956.6
+    ]
+   ],
+   "nota": "escalón 4 de la grada que baja hacia el centro: anillo de 15.9 m de radio, leído en la captura de arriba (borde oscuro del escalón, en rayos desde el centro de la plataforma entre -20° y 110°)"
+  },
+  "grada_5": {
+   "vista": "planta",
+   "puntos": [
+    [
+     649.1,
+     635.5
+    ],
+    [
+     933.8,
+     531.9
+    ],
+    [
+     941.8,
+     557.1
+    ],
+    [
+     947.5,
+     582.9
+    ],
+    [
+     950.9,
+     609.1
+    ],
+    [
+     952.1,
+     635.5
+    ],
+    [
+     950.9,
+     661.9
+    ],
+    [
+     947.5,
+     688.1
+    ],
+    [
+     941.8,
+     713.9
+    ],
+    [
+     933.8,
+     739.1
+    ],
+    [
+     923.7,
+     763.5
+    ],
+    [
+     911.5,
+     787.0
+    ],
+    [
+     897.3,
+     809.3
+    ],
+    [
+     881.2,
+     830.3
+    ],
+    [
+     863.3,
+     849.7
+    ],
+    [
+     843.9,
+     867.6
+    ],
+    [
+     822.9,
+     883.7
+    ],
+    [
+     800.6,
+     897.9
+    ],
+    [
+     777.1,
+     910.1
+    ],
+    [
+     752.7,
+     920.2
+    ],
+    [
+     727.5,
+     928.2
+    ],
+    [
+     701.7,
+     933.9
+    ],
+    [
+     675.5,
+     937.3
+    ],
+    [
+     649.1,
+     938.5
+    ],
+    [
+     622.7,
+     937.3
+    ],
+    [
+     596.5,
+     933.9
+    ],
+    [
+     570.7,
+     928.2
+    ],
+    [
+     545.5,
+     920.2
+    ]
+   ],
+   "nota": "escalón 5 de la grada que baja hacia el centro: anillo de 14.1 m de radio, leído en la captura de arriba (borde oscuro del escalón, en rayos desde el centro de la plataforma entre -20° y 110°)"
+  },
+  "grada_6": {
+   "vista": "planta",
+   "puntos": [
+    [
+     649.1,
+     635.5
+    ],
+    [
+     893.4,
+     546.6
+    ],
+    [
+     900.2,
+     568.2
+    ],
+    [
+     905.2,
+     590.4
+    ],
+    [
+     908.1,
+     612.8
+    ],
+    [
+     909.1,
+     635.5
+    ],
+    [
+     908.1,
+     658.2
+    ],
+    [
+     905.2,
+     680.6
+    ],
+    [
+     900.2,
+     702.8
+    ],
+    [
+     893.4,
+     724.4
+    ],
+    [
+     884.7,
+     745.4
+    ],
+    [
+     874.3,
+     765.5
+    ],
+    [
+     862.1,
+     784.6
+    ],
+    [
+     848.3,
+     802.6
+    ],
+    [
+     833.0,
+     819.4
+    ],
+    [
+     816.2,
+     834.7
+    ],
+    [
+     798.2,
+     848.5
+    ],
+    [
+     779.1,
+     860.7
+    ],
+    [
+     759.0,
+     871.1
+    ],
+    [
+     738.0,
+     879.8
+    ],
+    [
+     716.4,
+     886.6
+    ],
+    [
+     694.2,
+     891.6
+    ],
+    [
+     671.8,
+     894.5
+    ],
+    [
+     649.1,
+     895.5
+    ],
+    [
+     626.4,
+     894.5
+    ],
+    [
+     604.0,
+     891.6
+    ],
+    [
+     581.8,
+     886.6
+    ],
+    [
+     560.2,
+     879.8
+    ]
+   ],
+   "nota": "escalón 6 de la grada que baja hacia el centro: anillo de 12.1 m de radio, leído en la captura de arriba (borde oscuro del escalón, en rayos desde el centro de la plataforma entre -20° y 110°)"
+  },
+  "frente": {
+   "vista": "planta",
+   "puntos": [
+    [
+     236,
+     795
+    ],
+    [
+     472,
+     1048
+    ]
+   ],
+   "nota": "el frente recto: la línea roja de Pablo"
+  },
+  "plataforma": {
+   "vista": "planta",
+   "puntos": [
+    [
+     1153.2,
+     635.5
+    ],
+    [
+     1151.3,
+     679.4
+    ],
+    [
+     1145.5,
+     723.0
+    ],
+    [
+     1136.0,
+     766.0
+    ],
+    [
+     1122.8,
+     807.9
+    ],
+    [
+     1106.0,
+     848.5
+    ],
+    [
+     1085.7,
+     887.5
+    ],
+    [
+     1062.0,
+     924.6
+    ],
+    [
+     1035.3,
+     959.5
+    ],
+    [
+     1005.6,
+     992.0
+    ],
+    [
+     973.1,
+     1021.7
+    ],
+    [
+     938.2,
+     1048.4
+    ],
+    [
+     901.2,
+     1072.1
+    ],
+    [
+     862.1,
+     1092.4
+    ],
+    [
+     821.5,
+     1109.2
+    ],
+    [
+     779.6,
+     1122.4
+    ],
+    [
+     736.6,
+     1131.9
+    ],
+    [
+     693.0,
+     1137.7
+    ],
+    [
+     649.1,
+     1139.6
+    ],
+    [
+     605.2,
+     1137.7
+    ],
+    [
+     561.6,
+     1131.9
+    ],
+    [
+     518.6,
+     1122.4
+    ],
+    [
+     476.7,
+     1109.2
+    ],
+    [
+     436.1,
+     1092.4
+    ],
+    [
+     397.1,
+     1072.1
+    ],
+    [
+     360.0,
+     1048.4
+    ],
+    [
+     325.1,
+     1021.7
+    ],
+    [
+     292.6,
+     992.0
+    ],
+    [
+     262.9,
+     959.5
+    ],
+    [
+     236.2,
+     924.6
+    ],
+    [
+     212.5,
+     887.5
+    ],
+    [
+     192.2,
+     848.5
+    ],
+    [
+     175.4,
+     807.9
+    ],
+    [
+     162.2,
+     766.0
+    ],
+    [
+     152.7,
+     723.0
+    ],
+    [
+     146.9,
+     679.4
+    ],
+    [
+     145.0,
+     635.5
+    ],
+    [
+     146.9,
+     591.6
+    ],
+    [
+     152.7,
+     548.0
+    ],
+    [
+     162.2,
+     505.0
+    ],
+    [
+     175.4,
+     463.1
+    ],
+    [
+     192.2,
+     422.5
+    ],
+    [
+     212.5,
+     383.5
+    ],
+    [
+     236.2,
+     346.4
+    ],
+    [
+     262.9,
+     311.5
+    ],
+    [
+     292.6,
+     279.0
+    ],
+    [
+     325.1,
+     249.3
+    ],
+    [
+     360.0,
+     222.6
+    ],
+    [
+     397.0,
+     198.9
+    ],
+    [
+     436.1,
+     178.6
+    ],
+    [
+     476.7,
+     161.8
+    ],
+    [
+     518.6,
+     148.6
+    ],
+    [
+     561.6,
+     139.1
+    ],
+    [
+     605.2,
+     133.3
+    ],
+    [
+     649.1,
+     131.4
+    ],
+    [
+     693.0,
+     133.3
+    ],
+    [
+     736.6,
+     139.1
+    ],
+    [
+     779.6,
+     148.6
+    ],
+    [
+     821.5,
+     161.8
+    ],
+    [
+     862.1,
+     178.6
+    ],
+    [
+     901.2,
+     198.9
+    ],
+    [
+     938.2,
+     222.6
+    ],
+    [
+     973.1,
+     249.3
+    ],
+    [
+     1005.6,
+     279.0
+    ],
+    [
+     1035.3,
+     311.5
+    ],
+    [
+     1062.0,
+     346.4
+    ],
+    [
+     1085.7,
+     383.4
+    ],
+    [
+     1106.0,
+     422.5
+    ],
+    [
+     1122.8,
+     463.1
+    ],
+    [
+     1136.0,
+     505.0
+    ],
+    [
+     1145.5,
+     548.0
+    ],
+    [
+     1151.3,
+     591.6
+    ]
+   ],
+   "nota": "borde de fuera de la plataforma redonda, ajustado a tres puntos del borde en la captura (centro 649, 635; radio 504 px)"
+  },
+  "otra_vela": {
+   "vista": "planta_norte",
+   "puntos": [
+    [
+     370,
+     405
+    ],
+    [
+     870,
+     298
+    ],
+    [
+     690,
+     618
+    ],
+    [
+     370,
+     405
+    ]
+   ],
+   "nota": "la vela de la otra sala vista desde arriba (el triángulo claro). Solo se dibuja, para comprobar que la copia cae encima"
+  },
+  "otra_cubierta": {
+   "vista": "planta_norte",
+   "puntos": [
+    [
+     410,
+     235
+    ],
+    [
+     440,
+     195
+    ],
+    [
+     560,
+     165
+    ],
+    [
+     700,
+     160
+    ],
+    [
+     770,
+     175
+    ],
+    [
+     790,
+     230
+    ],
+    [
+     760,
+     290
+    ],
+    [
+     600,
+     330
+    ],
+    [
+     450,
+     320
+    ],
+    [
+     410,
+     235
+    ]
+   ],
+   "nota": "la cubierta del cuerpo de la otra sala (el óvalo claro). Solo se dibuja"
+  },
+  "perfil_cuerpo": {
+   "construido": true,
+   "vista": "lateral",
+   "puntos": [
+    [
+     151.0,
+     343.0
+    ],
+    [
+     171.0,
+     338.5
+    ],
+    [
+     231.0,
+     331.0
+    ],
+    [
+     292.0,
+     329.0
+    ],
+    [
+     304.0,
+     328.0
+    ],
+    [
+     353.3,
+     327.5
+    ],
+    [
+     353.3,
+     575.8
+    ],
+    [
+     151.0,
+     575.8
+    ]
+   ],
+   "nota": "el cuerpo delantero de lado: borde de la boca y línea de arriba, vistos; el fondo y el suelo, CONSTRUIDOS (el suelo no se ve en el plano del eje: sale de la altura de la boca)"
+  },
+  "corte_cuerpo": {
+   "vista": "lateral",
+   "puntos": [
+    [
+     151.0,
+     343.0
+    ],
+    [
+     171.0,
+     338.5
+    ],
+    [
+     231.0,
+     331.0
+    ],
+    [
+     292.0,
+     329.0
+    ],
+    [
+     304.0,
+     328.0
+    ],
+    [
+     342.2,
+     328.0
+    ],
+    [
+     272.7,
+     575.8
+    ],
+    [
+     151.0,
+     575.8
+    ]
+   ],
+   "nota": "lo mismo, cortado por el plano inclinado del arco"
+  },
+  "banda_arco": {
+   "vista": "lateral",
+   "puntos": [
+    [
+     272.7,
+     575.8
+    ],
+    [
+     358.0,
+     271.5
+    ],
+    [
+     374.5,
+     271.5
+    ],
+    [
+     289.2,
+     575.8
+    ]
+   ],
+   "nota": "el arco inclinado visto de canto: del pie a la cima; un metro de grueso"
+  },
+  "caja_arco": {
+   "construido": true,
+   "vista": "lateral",
+   "puntos": [
+    [
+     259.6,
+     575.8
+    ],
+    [
+     259.6,
+     271.5
+    ],
+    [
+     397.8,
+     271.5
+    ],
+    [
+     397.8,
+     575.8
+    ]
+   ],
+   "nota": "CONSTRUIDO: la caja en la que se mueve el arco"
+  },
+  "perfil_vela": {
+   "vista": "lateral",
+   "puntos": [
+    [
+     272.7,
+     575.8
+    ],
+    [
+     358.0,
+     271.5
+    ],
+    [
+     361.5,
+     271.8
+    ],
+    [
+     369.0,
+     274.8
+    ],
+    [
+     373.6,
+     282.4
+    ],
+    [
+     397.9,
+     315.8
+    ],
+    [
+     428.0,
+     356.7
+    ],
+    [
+     458.5,
+     397.6
+    ],
+    [
+     482.7,
+     437.0
+    ],
+    [
+     483.3,
+     449.0
+    ],
+    [
+     478.0,
+     482.4
+    ],
+    [
+     467.6,
+     527.9
+    ],
+    [
+     452.4,
+     567.0
+    ],
+    [
+     449.0,
+     575.8
+    ]
+   ],
+   "nota": "la vela de lado: plano inclinado del arco, cima, cumbrera hasta la punta y borde de atrás"
+  },
+  "plano_arco": {
+   "vista": "lateral",
+   "puntos": [
+    [
+     272.7,
+     575.8
+    ],
+    [
+     358.0,
+     271.5
+    ]
+   ],
+   "nota": "el plano inclinado del arco visto de canto: del pie a la cima (la base de la vela está en él)"
+  },
+  "huella_vela": {
+   "vista": "planta",
+   "puntos": [
+    [
+     301.7,
+     632.3
+    ],
+    [
+     638.8,
+     993.7
+    ],
+    [
+     638.6,
+     656.1
+    ]
+   ],
+   "nota": "la huella de la vela en el suelo: los dos pies del arco y el punto de atrás donde llega al suelo (lateral, pie del corte de atrás)"
+  },
+  "guia_vela": {
+   "construido": true,
+   "vista": "lateral",
+   "puntos": [
+    [
+     266.2,
+     575.8
+    ],
+    [
+     266.2,
+     271.5
+    ],
+    [
+     358.0,
+     271.5
+    ],
+    [
+     361.5,
+     271.8
+    ],
+    [
+     369.0,
+     274.8
+    ],
+    [
+     373.6,
+     282.4
+    ],
+    [
+     397.9,
+     315.8
+    ],
+    [
+     428.0,
+     356.7
+    ],
+    [
+     458.5,
+     397.6
+    ],
+    [
+     482.7,
+     437.0
+    ],
+    [
+     483.3,
+     449.0
+    ],
+    [
+     478.0,
+     482.4
+    ],
+    [
+     467.6,
+     527.9
+    ],
+    [
+     452.4,
+     567.0
+    ],
+    [
+     449.0,
+     575.8
+    ]
+   ],
+   "nota": "lo mismo, con la altura de la cima mantenida por delante: es la altura que tendría la sección entera antes de cortarla con el plano inclinado"
+  }
+ },
+ "supuestos": {
+  "contrahuella": {
+   "valor": 0.16,
+   "rango": [
+    0.15,
+    0.19
+   ],
+   "por_que": "el alto de cada escalón de la grada: ninguna foto lo mide todavía; el rango es el de una contrahuella bien hecha (Pablo, C44: entre 0,15 y 0,19 m)"
+  }
+ },
+ "piezas": [
+  {
+   "id": "cuerpo",
+   "tablero": "sala_sur",
+   "parte": "sala_sur",
+   "nombre": "Cuerpo delantero",
+   "modo": "barrido",
+   "eje": "fondo",
+   "seccion": "boca",
+   "guias": [
+    "planta_cuerpo",
+    "perfil_cuerpo"
+   ],
+   "recortes": [
+    "corte_cuerpo"
+   ]
+  },
+  {
+   "id": "arco",
+   "tablero": "sala_sur",
+   "parte": "sala_sur",
+   "nombre": "Arco inclinado",
+   "modo": "barrido",
+   "eje": "fondo",
+   "seccion": "arco_forma",
+   "guias": [
+    "planta_arco",
+    "caja_arco"
+   ],
+   "recortes": [
+    "banda_arco"
+   ]
+  },
+  {
+   "id": "vela",
+   "tablero": "sala_sur",
+   "parte": "sala_sur",
+   "nombre": "Vela de atrás",
+   "modo": "cono",
+   "vertice": [
+    0.0,
+    20.2,
+    7.71
+   ],
+   "vertice_de": "planta: la punta de la vela (Y = FONDO); lateral: donde acaba la cumbrera recta",
+   "bases": [
+    {
+     "frontal": "arco_forma",
+     "lateral": "plano_arco"
+    },
+    {
+     "planta": "huella_vela",
+     "z": 0.0
+    }
+   ],
+   "recortes": [
+    "perfil_vela"
+   ],
+   "contornos": [
+    "planta_vela"
+   ]
+  },
+  {
+   "id": "porton",
+   "tablero_hueco": "sala_sur",
+   "parte": "sala_sur",
+   "nombre": "Portón",
+   "modo": "hueco",
+   "trazo": "puerta_vidrio",
+   "desde": -1.0,
+   "hasta": 1.2,
+   "marco": "planta"
+  },
+  {
+   "id": "cuerpo_n",
+   "tablero": "sala_norte",
+   "parte": "sala_norte",
+   "nombre": "Otra sala: cuerpo delantero",
+   "copia_de": "cuerpo",
+   "marco": "planta_norte"
+  },
+  {
+   "id": "arco_n",
+   "tablero": "sala_norte",
+   "parte": "sala_norte",
+   "nombre": "Otra sala: arco inclinado",
+   "copia_de": "arco",
+   "marco": "planta_norte"
+  },
+  {
+   "id": "vela_n",
+   "tablero": "sala_norte",
+   "parte": "sala_norte",
+   "nombre": "Otra sala: vela de atrás",
+   "copia_de": "vela",
+   "marco": "planta_norte"
+  },
+  {
+   "id": "porton_n",
+   "tablero_hueco": "sala_norte",
+   "parte": "sala_norte",
+   "nombre": "Otra sala: portón",
+   "copia_de": "porton",
+   "marco": "planta_norte"
+  },
+  {
+   "id": "plataforma",
+   "tablero": "plataforma",
+   "parte": "plataforma",
+   "nombre": "Plataforma",
+   "modo": "extrusion",
+   "trazo": "plataforma",
+   "desde": -1.3,
+   "hasta": 0.0,
+   "marco": "planta"
+  },
+  {
+   "id": "grada_1",
+   "tablero_hueco": "plataforma",
+   "parte": "plataforma",
+   "nombre": "Escalón 1",
+   "modo": "hueco",
+   "trazo": "grada_1",
+   "desde": {
+    "supuesto": "contrahuella",
+    "por": -1
+   },
+   "hasta": 0.5,
+   "marco": "planta"
+  },
+  {
+   "id": "grada_2",
+   "tablero_hueco": "plataforma",
+   "parte": "plataforma",
+   "nombre": "Escalón 2",
+   "modo": "hueco",
+   "trazo": "grada_2",
+   "desde": {
+    "supuesto": "contrahuella",
+    "por": -2
+   },
+   "hasta": 0.5,
+   "marco": "planta"
+  },
+  {
+   "id": "grada_3",
+   "tablero_hueco": "plataforma",
+   "parte": "plataforma",
+   "nombre": "Escalón 3",
+   "modo": "hueco",
+   "trazo": "grada_3",
+   "desde": {
+    "supuesto": "contrahuella",
+    "por": -3
+   },
+   "hasta": 0.5,
+   "marco": "planta"
+  },
+  {
+   "id": "grada_4",
+   "tablero_hueco": "plataforma",
+   "parte": "plataforma",
+   "nombre": "Escalón 4",
+   "modo": "hueco",
+   "trazo": "grada_4",
+   "desde": {
+    "supuesto": "contrahuella",
+    "por": -4
+   },
+   "hasta": 0.5,
+   "marco": "planta"
+  },
+  {
+   "id": "grada_5",
+   "tablero_hueco": "plataforma",
+   "parte": "plataforma",
+   "nombre": "Escalón 5",
+   "modo": "hueco",
+   "trazo": "grada_5",
+   "desde": {
+    "supuesto": "contrahuella",
+    "por": -5
+   },
+   "hasta": 0.5,
+   "marco": "planta"
+  },
+  {
+   "id": "grada_6",
+   "tablero_hueco": "plataforma",
+   "parte": "plataforma",
+   "nombre": "Escalón 6",
+   "modo": "hueco",
+   "trazo": "grada_6",
+   "desde": {
+    "supuesto": "contrahuella",
+    "por": -6
+   },
+   "hasta": 0.5,
+   "marco": "planta"
+  }
+ ],
+ "lineas": [
+  "grada_1",
+  "grada_2",
+  "grada_3",
+  "grada_4",
+  "grada_5",
+  "grada_6",
+  "otra_vela",
+  "otra_cubierta",
+  "boca",
+  "muro",
+  "puerta_banda",
+  "puerta_marco",
+  "puerta_vidrio",
+  "mastil",
+  "u_arco",
+  "costado_visto",
+  "frente"
+ ],
+ "cotas": [
+  {
+   "trazo": "boca",
+   "que": "ancho",
+   "fuera": -1.4,
+   "texto": "boca"
+  },
+  {
+   "trazo": "boca",
+   "que": "alto",
+   "en": -8.05,
+   "fuera": 1.2,
+   "texto": "boca"
+  },
+  {
+   "trazo": "puerta_vidrio",
+   "que": "ancho",
+   "en": 0.0,
+   "fuera": 1.0,
+   "texto": "portón"
+  },
+  {
+   "trazo": "puerta_vidrio",
+   "que": "alto",
+   "fuera": 0.9
+  },
+  {
+   "trazo": "frente",
+   "que": "ancho",
+   "en": 0.0,
+   "fuera": -1.4,
+   "texto": "frente"
+  },
+  {
+   "vista": "planta",
+   "de": [
+    -10.5,
+    4.0
+   ],
+   "a": [
+    10.5,
+    4.0
+   ],
+   "fuera": 0.0,
+   "texto": "cuerpo"
+  },
+  {
+   "vista": "planta",
+   "de": [
+    0,
+    0
+   ],
+   "a": [
+    0,
+    7.4
+   ],
+   "fuera": 11.4,
+   "texto": "al pie del arco"
+  },
+  {
+   "vista": "lateral",
+   "de": [
+    0,
+    16.6
+   ],
+   "a": [
+    12.58,
+    16.6
+   ],
+   "fuera": 3.0,
+   "texto": "a la cima"
+  }
+ ],
+ "al_tablero": [
+  {
+   "pieza": "sala_sur",
+   "variable": "H",
+   "piezas": [
+    "arco",
+    "vela"
+   ],
+   "eje": "Z",
+   "en": {
+    "X": 0.0,
+    "Y": 13.08
+   },
+   "margen": 0.8,
+   "apoyada_en": [
+    "google_earth"
+   ],
+   "nota": "altura de la cima del arco inclinado sobre el pie de la fachada: la boca mide 14,15 m con la escala de la planta, y la foto de lado dice cuánto sube la cima por encima de la boca"
+  }
+ ],
+ "comprobaciones": [
+  {
+   "nombre": "Ancho del cuerpo, de costado a costado",
+   "piezas": [
+    "cuerpo"
+   ],
+   "eje": "X",
+   "en": {
+    "Y": 4.0,
+    "Z": 5.9
+   },
+   "otra": 21.1,
+   "de": "Pablo en Google Earth"
+  },
+  {
+   "nombre": "Del frente a la punta de atrás",
+   "piezas": [
+    "cuerpo",
+    "arco",
+    "vela"
+   ],
+   "eje": "Y",
+   "en": {
+    "X": 0.0,
+    "Z": 7.6
+   },
+   "otra": 21.22,
+   "de": "Pablo en Google Earth, desde el borde de fuera de la franja del frente (en torno a un metro por delante de la línea del frente)"
+  }
+ ]
+}

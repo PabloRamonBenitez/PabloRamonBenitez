@@ -1,5 +1,5 @@
 """Orquestador: fase 1 → 2 → 3 → (4: hasta 3 rondas de huecos) → selección → 5 → exportación. Puntos de control en estado.json
-(se reanuda sin repetir descargas: la caché HTTP está en ~/.cache/curador)."""
+(se reanuda sin repetir descargas: la caché HTTP está en <salida>/_cache_http, junto a lo demás, o donde diga CURADOR_CACHE)."""
 import os, json, time
 from dataclasses import asdict
 from . import grounding as G, colectores as C, filtros as Fi, seleccion as S, planificador as P, investigacion as I, exportar as X, http
@@ -44,6 +44,7 @@ def verificar_identidad(cands, b, salida):
 
 def curar(nombre, ciudad, salida, epoca=None, max_iter=3, objetivo=(30, 50), peticiones=None):
     os.makedirs(salida, exist_ok=True); st = _cargar(salida)
+    if not os.environ.get("CURADOR_CACHE"): http.CACHE = os.path.join(salida, "_cache_http")
     if st:
         fase, b, cands = st; _log(salida, f"reanudo desde la fase «{fase}» con {len(cands)} candidatas")
         if fase.startswith("hueco") or fase in ("filtrado", "seleccionado"): fase = "recogido"     # se refiltra todo con las reglas actuales
@@ -96,10 +97,10 @@ def curar(nombre, ciudad, salida, epoca=None, max_iter=3, objetivo=(30, 50), pet
             _log(salida, f"[3/4] ronda {it}: {sum(1 for c in cands if not c.rejected)} válidas de {len(cands)}; seleccionadas {len(elegidos)}; sectores {cob['azimuth_bins_covered']}; bandas {cob['elevation_bands']}; estado {cob['completeness_status']}")
             fase = "filtrado"
             if cob["completeness_status"] == "complete" or it == max_iter - 1: break
-            for c in cands: c.selected = False
             nuevas = [c for c in P.rellenar(b, cob, nombres, peticiones) if c.id not in {x.id for x in cands}]   # web limitada por el presupuesto
             _log(salida, f"[4] huecos {cob['empty_sectors']}: {len(nuevas)} candidatas nuevas")
-            if not nuevas: break
+            if not nuevas: break          # la selección de esta ronda se conserva (antes se borraba aquí y estado.json salía sin elegidas)
+            for c in cands: c.selected = False
             cands += nuevas; fase = f"hueco{it + 1}"; _guardar(salida, b, cands, fase)
     cob["poses_3d"] = S.poses_3d(cands, b)
     _guardar(salida, b, cands, "seleccionado")

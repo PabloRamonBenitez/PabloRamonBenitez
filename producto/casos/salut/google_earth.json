@@ -1,0 +1,15 @@
+{
+ "formato": 2,
+ "quien": "Pablo, con la regla de Google Earth",
+ "nota": "La medida de Pablo en Google Earth con la que se saca la escala del Salut (antes estaba escrita dentro de trazar_tres_vistas.py, que ahora la lee de aquí). Sin margen: Pablo no dio ninguno.",
+ "medidas": [
+  {
+   "id": "visera",
+   "pieza": "visera",
+   "que": "diametro",
+   "valor": 24.35,
+   "margen": null,
+   "como": "diámetro de la visera, de punta a punta"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 """De lo grande a lo pequeño. Edificio inventado con los cinco niveles: un bloque (volumen fundamental), una torre sobre él (secundario),
 un portal en la fachada (hueco), una ventana (ventana) y su marco (carpintería)."""
-from proceso.tablero import resolver, NIVELES
-from proceso.jugadas import peticiones, en_espera
+from legado.proceso_antiguo.tablero import resolver, NIVELES
+from legado.proceso_antiguo.jugadas import peticiones, en_espera
 
 PIEZAS = [dict(id="bloque", nombre="Bloque", forma="prisma", nivel=1),
           dict(id="torre", nombre="Torre", forma="prisma", dentro_de="bloque"),

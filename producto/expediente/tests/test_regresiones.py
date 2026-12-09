@@ -5,7 +5,7 @@ from expediente.formato import cargar, validar
 from expediente.verificador import comprobar_decisiones, estado, FALTA, NO
 from expediente import regresiones_salut as R
 
-SALUT = os.path.join(os.path.dirname(__file__), "..", "..", "casos", "salut")
+SALUT = os.path.join(os.path.dirname(__file__), "..", "..", "examen", "salut")
 
 
 def test_decisiones_del_salut_hoy():

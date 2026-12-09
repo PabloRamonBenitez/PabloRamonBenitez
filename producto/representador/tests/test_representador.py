@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from representador.construir import construir, Contexto
 from expediente.formato import cargar
 
-SALUT = os.path.join(os.path.dirname(__file__), "..", "..", "casos", "salut")
+SALUT = os.path.join(os.path.dirname(__file__), "..", "..", "examen", "salut")
 NPZ = os.path.join(os.path.dirname(__file__), "..", "..", "volumen", "modelo_salut.npz")
 
 

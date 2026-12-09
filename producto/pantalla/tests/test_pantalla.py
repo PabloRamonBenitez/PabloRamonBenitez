@@ -6,7 +6,7 @@ from expediente.formato import cargar
 from expediente.matriz import resumen
 from pantalla.empaquetar import datos, empaquetar, RAIZ
 
-SALUT = os.path.join(os.path.dirname(__file__), "..", "..", "casos", "salut")
+SALUT = os.path.join(os.path.dirname(__file__), "..", "..", "examen", "salut")
 NPZ = os.path.join(os.path.dirname(__file__), "..", "..", "volumen", "modelo_salut.npz")
 
 
@@ -52,7 +52,7 @@ def test_la_pantalla_lleva_lo_que_toca_y_los_encargos_dicen_que_senalar_y_donde_
     """La pantalla enseña la misma pasada del buscaminas que el comando del proyecto, y cada encargo con lo que hay que señalar y el
     archivo donde se contesta (o donde decir que no se puede)."""
     import json
-    from proceso.proyecto import ejecutar, que_toca
+    from legado.proceso_antiguo.proyecto import ejecutar, que_toca
     from pantalla.empaquetar import pasada_para_pantalla, tablero_para_pantalla
     m = lambda p, k, v, f: dict(id=f"{f}:{p}.{k}", pieza=p, variable=k, valor=v, margen=0.03, fuente=f, metodo="medida")
     P = [dict(id="bloque", nombre="Bloque", forma="prisma", nivel=1), dict(id="ventana", nombre="Ventana", forma="prisma", nivel=3, dentro_de="bloque", cara="frente")]

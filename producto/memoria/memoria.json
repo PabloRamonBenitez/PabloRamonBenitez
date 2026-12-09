@@ -504,9 +504,6 @@
    "de_donde": "Pablo, 07/12 por la tarde"
   },
   {
-   "leccion": "Un conjunto de fachadas que no distingue una clase (cornisa, balcón… todo «edificio») no se entrena como «fachada»: se usa como etiqueta parcial, y en el examen se juntan las clases del modelo antes de comparar.",
-   "prueba": "test_los_conjuntos_del_examen_no_se_entrenan",
-   "de_donde": "Datos del algoritmo, 07/12",
    "leccion": "Para el algoritmo, añadir LabelMeFacade (fotos de calle con ventanas marcadas a trazos) empeora ventana y puerta en fotos reales; lo que sube es partir de B1, el aumento fuerte y entrenar más. La prueba con fotos reales no sirve para elegir: se elige con validación de CMP y 100 fotos de LabelMeFacade apartadas.",
    "prueba": "test_A3_6_su_calidad_esta_medida_y_al_dia",
    "de_donde": "entrenamiento del 07–08/12"
@@ -515,6 +512,11 @@
    "leccion": "Las pruebas de la Mesa (código de pantalla/) tampoco pueden nombrar edificios reales: los edificios inventados de la prueba son «Edificio A» y «Edificio B».",
    "prueba": "test_ningun_codigo_generico_nombra_un_edificio",
    "de_donde": "Pablo, 07/12 («no quiero ni una referencia a un edificio»); lo señaló la sesión del equipo el 08/12"
+  },
+  {
+   "leccion": "No se le piden ideas a Pablo para el algoritmo: las ideas las pone el equipo. Cuando una línea se para, se prueba la siguiente idea propia y se le da el resultado, no la pregunta.",
+   "prueba": null,
+   "de_donde": "Pablo, 09/12: «No tengo más ideas», cuando se le dijo que hacía falta una idea distinta para contar"
   }
  ],
  "componentes": {

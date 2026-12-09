@@ -74,6 +74,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - No se le pregunta a Pablo lo que decide el método: cuántas fuentes hacen falta depende del dato que se busca (una que lo da, otra independiente que lo comprueba, y toda foto que lo ve, comparada), como en el buscaminas. *Vigila:* `test_E1_3_pieza_sin_ningun_borde_comparado_falla`. *De dónde:* Pablo, 07/12 por la tarde.
 - Para el algoritmo, añadir LabelMeFacade (fotos de calle con ventanas marcadas a trazos) empeora ventana y puerta en fotos reales; lo que sube es partir de B1, el aumento fuerte y entrenar más. La prueba con fotos reales no sirve para elegir: se elige con validación de CMP y 100 fotos de LabelMeFacade apartadas. *Vigila:* `test_A3_6_su_calidad_esta_medida_y_al_dia`. *De dónde:* entrenamiento del 07–08/12.
 - Las pruebas de la Mesa (código de pantalla/) tampoco pueden nombrar edificios reales: los edificios inventados de la prueba son «Edificio A» y «Edificio B». *Vigila:* `test_ningun_codigo_generico_nombra_un_edificio`. *De dónde:* Pablo, 07/12 («no quiero ni una referencia a un edificio»); lo señaló la sesión del equipo el 08/12.
+- No se le piden ideas a Pablo para el algoritmo: las ideas las pone el equipo. Cuando una línea se para, se prueba la siguiente idea propia y se le da el resultado, no la pregunta. *Vigila:* `None`. *De dónde:* Pablo, 09/12: «No tengo más ideas», cuando se le dijo que hacía falta una idea distinta para contar.
 
 ## Componentes
 

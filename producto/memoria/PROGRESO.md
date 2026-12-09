@@ -64,3 +64,7 @@ Lo que queda y por qué:
 - Juego nuevo, fijado antes de medir: escenas urbanas de la validación de ADE20K completo (226 escenas, 142 con dos filas de ventanas o más), ventanas = partes de un edificio. Medido una vez.
 - **Plantas exactas 0,113 (±1 0,211)**, frente a 0,528 en el examen: **no se confirma**. 132 de 142 son fotos de calle en perspectiva con varios edificios: dice «no aplica» en 65 y, de las que lee, acierta el 0,20, con errores hacia los dos lados (−2 en 10, +2 en 19). Ventanas exactas 0,063.
 - Lectura: el algoritmo cuenta fachadas enderezadas de un edificio; en fotos de calle no. Enderezar (D25) no mejoró la segmentación, pero aquí haría falta para contar.
+
+## 09/12 — ventanas de menos (D28)
+- En CMP validación el error de ventanas tiene signo: de menos en 28 de 40 fachadas. Causa: el segmentador no ve 176 ventanas (las toma por fachada 93, fondo 32, persiana 14…) y junta 111 de dos en dos. En LabelMeFacade va a los dos lados (15 de menos, 19 de más; 280 huecos sin ventana).
+- Bajar el umbral de ventana o partir más las manchas no lo mueve (±1 0,20 → 0,175–0,225; error 0,174 → 0,168–0,20). No se cambia nada; el arreglo es que el segmentador vea más (ADE20K, D29).

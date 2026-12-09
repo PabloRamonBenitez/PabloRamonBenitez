@@ -441,6 +441,18 @@
     "evaluaciones/"
    ],
    "pregunta_a_pablo": false
+  },
+  {
+   "id": "D28",
+   "fecha": "2026-12-09",
+   "decision": "Las ventanas exactas (0,067) no se tocan con reglas: el error sí tiene signo en CMP validación (se queda corto en 28 de 40 fachadas), pero sale del segmentador (176 ventanas que ve como fachada, fondo o persiana, y 111 juntadas de dos en dos en una mancha), y bajar el umbral de ventana o partir más las manchas no lo mueve (±1 0,20 → 0,175–0,225). En LabelMeFacade el signo va a los dos lados (15 de menos, 19 de más). Queda UMBRAL_VENTANA en el código, apagado.",
+   "por_que": "Mismo método que con las plantas (D26): signo del error en desarrollo, sin mirar el examen. Lo que falta es que el segmentador vea las ventanas pequeñas u oscuras; es la línea de ADE20K (D29).",
+   "estado": "vigente",
+   "se_queda": "proceso/algoritmo.py (UMBRAL_VENTANA = None).",
+   "afecta": [
+    "proceso/algoritmo.py"
+   ],
+   "pregunta_a_pablo": false
   }
  ],
  "conocimiento": [

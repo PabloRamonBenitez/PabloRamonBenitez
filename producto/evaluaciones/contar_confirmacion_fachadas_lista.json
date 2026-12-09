@@ -1,0 +1,1319 @@
+{
+"que": "Fachadas del juego de confirmar contar con un edificio enderezado (evaluaciones/confirmar_fachadas.py)",
+"fachadas": [
+{
+"foto": "ADE_val_00000001.jpg",
+"edificio": 3,
+"sha256": "785146457c3bb7d5921dc0cdf14ec18e4a607313fc8743928a58ea066dfcb8cd",
+"enderezada": true,
+"ventanas": 10,
+"plantas": 3,
+"m_por_px": 0.03659
+},
+{
+"foto": "ADE_val_00000002.jpg",
+"edificio": 2,
+"sha256": "592f2246b14cd8fd40626e76aad6224d5d7b30a81308bce20ebcc0ee02ffdb1a",
+"enderezada": true,
+"ventanas": 38,
+"plantas": 6,
+"m_por_px": 0.09524
+},
+{
+"foto": "ADE_val_00000015.jpg",
+"edificio": 1,
+"sha256": "7dfa000c166486f4a7e543389a2e8db1663aed4c9960dcb9e3548a8df274436f",
+"enderezada": true,
+"ventanas": 9,
+"plantas": 3,
+"m_por_px": 0.01574
+},
+{
+"foto": "ADE_val_00000022.jpg",
+"edificio": 2,
+"sha256": "2ce7f6a9e8912282cbd8d54f26cadfe329034726ca9245754526f16c2b93ba2e",
+"enderezada": true,
+"ventanas": 9,
+"plantas": 2,
+"m_por_px": 0.048
+},
+{
+"foto": "ADE_val_00000023.jpg",
+"edificio": 1,
+"sha256": "8b90610d31b49f3c07e674669e708f04aeccbb00f569078d662104e189af5395",
+"enderezada": false,
+"ventanas": 14,
+"plantas": 4,
+"m_por_px": 0.05687
+},
+{
+"foto": "ADE_val_00000024.jpg",
+"edificio": 1,
+"sha256": "8c61b245834a1460eca5fa81a7966e32432fb93debe3df576dffdc50cec2d310",
+"enderezada": true,
+"ventanas": 6,
+"plantas": 3,
+"m_por_px": 0.01954
+},
+{
+"foto": "ADE_val_00001022.jpg",
+"edificio": 4,
+"sha256": "8ad523770736b7431b468e3567c1158257badc0e1926a660ad4becfeebb86ea2",
+"enderezada": false,
+"ventanas": 15,
+"plantas": 3,
+"m_por_px": 0.02804
+},
+{
+"foto": "ADE_val_00001023.jpg",
+"edificio": 1,
+"sha256": "38ae4429d6050f19290c22e6821a01ca66163a403fd12961648790b383a9591a",
+"enderezada": false,
+"ventanas": 54,
+"plantas": 9,
+"m_por_px": 0.31169
+},
+{
+"foto": "ADE_val_00001024.jpg",
+"edificio": 1,
+"sha256": "b0d2d71c3fc69630ba2885b9b5ae78ee53ac8abbf69dacddf6edcd354c6ca681",
+"enderezada": true,
+"ventanas": 25,
+"plantas": 9,
+"m_por_px": 0.1194
+},
+{
+"foto": "ADE_val_00001065.jpg",
+"edificio": 2,
+"sha256": "1fadb5d258f5ff937353756cf1ce035754dce55ba86a4852dce03d3e541d44f7",
+"enderezada": true,
+"ventanas": 21,
+"plantas": 3,
+"m_por_px": 0.09796
+},
+{
+"foto": "ADE_val_00001067.jpg",
+"edificio": 1,
+"sha256": "87b7dc213f5f4bed9b4368a7d08500f35a7d73d348191c0c15ca35e243e8908f",
+"enderezada": true,
+"ventanas": 7,
+"plantas": 2,
+"m_por_px": 0.02667
+},
+{
+"foto": "ADE_val_00000199.jpg",
+"edificio": 1,
+"sha256": "7593e65b8bdd0fa4d2317987e73033479b4c9325eb4986203990e31ae3eb4d07",
+"enderezada": true,
+"ventanas": 9,
+"plantas": 2,
+"m_por_px": 0.07143
+},
+{
+"foto": "ADE_val_00001201.jpg",
+"edificio": 1,
+"sha256": "71979d1336485e22eb8a90f73b16b4ef2628ad4b64a7b875e84c70f0c764577d",
+"enderezada": true,
+"ventanas": 33,
+"plantas": 4,
+"m_por_px": 0.11538
+},
+{
+"foto": "ADE_val_00000205.jpg",
+"edificio": 1,
+"sha256": "4870171d702108619ec28e6afb47d26016c5522359ed7e6a0e10704b0a3a04e7",
+"enderezada": false,
+"ventanas": 9,
+"plantas": 3,
+"m_por_px": 0.14815
+},
+{
+"foto": "ADE_val_00000208.jpg",
+"edificio": 1,
+"sha256": "75a6459ec4d475f7b4f3e308ae50f8da8185c5e0a017ba7b801fa0ebbc051056",
+"enderezada": true,
+"ventanas": 29,
+"plantas": 6,
+"m_por_px": 0.16
+},
+{
+"foto": "ADE_val_00000211.jpg",
+"edificio": 1,
+"sha256": "60e940f649268e95089cfd0c740e43aa2b949b90b13ba7b2ef11a61ff4ac9106",
+"enderezada": true,
+"ventanas": 8,
+"plantas": 2,
+"m_por_px": 0.08889
+},
+{
+"foto": "ADE_val_00000212.jpg",
+"edificio": 0,
+"sha256": "8941c9ec6941b3efd44625a2ac525da769eea9514efaf24a66bd0a067dfbf806",
+"enderezada": true,
+"ventanas": 6,
+"plantas": 2,
+"m_por_px": 0.04563
+},
+{
+"foto": "ADE_val_00000213.jpg",
+"edificio": 0,
+"sha256": "a8290dd0260cadc1e27731188ac378dddacb629663f658ba47fbd6b5adbd2b0a",
+"enderezada": true,
+"ventanas": 14,
+"plantas": 5,
+"m_por_px": 0.10573
+},
+{
+"foto": "ADE_val_00001204.jpg",
+"edificio": 1,
+"sha256": "e772b37d6c7309f8cc68e4cd4e5d38482a90fa4479273ab228c6ed181010a142",
+"enderezada": false,
+"ventanas": 6,
+"plantas": 2,
+"m_por_px": 0.11111
+},
+{
+"foto": "ADE_val_00001205.jpg",
+"edificio": 0,
+"sha256": "7259ced924fb54665c9b43ea0b6b270b4fd34a31d6b3e27bd8fa98f768ff279c",
+"enderezada": true,
+"ventanas": 10,
+"plantas": 2,
+"m_por_px": 0.04348
+},
+{
+"foto": "ADE_val_00001208.jpg",
+"edificio": 1,
+"sha256": "ac85e553aff0827747f42b91e1b9e4d2f02034f2d63fede3d3f9081ad15b18bb",
+"enderezada": true,
+"ventanas": 17,
+"plantas": 3,
+"m_por_px": 0.05811
+},
+{
+"foto": "ADE_val_00000221.jpg",
+"edificio": 1,
+"sha256": "b1857984ff60a95a65fbfcec27b8135d71e39de140399a2468a3e9e8aea58c61",
+"enderezada": true,
+"ventanas": 34,
+"plantas": 3,
+"m_por_px": 0.06799
+},
+{
+"foto": "ADE_val_00000234.jpg",
+"edificio": 0,
+"sha256": "a9664d55273e21d0aad7b0a4622f104430d7aaf1ffa5f0576d01a388994e7dde",
+"enderezada": true,
+"ventanas": 7,
+"plantas": 3,
+"m_por_px": 0.02048
+},
+{
+"foto": "ADE_val_00001236.jpg",
+"edificio": 1,
+"sha256": "aea51fce4515c592a2abd1b2bb97f13d92240351f0e4f31231b0b958633b935a",
+"enderezada": true,
+"ventanas": 10,
+"plantas": 2,
+"m_por_px": 0.04545
+},
+{
+"foto": "ADE_val_00000249.jpg",
+"edificio": 2,
+"sha256": "a46587b5a466c2ff2432596ff3f80b2f8dfad279be1dbf19b1a1294bf0122169",
+"enderezada": true,
+"ventanas": 8,
+"plantas": 2,
+"m_por_px": 0.01709
+},
+{
+"foto": "ADE_val_00000285.jpg",
+"edificio": 2,
+"sha256": "31062a857251808ce9a0407c4a73a0dde22dc9bca874c21fa2bbef04db24c5fc",
+"enderezada": true,
+"ventanas": 9,
+"plantas": 2,
+"m_por_px": 0.01277
+},
+{
+"foto": "ADE_val_00001285.jpg",
+"edificio": 1,
+"sha256": "2bbe17d161f19f98a49d355b3e75fb4c38944b8d0eb001d8a0d69d713fc5324e",
+"enderezada": true,
+"ventanas": 28,
+"plantas": 3,
+"m_por_px": 0.06486
+},
+{
+"foto": "ADE_val_00000301.jpg",
+"edificio": 1,
+"sha256": "d853e758d699caa2d058e33d4f82ab14dd48b1df6e5be3fbca823ed40f196010",
+"enderezada": false,
+"ventanas": 9,
+"plantas": 1,
+"m_por_px": null
+},
+{
+"foto": "ADE_val_00001340.jpg",
+"edificio": 2,
+"sha256": "3f42aa4c51b26a4bd607da2519a9db21695be19f39ee5273171b2e86eb89d585",
+"enderezada": true,
+"ventanas": 9,
+"plantas": 3,
+"m_por_px": 0.03698
+},
+{
+"foto": "ADE_val_00000352.jpg",
+"edificio": 3,
+"sha256": "ba1cd178a51c6c4d1845b016dd670b58a63d98e3b86ec632c0e575eed60a000d",
+"enderezada": true,
+"ventanas": 32,
+"plantas": 9,
+"m_por_px": 0.10127
+},
+{
+"foto": "ADE_val_00000387.jpg",
+"edificio": 1,
+"sha256": "f2389bbae6d9217a0fa0ad522ead1d8137473890aa75be00cfee181d7fad9903",
+"enderezada": true,
+"ventanas": 7,
+"plantas": 2,
+"m_por_px": 0.04396
+},
+{
+"foto": "ADE_val_00001428.jpg",
+"edificio": 1,
+"sha256": "255a4ac6e0d1c3033cca024c7d7811d87681ab9f2f71a8dda084be01c94a619c",
+"enderezada": true,
+"ventanas": 58,
+"plantas": 8,
+"m_por_px": 0.17143
+},
+{
+"foto": "ADE_val_00001449.jpg",
+"edificio": 1,
+"sha256": "d7636b031efb194ba51fb45b08f1b8a6e37d6078047dda88decc57789dc68188",
+"enderezada": true,
+"ventanas": 12,
+"plantas": 2,
+"m_por_px": 0.00993
+},
+{
+"foto": "ADE_val_00000454.jpg",
+"edificio": 14,
+"sha256": "de1d0544db3ba1aa7235c62b26495b0d9d238928f8440d52949629784a16f93c",
+"enderezada": true,
+"ventanas": 30,
+"plantas": 5,
+"m_por_px": 0.08922
+},
+{
+"foto": "ADE_val_00001499.jpg",
+"edificio": 1,
+"sha256": "eee185ee7fa7be687dff1b5d4891fa6b09db98477e3ef1cded94adef9df8237b",
+"enderezada": true,
+"ventanas": 23,
+"plantas": 4,
+"m_por_px": 0.03947
+},
+{
+"foto": "ADE_val_00000540.jpg",
+"edificio": 1,
+"sha256": "2d9f3677c0252fb6c4e1c2e99543f257461a3e59d2cbb29ad9af0d6afcfd39a6",
+"enderezada": true,
+"ventanas": 19,
+"plantas": 4,
+"m_por_px": 0.01964
+},
+{
+"foto": "ADE_val_00000548.jpg",
+"edificio": 1,
+"sha256": "d160f449d957609bc456fe773b67a6ff0fa4e58dc0d893cd9e3c60cdb26659bb",
+"enderezada": true,
+"ventanas": 14,
+"plantas": 2,
+"m_por_px": 0.01829
+},
+{
+"foto": "ADE_val_00000549.jpg",
+"edificio": 3,
+"sha256": "01665a0f5f31cfff74c5d62959012cfe10784c78949f68ffc2a281121378cf74",
+"enderezada": true,
+"ventanas": 23,
+"plantas": 4,
+"m_por_px": 0.09231
+},
+{
+"foto": "ADE_val_00000552.jpg",
+"edificio": 8,
+"sha256": "5c6af1a74dde2cfb82424edf30971a6b098072385b7947f27a498691fe56ec30",
+"enderezada": true,
+"ventanas": 7,
+"plantas": 2,
+"m_por_px": 0.14286
+},
+{
+"foto": "ADE_val_00001649.jpg",
+"edificio": 1,
+"sha256": "10480de1d092b9405b7b64ea3d0b2448dcd04583c5b45d062d76039e74e1719c",
+"enderezada": true,
+"ventanas": 13,
+"plantas": 2,
+"m_por_px": 0.04027
+},
+{
+"foto": "ADE_val_00000687.jpg",
+"edificio": 2,
+"sha256": "1dac10fa229806680678b7ef068d99ad5b0587746ea9b4a0c174a750a69e5ed3",
+"enderezada": true,
+"ventanas": 6,
+"plantas": 1,
+"m_por_px": null
+},
+{
+"foto": "ADE_val_00001689.jpg",
+"edificio": 1,
+"sha256": "3f79e3c1aa1d99d02342aae39a2ad62b9cf560caced828340c04d1595ee30b56",
+"enderezada": true,
+"ventanas": 34,
+"plantas": 4,
+"m_por_px": 0.0396
+},
+{
+"foto": "ADE_val_00001735.jpg",
+"edificio": 6,
+"sha256": "0454a6f9ebe8e65fc7ac4d510ed2f783be72550978291a213bc5c5d9207e27d9",
+"enderezada": true,
+"ventanas": 6,
+"plantas": 2,
+"m_por_px": 0.01997
+},
+{
+"foto": "ADE_val_00001736.jpg",
+"edificio": 1,
+"sha256": "d64930a2d387b0b375f413fa2803fb6388ad1b3e08dcf8c2d7db959672a52933",
+"enderezada": true,
+"ventanas": 11,
+"plantas": 3,
+"m_por_px": 0.10573
+},
+{
+"foto": "ADE_val_00001752.jpg",
+"edificio": 8,
+"sha256": "65cd4631bba4ec4a6b8f49f498633c3e8e8cb6e9f8e7869672e1e6fc43dce569",
+"enderezada": true,
+"ventanas": 5,
+"plantas": 2,
+"m_por_px": 0.20339
+},
+{
+"foto": "ADE_val_00000763.jpg",
+"edificio": 1,
+"sha256": "a163e4c82ecacac9298af22bbae82fdf3fd74ef5d031af8498b7a7466247ef7a",
+"enderezada": true,
+"ventanas": 36,
+"plantas": 9,
+"m_por_px": 0.10345
+},
+{
+"foto": "ADE_val_00000767.jpg",
+"edificio": 2,
+"sha256": "d9f00ee927b1d2964f8cd98e356ca7d95c86a7a82c307ef95ccb1034929a1ed7",
+"enderezada": true,
+"ventanas": 13,
+"plantas": 4,
+"m_por_px": 0.09449
+},
+{
+"foto": "ADE_val_00001756.jpg",
+"edificio": 4,
+"sha256": "bdb31c076f1e89e5a66138fb7dc7e1286bfce49e7c06b32dcf25be7caba741a1",
+"enderezada": true,
+"ventanas": 41,
+"plantas": 7,
+"m_por_px": 0.25263
+},
+{
+"foto": "ADE_val_00001758.jpg",
+"edificio": 1,
+"sha256": "cd2bbe7d58c8306c0ae19fa0f1d3f69bf06f3924012e7740826aa450dbc4fe6b",
+"enderezada": true,
+"ventanas": 58,
+"plantas": 20,
+"m_por_px": 0.33333
+},
+{
+"foto": "ADE_val_00001763.jpg",
+"edificio": 1,
+"sha256": "cb3f8b9670061555463e4104c5c1b42ecb43494a168d78671e2d4c32c2a84199",
+"enderezada": true,
+"ventanas": 12,
+"plantas": 4,
+"m_por_px": 0.1875
+},
+{
+"foto": "ADE_val_00001766.jpg",
+"edificio": 11,
+"sha256": "298762bba1ee0e426ab03c301efd3e5e3570c3c708aaf97dd020474bb9d0d03b",
+"enderezada": true,
+"ventanas": 16,
+"plantas": 3,
+"m_por_px": 0.23077
+},
+{
+"foto": "ADE_val_00000779.jpg",
+"edificio": 14,
+"sha256": "d1a60e06e92871e8fc93975b5c55a81f6967570014e413e61c6c82011d46f673",
+"enderezada": true,
+"ventanas": 14,
+"plantas": 3,
+"m_por_px": 0.03709
+},
+{
+"foto": "ADE_val_00000780.jpg",
+"edificio": 3,
+"sha256": "3f848abbb65872b57672c6f08a1a8c07034769fe4b26c56c199aeb1238403111",
+"enderezada": true,
+"ventanas": 19,
+"plantas": 4,
+"m_por_px": 0.03209
+},
+{
+"foto": "ADE_val_00000786.jpg",
+"edificio": 34,
+"sha256": "9afd9c672e6a26c15a2adf0a835431fbf596358601cbf8d33eec26c841c28ad2",
+"enderezada": true,
+"ventanas": 12,
+"plantas": 3,
+"m_por_px": 0.01582
+},
+{
+"foto": "ADE_val_00000787.jpg",
+"edificio": 1,
+"sha256": "6bca557967ccab18cec98973530bb4726d5fba194da76c7ce1d257a371005e1d",
+"enderezada": true,
+"ventanas": 63,
+"plantas": 7,
+"m_por_px": 0.02978
+},
+{
+"foto": "ADE_val_00000788.jpg",
+"edificio": 1,
+"sha256": "f154e50dd850d7317bbbee39e26de341d4601abeb4090c8444fd65f74fccdb4a",
+"enderezada": true,
+"ventanas": 13,
+"plantas": 4,
+"m_por_px": 0.03175
+},
+{
+"foto": "ADE_val_00000794.jpg",
+"edificio": 0,
+"sha256": "6b0ee8a0e58b742b7f73e702b7f2f0959f875cc73591084d3f61ea4c85d831e8",
+"enderezada": true,
+"ventanas": 10,
+"plantas": 2,
+"m_por_px": 0.01378
+},
+{
+"foto": "ADE_val_00000795.jpg",
+"edificio": 0,
+"sha256": "eeabd801c9e2f2f5728b88e5cb01d0b259feba27e131af3707348f9aea448fab",
+"enderezada": true,
+"ventanas": 7,
+"plantas": 2,
+"m_por_px": 0.04615
+},
+{
+"foto": "ADE_val_00000797.jpg",
+"edificio": 1,
+"sha256": "363592874383c7905a808f99c70ca9505b489f34e106207126706f4756ac8db1",
+"enderezada": true,
+"ventanas": 3,
+"plantas": 0,
+"m_por_px": null
+},
+{
+"foto": "ADE_val_00000798.jpg",
+"edificio": 47,
+"sha256": "cfeaa250f032785049803287d9e53fee898dbeeb44ca91ea25a712923361b3a9",
+"enderezada": true,
+"ventanas": 38,
+"plantas": 9,
+"m_por_px": 0.028
+},
+{
+"foto": "ADE_val_00000800.jpg",
+"edificio": 8,
+"sha256": "c1c03fb61449e5e2f63e97c07b0e2b57083ca7560e030128cbf5497392c27fb8",
+"enderezada": true,
+"ventanas": 12,
+"plantas": 3,
+"m_por_px": 0.01029
+},
+{
+"foto": "ADE_val_00000801.jpg",
+"edificio": 4,
+"sha256": "b1115344d41de49e04629bbedded00d2fc0e69dddc5ceb85218d837ed78f58dc",
+"enderezada": true,
+"ventanas": 39,
+"plantas": 4,
+"m_por_px": 0.02218
+},
+{
+"foto": "ADE_val_00000802.jpg",
+"edificio": 1,
+"sha256": "d9e501f87f0f29e0f7b2c175850ebc91b52594db10d88e4795d8f6f9226eb533",
+"enderezada": true,
+"ventanas": 15,
+"plantas": 3,
+"m_por_px": 0.02281
+},
+{
+"foto": "ADE_val_00000805.jpg",
+"edificio": 9,
+"sha256": "5d79f2abf0d8da31d501293803970a7541993fe406631ec660dfeb4be533aa07",
+"enderezada": true,
+"ventanas": 16,
+"plantas": 4,
+"m_por_px": 0.01182
+},
+{
+"foto": "ADE_val_00000809.jpg",
+"edificio": 1,
+"sha256": "95e74748c605d6a288994c5abd2b6c56e736fc7c686a9076a440512c01588df8",
+"enderezada": true,
+"ventanas": 29,
+"plantas": 4,
+"m_por_px": 0.01838
+},
+{
+"foto": "ADE_val_00000814.jpg",
+"edificio": 2,
+"sha256": "55a0e3186e86fc43cab9aba876e354ba08b9eea60e77c2c54f6cdd06134ec0ba",
+"enderezada": true,
+"ventanas": 10,
+"plantas": 3,
+"m_por_px": 0.01167
+},
+{
+"foto": "ADE_val_00000816.jpg",
+"edificio": 7,
+"sha256": "0b7a8cfbc598b51e78b47b68cffed620d97c4d7008678d896c845097374613eb",
+"enderezada": true,
+"ventanas": 18,
+"plantas": 6,
+"m_por_px": 0.02317
+},
+{
+"foto": "ADE_val_00000817.jpg",
+"edificio": 2,
+"sha256": "4941a2c0d6deb73971bf404e682ecfd636788db3b79259237b189aaf0fd3697d",
+"enderezada": true,
+"ventanas": 17,
+"plantas": 2,
+"m_por_px": 0.00372
+},
+{
+"foto": "ADE_val_00000819.jpg",
+"edificio": 0,
+"sha256": "0d77b85601aec2280c5ff7e1f2fb2281049524ddf4e9a7b94688dbc3a94533d0",
+"enderezada": true,
+"ventanas": 63,
+"plantas": 10,
+"m_por_px": 0.03593
+},
+{
+"foto": "ADE_val_00000820.jpg",
+"edificio": 11,
+"sha256": "14e2f3105fdf5f0b0febecaedb4dbb56fabb6573f50aeb6f6c01bfe8ddf2f967",
+"enderezada": true,
+"ventanas": 14,
+"plantas": 2,
+"m_por_px": 0.00478
+},
+{
+"foto": "ADE_val_00000823.jpg",
+"edificio": 4,
+"sha256": "7332e7f6b09fa8805a0c65131e7ff5ce713a0d21c1823ca36cb5332f089a64a0",
+"enderezada": true,
+"ventanas": 7,
+"plantas": 1,
+"m_por_px": null
+},
+{
+"foto": "ADE_val_00000826.jpg",
+"edificio": 1,
+"sha256": "c86d7276097b8a74d5f75d907896d034ade05fab73507f25cb3cf44fc62f4952",
+"enderezada": false,
+"ventanas": 6,
+"plantas": 1,
+"m_por_px": null
+},
+{
+"foto": "ADE_val_00000828.jpg",
+"edificio": 7,
+"sha256": "8fe5baebf81176ef47ffc540b2740ad5205952bd8a6a7022059c686801310534",
+"enderezada": false,
+"ventanas": 28,
+"plantas": 5,
+"m_por_px": 0.02529
+},
+{
+"foto": "ADE_val_00000831.jpg",
+"edificio": 3,
+"sha256": "c6435144c96319f4d99158876b6e8b08e5a8da0754e62bea0d9d2efd7672a04a",
+"enderezada": true,
+"ventanas": 39,
+"plantas": 6,
+"m_por_px": 0.04528
+},
+{
+"foto": "ADE_val_00000832.jpg",
+"edificio": 14,
+"sha256": "f0e56688205206dfb44d00cffed3fca37617c7fcd9a5d3ad4f97539f665545c3",
+"enderezada": true,
+"ventanas": 10,
+"plantas": 2,
+"m_por_px": 0.0047
+},
+{
+"foto": "ADE_val_00000833.jpg",
+"edificio": 5,
+"sha256": "9142fcdbd75aef06176fc0129708b7167f54ae1307b9e652aef92cb80fb419ba",
+"enderezada": true,
+"ventanas": 13,
+"plantas": 2,
+"m_por_px": 0.00889
+},
+{
+"foto": "ADE_val_00000834.jpg",
+"edificio": 38,
+"sha256": "78a85908f41a900b32dfe1952baf1b8c689a2c7f512a18649af2e70bab3f05a6",
+"enderezada": true,
+"ventanas": 26,
+"plantas": 5,
+"m_por_px": 0.05442
+},
+{
+"foto": "ADE_val_00000840.jpg",
+"edificio": 2,
+"sha256": "687b96d6f274a93da16efae34af5f069592d7dfd1299312f9ea55ec68af62461",
+"enderezada": true,
+"ventanas": 25,
+"plantas": 3,
+"m_por_px": 0.01988
+},
+{
+"foto": "ADE_val_00000842.jpg",
+"edificio": 7,
+"sha256": "6d3434b33fe4b8c69198083f1ddd9fcbe05bdb6f4a48603fffdd971f8cf6f104",
+"enderezada": true,
+"ventanas": 47,
+"plantas": 8,
+"m_por_px": 0.0404
+},
+{
+"foto": "ADE_val_00000843.jpg",
+"edificio": 18,
+"sha256": "5556e3b6f7fce3b29aa06306d282603277596e6e1a83aaea33882ddcb949c064",
+"enderezada": true,
+"ventanas": 40,
+"plantas": 11,
+"m_por_px": 0.05128
+},
+{
+"foto": "ADE_val_00000844.jpg",
+"edificio": 0,
+"sha256": "dd6a2983a0bc3da7fd366cfd74a811712e5c1c28bb2e4e051b81e5d1c8d35fdc",
+"enderezada": true,
+"ventanas": 21,
+"plantas": 5,
+"m_por_px": 0.01112
+},
+{
+"foto": "ADE_val_00000847.jpg",
+"edificio": 3,
+"sha256": "91e2e314292b101389f66f7bd066ed912e5a2cd76e62d6fd1ad7ffbb2c950597",
+"enderezada": true,
+"ventanas": 20,
+"plantas": 3,
+"m_por_px": 0.01275
+},
+{
+"foto": "ADE_val_00000848.jpg",
+"edificio": 2,
+"sha256": "1c6638a921f0af2efa0d21c01b63f727c7f7260ccaad5c248bd3d3345a2bb4d9",
+"enderezada": true,
+"ventanas": 15,
+"plantas": 2,
+"m_por_px": 0.00721
+},
+{
+"foto": "ADE_val_00000849.jpg",
+"edificio": 21,
+"sha256": "55713eb6a8fd5324f19b644bae115ff756a51acb6e7b68790dcfe4232d1f53f8",
+"enderezada": true,
+"ventanas": 11,
+"plantas": 2,
+"m_por_px": 0.00519
+},
+{
+"foto": "ADE_val_00000851.jpg",
+"edificio": 9,
+"sha256": "f64036539b90c20d8c8dec308e886c5a8a57e2bb6ea7ea687f6197ccf90f827e",
+"enderezada": false,
+"ventanas": 13,
+"plantas": 3,
+"m_por_px": 0.01573
+},
+{
+"foto": "ADE_val_00000851.jpg",
+"edificio": 10,
+"sha256": "f64036539b90c20d8c8dec308e886c5a8a57e2bb6ea7ea687f6197ccf90f827e",
+"enderezada": true,
+"ventanas": 6,
+"plantas": 2,
+"m_por_px": 0.00904
+},
+{
+"foto": "ADE_val_00000853.jpg",
+"edificio": 4,
+"sha256": "fdd1067e38db24b240ef998b1e66746c52949db3e4ecfeefa1853ccadbcba73f",
+"enderezada": true,
+"ventanas": 19,
+"plantas": 4,
+"m_por_px": 0.01478
+},
+{
+"foto": "ADE_val_00000855.jpg",
+"edificio": 11,
+"sha256": "bc689615621ee1faf19be97eb056e09ac44b8f66a2f90767b5a67084d96132de",
+"enderezada": true,
+"ventanas": 66,
+"plantas": 7,
+"m_por_px": 0.02861
+},
+{
+"foto": "ADE_val_00000856.jpg",
+"edificio": 5,
+"sha256": "80b27c9431de28d9f6c7dc517226737a66fa290c0ede125587c9d899170cbf69",
+"enderezada": true,
+"ventanas": 7,
+"plantas": 2,
+"m_por_px": 0.01237
+},
+{
+"foto": "ADE_val_00000856.jpg",
+"edificio": 6,
+"sha256": "80b27c9431de28d9f6c7dc517226737a66fa290c0ede125587c9d899170cbf69",
+"enderezada": true,
+"ventanas": 6,
+"plantas": 3,
+"m_por_px": 0.01207
+},
+{
+"foto": "ADE_val_00000858.jpg",
+"edificio": 13,
+"sha256": "a68d2b1d0de65776854d59aa852acad471591685ec97d0163f89bf31d536ac86",
+"enderezada": true,
+"ventanas": 8,
+"plantas": 3,
+"m_por_px": 0.01007
+},
+{
+"foto": "ADE_val_00000858.jpg",
+"edificio": 15,
+"sha256": "a68d2b1d0de65776854d59aa852acad471591685ec97d0163f89bf31d536ac86",
+"enderezada": true,
+"ventanas": 10,
+"plantas": 3,
+"m_por_px": 0.01052
+},
+{
+"foto": "ADE_val_00000993.jpg",
+"edificio": 0,
+"sha256": "2a80b05019fe52072e7f39d7d8e29fb7e6c6f2858ce6b98ce228c6071e7a75b8",
+"enderezada": true,
+"ventanas": 171,
+"plantas": 10,
+"m_por_px": 0.03896
+},
+{
+"foto": "ADE_val_00000996.jpg",
+"edificio": 4,
+"sha256": "b69a30f6508c93815012ebf2909ba541b965f2d18587ac3179fbb111504d660d",
+"enderezada": true,
+"ventanas": 12,
+"plantas": 4,
+"m_por_px": 0.01548
+},
+{
+"foto": "ADE_val_00001777.jpg",
+"edificio": 22,
+"sha256": "63062b95d46e25d55a7ef40e13631024319634c7178cc38b09d69b9bd226bb1a",
+"enderezada": true,
+"ventanas": 12,
+"plantas": 4,
+"m_por_px": 0.02381
+},
+{
+"foto": "ADE_val_00001779.jpg",
+"edificio": 2,
+"sha256": "6edae03b30be6c85f052a17c6e5eeef6d6c82d528fbed72b0c5b0b63c057eab3",
+"enderezada": true,
+"ventanas": 15,
+"plantas": 3,
+"m_por_px": 0.01179
+},
+{
+"foto": "ADE_val_00001779.jpg",
+"edificio": 5,
+"sha256": "6edae03b30be6c85f052a17c6e5eeef6d6c82d528fbed72b0c5b0b63c057eab3",
+"enderezada": true,
+"ventanas": 68,
+"plantas": 14,
+"m_por_px": 0.05742
+},
+{
+"foto": "ADE_val_00001780.jpg",
+"edificio": 35,
+"sha256": "88cbe9ff40ae3f18a0d8d31cbc9050026fd32d7c0da9aceafc334a881135b04d",
+"enderezada": true,
+"ventanas": 13,
+"plantas": 4,
+"m_por_px": 0.02069
+},
+{
+"foto": "ADE_val_00001783.jpg",
+"edificio": 39,
+"sha256": "b18498895d40b3b1f1099c6094574266589f1f0abcce78f91c79c28008265e0f",
+"enderezada": true,
+"ventanas": 31,
+"plantas": 5,
+"m_por_px": 0.01908
+},
+{
+"foto": "ADE_val_00001783.jpg",
+"edificio": 40,
+"sha256": "b18498895d40b3b1f1099c6094574266589f1f0abcce78f91c79c28008265e0f",
+"enderezada": true,
+"ventanas": 13,
+"plantas": 3,
+"m_por_px": 0.03604
+},
+{
+"foto": "ADE_val_00001785.jpg",
+"edificio": 7,
+"sha256": "04060d851e001648be644997b74ba1e110c3847c568fdef9af6b077c378638f0",
+"enderezada": true,
+"ventanas": 6,
+"plantas": 3,
+"m_por_px": 0.00833
+},
+{
+"foto": "ADE_val_00001786.jpg",
+"edificio": 4,
+"sha256": "fc2699be6b736fd7c8d876f2a79da6c090818fcc73f77954408ed30ce2947aad",
+"enderezada": true,
+"ventanas": 8,
+"plantas": 2,
+"m_por_px": 0.00912
+},
+{
+"foto": "ADE_val_00001787.jpg",
+"edificio": 65,
+"sha256": "95e979f4f5391ba2fae3a990551f6f5e3c829e95ab432588d2b8b702d0b0d5b9",
+"enderezada": true,
+"ventanas": 9,
+"plantas": 2,
+"m_por_px": 0.00574
+},
+{
+"foto": "ADE_val_00001789.jpg",
+"edificio": 5,
+"sha256": "3b6aa3e80f51401f6d027dddb1453ea6686b5bc10a9c7e09914aaf6c82059272",
+"enderezada": true,
+"ventanas": 206,
+"plantas": 18,
+"m_por_px": 0.07143
+},
+{
+"foto": "ADE_val_00001789.jpg",
+"edificio": 9,
+"sha256": "3b6aa3e80f51401f6d027dddb1453ea6686b5bc10a9c7e09914aaf6c82059272",
+"enderezada": true,
+"ventanas": 17,
+"plantas": 3,
+"m_por_px": 0.00786
+},
+{
+"foto": "ADE_val_00001793.jpg",
+"edificio": 5,
+"sha256": "fca3f493eb7145cc32ee11f33d06cf79b0e674cad780af05a246d37fa7405d94",
+"enderezada": false,
+"ventanas": 6,
+"plantas": 2,
+"m_por_px": 0.02055
+},
+{
+"foto": "ADE_val_00001794.jpg",
+"edificio": 5,
+"sha256": "2157a6970d432e1fe1b932168cac40e84b5025ce5cc8d1cd6ef2c407dbd82853",
+"enderezada": true,
+"ventanas": 11,
+"plantas": 3,
+"m_por_px": 0.01365
+},
+{
+"foto": "ADE_val_00001795.jpg",
+"edificio": 5,
+"sha256": "f2b50696d2711f4e56c005a7a1bdf968c68b551304fda216936ed1be9e92ce8d",
+"enderezada": true,
+"ventanas": 17,
+"plantas": 4,
+"m_por_px": 0.01671
+},
+{
+"foto": "ADE_val_00001801.jpg",
+"edificio": 12,
+"sha256": "081725224ce37f0b9daf28bf9d65ced7410c9e8b72b8b8e1f063b2590de9f67d",
+"enderezada": true,
+"ventanas": 14,
+"plantas": 2,
+"m_por_px": 0.01049
+},
+{
+"foto": "ADE_val_00001805.jpg",
+"edificio": 14,
+"sha256": "479f205a075a68f459b72829a9098aaf3b7c4a65cd8106a1fa960197c71f3bbc",
+"enderezada": true,
+"ventanas": 22,
+"plantas": 4,
+"m_por_px": 0.01179
+},
+{
+"foto": "ADE_val_00001805.jpg",
+"edificio": 28,
+"sha256": "479f205a075a68f459b72829a9098aaf3b7c4a65cd8106a1fa960197c71f3bbc",
+"enderezada": false,
+"ventanas": 6,
+"plantas": 3,
+"m_por_px": 0.01474
+},
+{
+"foto": "ADE_val_00001806.jpg",
+"edificio": 19,
+"sha256": "f7c7e812ce728a0e6a7558ab759de636a3a9cfc3a0f3299fad8dd39a08761b7a",
+"enderezada": true,
+"ventanas": 9,
+"plantas": 3,
+"m_por_px": 0.0404
+},
+{
+"foto": "ADE_val_00001807.jpg",
+"edificio": 3,
+"sha256": "62f16b11904d7337d9120e2283059583a80c5e60f561a0c51303ce8e912abd0e",
+"enderezada": true,
+"ventanas": 37,
+"plantas": 6,
+"m_por_px": 0.0303
+},
+{
+"foto": "ADE_val_00001812.jpg",
+"edificio": 2,
+"sha256": "1c069bc1338d6b28965a4c428972ae51ca7f63c0074ac707dbc443d8ebdaf4e2",
+"enderezada": true,
+"ventanas": 10,
+"plantas": 3,
+"m_por_px": 0.00951
+},
+{
+"foto": "ADE_val_00001812.jpg",
+"edificio": 3,
+"sha256": "1c069bc1338d6b28965a4c428972ae51ca7f63c0074ac707dbc443d8ebdaf4e2",
+"enderezada": true,
+"ventanas": 13,
+"plantas": 3,
+"m_por_px": 0.0104
+},
+{
+"foto": "ADE_val_00001813.jpg",
+"edificio": 4,
+"sha256": "4a0ebf9d21e3a85d2254c0da8ed8d55f897c05334b4aa043a00eb2e9ea7feb06",
+"enderezada": false,
+"ventanas": 14,
+"plantas": 3,
+"m_por_px": 0.0262
+},
+{
+"foto": "ADE_val_00001814.jpg",
+"edificio": 2,
+"sha256": "f82e941ebd3f2e15550bb1c309576b74373fa41810f623497d781d0aa88ab238",
+"enderezada": true,
+"ventanas": 8,
+"plantas": 2,
+"m_por_px": 0.01027
+},
+{
+"foto": "ADE_val_00001816.jpg",
+"edificio": 0,
+"sha256": "2fcc80cb18e2e1fc99d86b9f476a6b5dd832a7c25a87dad76349cc730ab548e0",
+"enderezada": true,
+"ventanas": 172,
+"plantas": 19,
+"m_por_px": 0.0458
+},
+{
+"foto": "ADE_val_00001817.jpg",
+"edificio": 6,
+"sha256": "c6f45e05afdf8866f06120628f205fe1f7d2254dda9c03a50e9695d4b4f91307",
+"enderezada": true,
+"ventanas": 11,
+"plantas": 3,
+"m_por_px": 0.01906
+},
+{
+"foto": "ADE_val_00001818.jpg",
+"edificio": 0,
+"sha256": "b77992fc366c3b1a9e18d2459816fb6c821ad371a98cc42b35544b2bc93b6de1",
+"enderezada": true,
+"ventanas": 58,
+"plantas": 6,
+"m_por_px": 0.01878
+},
+{
+"foto": "ADE_val_00001819.jpg",
+"edificio": 48,
+"sha256": "49d641cc1622ec3bc66144de04d9e53e1d261ac89876f57cc279165dd91ae654",
+"enderezada": true,
+"ventanas": 13,
+"plantas": 2,
+"m_por_px": 0.01293
+},
+{
+"foto": "ADE_val_00001821.jpg",
+"edificio": 4,
+"sha256": "e8d4295199c20a999b11d7099bacf989ee8292d0a5d1412cf6df63368727404c",
+"enderezada": true,
+"ventanas": 8,
+"plantas": 3,
+"m_por_px": 0.01613
+},
+{
+"foto": "ADE_val_00001834.jpg",
+"edificio": 5,
+"sha256": "806503c7932992471c77b843f56949fe252f2c0b28ada9622f9974523e896fab",
+"enderezada": false,
+"ventanas": 8,
+"plantas": 2,
+"m_por_px": 0.01139
+},
+{
+"foto": "ADE_val_00001835.jpg",
+"edificio": 4,
+"sha256": "9016dc8f7e6748fcc4f95b211333a4a139d4f4f27cdbacae6c23539589a77b5d",
+"enderezada": true,
+"ventanas": 9,
+"plantas": 2,
+"m_por_px": 0.0241
+},
+{
+"foto": "ADE_val_00001837.jpg",
+"edificio": 0,
+"sha256": "fd79863f0c00e3eaa8cea6b696b6109d4a770a8d65f8dbd3fee79d4f0568cabe",
+"enderezada": true,
+"ventanas": 7,
+"plantas": 2,
+"m_por_px": 0.00486
+},
+{
+"foto": "ADE_val_00001838.jpg",
+"edificio": 3,
+"sha256": "198709e03edce15d597c81304ff3e576b5a0f7862c81c65caca6d878eb2e68cd",
+"enderezada": true,
+"ventanas": 29,
+"plantas": 6,
+"m_por_px": 0.01364
+},
+{
+"foto": "ADE_val_00001839.jpg",
+"edificio": 5,
+"sha256": "88b24cd533dcc5d7f20c7f3403acfe7ef61fd4a8faaa5be4ec823c6e792af685",
+"enderezada": true,
+"ventanas": 10,
+"plantas": 3,
+"m_por_px": 0.02166
+},
+{
+"foto": "ADE_val_00001841.jpg",
+"edificio": 5,
+"sha256": "72b0ed85c290d1fb418e4080260336b1618c0a0d695e1840415528be6bc91e13",
+"enderezada": true,
+"ventanas": 39,
+"plantas": 7,
+"m_por_px": 0.03509
+},
+{
+"foto": "ADE_val_00001842.jpg",
+"edificio": 1,
+"sha256": "ef8585deb4ba2a08cb5d8324aa2a34b7baa5e32d5fcca1d22b5e68ba060acb23",
+"enderezada": true,
+"ventanas": 6,
+"plantas": 2,
+"m_por_px": 0.01245
+},
+{
+"foto": "ADE_val_00001843.jpg",
+"edificio": 4,
+"sha256": "18e2e7c792af600324b7335185d567f585f6ce8860e5de41645869a9996a20a4",
+"enderezada": true,
+"ventanas": 37,
+"plantas": 7,
+"m_por_px": 0.02149
+},
+{
+"foto": "ADE_val_00001844.jpg",
+"edificio": 45,
+"sha256": "46be16d4800477ebf3a804ae31416e2cba9de7d3d7e47d27da82dbcdd41f036e",
+"enderezada": true,
+"ventanas": 16,
+"plantas": 5,
+"m_por_px": 0.01836
+},
+{
+"foto": "ADE_val_00001847.jpg",
+"edificio": 7,
+"sha256": "f5ffdc2088aad74c22d1aa80a60da6962f357da8588401f864aed14a96fa1534",
+"enderezada": false,
+"ventanas": 10,
+"plantas": 3,
+"m_por_px": 0.01498
+},
+{
+"foto": "ADE_val_00001848.jpg",
+"edificio": 14,
+"sha256": "99c83eb837b831da07651741933427f266ebc8651a11ac1ed519a2b03fae8896",
+"enderezada": false,
+"ventanas": 17,
+"plantas": 3,
+"m_por_px": 0.01278
+},
+{
+"foto": "ADE_val_00001850.jpg",
+"edificio": 1,
+"sha256": "6e4fd2f5eaa8acbf73294c1e3ebd63af613ed1df6603eaacb89ba3261164eb83",
+"enderezada": true,
+"ventanas": 6,
+"plantas": 1,
+"m_por_px": null
+},
+{
+"foto": "ADE_val_00001851.jpg",
+"edificio": 0,
+"sha256": "8600f4ef465aac3e72b9bebade534508c9eebdc84efb6951b771201f086afcb6",
+"enderezada": true,
+"ventanas": 14,
+"plantas": 4,
+"m_por_px": 0.01439
+},
+{
+"foto": "ADE_val_00001852.jpg",
+"edificio": 3,
+"sha256": "b7ff4c0d3c65991f49537cf2c50d96a77741b42a714edcd3258f6d1a1162acb4",
+"enderezada": true,
+"ventanas": 17,
+"plantas": 3,
+"m_por_px": 0.01266
+},
+{
+"foto": "ADE_val_00001853.jpg",
+"edificio": 9,
+"sha256": "d89a2089f7e3381468e305da86d56220ceb8b50a564ab8118eb26499f2c85f62",
+"enderezada": false,
+"ventanas": 22,
+"plantas": 2,
+"m_por_px": 0.00923
+},
+{
+"foto": "ADE_val_00001858.jpg",
+"edificio": 20,
+"sha256": "1c4f03713ad2a985068544a6cfa050052e22963b2b50281140abc1f7d5f6a1a8",
+"enderezada": true,
+"ventanas": 23,
+"plantas": 4,
+"m_por_px": 0.0137
+},
+{
+"foto": "ADE_val_00001862.jpg",
+"edificio": 4,
+"sha256": "e83442cc1afa59ca920d761ed6992c6f89eb23bb90fc9a4a501ab1e1eef483f4",
+"enderezada": true,
+"ventanas": 9,
+"plantas": 3,
+"m_por_px": 0.14815
+},
+{
+"foto": "ADE_val_00001868.jpg",
+"edificio": 2,
+"sha256": "57303d25e8032100f29799df6191accf81bec42fa5ce1432e8c055d3c0cc1f61",
+"enderezada": true,
+"ventanas": 8,
+"plantas": 2,
+"m_por_px": 0.04651
+},
+{
+"foto": "ADE_val_00001869.jpg",
+"edificio": 6,
+"sha256": "a0f0f7b2a0c126aee0001e926d3db366549ec1d145a6a59c537b3632ab7ce26d",
+"enderezada": true,
+"ventanas": 6,
+"plantas": 3,
+"m_por_px": 0.07869
+},
+{
+"foto": "ADE_val_00001872.jpg",
+"edificio": 5,
+"sha256": "f60e5488756fb2d8434ebc0c2a04f9475ec27589180667044bb41657fadb4df6",
+"enderezada": true,
+"ventanas": 14,
+"plantas": 3,
+"m_por_px": 0.12121
+},
+{
+"foto": "ADE_val_00001993.jpg",
+"edificio": 30,
+"sha256": "b9df20638f56fdb7c40d2e549704803bdaa8df64a4f07282ec0fdabc3c45af63",
+"enderezada": false,
+"ventanas": 11,
+"plantas": 3,
+"m_por_px": 0.02243
+},
+{
+"foto": "ADE_val_00001874.jpg",
+"edificio": 1,
+"sha256": "b23d10b0cac3c5dddaf1c88c4972164f40066c8e594ca04451f430b1b9b7cdd1",
+"enderezada": true,
+"ventanas": 27,
+"plantas": 5,
+"m_por_px": 0.16327
+},
+{
+"foto": "ADE_val_00000892.jpg",
+"edificio": 2,
+"sha256": "704d23b70cd0356c5e3af4ca2a3a8fc562a3c28fb48ff4c8c4a1216927d89975",
+"enderezada": true,
+"ventanas": 6,
+"plantas": 2,
+"m_por_px": 0.05286
+},
+{
+"foto": "ADE_val_00001891.jpg",
+"edificio": 2,
+"sha256": "55fbb32ec671a0b12c3246f4ab36cc4acf9b0bc9e24e8a5663bbdfdd75e0934b",
+"enderezada": false,
+"ventanas": 8,
+"plantas": 3,
+"m_por_px": 0.07571
+}
+]
+}

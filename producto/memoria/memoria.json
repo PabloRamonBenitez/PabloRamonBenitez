@@ -472,6 +472,31 @@
     "evaluaciones/algoritmo.json"
    ],
    "pregunta_a_pablo": false
+  },
+  {
+   "id": "D30",
+   "fecha": "2026-12-09",
+   "decision": "La línea ADE20K para el segmentador se para (regla 5) tras tres intentos: todo ADE urbano (D29), mezcla 1:1 con CMP, y mezcla 1:1 usando de ADE solo el edificio y sus partes. Ninguno deja de perder ventanas en desarrollo (CMP validación: 176 sin ver y 111 juntadas con el registrado; 178/103 y 170/110 con los nuevos; en LabelMeFacade, 217 sin ver → 260 y 232). Suben ventana y puerta en píxeles de fotos de calle (LabelMeFacade ventana 0,272 → 0,31; puerta 0,155 → 0,20), pero no se cuentan mejor. Se queda el modelo registrado.",
+   "por_que": "La meta era que el segmentador viera las ventanas que pierde. Con más fotos de calle aprende fachadas en perspectiva, no las ventanas pequeñas u oscuras de una fachada enderezada.",
+   "estado": "vigente",
+   "se_queda": "entrenar_v3.py (EXTRA_MEZCLA, EXTRA_SOLO_EDIFICIO); la medida en evaluaciones/algoritmo.json («ade20k_probado»); puntos de control fuera del repositorio.",
+   "afecta": [
+    "entrenamiento/entrenar_v3.py",
+    "evaluaciones/algoritmo.json"
+   ],
+   "pregunta_a_pablo": false
+  },
+  {
+   "id": "D31",
+   "fecha": "2026-12-09",
+   "decision": "Confirmación limpia de contar con fachadas de un edificio enderezadas (evaluaciones/confirmar_fachadas.py; ADE20K validación: cada edificio con 6 ventanas o más, recortado por su polígono y enderezado; 140 fachadas; protocolo fijado en un commit antes de medir; medido una vez): plantas exactas 0,079, ±1 0,257; solo lee 47 de 140 y de esas acierta el 0,234. No confirma el 0,528 del examen.",
+   "por_que": "El 0,528 se eligió mirando el examen (D26). En un juego que nadie había tocado, el algoritmo dice «no aplica» en dos de cada tres fachadas y, cuando lee, falla por una planta a los dos lados. El número honrado para contar plantas hoy es ese, no el del examen.",
+   "estado": "vigente",
+   "se_queda": "evaluaciones/confirmar_fachadas.py y su lista (sin fotos); la medida en evaluaciones/algoritmo.json («contar_confirmacion_fachadas»).",
+   "afecta": [
+    "evaluaciones/"
+   ],
+   "pregunta_a_pablo": true
   }
  ],
  "conocimiento": [
@@ -604,6 +629,11 @@
    "leccion": "Un número elegido mirando el examen se confirma con un juego nuevo fijado antes de medir. El de contar plantas no se confirmó (0,528 en el examen, 0,113 en las calles de ADE20K): el algoritmo solo sabe contar fachadas enderezadas de un edificio.",
    "prueba": "test_A3_6_su_calidad_esta_medida_y_al_dia",
    "de_donde": "coordinación, 09/12: «el 0,528 ya no es un número limpio»"
+  },
+  {
+   "leccion": "Más fotos de calle no enseñan al segmentador a ver las ventanas que pierde en una fachada enderezada; y contar plantas, medido limpio, está muy por debajo de lo que decía el examen (0,079 frente a 0,528).",
+   "prueba": "test_A3_6_su_calidad_esta_medida_y_al_dia",
+   "de_donde": "líneas D30 y D31, 09/12"
   }
  ],
  "componentes": {

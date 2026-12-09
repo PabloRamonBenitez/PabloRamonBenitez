@@ -59,6 +59,9 @@ INCLINACION_ROBUSTA = True  # la inclinación de cada fila por la mediana de pen
 REJILLA_PEINE = True       # el paso entre plantas se busca dentro de lo que mide una planta (_peine)
 PLANTA_M = (2.4, 5.5)       # metros que puede medir una planta, de forjado a forjado
 PEINE_TOL = 0.2             # una fila a más de esta parte del paso de la línea más cercana no es de esa rejilla
+CONTADOR = True             # con contador registrado, él cuenta plantas y ventanas (proceso/contador.py)
+CONTADOR_MEZCLA = False     # plantas: la rejilla si el contador está a una o menos de ella; si no, el contador
+CONTADOR_VENTANAS = True    # las ventanas, de los picos de la densidad del contador (si no, de las manchas)
 CAMPOS = ("aplica", "por_que_no", "plantas", "paso", "forjados_px", "filas", "huecos", "modelo_sha256")
 
 _CACHE = {}
@@ -365,7 +368,30 @@ def leer_fachada(imagen, m_por_px):
     R["modelo_sha256"] = sha
     R["entrada"] = dict(escala=round(float(escala[0]), 4), ventana_px=round(float(np.median([(h["caja_px"][3] - h["caja_px"][1]) * escala[1] for h in V])), 1) if V else None)
     if not R["aplica"]: R.update(plantas=None, paso=None, forjados_px=None)
+    elif CONTADOR: _con_el_contador(R, P, escala)
     return R
+
+
+def _con_el_contador(R, P, escala):
+    """Si hay contador registrado (proceso/contador.py), él da el número de plantas con huecos y el de ventanas: las ventanas pasan a ser
+    los picos de su densidad (tantos como su suma), con la caja de la ventana mediana. Las reglas siguen decidiendo si aplica, y la
+    rejilla (paso, forjados) sigue saliendo de las filas."""
+    from proceso import contador as C
+    if C.cargar() is None: return
+    c = C.contar_mapa(P); sx, sy = escala
+    n = max(2, int(round(c["filas"]))); n_rejilla = R["plantas"]["n"]
+    if CONTADOR_MEZCLA and abs(n_rejilla - n) <= 1: n, de = n_rejilla, "rejilla (el contador está a una o menos)"
+    else: de = "contador"
+    R["plantas"] = dict(n=n, min=min(n, R["plantas"]["min"]), max=max(n, R["plantas"]["max"]), de=de, contador=round(c["filas"], 2), rejilla=n_rejilla)
+    if not CONTADOR_VENTANAS: return
+    V = [h for h in R["huecos"] if h["clase"] == "ventana"]
+    k = int(round(c["ventanas"]))
+    if not V or k <= 0: return
+    w = float(np.median([h["caja_px"][2] - h["caja_px"][0] for h in V])); h_ = float(np.median([h["caja_px"][3] - h["caja_px"][1] for h in V]))
+    nuevos = [dict(clase="ventana", confianza=round(float(P[VENTANA, y, x]), 3), caja_px=[round(x / sx - w / 2, 1), round(y / sy - h_ / 2, 1),
+              round(x / sx + w / 2, 1), round(y / sy + h_ / 2, 1)], de="contador") for y, x in C.picos_2d(c["densidad"], k)]
+    R["huecos"] = [h for h in R["huecos"] if h["clase"] != "ventana"] + nuevos
+    R["ventanas"] = dict(n=len(nuevos), suma=round(c["ventanas"], 2), de="contador")
 
 
 def proponer_marcas(R, m_por_px=None):

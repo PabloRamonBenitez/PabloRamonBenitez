@@ -5,7 +5,7 @@ una mancha separada, que es donde fallaban las reglas sobre manchas.
 
 Qué es una ventana y qué es una fila (ventanas_verdad, filas_verdad) es lo mismo que mide el examen (evaluaciones/examen_algoritmo.py):
 cada mancha de ventana de la etiqueta y las filas de dos ventanas o más que se solapan en alto.
-Se entrena con entrenamiento/entrenar_contador.py; sus pesos van en modelos/ con su huella (registro.json, «contador»)."""
+Se entrena con entrenamiento/entrenar_contador.py; sus pesos van dentro del archivo del modelo registrado (prefijo «contador.»)."""
 import hashlib, json, os
 import numpy as np
 
@@ -58,28 +58,19 @@ def red(c=32):
     return Contador()
 
 
-def registro():
-    R = json.load(open(os.path.join(MODELOS, "registro.json"), encoding="utf-8"))
-    return R.get("contador")
-
-
-def huella(ruta):
-    h = hashlib.sha256()
-    with open(ruta, "rb") as f:
-        for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
-    return h.hexdigest()
-
-
 def cargar():
-    """El contador registrado (comprobada su huella) o None si no hay ninguno."""
+    """El contador registrado o None. Sus pesos van en el MISMO archivo que el segmentador (modelos/registro.json, una sola huella),
+    con el prefijo «contador.»: es un solo modelo en dos pasos."""
     if "red" not in _CACHE:
-        R = registro()
-        if not R: _CACHE["red"] = None; return None
         import torch
-        archivo = os.path.join(MODELOS, R["archivo"])
-        if huella(archivo) != R["sha256"]: raise RuntimeError(f"el contador ({R['archivo']}) no tiene la huella del registro")
-        m = red(R.get("canales", 32)); m.load_state_dict({k: v.float() for k, v in torch.load(archivo, map_location="cpu").items()}); m.eval()
-        _CACHE["red"] = (m, R["sha256"])
+        from safetensors.torch import load_file
+        R = json.load(open(os.path.join(MODELOS, "registro.json"), encoding="utf-8")); archivo = os.path.join(MODELOS, R["archivo"])
+        h = hashlib.sha256(open(archivo, "rb").read()).hexdigest()
+        if h != R["sha256"]: raise RuntimeError(f"el archivo del modelo ({R['archivo']}) no tiene la huella del registro")
+        W = {k[len("contador."):]: v.float() for k, v in load_file(archivo).items() if k.startswith("contador.")}
+        if not W: _CACHE["red"] = None
+        else:
+            m = red(R.get("contador", {}).get("canales", 32)); m.load_state_dict(W); m.eval(); _CACHE["red"] = (m, h)
     return _CACHE["red"]
 
 
@@ -90,6 +81,15 @@ def picos(r, umbral=0.5, sep=3):
         a, b = max(0, i - sep), min(len(r), i + sep + 1)
         if r[i] == r[a:b].max() and r[a:b].sum() >= umbral and (not out or i - out[-1] > sep): out.append(i)
     return out
+
+
+def picos_2d(d, k, radio=2):
+    """Los k centros de ventana: máximos locales de la densidad (en ±radio px), los de más masa alrededor primero. Devuelve [(y, x)]."""
+    from scipy import ndimage as ndi
+    masa = ndi.uniform_filter(d, 2 * radio + 1) * (2 * radio + 1) ** 2
+    pico = (d == ndi.maximum_filter(d, 2 * radio + 1)) & (d > 0)
+    ys, xs = np.nonzero(pico); orden = np.argsort(-masa[ys, xs])
+    return [(int(ys[i]), int(xs[i])) for i in orden[:k]]
 
 
 def contar_mapa(P, m=None):

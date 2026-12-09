@@ -73,8 +73,11 @@ if __name__ == "__main__":
     print("entrenar", len(tr), {os.path.basename(c): len(v) for c, v in va.items()}, flush=True)
     m = red(C); opt = torch.optim.AdamW(m.parameters(), LR, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=LR, total_steps=EP * len(tr), pct_start=0.1)
-    log, mejor = [], None
-    for ep in range(EP):
+    log, mejor, ep0 = [], None, 0
+    if os.path.exists(os.path.join(SAL, "last.pt")):                                  # reanuda tras un reinicio
+        c = torch.load(os.path.join(SAL, "last.pt"), weights_only=False); m.load_state_dict(c["m"]); opt.load_state_dict(c["o"]); sched.load_state_dict(c["s"])
+        log, mejor, ep0 = c["log"], c["mejor"], c["ep"]; print("reanudo en época", ep0, flush=True)
+    for ep in range(ep0, EP):
         t0 = time.time(); ls = []
         for i in np.random.permutation(len(tr)):
             _, P, V = tr[i]; P, V = aumenta(P, V); T, t, nv, nf = objetivos(V)
@@ -88,3 +91,5 @@ if __name__ == "__main__":
         if mejor is None or nota >= mejor:
             mejor = nota; torch.save({k: v.half() for k, v in m.state_dict().items()}, os.path.join(SAL, "contador.pt")); json.dump(log[-1], open(os.path.join(SAL, "mejor.json"), "w"))
         json.dump(dict(EP=EP, LR=LR, C=C, TRAIN=os.environ["TRAIN"], log=log), open(os.path.join(SAL, "curva.json"), "w"), indent=1)
+        torch.save(dict(m=m.state_dict(), o=opt.state_dict(), s=sched.state_dict(), ep=ep + 1, log=log, mejor=mejor), os.path.join(SAL, "last.pt.tmp"))
+        os.replace(os.path.join(SAL, "last.pt.tmp"), os.path.join(SAL, "last.pt"))

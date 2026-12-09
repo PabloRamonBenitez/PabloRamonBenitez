@@ -619,6 +619,11 @@
    "leccion": "En una lámina, un círculo con columnas encima (el de 15,7 m del ovni) no es la línea del vidrio. Dónde va el vidrio y cómo se junta una pieza con otra se mira en las fotos de cerca: en el Instituto, el vidrio va casi al borde, bajo el vuelo de la cúpula, y las ventanas del bloque siguen por detrás de la lente.",
    "prueba": "maqueta_instituto/comprobar.py",
    "de_donde": "Pablo, 09/12: «¿Qué tipo de ventanas son esas? Que se meten dentro de la circunferencia»"
+  },
+  {
+   "leccion": "Una medida de planta no se lee sobre una captura de Google sin enderezar: la perspectiva y la sombra del disco hicieron ver un tramo que se estrechaba de 9 a 6 m, y enderezado es casi constante. En una vista inclinada, todo lo que está a la misma altura se mueve lo mismo (cornisa y borde del disco), así que se mide uno contra otro; la banda clara detrás de la cubierta es la fachada de atrás vista de lado, no cubierta.",
+   "prueba": "maqueta_instituto/comprobar.py (lámina sobre r121 enderezada)",
+   "de_donde": "Pablo, 09/12: «no hagas nada sin comprobarlo en todas las fotos»"
   }
  ],
  "componentes": {

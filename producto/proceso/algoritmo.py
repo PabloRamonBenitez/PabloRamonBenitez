@@ -59,6 +59,7 @@ ESCALAS = (1.0,)            # escalas a las que se lee cada imagen (se promedian
 PARTIR = True               # separar manchas que juntan varios huecos (_partir)
 JUNTAR = False              # juntar los trozos de un mismo hueco partido por un parteluz (_juntar_trozos): junta también ventanas
                             # gemelas separadas por una pilastra, que cuentan como dos (desarrollo: error al contar ventanas 0,20 -> 0,17)
+UMBRAL_VENTANA = None       # si se da, también es ventana el píxel con al menos esta probabilidad de ventana (aunque gane otra clase)
 PARTIR_VALLE = 0.35         # una columna (o fila) con menos de esta parte de la cobertura máxima de la mancha la parte
 FILA_HUECOS_MIN = 3         # hacen falta dos filas con al menos estos huecos (con 2, un trozo sin huecos «aplica» más a menudo)
 INCLINACION_ROBUSTA = True  # la inclinación de cada fila por la mediana de pendientes, y el giro entre filas por su tendencia
@@ -151,7 +152,8 @@ def huecos_de(P, escala, area_min=12):
     from scipy import ndimage as ndi
     M = P.argmax(0); conf = P.max(0); sx, sy = escala; out = []
     for c in (VENTANA, PUERTA, BALCON):
-        L, n = ndi.label(M == c)
+        mascara = (M == c) | ((P[VENTANA] >= UMBRAL_VENTANA) & (M != PUERTA) & (M != BALCON)) if c == VENTANA and UMBRAL_VENTANA else M == c
+        L, n = ndi.label(mascara)
         for i, s in enumerate(ndi.find_objects(L), 1):
             if s is None: continue
             dentro = L[s] == i; a = int(dentro.sum())

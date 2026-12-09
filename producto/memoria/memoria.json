@@ -497,6 +497,33 @@
     "evaluaciones/"
    ],
    "pregunta_a_pablo": true
+  },
+  {
+   "id": "D32",
+   "fecha": "2026-12-09",
+   "decision": "«No aplica» en fachadas limpias: en desarrollo (109 fachadas recortadas y enderezadas de ADE20K entrenamiento) las reglas dicen que no en 69, por filas inclinadas (32), por no tener dos filas de tres huecos (22), por falta de detalle (7) y por no ver huecos (8). Se cambia una regla en general: con dos filas de menos de tres huecos basta con que 4 huecos estén alineados en columnas entre filas (lee 40 → 49; plantas exactas 0,147 → 0,183; CMP validación 0,425 → 0,45; trozos sin huecos que dicen que no 68 → 65 de 73). Corregir la inclinación de las filas lee más pero cuenta peor (0,119) y queda apagado (INCLINACION_CORREGIBLE = 0).",
+   "por_que": "Regla 3: si el programa rechaza fachadas legibles, el fallo es suyo. La mayoría de los «no» por inclinación son fachadas vistas de lado que, contadas, salen mal: rechazarlas era correcto. El motivo queda ahora en el detalle de confirmar_fachadas.py.",
+   "estado": "vigente",
+   "se_queda": "proceso/algoritmo.py (COLUMNAS_ALINEADAS = 4, _quitar_inclinacion sin usar).",
+   "afecta": [
+    "proceso/algoritmo.py"
+   ],
+   "pregunta_a_pablo": false
+  },
+  {
+   "id": "D33",
+   "fecha": "2026-12-09",
+   "decision": "Contar desde la imagen: una cabeza entrenada sobre el codificador congelado del B1 (proceso/contador.py, red_cabeza y plantas_imagen; entrenamiento/contar_imagen.py) da las plantas de la foto entera de la fachada enderezada. Va en el mismo archivo del modelo (prefijo «plantas.», versión 4) y leer_fachada la usa «al rescate»: cuando las reglas dicen que no por inclinación o por pocas filas o huecos, y la cabeza ve 2 plantas o más. Donde las reglas leen, siguen mandando (con la cabeza en todo, las rejillas dibujadas del spec fallan).",
+   "por_que": "Tres intentos, elegidos en desarrollo (ADE20K entrenamiento parte 7 apartada, CMP validación, LabelMeFacade «train»): solo CMP+LabelMe+poco ADE (0,318 en ADE apartada); con tres partes de ADE (0,408; LabelMe 0,59); con trozos sin ventanas como 0 plantas, para no perder el «no aplica». Medido una vez: examen, plantas exactas 0,528 → 0,540 (±1 0,828 → 0,859), lee 155 → 161 de 163, dice que no 308 → 304 de 309; confirmación limpia (segunda y última), 0,079 → 0,25 (±1 0,257 → 0,607), lee 47 → 108 de 140. El precio: en los trozos sin huecos de desarrollo, dice que no 65 → 60 de 73.",
+   "estado": "vigente",
+   "se_queda": "modelos/segformer_b1_fachadas (versión 4, sha256 f922ba82…32d2), proceso/contador.py, entrenamiento/contar_imagen.py, evaluaciones/algoritmo.json.",
+   "afecta": [
+    "proceso/algoritmo.py",
+    "proceso/contador.py",
+    "modelos/",
+    "evaluaciones/algoritmo.json"
+   ],
+   "pregunta_a_pablo": false
   }
  ],
  "conocimiento": [
@@ -659,6 +686,11 @@
    "leccion": "Una captura oblicua de Google no se mide con los ejes de otra planta enderezada: los puntos no caen en las esquinas que se ven. Se endereza la propia captura con la línea que Pablo mide a 90° de la fachada (en el pico del Instituto, la de 13,5 m: esquina de la calle → esquina de atrás) y la fachada como eje perpendicular; los puntos se leen sobre esa cuadrícula y las distancias medidas se usan como comprobación, no para colocarlos. Pablo dio por buenos los puntos del pico así colocados (09/12): lo que no cuadra con sus medidas (diagonal 12,87 frente a 11,5; 20,69 frente a 20,1) es ruido de medir en Google, no error de colocación.",
    "prueba": "test_maqueta_instituto_pasa_su_comprobador",
    "de_donde": "Pablo, 09/12: «TODOS los puntos menos el 1 están descolocados»"
+  },
+  {
+   "leccion": "Contar desde la imagen entera generaliza mejor que contar manchas cuando la fachada no es una rejilla limpia, pero no sabe decir «no»: hay que enseñarle también fotos sin nada que contar y dejar que las reglas decidan dónde aplica.",
+   "prueba": "test_A3_2_en_rejillas_dentro_del_rango_cuenta_bien",
+   "de_donde": "línea D33, 09/12"
   }
  ],
  "componentes": {

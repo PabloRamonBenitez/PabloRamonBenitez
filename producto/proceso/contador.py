@@ -99,3 +99,56 @@ def contar_mapa(P, m=None):
     with torch.no_grad(): d, r = m(torch.from_numpy(np.ascontiguousarray(P, np.float32))[None])
     d, r = d[0].numpy(), r[0].numpy()
     return dict(ventanas=float(d.sum()), filas=float(r.sum()), densidad=d, densidad_filas=r)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Contar desde la imagen (D33): una cabeza sobre el codificador del segmentador, con la foto entera de la fachada enderezada
+# ---------------------------------------------------------------------------------------------------------------------------------
+S_CABEZA, L_PERFIL, PLANTAS_MAX = 384, 24, 15
+
+
+def perfil_imagen(enc, img, MEAN, STD):
+    """Rasgos de la foto entera para la cabeza: aplastada a 384 × 384; de las etapas 3 y 4 del codificador, la media y el máximo de cada
+    fila (perfil a lo alto, llevado a L_PERFIL puntos). Devuelve (canales, L_PERFIL) float32."""
+    import cv2, torch
+    x = cv2.resize(np.ascontiguousarray(img), (S_CABEZA, S_CABEZA), interpolation=cv2.INTER_AREA)
+    t = torch.from_numpy(((x.astype(np.float32) / 255 - MEAN) / STD).transpose(2, 0, 1).copy())[None]
+    with torch.no_grad(): hs = enc(pixel_values=t, output_hidden_states=True).hidden_states
+    perf = []
+    for h in hs[2:4]:
+        h = h[0]; a = torch.cat([h.mean(2), h.amax(2)], 0)[None]
+        perf.append(torch.nn.functional.interpolate(a, size=L_PERFIL, mode="linear", align_corners=False)[0].numpy())
+    return np.concatenate(perf, 0).astype(np.float32)
+
+
+def red_cabeza(c_in, c=128):
+    """La cabeza: convoluciones a lo alto sobre el perfil y una clase por número de plantas (0..PLANTAS_MAX) más el logaritmo de las
+    ventanas."""
+    import torch.nn as nn
+    return nn.Sequential(nn.Conv1d(c_in, c, 3, padding=1), nn.GroupNorm(8, c), nn.ReLU(), nn.Dropout(0.2),
+                         nn.Conv1d(c, c, 3, padding=2, dilation=2), nn.GroupNorm(8, c), nn.ReLU(),
+                         nn.Conv1d(c, c, 3, padding=4, dilation=4), nn.GroupNorm(8, c), nn.ReLU(),
+                         nn.AdaptiveAvgPool1d(1), nn.Flatten(), nn.Linear(c, PLANTAS_MAX + 2))
+
+
+def cargar_cabeza():
+    """La cabeza registrada (pesos «plantas.*» en el archivo del modelo, con su media y su desviación) o None."""
+    if "cabeza" not in _CACHE:
+        import torch
+        from safetensors.torch import load_file
+        R = json.load(open(os.path.join(MODELOS, "registro.json"), encoding="utf-8")); archivo = os.path.join(MODELOS, R["archivo"])
+        W = {k[len("plantas."):]: v.float() for k, v in load_file(archivo).items() if k.startswith("plantas.")}
+        if not W: _CACHE["cabeza"] = None
+        else:
+            mu, sd = W.pop("mu"), W.pop("sd"); m = red_cabeza(mu.shape[1]); m.load_state_dict(W); m.eval(); _CACHE["cabeza"] = (m, mu, sd)
+    return _CACHE["cabeza"]
+
+
+def plantas_imagen(enc, img, MEAN, STD, cabeza=None):
+    """(plantas, ventanas) que da la cabeza para la foto entera de una fachada enderezada; None si no hay cabeza registrada."""
+    import torch
+    c = cabeza or cargar_cabeza()
+    if c is None: return None
+    m, mu, sd = c; x = (torch.from_numpy(perfil_imagen(enc, img, MEAN, STD))[None] - mu) / sd
+    with torch.no_grad(): o = m(x)[0]
+    return int(o[:PLANTAS_MAX + 1].argmax()), float(torch.expm1(o[-1]))

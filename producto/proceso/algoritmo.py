@@ -62,6 +62,9 @@ JUNTAR = False              # juntar los trozos de un mismo hueco partido por un
 UMBRAL_VENTANA = None       # si se da, también es ventana el píxel con al menos esta probabilidad de ventana (aunque gane otra clase)
 PARTIR_VALLE = 0.35         # una columna (o fila) con menos de esta parte de la cobertura máxima de la mancha la parte
 FILA_HUECOS_MIN = 3         # hacen falta dos filas con al menos estos huecos (con 2, un trozo sin huecos «aplica» más a menudo)
+PLANTAS_CABEZA = "rescate"   # «no», «si_aplica», «amplia» o «rescate» (solo cuando las reglas dicen que no por inclinación o pocas filas) (_con_la_cabeza): contar las plantas desde la imagen con la cabeza entrenada
+INCLINACION_CORREGIBLE = 0.0  # grados: hasta aquí la inclinación de las filas se corrige antes de contar (0: no se corrige)
+COLUMNAS_ALINEADAS = 4      # con dos filas de menos de FILA_HUECOS_MIN huecos, basta con estos huecos alineados en columnas (0: no)
 INCLINACION_ROBUSTA = True  # la inclinación de cada fila por la mediana de pendientes, y el giro entre filas por su tendencia
 REJILLA_PEINE = True       # el paso entre plantas se busca dentro de lo que mide una planta (_peine)
 PLANTA_M = (2.4, 5.5)       # metros que puede medir una planta, de forjado a forjado
@@ -255,6 +258,37 @@ def _peine(yc, pesos, m_por_px):
     return k - k.min(), dentro
 
 
+def _alineados(filas, w_med):
+    """Cuántos huecos tienen otro en OTRA fila justo encima o debajo (centros a menos de media ventana en horizontal): una rejilla de
+    fachada se alinea en columnas; unas manchas sueltas, no."""
+    c = [(_centro(h)[0], k) for k, f in enumerate(filas) for h in f]
+    return sum(any(k2 != k and abs(x2 - x) < 0.5 * w_med for x2, k2 in c) for x, k in c)
+
+
+def _quitar_inclinacion(V, h_med, w_med):
+    """Si la cara está algo inclinada o fuga en horizontal (una fachada vista un poco de lado, con las verticales ya derechas), los centros
+    de los huecos se llevan a filas horizontales: la pendiente de cada fila, sacada de huecos vecinos casi a la misma altura, varía
+    linealmente con la altura (mediana de pares, robusta); cada caja se sube o baja lo que su fila cae en ese punto. Hasta
+    INCLINACION_CORREGIBLE grados; más, se deja como está (y la comprobación de enderezada dirá que no)."""
+    c = np.array([_centro(h) for h in V]); n = len(c)
+    if n < 4: return V
+    i, j = np.triu_indices(n, 1); dx = c[j, 0] - c[i, 0]; dy = c[j, 1] - c[i, 1]
+    ok = (np.abs(dx) > 0.6 * w_med) & (np.abs(dy) < 0.5 * h_med) & (np.abs(dx) < 4 * w_med)
+    if ok.sum() < 3: return V
+    pend = dy[ok] / dx[ok]; ym = (c[i, 1] + c[j, 1])[ok] / 2
+    s0 = float(np.median(pend)); s1 = 0.0
+    if ok.sum() >= 6 and np.ptp(ym) > 2 * h_med:                                       # la pendiente cambia con la altura (fuga horizontal)
+        a, b = np.triu_indices(len(pend), 1); dyy = ym[b] - ym[a]; k = np.abs(dyy) > h_med
+        if k.any(): s1 = float(np.median((pend[b] - pend[a])[k] / dyy[k]))
+    y0 = float(np.median(c[:, 1])); xc = float(np.median(c[:, 0]))
+    if max(abs(s0), abs(s0 + s1 * (c[:, 1].min() - y0)), abs(s0 + s1 * (c[:, 1].max() - y0))) > math.tan(math.radians(INCLINACION_CORREGIBLE)): return V
+    out = []
+    for h, (x, y) in zip(V, c):
+        d = (s0 + s1 * (y - y0)) * (x - xc); x0_, y0_, x1_, y1_ = h["caja_px"]
+        out.append(dict(h, caja_px=[x0_, y0_ - d, x1_, y1_ - d]))
+    return out
+
+
 def contar(huecos, m_por_px, alto_cara=None, img=None):
     """De los huecos (en px de la foto original) a las filas, las plantas y el paso. Es la parte que no depende del modelo: se puede
     pasar con huecos de cualquier lector. Con la foto (img), el paso se afina sobre ella (paso_fino). Devuelve el mismo diccionario
@@ -266,6 +300,7 @@ def contar(huecos, m_por_px, alto_cara=None, img=None):
     h_med, w_med = float(np.median(altos)), float(np.median(anchos))
     if h_med < HUECO_PX_MIN:
         R["por_que_no"] = f"las ventanas miden {h_med:.0f} px de alto en la foto; hacen falta al menos {HUECO_PX_MIN:.0f}"; return R
+    if INCLINACION_CORREGIBLE: V = _quitar_inclinacion(V, h_med, w_med)
     # filas: por la altura del centro (un salto de más de 0,6 alturas de ventana empieza una fila nueva)
     V = sorted(V, key=lambda h: _centro(h)[1]); filas = []
     for h in V:
@@ -275,7 +310,7 @@ def contar(huecos, m_por_px, alto_cara=None, img=None):
     filas = [f for f in filas if len(f) >= minimo]
     if len(filas) < 2:
         R["por_que_no"] = "solo se ve una fila de huecos: no hay paso entre plantas que medir"; return R
-    if sum(len(f) >= FILA_HUECOS_MIN for f in filas) < 2:
+    if sum(len(f) >= FILA_HUECOS_MIN for f in filas) < 2 and not (COLUMNAS_ALINEADAS and _alineados(filas, w_med) >= COLUMNAS_ALINEADAS):
         R["por_que_no"] = f"no hay dos filas con {FILA_HUECOS_MIN} huecos o más: no se ve una rejilla de plantas"; return R
     # ¿enderezada? cada fila con tres huecos o más tiene que ser horizontal
     ang, y_ang = [], []
@@ -398,7 +433,31 @@ def leer_fachada(imagen, m_por_px):
     if not R["aplica"]: R.update(plantas=None, paso=None, forjados_px=None)
     elif CONTADOR: _con_el_contador(R, P, escala)
     if R["aplica"] and PLANTAS_SIN_VENTANAS: _baja_y_cubierta(R, P, escala)
+    if PLANTAS_CABEZA != "no": _con_la_cabeza(R, img, m_por_px)
     return R
+
+
+def _con_la_cabeza(R, img, m_por_px):
+    """Contar desde la imagen (proceso/contador.py, plantas_imagen): la cabeza entrenada da las plantas de la foto entera. «si_aplica»:
+    cuando las reglas leen la fachada, el número es el de la cabeza. «amplia»: también cuando las reglas solo dicen que no porque las
+    filas se inclinan o porque hay pocas filas o pocos huecos por fila (no cuando no hay huecos o falta detalle); entonces el paso es el
+    alto de la foto entre las plantas."""
+    from proceso import contador as C
+    motivo = R["por_que_no"] or ""
+    amplia = PLANTAS_CABEZA in ("amplia", "rescate") and not R["aplica"] and (motivo.startswith("la cara no está enderezada") or motivo.startswith("no hay dos filas")
+                                                                    or motivo.startswith("solo se ve una fila"))
+    if not ((R["aplica"] and PLANTAS_CABEZA != "rescate") or amplia): return
+    m, _ = modelo(); r = C.plantas_imagen(m.segformer, img, MEAN, STD)
+    if r is None: return
+    n, v = r
+    if n < 1 or (amplia and n < 2): return                                       # la cabeza no ve fachada que contar: se queda el «no aplica»
+    if R["aplica"]:
+        R["plantas"] = dict(R["plantas"], n=n, min=min(n, R["plantas"]["min"]), max=max(n, R["plantas"]["max"]), de="cabeza (contar desde la imagen)", rejilla=R["plantas"]["n"])
+    else:
+        paso = img.shape[0] / n
+        R.update(aplica=True, por_que_no=None, plantas=dict(n=n, min=n, max=n, de="cabeza (contar desde la imagen)", reglas=motivo),
+                 paso=dict(px=round(paso, 2), m=round(paso * m_por_px, 3), de="alto de la foto entre las plantas de la cabeza", correlacion=None),
+                 forjados_px=[round(paso * k, 1) for k in range(n + 1)])
 
 
 def _baja_y_cubierta(R, P, escala):

@@ -20,7 +20,8 @@ LISTA = os.path.join(AQUI, "contar_confirmacion_fachadas_lista.json"); SALIDA = 
 MIN_VENTANAS, AREA_MIN, PASO_M, GRIS = 6, 0.15, 3.0, (124, 116, 104)
 
 
-def fachadas(parquet):
+def fachadas(parquet, filtro=None):
+    """filtro(nombre de la foto) -> bool: solo las fotos que lo cumplen (None: todas)."""
     import cv2, pyarrow.parquet as pq
     from PIL import Image, ImageDraw
     from proceso.contador import ventanas_verdad, filas_verdad
@@ -29,6 +30,7 @@ def fachadas(parquet):
     for g in range(f.num_row_groups):
         for r in f.read_row_group(g, columns=["image", "filename", "scene", "objects"]).to_pylist():
             sc = list(r["scene"])
+            if filtro is not None and not filtro(r["filename"]): continue
             if len(sc) < 2 or sc[:2] != ["outdoor", "urban"]: continue
             img = np.asarray(Image.open(io.BytesIO(r["image"]["bytes"])).convert("RGB")); H, W = img.shape[:2]
             for e in r["objects"]:

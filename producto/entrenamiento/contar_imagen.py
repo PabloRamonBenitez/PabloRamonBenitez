@@ -24,9 +24,11 @@ def ade_fachadas(parquet):
     from PIL import Image, ImageDraw
     from proceso.enderezar import enderezar
     sys.path.insert(0, os.path.join(AQUI, "..", "evaluaciones")); import confirmar_fachadas as CF
+    from confirmar_fachadas_r2 import apartada
     f = pq.ParquetFile(parquet)
     for g in range(f.num_row_groups):
-        for r in f.read_row_group(g, columns=["image", "scene", "objects"]).to_pylist():
+        for r in f.read_row_group(g, columns=["image", "filename", "scene", "objects"]).to_pylist():
+            if apartada(r["filename"]): continue                      # la confirmación de la ronda 2 (D34): nunca se entrena con ella
             sc = list(r["scene"])
             if len(sc) < 2 or sc[:2] != ["outdoor", "urban"]: continue
             img = np.asarray(Image.open(io.BytesIO(r["image"]["bytes"])).convert("RGB")); H, W = img.shape[:2]

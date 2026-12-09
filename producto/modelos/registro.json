@@ -1,8 +1,8 @@
 {
  "nombre": "segformer_b1_fachadas",
- "version": "4 (09/12/2026): el segmentador de la versión 2, el contador (prefijo «contador.») y la cabeza de plantas (prefijo «plantas.»), en el mismo archivo",
+ "version": "5 (09/12/2026): el segmentador de la versión 2, el contador y una cabeza de plantas nueva, entrenada sin las fotos de la confirmación de la ronda 2",
  "archivo": "segformer_b1_fachadas/model.safetensors",
- "sha256": "f922ba82f4c111d2ab9e025f175e91ec715caccf0c0f6525f3ac1a97eb0332d2",
+ "sha256": "bc0bd8c535fe73b50387178c521ee64bb1ddab7d6d538052cab75dd6096e0a71",
  "arquitectura": "SegFormer-B1 (13,7 M parámetros), 12 clases (fondo, fachada, ventana, puerta, cornisa, antepecho, balcón, persiana, deco, moldura, pilar, local); pesos guardados en float16 (27 MB), cálculo en float32",
  "partida": "nvidia/segformer-b1-finetuned-ade-512-512",
  "datos": "CMP Facade Database, base + extended (606 imágenes); reparto fijo con semilla 0: 506 entrenamiento, 40 validación, 60 prueba (entrenamiento/comun.py). Ninguna foto del examen de fotos reales (ECP, TMBuD) ni de los edificios de prueba.",
@@ -15,7 +15,8 @@
   "entrenamiento/ckpt_syn/mejor": "59ab8d3d0da69ce60404bb2344828a6c1c00ba46b544ce90e8f0601dca3bc40e: entrenada con imágenes sacadas de la respuesta del examen; no se puede usar en el examen; queda en el historial de git",
   "modelos/segformer_b0_cmp": "cc44d82844632f0cca4b4eeb868f8c1f2466c526c1d4fb55e1dc59f229934746: versión 1 (B0, 29/11/2026); en el examen de fotos reales da menos en todo (ECP ventana 0,316 frente a 0,396; TMBuD puerta 0,257 frente a 0,350); queda en el historial de git y en Hugging Face (PabloRamon/segformer-b0-fachadas-cmp)",
   "segformer_b1_fachadas (versión 2, sin contador)": "3aa33058ccd01a4598bfe12f29881c0f5261d32ff65625c9cc241de09b2e1a8e: el mismo segmentador sin el contador dentro",
-  "segformer_b1_fachadas (versión 3, sin cabeza)": "2ec86c9103e82b919373ec546ee9f46d1530336c4fa24f96341560fa8c09b4c3: el mismo archivo sin la cabeza de plantas"
+  "segformer_b1_fachadas (versión 3, sin cabeza)": "2ec86c9103e82b919373ec546ee9f46d1530336c4fa24f96341560fa8c09b4c3: el mismo archivo sin la cabeza de plantas",
+  "segformer_b1_fachadas (versión 4)": "f922ba82f4c111d2ab9e025f175e91ec715caccf0c0f6525f3ac1a97eb0332d2: la misma, con la cabeza que vio las fotos de la confirmación de la ronda 2"
  },
  "contador": {
   "que": "proceso/contador.py: red pequeña que lee las probabilidades del segmentador y da la densidad de filas de ventanas (su suma: plantas con huecos) y de ventanas",
@@ -25,7 +26,7 @@
  },
  "plantas": {
   "que": "proceso/contador.py (red_cabeza, plantas_imagen): cuenta las plantas desde la foto entera de la fachada enderezada, sobre el codificador congelado",
-  "entrenamiento": "entrenamiento/contar_imagen.py: perfiles a lo alto de las etapas 3 y 4 del codificador; fachadas de ADE20K entrenamiento (partes 6, 8 y 9, recortadas y enderezadas), CMP entrenamiento y LabelMeFacade «test», con espejo y recortes; trozos sin ventanas como 0 plantas; elegida con CMP validación, LabelMeFacade «train» y ADE20K entrenamiento parte 7 (apartada)",
+  "entrenamiento": "entrenamiento/contar_imagen.py (codificador congelado): fachadas de ADE20K entrenamiento 6, 8 y 9 (cualquier escena con un edificio) sin las fotos de la confirmación de la ronda 2 (evaluaciones/confirmar_fachadas_r2.py), CMP entrenamiento, LabelMeFacade «test», con espejo y recortes; trozos sin ventanas como 0 plantas; elegida con CMP validación, LabelMeFacade «train», ADE20K entrenamiento 7 y los trozos sin ventanas de los dos primeros",
   "uso": "leer_fachada (PLANTAS_CABEZA=\"amplia\"): da las plantas cuando las reglas leen la fachada y también cuando solo dicen que no por inclinación o por pocas filas o huecos, si ve 2 plantas o más"
  }
 }

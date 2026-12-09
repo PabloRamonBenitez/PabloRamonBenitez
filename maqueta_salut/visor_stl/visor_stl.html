@@ -83,6 +83,14 @@ select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-r
 ol#meas { margin: 8px 0 10px; padding-left: 20px; font-size: 14px; font-variant-numeric: tabular-nums; }
 ol#meas li { margin: 2px 0; }
 .name { color: var(--muted); font-size: 13px; margin: 10px 0 0; word-break: break-word; }
+.fname {
+  position: absolute; top: 10px; left: 10px; right: 64px; z-index: 2; pointer-events: none;
+  font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; word-break: break-all; line-height: 1.35;
+}
+.fname span { display: inline-block; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.archivo { font-size: 14px; font-weight: 600; word-break: break-all; margin: 0 0 4px; }
+.dl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.dl a { color: var(--accent); font-size: 13px; }
 footer { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 14px; }
 </style>
 
@@ -94,6 +102,7 @@ footer { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 14p
 
   <div class="app">
     <section id="stage" class="stage">
+      <div id="fname" class="fname" hidden><span id="fnametxt"></span></div>
       <div id="hint" class="hint">Arrastra aquí un .stl<small>o usa «Elegir archivo»</small></div>
       <div class="zoombar">
         <button id="zin" class="btn" type="button" aria-label="Acercar">+</button>
@@ -106,6 +115,17 @@ footer { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 14p
       <div class="group" style="border-top:0;padding-top:0;margin-top:0">
         <label class="btn">Elegir archivo<input id="file" type="file" accept=".stl" hidden></label>
         <p id="name" class="name"></p>
+      </div>
+
+      <div class="group">
+        <h2>Archivo</h2>
+        <p id="archivo" class="archivo">—</p>
+        <p id="archinfo" class="muted"></p>
+        <div class="dl">
+          <button id="descargar" class="btn" type="button" disabled>Descargar</button>
+          <a id="drive" href="#" target="_blank" rel="noopener" hidden>o desde Drive</a>
+        </div>
+        <p id="dlmsg" class="muted" hidden></p>
       </div>
 
       <div class="group">
@@ -422,7 +442,58 @@ function mostrar(gs, name, conSlider, nombres) {
   hint.hidden = true;
 }
 
-function loadBuffer(buf, name) { mostrar(separaCuerpos(parse(buf)), name, false); }
+// ---- Archivo actual: nombre y descarga ----
+let actual = null; // {archivo, bytes: Uint8Array, drive}
+function juntaSTL(lista) { // une STL binarios en uno solo (mismas coordenadas)
+  if (lista.length === 1) return lista[0];
+  let n = 0; lista.forEach(u => { n += new DataView(u.buffer, u.byteOffset).getUint32(80, true); });
+  const out = new Uint8Array(84 + 50 * n); out.set(lista[0].subarray(0, 80));
+  new DataView(out.buffer).setUint32(80, n, true);
+  let o = 84; lista.forEach(u => { const t = u.subarray(84); out.set(t, o); o += t.length; });
+  return out;
+}
+const CRC = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[i] = c >>> 0; } return t; })();
+function crc32(u) { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zip(nombre, datos) { // zip sin comprimir con un solo archivo: el STL sale idéntico
+  const nm = new TextEncoder().encode(nombre), crc = crc32(datos), L = datos.length;
+  const loc = new Uint8Array(30 + nm.length), cen = new Uint8Array(46 + nm.length), end = new Uint8Array(22);
+  const a = new DataView(loc.buffer), b = new DataView(cen.buffer), e = new DataView(end.buffer);
+  a.setUint32(0, 0x04034b50, true); a.setUint16(4, 20, true); a.setUint16(6, 0x0800, true);
+  a.setUint32(14, crc, true); a.setUint32(18, L, true); a.setUint32(22, L, true); a.setUint16(26, nm.length, true); loc.set(nm, 30);
+  b.setUint32(0, 0x02014b50, true); b.setUint16(4, 20, true); b.setUint16(6, 20, true); b.setUint16(8, 0x0800, true);
+  b.setUint32(16, crc, true); b.setUint32(20, L, true); b.setUint32(24, L, true); b.setUint16(28, nm.length, true); cen.set(nm, 46);
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, 1, true); e.setUint16(10, 1, true);
+  e.setUint32(12, cen.length, true); e.setUint32(16, loc.length + L, true);
+  return new Blob([loc, datos, cen, end], { type: 'application/zip' });
+}
+function ponArchivo(archivo, bytes, drive) {
+  actual = { archivo, bytes, drive };
+  $('archivo').textContent = archivo;
+  $('archinfo').textContent = `${fmt(bytes.length / 1048576)} MB · se descarga dentro de un .zip (el STL va tal cual, sin comprimir)`;
+  $('fnametxt').textContent = archivo; $('fname').hidden = false;
+  $('descargar').disabled = false; $('dlmsg').hidden = true;
+  const d = $('drive'); if (drive) { d.href = drive; d.hidden = false; } else d.hidden = true;
+}
+let dlApi;
+const dlPromesa = (window.claude && window.claude.use) ? window.claude.use('downloads').then(x => (dlApi = x)).catch(() => null) : Promise.resolve(null);
+function avisoDl(t) { $('dlmsg').textContent = t; $('dlmsg').hidden = false; }
+$('descargar').addEventListener('click', async () => {
+  if (!actual) return;
+  const blob = zip(actual.archivo, actual.bytes), zname = actual.archivo.replace(/\.stl$/i, '') + '.zip';
+  const api = dlApi !== undefined ? dlApi : await dlPromesa;
+  if (api) {
+    try { await api.save({ filename: zname, data: blob }); avisoDl('Descargado: ' + zname); }
+    catch (err) {
+      if (err && err.code === 'declined') avisoDl('Descarga cancelada.');
+      else avisoDl(actual.drive ? 'Esta vista no deja descargar. Usa el enlace de Drive.' : 'Esta vista no deja descargar.');
+    }
+  } else { // fuera de claude.ai (archivo abierto en el ordenador): descarga normal
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = zname;
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+});
+
+function loadBuffer(buf, name) { const u = new Uint8Array(buf.slice(0)); mostrar(separaCuerpos(parse(buf)), name, false); ponArchivo(name, u, null); }
 
 const MODELOS = { molde: 'salut_molde_2piezas.json', detalle: 'salut_detalle_2piezas.json', montado: 'salut_molde_montado.json' };
 async function cargaModelo(clave) {
@@ -432,8 +503,15 @@ async function cargaModelo(clave) {
     if (!r.ok) throw new Error(r.status);
     const j = await r.json();
     const lista = j.partes || [{ stl: j.stl }];
-    const gs = lista.flatMap(p => separaCuerpos(parse(b64(p.stl))));
+    const bufs = lista.map(p => b64(p.stl));
+    const bytes = juntaSTL(bufs.map(x => new Uint8Array(x.slice(0))));
+    const gs = bufs.flatMap(x => separaCuerpos(parse(x)));
     mostrar(gs, j.nombre, !!j.partes && gs.length > 1, j.piezas);
+    if (j.descargable === false) {
+      actual = null; $('archivo').textContent = j.archivo; $('fnametxt').textContent = j.archivo; $('fname').hidden = false;
+      $('archinfo').textContent = 'Las dos piezas encajadas, solo para mirar. Para imprimir, elige «2 piezas separadas».';
+      $('descargar').disabled = true; $('drive').hidden = true; $('dlmsg').hidden = true;
+    } else ponArchivo(j.archivo || 'modelo.stl', bytes, j.drive);
   } catch (err) {
     hint.innerHTML = 'No se pudo abrir el modelo. Arrastra aquí un .stl<small>o usa «Elegir archivo»</small>'; hint.hidden = false;
   }

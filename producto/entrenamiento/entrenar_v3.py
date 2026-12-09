@@ -8,6 +8,7 @@ medirlas de una en una contra la línea base. Todo por variables de entorno:
             0..11, 100 = edificio sin distinguir, 101 = no ventana, 255 = ignorar). Se niega si alguna foto está en la lista del examen
             (EXAMEN_LISTA, por defecto evaluaciones/examen_algoritmo_lista.json)
   BF16      1 = cálculo en bfloat16 (CPU con AMX: unas tres veces más rápido)
+  MITAD     0 | 1: solo la mitad par o impar de las fotos de entrenamiento de CMP (el contador aprende con mapas de fotos no vistas)
   SALIDA    carpeta de los puntos de control (fuera del repositorio: aquí no puede quedar ningún peso)
 Se guarda la época de mejor mIoU de validación (SALIDA/mejor) y la curva (SALIDA/curva.json). Reanuda desde SALIDA/last.pt.
 Uso (desde entrenamiento/): SALIDA=/tmp/x BASE=... python entrenar_v3.py"""
@@ -45,6 +46,8 @@ def huellas_prohibidas():
 
 
 sp = split()
+MITAD = os.environ.get("MITAD")                         # «0» o «1»: entrenar con una mitad de CMP (para leer la otra sin haberla visto)
+if MITAD: sp["train"] = sp["train"][int(MITAD)::2]
 datos = [lado_pre(*carga(f), R) for f in sp["train"]]
 PROHIBIDAS = huellas_prohibidas()
 for c in EXTRA:                                   # formato unificado: indice.json + <id>.jpg + <id>.png (0..11, EDIFICIO, NO_VENTANA, 255)

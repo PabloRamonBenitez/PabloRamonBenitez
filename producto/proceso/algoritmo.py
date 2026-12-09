@@ -22,6 +22,8 @@ Cómo lo hace:
      columnas de los huecos, comparado consigo mismo desplazado una planta (paso_fino); si no se repite bastante, se queda el de la
      rejilla. Una planta sin huecos entre dos que sí los tienen cuenta (la rejilla la deja ver); por encima, la fachada que queda hasta
      el cielo, y por debajo un bajo comercial, dan el máximo posible.
+  4b. CONTADOR (proceso/contador.py, entrenado): una red pequeña lee las probabilidades y da cuántas filas de ventanas hay. Si está a
+     una o menos de la rejilla, manda la rejilla; si no, el contador (CONTADOR_PLANTAS). En fotos reales, plantas a ±1: 0,58 -> 0,64.
   5. DICE QUE NO: sin huecos, con una sola fila, sin dos filas de FILA_HUECOS_MIN huecos, con filas que bajan o suben o que giran de
      arriba abajo (la cara no está enderezada; la pendiente de cada fila es la mediana entre pares de huecos) o con ventanas de menos de
      HUECO_PX_MIN px en la foto.
@@ -59,6 +61,9 @@ INCLINACION_ROBUSTA = True  # la inclinación de cada fila por la mediana de pen
 REJILLA_PEINE = True       # el paso entre plantas se busca dentro de lo que mide una planta (_peine)
 PLANTA_M = (2.4, 5.5)       # metros que puede medir una planta, de forjado a forjado
 PEINE_TOL = 0.2             # una fila a más de esta parte del paso de la línea más cercana no es de esa rejilla
+CONTADOR = True             # con contador registrado, él cuenta plantas y ventanas (proceso/contador.py)
+CONTADOR_PLANTAS = "mezcla"  # plantas: «solo» el contador; «media» de la rejilla y el contador; «mezcla»: la rejilla si el contador está a una o menos
+CONTADOR_VENTANAS = False   # las ventanas, de los picos de la densidad del contador (con fotos reales cuenta peor que las manchas: error 0,21 -> 0,27)
 CAMPOS = ("aplica", "por_que_no", "plantas", "paso", "forjados_px", "filas", "huecos", "modelo_sha256")
 
 _CACHE = {}
@@ -88,7 +93,10 @@ def modelo():
         R = registro(); archivo = os.path.join(MODELOS, R["archivo"])
         sha = huella(archivo)
         if sha != R["sha256"]: raise RuntimeError(f"el archivo del modelo ({R['archivo']}) no tiene la huella del registro")
-        _CACHE["modelo"] = (SegformerForSemanticSegmentation.from_pretrained(os.path.dirname(archivo)).float().eval(), sha)   # pesos guardados en float16, cálculo en float32
+        from transformers.utils import logging as _log
+        antes = _log.get_verbosity(); _log.set_verbosity_error()                     # los pesos «contador.*» del mismo archivo no son del segmentador
+        try: _CACHE["modelo"] = (SegformerForSemanticSegmentation.from_pretrained(os.path.dirname(archivo)).float().eval(), sha)   # float16 guardado, float32 al calcular
+        finally: _log.set_verbosity(antes)
     return _CACHE["modelo"]
 
 
@@ -325,6 +333,23 @@ def _alto_de_la_cara(P, escala, huecos):
 # ---------------------------------------------------------------------------------------------------------------------------------
 # La entrada única
 # ---------------------------------------------------------------------------------------------------------------------------------
+def mapa(img, m_por_px):
+    """Las probabilidades del modelo a la escala de entrada (pasos 2 y 3): la cara reescalada para que un píxel mida M_ENTRADA metros y,
+    tras una primera pasada, para que la ventana mediana llegue con VENTANA_ENTRADA px. Devuelve (P (12, alto, ancho), escala (sx, sy)
+    de la foto a la entrada, huecos en px de la foto)."""
+    s = min(AMPLIAR_MAX, m_por_px / M_ENTRADA)
+    for vuelta in range(2):
+        E, escala = _reescala(img, s); P = probabilidades(E); H = huecos_de(P, escala); H = _juntar_trozos(H) if JUNTAR else H
+        V = [h for h in H if h["clase"] == "ventana"]
+        if vuelta or len(V) < 3: break
+        h_in = float(np.median([h["caja_px"][3] - h["caja_px"][1] for h in V])) * escala[1]
+        if RANGO_ENTRADA[0] <= h_in <= RANGO_ENTRADA[1]: break
+        s2 = min(AMPLIAR_MAX, s * VENTANA_ENTRADA / h_in)
+        if abs(s2 - s) < 0.05 * s: break
+        s = s2
+    return P, escala, H
+
+
 def leer_fachada(imagen, m_por_px):
     """Lo que el modelo registrado ve en la cara enderezada de una fachada. imagen: ruta o RGB uint8 (alto, ancho, 3). m_por_px: metros
     que mide un píxel de esa cara. Devuelve {aplica, por_que_no, plantas {n, min, max}, paso {px, m}, forjados_px, filas, huecos,
@@ -342,22 +367,37 @@ def leer_fachada(imagen, m_por_px):
     if 1.0 / m_por_px < PX_POR_M_MIN:
         return dict(vacio, por_que_no=f"la foto no tiene detalle: un metro de fachada mide {1.0 / m_por_px:.1f} px y hacen falta al menos "
                                       f"{PX_POR_M_MIN:.0f} para ver una ventana (ampliarla no lo da)")
-    s = min(AMPLIAR_MAX, m_por_px / M_ENTRADA)
-    for vuelta in range(2):
-        E, escala = _reescala(img, s); P = probabilidades(E); H = huecos_de(P, escala); H = _juntar_trozos(H) if JUNTAR else H
-        V = [h for h in H if h["clase"] == "ventana"]
-        if vuelta or len(V) < 3: break
-        h_in = float(np.median([h["caja_px"][3] - h["caja_px"][1] for h in V])) * escala[1]
-        if RANGO_ENTRADA[0] <= h_in <= RANGO_ENTRADA[1]: break
-        s2 = min(AMPLIAR_MAX, s * VENTANA_ENTRADA / h_in)
-        if abs(s2 - s) < 0.05 * s: break
-        s = s2
+    P, escala, H = mapa(img, m_por_px)
     V = [h for h in H if h["clase"] in ("ventana", "balcón")]
     R = contar(H, m_por_px, _alto_de_la_cara(P, escala, V) if V else None, img=img)
     R["modelo_sha256"] = sha
     R["entrada"] = dict(escala=round(float(escala[0]), 4), ventana_px=round(float(np.median([(h["caja_px"][3] - h["caja_px"][1]) * escala[1] for h in V])), 1) if V else None)
     if not R["aplica"]: R.update(plantas=None, paso=None, forjados_px=None)
+    elif CONTADOR: _con_el_contador(R, P, escala)
     return R
+
+
+def _con_el_contador(R, P, escala):
+    """Si hay contador registrado (proceso/contador.py), él da el número de plantas con huecos y el de ventanas: las ventanas pasan a ser
+    los picos de su densidad (tantos como su suma), con la caja de la ventana mediana. Las reglas siguen decidiendo si aplica, y la
+    rejilla (paso, forjados) sigue saliendo de las filas."""
+    from proceso import contador as C
+    if C.cargar() is None: return
+    c = C.contar_mapa(P); sx, sy = escala
+    n = max(2, int(round(c["filas"]))); n_rejilla = R["plantas"]["n"]
+    if CONTADOR_PLANTAS == "media": n, de = max(2, int(round((n_rejilla + c["filas"]) / 2))), "media de la rejilla y el contador"
+    elif CONTADOR_PLANTAS == "mezcla" and abs(n_rejilla - n) <= 1: n, de = n_rejilla, "rejilla (el contador está a una o menos)"
+    else: de = "contador"
+    R["plantas"] = dict(n=n, min=min(n, R["plantas"]["min"]), max=max(n, R["plantas"]["max"]), de=de, contador=round(c["filas"], 2), rejilla=n_rejilla)
+    if not CONTADOR_VENTANAS: return
+    V = [h for h in R["huecos"] if h["clase"] == "ventana"]
+    k = int(round(c["ventanas"]))
+    if not V or k <= 0: return
+    w = float(np.median([h["caja_px"][2] - h["caja_px"][0] for h in V])); h_ = float(np.median([h["caja_px"][3] - h["caja_px"][1] for h in V]))
+    nuevos = [dict(clase="ventana", confianza=round(float(P[VENTANA, y, x]), 3), caja_px=[round(x / sx - w / 2, 1), round(y / sy - h_ / 2, 1),
+              round(x / sx + w / 2, 1), round(y / sy + h_ / 2, 1)], de="contador") for y, x in C.picos_2d(c["densidad"], k)]
+    R["huecos"] = [h for h in R["huecos"] if h["clase"] != "ventana"] + nuevos
+    R["ventanas"] = dict(n=len(nuevos), suma=round(c["ventanas"], 2), de="contador")
 
 
 def proponer_marcas(R, m_por_px=None):

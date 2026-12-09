@@ -400,6 +400,22 @@
     "evaluaciones/algoritmo.json"
    ],
    "pregunta_a_pablo": false
+  },
+  {
+   "id": "D25",
+   "fecha": "2026-12-09",
+   "decision": "Línea «aprender a contar» (D24): un contador entrenado (proceso/contador.py) lee las probabilidades del segmentador y da cuántas filas de ventanas hay; entra en leer_fachada solo cuando discrepa de la rejilla en más de una planta, y sus pesos van en el mismo archivo del modelo (una sola huella). Las ventanas siguen saliendo de las manchas. La línea se para por la regla 5: tres intentos en la prueba con fotos reales y ninguno sube las plantas exactas (0,301 → 0,288, 0,301 y 0,258). La línea «enderezar antes de contar» (proceso/enderezar.py) se queda fuera de leer_fachada: en desarrollo no mejora (ventana 0,271 → 0,269, puerta 0,155 → 0,140) y las fachadas que se cuentan en la prueba ya vienen enderezadas.",
+   "por_que": "Con el contador solo, plantas a ±1 sube de 0,577 a 0,767 pero las exactas bajan y no pasa las rejillas dibujadas del spec (cuenta 9 de 8); mezclado con la rejilla, exactas 0,294 y ±1 0,638, y pasa todo. Las ventanas por su densidad cuentan peor (error 0,21 → 0,27). En ECP casi todos los fallos quedan a una planta: el contador acierta el tamaño, no el número exacto.",
+   "estado": "vigente",
+   "se_queda": "proceso/contador.py, entrenamiento/mapas_contador.py y entrenar_contador.py, proceso/enderezar.py (sin usar), la medida en evaluaciones/algoritmo.json; los mapas y puntos de control, fuera del repositorio.",
+   "afecta": [
+    "proceso/algoritmo.py",
+    "proceso/contador.py",
+    "proceso/enderezar.py",
+    "modelos/",
+    "evaluaciones/algoritmo.json"
+   ],
+   "pregunta_a_pablo": true
   }
  ],
  "conocimiento": [
@@ -517,6 +533,11 @@
    "leccion": "No se le piden ideas a Pablo para el algoritmo: las ideas las pone el equipo. Cuando una línea se para, se prueba la siguiente idea propia y se le da el resultado, no la pregunta.",
    "prueba": null,
    "de_donde": "Pablo, 09/12: «No tengo más ideas», cuando se le dijo que hacía falta una idea distinta para contar"
+  },
+  {
+   "leccion": "Para enseñar a contar con los mapas del segmentador, los mapas tienen que ser de fotos que el segmentador no vio (dos segmentadores con media CMP cada uno): con los de su propio entrenamiento salen demasiado limpios. Aun así, contar plantas exactas en fotos reales no sube: el contador queda a ±1 en el 77 % pero exacto en el 29 %.",
+   "prueba": "test_A3_6_su_calidad_esta_medida_y_al_dia",
+   "de_donde": "línea de contar, 09/12"
   }
  ],
  "componentes": {
@@ -628,7 +649,7 @@
    "estado": "vivo",
    "donde": "modelos/segformer_b1_fachadas/",
    "evaluacion": "evaluaciones/algoritmo.json",
-   "calidad": "CMP: coincidencia media 0,539, ventana 0,691; prueba con fotos reales: ECP ventana 0,396, TMBuD ventana 0,468 y puerta 0,350, plantas exactas 0,30; rejillas dibujadas: plantas y paso exactos en 17 de 17; dice «no aplica» en 308 de 309 trozos sin huecos (A3)."
+   "calidad": "CMP: coincidencia media 0,539, ventana 0,691; prueba con fotos reales: ECP ventana 0,396, TMBuD ventana 0,468 y puerta 0,350, plantas exactas 0,29 (±1 0,64, con el contador); rejillas dibujadas: plantas y paso exactos en 17 de 17; dice «no aplica» en 308 de 309 trozos sin huecos (A3)."
   },
   "pantalla": {
    "que": "El visor de Pablo y su empaquetador",

@@ -1,7 +1,7 @@
 {
  "modelo": "segformer_b1_fachadas",
- "modelo_sha256": "3aa33058ccd01a4598bfe12f29881c0f5261d32ff65625c9cc241de09b2e1a8e",
- "fecha": "2026-12-08",
+ "modelo_sha256": "2ec86c9103e82b919373ec546ee9f46d1530336c4fa24f96341560fa8c09b4c3",
+ "fecha": "2026-12-09",
  "cmp_miou": 0.5386,
  "cmp_ventana": 0.6905,
  "cmp_exactitud": 0.7716,
@@ -20,7 +20,7 @@
   "local": 0.5218
  },
  "cmp_fotos": 60,
- "cmp_medido": "2026-12-08",
+ "cmp_medido": "2026-12-09",
  "rejillas": {
   "n": 5,
   "plantas_exactas": 1.0,
@@ -407,10 +407,10 @@
   }
  },
  "examen": {
-  "modelo_sha256": "3aa33058ccd01a4598bfe12f29881c0f5261d32ff65625c9cc241de09b2e1a8e",
+  "modelo_sha256": "2ec86c9103e82b919373ec546ee9f46d1530336c4fa24f96341560fa8c09b4c3",
   "modelo": "registrado",
-  "fecha": "2026-12-08",
-  "segundos": 309,
+  "fecha": "2026-12-09",
+  "segundos": 360,
   "cmp_prueba": {
    "fotos": 60,
    "miou": 0.5386,
@@ -455,9 +455,9 @@
    "ecp": {
     "fachadas": 104,
     "aplica": 103,
-    "plantas_exactas": 0.135,
-    "plantas_mas_menos_1": 0.452,
-    "plantas_exactas_de_las_que_lee": 0.136,
+    "plantas_exactas": 0.144,
+    "plantas_mas_menos_1": 0.567,
+    "plantas_exactas_de_las_que_lee": 0.146,
     "ventanas_exactas": 0.029,
     "ventanas_mas_menos_1": 0.202,
     "ventanas_error_medio": 0.199
@@ -465,9 +465,9 @@
    "cmp_prueba": {
     "fachadas": 59,
     "aplica": 52,
-    "plantas_exactas": 0.593,
-    "plantas_mas_menos_1": 0.797,
-    "plantas_exactas_de_las_que_lee": 0.673,
+    "plantas_exactas": 0.559,
+    "plantas_mas_menos_1": 0.763,
+    "plantas_exactas_de_las_que_lee": 0.635,
     "ventanas_exactas": 0.136,
     "ventanas_mas_menos_1": 0.237,
     "ventanas_error_medio": 0.231
@@ -475,9 +475,9 @@
    "todas": {
     "fachadas": 163,
     "aplica": 155,
-    "plantas_exactas": 0.301,
-    "plantas_mas_menos_1": 0.577,
-    "plantas_exactas_de_las_que_lee": 0.316,
+    "plantas_exactas": 0.294,
+    "plantas_mas_menos_1": 0.638,
+    "plantas_exactas_de_las_que_lee": 0.31,
     "ventanas_exactas": 0.067,
     "ventanas_mas_menos_1": 0.215,
     "ventanas_error_medio": 0.211
@@ -511,22 +511,34 @@
    "aplica": 155,
    "acierto_si": 0.951
   },
-  "programa": "evaluaciones/examen_algoritmo.py (rama algo_datos)",
+  "programa": "evaluaciones/examen_algoritmo.py",
   "lista": "evaluaciones/examen_algoritmo_lista.json",
-  "linea_base": {
-   "modelo_sha256": "cc44d82844632f0cca4b4eeb868f8c1f2466c526c1d4fb55e1dc59f229934746",
-   "cmp_miou": 0.4619,
-   "cmp_ventana": 0.5954,
-   "ecp_ventana": 0.3159,
-   "tmbud_ventana": 0.414,
-   "tmbud_puerta": 0.2572,
-   "plantas_exactas": 0.288,
-   "plantas_mas_menos_1": 0.65,
+  "linea_base": null,
+  "antes_del_contador": {
+   "modelo_sha256": "3aa33058ccd01a4598bfe12f29881c0f5261d32ff65625c9cc241de09b2e1a8e",
+   "plantas_exactas": 0.301,
+   "plantas_mas_menos_1": 0.577,
    "ventanas_exactas": 0.067,
-   "ventanas_mas_menos_1": 0.147,
-   "ventanas_error_medio": 0.249,
-   "dice_no": "295/309",
-   "aplica": "148/163"
+   "ventanas_mas_menos_1": 0.215,
+   "ventanas_error_medio": 0.211
+  },
+  "contador_probado": {
+   "nota": "la misma red (versión en float32) con tres formas de usarla, solo ECP y CMP prueba",
+   "solo": {
+    "plantas_exactas": 0.288,
+    "plantas_mas_menos_1": 0.767,
+    "ventanas_exactas": 0.025,
+    "ventanas_error_medio": 0.274,
+    "con_ventanas_del_contador": true
+   },
+   "mezcla": {
+    "plantas_exactas": 0.301,
+    "plantas_mas_menos_1": 0.644
+   },
+   "media": {
+    "plantas_exactas": 0.258,
+    "plantas_mas_menos_1": 0.638
+   }
   }
  }
 }

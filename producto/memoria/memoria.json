@@ -453,6 +453,19 @@
     "proceso/algoritmo.py"
    ],
    "pregunta_a_pablo": false
+  },
+  {
+   "id": "D29",
+   "fecha": "2026-12-09",
+   "decision": "ADE20K urbano (1805 fotos de calle de la parte de entrenamiento, entrenamiento/datos_ade.py; fotos fuera del repositorio; anotaciones BSD-3, fotos solo para investigación) sirve para entrenar, pero el primer intento no se registra: afinar el B1 12 épocas con CMP + ADE sube ventana y puerta en fotos de calle apartadas (LabelMeFacade: 0,272 → 0,362 y 0,155 → 0,222) y baja en lo que cuenta: en la prueba con fotos reales, plantas exactas 0,528 → 0,429, ECP ventana 0,396 → 0,369, CMP 0,539 → 0,523; TMBuD sube algo (puerta 0,350 → 0,357, media 0,572 → 0,649).",
+   "por_que": "El modelo aprende más fotos de calle y olvida algo de las fachadas enderezadas, que son las que se cuentan. Primer intento de tres de la línea; los siguientes: menos peso de ADE (mezcla 1:1 con CMP) o solo sus ventanas y puertas.",
+   "estado": "vigente",
+   "se_queda": "entrenamiento/datos_ade.py; la medida en evaluaciones/algoritmo.json («ade20k_probado»); el punto de control fuera del repositorio.",
+   "afecta": [
+    "entrenamiento/",
+    "evaluaciones/algoritmo.json"
+   ],
+   "pregunta_a_pablo": false
   }
  ],
  "conocimiento": [

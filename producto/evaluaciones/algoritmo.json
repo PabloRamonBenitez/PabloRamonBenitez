@@ -606,5 +606,34 @@
    }
   },
   "nota": "Medido una vez con el protocolo fijado antes (commit 7f00d4e). Da mucho menos que el 0,528 del examen: casi todas son fotos de calle en perspectiva con varios edificios (en 65 de 142 dice «no aplica» porque la cara no está enderezada) y la verdad cuenta filas de todos los edificios de la foto a la vez (hasta 35). Entre las que lee, acierta el 0,20; y no se queda corto siempre: también cuenta de más (+2 en 19)."
+ },
+ "ade20k_probado": {
+  "fecha": "2026-12-09",
+  "que": "B1 vigente afinado 12 épocas con CMP + 1805 fotos urbanas de ADE20K (entrenamiento); no se registra",
+  "desarrollo": {
+   "cmp_val_miou": 0.5127,
+   "cmp_val_ventana": 0.7026,
+   "cmp_val_puerta": 0.4452,
+   "lmf_ventana": 0.3615,
+   "lmf_puerta": 0.2221,
+   "antes": {
+    "cmp_val_miou": 0.5184,
+    "cmp_val_ventana": 0.7,
+    "cmp_val_puerta": 0.386,
+    "lmf_ventana": 0.2719,
+    "lmf_puerta": 0.155
+   }
+  },
+  "examen": {
+   "cmp_miou": 0.5225,
+   "cmp_ventana": 0.675,
+   "ecp_ventana": 0.3686,
+   "tmbud_miou": 0.6493,
+   "tmbud_ventana": 0.4698,
+   "tmbud_puerta": 0.3573,
+   "plantas_exactas": 0.429,
+   "plantas_mas_menos_1": 0.798,
+   "ventanas_error_medio": 0.237
+  }
  }
 }

@@ -62,6 +62,7 @@ JUNTAR = False              # juntar los trozos de un mismo hueco partido por un
 UMBRAL_VENTANA = None       # si se da, también es ventana el píxel con al menos esta probabilidad de ventana (aunque gane otra clase)
 PARTIR_VALLE = 0.35         # una columna (o fila) con menos de esta parte de la cobertura máxima de la mancha la parte
 FILA_HUECOS_MIN = 3         # hacen falta dos filas con al menos estos huecos (con 2, un trozo sin huecos «aplica» más a menudo)
+PLANTAS_CABEZA = "no"      # «no», «si_aplica» o «amplia» (_con_la_cabeza): contar las plantas desde la imagen con la cabeza entrenada
 INCLINACION_CORREGIBLE = 0.0  # grados: hasta aquí la inclinación de las filas se corrige antes de contar (0: no se corrige)
 COLUMNAS_ALINEADAS = 4      # con dos filas de menos de FILA_HUECOS_MIN huecos, basta con estos huecos alineados en columnas (0: no)
 INCLINACION_ROBUSTA = True  # la inclinación de cada fila por la mediana de pendientes, y el giro entre filas por su tendencia
@@ -432,7 +433,31 @@ def leer_fachada(imagen, m_por_px):
     if not R["aplica"]: R.update(plantas=None, paso=None, forjados_px=None)
     elif CONTADOR: _con_el_contador(R, P, escala)
     if R["aplica"] and PLANTAS_SIN_VENTANAS: _baja_y_cubierta(R, P, escala)
+    if PLANTAS_CABEZA != "no": _con_la_cabeza(R, img, m_por_px)
     return R
+
+
+def _con_la_cabeza(R, img, m_por_px):
+    """Contar desde la imagen (proceso/contador.py, plantas_imagen): la cabeza entrenada da las plantas de la foto entera. «si_aplica»:
+    cuando las reglas leen la fachada, el número es el de la cabeza. «amplia»: también cuando las reglas solo dicen que no porque las
+    filas se inclinan o porque hay pocas filas o pocos huecos por fila (no cuando no hay huecos o falta detalle); entonces el paso es el
+    alto de la foto entre las plantas."""
+    from proceso import contador as C
+    motivo = R["por_que_no"] or ""
+    amplia = PLANTAS_CABEZA == "amplia" and not R["aplica"] and (motivo.startswith("la cara no está enderezada") or motivo.startswith("no hay dos filas")
+                                                                    or motivo.startswith("solo se ve una fila"))
+    if not (R["aplica"] or amplia): return
+    m, _ = modelo(); r = C.plantas_imagen(m.segformer, img, MEAN, STD)
+    if r is None: return
+    n, v = r
+    if n < 1: return
+    if R["aplica"]:
+        R["plantas"] = dict(R["plantas"], n=n, min=min(n, R["plantas"]["min"]), max=max(n, R["plantas"]["max"]), de="cabeza (contar desde la imagen)", rejilla=R["plantas"]["n"])
+    else:
+        paso = img.shape[0] / n
+        R.update(aplica=True, por_que_no=None, plantas=dict(n=n, min=n, max=n, de="cabeza (contar desde la imagen)", reglas=motivo),
+                 paso=dict(px=round(paso, 2), m=round(paso * m_por_px, 3), de="alto de la foto entre las plantas de la cabeza", correlacion=None),
+                 forjados_px=[round(paso * k, 1) for k in range(n + 1)])
 
 
 def _baja_y_cubierta(R, P, escala):

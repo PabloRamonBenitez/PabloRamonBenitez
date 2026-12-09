@@ -15,7 +15,7 @@ import argparse, glob, io, json, os, random, sys
 import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, "..")); sys.path.insert(0, AQUI)
-S, L_PERFIL, PLANTAS_MAX = 384, 24, 15
+S = 384
 
 
 def ade_fachadas(parquet):
@@ -83,23 +83,12 @@ def rasgos(conjunto, salida, aumentos=0):
         for im, mk in versiones:
             p, v = verdad(mk)
             if p < 1: continue
-            x = cv2.resize(np.ascontiguousarray(im), (S, S), interpolation=cv2.INTER_AREA)
-            t = torch.from_numpy(((x.astype(np.float32) / 255 - MEAN) / STD).transpose(2, 0, 1).copy())[None]
-            with torch.no_grad(): hs = enc(pixel_values=t, output_hidden_states=True).hidden_states
-            perf = []
-            for h in hs[2:4]:
-                h = h[0]; a = torch.cat([h.mean(2), h.amax(2)], 0)[None]
-                perf.append(torch.nn.functional.interpolate(a, size=L_PERFIL, mode="linear", align_corners=False)[0].numpy())
-            X.append(np.concatenate(perf, 0).astype(np.float16)); Y.append((p, v))
+            perf = [perfil_imagen(enc, im, MEAN, STD)]
+            X.append(perf[0].astype(np.float16)); Y.append((p, v))
     np.savez_compressed(salida, X=np.stack(X), Y=np.array(Y)); print(conjunto, len(X), "muestras en", salida)
 
 
-def red(c_in, c=128):
-    import torch.nn as nn
-    return nn.Sequential(nn.Conv1d(c_in, c, 3, padding=1), nn.GroupNorm(8, c), nn.ReLU(), nn.Dropout(0.2),
-                         nn.Conv1d(c, c, 3, padding=2, dilation=2), nn.GroupNorm(8, c), nn.ReLU(),
-                         nn.Conv1d(c, c, 3, padding=4, dilation=4), nn.GroupNorm(8, c), nn.ReLU(),
-                         nn.AdaptiveAvgPool1d(1), nn.Flatten(), nn.Linear(c, PLANTAS_MAX + 2))
+from proceso.contador import red_cabeza as red, perfil_imagen, PLANTAS_MAX, L_PERFIL  # noqa: E402  (la misma red y los mismos rasgos que usa el producto)
 
 
 def entrenar(train, val, salida, ep=60, lr=1e-3, semilla=0):

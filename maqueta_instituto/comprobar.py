@@ -80,6 +80,9 @@ si("la torre arranca en la cubierta de la base", abs(to.bounds[0, 2] - (C.H_BLOQ
 
 # 5. Carpinterías (Pablo: el vidrio al borde de los montantes, montantes finos)
 si("vidrio casi enrasado", C.VIDRIO_HONDO <= 0.08, f"({C.VIDRIO_HONDO} m)")
+si("vidrio del anillo del ovni casi al borde, no metido en la circunferencia", C.VIDRIO_ANILLO_DENTRO <= 0.6,
+   f"({C.VIDRIO_ANILLO_DENTRO} m)")
+ver("diámetro de la cúpula frente a Google (33,6–34,1 con la regla de 97,27)", C.D_OVNI, 33.85, 0.6)
 si("montantes finos", C.MONTANTE <= 0.15, f"({C.MONTANTE} m)")
 
 # 6. Volumen

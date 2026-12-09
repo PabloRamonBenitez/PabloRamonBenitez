@@ -37,10 +37,11 @@ misma recta).
 | Tramo del medio | 11,44 m, de la base hasta el borde NO del disco | Google; corte del ovni (11,6 bajo el disco) |
 | Base de la torre | rectángulo de 23 m de fondo | sección de la torre (5+5+3+5+5); Pablo: ángulo recto |
 | Torre | 38,3 × 13 m, centrada; +60,0 | alzado, Google, planta tipo, sección |
-| Ovni | Ø 34,28; centro a 52,5 m de la esquina y 5,72 m detrás de la fachada | corte, Google |
+| Ovni | Ø 34,28 (Google, cúpula: 33,6–34,1); centro a 52,5 m de la esquina y 5,72 m detrás de la fachada | corte, Google |
 | Junta ovni–bloque | la lente se mete bajo la cornisa (+11,5); el anillo de vidrio arranca ahí | fotos; Pablo |
 | Pollete | 0,35 m de alto y 0,25 m de grueso | Pablo («30 o 40 cm») |
-| Ventanas | bandas de 0,8–4,0 y 6,1–9,4 m; vidrio a 6 cm de la cara, montantes de 12 cm | foto 109 y alzado; Pablo |
+| Ventanas | bandas de 0,8–4,0 y 6,1–9,4 m, también bajo la lente; vidrio a 6 cm de la cara, montantes de 12 cm | fotos 109 y 111, alzado; Pablo |
+| Anillo del ovni | vidrio a 0,5 m del borde, bajo el vuelo de la cúpula; 32 montantes (el círculo de 15,7 m de la planta es el de las columnas) | fotos 109, 111, 113 |
 
 ## Dudas, con números
 

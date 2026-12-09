@@ -85,8 +85,7 @@ def cuerpo_bajo():
     m = m - extruir(planta.buffer(-g, join_style="mitre"), C.H_BLOQUE - h, C.H_BLOQUE + 1)
     # Ventanas: fachada principal (salvo bajo el ovni) y testero A
     huecos = []
-    for a, b in ((0.5, OX - R - 0.3), (OX + R + 0.3, C.LARGO - 0.5)):
-        huecos += ventanas_banda(a, b)
+    huecos += ventanas_banda(0.5, C.LARGO - 0.5)   # también bajo el ovni: la lente pasa por delante (fotos 109, 111)
     huecos += ventanas_banda(0.6, C.BASE_FONDO - 0.6, cara=0.0, eje="y")
     return m - union(huecos)
 
@@ -147,12 +146,14 @@ def ovni():
         lente.append((rr, zc - math.sqrt(C.R_LENTE ** 2 - rr ** 2)))
     lente += [(R, C.Z_ANILLO[0]), (0.0, C.Z_ANILLO[0])]
     m = revolucion(lente, OX, C.OVNI_Y)
-    m = m + revolucion([(0, C.Z_ANILLO[0] - 0.01), (C.R_ANILLO_VIDRIO, C.Z_ANILLO[0] - 0.01),
-                        (C.R_ANILLO_VIDRIO, C.Z_ANILLO[1] + 0.01), (0, C.Z_ANILLO[1] + 0.01)], OX, C.OVNI_Y)
+    # Anillo de vidrio casi al borde, bajo el vuelo de la cúpula, con montantes finos (fotos 109, 111, 113)
+    rv = R - C.VIDRIO_ANILLO_DENTRO
+    m = m + revolucion([(0, C.Z_ANILLO[0] - 0.01), (rv, C.Z_ANILLO[0] - 0.01),
+                        (rv, C.Z_ANILLO[1] + 0.01), (0, C.Z_ANILLO[1] + 0.01)], OX, C.OVNI_Y)
     postes = []
-    for k in range(48):
-        post = caja(-0.1, 0.1, C.R_ANILLO_VIDRIO - 0.05, R - 0.25, C.Z_ANILLO[0] - 0.01, C.Z_ANILLO[1] + 0.01)
-        postes.append(post.rotate([0, 0, 360.0 * k / 48]).translate([OX, C.OVNI_Y, 0]))
+    for k in range(C.ANILLO_MONTANTES):
+        post = caja(-C.MONTANTE / 2, C.MONTANTE / 2, rv - 0.05, rv + 0.12, C.Z_ANILLO[0] - 0.01, C.Z_ANILLO[1] + 0.01)
+        postes.append(post.rotate([0, 0, 360.0 * k / C.ANILLO_MONTANTES]).translate([OX, C.OVNI_Y, 0]))
     m = m + union(postes)
     z_borde = C.Z_ANILLO[1] + 0.35
     sag = C.Z_TOPE - z_borde

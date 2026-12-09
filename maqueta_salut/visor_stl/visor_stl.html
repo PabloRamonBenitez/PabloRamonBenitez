@@ -3,8 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Visor STL del proyecto Salut: copia autónoma de la página publicada. Necesita internet (three.js desde jsDelivr) y, para abrir los modelos
-     precargados, servirse por http (python3 -m http.server) junto a salut_desmontable.json y salut_completo.json (ver empaquetar_stl.py).
-     Arrastrar un .stl sobre el visor funciona sin los .json. -->
+     precargados, servirse por http (python3 -m http.server) junto a los .json de empaquetar_stl.py (salut_molde_2piezas.json,
+     salut_detalle_2piezas.json y salut_molde_montado.json). Arrastrar un .stl sobre el visor funciona sin los .json.
+     Si el .stl trae varias piezas sueltas (como los «2partes»), el visor las separa, las colora y da la medida de cada una. -->
 <title>Visor STL</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -48,6 +49,9 @@ header h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
   color: var(--muted); font-size: 15px; line-height: 1.6; pointer-events: none;
 }
 .hint small { font-size: 13px; }
+.zoombar { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+.zoombar .btn { width: 44px; height: 44px; padding: 0; font-size: 22px; line-height: 1; background: var(--panel); color: var(--fg); border-color: var(--line); }
+.zoombar .btn.small { font-size: 12px; }
 
 .panel {
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0;
@@ -58,6 +62,10 @@ h2 { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: 
 dl.stats { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; font-size: 14px; }
 dl.stats dt { color: var(--muted); }
 dl.stats dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; word-break: break-word; }
+ol#piezas { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+ol#piezas li { margin: 8px 0 0; line-height: 1.45; }
+ol#piezas .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; border: 1px solid var(--line); }
+ol#piezas small { display: block; color: var(--muted); font-size: 13px; padding-left: 16px; }
 .muted { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
 .btn {
   font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 8px; cursor: pointer;
@@ -67,6 +75,10 @@ dl.stats dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; 
 .btn:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 label.check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 10px; }
 input[type="range"] { width: 100%; accent-color: var(--accent); }
+.zrow { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 8px; align-items: center; }
+.zrow .btn { padding: 6px 0; font-size: 18px; line-height: 1; text-align: center; }
+.vistas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.vistas .btn { padding: 6px 10px; font-size: 13px; }
 select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg); font: inherit; font-size: 14px; }
 ol#meas { margin: 8px 0 10px; padding-left: 20px; font-size: 14px; font-variant-numeric: tabular-nums; }
 ol#meas li { margin: 2px 0; }
@@ -77,12 +89,17 @@ footer { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 14p
 <div class="wrap">
   <header>
     <h1>Visor STL</h1>
-    <p class="sub">Abre el Salut desmontable a 1:300, en dos partes que encajan. También puedes arrastrar otro .stl. Las medidas se leen en milímetros.</p>
+    <p class="sub">El Salut desmontable a 1:300 con las dos piezas separadas, tal como van en el archivo de impresión. También puedes arrastrar otro .stl. Las medidas se leen en milímetros.</p>
   </header>
 
   <div class="app">
     <section id="stage" class="stage">
       <div id="hint" class="hint">Arrastra aquí un .stl<small>o usa «Elegir archivo»</small></div>
+      <div class="zoombar">
+        <button id="zin" class="btn" type="button" aria-label="Acercar">+</button>
+        <button id="zout" class="btn" type="button" aria-label="Alejar">−</button>
+        <button id="zfit" class="btn small" type="button" aria-label="Ver todo">Todo</button>
+      </div>
     </section>
 
     <aside class="panel">
@@ -94,8 +111,9 @@ footer { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 14p
       <div class="group">
         <h2>Modelo</h2>
         <select id="modelo" aria-label="Modelo">
-          <option value="desm">Salut desmontable 1:300 · 2 partes</option>
-          <option value="comp">Salut completo 1:300 · 1 pieza</option>
+          <option value="molde">Bajo detalle (molde) · 2 piezas separadas</option>
+          <option value="detalle">Alto detalle · 2 piezas separadas</option>
+          <option value="montado">Bajo detalle (molde) · montado</option>
         </select>
       </div>
 
@@ -106,13 +124,25 @@ footer { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 14p
       </div>
 
       <div class="group">
+        <h2>Zoom</h2>
+        <div class="zrow">
+          <button id="zout2" class="btn ghost" type="button" aria-label="Alejar">−</button>
+          <input id="zoom" type="range" min="0" max="100" value="50" step="0.5" aria-label="Zoom">
+          <button id="zin2" class="btn ghost" type="button" aria-label="Acercar">+</button>
+        </div>
+        <div id="vistas" class="vistas"></div>
+        <p class="muted">Rueda del ratón o pellizco con dos dedos: se acerca al punto que señalas. Teclas + y −.</p>
+      </div>
+
+      <div class="group">
         <h2>Datos</h2>
         <dl class="stats">
           <dt>Triángulos</dt><dd id="tri">—</dd>
-          <dt>Medida X × Y × Z</dt><dd id="dims">—</dd>
+          <dt>Todo junto X × Y × Z</dt><dd id="dims">—</dd>
           <dt>Volumen</dt><dd id="vol">—</dd>
           <dt>Malla cerrada</dt><dd id="closed">—</dd>
         </dl>
+        <ol id="piezas"></ol>
       </div>
 
       <div class="group">
@@ -136,7 +166,7 @@ footer { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 14p
     </aside>
   </div>
 
-  <footer>Comprobación de malla cerrada: cada arista debe compartir exactamente dos caras. Es la misma que se usa para los STL del proyecto.</footer>
+  <footer>Comprobación de malla cerrada con las coordenadas exactas del archivo, como las lee el programa de impresión: cada arista debe compartir exactamente dos caras. Es la misma que se usa para los STL del proyecto.</footer>
 </div>
 
 <script type="importmap">
@@ -161,14 +191,15 @@ const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 1e6);
 camera.up.set(0, 0, 1);                              // el STL del proyecto tiene Z hacia arriba
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
+controls.zoomToCursor = true;                        // la rueda y el pellizco se acercan al punto señalado
+controls.zoomSpeed = 1.3;
 scene.add(new THREE.HemisphereLight(0xffffff, 0x777777, 1.8));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(1, -1.5, 2); scene.add(sun);
 
-const mat = new THREE.MeshStandardMaterial({ color: 0xb8c2cc, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide });
-const mat2 = new THREE.MeshStandardMaterial({ color: 0xd6bf9a, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide });
-const mats = [mat, mat2];                              // parte A gris azulado, parte B arena
+const COLORES = [0xb8c2cc, 0xd6bf9a, 0xa9c4a0, 0xc9a7b8];   // pieza A gris azulado, B arena, C verde, D rosa
+const mats = COLORES.map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide }));
 const measGroup = new THREE.Group(); scene.add(measGroup);
-let mesh = null, meshes = [], grid = null, fit = null, pts = [], meas = [], clipZ = null, zRange = [0, 0], size = 1;
+let meshes = [], grid = null, fit = null, pts = [], meas = [], clipZ = null, zRange = [0, 0], size = 1, tw = null;
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 
 function resize() {
@@ -179,12 +210,21 @@ function resize() {
 }
 new ResizeObserver(resize).observe(stage);
 resize();
-renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+renderer.setAnimationLoop(() => {
+  if (tw) {                                           // transición suave de cámara (botones de zoom y de piezas)
+    const k = Math.min(1, (performance.now() - tw.t0) / 300), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    controls.target.lerpVectors(tw.ft, tw.tt, e);
+    camera.position.lerpVectors(tw.fp, tw.tp, e);
+    if (k >= 1) tw = null;
+  }
+  controls.update(); renderer.render(scene, camera);
+});
 
 const fmt = n => n.toFixed(1).replace('.', ',');
+const letra = i => String.fromCharCode(65 + i);
 
 function checkClosed(pos) {
-  const key = i => pos[i].toFixed(4) + ',' + pos[i + 1].toFixed(4) + ',' + pos[i + 2].toFixed(4);
+  const key = i => pos[i] + ',' + pos[i + 1] + ',' + pos[i + 2];   // coordenadas exactas, como las lee el programa de impresión
   const cnt = new Map();
   for (let t = 0; t < pos.length; t += 9) {
     const k = [key(t), key(t + 3), key(t + 6)];
@@ -209,12 +249,86 @@ function volume(pos) {
   return Math.abs(v) / 6;
 }
 
+// Un STL con varias piezas sueltas (como los «2partes») se separa en una malla por pieza: triángulos que comparten vértices = misma pieza.
+function separaCuerpos(g) {
+  const pos = g.attributes.position.array, n = pos.length / 9;
+  const ids = new Map(), par = [];
+  const find = a => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
+  const vid = i => {
+    const k = pos[i] + ',' + pos[i + 1] + ',' + pos[i + 2];
+    let v = ids.get(k);
+    if (v === undefined) { v = par.length; par.push(v); ids.set(k, v); }
+    return v;
+  };
+  const tv = new Int32Array(n);
+  for (let t = 0; t < n; t++) {
+    const a = vid(t * 9), b = vid(t * 9 + 3), c = vid(t * 9 + 6);
+    tv[t] = a; par[find(b)] = find(a); par[find(c)] = find(a);
+  }
+  const grupos = new Map();
+  for (let t = 0; t < n; t++) { const r = find(tv[t]); if (!grupos.has(r)) grupos.set(r, []); grupos.get(r).push(t); }
+  if (grupos.size < 2 || grupos.size > 8) return [g];  // una pieza, o demasiadas para ser «las piezas» de un modelo
+  const out = [];
+  for (const ts of grupos.values()) {
+    const arr = new Float32Array(ts.length * 9);
+    ts.forEach((t, j) => arr.set(pos.subarray(t * 9, t * 9 + 9), j * 9));
+    const h = new THREE.BufferGeometry();
+    h.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+    h.computeVertexNormals(); h.computeBoundingBox();
+    out.push(h);
+  }
+  const caja = h => { const s = new THREE.Vector3(); h.boundingBox.getSize(s); return s.x * s.y * s.z; };
+  return out.sort((a, b) => caja(b) - caja(a));        // la mayor primero: A (base), B (tambor)
+}
+
+function dist() { return camera.position.distanceTo(controls.target); }
+function dirVista() { return camera.position.clone().sub(controls.target).normalize(); }
 function resetView() {
   if (!fit) return;
   const { c, d } = fit;
+  tw = null;
   controls.target.copy(c);
   camera.position.set(c.x + d * 0.75, c.y - d * 0.95, c.z + d * 0.55);
   controls.update();
+}
+
+function tween(tt, tp) { tw = { t0: performance.now(), ft: controls.target.clone(), fp: camera.position.clone(), tt, tp }; }
+const dMin = () => fit.d * 0.02, dMax = () => fit.d * 4;
+function zoomBy(f) {
+  if (!fit) return;
+  const dd = Math.min(dMax(), Math.max(dMin(), dist() * f));
+  tween(controls.target.clone(), controls.target.clone().addScaledVector(dirVista(), dd));
+}
+function syncZoom() {
+  if (!fit) return;
+  const dd = Math.min(dMax(), Math.max(dMin(), dist()));
+  $('zoom').value = (100 * Math.log(dMax() / dd) / Math.log(dMax() / dMin())).toFixed(1);
+}
+function cajaDe(lista) { const b = new THREE.Box3(); lista.forEach(m => b.union(new THREE.Box3().setFromObject(m))); return b; }
+function frame(box) {                                  // encuadra una caja sin cambiar el lado desde el que se mira
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  tween(c, c.clone().addScaledVector(dirVista(), Math.max(s.x, s.y, s.z) * 2.2));
+}
+
+function botonesVistas(nombres) {
+  const box = $('vistas'); box.innerHTML = '';
+  const mk = (t, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = t; b.addEventListener('click', fn); box.appendChild(b); };
+  mk('Ver todo', () => frame(cajaDe(meshes)));
+  if (meshes.length > 1) meshes.forEach((m, i) => mk(`Pieza ${letra(i)}`, () => frame(cajaDe([m]))));
+}
+
+function listaPiezas(gs, vols, cerr, nombres) {
+  const ol = $('piezas'); ol.innerHTML = '';
+  if (gs.length < 2) return;
+  gs.forEach((g, i) => {
+    const s = g.boundingBox.getSize(new THREE.Vector3());
+    const li = document.createElement('li');
+    const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = '#' + mats[i % mats.length].color.getHexString();
+    li.append(dot, `Pieza ${letra(i)}${nombres && nombres[i] ? ' · ' + nombres[i] : ''}`);
+    const sm = document.createElement('small');
+    sm.textContent = `${fmt(s.x)} × ${fmt(s.y)} × ${fmt(s.z)} mm · ${fmt(vols[i] / 1000)} cm³ · ${cerr[i] ? 'cerrada' : 'ABIERTA'}`;
+    li.appendChild(sm); ol.appendChild(li);
+  });
 }
 
 function renderMeas() {
@@ -243,7 +357,8 @@ function clearMeas() {
 function addPoint(p) {
   if (pts.length === 2) { measGroup.clear(); pts = []; }
   pts.push(p.clone());
-  const m = new THREE.Mesh(new THREE.SphereGeometry(Math.max(size, 1) * 0.006, 16, 12), new THREE.MeshBasicMaterial({ color: 0x2f5d7c }));
+  const r = Math.max(dist(), 1) * 0.0025;               // el marcador crece o se achica con el zoom
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ color: 0x2f5d7c }));
   m.position.copy(p);
   measGroup.add(m);
   if (pts.length === 2) {
@@ -268,25 +383,24 @@ function aplicaSep() {
   $('sepval').textContent = v === 0 ? 'Montado' : `Separadas ${v} mm`;
 }
 
-function mostrar(gs, name) {
+function mostrar(gs, name, conSlider, nombres) {
   meshes.forEach(m => { scene.remove(m); m.geometry.dispose(); });
   if (grid) scene.remove(grid);
   meshes = gs.map((g, i) => { const m = new THREE.Mesh(g, mats[i % mats.length]); scene.add(m); return m; });
-  mesh = meshes[0];
   const b = new THREE.Box3(), c = new THREE.Vector3(), sz = new THREE.Vector3();
   gs.forEach(g => b.union(g.boundingBox));
   b.getCenter(c); b.getSize(sz);
   size = Math.max(sz.x, sz.y, sz.z);
-  let tri = 0, vol = 0, cerrada = true;
+  let tri = 0, vol = 0, cerrada = true; const vols = [], cerr = [];
   gs.forEach(g => {
-    const pos = g.attributes.position.array;
-    tri += pos.length / 9; vol += volume(pos);
-    const ck = checkClosed(pos); if (ck.open || ck.nm) cerrada = false;
+    const pos = g.attributes.position.array, v = volume(pos), ck = checkClosed(pos), ok = !(ck.open || ck.nm);
+    tri += pos.length / 9; vol += v; vols.push(v); cerr.push(ok); if (!ok) cerrada = false;
   });
   $('tri').textContent = tri.toLocaleString('es-ES');
   $('dims').textContent = `${fmt(sz.x)} × ${fmt(sz.y)} × ${fmt(sz.z)} mm`;
   $('vol').textContent = fmt(vol / 1000) + ' cm³';
-  $('closed').textContent = cerrada ? (gs.length > 1 ? 'sí, las dos partes' : 'sí') : 'no';
+  $('closed').textContent = cerrada ? (gs.length === 2 ? 'sí, las dos piezas' : gs.length > 2 ? `sí, las ${gs.length} piezas` : 'sí') : 'no, mira cada pieza';
+  listaPiezas(gs, vols, cerr, nombres);
   const d = size * 1.9;
   grid = new THREE.GridHelper(d * 2, 40, 0x8a8a84, 0xc9c6bf);
   grid.rotation.x = Math.PI / 2;
@@ -298,25 +412,28 @@ function mostrar(gs, name) {
   mats.forEach(m => { m.clippingPlanes = []; m.needsUpdate = true; });
   clipZ = null;
   $('cutval').textContent = 'Sin corte';
-  $('gsep').hidden = gs.length < 2; $('sep').value = 0; aplicaSep();
+  $('gsep').hidden = !(conSlider && gs.length > 1); $('sep').value = 0; aplicaSep();
   clearMeas();
   fit = { c, d };
-  camera.near = d / 1000; camera.far = d * 100; camera.updateProjectionMatrix();
-  resetView();
-  $('name').textContent = name + (gs.length > 1 ? ' · A gris azulado (base) · B arena (tambor)' : '');
+  camera.near = d / 2000; camera.far = d * 100; camera.updateProjectionMatrix();
+  controls.minDistance = d * 0.01; controls.maxDistance = d * 6;
+  resetView(); syncZoom(); botonesVistas(nombres);
+  $('name').textContent = name;
   hint.hidden = true;
 }
 
-function loadBuffer(buf, name) { mostrar([parse(buf)], name); }
+function loadBuffer(buf, name) { mostrar(separaCuerpos(parse(buf)), name, false); }
 
+const MODELOS = { molde: 'salut_molde_2piezas.json', detalle: 'salut_detalle_2piezas.json', montado: 'salut_molde_montado.json' };
 async function cargaModelo(clave) {
   hint.textContent = 'Cargando el modelo…'; hint.hidden = false;
   try {
-    const r = await fetch(clave === 'comp' ? 'salut_completo.json' : 'salut_desmontable.json');
+    const r = await fetch(MODELOS[clave]);
     if (!r.ok) throw new Error(r.status);
     const j = await r.json();
     const lista = j.partes || [{ stl: j.stl }];
-    mostrar(lista.map(p => parse(b64(p.stl))), j.nombre);
+    const gs = lista.flatMap(p => separaCuerpos(parse(b64(p.stl))));
+    mostrar(gs, j.nombre, !!j.partes && gs.length > 1, j.piezas);
   } catch (err) {
     hint.innerHTML = 'No se pudo abrir el modelo. Arrastra aquí un .stl<small>o usa «Elegir archivo»</small>'; hint.hidden = false;
   }
@@ -338,14 +455,34 @@ stage.addEventListener('dragover', e => { e.preventDefault(); stage.classList.ad
 stage.addEventListener('dragleave', () => stage.classList.remove('over'));
 stage.addEventListener('drop', e => { e.preventDefault(); stage.classList.remove('over'); readFile(e.dataTransfer.files[0]); });
 
-// Abre el modelo publicado junto a la página (por defecto, el desmontable a 1:300)
-cargaModelo('desm');
+// Abre el modelo publicado junto a la página (por defecto, el de bajo detalle con las dos piezas separadas)
+cargaModelo('molde');
 $('modelo').addEventListener('change', e => cargaModelo(e.target.value));
 $('sep').addEventListener('input', aplicaSep);
 
+// Zoom: botones, deslizador, teclas, y la rueda/pellizco que ya trae OrbitControls (hacia el cursor)
+$('zin').addEventListener('click', () => zoomBy(0.65));
+$('zout').addEventListener('click', () => zoomBy(1 / 0.65));
+$('zin2').addEventListener('click', () => zoomBy(0.65));
+$('zout2').addEventListener('click', () => zoomBy(1 / 0.65));
+$('zfit').addEventListener('click', () => { if (meshes.length) frame(cajaDe(meshes)); });
+$('zoom').addEventListener('input', e => {
+  if (!fit) return;
+  tw = null;
+  const dd = dMax() * Math.pow(dMin() / dMax(), Number(e.target.value) / 100);
+  camera.position.copy(controls.target).addScaledVector(dirVista(), dd); controls.update();
+});
+controls.addEventListener('change', syncZoom);
+window.addEventListener('keydown', e => {
+  if (e.target instanceof HTMLInputElement && e.target.type !== 'checkbox' && e.target.type !== 'range') return;
+  if (e.key === '+' || e.key === '=') zoomBy(0.65);
+  else if (e.key === '-' || e.key === '_') zoomBy(1 / 0.65);
+});
+
 let dx = 0, dy = 0, moved = false;
 const canvas = renderer.domElement;
-canvas.addEventListener('pointerdown', e => { dx = e.clientX; dy = e.clientY; moved = false; });
+canvas.addEventListener('wheel', () => { tw = null; }, { passive: true });
+canvas.addEventListener('pointerdown', e => { tw = null; dx = e.clientX; dy = e.clientY; moved = false; });
 canvas.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - dx, e.clientY - dy) > 4) moved = true; });
 canvas.addEventListener('pointerup', e => {
   if (moved || !meshes.length) return;

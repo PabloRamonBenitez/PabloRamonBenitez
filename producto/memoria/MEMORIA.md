@@ -22,6 +22,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - **07/12/2026** (Pablo): «Cada vez que meto una medida en el alzado, en la planta y en la perspectiva, se tiene que regenerar en 3D, aunque esté mal, para ir acotando y saber qué medidas tengo que meter.» → Un 3D vivo que sale de lo que se marca, con lo supuesto a la vista y lo que falta dicho.
 - **07/12/2026** (Pablo): «Dame una lista de funcionalidades a desarrollar como si fuera un producto con el que vamos a utilizar todas las funcionalidades que hemos estado viendo en todas las conversaciones sobre los edificios.» → Una hoja de ruta de producto completa, que recoja todo lo hablado sobre los edificios y no solo la pantalla.
 - **09/12/2026** (Pablo): «El algoritmo se tiene que entrenar.» → Que el equipo siga entrenando el algoritmo: reconoce mejor (ventanas de fachadas de París 32 % → 40 %), pero contar plantas y ventanas en fotos reales sigue flojo (30 % y 7 % exactas) y eso es lo que importa. Respuesta a la pregunta del equipo «¿sigo por ahí o lo dejamos aquí?».
+- **09/12/2026** (Pablo): «Quiero que hagamos el 3D del edificio que te estoy pasando, como hemos hecho el del Hotel Salut [...] y me lo des en el visor cuanto antes.» → Una maqueta a mano del Instituto (UkrINTEI), como la del Salut, desde el alzado acotado, la sección y planta de la torre, el corte y planta del ovni y sus medidas en Google; en el visor.
 
 ## Decisiones
 
@@ -123,6 +124,8 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - **07/12/2026** · Las fotos de cada edificio, sus capturas y los 6 vídeos del dron del Crematorio (en trozos): Drive de Pablo, Producto edificios 3D / 03 Aportes de Pablo y 04 Fotos por edificio (huella `producto/memoria`)
 - **05/12/2026** · Sus medidas de Google Earth del Crematorio y del Instituto: `producto/casos/crematorio/google_earth.json`
 - **28/11/2026** · La maqueta del Salut, la respuesta del examen (solo lectura): `maqueta_salut`
+- **09/12/2026** · Del Instituto: alzado principal A-Б acotado (165,9 m; +11,500; +23,050), sección y planta tipo de la torre (+60,0; 13,0 m), corte y planta del ovni (34,28 m; +19,66; R 32 y 21; radios 15,7 y 17,14), 6 fotos y 7 medidas de Google desde la esquina exterior (13,5; 13,27; 34,87; 35,56; 97,27; 97,42; 98,75 m). Las imágenes no van al repositorio; las cotas leídas, en maqueta_instituto/cotas.py: `maqueta_instituto`
+- **09/12/2026** · La maqueta a mano del Instituto: respuesta de ese edificio, como la del Salut. Un lector a ciegas no la abre: `maqueta_instituto`
 
 ## Preguntas a Pablo
 

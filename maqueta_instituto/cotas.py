@@ -17,13 +17,19 @@ K_ALZADO = 0.94        # alzado × 0,94 = real (ver arriba)
 S_BASE = 98.5          # Google enderezado: borde NO de la base, recto (Pablo: 97,27 / 97,42 / 98,75)
 LARGO = 152.0          # testero A: torre + 12,1 m (alzado × 0,94: 12,84 × 0,94); Google, borde exterior: 156
 BASE_FONDO = 23.0      # sección de la torre: 5 + 5 + 3 + 5 + 5. Base rectangular, en ángulo recto (Pablo)
-FONDO_MEDIO = 11.44    # Google (google_earth.json): tramo entre la base y el ovni; sigue bajo el disco
+FONDO_MEDIO = 11.58    # Google, Pablo: 11,44 / 11,60 / 11,71 (media): tramo entre la base y el ovni; sigue bajo el disco
                        # (corte del ovni: cuerpo de 11,6 m centrado bajo el disco)
 # El paso de 11,44 a 7,04 m de fondo va justo en el borde NO del disco (S_CAMBIO, abajo): Google ve la franja
 # estrecha hasta s = 31–36 y el corte ve 11,6 m bajo el centro del disco
-FONDO_PICO = 7.04      # Google: franja de la calle (6,45–7,19); el punto de 13,27 m cae a 7,04 de fondo
-PICO_FONDO = 13.5      # Google: testero del pico de 13,5 m, perpendicular a la fachada (0,3 m de desvío)
-PICO_LARGO = 11.2      # Google: el punto de 13,27 m cae a 11,2 m a lo largo
+# Pico, con las medidas de Pablo en Google (09/12), situando cada esquina por distancias:
+#   testero 13,5 / 13,68; esquina → fin de la diagonal 13,27; diagonal 12,87 → fin de la diagonal a 11,15 y 7,19;
+#   testero trasero → segunda esquina 20,69 → a 19,67 de la esquina; junto al disco, 6,77 de fondo.
+#   Dos anchos: 7,19 hasta s = 19,67 y 6,77 de ahí al disco; luego el ángulo.
+PICO_FONDO = 13.6      # testero (13,5 y 13,68), perpendicular a la fachada
+PICO_LARGO = 11.15     # fin de la diagonal (13,27 desde la esquina, 12,87 desde el testero trasero)
+FONDO_PICO = 7.19      # primer ancho, del fin de la diagonal a la segunda esquina
+S_PASO = (20.69 ** 2 - (PICO_FONDO - FONDO_PICO) ** 2) ** 0.5   # segunda esquina: 19,67
+FONDO_CALLE = 6.77     # segundo ancho, de la segunda esquina al disco (Pablo, junto al disco)
 H_BLOQUE = 11.5        # alzado: +11,500
 PRETIL = (0.25, 0.35)  # Pablo: pollete perimetral de 30-40 cm (grueso, alto), en el bloque y en la torre
 DESNIVEL_A = 1.07      # alzado: el terreno baja 1,07 m en los primeros 22,37 × 0,94 m desde A
@@ -54,7 +60,7 @@ LETRA_SALIENTE = 0.4
 
 # --- Ovni (sala de conferencias y cine) --------------------------------------------------
 D_OVNI = 34.28           # corte, planta y texto. Google (cúpula, con la regla de 97,27 m de Pablo): 33,6–34,1
-OVNI_S = 52.5            # Google enderezado: disco de s = 36 a 70; Pablo: 35,56 por la fachada → 51,8
+OVNI_S = 51.7            # Google enderezado: disco de s = 36 a 70; Pablo: 35,56 por la fachada → 51,8
 OVNI_Y = FONDO_MEDIO / 2 # corte: el disco centrado sobre el cuerpo de debajo
 R_LENTE = 32.0           # corte
 Z_ANILLO = (11.5, 13.3)  # fotos 109, 111, 113 y la de detrás: el borde de la lente a la altura de la cornisa (+11,5),

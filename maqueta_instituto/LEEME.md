@@ -32,12 +32,12 @@ misma recta).
 
 | Pieza | Medida | Fuente |
 |---|---|---|
-| Pico | testero 13,5 perpendicular; diagonal hasta 11,2 a lo largo y 7,04 de fondo | Google (13,5 y 13,27) |
-| Tramo del pico | 7,04 m de fondo, hasta el borde del disco | Google (franja de 6,45–7,19) |
-| Tramo del medio | 11,44 m, de la base hasta el borde NO del disco | Google; corte del ovni (11,6 bajo el disco) |
+| Pico | testero 13,6 perpendicular; diagonal hasta 11,15 a lo largo y 7,19 de fondo | Pablo en Google: 13,5 / 13,68, 13,27, 12,87 |
+| Tramo del pico, dos anchos | 7,19 m hasta la segunda esquina (19,67 m de la esquina); 6,77 m de ahí al disco | Pablo: 20,69 y 6,77 |
+| Tramo del medio | 11,58 m (media de 11,44 / 11,6 / 11,71), de la base hasta el borde NO del disco | Google; corte del ovni (11,6 bajo el disco) |
 | Base de la torre | rectángulo de 23 m de fondo | sección de la torre (5+5+3+5+5); Pablo: ángulo recto |
 | Torre | 38,3 × 13 m, centrada; +60,0 | alzado, Google, planta tipo, sección |
-| Ovni | Ø 34,28 (Google, cúpula: 33,6–34,1); centro a 52,5 m de la esquina y 5,72 m detrás de la fachada | corte, Google |
+| Ovni | Ø 34,28 (Google, cúpula: 33,6–34,1); centro a 51,7 m de la esquina (Pablo: 34,87 y 35,56, las dos dan 51,7) y 5,72 m detrás de la fachada | corte, Google |
 | Junta ovni–bloque | el borde de la lente a la altura de la cornisa (+11,5); la cornisa y el pretil acaban en el borde del disco; dentro, el bloque llega hasta la cara de abajo de la lente; el anillo de vidrio arranca a +11,5 | fotos 109, 111, 113 y la de detrás; Pablo |
 | Fachada de detrás | las mismas dos bandas de ventanas; bajo el disco, ventanal de paños de 3 × 1,5 m hasta la lente | foto de detrás; Pablo |
 | Base de la torre | ventanas en sus cuatro caras | foto de la obra; Pablo |
@@ -47,7 +47,7 @@ misma recta).
 
 ## Dudas, con números
 
-1. **Testero A:** el alzado da 152 m desde la esquina del pico y el borde exterior de Google 156. Se usa 152.
+1. **Testero A:** el alzado da 152 m; Pablo en Google, 150,54 hasta la esquina de la calle y 154,48 hasta la de atrás (con 23 m de fondo serían 151–152,7). Se usa 152.
 2. **Dónde cambia el fondo (11,44 → 7,04 m):** queda debajo del disco, así que no se ve. Google ve la franja estrecha
    hasta 31–36 m y el corte ve 11,6 m bajo el centro del disco. Se pone en el borde NO del disco, a 36,3 m.
 3. **Fondo del ovni:** se toma el corte, con el disco centrado sobre el cuerpo de 11,44 m. En Google sale 2–4 m más

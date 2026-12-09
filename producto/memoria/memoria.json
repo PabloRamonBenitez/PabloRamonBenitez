@@ -870,6 +870,13 @@
    "donde": {
     "sesion": "imágenes 139, 140 y 141 del chat del 09/12"
    }
+  },
+  {
+   "fecha": "2026-12-09",
+   "que": "Medidas de Pablo en Google para el Instituto: pico (13,5 / 13,68 testero, 13,27, 12,87 diagonal, 20,69 a la segunda esquina, 6,77 junto al disco), 34,87 y 35,56 al disco, 11,6 / 11,71 el tramo del medio, 150,54 y 154,48 al testero A. Situando cada esquina por distancias sale el tramo del pico con dos anchos (7,19 y 6,77) y el disco 0,8 m más cerca del pico",
+   "donde": {
+    "repositorio": "maqueta_instituto/cotas.py y comprobar.py"
+   }
   }
  ],
  "preguntas": [

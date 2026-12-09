@@ -32,13 +32,18 @@ def si(nombre, ok, detalle=""):
 
 # 1. Medidas de Pablo en Google (desde la esquina del pico, marco s = LARGO − x)
 cs, cy = C.OVNI_S, C.OVNI_Y
-ver("esquina → disco en línea recta (Pablo 34,87)", math.hypot(cs, cy) - R, 34.87, 1.0)
-ver("esquina → disco por la fachada (Pablo 35,56)", cs - math.sqrt(R ** 2 - (cy - 0.2) ** 2), 35.56, 1.0)
-ver("testero del pico (Pablo 13,5)", C.PICO_FONDO, 13.5, 0.3)
+ver("esquina → disco en línea recta (Pablo 34,87)", math.hypot(cs, cy) - R, 34.87, 0.4)
+ver("esquina → disco por la fachada (Pablo 35,56)", cs - math.sqrt(R ** 2 - cy ** 2), 35.56, 0.4)
+ver("testero del pico (Pablo 13,5 y 13,68)", C.PICO_FONDO, 13.59, 0.2)
+ver("diagonal del pico (Pablo 12,87)", math.hypot(C.PICO_LARGO, C.PICO_FONDO - C.FONDO_PICO), 12.87, 0.2)
+ver("testero trasero → segunda esquina (Pablo 20,69)", math.hypot(C.S_PASO, C.PICO_FONDO - C.FONDO_PICO), 20.69, 0.2)
+ver("fondo junto al disco (Pablo 6,77)", C.FONDO_CALLE, 6.77, 0.2)
+si("dos anchos: el primero más ancho que el segundo", C.FONDO_PICO > C.FONDO_CALLE and C.PICO_LARGO < C.S_PASO < C.S_CAMBIO)
+ver("largo hasta la esquina de la calle de la base (Pablo 150,54; alzado 152)", C.LARGO, 151.0, 1.5)
 ver("esquina → fin de la diagonal (Pablo 13,27)", math.hypot(C.PICO_LARGO, C.FONDO_PICO), 13.27, 0.3)
 ver("esquina → borde de la base (Pablo 97,27–98,75)", C.S_BASE, 98.0, 1.0)
 ver("base más allá de la torre hacia el ovni (Pablo «2 o 3 m»)", C.S_TORRE[0] - C.S_BASE, 2.5, 1.0)
-ver("fondo del tramo entre base y ovni (Google 11,44)", C.FONDO_MEDIO, 11.44, 0.7)
+ver("fondo del tramo entre base y ovni (Pablo 11,44 / 11,6 / 11,71)", C.FONDO_MEDIO, 11.58, 0.2)
 ver("diámetro del ovni (corte 34,28; Google 34)", C.D_OVNI, 34.2, 0.5)
 
 # 2. Sección y alzado
@@ -65,7 +70,7 @@ si("planta en ángulo recto salvo la diagonal del pico", {o[0] for o in oblicuos
 
 # 4. Juntas
 disco = Point(E.OX, cy).buffer(R, 256)
-paso = [(E.X_CAMBIO, C.FONDO_PICO), (E.X_CAMBIO, C.FONDO_MEDIO)]
+paso = [(E.X_CAMBIO, C.FONDO_CALLE), (E.X_CAMBIO, C.FONDO_MEDIO)]
 si("el cambio de fondo no asoma fuera del disco (queda en su borde)",
    all(disco.buffer(0.05).contains(Point(q)) for q in paso))
 cb = E.a_trimesh(E.cuerpo_bajo() - E.sobre_la_lente())

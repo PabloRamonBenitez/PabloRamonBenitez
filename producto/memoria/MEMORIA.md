@@ -135,6 +135,7 @@ La memoria escrita del proyecto (spec M). La página que se lee, memoria/MEMORIA
 - **09/12/2026** · Del Instituto: alzado principal A-Б acotado (165,9 m; +11,500; +23,050), sección y planta tipo de la torre (+60,0; 13,0 m), corte y planta del ovni (34,28 m; +19,66; R 32 y 21; radios 15,7 y 17,14), 6 fotos y 7 medidas de Google desde la esquina exterior (13,5; 13,27; 34,87; 35,56; 97,27; 97,42; 98,75 m). Las imágenes no van al repositorio; las cotas leídas, en maqueta_instituto/cotas.py: `maqueta_instituto`
 - **09/12/2026** · La maqueta a mano del Instituto: respuesta de ese edificio, como la del Salut. Un lector a ciegas no la abre: `maqueta_instituto`
 - **09/12/2026** · Tres fotos del Instituto por detrás y desde arriba: la junta del bloque en el borde del disco, el ventanal bajo el disco, ventanas alrededor de la base de la torre y el anillo del ovni. Fotos de terceros: no entran en el repositorio: None (huella `None`)
+- **09/12/2026** · Medidas de Pablo en Google para el Instituto: pico (13,5 / 13,68 testero, 13,27, 12,87 diagonal, 20,69 a la segunda esquina, 6,77 junto al disco), 34,87 y 35,56 al disco, 11,6 / 11,71 el tramo del medio, 150,54 y 154,48 al testero A. Situando cada esquina por distancias sale el tramo del pico con dos anchos (7,19 y 6,77) y el disco 0,8 m más cerca del pico: `maqueta_instituto/cotas.py y comprobar.py`
 
 ## Preguntas a Pablo
 

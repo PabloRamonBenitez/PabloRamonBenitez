@@ -22,6 +22,7 @@ OX = C.LARGO - C.OVNI_S   # centro del ovni en x
 Z_LENTE_ABAJO = C.Z_ANILLO[0] - (C.R_LENTE - math.sqrt(C.R_LENTE ** 2 - R ** 2))
 X_BASE = C.LARGO - C.S_BASE
 X_CAMBIO = C.LARGO - C.S_CAMBIO
+X_PASO = C.LARGO - C.S_PASO
 TORRE_X = (C.LARGO - C.S_TORRE[1], C.LARGO - C.S_TORRE[0])
 
 
@@ -54,7 +55,7 @@ def planta_bloque():
         box(0, 0, X_BASE, C.BASE_FONDO),                       # base de la torre, rectangular
         box(X_BASE - 0.01, 0, X_CAMBIO, C.FONDO_MEDIO),        # de la base al borde NO del disco
         Polygon([(X_CAMBIO - 0.01, 0), (C.LARGO, 0), (C.LARGO, C.PICO_FONDO), (xp, C.FONDO_PICO),
-                 (X_CAMBIO - 0.01, C.FONDO_PICO)]),
+                 (X_PASO, C.FONDO_PICO), (X_PASO, C.FONDO_CALLE), (X_CAMBIO - 0.01, C.FONDO_CALLE)]),
     ]).simplify(0.001)
 
 
@@ -97,7 +98,8 @@ def cuerpo_bajo():
     huecos += ventanas_banda(0.6, X_BASE - 0.6, cara=C.BASE_FONDO, atras=True)               # base, detrás
     huecos += ventanas_banda(C.FONDO_MEDIO + 0.6, C.BASE_FONDO - 0.6, cara=X_BASE, eje="y", atras=True)  # base, NO
     huecos += ventanas_banda(X_BASE + 0.6, OX - dx - 0.3, cara=C.FONDO_MEDIO, atras=True)   # tramo medio, detrás
-    huecos += ventanas_banda(X_CAMBIO + 0.6, C.LARGO - C.PICO_LARGO - 0.6, cara=C.FONDO_PICO, atras=True)
+    huecos += ventanas_banda(X_CAMBIO + 0.6, X_PASO - 0.6, cara=C.FONDO_CALLE, atras=True)     # pico, segundo ancho
+    huecos += ventanas_banda(X_PASO + 0.6, C.LARGO - C.PICO_LARGO - 0.6, cara=C.FONDO_PICO, atras=True)  # primero
     # Ventanal de detrás bajo el disco: paños de 3 × 1,5 m desde 0,5 m hasta la lente
     n = max(1, round(2 * dx / C.VENTANAL_PASO[0]))
     pw = 2 * dx / n

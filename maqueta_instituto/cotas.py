@@ -35,8 +35,11 @@ PRETIL = (0.25, 0.35)  # Pablo: pollete perimetral de 30-40 cm (grueso, alto), e
 DESNIVEL_A = 1.07      # alzado: el terreno baja 1,07 m en los primeros 22,37 × 0,94 m desde A
 
 # Fachada del bloque (foto 109 de cerca y alzado, coinciden a 0,3 m)
-VENT_BAJA = (0.8, 4.0)   # planta baja acristalada
-VENT_ALTA = (6.1, 9.4)   # banda de ventanas de arriba; entre medias, el granito; encima, la imposta
+# Bandas de la fachada, medidas en el alzado (124: ±0,000 en la fila 560, +11,500 en la 470 → 7,83 px/m) y
+# cruzadas con la foto 113 (imposta ≈ 0,8 × ventana): zócalo 0–1,4; ventanas 1,4–4,6; granito 4,6–7,3;
+# ventanas 7,3–9,8; imposta 9,8–11,5
+VENT_BAJA = (1.4, 4.6)   # planta baja acristalada
+VENT_ALTA = (7.3, 9.8)   # banda de ventanas de arriba; entre medias, el granito; encima, la imposta
 MODULO = 3.26 * K_ALZADO
 VENTANAL_PASO = (3.0, 1.5)  # foto de detrás: ventanal bajo el disco, paños de unos 3 × 1,5 m
 VIDRIO_HONDO = 0.06      # Pablo: el vidrio está al borde de los montantes, casi enrasado

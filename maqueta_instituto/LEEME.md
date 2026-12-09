@@ -39,6 +39,7 @@ misma recta).
 | Torre | 38,3 × 13 m, centrada; +60,0 | alzado, Google, planta tipo, sección |
 | Ovni | Ø 34,28 (Google, cúpula: 33,6–34,1); centro a 51,7 m de la esquina (Pablo: 34,87 y 35,56, las dos dan 51,7) y 5,72 m detrás de la fachada | corte, Google |
 | Junta ovni–bloque | el borde de la lente a la altura de la cornisa (+11,5); la cornisa y el pretil acaban en el borde del disco; dentro, el bloque llega hasta la cara de abajo de la lente; el anillo de vidrio arranca a +11,5 | fotos 109, 111, 113 y la de detrás; Pablo |
+| Bandas de la fachada | zócalo 0–1,4; ventanas 1,4–4,6; granito 4,6–7,3; ventanas 7,3–9,8; imposta 9,8–11,5 | alzado (124), foto 113 |
 | Fachada de detrás | las mismas dos bandas de ventanas; bajo el disco, ventanal de paños de 3 × 1,5 m hasta la lente | foto de detrás; Pablo |
 | Base de la torre | ventanas en sus cuatro caras | foto de la obra; Pablo |
 | Pollete | 0,35 m de alto y 0,25 m de grueso | Pablo («30 o 40 cm») |
@@ -54,3 +55,8 @@ misma recta).
    adelante, pero eso entra en lo que mueve el mosaico.
 4. **Las letras de la fachada del cuerpo bajo** (foto histórica) no se leen: no están.
 5. **Fachadas traseras:** sin fuente; lisas.
+
+## Dudas abiertas (09/12)
+
+- **Altura del ovni:** el alzado (124) pone el borde de la lente a +13,4 y la cúpula a +23,05; las fotos de calle (109, 113) lo ven a la altura de la cornisa (+11,5), que es como está. Diferencia de 2 m.
+- **Volumen bajo detrás del tramo del medio, junto al disco** (foto 140): una planta más bajo, con ventanas. Falta su largo y fondo.

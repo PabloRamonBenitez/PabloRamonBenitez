@@ -55,6 +55,12 @@ ver("centro del ovni (Google enderezado 53; alzado 53,5)", C.OVNI_S, 53.0, 1.5)
 ver("alto de la torre (sección +60,0)", C.H_TORRE, 60.0, 0.1)
 ver("alto del ovni sobre la cornisa: anillo + cúpula (corte 1,8 + 7,36)", C.Z_TOPE - C.Z_ANILLO[0], 9.16, 0.2)
 
+ver("ventanas de abajo, arranque (alzado 1,4)", C.VENT_BAJA[0], 1.4, 0.2)
+ver("ventanas de abajo, dintel (alzado 4,6)", C.VENT_BAJA[1], 4.6, 0.2)
+ver("ventanas de arriba, arranque (alzado 7,3)", C.VENT_ALTA[0], 7.3, 0.2)
+ver("ventanas de arriba, dintel (alzado 9,8)", C.VENT_ALTA[1], 9.8, 0.2)
+ver("imposta / ventana de arriba (foto 113 ≈ 0,8; alzado 0,7)", (C.H_BLOQUE - C.VENT_ALTA[1]) / (C.VENT_ALTA[1] - C.VENT_ALTA[0]), 0.75, 0.1, "")
+
 # 3. Planta: ángulos rectos salvo la diagonal del pico
 p = E.planta_bloque()
 xy = list(p.exterior.coords)[:-1]

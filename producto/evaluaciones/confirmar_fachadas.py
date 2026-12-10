@@ -20,7 +20,8 @@ LISTA = os.path.join(AQUI, "contar_confirmacion_fachadas_lista.json"); SALIDA = 
 MIN_VENTANAS, AREA_MIN, PASO_M, GRIS = 6, 0.15, 3.0, (124, 116, 104)
 
 
-def fachadas(parquet):
+def fachadas(parquet, filtro=None):
+    """filtro(nombre de la foto) -> bool: solo las fotos que lo cumplen (None: todas)."""
     import cv2, pyarrow.parquet as pq
     from PIL import Image, ImageDraw
     from proceso.contador import ventanas_verdad, filas_verdad
@@ -29,6 +30,7 @@ def fachadas(parquet):
     for g in range(f.num_row_groups):
         for r in f.read_row_group(g, columns=["image", "filename", "scene", "objects"]).to_pylist():
             sc = list(r["scene"])
+            if filtro is not None and not filtro(r["filename"]): continue
             if len(sc) < 2 or sc[:2] != ["outdoor", "urban"]: continue
             img = np.asarray(Image.open(io.BytesIO(r["image"]["bytes"])).convert("RGB")); H, W = img.shape[:2]
             for e in r["objects"]:
@@ -57,7 +59,7 @@ def medir(parquet):
         lista.append(m)
         if m["m_por_px"] is None: continue
         R = leer_fachada(np.ascontiguousarray(img), m["m_por_px"])
-        filas.append(dict(m, aplica=R["aplica"], plantas_leidas=R["plantas"]["n"] if R["aplica"] else None,
+        filas.append(dict(m, aplica=R["aplica"], por_que_no=R["por_que_no"], plantas_leidas=R["plantas"]["n"] if R["aplica"] else None,
                           ventanas_leidas=sum(1 for h in R["huecos"] if h["clase"] == "ventana")))
     F = filas; a = [f for f in F if f["aplica"]]; n = len(F); dp = [f["plantas_leidas"] - f["plantas"] for f in a]
     res = dict(modelo_sha256=sha, fecha=datetime.date.today().isoformat(),

@@ -1,0 +1,3183 @@
+{
+ "formato": 1,
+ "resumen": {
+  "cerrada": 10,
+  "supuesta": 46,
+  "acotada": 23
+ },
+ "libres": {
+  "niebla": {},
+  "atadas_por_regla": {}
+ },
+ "variables": [
+  {
+   "pieza": "base",
+   "variable": "x",
+   "eje": "X",
+   "estado": "cerrada",
+   "min": -19.86,
+   "max": -19.86,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio"
+   ],
+   "fuentes": [],
+   "medidas": [
+    "origen>base.x"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "base",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "cerrada",
+   "min": -0.265,
+   "max": -0.265,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio"
+   ],
+   "fuentes": [],
+   "medidas": [
+    "origen>base.y"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "base",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": -0.5,
+   "max": 0.5,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>base.z"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "base",
+   "variable": "W",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": 34.493,
+   "max": 36.627,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio"
+   ],
+   "fuentes": [],
+   "medidas": [
+    "modelo>base.W"
+   ],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Base (planta baja y alas))"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "base",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 95.996,
+   "max": 101.934,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio"
+   ],
+   "fuentes": [],
+   "medidas": [
+    "modelo>base.D"
+   ],
+   "discordantes": [],
+   "deducida_de": [
+    "centro en fondo = borde + mitad del tamaño (Base (planta baja y alas))"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "base",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 6.5,
+   "max": 8.0,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F15"
+   ],
+   "fuentes": [
+    "F09",
+    "F14",
+    "F15"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Base (planta baja y alas))"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "base",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "cerrada",
+   "min": 7.0,
+   "max": 7.5,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F15"
+   ],
+   "fuentes": [
+    "F09",
+    "F14",
+    "F15"
+   ],
+   "medidas": [
+    "C15-L1>base.zt",
+    "C15-L2>base.zt",
+    "C15-L3>base.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "base",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": -2.613,
+   "max": -1.547,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio"
+   ],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Base (planta baja y alas))"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "base",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 47.733,
+   "max": 50.702,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "convenio"
+   ],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro en fondo = borde + mitad del tamaño (Base (planta baja y alas))"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "columna",
+   "variable": "x",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": 4.066,
+   "max": 5.287,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F15"
+   ],
+   "fuentes": [
+    "F09",
+    "F15"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Columna)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "columna",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 8.276,
+   "max": 9.497,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F15"
+   ],
+   "fuentes": [
+    "F09",
+    "F15"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro en fondo = borde + mitad del tamaño (Columna)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "columna",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": -0.5,
+   "max": 0.5,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>columna.z"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "columna",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 6.327,
+   "max": 6.767,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F15"
+   ],
+   "fuentes": [
+    "F09",
+    "F15"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "ancho = 2 × radio (Columna)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "columna",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": 6.327,
+   "max": 6.767,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F15"
+   ],
+   "fuentes": [
+    "F09",
+    "F15"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "fondo = 2 × radio (Columna)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "columna",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 8.4,
+   "max": 9.82,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F70"
+   ],
+   "fuentes": [
+    "F09",
+    "F14",
+    "F70"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Columna)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "columna",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "cerrada",
+   "min": 8.9,
+   "max": 9.32,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F70"
+   ],
+   "fuentes": [
+    "F09",
+    "F14",
+    "F70"
+   ],
+   "medidas": [
+    "C16-L1>columna.zt",
+    "C16-L2>columna.zt",
+    "C16-L3>columna.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "columna",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>columna.xc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "columna",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>columna.yc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "columna",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "cerrada",
+   "min": 3.163,
+   "max": 3.384,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F15"
+   ],
+   "fuentes": [
+    "F09",
+    "F15"
+   ],
+   "medidas": [
+    "C12-L1>columna.radio",
+    "C12-L2>columna.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "cuello",
+   "variable": "x",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": -1.4,
+   "max": 0.207,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Cuello)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "cuello",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 2.81,
+   "max": 4.417,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro en fondo = borde + mitad del tamaño (Cuello)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "cuello",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "cerrada",
+   "min": 8.9,
+   "max": 9.32,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F70"
+   ],
+   "fuentes": [
+    "F09",
+    "F14",
+    "F70"
+   ],
+   "medidas": [
+    "C16-L1>cuello.z",
+    "C16-L2>cuello.z",
+    "C16-L3>cuello.z"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "cuello",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 16.487,
+   "max": 17.7,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "ancho = 2 × radio (Cuello)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "cuello",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": 16.487,
+   "max": 17.7,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "fondo = 2 × radio (Cuello)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "cuello",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 4.79,
+   "max": 5.9,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F14+F18",
+    "evidencia@F70"
+   ],
+   "fuentes": [
+    "F09",
+    "F14",
+    "F14+F18",
+    "F70"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Cuello)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "cuello",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "cerrada",
+   "min": 14.11,
+   "max": 14.8,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14+F18"
+   ],
+   "fuentes": [
+    "F09",
+    "F14+F18"
+   ],
+   "medidas": [
+    "C31-L1>cuello.zt",
+    "C31-L2>cuello.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "cuello",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>cuello.xc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "cuello",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>cuello.yc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "cuello",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "cerrada",
+   "min": 8.243,
+   "max": 8.85,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F09"
+   ],
+   "medidas": [
+    "C17-L1>cuello.radio",
+    "C17-L2>cuello.radio"
+   ],
+   "discordantes": [
+    "C17-L3>cuello.radio"
+   ],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "barril",
+   "variable": "x",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": -6.37,
+   "max": -4.65,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "anillos@F09"
+   ],
+   "fuentes": [
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Barril)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "barril",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": -2.16,
+   "max": -0.44,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "anillos@F09"
+   ],
+   "fuentes": [
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro en fondo = borde + mitad del tamaño (Barril)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "barril",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "cerrada",
+   "min": 14.11,
+   "max": 14.8,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F09",
+    "evidencia@F14+F18"
+   ],
+   "fuentes": [
+    "F09",
+    "F14+F18"
+   ],
+   "medidas": [
+    "C31-L1>barril.z",
+    "C31-L2>barril.z"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "barril",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 26.2,
+   "max": 27.64,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "anillos@F09"
+   ],
+   "fuentes": [
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "ancho = 2 × radio (Barril)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "barril",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": 26.2,
+   "max": 27.64,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "anillos@F09"
+   ],
+   "fuentes": [
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "fondo = 2 × radio (Barril)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "barril",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 18.14,
+   "max": 20.11,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "anillos@F09",
+    "evidencia@F09",
+    "evidencia@F14+F18"
+   ],
+   "fuentes": [
+    "F09",
+    "F14+F18"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Barril)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "barril",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 32.94,
+   "max": 34.22,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "anillos@F09"
+   ],
+   "fuentes": [
+    "F09"
+   ],
+   "medidas": [
+    "F09:barril.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "barril",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>barril.xc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "barril",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>barril.yc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "barril",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "acotada",
+   "min": 13.1,
+   "max": 13.82,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "anillos@F09"
+   ],
+   "fuentes": [
+    "F09"
+   ],
+   "medidas": [
+    "F09:barril.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "tambor",
+   "variable": "x",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": -6.061,
+   "max": -4.716,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F02",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Tambor)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "tambor",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": -1.851,
+   "max": -0.506,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F02",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro en fondo = borde + mitad del tamaño (Tambor)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "tambor",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 32.117,
+   "max": 34.103,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>tambor.z"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "tambor",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 26.331,
+   "max": 27.022,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F02",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "ancho = 2 × radio (Tambor)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "tambor",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": 26.331,
+   "max": 27.022,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F02",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "fondo = 2 × radio (Tambor)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "tambor",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 3.097,
+   "max": 6.483,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "anillos@F09"
+   ],
+   "fuentes": [
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Tambor)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "tambor",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 37.2,
+   "max": 38.6,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "anillos@F09"
+   ],
+   "fuentes": [
+    "F09"
+   ],
+   "medidas": [
+    "F09:tambor.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "tambor",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>tambor.xc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "tambor",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>tambor.yc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "tambor",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "acotada",
+   "min": 13.166,
+   "max": 13.511,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F02",
+    "F09"
+   ],
+   "medidas": [
+    "C01-L1>tambor.radio",
+    "C01-L2>tambor.radio",
+    "C01-L3>tambor.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda",
+   "variable": "x",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": -2.418,
+   "max": -1.141,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@Alamy",
+    "evidencia@F02",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "Alamy",
+    "F02",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Banda acristalada)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 1.792,
+   "max": 3.069,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@Alamy",
+    "evidencia@F02",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "Alamy",
+    "F02",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro en fondo = borde + mitad del tamaño (Banda acristalada)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 37.587,
+   "max": 39.913,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>banda.z"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 19.182,
+   "max": 19.737,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@Alamy",
+    "evidencia@F02",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "Alamy",
+    "F02",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "ancho = 2 × radio (Banda acristalada)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": 19.182,
+   "max": 19.737,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@Alamy",
+    "evidencia@F02",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "Alamy",
+    "F02",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "fondo = 2 × radio (Banda acristalada)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 0.158,
+   "max": 4.962,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Banda acristalada)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 40.071,
+   "max": 42.549,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>banda.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>banda.xc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>banda.yc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "banda",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "acotada",
+   "min": 9.591,
+   "max": 9.868,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@Alamy",
+    "evidencia@F02",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "Alamy",
+    "F02",
+    "F09"
+   ],
+   "medidas": [
+    "C04-L1>banda.radio",
+    "C04-L2>banda.radio",
+    "C04-L3>banda.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "visera",
+   "variable": "x",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": -5.125,
+   "max": -3.77,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@Alamy",
+    "evidencia@F01",
+    "evidencia@satélite"
+   ],
+   "fuentes": [
+    "Alamy",
+    "F01",
+    "satélite"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Visera)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "visera",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": -0.915,
+   "max": 0.44,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@Alamy",
+    "evidencia@F01",
+    "evidencia@satélite"
+   ],
+   "fuentes": [
+    "Alamy",
+    "F01",
+    "satélite"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro en fondo = borde + mitad del tamaño (Visera)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "visera",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 40.071,
+   "max": 42.549,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>visera.z"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "visera",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 24.44,
+   "max": 25.15,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@Alamy",
+    "evidencia@F01",
+    "evidencia@satélite"
+   ],
+   "fuentes": [
+    "Alamy",
+    "F01",
+    "satélite"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "ancho = 2 × radio (Visera)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "visera",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": 24.44,
+   "max": 25.15,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@Alamy",
+    "evidencia@F01",
+    "evidencia@satélite"
+   ],
+   "fuentes": [
+    "Alamy",
+    "F01",
+    "satélite"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "fondo = 2 × radio (Visera)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "visera",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": -0.645,
+   "max": 4.425,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Visera)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "visera",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 41.904,
+   "max": 44.496,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>visera.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "visera",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>visera.xc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "visera",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>visera.yc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "visera",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "acotada",
+   "min": 12.22,
+   "max": 12.575,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@Alamy",
+    "evidencia@F01",
+    "evidencia@satélite"
+   ],
+   "fuentes": [
+    "Alamy",
+    "F01",
+    "satélite"
+   ],
+   "medidas": [
+    "C03-L1>visera.radio",
+    "C03-L2>visera.radio",
+    "C03-L3>visera.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "remate",
+   "variable": "x",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": 2.084,
+   "max": 3.696,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro a lo ancho = borde + mitad del tamaño (Remate)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "remate",
+   "variable": "y",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 6.294,
+   "max": 7.906,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "centro en fondo = borde + mitad del tamaño (Remate)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "remate",
+   "variable": "z",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 41.904,
+   "max": 44.496,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>remate.z"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "remate",
+   "variable": "W",
+   "eje": "X",
+   "estado": "acotada",
+   "min": 9.509,
+   "max": 10.731,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "ancho = 2 × radio (Remate)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "remate",
+   "variable": "D",
+   "eje": "Y",
+   "estado": "acotada",
+   "min": 9.509,
+   "max": 10.731,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "fondo = 2 × radio (Remate)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "remate",
+   "variable": "H",
+   "eje": "Z",
+   "estado": "supuesta",
+   "min": 3.874,
+   "max": 8.236,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "anillos@F09"
+   ],
+   "fuentes": [
+    "F09"
+   ],
+   "medidas": [],
+   "discordantes": [],
+   "deducida_de": [
+    "cota superior = base + alto (Remate)"
+   ],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "remate",
+   "variable": "zt",
+   "eje": "Z",
+   "estado": "acotada",
+   "min": 48.37,
+   "max": 50.14,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "anillos@F09"
+   ],
+   "fuentes": [
+    "F09"
+   ],
+   "medidas": [
+    "F09:remate.zt"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "remate",
+   "variable": "xc",
+   "eje": "X",
+   "estado": "supuesta",
+   "min": 7.45,
+   "max": 8.45,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>remate.xc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "remate",
+   "variable": "yc",
+   "eje": "Y",
+   "estado": "supuesta",
+   "min": 11.66,
+   "max": 12.66,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [],
+   "fuentes": [],
+   "medidas": [
+    "modelo>remate.yc"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  },
+  {
+   "pieza": "remate",
+   "variable": "radio",
+   "eje": "XY",
+   "estado": "cerrada",
+   "min": 4.754,
+   "max": 5.366,
+   "al_menos": null,
+   "como_mucho": null,
+   "mecanismos": [
+    "evidencia@F01",
+    "evidencia@F09"
+   ],
+   "fuentes": [
+    "F01",
+    "F09"
+   ],
+   "medidas": [
+    "C02-L1>remate.radio",
+    "C02-L2>remate.radio"
+   ],
+   "discordantes": [],
+   "deducida_de": [],
+   "por_relacion_sin_comprobar": false,
+   "de_otra_epoca": false
+  }
+ ],
+ "minas": [],
+ "relaciones": [
+  {
+   "texto": "Cuello apoya sobre Columna",
+   "tipo": "apoya_sobre",
+   "estado": "compatible",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Barril apoya sobre Cuello",
+   "tipo": "apoya_sobre",
+   "estado": "compatible",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Cuello comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Cuello comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Barril comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Barril comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Tambor comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Tambor comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Banda acristalada comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Banda acristalada comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Visera comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Visera comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Remate comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Remate comparten centro",
+   "tipo": "mismo_centro",
+   "estado": "sin_comprobar",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Columna y Columna tienen igual ancho",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Cuello y Cuello tienen igual ancho",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Barril y Barril tienen igual ancho",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Tambor y Tambor tienen igual ancho",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Banda acristalada y Banda acristalada tienen igual ancho",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Visera y Visera tienen igual ancho",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null,
+   "grupo": null
+  },
+  {
+   "texto": "Remate y Remate tienen igual ancho",
+   "tipo": "igual",
+   "estado": "segura",
+   "detalle": null,
+   "grupo": null
+  }
+ ],
+ "relaciones_vistas": [],
+ "niveles": [
+  {
+   "nivel": 1,
+   "nombre": "volumen fundamental",
+   "piezas": [
+    {
+     "id": "base",
+     "nombre": "Base (planta baja y alas)",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "columna",
+     "nombre": "Columna",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "cuello",
+     "nombre": "Cuello",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "barril",
+     "nombre": "Barril",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "tambor",
+     "nombre": "Tambor",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "banda",
+     "nombre": "Banda acristalada",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "visera",
+     "nombre": "Visera",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    },
+    {
+     "id": "remate",
+     "nombre": "Remate",
+     "caras_atadas": [],
+     "espera_a": null,
+     "dentro_de": null,
+     "cara": null
+    }
+   ],
+   "atadas": 0,
+   "abierto": true
+  }
+ ],
+ "epoca_del_proyecto": null,
+ "cambios_entre_epocas": [],
+ "lecturas_discordantes": [
+  {
+   "pieza": "cuello",
+   "variable": "radio",
+   "medidas": [
+    "C17-L3>cuello.radio"
+   ],
+   "texto": "Cuello, radio: 2 fuentes coinciden en 8.24–8.85 m; se aparta la lectura de F02"
+  }
+ ],
+ "supuestos_descartados": [
+  {
+   "pieza": "barril",
+   "variable": "radio",
+   "texto": "Barril, radio: el supuesto de 14.99–15.99 m no cuadra con las medidas y se descarta"
+  }
+ ],
+ "cascada": [
+  {
+   "pieza": "base",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Base (planta baja y alas))",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    6.5,
+    8.0
+   ],
+   "texto": "Base (planta baja y alas), alto: sale 6.50–8.00 m por «cota superior = base + alto (Base (planta baja y alas))»"
+  },
+  {
+   "pieza": "base",
+   "variable": "xc",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Base (planta baja y alas))",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -2.6134004068374637,
+    -1.5466003942489621
+   ],
+   "texto": "Base (planta baja y alas), centro a lo ancho: sale -2.61–-1.55 m por «centro a lo ancho = borde + mitad del tamaño (Base (planta baja y alas))»"
+  },
+  {
+   "pieza": "base",
+   "variable": "yc",
+   "regla": "centro en fondo = borde + mitad del tamaño (Base (planta baja y alas))",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    47.73302352726459,
+    50.70197343528271
+   ],
+   "texto": "Base (planta baja y alas), centro en fondo: sale 47.73–50.70 m por «centro en fondo = borde + mitad del tamaño (Base (planta baja y alas))»"
+  },
+  {
+   "pieza": "columna",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Columna)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    8.399999999999999,
+    9.82
+   ],
+   "texto": "Columna, alto: sale 8.40–9.82 m por «cota superior = base + alto (Columna)»"
+  },
+  {
+   "pieza": "columna",
+   "variable": "W",
+   "regla": "ancho = 2 × radio (Columna)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    6.326548672566372,
+    6.767045454545455
+   ],
+   "texto": "Columna, ancho: sale 6.33–6.77 m por «ancho = 2 × radio (Columna)»"
+  },
+  {
+   "pieza": "columna",
+   "variable": "D",
+   "regla": "fondo = 2 × radio (Columna)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    6.326548672566372,
+    6.767045454545455
+   ],
+   "texto": "Columna, fondo: sale 6.33–6.77 m por «fondo = 2 × radio (Columna)»"
+  },
+  {
+   "pieza": "cuello",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Cuello)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    4.789999999999999,
+    5.900000000000002
+   ],
+   "texto": "Cuello, alto: sale 4.79–5.90 m por «cota superior = base + alto (Cuello)»"
+  },
+  {
+   "pieza": "cuello",
+   "variable": "W",
+   "regla": "ancho = 2 × radio (Cuello)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    16.48690476190476,
+    17.7
+   ],
+   "texto": "Cuello, ancho: sale 16.49–17.70 m por «ancho = 2 × radio (Cuello)»"
+  },
+  {
+   "pieza": "cuello",
+   "variable": "D",
+   "regla": "fondo = 2 × radio (Cuello)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    16.48690476190476,
+    17.7
+   ],
+   "texto": "Cuello, fondo: sale 16.49–17.70 m por «fondo = 2 × radio (Cuello)»"
+  },
+  {
+   "pieza": "barril",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Barril)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    18.139999999999997,
+    20.11
+   ],
+   "texto": "Barril, alto: sale 18.14–20.11 m por «cota superior = base + alto (Barril)»"
+  },
+  {
+   "pieza": "barril",
+   "variable": "W",
+   "regla": "ancho = 2 × radio (Barril)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    26.2,
+    27.64
+   ],
+   "texto": "Barril, ancho: sale 26.20–27.64 m por «ancho = 2 × radio (Barril)»"
+  },
+  {
+   "pieza": "barril",
+   "variable": "D",
+   "regla": "fondo = 2 × radio (Barril)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    26.2,
+    27.64
+   ],
+   "texto": "Barril, fondo: sale 26.20–27.64 m por «fondo = 2 × radio (Barril)»"
+  },
+  {
+   "pieza": "tambor",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Tambor)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    3.0967000000000056,
+    6.4833
+   ],
+   "texto": "Tambor, alto: sale 3.10–6.48 m por «cota superior = base + alto (Tambor)»"
+  },
+  {
+   "pieza": "tambor",
+   "variable": "W",
+   "regla": "ancho = 2 × radio (Tambor)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    26.331486146095717,
+    27.021846153846155
+   ],
+   "texto": "Tambor, ancho: sale 26.33–27.02 m por «ancho = 2 × radio (Tambor)»"
+  },
+  {
+   "pieza": "tambor",
+   "variable": "D",
+   "regla": "fondo = 2 × radio (Tambor)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    26.331486146095717,
+    27.021846153846155
+   ],
+   "texto": "Tambor, fondo: sale 26.33–27.02 m por «fondo = 2 × radio (Tambor)»"
+  },
+  {
+   "pieza": "banda",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Banda acristalada)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    0.15820000000000078,
+    4.961800000000004
+   ],
+   "texto": "Banda acristalada, alto: sale 0.16–4.96 m por «cota superior = base + alto (Banda acristalada)»"
+  },
+  {
+   "pieza": "banda",
+   "variable": "W",
+   "regla": "ancho = 2 × radio (Banda acristalada)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    19.181656626506022,
+    19.736936206528696
+   ],
+   "texto": "Banda acristalada, ancho: sale 19.18–19.74 m por «ancho = 2 × radio (Banda acristalada)»"
+  },
+  {
+   "pieza": "banda",
+   "variable": "D",
+   "regla": "fondo = 2 × radio (Banda acristalada)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    19.181656626506022,
+    19.736936206528696
+   ],
+   "texto": "Banda acristalada, fondo: sale 19.18–19.74 m por «fondo = 2 × radio (Banda acristalada)»"
+  },
+  {
+   "pieza": "visera",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Visera)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -0.6452999999999989,
+    4.4253
+   ],
+   "texto": "Visera, alto: sale -0.65–4.43 m por «cota superior = base + alto (Visera)»"
+  },
+  {
+   "pieza": "visera",
+   "variable": "W",
+   "regla": "ancho = 2 × radio (Visera)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    24.44,
+    25.150000000000002
+   ],
+   "texto": "Visera, ancho: sale 24.44–25.15 m por «ancho = 2 × radio (Visera)»"
+  },
+  {
+   "pieza": "visera",
+   "variable": "D",
+   "regla": "fondo = 2 × radio (Visera)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    24.44,
+    25.150000000000002
+   ],
+   "texto": "Visera, fondo: sale 24.44–25.15 m por «fondo = 2 × radio (Visera)»"
+  },
+  {
+   "pieza": "remate",
+   "variable": "H",
+   "regla": "cota superior = base + alto (Remate)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    3.8739999999999952,
+    8.235999999999997
+   ],
+   "texto": "Remate, alto: sale 3.87–8.24 m por «cota superior = base + alto (Remate)»"
+  },
+  {
+   "pieza": "remate",
+   "variable": "W",
+   "regla": "ancho = 2 × radio (Remate)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    9.508693181818183,
+    10.731044776119402
+   ],
+   "texto": "Remate, ancho: sale 9.51–10.73 m por «ancho = 2 × radio (Remate)»"
+  },
+  {
+   "pieza": "remate",
+   "variable": "D",
+   "regla": "fondo = 2 × radio (Remate)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    9.508693181818183,
+    10.731044776119402
+   ],
+   "texto": "Remate, fondo: sale 9.51–10.73 m por «fondo = 2 × radio (Remate)»"
+  },
+  {
+   "pieza": "columna",
+   "variable": "x",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Columna)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    4.066477272727273,
+    5.286725663716814
+   ],
+   "texto": "Columna, posición a lo ancho: sale 4.07–5.29 m por «centro a lo ancho = borde + mitad del tamaño (Columna)»"
+  },
+  {
+   "pieza": "columna",
+   "variable": "y",
+   "regla": "centro en fondo = borde + mitad del tamaño (Columna)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    8.276477272727274,
+    9.496725663716814
+   ],
+   "texto": "Columna, posición en fondo: sale 8.28–9.50 m por «centro en fondo = borde + mitad del tamaño (Columna)»"
+  },
+  {
+   "pieza": "cuello",
+   "variable": "x",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Cuello)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -1.3999999999999995,
+    0.20654761904761898
+   ],
+   "texto": "Cuello, posición a lo ancho: sale -1.40–0.21 m por «centro a lo ancho = borde + mitad del tamaño (Cuello)»"
+  },
+  {
+   "pieza": "cuello",
+   "variable": "y",
+   "regla": "centro en fondo = borde + mitad del tamaño (Cuello)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    2.8100000000000005,
+    4.41654761904762
+   ],
+   "texto": "Cuello, posición en fondo: sale 2.81–4.42 m por «centro en fondo = borde + mitad del tamaño (Cuello)»"
+  },
+  {
+   "pieza": "barril",
+   "variable": "x",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Barril)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -6.37,
+    -4.65
+   ],
+   "texto": "Barril, posición a lo ancho: sale -6.37–-4.65 m por «centro a lo ancho = borde + mitad del tamaño (Barril)»"
+  },
+  {
+   "pieza": "barril",
+   "variable": "y",
+   "regla": "centro en fondo = borde + mitad del tamaño (Barril)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -2.16,
+    -0.4399999999999995
+   ],
+   "texto": "Barril, posición en fondo: sale -2.16–-0.44 m por «centro en fondo = borde + mitad del tamaño (Barril)»"
+  },
+  {
+   "pieza": "tambor",
+   "variable": "x",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Tambor)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -6.0609230769230775,
+    -4.715743073047859
+   ],
+   "texto": "Tambor, posición a lo ancho: sale -6.06–-4.72 m por «centro a lo ancho = borde + mitad del tamaño (Tambor)»"
+  },
+  {
+   "pieza": "tambor",
+   "variable": "y",
+   "regla": "centro en fondo = borde + mitad del tamaño (Tambor)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -1.8509230769230776,
+    -0.5057430730478583
+   ],
+   "texto": "Tambor, posición en fondo: sale -1.85–-0.51 m por «centro en fondo = borde + mitad del tamaño (Tambor)»"
+  },
+  {
+   "pieza": "banda",
+   "variable": "x",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Banda acristalada)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -2.418468103264348,
+    -1.140828313253012
+   ],
+   "texto": "Banda acristalada, posición a lo ancho: sale -2.42–-1.14 m por «centro a lo ancho = borde + mitad del tamaño (Banda acristalada)»"
+  },
+  {
+   "pieza": "banda",
+   "variable": "y",
+   "regla": "centro en fondo = borde + mitad del tamaño (Banda acristalada)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    1.791531896735652,
+    3.069171686746989
+   ],
+   "texto": "Banda acristalada, posición en fondo: sale 1.79–3.07 m por «centro en fondo = borde + mitad del tamaño (Banda acristalada)»"
+  },
+  {
+   "pieza": "visera",
+   "variable": "x",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Visera)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -5.125000000000001,
+    -3.7700000000000014
+   ],
+   "texto": "Visera, posición a lo ancho: sale -5.13–-3.77 m por «centro a lo ancho = borde + mitad del tamaño (Visera)»"
+  },
+  {
+   "pieza": "visera",
+   "variable": "y",
+   "regla": "centro en fondo = borde + mitad del tamaño (Visera)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    -0.9150000000000009,
+    0.4399999999999995
+   ],
+   "texto": "Visera, posición en fondo: sale -0.92–0.44 m por «centro en fondo = borde + mitad del tamaño (Visera)»"
+  },
+  {
+   "pieza": "remate",
+   "variable": "x",
+   "regla": "centro a lo ancho = borde + mitad del tamaño (Remate)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    2.084477611940299,
+    3.695653409090908
+   ],
+   "texto": "Remate, posición a lo ancho: sale 2.08–3.70 m por «centro a lo ancho = borde + mitad del tamaño (Remate)»"
+  },
+  {
+   "pieza": "remate",
+   "variable": "y",
+   "regla": "centro en fondo = borde + mitad del tamaño (Remate)",
+   "antes": [
+    -Infinity,
+    Infinity
+   ],
+   "despues": [
+    6.294477611940299,
+    7.905653409090909
+   ],
+   "texto": "Remate, posición en fondo: sale 6.29–7.91 m por «centro en fondo = borde + mitad del tamaño (Remate)»"
+  }
+ ],
+ "jugadas": [
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "barril",
+   "eje": "X",
+   "variables": [
+    "x"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Barril: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "barril",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Barril: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "cuello",
+   "eje": "X",
+   "variables": [
+    "x"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Cuello: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "cuello",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Cuello: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "columna",
+   "eje": "X",
+   "variables": [
+    "x"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Columna: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "columna",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Columna: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "columna",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Columna: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "remate",
+   "eje": "X",
+   "variables": [
+    "x"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Remate: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "remate",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Remate: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "remate",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Remate: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "tambor",
+   "eje": "X",
+   "variables": [
+    "x"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Tambor: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "tambor",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Tambor: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "tambor",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Tambor: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "banda",
+   "eje": "X",
+   "variables": [
+    "x"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Banda acristalada: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "banda",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Banda acristalada: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "banda",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Banda acristalada: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "base",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Base (planta baja y alas): ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "base",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Base (planta baja y alas): fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "base",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Base (planta baja y alas): cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "visera",
+   "eje": "X",
+   "variables": [
+    "x"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Visera: posición a lo ancho: solo se apoya en un supuesto. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "visera",
+   "eje": "Y",
+   "variables": [
+    "y"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Visera: posición en fondo: solo se apoya en un supuesto. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 2,
+   "tipo": "supuesta",
+   "pieza": "visera",
+   "eje": "Z",
+   "variables": [
+    "z",
+    "H"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Visera: cota de la base y alto: solo se apoya en un supuesto. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "barril",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Barril: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "barril",
+   "eje": "XY",
+   "variables": [
+    "radio"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Barril: radio: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "barril",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Barril: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "barril",
+   "eje": "Z",
+   "variables": [
+    "H"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Barril: alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "cuello",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Cuello: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "cuello",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Cuello: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "cuello",
+   "eje": "Z",
+   "variables": [
+    "H"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Cuello: alto: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "columna",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Columna: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "columna",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Columna: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "remate",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Remate: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "remate",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Remate: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "remate",
+   "eje": "Z",
+   "variables": [
+    "zt"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Remate: cota superior: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "tambor",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Tambor: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "tambor",
+   "eje": "XY",
+   "variables": [
+    "radio"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Tambor: radio: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "tambor",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Tambor: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "tambor",
+   "eje": "Z",
+   "variables": [
+    "zt"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Tambor: cota superior: depende de una sola fuente o tiene un margen ancho. Hace falta un alzado, una sección o una foto desde el suelo."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "banda",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Banda acristalada: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "banda",
+   "eje": "XY",
+   "variables": [
+    "radio"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Banda acristalada: radio: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "banda",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Banda acristalada: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "visera",
+   "eje": "X",
+   "variables": [
+    "W"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Visera: ancho: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o un alzado de frente."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "visera",
+   "eje": "XY",
+   "variables": [
+    "radio"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Visera: radio: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba."
+  },
+  {
+   "prioridad": 3,
+   "tipo": "acotada",
+   "pieza": "visera",
+   "eje": "Y",
+   "variables": [
+    "D"
+   ],
+   "nivel": 1,
+   "espera_a": null,
+   "texto": "Visera: fondo: depende de una sola fuente o tiene un margen ancho. Hace falta una vista desde arriba o una vista de lado."
+  }
+ ]
+}

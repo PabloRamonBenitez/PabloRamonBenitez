@@ -1,0 +1,516 @@
+{
+ "edificio": "Hotel Panorama Štrbské Pleso",
+ "wikidata": "Q123571233",
+ "idiomas": [
+  "sk",
+  "en"
+ ],
+ "nombres": {
+  "sk": [
+   "Hotel Panorama"
+  ],
+  "en": [
+   "Hotel Panorama"
+  ]
+ },
+ "candidatas": 647,
+ "con_miniatura": 600,
+ "utiles_ordenadas": 61,
+ "por_fuente": {
+  "commons": 25,
+  "articulo": 29,
+  "pastvu": 7
+ },
+ "por_triaje": {
+  "aerea": 33,
+  "fachada": 23,
+  "detalle": 5
+ },
+ "tipo_info_top40": {
+  "aerea": 2,
+  "obra": 3,
+  "lateral_trasera": 17,
+  "archivo_bn": 7,
+  "frontal_calle": 6,
+  "maqueta": 1,
+  "plano_dibujo": 2,
+  "detalle": 2
+ },
+ "tipo_info_pertinentes": {
+  "aerea": 2,
+  "obra": 4,
+  "lateral_trasera": 26,
+  "archivo_bn": 10,
+  "frontal_calle": 9,
+  "maqueta": 1,
+  "plano_dibujo": 2,
+  "detalle": 7
+ },
+ "vistas": {
+  "grupos_total": 25,
+  "pertinentes": 61,
+  "grupos_en_top": 25,
+  "pertinentes_en_top": 40,
+  "max_por_grupo_en_top": 5
+ },
+ "por_pertinencia": {
+  "1.0": 61
+ },
+ "por_idioma_rendimiento": {
+  "sk": [
+   51,
+   4
+  ],
+  "en": [
+   122,
+   4
+  ]
+ },
+ "top20": [
+  {
+   "puntos": 0.81,
+   "pertinencia": 1.0,
+   "tipo_info": "aerea",
+   "titulo": "File:Štrbské Pleso Aerial 2018 1.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2018,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%C5%A0trbsk%C3%A9_Pleso_Aerial_2018_1.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.729,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:Panorama Hotel. Fortepan 60090.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 1975,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Panorama_Hotel._Fortepan_60090.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.729,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Slovakia High Tatras Sb61.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2008,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Slovakia_High_Tatras_Sb61.JPG",
+   "licencia": "CC BY 3.0"
+  },
+  {
+   "puntos": 0.648,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "File:Háttérben a Panorama Hotel. Fortepan 61316.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 1971,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:H%C3%A1tt%C3%A9rben_a_Panorama_Hotel._Fortepan_61316.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.648,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Restaurace a hotel Panorama, Štrbské pleso, srpen 2024.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2024,
+   "sector": 2,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Restaurace_a_hotel_Panorama,_%C5%A0trbsk%C3%A9_pleso,_srpen_2024.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.4471,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:StrbskePleso11Slovakia9.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2011,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:StrbskePleso11Slovakia9.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.4228,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Slovakia High Tatras Strbske Pleso 0379.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2006,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Slovakia_High_Tatras_Strbske_Pleso_0379.jpg",
+   "licencia": "CC BY 2.5"
+  },
+  {
+   "puntos": 0.4228,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:Štrbské Pleso15Slovakia1.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2015,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%C5%A0trbsk%C3%A9_Pleso15Slovakia1.JPG",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.4151,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://hotelpanorama.sk/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.4044,
+   "pertinencia": 1.0,
+   "tipo_info": "plano_dibujo",
+   "titulo": "Hotel Panorama | Architectuul",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://architectuul.com/architecture/hotel-panorama",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.3758,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "File:Panorama Hotel. Fortepan 60558.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 1972,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Panorama_Hotel._Fortepan_60558.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.3299,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "File:Panorama Hotel. Fortepan 61319.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 1971,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Panorama_Hotel._Fortepan_61319.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.2789,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "Hotel \"Panorama\"",
+   "fuente": "pastvu",
+   "triaje": "aerea",
+   "anio": 1970,
+   "sector": 1,
+   "pagina": "https://pastvu.com/p/1944251",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.2697,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Štrbské Pleso 16Slovakia14.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2016,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:%C5%A0trbsk%C3%A9_Pleso_16Slovakia14.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2365,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:StrbskePleso11Slovakia12a.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2011,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:StrbskePleso11Slovakia12a.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.2206,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Panorama Hotel Prague in 2011.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2011,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Panorama_Hotel_Prague_in_2011.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.2149,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:StrbskePleso10Slovakia44.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2010,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:StrbskePleso10Slovakia44.JPG",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.196,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "File:Panorama Hotel. Fortepan 60560.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 1972,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Panorama_Hotel._Fortepan_60560.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.1783,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:StrbskePleso12Slovakia41.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2012,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:StrbskePleso12Slovakia41.JPG",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.1651,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Hotel \"Panorama\"",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1975,
+   "sector": 2,
+   "pagina": "https://pastvu.com/p/1337130",
+   "licencia": "PastVu (ver página)"
+  }
+ ],
+ "dudosas_aparte": 47,
+ "umbral_dino": 0.571,
+ "por_verificar": [
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.349,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/d506a2b24d331eb1.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.288,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/4de81bf6ab33eda8.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.438,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/b17104b250f0d0e4.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.327,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/82a0a5c8e71a5e31.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.296,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/705399c029399766.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.296,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/30eb3ecea72e8903.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.303,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/aeb87735ca6a16ec.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.341,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/420d0f95ad9211ba.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.327,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/7b3773537569b31d.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.325,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/3eca3e53fafa57d4.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.343,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/767b786625c63c8f.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.283,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/5eb0dca99542cd00.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.295,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/9148d549a55a1a2c.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.296,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/592abcc88896ab74.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.295,
+   "titulo": "Hotel Panorama | Ubytovanie na Štrbskom Plese s wellnessom",
+   "pagina": "https://hotelpanorama.sk/",
+   "min": "min/9e5264251d6693bd.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.46,
+   "titulo": "Hotel Panorama / Zdeněk Řihák | Classics On Architecture Lab - Architecture Lab",
+   "pagina": "https://www.architecturelab.net/hotel-panorama-zdenek-rihak/",
+   "min": "min/dfdab1238023cf6f.jpg"
+  },
+  {
+   "tipo_info": "archivo_bn",
+   "sim": 0.569,
+   "titulo": "Hotel Panorama / Zdeněk Řihák | Classics On Architecture Lab - Architecture Lab",
+   "pagina": "https://www.architecturelab.net/hotel-panorama-zdenek-rihak/",
+   "min": "min/42bd25712ccdb8c6.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.301,
+   "titulo": "Obnovený hotel Panorama na Štrbském Plese | EARCH.cz",
+   "pagina": "https://www.earch.cz/architektura/clanek/obnoveny-hotel-panorama-na-strbskem-plese",
+   "min": "min/37c4438ef279aa92.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.555,
+   "titulo": "Obnovený hotel Panorama na Štrbském Plese | EARCH.cz",
+   "pagina": "https://www.earch.cz/architektura/clanek/obnoveny-hotel-panorama-na-strbskem-plese",
+   "min": "min/285d94f5dcbdb4a9.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.476,
+   "titulo": "Obnovený hotel Panorama na Štrbském Plese | EARCH.cz",
+   "pagina": "https://www.earch.cz/architektura/clanek/obnoveny-hotel-panorama-na-strbskem-plese",
+   "min": "min/21ded3189dc01d54.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.556,
+   "titulo": "Obnovený hotel Panorama na Štrbském Plese | EARCH.cz",
+   "pagina": "https://www.earch.cz/architektura/clanek/obnoveny-hotel-panorama-na-strbskem-plese",
+   "min": "min/2f419b2571fc27b7.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.295,
+   "titulo": "Obnovený hotel Panorama na Štrbském Plese | EARCH.cz",
+   "pagina": "https://www.earch.cz/architektura/clanek/obnoveny-hotel-panorama-na-strbskem-plese",
+   "min": "min/c7bd58f1ad3f9a7a.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.367,
+   "titulo": "Obnovený hotel Panorama na Štrbském Plese | EARCH.cz",
+   "pagina": "https://www.earch.cz/architektura/clanek/obnoveny-hotel-panorama-na-strbskem-plese",
+   "min": "min/f9ca4d38d1b6be53.jpg"
+  }
+ ],
+ "revision_manual": [],
+ "resultados_por_fuente_brutos": {
+  "pastvu": 30,
+  "commons_categoria «Hotel Panorama (Štrbské Pleso)»": 29,
+  "commons_cerca 400 m": 83,
+  "flickr panorama,štrba": 16,
+  "flickr panorama,strba": 1,
+  "articulos": 928,
+  "commons_busca": 255,
+  "openverse": 0
+ },
+ "web": {
+  "brutos": 0,
+  "relevantes": 0
+ },
+ "hosts_bloqueados": {
+  "api.openverse.org": "429, retry-after 30766 s ({\"detail\":\"Request was throttled. Expected available in 30766 seconds.\"})",
+  "upload.wikimedia.org": "429, retry-after 600 s (<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Wikimedia Error</title>\n<style>\n* { m)"
+ },
+ "fallos": {
+  "architektura-urbanizmus.sk": 1,
+  "autority.snk.sk": 2,
+  "spectator.sme.sk": 1,
+  "hotelce.com": 1,
+  "www.tripadvisor.ie": 1,
+  "api.openverse.org": 6,
+  "upload.wikimedia.org": 4
+ },
+ "sectores": {
+  "null": 51,
+  "2": 3,
+  "1": 3,
+  "3": 3,
+  "0": 1
+ },
+ "por_idioma_utiles": {
+  "-": 59,
+  "en": 1,
+  "sk": 1
+ }
+}

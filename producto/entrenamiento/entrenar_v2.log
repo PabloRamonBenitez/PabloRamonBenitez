@@ -1,0 +1,61 @@
+frecuencias [0.18, 0.386, 0.128, 0.013, 0.035, 0.025, 0.04, 0.016, 0.022, 0.102, 0.022, 0.031] 
+pesos [0.45, 0.31, 0.54, 1.71, 1.03, 1.21, 0.95, 1.53, 1.29, 0.6, 1.28, 1.09]
+[transformers] You passed `num_labels=12` which is incompatible to the `id2label` map of length `150`.
+Loading weights:   0%|          | 0/208 [00:00<?, ?it/s]Loading weights: 100%|██████████| 208/208 [00:00<00:00, 11509.44it/s]
+[transformers] [1mSegformerForSemanticSegmentation LOAD REPORT[0m from: /root/.cache/huggingface/hub/models--nvidia--segformer-b0-finetuned-ade-512-512/snapshots/489d5cd81a0b59fab9b7ea758d3548ebe99677da
+Key                           | Status   |                                                                                                      
+------------------------------+----------+------------------------------------------------------------------------------------------------------
+decode_head.classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([150, 256, 1, 1]) vs model:torch.Size([12, 256, 1, 1])
+decode_head.classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([150]) vs model:torch.Size([12])                      
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+{"ep": 1, "loss": 2.30753507311382, "val_miou": 0.1444388247398116, "val_acc": 0.5625783284505208, "val_ventana": 0.39685126089169853, "seg": 167.48422598838806}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 45.53it/s]
+{"ep": 2, "loss": 1.6733127870256939, "val_miou": 0.31782945021515957, "val_acc": 0.6421376546223958, "val_ventana": 0.532504366809985, "seg": 153.77070665359497}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 34.90it/s]
+{"ep": 3, "loss": 1.2086074636096047, "val_miou": 0.3681729499079703, "val_acc": 0.6356097751193577, "val_ventana": 0.5500548614306445, "seg": 139.24735355377197}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 35.30it/s]
+{"ep": 4, "loss": 1.0670865215952434, "val_miou": 0.4031363670824633, "val_acc": 0.6779915703667535, "val_ventana": 0.601685729880796, "seg": 139.97658562660217}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 40.27it/s]
+{"ep": 5, "loss": 0.993453756211296, "val_miou": 0.39509090052132523, "val_acc": 0.6850950453016493, "val_ventana": 0.5978831785394186, "seg": 148.8081841468811}
+{"ep": 6, "loss": 0.9273475531547789, "val_miou": 0.4286832459544445, "val_acc": 0.6819559733072916, "val_ventana": 0.6187738562521902, "seg": 147.07167530059814}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 40.25it/s]
+{"ep": 7, "loss": 0.8692795113911704, "val_miou": 0.43229277901216717, "val_acc": 0.694036865234375, "val_ventana": 0.5744810653784315, "seg": 143.0866937637329}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 36.62it/s]
+{"ep": 8, "loss": 0.8265601916918679, "val_miou": 0.44006433255811256, "val_acc": 0.698145039876302, "val_ventana": 0.5970378363497374, "seg": 150.29105353355408}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 38.07it/s]
+{"ep": 9, "loss": 0.8145947541509356, "val_miou": 0.434760262785161, "val_acc": 0.6962543063693576, "val_ventana": 0.6050133939480564, "seg": 148.77549076080322}
+{"ep": 10, "loss": 0.7682518391382127, "val_miou": 0.4408180126795284, "val_acc": 0.7029035780164931, "val_ventana": 0.6061523135058625, "seg": 152.73730564117432}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 33.28it/s]
+{"ep": 11, "loss": 0.7461827794710795, "val_miou": 0.4309002626297825, "val_acc": 0.6916164822048612, "val_ventana": 0.6312550238007012, "seg": 151.41880655288696}
+{"ep": 12, "loss": 0.7253646159928943, "val_miou": 0.44801417327818593, "val_acc": 0.7068440755208333, "val_ventana": 0.6293275291113687, "seg": 149.70304608345032}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 46.24it/s]
+{"ep": 13, "loss": 0.7276075955421205, "val_miou": 0.45055887186552496, "val_acc": 0.7030288696289062, "val_ventana": 0.6341545314373822, "seg": 144.37683486938477}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 27.73it/s]
+{"ep": 14, "loss": 0.7004979087246789, "val_miou": 0.4537458994970159, "val_acc": 0.7137971666124132, "val_ventana": 0.6111462351331763, "seg": 144.45995140075684}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 41.43it/s]
+{"ep": 15, "loss": 0.6680412538467891, "val_miou": 0.4539999248713236, "val_acc": 0.7067540486653646, "val_ventana": 0.6314194366055171, "seg": 150.78325128555298}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 46.95it/s]
+{"ep": 16, "loss": 0.6627984411186643, "val_miou": 0.45810802761591135, "val_acc": 0.7152274237738715, "val_ventana": 0.6343296801014774, "seg": 134.79646134376526}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 44.59it/s]
+{"ep": 17, "loss": 0.6456999300964295, "val_miou": 0.46536844083797463, "val_acc": 0.7229202270507813, "val_ventana": 0.6349539075254402, "seg": 136.76357054710388}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 45.12it/s]
+{"ep": 18, "loss": 0.65008021441717, "val_miou": 0.45974109932919843, "val_acc": 0.7087773640950521, "val_ventana": 0.6403018546369397, "seg": 136.33380556106567}
+{"ep": 19, "loss": 0.6267452836036682, "val_miou": 0.46172708008780505, "val_acc": 0.7199569702148437, "val_ventana": 0.6314452405180067, "seg": 136.85421872138977}
+{"ep": 20, "loss": 0.603766887906998, "val_miou": 0.4632460410328562, "val_acc": 0.7200515747070313, "val_ventana": 0.6218253160945747, "seg": 136.18095636367798}
+{"ep": 21, "loss": 0.6139897117539058, "val_miou": 0.46345583058362777, "val_acc": 0.7199078030056424, "val_ventana": 0.6450432351077493, "seg": 135.18161392211914}
+{"ep": 22, "loss": 0.5971873156608097, "val_miou": 0.4712019148010478, "val_acc": 0.7291295369466145, "val_ventana": 0.6374195006714741, "seg": 135.8835973739624}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 35.07it/s]
+{"ep": 23, "loss": 0.5906232297420502, "val_miou": 0.4715721904769501, "val_acc": 0.7276507907443577, "val_ventana": 0.6335941469824926, "seg": 138.4651324748993}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 44.74it/s]
+{"ep": 24, "loss": 0.5909087435593681, "val_miou": 0.47317432029138407, "val_acc": 0.7271603054470486, "val_ventana": 0.6476979969112379, "seg": 137.4859185218811}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 40.30it/s]
+{"ep": 25, "loss": 0.5717572768529257, "val_miou": 0.4729656832681374, "val_acc": 0.727622307671441, "val_ventana": 0.6430522013535956, "seg": 142.35667181015015}
+{"ep": 26, "loss": 0.5678254006400941, "val_miou": 0.47499207460545906, "val_acc": 0.7293613009982639, "val_ventana": 0.6408624916049153, "seg": 138.16087293624878}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 45.34it/s]
+{"ep": 27, "loss": 0.5623737691886841, "val_miou": 0.47283601462465424, "val_acc": 0.7275755140516493, "val_ventana": 0.641561543370296, "seg": 133.9476375579834}
+{"ep": 28, "loss": 0.5614584575569819, "val_miou": 0.476993090642219, "val_acc": 0.732263692220052, "val_ventana": 0.6404123880607225, "seg": 132.91664242744446}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 41.97it/s]
+{"ep": 29, "loss": 0.5666776791451469, "val_miou": 0.4744759432147137, "val_acc": 0.729673088921441, "val_ventana": 0.6398452205687534, "seg": 134.57320547103882}
+{"ep": 30, "loss": 0.5658442732833681, "val_miou": 0.47480954679988924, "val_acc": 0.7292348225911458, "val_ventana": 0.6426110332384034, "seg": 134.96978425979614}

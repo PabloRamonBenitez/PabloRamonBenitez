@@ -1,0 +1,136 @@
+{
+ "formato": 1,
+ "decisiones": [
+  {
+   "id": "D-E1",
+   "orden": "E1",
+   "texto": "19 módulos (aletas)",
+   "magnitud": "n_aletas",
+   "op": "==",
+   "valor": 19,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E2a",
+   "orden": "E2",
+   "texto": "Sin ángulo de 90° en la parte de atrás de la L",
+   "magnitud": "esquinas_90_atras",
+   "op": "==",
+   "valor": 0,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E2b",
+   "orden": "E2",
+   "texto": "Línea posterior paralela al chaflán",
+   "magnitud": "posterior_vs_chaflan",
+   "op": "<=",
+   "valor": 3.6,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E3a",
+   "orden": "E3",
+   "texto": "Triangulación A–B 7,3",
+   "magnitud": "tri_AB",
+   "op": "==",
+   "valor": 7.3,
+   "tolerancia": 0.05,
+   "vigente": true
+  },
+  {
+   "id": "D-E3b",
+   "orden": "E3",
+   "texto": "Triangulación A–C 16,66",
+   "magnitud": "tri_AC",
+   "op": "==",
+   "valor": 16.66,
+   "tolerancia": 0.05,
+   "vigente": true
+  },
+  {
+   "id": "D-E3c",
+   "orden": "E3",
+   "texto": "Triangulación A–D 106,69",
+   "magnitud": "tri_AD",
+   "op": "==",
+   "valor": 106.69,
+   "tolerancia": 0.1,
+   "vigente": true
+  },
+  {
+   "id": "D-E3d",
+   "orden": "E3",
+   "texto": "D–C con error ≤ 1,5 %",
+   "magnitud": "tri_DC_error",
+   "op": "<=",
+   "valor": 1.5,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E4",
+   "orden": "E4",
+   "texto": "Ala larga sin tacón en planta (el muro del testero sale 0,60, cota 36: eso no es tacón)",
+   "magnitud": "tramos_tacon",
+   "op": "==",
+   "valor": 0,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E8",
+   "orden": "E8",
+   "texto": "Visera medida, no de memoria: 12,23 (planta y alzado, 01/12)",
+   "magnitud": "radio_visera",
+   "op": "==",
+   "valor": 12.23,
+   "tolerancia": 0.01,
+   "vigente": true
+  },
+  {
+   "id": "D-E5",
+   "orden": "E5",
+   "texto": "Base de la torre en ángulo recto: fondo del barril plano",
+   "magnitud": "fondo_barril",
+   "op": "==",
+   "valor": 0.0,
+   "tolerancia": 0.01,
+   "vigente": true
+  },
+  {
+   "id": "D-E7a",
+   "orden": "E7",
+   "texto": "Letrero САЛЮТ ×2",
+   "magnitud": "letrero_palabras",
+   "op": "==",
+   "valor": 2,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E7b",
+   "orden": "E7",
+   "texto": "Letrero en arco (no plano)",
+   "magnitud": "letrero_arco",
+   "op": ">",
+   "valor": 0.0,
+   "tolerancia": 0,
+   "vigente": true
+  },
+  {
+   "id": "D-E8-antigua",
+   "orden": "E8",
+   "texto": "Visera R 12,9 (ORDENES.md)",
+   "magnitud": null,
+   "op": null,
+   "valor": null,
+   "tolerancia": null,
+   "vigente": false,
+   "nota": "Sustituida: Pablo (01/12) no la recuerda y pide medirla. Medida en planta y alzado: 12,23 (decisión D-E8)."
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{"_nota": "Etiquetas puestas a mano por Claude mirando las láminas maqueta_salut/fotos_F01-F24.png y fotos_F25-F46.png, ANTES de ejecutar el clasificador. Ambiguas (recortes de aérea muy cerrados, vistas desde ventana): excluidas.",
+ "fachada": ["F02","F03","F04","F06","F09","F14","F15","F18","F19"],
+ "aerea": ["F01","F07","F08","F23","F24","F26","F29","F31","F41"],
+ "detalle": ["F10","F11","F12","F16","F17"],
+ "maqueta_render": ["F05","F20","F21","F22","F28","F34","F42","F43","F45"],
+ "mapa_satelite": ["F35","F36","F37","F38","F39"],
+ "plano_dibujo": ["F30","F40","F46"],
+ "excluidas_ambiguas": ["F13","F25","F27","F32","F33","F44"]}

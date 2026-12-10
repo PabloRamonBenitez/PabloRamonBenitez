@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fotos del edificio</title>
+<style>
+:root{--bg:#fff;--ink:#121619;--mute:#5b636a;--line:#dde2e6;--ok:#2f9e5b;--okf:#e3f5ea;--no:#c62828;--nof:#fbe9e9;--acc:#1d4ed8;--sug:#d9a400}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.cab{padding:22px max(4vw,16px) 14px;border-bottom:1px solid var(--line);display:grid;gap:14px}
+h1{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.1}
+form.busca{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px}
+input[type=text]{font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px}
+button{font:inherit;font-weight:700;padding:11px 16px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;min-height:44px}
+button.sec{background:#fff;color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.estado{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:15px}
+.estado b{font-size:22px}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:18px max(4vw,16px)}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.filtro button{padding:7px 12px;min-height:36px;font-size:14px}
+.filtro button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.foto{border:2px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;background:#fff}
+.foto.a{border-color:var(--ok)}.foto.q{border-color:var(--no);opacity:.6}
+.foto img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eef1f3}
+.inf{padding:8px 10px;font-size:13px;display:grid;gap:3px}
+.prop{font-weight:700}
+.prop.si{color:var(--ok)}.prop.no{color:var(--mute)}
+.mia{font-size:12px;font-weight:700;color:var(--acc)}
+.bot{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.bot button{border:0;border-radius:0;min-height:40px;background:#fff;color:var(--ink);font-size:14px}
+.bot button.a.on{background:var(--ok);color:#fff}.bot button.q.on{background:var(--no);color:#fff}
+.lado{display:grid;gap:14px;align-content:start}
+.caja{border:1.5px solid var(--line);border-radius:10px;padding:14px}
+.caja h2{margin:0 0 8px;font-size:16px}
+.subir{display:block;border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--mute);cursor:pointer}
+.subir.enc{border-color:var(--acc);color:var(--acc)}
+.reg{font:12px/1.45 ui-monospace,monospace;color:var(--mute);max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.aviso{padding:10px 12px;border-radius:8px;background:var(--nof);color:var(--no);font-size:14px}
+.bien{padding:10px 12px;border-radius:8px;background:var(--okf);color:var(--ok);font-size:14px;overflow-wrap:anywhere}
+.vacio{padding:40px 10px;text-align:center;color:var(--mute)}
+@media(max-width:820px){.cuerpo{grid-template-columns:minmax(0,1fr)}form.busca{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="cab">
+  <h1>Fotos del edificio</h1>
+  <form class="busca" id="busca">
+    <input type="text" id="nombre" placeholder="Nombre del edificio" autocomplete="off" required>
+    <input type="text" id="sitio" placeholder="Sitio: ciudad o dirección" autocomplete="off" required>
+    <button type="submit">Buscar las mejores fotos</button>
+  </form>
+  <div class="estado" id="estado"><span class="mute">Escribe el nombre y el sitio: el agente busca en internet (sin búsquedas de pago) y te propone las mejores.</span></div>
+</div>
+<div class="cuerpo">
+  <main>
+    <div class="barra">
+      <div class="filtro" id="filtro"></div>
+      <button class="sec" id="aceptar" disabled>Aceptar lo que propone el agente</button>
+    </div>
+    <div class="rejilla" id="rejilla"><div class="vacio">Aquí saldrán las fotos que encuentre el agente y las que subas tú.</div></div>
+  </main>
+  <aside class="lado">
+    <div class="caja"><h2>Tus fotos</h2>
+      <label class="subir" id="subir">Arrastra aquí fotos de tu ordenador o pulsa para elegirlas<input type="file" id="archivos" accept="image/*" multiple hidden></label></div>
+    <div class="caja"><h2>La carpeta</h2>
+      <p style="margin:0 0 10px;font-size:14px;color:var(--mute)">Solo entran las fotos que aceptes. Va a una carpeta de tu ordenador, nunca al repositorio.</p>
+      <button id="carpeta" disabled style="width:100%">Hacer la carpeta con las aceptadas</button>
+      <div id="msg" style="margin-top:10px"></div></div>
+    <div class="caja"><h2>Lo que está haciendo el agente</h2><div class="reg" id="reg">—</div></div>
+  </aside>
+</div>
+<script>
+{
+let P=null, filtro="todas";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FILTROS=[["todas","Todas"],["propuestas","Propone el agente"],["aceptadas","Aceptadas"],["sin","Sin decidir"],["mias","Mías"]];
+async function api(ruta,cuerpo,cab){const r=await fetch(ruta,{method:cuerpo===undefined?"GET":"POST",body:cuerpo,headers:cab||{"Content-Type":"application/json"}});const j=await r.json();if(!r.ok)throw new Error(j.error||"error");return j}
+function ver(f){if(filtro=="propuestas")return f.propone=="aceptar";if(filtro=="aceptadas")return f.decision=="aceptar";if(filtro=="sin")return f.decision==null;if(filtro=="mias")return f.origen=="usuario";return true}
+function pinta(){
+  if(!P||!P.nombre){return}
+  const r=P.resumen,b=P.busqueda||{};
+  const est={sin_empezar:"sin empezar",buscando:"buscando…",hecha:"búsqueda hecha",error:"la búsqueda ha fallado"}[b.estado]||b.estado;
+  $("estado").innerHTML=`<span><b>${esc(P.nombre)}</b> · ${esc(P.sitio)}</span><span>${esc(est)}</span><span><b>${r.encontradas}</b> encontradas</span><span><b>${r.propuestas}</b> propone el agente</span><span><b>${r.subidas}</b> tuyas</span><span><b>${r.aceptadas}</b> aceptadas</span>`+(b.estado=="error"?`<span class="aviso">El agente se ha cortado al comprobar las fotos: es un fallo del programa, no de la búsqueda.${b.rescatadas?` Se enseñan las ${b.rescatadas} que llegó a bajar, sin verificar: decide tú.`:""}</span>`:"");
+  $("filtro").innerHTML=FILTROS.map(([k,t])=>`<button class="sec ${k==filtro?"on":""}" data-f="${k}">${t}</button>`).join(" ");
+  const L=P.fotos.filter(ver);
+  $("rejilla").innerHTML=L.length?L.map(f=>{const cls=f.decision=="aceptar"?"a":f.decision=="quitar"?"q":"";
+    return `<div class="foto ${cls}"><img loading="lazy" src="${esc(f.ver)}" alt=""><div class="inf">${f.origen=="usuario"?'<span class="mia">Tuya</span>':""}
+    <span class="prop ${f.propone=="aceptar"?"si":"no"}">${f.propone=="aceptar"?"El agente propone aceptarla":"El agente propone quitarla"}</span><span>${esc(f.por_que)}</span>
+    <span style="color:var(--mute)">${esc([f.fuente,f.ano,f.licencia].filter(Boolean).join(" · "))}</span></div>
+    <div class="bot"><button class="a ${f.decision=="aceptar"?"on":""}" data-id="${esc(f.id)}" data-d="aceptar">Aceptar</button><button class="q ${f.decision=="quitar"?"on":""}" data-id="${esc(f.id)}" data-d="quitar">Quitar</button></div></div>`}).join(""):`<div class="vacio">${b.estado=="buscando"?"El agente está buscando: las fotos salen aquí en cuanto acabe.":"No hay fotos con este filtro."}</div>`;
+  $("reg").textContent=(P.registro||[]).join("\n")||"—";
+  $("aceptar").disabled=!P.fotos.some(f=>f.decision==null);
+  $("carpeta").disabled=!P.fotos.some(f=>f.decision=="aceptar");
+}
+async function carga(){try{const j=await api("/api/proyecto");if(j.nombre){P=j;pinta()}}catch(e){}}
+$("busca").addEventListener("submit",async e=>{e.preventDefault();try{P=await api("/api/crear",JSON.stringify({nombre:$("nombre").value,sitio:$("sitio").value}));pinta()}catch(err){$("estado").innerHTML=`<span class="aviso">${esc(err.message)}</span>`}});
+$("filtro").addEventListener("click",e=>{const b=e.target.closest("button");if(b){filtro=b.dataset.f;pinta()}});
+$("rejilla").addEventListener("click",async e=>{const b=e.target.closest("button[data-id]");if(!b)return;const f=P.fotos.find(x=>x.id==b.dataset.id);const d=f.decision==b.dataset.d?null:b.dataset.d;P=await api("/api/decidir",JSON.stringify({id:b.dataset.id,decision:d}));pinta()});
+$("aceptar").addEventListener("click",async()=>{P=await api("/api/aceptar_propuestas","{}");pinta()});
+async function sube(files){for(const f of files){try{P=await api("/api/subir",f,{"X-Nombre":encodeURIComponent(f.name)})}catch(err){$("msg").innerHTML=`<div class="aviso">${esc(err.message)}</div>`}}pinta()}
+$("archivos").addEventListener("change",e=>sube(e.target.files));
+const z=$("subir");["dragenter","dragover"].forEach(t=>z.addEventListener(t,e=>{e.preventDefault();z.classList.add("enc")}));["dragleave","drop"].forEach(t=>z.addEventListener(t,e=>{e.preventDefault();z.classList.remove("enc")}));z.addEventListener("drop",e=>sube(e.dataTransfer.files));
+$("carpeta").addEventListener("click",async()=>{try{const j=await api("/api/carpeta","{}");P=j;pinta();$("msg").innerHTML=`<div class="bien">Carpeta hecha: ${j.hecha.fotos} fotos en ${esc(j.hecha.donde)}</div>`}catch(err){$("msg").innerHTML=`<div class="aviso">${esc(err.message)}</div>`}});
+carga();setInterval(()=>{if(P&&P.busqueda&&P.busqueda.estado=="buscando")carga()},3000);
+}
+</script></body></html>

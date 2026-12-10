@@ -1,0 +1,49 @@
+{
+ "n": 40,
+ "acierto_deja_uno_fuera": 0.825,
+ "por_clase": {
+  "aerea": "8/9",
+  "detalle": "4/5",
+  "fachada": "6/9",
+  "mapa_satelite": "5/5",
+  "maqueta_render": "8/9",
+  "plano_dibujo": "2/3"
+ },
+ "errores": [
+  {
+   "foto": "F03",
+   "verdad": "fachada",
+   "combinado": "maqueta_render"
+  },
+  {
+   "foto": "F04",
+   "verdad": "fachada",
+   "combinado": "aerea"
+  },
+  {
+   "foto": "F06",
+   "verdad": "fachada",
+   "combinado": "aerea"
+  },
+  {
+   "foto": "F07",
+   "verdad": "aerea",
+   "combinado": "maqueta_render"
+  },
+  {
+   "foto": "F10",
+   "verdad": "detalle",
+   "combinado": "fachada"
+  },
+  {
+   "foto": "F21",
+   "verdad": "maqueta_render",
+   "combinado": "detalle"
+  },
+  {
+   "foto": "F46",
+   "verdad": "plano_dibujo",
+   "combinado": "maqueta_render"
+  }
+ ]
+}

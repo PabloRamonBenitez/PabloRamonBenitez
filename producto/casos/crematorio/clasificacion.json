@@ -1,0 +1,391 @@
+{
+ "formato": 1,
+ "quien": "Claude, mirando cada imagen (05/12, noche)",
+ "nota": "Las cuatro fotos del expediente antiguo son las mismas que trajo el buscador con otro nombre (misma_que): se clasifican igual que su gemela, que se revisa a la vez. Los tres documentos son textos. 06/12, tarde: Claude añade de qué lado está hecha cada foto de las salas (frente, costado, detrás o esquina), mirando la hoja de contactos, para que la cadena elija la más de frente y la más de lado.",
+ "respuestas": [
+  {
+   "id": "F0c6c71",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ],
+   "misma_que": "0c6c71222ef914"
+  },
+  {
+   "id": "0c6c71222ef914",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ]
+  },
+  {
+   "id": "F33f8f2",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "detras",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "plataforma"
+   ],
+   "misma_que": "33f8f281859b4e"
+  },
+  {
+   "id": "33f8f281859b4e",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "detras",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "plataforma"
+   ]
+  },
+  {
+   "id": "F6aa35d",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "misma_que": "6aa35df01b134b"
+  },
+  {
+   "id": "6aa35df01b134b",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte"
+   ]
+  },
+  {
+   "id": "Fa37b6c",
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma",
+    "plaza"
+   ],
+   "misma_que": "a37b6c82662557"
+  },
+  {
+   "id": "a37b6c82662557",
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma",
+    "plaza"
+   ]
+  },
+  {
+   "id": "wikipedia_uk",
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "istpravda",
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "prozorro_2026",
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "lado": null,
+   "partes": []
+  },
+  {
+   "id": "1909899375c199",
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma",
+    "plaza"
+   ],
+   "objetos": [
+    "furgoneta_techo_alto",
+    "persona_adulta"
+   ]
+  },
+  {
+   "id": "a37b6c82662557",
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma",
+    "plaza"
+   ],
+   "objetos": [
+    "persona_adulta"
+   ]
+  },
+  {
+   "id": "fe89db13e8f15e",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "costado",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ]
+  },
+  {
+   "id": "73b279f9032817",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "detras",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "centro"
+   ]
+  },
+  {
+   "id": "8a52a1753297a6",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ]
+  },
+  {
+   "id": "7fd6101bd77b2e",
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "costado",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ]
+  },
+  {
+   "id": "40a3d4fcbf2af4",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ]
+  },
+  {
+   "id": "c1ad498b9c667f",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma"
+   ]
+  },
+  {
+   "id": "cb08ef61211d84",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "detras",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "centro"
+   ]
+  },
+  {
+   "id": "8709420c3e4f1c",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "centro"
+   ]
+  },
+  {
+   "id": "f11fbc7766438e",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur|sala_norte"
+   ]
+  },
+  {
+   "id": "63886a596b7e77",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur|sala_norte"
+   ]
+  },
+  {
+   "id": "0693284ef5d34c",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "costado",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma"
+   ]
+  },
+  {
+   "id": "4ee596c1b5ba97",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "costado",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ]
+  },
+  {
+   "id": "7fa4b936572a2a",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte"
+   ]
+  },
+  {
+   "id": "c5085fb07d1034",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "detras",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "centro"
+   ]
+  },
+  {
+   "id": "baa2d4c03a060c",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "detras",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "centro",
+    "plataforma"
+   ]
+  },
+  {
+   "id": "7cb8ceeb041ba8",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "centro"
+   ]
+  },
+  {
+   "id": "b76f867df788a1",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur|sala_norte"
+   ]
+  },
+  {
+   "id": "03c27c565501e6",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur|sala_norte"
+   ]
+  },
+  {
+   "id": "9a2d77b7447d29",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "frente",
+   "partes": [
+    "sala_sur|sala_norte"
+   ]
+  },
+  {
+   "id": "1c7ad9e7d6c515",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "detras",
+   "partes": [
+    "centro",
+    "sala_sur",
+    "sala_norte"
+   ]
+  },
+  {
+   "id": "f8291ed7eff833",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "detras",
+   "partes": [
+    "centro",
+    "plataforma",
+    "sala_sur",
+    "sala_norte"
+   ]
+  },
+  {
+   "id": "e95843b2571e65",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur|sala_norte"
+   ]
+  },
+  {
+   "id": "6291c75540a4bd",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur|sala_norte"
+   ]
+  },
+  {
+   "id": "304452dd0443b0",
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "lado": "esquina",
+   "partes": [
+    "sala_sur|sala_norte"
+   ]
+  }
+ ],
+ "aplicada": {
+  "huella": "ba173fe099be",
+  "fecha": "2026-12-06T21:40:57",
+  "aceptadas": 37,
+  "rechazadas": [],
+  "discrepancias": []
+ }
+}

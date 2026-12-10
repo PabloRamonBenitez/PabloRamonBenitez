@@ -1,0 +1,138 @@
+<title>Arquitectura del método</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: el sistema, sin edificios
+   IDEA un diagrama de flujo: entradas → ocho etapas → salida, con las piezas de cada etapa
+   PICTURE las etapas en columnas; cada pieza con tres marcas: existe, funciona, conectada
+   COLOUR blanco, tinta casi negra, verde #2f9e5b hecho, amarillo #d9a400 falta, rojo para «no»
+   TYPE Manrope 800 + Manrope
+   LAYOUT título y recuento arriba; el flujo en una fila que se parte en dos o una columna en pantallas estrechas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111416);--ink:light-dark(#121619,#eef1f3);--mute:light-dark(#555d63,#a9b1b7);--line:light-dark(#d9dee2,#2b3135);--ok:light-dark(#dcf3e4,#173a26);--okb:light-dark(#2f9e5b,#4cc27c);--fa:light-dark(#fdf1c7,#3d3313);--fab:light-dark(#d9a400,#f2c230);--no:light-dark(#c62828,#ff7a7a);--per:light-dark(#eef1f4,#1b2024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1500px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.lead{max-width:76ch;margin:0 0 16px;color:var(--mute)}
+.ley{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+.ley span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:22px;height:16px;border-radius:4px;border:2px solid}
+.sw.ok{background:var(--ok);border-color:var(--okb)}.sw.fa{background:var(--fa);border-color:var(--fab)}
+.resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0 0}
+.cifra{border-top:3px solid var(--ink);padding-top:8px}
+.cifra b{display:block;font-size:30px;line-height:1.1}
+.cifra span{font-size:14px;color:var(--mute)}
+.entradas{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-bottom:14px}
+.flujo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.etapa{background:var(--per);border-radius:12px;padding:10px;display:grid;gap:10px;align-content:start;position:relative}
+.etapa>h2{margin:2px 4px 0;font-size:16px;font-weight:800;display:flex;gap:8px;align-items:baseline}
+.etapa>h2 i{font-style:normal;font-size:13px;color:var(--mute);font-weight:700}
+.etapa>.sale{font-size:12px;color:var(--mute);margin:0 4px}
+.pz{border:2px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--bg)}
+.pz.ok{background:var(--ok);border-color:var(--okb)}.pz.fa{background:var(--fa);border-color:var(--fab)}
+.pz h3{margin:0;font-size:14px;font-weight:800;line-height:1.3}
+.marcas{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.m{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--bg);white-space:nowrap}
+.m.si{color:var(--okb)}.m.no{color:var(--no)}.m.sp{color:var(--mute)}
+.pz p{margin:4px 0 0;font-size:13.5px}
+.pz .falta{color:var(--mute)}
+.trans{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-top:14px}
+h2.sec{font-size:20px;margin:0 0 10px}
+@media(max-width:1100px){.flujo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.flujo{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="band">
+  <h1>El método, pieza a pieza: qué existe, qué funciona y qué está conectado</h1>
+  <p class="lead">El sistema que va del nombre de un edificio cualquiera a su volumen 3D comprobado. Sin edificios: cada pieza se juzga por lo que hace con cualquiera. «Funciona» quiere decir que una prueba lo demuestra con datos de verdad conocida; «conectada», que el camino la llama solo, sin nadie en medio.</p>
+  <div class="ley">
+    <span><i class="sw ok"></i>hecho</span>
+    <span><i class="sw fa"></i>falta o a medias</span>
+    <span><b class="m si">funciona</b><b class="m no">no funciona</b><b class="m sp">sin probar</b></span>
+    <span><b class="m si">conectada</b><b class="m no">suelta</b></span>
+  </div>
+  <div class="resumen" id="resumen"></div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <h2 class="sec">Lo que ponen las personas</h2>
+  <div class="entradas" id="entradas"></div>
+  <h2 class="sec">Las ocho etapas del camino</h2>
+  <div class="flujo" id="flujo"></div>
+  <h2 class="sec" style="margin-top:22px">Lo que sostiene a todas</h2>
+  <div class="trans" id="trans"></div>
+</div>
+
+<script>
+{
+// e: ok hecho | fa falta;  f: si | no | sp;  c: si conectada | no suelta
+const ENTRADAS=[
+ {n:"El encargo: el nombre del edificio y dónde está",e:"fa",f:"si",c:"si",hoy:"Un archivo que el camino lee.",falta:"Falta la pantalla donde escribirlo."},
+ {n:"Las medidas de Google Earth",e:"fa",f:"si",c:"si",hoy:"Un archivo; cada escala lo cita por su nombre.",falta:"Falta la pantalla para darlas."},
+ {n:"Las marcas del lector: píxeles, de qué pieza y qué borde es cada cosa",e:"fa",f:"si",c:"si",hoy:"Un formato fijo, sin ninguna cuenta; el camino se para y dice qué imágenes marcar.",falta:"Falta la pantalla para marcar, y que el programa proponga los bordes y el lector solo confirme."}
+];
+const ETAPAS=[
+ {n:"Buscar",sale:"lo encontrado, con cada consulta",pz:[
+  {n:"Buscar con red: identificar el edificio y recoger fotos, planos y textos",e:"fa",f:"sp",c:"no",hoy:"El código existe, con fuentes gratuitas y búsquedas de pago a 0.",falta:"Sin lanzar desde el 01/12 y fuera del camino: el camino solo repite una búsqueda guardada."},
+  {n:"Repetir una búsqueda guardada, sin red",e:"ok",f:"si",c:"si",hoy:"Da siempre lo mismo y no gasta.",falta:""},
+  {n:"Lo que pide el método vuelve al buscador",e:"fa",f:"si",c:"no",hoy:"Cada petición se convierte en una consulta ligada a ella.",falta:"Nadie la lanza: la búsqueda con red está suelta."}
+ ]},
+ {n:"Clasificar",sale:"de cada imagen, qué es y para qué sirve",pz:[
+  {n:"¿Es el edificio?",e:"ok",f:"si",c:"si",hoy:"Con un conjunto de fotos etiquetadas: de las que da por buenas, todas lo son; encuentra 2 de cada 3.",falta:"El umbral se ajustó con ese mismo conjunto: hace falta un segundo para confirmarlo."},
+  {n:"Qué vista es: calle, aérea, cenital, interior",e:"ok",f:"si",c:"si",hoy:"Acierta 19 de cada 20.",falta:""},
+  {n:"Desde qué lado está hecha",e:"fa",f:"no",c:"si",hoy:"Con la posición de la cámara, acierta 1 de cada 2 (se pide 9 de cada 10).",falta:"Le falta saber hacia dónde mira el frente del edificio."},
+  {n:"Elegir las 30–50 mejores, repartidas por lados",e:"fa",f:"sp",c:"no",hoy:"Existe dentro del buscador con red.",falta:"Suelta, como el buscador."}
+ ]},
+ {n:"Leer",sale:"lo marcado de cada imagen del edificio",pz:[
+  {n:"El algoritmo entrenado propone forjados, filas y huecos",e:"fa",f:"sp",c:"no",hoy:"Cuenta bien plantas y paso en fachadas dibujadas y dice «no aplica» cuando no puede.",falta:"Sin probar con fotos reales, y el camino no lo llama."},
+  {n:"El lector marca y confirma",e:"ok",f:"si",c:"si",hoy:"Solo dice qué es cada cosa; ninguna cuenta.",falta:""},
+  {n:"Los bordes se leen solos y el lector solo dice de qué pieza son",e:"fa",f:"no",c:"no",hoy:"No existe.",falta:"Sin hacer (spec E11)."}
+ ]},
+ {n:"Medir",sale:"las tres vistas en metros, con su margen",pz:[
+  {n:"Escala desde una medida de Google",e:"ok",f:"si",c:"si",hoy:"En la imagen de arriba, por una pieza que se ve desde arriba.",falta:""},
+  {n:"Cámara de cada foto por los anillos de un cuerpo redondo",e:"ok",f:"si",c:"si",hoy:"Exacta a 0,5 px, rechaza cámaras imposibles, margen que contiene la verdad.",falta:""},
+  {n:"Fotos estiradas o recortadas",e:"ok",f:"si",c:"si",hoy:"El estiramiento solo se aplica si se mide; si no, va al margen.",falta:""},
+  {n:"Cada medida a su profundidad",e:"ok",f:"si",c:"si",hoy:"Lo cercano sale más grande: se corrige con la planta.",falta:""},
+  {n:"Alturas y radios entre varias fotos",e:"ok",f:"si",c:"si",hoy:"Mediana entre fotos; la foto que no fija un radio lo toma de las demás.",falta:""},
+  {n:"Cuerpos rectos (prismas) por sus aristas",e:"ok",f:"si",c:"si",hoy:"La altura, abatiendo la arista al plano de su lado.",falta:""},
+  {n:"Cámara sin cuerpos redondos (por aristas y esquinas)",e:"fa",f:"no",c:"no",hoy:"No existe.",falta:"Sin hacer (spec E10). Sin ella, un edificio sin cuerpos redondos no se puede medir solo."},
+  {n:"Piezas curvas que no son ni redondas ni rectas",e:"fa",f:"no",c:"no",hoy:"No existe en la medida automática.",falta:"Sin hacer: hoy solo se construyen si alguien escribe sus vistas a mano."}
+ ]},
+ {n:"Construir",sale:"el volumen, pieza a pieza",pz:[
+  {n:"De tres vistas al volumen",e:"ok",f:"si",c:"si",hoy:"Intersección, barrido, extrusión, cono y hueco; un solo generador y una sola cámara.",falta:""},
+  {n:"La lámina: planta, alzados y sección acotados",e:"ok",f:"si",c:"si",hoy:"Sale con cada volumen.",falta:""}
+ ]},
+ {n:"Comprobar",sale:"si se puede enseñar, con el número y el sitio",pz:[
+  {n:"La puerta solo aprueba lo que ha mirado",e:"ok",f:"si",c:"si",hoy:"Dice cuánto mira; mirar nada o romperse es fallar; cada pieza la tiene que comparar alguna fuente.",falta:""},
+  {n:"Cada borde de foto contra el volumen",e:"ok",f:"si",c:"si",hoy:"El 90 % de sus puntos en el margen, solo contra su pieza, recto contra curvo.",falta:""},
+  {n:"Fuentes independientes por su procedencia",e:"ok",f:"si",c:"si",hoy:"Una foto que toma la escala o el cero de otra no la comprueba.",falta:""},
+  {n:"Cada dato con dos referencias, y toda foto que lo ve, comparada",e:"fa",f:"no",c:"no",hoy:"Hoy razona por pieza, no por dato.",falta:"Lo que me preguntaste y tenía que resolver yo: es la lógica del buscaminas y del abatimiento."},
+  {n:"Lo que corrigió Pablo no vuelve",e:"fa",f:"si",c:"si",hoy:"54 de 82 correcciones vigiladas por una comprobación o prueba.",falta:"Varias de las más repetidas (todas las fotos, no inventar, no pedir lo dado) no se cumplen del todo."},
+  {n:"Decirlo en palabras",e:"fa",f:"si",c:"si",hoy:"Una primera línea «en corto» sin nombres internos.",falta:"El detalle sigue con nombres internos."}
+ ]},
+ {n:"Examinar",sale:"el número contra una respuesta conocida",pz:[
+  {n:"Volumen contra respuesta conocida",e:"ok",f:"si",c:"si",hoy:"Solape, distancia y alto; un intento solo cuenta si cambia el volumen; la respuesta, aparte.",falta:""},
+  {n:"Examen con un edificio inventado de verdad exacta",e:"ok",f:"si",c:"si",hoy:"El programa solo, desde las marcas: 99 % de parecido y puerta en verde; con cada dato estropeado, en rojo con su motivo.",falta:""}
+ ]},
+ {n:"Entregar",sale:"el archivo 3D y la lámina",pz:[
+  {n:"Archivo 3D y lámina, solo con la puerta en verde y el examen aprobado",e:"ok",f:"si",c:"si",hoy:"Y nunca un archivo tocado a mano.",falta:""},
+  {n:"El visor: ver el volumen y medir",e:"fa",f:"si",c:"no",hoy:"Funciona y solo publica con la puerta en verde.",falta:"El camino no lo empaqueta solo."}
+ ]}
+];
+const TRANS=[
+ {n:"El camino: las ocho etapas en orden, con la huella de lo que lee y escribe cada una",e:"ok",f:"si",c:"si",hoy:"Rehace solo lo que cambió, no entrega lo tocado a mano y dice qué falta sin pedir fotos.",falta:""},
+ {n:"Un dueño por archivo y un formato con su esquema",e:"ok",f:"si",c:"si",hoy:"De dónde sale cada número y los supuestos con su margen.",falta:""},
+ {n:"La memoria: intención, decisiones, lecciones, preguntas",e:"ok",f:"si",c:"si",hoy:"Se enseña sola al empezar cada sesión.",falta:""},
+ {n:"La pantalla: proyectos, subir fotos, comparar foto y modelo, dudas con opciones",e:"fa",f:"no",c:"no",hoy:"No existe.",falta:"Se dejó para después del método."}
+];
+const F={si:["si","funciona"],no:["no","no funciona"],sp:["sp","sin probar"]},K={si:["si","conectada"],no:["no","suelta"]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pz=p=>`<div class="pz ${p.e}"><h3>${esc(p.n)}</h3><div class="marcas"><b class="m ${F[p.f][0]}">${F[p.f][1]}</b><b class="m ${K[p.c][0]}">${K[p.c][1]}</b></div><p>${esc(p.hoy)}</p>${p.falta?`<p class="falta">Falta: ${esc(p.falta)}</p>`:""}</div>`;
+document.getElementById("entradas").innerHTML=ENTRADAS.map(pz).join("");
+document.getElementById("flujo").innerHTML=ETAPAS.map((s,i)=>`<section class="etapa"><h2><i>${i+1}</i>${esc(s.n)}</h2><div class="sale">Deja: ${esc(s.sale)}</div>${s.pz.map(pz).join("")}</section>`).join("");
+document.getElementById("trans").innerHTML=TRANS.map(pz).join("");
+const T=[...ENTRADAS,...ETAPAS.flatMap(s=>s.pz),...TRANS],n=f=>T.filter(f).length;
+document.getElementById("resumen").innerHTML=[[`${n(p=>p.e=="ok")} de ${T.length}`,"piezas hechas"],[n(p=>p.f=="si"),"funcionan"],[n(p=>p.f=="no"),"no funcionan o no existen"],[n(p=>p.f=="sp"),"sin probar"],[n(p=>p.c=="no"),"sueltas del camino"]].map(([v,t])=>`<div class="cifra"><b>${v}</b><span>${t}</span></div>`).join("");
+}
+</script>

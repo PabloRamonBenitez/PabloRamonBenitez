@@ -1,0 +1,372 @@
+{
+ "edificio": "Hotel Salut Kyiv",
+ "wikidata": "Q4406243",
+ "idiomas": [
+  "uk",
+  "ru",
+  "en"
+ ],
+ "nombres": {
+  "uk": [
+   "Салют (готель, Київ)",
+   "Салют (готель)",
+   "Салют",
+   "Готель Салют",
+   "готель «Салют»"
+  ],
+  "ru": [
+   "Салют (гостиница, Киев)",
+   "Салют (гостиница)",
+   "Гостиница Салют",
+   "гостиница «Салют» Киев"
+  ],
+  "en": [
+   "Hotel Saljut",
+   "Salut",
+   "Salut Hotel",
+   "Hotel Salyut"
+  ]
+ },
+ "candidatas": 628,
+ "con_miniatura": 627,
+ "utiles_ordenadas": 79,
+ "por_fuente": {
+  "articulo": 39,
+  "pastvu": 3,
+  "flickr": 36,
+  "commons": 1
+ },
+ "por_triaje": {
+  "fachada": 61,
+  "maqueta_render": 7,
+  "aerea": 3,
+  "detalle": 8
+ },
+ "tipo_info_top40": {
+  "cenital": 2,
+  "obra": 6,
+  "frontal_calle": 13,
+  "archivo_bn": 8,
+  "plano_dibujo": 1,
+  "maqueta": 4,
+  "detalle": 2,
+  "interior": 3,
+  "lateral_trasera": 1
+ },
+ "tipo_info_pertinentes": {
+  "cenital": 2,
+  "obra": 10,
+  "frontal_calle": 30,
+  "archivo_bn": 13,
+  "plano_dibujo": 1,
+  "maqueta": 6,
+  "detalle": 5,
+  "interior": 11,
+  "lateral_trasera": 1
+ },
+ "vistas": {
+  "grupos_total": 24,
+  "pertinentes": 79,
+  "grupos_en_top": 20,
+  "pertinentes_en_top": 40,
+  "max_por_grupo_en_top": 5
+ },
+ "por_pertinencia": {
+  "1.0": 79
+ },
+ "por_idioma_rendimiento": {
+  "uk": [
+   0,
+   7
+  ],
+  "ru": [
+   0,
+   7
+  ],
+  "en": [
+   1,
+   8
+  ]
+ },
+ "top20": [
+  {
+   "puntos": 0.6228,
+   "pertinencia": 1.0,
+   "tipo_info": "cenital",
+   "titulo": "Гостиница Салют &#8211; Map Modernism",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://modernism.in.ua/hotel-salut/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.5793,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "Будівництво готелю \"Салют\"",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1981,
+   "sector": 4,
+   "pagina": "https://pastvu.com/p/1836762",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.5721,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "Гостиница \"Салют\"",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1983,
+   "sector": 3,
+   "pagina": "https://pastvu.com/p/1168144",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.54,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Makrokosmos und Mikrokosmos des Hotels „Salyut“ - PRAGMATIKA.MEDIA - Ukraine, Ki",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://pragmatika.media/de/makrokosm-i-mikrokosm-hoteliu-saliut/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.5192,
+   "pertinencia": 1.0,
+   "tipo_info": "plano_dibujo",
+   "titulo": "Hotel Salut | Architectuul",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://architectuul.com/architecture/hotel-salut",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.4433,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "Hotel Salut | Architectuul",
+   "fuente": "articulo",
+   "triaje": "maqueta_render",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://architectuul.com/architecture/hotel-salut",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.382,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "Гостиница Салют &#8211; Map Modernism",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://modernism.in.ua/hotel-salut/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.2558,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Makrokosmos und Mikrokosmos des Hotels „Salyut“ - PRAGMATIKA.MEDIA - Ukraine, Ki",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://pragmatika.media/de/makrokosm-i-mikrokosm-hoteliu-saliut/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.2338,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "Makrokosmos und Mikrokosmos des Hotels „Salyut“ - PRAGMATIKA.MEDIA - Ukraine, Ki",
+   "fuente": "articulo",
+   "triaje": "maqueta_render",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://pragmatika.media/de/makrokosm-i-mikrokosm-hoteliu-saliut/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.2279,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "Гостиница Салют &#8211; Map Modernism",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://modernism.in.ua/hotel-salut/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.2218,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "Гостиница Салют &#8211; Map Modernism",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://modernism.in.ua/hotel-salut/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.2004,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "Makrokosmos und Mikrokosmos des Hotels „Salyut“ - PRAGMATIKA.MEDIA - Ukraine, Ki",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://pragmatika.media/de/makrokosm-i-mikrokosm-hoteliu-saliut/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1998,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Makrokosmos und Mikrokosmos des Hotels „Salyut“ - PRAGMATIKA.MEDIA - Ukraine, Ki",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://pragmatika.media/de/makrokosm-i-mikrokosm-hoteliu-saliut/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1994,
+   "pertinencia": 1.0,
+   "tipo_info": "interior",
+   "titulo": "Интерьер гостиницы Салют",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1985,
+   "sector": null,
+   "pagina": "https://pastvu.com/p/2173520",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.1922,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "Salute Hotel, Kiev | tags: salutehotel kiev",
+   "fuente": "flickr",
+   "triaje": "fachada",
+   "anio": 2018,
+   "sector": null,
+   "pagina": "https://www.flickr.com/photos/andrewmilligansumo/43004117104/",
+   "licencia": "Flickr (ver página)"
+  },
+  {
+   "puntos": 0.1742,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Salute Hotel, Kiev (43004122884).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2018,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Salute_Hotel,_Kiev_(43004122884).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.1526,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "Hotel Salut | Architectuul",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://architectuul.com/architecture/hotel-salut",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1463,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "Гостиница Салют &#8211; Map Modernism",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://modernism.in.ua/hotel-salut/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1416,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "Makrokosmos und Mikrokosmos des Hotels „Salyut“ - PRAGMATIKA.MEDIA - Ukraine, Ki",
+   "fuente": "articulo",
+   "triaje": "maqueta_render",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://pragmatika.media/de/makrokosm-i-mikrokosm-hoteliu-saliut/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.134,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Makrokosmos und Mikrokosmos des Hotels „Salyut“ - PRAGMATIKA.MEDIA - Ukraine, Ki",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://pragmatika.media/de/makrokosm-i-mikrokosm-hoteliu-saliut/",
+   "licencia": "ver página"
+  }
+ ],
+ "dudosas_aparte": 80,
+ "revision_manual": [
+  "Instagram: hashtags #готельсалют #salyuthotel #kyivbrutalism (no se recorre automáticamente)",
+  "YouTube: «Готель Салют Київ» (localizar minutos con vistas útiles)"
+ ],
+ "resultados_por_fuente_brutos": {
+  "pastvu": 30,
+  "commons_categoria «Salute Hotel»": 6,
+  "commons_cerca 400 m": 200,
+  "commons_busca": 14,
+  "openverse": 0,
+  "web": 0,
+  "flickr": 245,
+  "articulos": 350
+ },
+ "web": {
+  "brutos": 436,
+  "relevantes": 0
+ },
+ "hosts_bloqueados": {
+  "api.openverse.org": "429, retry-after 62 s ({\"detail\":\"Request was throttled. Expected available in 62 seconds.\"})",
+  "upload.wikimedia.org": "429, retry-after 600 s (<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Wikimedia Error</title>\n<style>\n* { m)"
+ },
+ "fallos": {
+  "api.openverse.org": 8,
+  "salute.kiev.ua": 1,
+  "www.doroga.ua": 1,
+  "www.salutehotel.kiev.ua": 1,
+  "socialistmodernism.com": 1,
+  "upload.wikimedia.org": 4
+ },
+ "sectores": {
+  "null": 77,
+  "4": 1,
+  "3": 1
+ },
+ "por_idioma_utiles": {
+  "-": 79
+ }
+}

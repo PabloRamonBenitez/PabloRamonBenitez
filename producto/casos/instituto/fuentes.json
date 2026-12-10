@@ -1,0 +1,547 @@
+{
+ "formato": 1,
+ "partes": [
+  "banda_entre_plantas",
+  "bloque_bajo",
+  "entrada",
+  "platillo",
+  "torre"
+ ],
+ "lector": "lectura visual de Claude, 04/12/2026",
+ "imagenes": [
+  {
+   "id": "inst",
+   "autor": "fotógrafo de BACU (fotos actuales)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "sobresale",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ],
+     "eje": "Y"
+    },
+    {
+     "tipo": "relacion",
+     "rel": "detras_de",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
+    }
+   ],
+   "nota": "desde la calle, en escorzo",
+   "epoca": "hoy"
+  },
+  {
+   "id": "inst1",
+   "autor": "fotógrafo de BACU (fotos actuales)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "torre"
+   ],
+   "hechos": [],
+   "nota": "torre detrás de una valla; el platillo asoma",
+   "epoca": "hoy"
+  },
+  {
+   "id": "inst2",
+   "autor": "fotógrafo de BACU (fotos actuales)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "sobresale",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ],
+     "eje": "Y"
+    },
+    {
+     "tipo": "existe",
+     "parte": "platillo",
+     "que": "el platillo es redondo en planta (cuerpo de revolución)"
+    }
+   ],
+   "nota": "de frente desde la calle",
+   "epoca": "hoy"
+  },
+  {
+   "id": "inst3",
+   "autor": "fotógrafo de BACU (fotos actuales)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "partes": [
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "platillo",
+     "que": "el platillo es redondo en planta (cuerpo de revolución)"
+    }
+   ],
+   "nota": "dron casi desde arriba: la cubierta del platillo con nervios radiales",
+   "epoca": "hoy"
+  },
+  {
+   "id": "inst4",
+   "autor": "fotógrafo de BACU (fotos actuales)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "sobresale",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ],
+     "eje": "Y"
+    },
+    {
+     "tipo": "relacion",
+     "rel": "paralelo",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "detras_de",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
+    }
+   ],
+   "nota": "desde lejos y alto",
+   "epoca": "hoy"
+  },
+  {
+   "id": "inst5",
+   "autor": "fotógrafo de BACU (fotos actuales)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "torre",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "paralelo",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "detras_de",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
+    }
+   ],
+   "nota": "torre sobre el bloque bajo",
+   "epoca": "hoy"
+  },
+  {
+   "id": "inst6",
+   "autor": "archivo (fotos y maqueta de época)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "no",
+   "vista": "interior",
+   "partes": [],
+   "hechos": [],
+   "nota": "concierto de música de color de Yuryev (1966): no es el edificio",
+   "epoca": "1971"
+  },
+  {
+   "id": "inst7",
+   "autor": "archivo (fotos y maqueta de época)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "maqueta",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "sobresale",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ],
+     "eje": "Y"
+    },
+    {
+     "tipo": "relacion",
+     "rel": "paralelo",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "detras_de",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
+    }
+   ],
+   "nota": "maqueta de proyecto",
+   "epoca": "1971"
+  },
+  {
+   "id": "inst8",
+   "autor": "archivo (fotos y maqueta de época)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "no",
+   "vista": "maqueta",
+   "partes": [],
+   "hechos": [],
+   "nota": "maqueta de otro proyecto de Yuryev (Palacio de Cultura)",
+   "epoca": "1971"
+  },
+  {
+   "id": "inst9",
+   "autor": "archivo (fotos y maqueta de época)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "no",
+   "vista": "maqueta",
+   "partes": [],
+   "hechos": [],
+   "nota": "maqueta de otro conjunto",
+   "epoca": "1971"
+  },
+  {
+   "id": "inst10",
+   "autor": "archivo (fotos y maqueta de época)",
+   "fuente": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "url": "https://socialistmodernism.com/the-institute-of-information-kiev/",
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "sobresale",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ],
+     "eje": "Y"
+    }
+   ],
+   "nota": "foto de época desde la calle",
+   "epoca": "1971",
+   "no_sirve": [
+    {
+     "pieza": "bloque_bajo",
+     "variables": [
+      "D"
+     ],
+     "motivo": "el bloque bajo se ve casi de canto a lo largo de la calle y no se ve ninguno de sus dos extremos (el cercano queda fuera de la foto y el lejano se ve de canto): no hay dos caras en esquina",
+     "quien": "Claude, mirando la imagen (05/12, noche)"
+    }
+   ]
+  },
+  {
+   "fuente": "hypeandhyper.com",
+   "url": "https://hypeandhyper.com/soc-mod-part-2-the-institute-of-information-kyiv/",
+   "año": null,
+   "es_el_edificio": "si",
+   "id": "alzado_principal",
+   "autor": "proyecto (alzado principal acotado)",
+   "vista": "dibujo",
+   "acotado": true,
+   "ejes": [
+    "X",
+    "Z"
+   ],
+   "epoca": "1971",
+   "partes": [
+    "banda_entre_plantas",
+    "bloque_bajo",
+    "entrada",
+    "platillo",
+    "torre"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    }
+   ],
+   "nota": "alzado principal a escala 1:450, con cotas y niveles; enseña el despiece de la fachada de la torre"
+  },
+  {
+   "fuente": "hypeandhyper.com",
+   "url": "https://hypeandhyper.com/soc-mod-part-2-the-institute-of-information-kyiv/",
+   "año": null,
+   "es_el_edificio": "si",
+   "id": "aerea_epoca",
+   "autor": "archivo (foto aérea de época)",
+   "vista": "aerea_oblicua",
+   "epoca": "1971",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "apoya_sobre",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ]
+    },
+    {
+     "tipo": "relacion",
+     "rel": "sobresale",
+     "entre": [
+      "platillo",
+      "bloque_bajo"
+     ],
+     "eje": "Y"
+    },
+    {
+     "tipo": "relacion",
+     "rel": "detras_de",
+     "entre": [
+      "torre",
+      "bloque_bajo"
+     ]
+    }
+   ],
+   "nota": "conjunto entero desde arriba; reproducida en espejo (el rótulo de la cubierta se lee al revés) y ampliada con poca nitidez",
+   "no_sirve": [
+    {
+     "pieza": "torre",
+     "variables": [
+      "y"
+     ],
+     "motivo": "el pie de la torre no se ve: lo tapa el bloque bajo, y el punto donde su arista asoma por encima del bloque no está a una altura conocida de la torre",
+     "quien": "Claude, mirando la imagen (05/12, noche)"
+    }
+   ]
+  },
+  {
+   "fuente": "hypeandhyper.com",
+   "url": "https://hypeandhyper.com/soc-mod-part-2-the-institute-of-information-kyiv/",
+   "año": null,
+   "es_el_edificio": "si",
+   "id": "color_trasera",
+   "autor": "foto actual en color",
+   "vista": "suelo",
+   "epoca": "hoy",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [],
+   "nota": "desde el aparcamiento de atrás"
+  },
+  {
+   "id": "aerea_bn_aportada_por_pablo",
+   "autor": "aportada por Pablo",
+   "fuente": "aportada",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "lado": "frente",
+   "partes": [
+    "bloque_bajo",
+    "torre",
+    "platillo",
+    "entrada",
+    "banda_entre_plantas"
+   ],
+   "hechos": [],
+   "nota": "foto aérea en blanco y negro aportada por Pablo el 04/12/2026 (1550 × 962 px); sin fecha. La foto no está en el repositorio.",
+   "clasificada": "por Claude, 04/12/2026"
+  },
+  {
+   "id": "satelite_bing",
+   "autor": "Bing (mosaico de satélite)",
+   "fuente": "bing",
+   "url": null,
+   "año": null,
+   "epoca": "hoy",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "partes": [
+    "platillo",
+    "bloque_bajo",
+    "torre"
+   ],
+   "hechos": [],
+   "nota": "vista desde arriba de hoy, leída con proceso/vista_arriba.py (vistas_arriba_lecturas.json): el círculo del disco",
+   "clasificada": "por Claude, 05/12/2026",
+   "no_sirve": [
+    {
+     "pieza": "torre",
+     "variables": [
+      "y"
+     ],
+     "motivo": "en la vista de hoy no se distingue con seguridad la cubierta de la torre de su fachada y de su sombra, y la fachada de la calle del bloque bajo de 1971, desde la que se mide el fondo, ya no existe (del bloque quedan dos tramos y alrededor hay un centro comercial)",
+     "quien": "Claude, mirando la imagen (05/12, noche)"
+    }
+   ]
+  },
+  {
+   "id": "huella_osm",
+   "autor": "OpenStreetMap (huella del edificio)",
+   "fuente": "openstreetmap",
+   "url": null,
+   "año": null,
+   "epoca": "hoy",
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "partes": [
+    "bloque_bajo",
+    "torre",
+    "platillo"
+   ],
+   "hechos": [],
+   "nota": "huella del mapa de hoy, trazada sobre la vista de Bing (vistas_arriba.json: depende_de bing); del bloque bajo solo quedan dos tramos",
+   "clasificada": "por Claude, 05/12/2026",
+   "no_sirve": [
+    {
+     "pieza": "torre",
+     "variables": [
+      "y"
+     ],
+     "motivo": "no tenemos la huella de la torre (la descarga del mapa abierto falló) y, aunque la hubiera, la fachada de la calle de 1971, desde la que se mide el fondo, ya no existe",
+     "quien": "Claude, mirando la imagen (05/12, noche)"
+    }
+   ]
+  },
+  {
+   "id": "hypeandhyper_2021",
+   "autor": "Dániel Kovács",
+   "fuente": "hypeandhyper.com",
+   "url": "https://hypeandhyper.com/soc-mod-part-2-the-institute-of-information-kyiv/",
+   "año": 2021,
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "partes": [
+    "torre",
+    "platillo",
+    "bloque_bajo"
+   ],
+   "hechos": [],
+   "nota": "texto (textos.json): número de plantas de la torre y fecha de entrega; no es una imagen",
+   "clasificada": "por Claude, 05/12/2026"
+  }
+ ]
+}

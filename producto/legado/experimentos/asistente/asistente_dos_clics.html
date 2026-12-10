@@ -1,0 +1,186 @@
+<title>Plantas en dos clics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: instrumento de levantamiento
+   IDEA la regla del arquitecto sobre la foto: dos clics, forjados trazados encima
+   PICTURE la foto grande con la franja medida y cada forjado numerado
+   COLOUR blanco, negro, planos de hormigón #d8d8d4, amarillo de obra #ffe600 en lo medido
+   TYPE Hanken Grotesk 700 + Hanken Grotesk
+   LAYOUT portátil: foto 2/3 a la izquierda, panel de pasos y resultado a la derecha; móvil: título, foto, resultado fijo, controles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f2f2ee);--mute:light-dark(#5b5b57,#b4b4ad);--plane:light-dark(#ecece8,#262624);--line:light-dark(#d8d8d4,#3a3a37);--acc:#ffe600;--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(16px,2.5vw,32px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
+.lead{margin:0;color:var(--mute);max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+.stage{position:relative;background:var(--plane);border:1px solid var(--line);height:min(72vh,760px);touch-action:manipulation}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.drop[hidden]{display:none}
+.drop{position:absolute;inset:0;border:3px dashed var(--acc);display:grid;place-items:center;font-weight:700;background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.hint{position:absolute;left:12px;top:12px;background:var(--ink);color:var(--bg);padding:6px 10px;font-size:14px;max-width:calc(100% - 24px)}
+.panel{display:grid;gap:14px}
+.box{background:var(--plane);border:1px solid var(--line);padding:16px}
+.box h2{font-size:16px;margin:0 0 10px}
+ol{margin:0;padding-left:20px}ol li{margin:4px 0}li.on{font-weight:700}li.done{color:var(--mute);text-decoration:line-through}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+.big{font-size:64px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res dt{color:var(--mute);font-size:14px}.res dd{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.file{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover,.file:hover{background:var(--acc);color:#111}
+button:focus-visible,.file:focus-within,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+label.f{display:flex;gap:10px;align-items:center;font-size:15px}
+input[type=number]{font:inherit;font-size:16px;width:6.5em;min-height:40px;padding:4px 8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+.conf{display:inline-block;padding:2px 8px;font-size:14px;border:1px solid currentColor}
+.bad{color:var(--warn)}
+.medidas{margin:8px 0 0;padding-left:20px;font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute);margin:8px 0 0}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.stage{height:62vh}.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:2}}
+</style>
+<div class="band">
+  <h1>Plantas en dos clics</h1>
+  <p class="lead">Haz clic en el primer forjado y en el último. El programa busca la repetición de las bandas entre los dos, cuenta las plantas, las dibuja y, con la altura de planta, da la escala para medir.</p>
+  <div class="grid">
+    <div class="stage" id="stage">
+      <canvas id="cv" aria-label="Foto con los forjados medidos"></canvas>
+      <div class="hint" id="hint"></div>
+      <div class="drop" id="drop" hidden>Suelta la foto aquí</div>
+    </div>
+    <div class="panel">
+      <div class="box sticky" aria-live="polite">
+        <dl class="res">
+          <dt>Plantas</dt><dd><span class="big" id="nPl">–</span></dd>
+          <dt>Paso entre forjados</dt><dd id="paso">–</dd>
+          <dt>Escala</dt><dd id="esc">–</dd>
+          <dt>Patrón</dt><dd id="conf">–</dd>
+        </dl>
+        <div class="row" style="margin-top:10px"><button id="menos" aria-label="Una planta menos">− 1</button><button id="mas" aria-label="Una planta más">+ 1</button><button id="auto">Volver al cálculo</button></div>
+      </div>
+      <div class="box">
+        <h2>Pasos</h2>
+        <ol id="pasos"><li>Abre una foto (o arrástrala encima).</li><li>Clic en el primer forjado, en el centro del cuerpo.</li><li>Clic en el último forjado, en la misma vertical.</li><li>Revisa las líneas; corrige con −1 / +1 si hace falta.</li></ol>
+        <div class="row" style="margin-top:12px"><label class="file">Abrir foto<input id="file" type="file" accept="image/*"></label><button id="reset">Empezar de nuevo</button><button id="ej">Ejemplo</button></div>
+      </div>
+      <div class="box">
+        <h2>Escala y medidas</h2>
+        <label class="f">Altura de planta <input id="hp" type="number" step="0.01" min="1" max="10" value="3.10"> m</label>
+        <div class="row" style="margin-top:10px"><button id="modoP" aria-pressed="true">Contar plantas</button><button id="modoM" aria-pressed="false">Medir</button></div>
+        <ol class="medidas" id="medidas"></ol>
+        <p class="small">Las medidas valen sobre el plano de la fachada medida, como los forjados. Lejos de él, la perspectiva las falsea.</p>
+      </div>
+    </div>
+  </div>
+  <p class="small">El ejemplo es un dibujo esquemático de un cuerpo de 6 plantas, no una foto. Las fotos que abras no salen de tu navegador.</p>
+</div>
+<script>
+{
+// Algoritmo de dos clics (mismo que dos_clics.py). Función pura: gris Float32Array (w×h), clics p1, p2 en píxeles de esa imagen.
+function medirPlantas(gray, w, h, p1, p2, nForzado) {
+  const [A, B] = p1[1] <= p2[1] ? [p1, p2] : [p2, p1];
+  const d = Math.hypot(B[0] - A[0], B[1] - A[1]);
+  if (d < 10) return { error: "Los clics están demasiado juntos." };
+  const xc = (A[0] + B[0]) / 2, half = Math.max(4, Math.round(0.12 * d));
+  const a = Math.max(0, Math.round(xc - half)), b = Math.min(w, Math.round(xc + half) + 1);
+  const ya = Math.max(0, Math.round(A[1] - 0.15 * d)), yb = Math.min(h, Math.round(B[1] + 0.15 * d) + 1);
+  const n0 = yb - ya, q = new Float64Array(n0);
+  for (let y = ya; y < yb; y++) { let s = 0; for (let x = a; x < b; x++) s += gray[y * w + x]; q[y - ya] = s / (b - a); }
+  { const t = Float64Array.from(q); for (let i = 1; i < n0 - 1; i++) q[i] = 0.25 * t[i - 1] + 0.5 * t[i] + 0.25 * t[i + 1]; }   // suavizado ligero (sustituye al desenfoque previo)
+  const win = Math.max(5, Math.round(d / 3)), r = Math.floor(win / 2), qq = new Float64Array(n0);
+  for (let i = 0; i < n0; i++) { let s = 0, c = 0; for (let j = Math.max(0, i - r); j <= Math.min(n0 - 1, i + r); j++) { s += q[j]; c++; } qq[i] = q[i] - s / c; }
+  let m = 0; for (const v of qq) m += v; m /= n0; for (let i = 0; i < n0; i++) qq[i] -= m;
+  const hi = Math.min(n0 - 1, Math.round(d / 2 * 1.2)), lo = Math.max(3, Math.round(d / 14 * 0.8)), ac = new Float64Array(hi + 2);
+  for (let k = 0; k <= hi + 1; k++) { let s = 0; for (let i = 0; i + k < n0; i++) s += qq[i] * qq[i + k]; ac[k] = s; }
+  const ac0 = ac[0] || 1; for (let k = 0; k < ac.length; k++) ac[k] /= ac0;
+  const picos = []; for (let k = Math.max(1, lo); k <= hi; k++) if (ac[k] > ac[k - 1] && ac[k] >= ac[k + 1] && ac[k] > 0.05) picos.push(k);
+  let n, P = null, conf = null;
+  if (nForzado) n = nForzado;
+  else if (picos.length) { const top = Math.max(...picos.map(k => ac[k])); P = picos.find(k => ac[k] >= 0.6 * top); conf = ac[P]; n = Math.max(1, Math.round(d / P)); }
+  else return { error: "No se ve un patrón repetido entre los clics. Prueba a hacer clic en el centro del cuerpo, sobre dos forjados." };
+  const forjados = []; for (let i = 0; i <= n; i++) forjados.push([A[0] + (B[0] - A[0]) * i / n, A[1] + (B[1] - A[1]) * i / n]);
+  return { plantas: n, paso: d / n, periodo: P, confianza: conf, forjados, d };
+}
+
+
+const cv=document.getElementById("cv"),st=document.getElementById("stage"),ctx=cv.getContext("2d"),$=id=>document.getElementById(id);
+const S={img:null,gray:null,w:0,h:0,k:1,clics:[],res:null,nMan:null,modo:"P",med:[],tmp:null,view:{s:1,ox:0,oy:0}};
+const MAXW=2000;
+function cargar(img,nombre,k0){
+  const k=Math.min(1,MAXW/Math.max(img.naturalWidth||img.width,img.naturalHeight||img.height));
+  const w=Math.round((img.naturalWidth||img.width)*k),h=Math.round((img.naturalHeight||img.height)*k);
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(img,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let i=0;i<w*h;i++)g[i]=.299*d[4*i]+.587*d[4*i+1]+.114*d[4*i+2];
+  Object.assign(S,{img:c,gray:g,w,h,k:k0||k,clics:[],res:null,nMan:null,med:[],tmp:null});draw();
+}
+function ejemplo(){
+  const W=900,H=900,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const sky=x.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#9ec3e6");sky.addColorStop(1,"#e8eef3");x.fillStyle=sky;x.fillRect(0,0,W,H);
+  x.fillStyle="#8a8a86";x.fillRect(0,760,W,140);x.fillStyle="#6f6f6b";x.fillRect(395,560,110,210);
+  const cx=450,R=230,y0=250,P=46;
+  x.fillStyle="#cfcfca";x.fillRect(cx-150,150,300,100);x.fillStyle="#3c3c3a";for(let i=0;i<7;i++){x.beginPath();x.arc(cx-120+i*40,200,11,0,7);x.fill();}
+  x.fillStyle="#e9e9e4";x.fillRect(cx-170,120,340,30);
+  for(let i=0;i<6;i++){const y=y0+i*P;x.fillStyle="#2f3236";x.fillRect(cx-R+12,y+12,2*R-24,P-12);x.fillStyle="#f4f4f0";x.fillRect(cx-R,y,2*R,12);x.fillStyle="#dcdcd6";x.fillRect(cx-R+10,y+P-14,2*R-20,8);}
+  x.fillStyle="#f4f4f0";x.fillRect(cx-R,y0+6*P,2*R,14);
+  for(let k=0;k<9;k++){const xx=cx-R+8+k*(2*R-16)/8;x.fillStyle="#ffffff";x.fillRect(xx-5,y0-4,10,6*P+20);}
+  x.fillStyle="#b9b9b4";x.beginPath();x.moveTo(cx-R,y0+6*P+14);x.lineTo(cx+R,y0+6*P+14);x.lineTo(cx+80,560);x.lineTo(cx-80,560);x.fill();
+  const im=new Image();im.onload=()=>{cargar(im,"ejemplo",1);clic([cx,y0]);clic([cx,y0+6*P]);};im.src=c.toDataURL();
+}
+function vista(){const r=st.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+  const s=Math.min(cv.width/S.w,cv.height/S.h);S.view={s,ox:(cv.width-S.w*s)/2,oy:(cv.height-S.h*s)/2,dpr};}
+function aImg(ev){const r=cv.getBoundingClientRect(),dpr=S.view.dpr||1;return[((ev.clientX-r.left)*dpr-S.view.ox)/S.view.s,((ev.clientY-r.top)*dpr-S.view.oy)/S.view.s];}
+function calc(){if(S.clics.length<2)return;S.res=medirPlantas(S.gray,S.w,S.h,S.clics[0],S.clics[1],S.nMan);}
+function clic(p){
+  if(!S.img||p[0]<0||p[1]<0||p[0]>S.w||p[1]>S.h)return;
+  if(S.modo==="M"){if(!S.res||S.res.error)return;if(!S.tmp){S.tmp=p;}else{S.med.push([S.tmp,p]);S.tmp=null;}draw();return;}
+  if(S.clics.length>=2){S.clics=[];S.res=null;S.nMan=null;}
+  S.clics.push(p);calc();draw();
+}
+function linea(x,a,b,col,w){x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();}
+function draw(){
+  if(!S.img){return;}vista();const x=ctx,{s,ox,oy,dpr}=S.view;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);
+  x.setTransform(s,0,0,s,ox,oy);x.drawImage(S.img,0,0);const u=1/s*dpr;
+  const r=S.res;
+  if(r&&!r.error){const d=r.d,half=Math.max(30,0.35*d);
+    x.fillStyle="rgba(255,230,0,.16)";const xs=r.forjados.map(p=>p[0]);x.fillRect(Math.min(...xs)-0.12*d,r.forjados[0][1],0.24*d+Math.max(...xs)-Math.min(...xs),r.forjados[r.forjados.length-1][1]-r.forjados[0][1]);
+    r.forjados.forEach((p,i)=>{linea(x,[p[0]-half,p[1]],[p[0]+half,p[1]],"#111",4*u);linea(x,[p[0]-half,p[1]],[p[0]+half,p[1]],"#ffe600",2*u);
+      if(i<r.forjados.length-1){const q=r.forjados[i+1];x.font=`700 ${14*u}px Hanken Grotesk, sans-serif`;const t=String(r.forjados.length-1-i);const tx=p[0]+half+6*u,ty=(p[1]+q[1])/2+5*u;x.lineWidth=4*u;x.strokeStyle="#111";x.strokeText(t,tx,ty);x.fillStyle="#ffe600";x.fillText(t,tx,ty);}});
+  }
+  S.clics.forEach(p=>{x.fillStyle="#ffe600";x.strokeStyle="#111";x.lineWidth=2*u;x.beginPath();x.arc(p[0],p[1],7*u,0,7);x.fill();x.stroke();});
+  const esc=escala();
+  S.med.forEach(([a,b],i)=>{linea(x,a,b,"#111",4*u);linea(x,a,b,"#00c2ff",2*u);x.font=`700 ${13*u}px Hanken Grotesk, sans-serif`;const t=esc?`${(Math.hypot(b[0]-a[0],b[1]-a[1])*esc).toFixed(2)} m`:"";x.lineWidth=4*u;x.strokeStyle="#111";x.strokeText(t,(a[0]+b[0])/2+6*u,(a[1]+b[1])/2);x.fillStyle="#fff";x.fillText(t,(a[0]+b[0])/2+6*u,(a[1]+b[1])/2);});
+  if(S.tmp){x.fillStyle="#00c2ff";x.beginPath();x.arc(S.tmp[0],S.tmp[1],6*u,0,7);x.fill();}
+  panel();
+}
+function escala(){const r=S.res,hp=parseFloat($("hp").value);return r&&!r.error&&hp>0?hp/r.paso:null;}
+function panel(){
+  const r=S.res,n=S.clics.length,lis=[...$("pasos").children];lis.forEach(l=>l.className="");
+  const paso=!S.img?0:n===0?1:n===1?2:3;lis.forEach((l,i)=>{if(i<paso)l.className="done";if(i===paso)l.className="on";});
+  $("hint").textContent=S.modo==="M"?(S.tmp?"Clic en el otro extremo.":"Medir: clic en un extremo."):n===0?"Clic en el primer forjado.":n===1?"Ahora clic en el último forjado.":"Revisa las líneas amarillas.";
+  if(!r){["paso","esc","conf"].forEach(i=>$(i).textContent="–");$("nPl").textContent="–";$("medidas").innerHTML="";return;}
+  if(r.error){$("nPl").textContent="?";$("paso").textContent="–";$("esc").textContent="–";$("conf").innerHTML=`<span class="bad"></span>`;$("conf").firstChild.textContent=r.error;return;}
+  $("nPl").textContent=r.plantas;$("paso").textContent=`${(r.paso/S.k).toFixed(1)} px`;const e=escala();$("esc").textContent=e?`${(e*S.k*100).toFixed(2)} cm/px`:"–";
+  const c=S.nMan?"corregido a mano":r.confianza>=.5?"claro":r.confianza>=.3?"revisar":"dudoso";$("conf").innerHTML=`<span class="conf ${c==="dudoso"?"bad":""}"></span>`;$("conf").firstChild.textContent=c+(S.nMan||r.confianza==null?"":` (${r.confianza.toFixed(2)})`);
+  $("medidas").innerHTML="";S.med.forEach(([a,b],i)=>{const li=document.createElement("li");li.textContent=`${(Math.hypot(b[0]-a[0],b[1]-a[1])*e).toFixed(2)} m`;$("medidas").appendChild(li);});
+}
+cv.addEventListener("click",ev=>clic(aImg(ev)));
+$("file").addEventListener("change",ev=>abrir(ev.target.files[0]));
+function abrir(f){if(!f||!f.type.startsWith("image/"))return;const im=new Image();im.onload=()=>{cargar(im);URL.revokeObjectURL(im.src);};im.src=URL.createObjectURL(f);}
+st.addEventListener("dragover",ev=>{ev.preventDefault();$("drop").hidden=false;});st.addEventListener("dragleave",()=>$("drop").hidden=true);
+st.addEventListener("drop",ev=>{ev.preventDefault();$("drop").hidden=true;abrir(ev.dataTransfer.files[0]);});
+$("mas").onclick=()=>{if(!S.res||S.clics.length<2)return;S.nMan=(S.res.plantas||1)+1;calc();draw();};
+$("menos").onclick=()=>{if(!S.res||S.clics.length<2||(S.res.plantas||1)<=1)return;S.nMan=S.res.plantas-1;calc();draw();};
+$("auto").onclick=()=>{S.nMan=null;calc();draw();};
+$("reset").onclick=()=>{S.clics=[];S.res=null;S.nMan=null;S.med=[];S.tmp=null;draw();};
+$("ej").onclick=ejemplo;
+$("hp").addEventListener("input",draw);
+$("modoP").onclick=()=>{S.modo="P";S.tmp=null;$("modoP").setAttribute("aria-pressed","true");$("modoM").setAttribute("aria-pressed","false");draw();};
+$("modoM").onclick=()=>{if(!S.res||S.res.error)return;S.modo="M";$("modoM").setAttribute("aria-pressed","true");$("modoP").setAttribute("aria-pressed","false");draw();};
+const ro=new ResizeObserver(()=>draw());ro.observe(st);
+ejemplo();
+}
+</script>

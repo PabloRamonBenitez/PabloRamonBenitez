@@ -1,0 +1,954 @@
+{
+ "formato": 1,
+ "referencia": "ortofoto",
+ "vistas": [
+  "ortofoto",
+  "ortofoto_bing"
+ ],
+ "suelo": {
+  "ortofoto_bing": {
+   "anillos_comunes": 2,
+   "distancia_m": 0.63,
+   "vector_m": [
+    0.02,
+    -0.63
+   ]
+  }
+ },
+ "manchas": [
+  {
+   "id": "clara1",
+   "vista": "ortofoto_bing",
+   "pareja": "clara1",
+   "iou_sin_mover": 0.29,
+   "iou_mejor": 0.79,
+   "desplazamiento_m": [
+    5.48,
+    -0.87
+   ],
+   "juicio": "alto",
+   "frase": "misma forma pero desplazada 5.5 m entre vistas: es un elemento alto e inclinado; lo que se ve es su cara, no su huella"
+  },
+  {
+   "id": "clara2",
+   "vista": "ortofoto_bing",
+   "pareja": "clara2",
+   "iou_sin_mover": 0.16,
+   "iou_mejor": 0.36,
+   "desplazamiento_m": [
+    4.98,
+    -0.87
+   ],
+   "juicio": "distinta",
+   "frase": "no hay una forma parecida en la otra vista"
+  }
+ ],
+ "tramos": [
+  {
+   "elemento": "sala_sur",
+   "tramo": 0,
+   "apoyo": {
+    "ortofoto": 0.83,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_sur",
+   "tramo": 1,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.83
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_sur",
+   "tramo": 2,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_sur",
+   "tramo": 3,
+   "apoyo": {
+    "ortofoto": 0.92,
+    "ortofoto_bing": 0.44
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_sur",
+   "tramo": 4,
+   "apoyo": {
+    "ortofoto": 0.56,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_sur",
+   "tramo": 5,
+   "apoyo": {
+    "ortofoto": 0.7,
+    "ortofoto_bing": 0.83
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_sur",
+   "tramo": 6,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.64
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_sur",
+   "tramo": 7,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.57
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_sur",
+   "tramo": 8,
+   "apoyo": {
+    "ortofoto": 0.77,
+    "ortofoto_bing": 0.92
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_sur",
+   "tramo": 9,
+   "apoyo": {
+    "ortofoto": 0.47,
+    "ortofoto_bing": 0.2
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_sur_arista",
+   "tramo": 0,
+   "apoyo": {
+    "ortofoto": 0.82,
+    "ortofoto_bing": 0.59
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_sur_arista",
+   "tramo": 1,
+   "apoyo": {
+    "ortofoto": 0.71,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_sur_arista",
+   "tramo": 2,
+   "apoyo": {
+    "ortofoto": 0.93,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 0,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 1,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 2,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 3,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 4,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.67
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 5,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 6,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 7,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.33
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 8,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 9,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 10,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 11,
+   "apoyo": {
+    "ortofoto": 0.67,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 12,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 13,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 14,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 15,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.5
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 16,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 17,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 18,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.5
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 19,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.5
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 20,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 21,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 22,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 23,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 24,
+   "apoyo": {
+    "ortofoto": 0.33,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 25,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 26,
+   "apoyo": {
+    "ortofoto": 0.5,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 27,
+   "apoyo": {
+    "ortofoto": 0.5,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 28,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 29,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 30,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 31,
+   "apoyo": {
+    "ortofoto": 0.67,
+    "ortofoto_bing": 0.33
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 32,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.5
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 33,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 34,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_casquete",
+   "tramo": 35,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 0,
+   "apoyo": {
+    "ortofoto": 0.33,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 1,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.67
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 2,
+   "apoyo": {
+    "ortofoto": 0.5,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 3,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.5
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 4,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 5,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 6,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 7,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 8,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 9,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.8
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 10,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 11,
+   "apoyo": {
+    "ortofoto": 0.6,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 12,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 13,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 14,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 15,
+   "apoyo": {
+    "ortofoto": 0.67,
+    "ortofoto_bing": 0.33
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 16,
+   "apoyo": {
+    "ortofoto": 0.67,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 17,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 18,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 19,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 20,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 21,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.25
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 22,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 23,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 24,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.6
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 25,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 26,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 27,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 28,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 29,
+   "apoyo": {
+    "ortofoto": 0.4,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 30,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 31,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 32,
+   "apoyo": {
+    "ortofoto": 0.75,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 33,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 0.5
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 34,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "sala_norte_contorno",
+   "tramo": 35,
+   "apoyo": {
+    "ortofoto": 1.0,
+    "ortofoto_bing": 1.0
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "muro_sur",
+   "tramo": 0,
+   "apoyo": {
+    "ortofoto": 0.93,
+    "ortofoto_bing": 0.44
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "muro_oeste",
+   "tramo": 0,
+   "apoyo": {
+    "ortofoto": 0.92,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 1,
+   "juicio": "dudoso"
+  },
+  {
+   "elemento": "aleta_pequena",
+   "tramo": 0,
+   "apoyo": {
+    "ortofoto": 0.0,
+    "ortofoto_bing": 0.0
+   },
+   "vistas_que_lo_ven": 0,
+   "juicio": "sin_apoyo"
+  },
+  {
+   "elemento": "aleta_pequena",
+   "tramo": 1,
+   "apoyo": {
+    "ortofoto": 0.53,
+    "ortofoto_bing": 0.8
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  },
+  {
+   "elemento": "aleta_pequena",
+   "tramo": 2,
+   "apoyo": {
+    "ortofoto": 0.5,
+    "ortofoto_bing": 0.88
+   },
+   "vistas_que_lo_ven": 2,
+   "juicio": "firme"
+  }
+ ],
+ "resumen": {
+  "tramos": 90,
+  "firmes": 27,
+  "dudosos": 49,
+  "sin_apoyo": 14
+ }
+}

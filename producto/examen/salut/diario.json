@@ -1,0 +1,43 @@
+{
+ "formato": 1,
+ "vueltas": [
+  {
+   "fecha": "2026-12-05T19:54:27",
+   "disparador": "proyecto",
+   "frases": [
+    "Empieza el diario: 23 acotada, 10 cerrada, 46 supuesta; 0 contradicciones."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:21:22",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:42:01",
+   "disparador": "llega: clasificacion.json",
+   "frases": [
+    "Clasificación de Claude, por el tipo que tenían en el expediente antiguo (sin ver la imagen, que no está en esta sesión): 16 fuentes clasificadas."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T23:22:52",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
+  }
+ ],
+ "entradas": {
+  "anillos.json": "f532ba25624e",
+  "clasificacion.json": "79e337d12a51",
+  "cotas.json": "ced9cf1ec15c",
+  "edificio.json": "ee67abdfa69d",
+  "evidencias.json": "846dd644c21a",
+  "fuentes.json": "cc699efb2e48",
+  "lecturas.json": "9b962f092f7f",
+  "representacion.json": "8202f16cce8d"
+ }
+}

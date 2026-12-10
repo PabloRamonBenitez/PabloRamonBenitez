@@ -1,0 +1,419 @@
+{
+ "edificio": "Habitat 67",
+ "wikidata": "Q1032248",
+ "idiomas": [
+  "en",
+  "fr"
+ ],
+ "nombres": {
+  "en": [
+   "Habitat 67"
+  ],
+  "fr": [
+   "Habitat 67",
+   "Habitat-67"
+  ]
+ },
+ "candidatas": 1178,
+ "con_miniatura": 600,
+ "utiles_ordenadas": 173,
+ "por_fuente": {
+  "commons": 162,
+  "pastvu": 2,
+  "articulo": 9
+ },
+ "por_triaje": {
+  "aerea": 120,
+  "detalle": 37,
+  "fachada": 16
+ },
+ "tipo_info_top40": {
+  "lateral_trasera": 18,
+  "obra": 1,
+  "maqueta": 1,
+  "detalle": 9,
+  "frontal_calle": 10,
+  "interior": 1
+ },
+ "tipo_info_pertinentes": {
+  "lateral_trasera": 33,
+  "obra": 1,
+  "maqueta": 1,
+  "detalle": 107,
+  "frontal_calle": 29,
+  "interior": 2
+ },
+ "vistas": {
+  "grupos_total": 11,
+  "pertinentes": 173,
+  "grupos_en_top": 10,
+  "pertinentes_en_top": 40,
+  "max_por_grupo_en_top": 11
+ },
+ "por_pertinencia": {
+  "1.0": 173
+ },
+ "por_idioma_rendimiento": {
+  "en": [
+   42,
+   5
+  ],
+  "fr": [
+   0,
+   6
+  ]
+ },
+ "top20": [
+  {
+   "puntos": 0.6442,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Habitat 67, Montreal.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 1967,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Habitat_67,_Montreal.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.2916,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:WTMTL T03 MAD 8213.JPG",
+   "fuente": "commons",
+   "triaje": "detalle",
+   "anio": 2011,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:WTMTL_T03_MAD_8213.JPG",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.2551,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "File:WTMTL T04 IMG 0414.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2011,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:WTMTL_T04_IMG_0414.JPG",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.2384,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "Habitat ‘67",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1967,
+   "sector": 7,
+   "pagina": "https://pastvu.com/p/1811485",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.2349,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "archiweb.cz - Habitat '67",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://archiweb.cz/buildings.php?&action=show&id=493",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.2333,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Habitat 67 Montreal Quebec 06.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2013,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Habitat_67_Montreal_Quebec_06.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.1636,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Habitat 67 court view 01.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2015,
+   "sector": 0,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Habitat_67_court_view_01.JPG",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.1254,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Habitat 67 Montreal Quebec 02.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2013,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Habitat_67_Montreal_Quebec_02.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.1127,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "Habitat 67",
+   "fuente": "pastvu",
+   "triaje": "aerea",
+   "anio": 1976,
+   "sector": 3,
+   "pagina": "https://pastvu.com/p/1878782",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.1104,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Montreal's Old Port IMG 5876.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2017,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Montreal%27s_Old_Port_IMG_5876.JPG",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.0925,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:WTMTL T04 IMG 0424.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2011,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:WTMTL_T04_IMG_0424.JPG",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.0907,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "File:2007-04-03-Habitat-67-Montreal-01.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2007,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:2007-04-03-Habitat-67-Montreal-01.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.0795,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:St. Lawrence Seaway at Montreal Old Port, Quebec Province, Canada - panoram",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2014,
+   "sector": 6,
+   "pagina": "https://commons.wikimedia.org/wiki/File:St._Lawrence_Seaway_at_Montreal_Old_Port,_Quebec_Province,_Canada_-_panoramio_(3).jpg",
+   "licencia": "CC BY 3.0"
+  },
+  {
+   "puntos": 0.0778,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:WTMTL T21 IMG 9501.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2011,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:WTMTL_T21_IMG_9501.JPG",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.0726,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Habitat 67 court view 05.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2015,
+   "sector": 0,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Habitat_67_court_view_05.JPG",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.0705,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Habitat 67 Montreal Quebec 27.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2013,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Habitat_67_Montreal_Quebec_27.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.0666,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:WTMTL T03 MAD 8234.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2011,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:WTMTL_T03_MAD_8234.JPG",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.0637,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "Robert Stephen Lefebvre: Real Estate Broker: Habitat 67: Properties for sale and",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://www.rslefebvre.com/Properties-for-sale-habitat-67.html",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.0581,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:WTMTL T03 MAD 8191.JPG",
+   "fuente": "commons",
+   "triaje": "detalle",
+   "anio": 2011,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:WTMTL_T03_MAD_8191.JPG",
+   "licencia": "CC BY-SA 3.0"
+  },
+  {
+   "puntos": 0.0559,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:WTMTL T03 MAD 8257.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2011,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:WTMTL_T03_MAD_8257.JPG",
+   "licencia": "CC BY-SA 3.0"
+  }
+ ],
+ "dudosas_aparte": 48,
+ "umbral_dino": 0.768,
+ "por_verificar": [
+  {
+   "tipo_info": "obra",
+   "sim": 0.665,
+   "titulo": "Habitat 67 - L&#039;icône architecturale de Montréal depuis 1967",
+   "pagina": "http://www.habitat67.com/",
+   "min": "min/07b0763ccedab32b.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.565,
+   "titulo": "Habitat 67 - L&#039;icône architecturale de Montréal depuis 1967",
+   "pagina": "http://www.habitat67.com/",
+   "min": "min/6654f66c54a8cabd.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.487,
+   "titulo": "Robert Stephen Lefebvre: Real Estate Broker: Habitat 67: Properties for sale and",
+   "pagina": "http://www.rslefebvre.com/Properties-for-sale-habitat-67.html",
+   "min": "min/4ad10754774d3a15.jpg"
+  },
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.563,
+   "titulo": "Robert Stephen Lefebvre: Real Estate Broker: Habitat 67: Properties for sale and",
+   "pagina": "http://www.rslefebvre.com/Properties-for-sale-habitat-67.html",
+   "min": "min/71b0087292f4ef8e.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.577,
+   "titulo": "Robert Stephen Lefebvre: Real Estate Broker: Habitat 67: Properties for sale and",
+   "pagina": "http://www.rslefebvre.com/Properties-for-sale-habitat-67.html",
+   "min": "min/8e0cc92cb76057bd.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.712,
+   "titulo": "Robert Stephen Lefebvre: Real Estate Broker: Habitat 67: Properties for sale and",
+   "pagina": "http://www.rslefebvre.com/Properties-for-sale-habitat-67.html",
+   "min": "min/9d80c2ab72ce49c0.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.61,
+   "titulo": "Robert Stephen Lefebvre: Real Estate Broker: Habitat 67: Properties for sale and",
+   "pagina": "http://www.rslefebvre.com/Properties-for-sale-habitat-67.html",
+   "min": "min/3e6e8af19cb808e5.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.652,
+   "titulo": "Robert Stephen Lefebvre: Real Estate Broker: Habitat 67: Properties for sale and",
+   "pagina": "http://www.rslefebvre.com/Properties-for-sale-habitat-67.html",
+   "min": "min/e7f5a3330d30caa2.jpg"
+  }
+ ],
+ "revision_manual": [],
+ "resultados_por_fuente_brutos": {
+  "pastvu": 30,
+  "commons_categoria «Habitat 67»": 258,
+  "commons_cerca 400 m": 61,
+  "flickr habitat,villemarie": 5,
+  "articulos": 849,
+  "commons_busca": 321,
+  "openverse": 0
+ },
+ "web": {
+  "brutos": 0,
+  "relevantes": 0
+ },
+ "hosts_bloqueados": {
+  "api.openverse.org": "429, retry-after 25052 s ({\"detail\":\"Request was throttled. Expected available in 25052 seconds.\"})",
+  "upload.wikimedia.org": "429, retry-after 600 s (<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Wikimedia Error</title>\n<style>\n* { m)"
+ },
+ "fallos": {
+  "cac.mcgill.ca": 2,
+  "dx.doi.org": 1,
+  "en.structurae.de": 1,
+  "expo67.morenciel.com": 2,
+  "lccn.loc.gov": 1,
+  "users.encs.concordia.ca": 1,
+  "www.architecturaldigest.com": 1,
+  "www.architravel.com": 1,
+  "www.charlierose.com": 3,
+  "www.greatbuildings.com": 1,
+  "www.habitat67.com": 1,
+  "www.mcccf.gouv.qc.ca": 1,
+  "www.msafdie.com": 1,
+  "www.space1999.net": 1,
+  "www.thecanadianencyclopedia.com": 1,
+  "www.thestar.com": 2,
+  "www.walrusmagazine.com": 2,
+  "api.openverse.org": 6,
+  "commons.wikimedia.org": 1,
+  "upload.wikimedia.org": 4
+ },
+ "sectores": {
+  "null": 145,
+  "7": 11,
+  "0": 10,
+  "3": 1,
+  "6": 4,
+  "4": 2
+ },
+ "por_idioma_utiles": {
+  "-": 173
+ }
+}

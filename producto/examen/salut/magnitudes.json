@@ -1,0 +1,89 @@
+{
+ "formato": 1,
+ "magnitudes": [
+  {
+   "id": "esquinas_90_atras",
+   "nombre": "Esquinas a 90° en la parte de atrás de la L",
+   "valor": 0,
+   "unidad": "n",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
+   "id": "posterior_vs_chaflan",
+   "nombre": "Ángulo entre la línea posterior y el chaflán",
+   "valor": 1.2074182697257333e-06,
+   "unidad": "°",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
+   "id": "tri_AB",
+   "nombre": "Triangulación A–B",
+   "valor": 7.299999999999999,
+   "unidad": "m",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
+   "id": "tri_AC",
+   "nombre": "Triangulación A–C",
+   "valor": 16.661636959700445,
+   "unidad": "m",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
+   "id": "tri_AD",
+   "nombre": "Triangulación A–D (D con el saliente)",
+   "valor": 106.67200066807061,
+   "unidad": "m",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
+   "id": "tri_DC_error",
+   "nombre": "Error de D–C frente al satélite (95,17 m)",
+   "valor": 0.47651101568563226,
+   "unidad": "%",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
+   "id": "fondo_barril",
+   "nombre": "Desnivel del fondo del barril (Z_CU1 − Z_BI)",
+   "valor": 0.0,
+   "unidad": "m",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
+   "id": "tramos_tacon",
+   "nombre": "Tramos de menos de 1,5 m del contorno P1 en los últimos 10 m del ala larga",
+   "valor": 0,
+   "unidad": "n",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
+   "id": "radio_visera",
+   "nombre": "Radio de la visera",
+   "valor": 12.23,
+   "unidad": "m",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
+   "id": "n_aletas",
+   "nombre": "Aletas del barril",
+   "valor": 19,
+   "unidad": "n",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
+   "id": "letrero_palabras",
+   "nombre": "Palabras del letrero",
+   "valor": 2,
+   "unidad": "n",
+   "origen": "maqueta_salut (modelo)"
+  },
+  {
+   "id": "letrero_arco",
+   "nombre": "Arco que ocupa cada palabra del letrero",
+   "valor": 120.0,
+   "unidad": "°",
+   "origen": "maqueta_salut (modelo)"
+  }
+ ]
+}

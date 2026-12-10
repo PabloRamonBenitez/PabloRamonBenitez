@@ -1,0 +1,2894 @@
+{
+ "formato": 1,
+ "partes": [
+  "centro",
+  "plataforma",
+  "plaza",
+  "sala_norte",
+  "sala_sur"
+ ],
+ "lector": "curador (automático) + lectura visual de Claude, 04/12/2026",
+ "imagenes": [
+  {
+   "id": "fe89db13e8f15e",
+   "autor": "Oleksandr Samoylyk",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Kiev_Columbarium_-_panoramio.jpg",
+   "año": 2011,
+   "curador": {
+    "rechazo": "detalle aislado",
+    "parecido": 1.0,
+    "banda": "street",
+    "calidad": 0.644
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "simetria",
+     "entre": [
+      "sala_sur",
+      "sala_norte"
+     ]
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "las dos salas desde lejos; el curador la tomó por detalle",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "costado"
+  },
+  {
+   "id": "f1b069c22c29d4",
+   "autor": "Artemco",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%B4%D0%BC%D1%96%D0%BD%D1%96%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%B0_%D0%B1%D1%83%D0%B4%D1%96%D0%B2%D0%BB%D1%8F_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D1%8F.jpg",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "top_down",
+    "calidad": 0.97
+   },
+   "es_el_edificio": "entorno",
+   "vista": "aerea_oblicua",
+   "partes": [],
+   "hechos": [],
+   "nota": "edificio principal del crematorio, no las salas"
+  },
+  {
+   "id": "73b279f9032817",
+   "autor": "Половко Сергей Николаевич",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%BE_%D0%BA%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B9.jpg",
+   "año": 2020,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "elevated_oblique",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro",
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "la parte de en medio, entre las dos salas",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
+  },
+  {
+   "id": "8a52a1753297a6",
+   "autor": "Половко Сергей Николаевич",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%BE_%D0%BA%D0%BB%D0%B0%D0%B4%D0%B1%D0%B8%D1%89%D0%B5_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B9_%D0%B8_%D0%BA%D0%BE%D0%BB%D1%83%D0%BC%D0%B1%D0%B0%D1%80%D0%B8%D0%B9.jpg",
+   "año": 2020,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "elevated_oblique",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+    }
+   ],
+   "nota": "una sala de frente y la aleta de la otra",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
+  },
+  {
+   "id": "a65638b73afec9",
+   "autor": "Artemco",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%81%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D1%87%D0%B0_%D0%B1%D1%83%D0%B4%D1%96%D0%B2%D0%BB%D1%8F_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D1%8F.jpg",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "elevated_oblique",
+    "calidad": 0.94
+   },
+   "es_el_edificio": "entorno",
+   "vista": "aerea_oblicua",
+   "partes": [],
+   "hechos": [],
+   "nota": "edificio de servicio"
+  },
+  {
+   "id": "0c6c71222ef914",
+   "autor": "Kiyanka",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8_%D0%BF%D1%80%D0%BE%D1%89%D0%B0%D0%BD%D0%BD%D1%8F,_%D0%9A%D0%B8%D1%97%D0%B2,_%D0%B2%D1%83%D0%BB._%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%B0,_16_01.jpg",
+   "año": 2013,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "conteo",
+     "parte": "cada sala",
+     "que": "conchas escalonadas de delante a atrás",
+     "valor": 3
+    }
+   ],
+   "nota": "perfil de una sala",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
+  },
+  {
+   "id": "7fd6101bd77b2e",
+   "autor": "Kiyanka",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8_%D0%BF%D1%80%D0%BE%D1%89%D0%B0%D0%BD%D0%BD%D1%8F,_%D0%9A%D0%B8%D1%97%D0%B2,_%D0%B2%D1%83%D0%BB._%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%B0,_16_02.jpg",
+   "año": 2013,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "elevated_oblique",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "partes": [
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "simetria",
+     "entre": [
+      "sala_sur",
+      "sala_norte"
+     ]
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+    }
+   ],
+   "nota": "las dos salas desde atrás y algo alto",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "costado"
+  },
+  {
+   "id": "a37b6c82662557",
+   "autor": "Kiyanka",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%B8_%D0%BF%D1%80%D0%BE%D1%89%D0%B0%D0%BD%D0%BD%D1%8F,_%D0%9A%D0%B8%D1%97%D0%B2,_%D0%B2%D1%83%D0%BB._%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%B0,_16_03.jpg",
+   "año": 2013,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "elevated_oblique",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "partes": [
+    "plataforma",
+    "plaza",
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+    }
+   ],
+   "nota": "sala de frente con su portón",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente",
+   "objetos": [
+    "persona_adulta"
+   ],
+   "no_sirve": [
+    {
+     "pieza": "plaza",
+     "variables": [],
+     "motivo": "el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto; el borde de la plaza lo cortan los caminos y el seto: con eso no se pueden medir sus alturas por el contorno",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "medir_anillos"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [],
+     "motivo": "el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto; el borde de la plaza lo cortan los caminos y el seto: con eso no se pueden medir sus alturas por el contorno",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "medir_anillos"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [],
+     "motivo": "la persona está lejos del escalón de la plataforma, a otra distancia de la cámara: su escala no vale para él",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "objeto_de_escala"
+    },
+    {
+     "pieza": "plaza",
+     "variables": [],
+     "motivo": "la persona está lejos del borde de la plaza, a otra distancia de la cámara: su escala no vale para él",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "objeto_de_escala"
+    },
+    {
+     "pieza": "plaza",
+     "variables": [
+      "H"
+     ],
+     "motivo": "la plaza no cabe entera en la foto (la cortan el seto y el borde de la imagen): no se ven los extremos de su ancho, y su borde está mucho más cerca de la cámara que el resto",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [
+      "H"
+     ],
+     "motivo": "el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto: no se ven los extremos de su diámetro",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    }
+   ]
+  },
+  {
+   "id": "15ddceeb9607b6",
+   "autor": "Artemco",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9.jpg",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.7670096158981323,
+    "banda": "top_down",
+    "calidad": 0.94
+   },
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "plataforma",
+    "plaza"
+   ],
+   "hechos": [],
+   "nota": "el conjunto lejos, en el paisaje",
+   "no_sirve": [
+    {
+     "pieza": "plaza",
+     "variables": [],
+     "motivo": "el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "medir_anillos"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [],
+     "motivo": "el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "medir_anillos"
+    }
+   ]
+  },
+  {
+   "id": "6aa35df01b134b",
+   "autor": "Antonina Vyshnevska",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_1.jpg",
+   "año": 2022,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "portón de frente",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente",
+   "no_sirve": [
+    {
+     "pieza": "sala_norte",
+     "variables": [
+      "H",
+      "razon_trasera"
+     ],
+     "motivo": "la foto es casi un alzado exacto (el arco sale simétrico y las verticales paralelas), pero no se sabe a qué borde del arco corresponden los 21 m de la planta: si es el borde de dentro de la banda oscura, el alto sale 18,3 m; si es el de fuera de la concha, 14,1 m; si es el contorno entero, 12,1 m. Hasta saberlo no se lee (lo decide medir el alto del arco en Google Earth en 3D)",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    },
+    {
+     "pieza": "sala_sur",
+     "variables": [
+      "H",
+      "razon_trasera"
+     ],
+     "motivo": "la foto es casi un alzado exacto (el arco sale simétrico y las verticales paralelas), pero no se sabe a qué borde del arco corresponden los 21 m de la planta: si es el borde de dentro de la banda oscura, el alto sale 18,3 m; si es el de fuera de la concha, 14,1 m; si es el contorno entero, 12,1 m. Hasta saberlo no se lee (lo decide medir el alto del arco en Google Earth en 3D)",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    }
+   ]
+  },
+  {
+   "id": "fd18bc6cfcef6a",
+   "autor": "Antonina Vyshnevska",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_10.jpg",
+   "año": 2024,
+   "curador": {
+    "rechazo": "interior",
+    "parecido": 1.0,
+    "banda": "top_down",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "detalle",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "intradós del portón"
+  },
+  {
+   "id": "54fe8af09370be",
+   "autor": "Antonina Vyshnevska",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_11.jpg",
+   "año": 2024,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "elevated_oblique",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "detalle",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "detalle del portón"
+  },
+  {
+   "id": "453c9b975e48bf",
+   "autor": "Antonina Vyshnevska",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_12.jpg",
+   "año": 2024,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "detalle",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "detalle del portón"
+  },
+  {
+   "id": "40a3d4fcbf2af4",
+   "autor": "Волтарс",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_2.jpg",
+   "año": 2021,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.7530824542045593,
+    "banda": "elevated_oblique",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [],
+   "nota": "muy lejos, detrás de tumbas",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
+  },
+  {
+   "id": "c1ad498b9c667f",
+   "autor": "Antonina Vyshnevska",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_3.jpg",
+   "año": 2022,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "elevated_oblique",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "plataforma",
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "portón de frente",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente"
+  },
+  {
+   "id": "cb08ef61211d84",
+   "autor": "Волтарс",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_4.jpg",
+   "año": 2021,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "top_down",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro",
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "simetria",
+     "entre": [
+      "sala_sur",
+      "sala_norte"
+     ]
+    },
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "las dos salas desde atrás, por encima del cementerio",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
+  },
+  {
+   "id": "33f8f281859b4e",
+   "autor": "Antonina Vyshnevska",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_5.jpg",
+   "año": 2022,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "elevated_oblique",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "plataforma",
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "simetria",
+     "entre": [
+      "sala_sur",
+      "sala_norte"
+     ]
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "las dos salas desde atrás",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras",
+   "no_sirve": [
+    {
+     "pieza": "sala_norte",
+     "variables": [
+      "H",
+      "razon_trasera"
+     ],
+     "motivo": "en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    },
+    {
+     "pieza": "sala_sur",
+     "variables": [
+      "H",
+      "razon_trasera"
+     ],
+     "motivo": "en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [
+      "H"
+     ],
+     "motivo": "la plataforma solo asoma como un bordillo bajo las salas: no se ven los extremos de su diámetro, que harían de escala",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    }
+   ]
+  },
+  {
+   "id": "8709420c3e4f1c",
+   "autor": "Antonina Vyshnevska",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_7.jpg",
+   "año": 2022,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro",
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "atrás y en medio",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
+  },
+  {
+   "id": "f11fbc7766438e",
+   "autor": "Antonina Vyshnevska",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_9.jpg",
+   "año": 2022,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "elevated_oblique",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+    }
+   ],
+   "nota": "",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
+  },
+  {
+   "id": "63886a596b7e77",
+   "autor": "Kiyanka",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%BF%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BE%D0%BA_%D0%BD%D0%B0_%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%BE%D0%BC%D1%83_%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%B2%D0%B8%D1%89%D1%96_11.jpg",
+   "año": 2013,
+   "curador": {
+    "rechazo": null,
+    "parecido": 1.0,
+    "banda": "top_down",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+    }
+   ],
+   "nota": "",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
+  },
+  {
+   "id": "0402fd4518daae",
+   "autor": "Надія Кукла",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9.jpg",
+   "año": 2021,
+   "curador": {
+    "rechazo": "interior",
+    "parecido": 1.0,
+    "banda": "elevated_oblique",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "simetria",
+     "entre": [
+      "sala_sur",
+      "sala_norte"
+     ]
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+    }
+   ],
+   "nota": "nieve, las dos salas"
+  },
+  {
+   "id": "206e4b18c9f343",
+   "autor": "Надія Кукла",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_(%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%96).jpg",
+   "año": 2021,
+   "curador": {
+    "rechazo": "detalle aislado",
+    "parecido": 1.0,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "detalle",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "nieve, trozo"
+  },
+  {
+   "id": "0693284ef5d34c",
+   "autor": "Надія Кукла",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_(%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%962).jpg",
+   "año": 2021,
+   "curador": {
+    "rechazo": "interior",
+    "parecido": 1.0,
+    "banda": "elevated_oblique",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "plataforma",
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "plataforma",
+     "que": "gradas concéntricas alrededor de las salas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "nieve; se ven las gradas",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "costado"
+  },
+  {
+   "id": "f8c0f60dde9576",
+   "autor": "Taras Zolotavin",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_%D0%9A%D0%B8%D1%94%D0%B2%D0%B0.jpg",
+   "año": 2023,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.7415658235549927,
+    "banda": "elevated_oblique",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "plataforma",
+     "que": "gradas concéntricas alrededor de las salas"
+    }
+   ],
+   "nota": "lejos, portón y gradas"
+  },
+  {
+   "id": "4ee596c1b5ba97",
+   "autor": "EugeneLoza",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D0%B9_%D1%83%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D1%96_-_panoramio.jpg",
+   "año": 2016,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.754054069519043,
+    "banda": "street",
+    "calidad": 0.537
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "simetria",
+     "entre": [
+      "sala_sur",
+      "sala_norte"
+     ]
+    }
+   ],
+   "nota": "silueta al atardecer",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "costado"
+  },
+  {
+   "id": "cb18dd79d7f75c",
+   "autor": "EugeneLoza",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BB%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BB_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D1%8E_-_panoramio.jpg",
+   "año": 2016,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.7428169250488281,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "entorno",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "puerta del edificio principal"
+  },
+  {
+   "id": "1909899375c199",
+   "autor": "Artemco",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B8%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%96_%D0%B7%D0%B0%D0%BB%D0%B8_%D0%BA%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D1%96%D1%8F.jpg",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.7719250917434692,
+    "banda": "elevated_oblique",
+    "calidad": 0.97
+   },
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "partes": [
+    "plataforma",
+    "plaza",
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "plataforma",
+     "que": "gradas concéntricas alrededor de las salas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+    }
+   ],
+   "nota": "sala de frente desde alto, con las gradas",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente",
+   "objetos": [
+    "furgoneta_techo_alto",
+    "persona_adulta"
+   ],
+   "no_sirve": [
+    {
+     "pieza": "plaza",
+     "variables": [],
+     "motivo": "de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda), y medir por el contorno necesita sus dos extremos; el borde de la plaza lo cortan los coches y el seto",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "medir_anillos"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [],
+     "motivo": "de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda), y medir por el contorno necesita sus dos extremos; el borde de la plaza lo cortan los coches y el seto",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "medir_anillos"
+    },
+    {
+     "pieza": "sala_sur",
+     "variables": [
+      "semiancho",
+      "W"
+     ],
+     "motivo": "el pie derecho de la concha queda medio tapado y se curva hacia atrás, detrás de la fachada: con la furgoneta delante, la escala no vale para ese ancho",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "objeto_de_escala"
+    },
+    {
+     "pieza": "sala_norte",
+     "variables": [],
+     "motivo": "la sala que sale entera es la otra (la de las gradas a su derecha, la sur): de la norte solo se ve la punta de atrás",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "objeto_de_escala"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [],
+     "motivo": "la furgoneta y las personas están delante de la sala, lejos de las gradas de la plataforma y del borde de la plaza, a otra distancia de la cámara: su escala no vale para ellos",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "objeto_de_escala"
+    },
+    {
+     "pieza": "plaza",
+     "variables": [],
+     "motivo": "la furgoneta y las personas están delante de la sala, lejos de las gradas de la plataforma y del borde de la plaza, a otra distancia de la cámara: su escala no vale para ellos",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "objeto_de_escala"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [
+      "H"
+     ],
+     "motivo": "de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda): no se ven los dos extremos de su diámetro",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    },
+    {
+     "pieza": "plaza",
+     "variables": [
+      "H"
+     ],
+     "motivo": "el borde de la plaza lo cortan los coches y el seto, y no cabe entera en la foto: no se ven los extremos de su ancho",
+     "quien": "Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada)",
+     "herramienta": "leer_alzado"
+    }
+   ]
+  },
+  {
+   "id": "0aec10f546ba40",
+   "autor": "EugeneLoza",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D1%85%D1%96%D0%B4_%D1%81%D0%BE%D0%BD%D1%86%D1%8F_-_panoramio_(5).jpg",
+   "año": 2016,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.65)",
+    "parecido": 0.6519442796707153,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "no",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "atardecer sin edificio"
+  },
+  {
+   "id": "3969a92ea55800",
+   "autor": "EugeneLoza",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D1%85%D1%96%D0%B4_%D1%81%D0%BE%D0%BD%D1%86%D1%8F_-_panoramio_(6).jpg",
+   "año": 2016,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.7759520411491394,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "no",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "atardecer sin edificio"
+  },
+  {
+   "id": "de0d77297d01f6",
+   "autor": "EugeneLoza",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BB%D1%83%D0%BC%D0%B1%D0%B0%D1%80%D1%96%D0%B9_%D0%BD%D0%B0_%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%BE%D0%BC%D1%83_%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%B2%D0%B8%D1%89%D1%96_-_panoramio.jpg",
+   "año": 2016,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8177348971366882,
+    "banda": "top_down",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "lejos"
+  },
+  {
+   "id": "304452dd0443b0",
+   "autor": "EugeneLoza",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BB%D1%83%D0%BC%D0%B1%D0%B0%D1%80%D1%96%D0%B9_%D0%BD%D0%B0_%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%BE%D0%BC%D1%83_%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%B2%D0%B8%D1%89%D1%96_-_panoramio_(1).jpg",
+   "año": 2016,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.7971750497817993,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "lejos",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
+  },
+  {
+   "id": "4308e3e1f4e281",
+   "autor": "EugeneLoza",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BB%D1%83%D0%BC%D0%B1%D0%B0%D1%80%D1%96%D0%B9_%D0%BD%D0%B0_%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%BE%D0%BC%D1%83_%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%B2%D0%B8%D1%89%D1%96_-_panoramio_(2).jpg",
+   "año": 2016,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.65)",
+    "parecido": 0.6546965837478638,
+    "banda": "top_down",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "no",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "tumbas"
+  },
+  {
+   "id": "19833eacb4a962",
+   "autor": "EugeneLoza",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BB%D1%83%D0%BC%D0%B1%D0%B0%D1%80%D1%96%D0%B9_%D0%BD%D0%B0_%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%BE%D0%BC%D1%83_%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%B2%D0%B8%D1%89%D1%96_-_panoramio_(3).jpg",
+   "año": 2016,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.66)",
+    "parecido": 0.6594699025154114,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "no",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "tumbas"
+  },
+  {
+   "id": "efbf1fe9a6a51c",
+   "autor": "EugeneLoza",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BB%D1%83%D0%BC%D0%B1%D0%B0%D1%80%D1%96%D0%B9_%D0%BD%D0%B0_%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D0%BE%D0%BC%D1%83_%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%B2%D0%B8%D1%89%D1%96_-_panoramio_(4).jpg",
+   "año": 2016,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.68)",
+    "parecido": 0.6811452507972717,
+    "banda": "top_down",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "no",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "tumbas"
+  },
+  {
+   "id": "7152c7b21b6e3e",
+   "autor": "Horim",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%D0%91%D0%BE%D1%80%D0%B8%D1%81%D0%B0_%D0%96%D0%B5%D0%B6%D0%B5%D1%80%D1%96%D0%BD%D0%B0_%D1%82%D0%B0_%D0%9B%D1%96%D0%B4%D1%96%D1%97_%D0%93%D1%83%D1%81%D1%94%D0%B2%D0%BE%D1%97.jpg",
+   "año": 2023,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.60)",
+    "parecido": 0.6045926809310913,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "no",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "tumbas"
+  },
+  {
+   "id": "5c27b172858a3a",
+   "autor": "Horim",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%D0%9A%D1%81%D0%B0%D0%BD%D1%84%D1%96%D1%8F_%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BE%D0%B2%D0%B0.jpg",
+   "año": 2024,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.64)",
+    "parecido": 0.6429663300514221,
+    "banda": "top_down",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "no",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "tumbas"
+  },
+  {
+   "id": "d13339d043f767",
+   "autor": "Horim",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%D0%9B%D1%8E%D0%B4%D0%BC%D0%B8%D0%BB%D0%B8_%D0%9F%D1%96%D0%BD%D1%87%D1%83%D0%BA.jpg",
+   "año": 2023,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.63)",
+    "parecido": 0.6302218437194824,
+    "banda": "top_down",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "no",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "tumbas"
+  },
+  {
+   "id": "cfdb931d859b75",
+   "autor": "Horim",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B8_%D0%9A%D0%BE%D1%82%D0%BB%D1%8F%D1%80%D0%B0.jpg",
+   "año": 2023,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.55)",
+    "parecido": 0.5518237948417664,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "no",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "tumbas"
+  },
+  {
+   "id": "6c098def148809",
+   "autor": "Horim",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%D0%9C%D0%B8%D1%85%D0%B0%D1%97%D0%BB%D0%B0_%D0%A8%D1%83%D1%85%D0%B0.jpg",
+   "año": 2023,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.61)",
+    "parecido": 0.6076919436454773,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "no",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "tumbas"
+  },
+  {
+   "id": "0252b99219a5e1",
+   "autor": "Horim",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D0%B4%D0%B3%D1%80%D0%BE%D0%B1%D0%BE%D0%BA_%D0%AE%D1%85%D0%B8%D0%BC%D0%B0_%D0%9C%D0%B5%D0%BB%D0%B0%D0%BC%D0%B5%D0%B4%D0%B0.jpg",
+   "año": 2023,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.69)",
+    "parecido": 0.6865451335906982,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "no",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "tumbas"
+  },
+  {
+   "id": "abf29100895f73",
+   "autor": "EugeneLoza",
+   "fuente": "wikimedia_commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BB%D1%83%D0%BC%E2%80%99%D1%8F%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D1%85%D1%96%D0%B4_%D1%81%D0%BE%D0%BD%D1%86%D1%8F_-_panoramio.jpg",
+   "año": 2016,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.72)",
+    "parecido": 0.7191656827926636,
+    "banda": "street",
+    "calidad": 1.0
+   },
+   "es_el_edificio": "no",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "árbol al atardecer"
+  },
+  {
+   "id": "6a14ea2611fdd6",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2265234",
+   "año": 1982,
+   "curador": {
+    "rechazo": "interior",
+    "parecido": 0.7686183452606201,
+    "banda": "street",
+    "calidad": 0.807
+   },
+   "es_el_edificio": "si",
+   "vista": "interior",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "portón desde dentro, 1982"
+  },
+  {
+   "id": "492c54eefb0fae",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2265233",
+   "año": 1982,
+   "curador": {
+    "rechazo": "interior",
+    "parecido": 0.7739626169204712,
+    "banda": "street",
+    "calidad": 0.807
+   },
+   "es_el_edificio": "si",
+   "vista": "interior",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "1982"
+  },
+  {
+   "id": "459280d5c7385e",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2265235",
+   "año": 1982,
+   "curador": {
+    "rechazo": "interior",
+    "parecido": 0.775499701499939,
+    "banda": "street",
+    "calidad": 0.807
+   },
+   "es_el_edificio": "si",
+   "vista": "interior",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "1982"
+  },
+  {
+   "id": "2eff6ba7f25767",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2265232",
+   "año": 1982,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.70)",
+    "parecido": 0.7042028903961182,
+    "banda": "street",
+    "calidad": 0.774
+   },
+   "es_el_edificio": "si",
+   "vista": "interior",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "1982; el curador la descartó"
+  },
+  {
+   "id": "b3bbf92391612f",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2265236",
+   "año": 1982,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.7850699424743652,
+    "banda": "elevated_oblique",
+    "calidad": 0.675
+   },
+   "es_el_edificio": "si",
+   "vista": "interior",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "1982"
+  },
+  {
+   "id": "7fa4b936572a2a",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2265231",
+   "año": 1982,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8025131225585938,
+    "banda": "street",
+    "calidad": 0.807
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "portón de frente, 1982",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente"
+  },
+  {
+   "id": "9efb27532e6864",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/1520763",
+   "año": 1974,
+   "curador": {
+    "rechazo": "detalle aislado",
+    "parecido": 0.7643044590950012,
+    "banda": "top_down",
+    "calidad": 0.71175
+   },
+   "es_el_edificio": "si",
+   "vista": "obra",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "costillas de una concha en obra, 1974"
+  },
+  {
+   "id": "0acf4ba01c429c",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/1128156",
+   "año": 1981,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.69)",
+    "parecido": 0.6900758147239685,
+    "banda": "street",
+    "calidad": 0.807
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro",
+    "sala_sur",
+    "sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    }
+   ],
+   "nota": "dos personas delante del centro, 1981; el curador la descartó"
+  },
+  {
+   "id": "c5085fb07d1034",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2101002",
+   "año": 1975,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.7671482563018799,
+    "banda": "elevated_oblique",
+    "calidad": 0.852
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro",
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "simetria",
+     "entre": [
+      "sala_sur",
+      "sala_norte"
+     ]
+    },
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "1975, recién acabadas",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
+  },
+  {
+   "id": "02b311a5a12210",
+   "autor": "HartmannUA (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2172930",
+   "año": 1975,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.7431333661079407,
+    "banda": "top_down",
+    "calidad": 0.687
+   },
+   "es_el_edificio": "si",
+   "vista": "obra",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "centro"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    }
+   ],
+   "nota": "en obra, 1975"
+  },
+  {
+   "id": "58c9459a450bf5",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/1899585",
+   "año": 1982,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.726432204246521,
+    "banda": "elevated_oblique",
+    "calidad": 0.854
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria en obra; las salas al fondo"
+  },
+  {
+   "id": "baa2d4c03a060c",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/1277829",
+   "año": 1985,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8116888403892517,
+    "banda": "elevated_oblique",
+    "calidad": 0.85
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro",
+    "plataforma",
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "plataforma",
+     "que": "gradas concéntricas alrededor de las salas"
+    }
+   ],
+   "nota": "desde abajo de las gradas, 1985",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
+  },
+  {
+   "id": "2137d21f59031c",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2561502",
+   "año": 1976,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.67)",
+    "parecido": 0.6745680570602417,
+    "banda": "top_down",
+    "calidad": 0.835
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "a67675d54b1433",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/1128155",
+   "año": 1981,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.7396156191825867,
+    "banda": "top_down",
+    "calidad": 0.82
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "3fc468e3ead72a",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2561503",
+   "año": 1976,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.65)",
+    "parecido": 0.6549883484840393,
+    "banda": "elevated_oblique",
+    "calidad": 0.805
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "ee75c3821e6b68",
+   "autor": "HartmannUA (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/754844",
+   "año": 1978,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.68)",
+    "parecido": 0.6764129400253296,
+    "banda": "elevated_oblique",
+    "calidad": 0.854
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "22d02ea251bcd6",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/1803449",
+   "año": 1980,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.55)",
+    "parecido": 0.5522709488868713,
+    "banda": "top_down",
+    "calidad": 0.767
+   },
+   "es_el_edificio": "entorno",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "retrato; gradas verdes detrás"
+  },
+  {
+   "id": "efa76f1722a103",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/1397593",
+   "año": 1976,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.61)",
+    "parecido": 0.6068215370178223,
+    "banda": "street",
+    "calidad": 0.854
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "c1a1cd31c42ca9",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2561504",
+   "año": 1976,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.68)",
+    "parecido": 0.6776485443115234,
+    "banda": "top_down",
+    "calidad": 0.847
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "6ac24ab1fda7f8",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2417355",
+   "año": 1976,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.63)",
+    "parecido": 0.6342029571533203,
+    "banda": "elevated_oblique",
+    "calidad": 0.492
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ],
+   "hechos": [],
+   "nota": "retrato con las salas detrás, nieve"
+  },
+  {
+   "id": "c8336f58a2a181",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2561505",
+   "año": 1976,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.63)",
+    "parecido": 0.6251843571662903,
+    "banda": "elevated_oblique",
+    "calidad": 0.837
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "07af5cbe4236b3",
+   "autor": "HartmannUA (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/843256",
+   "año": 1982,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.67)",
+    "parecido": 0.670691728591919,
+    "banda": "top_down",
+    "calidad": 0.854
+   },
+   "es_el_edificio": "entorno",
+   "vista": "suelo",
+   "partes": [],
+   "hechos": [],
+   "nota": "terreno, 1982"
+  },
+  {
+   "id": "bfea3e3ce72b54",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2561506",
+   "año": 1976,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.63)",
+    "parecido": 0.6252326965332031,
+    "banda": "elevated_oblique",
+    "calidad": 0.807
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "b31b573392561a",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/1397592",
+   "año": 1976,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.69)",
+    "parecido": 0.6922163963317871,
+    "banda": "elevated_oblique",
+    "calidad": 0.854
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "ea13cb9e007060",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2561507",
+   "año": 1976,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.68)",
+    "parecido": 0.6839694380760193,
+    "banda": "elevated_oblique",
+    "calidad": 0.821
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "e15e5beb601da1",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/1397591",
+   "año": 1976,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.61)",
+    "parecido": 0.6103881597518921,
+    "banda": "street",
+    "calidad": 0.854
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "8f9c0816bd3562",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/1874024",
+   "año": 1973,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.58)",
+    "parecido": 0.5827414989471436,
+    "banda": "street",
+    "calidad": 0.76665
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "ab3534897b7fb0",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/1803448",
+   "año": 1976,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.68)",
+    "parecido": 0.6808174848556519,
+    "banda": "street",
+    "calidad": 0.84
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "5a1f304e344fda",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/2196587",
+   "año": 1980,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.71)",
+    "parecido": 0.7130416631698608,
+    "banda": "street",
+    "calidad": 0.854
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "9256eee50264cf",
+   "autor": "archivo emil.architect (pastvu)",
+   "fuente": "pastvu",
+   "url": "https://pastvu.com/p/1803447",
+   "año": 1976,
+   "curador": {
+    "rechazo": "no parece el edificio (sim. 0.67)",
+    "parecido": 0.6675501465797424,
+    "banda": "street",
+    "calidad": 0.84
+   },
+   "es_el_edificio": "entorno",
+   "vista": "obra",
+   "partes": [],
+   "hechos": [],
+   "nota": "Muro de la Memoria"
+  },
+  {
+   "id": "7cb8ceeb041ba8",
+   "autor": "nobody@flickr.com (\"rkadds\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/rkadds/50866222047/",
+   "año": 2021,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8921133279800415,
+    "banda": "street",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro",
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
+  },
+  {
+   "id": "2da1a0dbf2e4f6",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941881146/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8341274261474609,
+    "banda": "street",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "hueco circular en el suelo entre las salas"
+    }
+   ],
+   "nota": "entre las salas"
+  },
+  {
+   "id": "b76f867df788a1",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941886396/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8932509422302246,
+    "banda": "elevated_oblique",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "conteo",
+     "parte": "cada sala",
+     "que": "conchas escalonadas de delante a atrás",
+     "valor": 3
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "lado de una sala",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
+  },
+  {
+   "id": "0cce762d195103",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49942177187/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8536174297332764,
+    "banda": "elevated_oblique",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "detalle",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": ""
+  },
+  {
+   "id": "927d187dd8161c",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49942182842/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8329101204872131,
+    "banda": "street",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "detalle",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": ""
+  },
+  {
+   "id": "03c27c565501e6",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49942186122/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8721358776092529,
+    "banda": "elevated_oblique",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "conteo",
+     "parte": "cada sala",
+     "que": "conchas escalonadas de delante a atrás",
+     "valor": 3
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+    }
+   ],
+   "nota": "lado y portón",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
+  },
+  {
+   "id": "1e8dac36dd1695",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941877261/",
+   "año": 2019,
+   "curador": {
+    "rechazo": "detalle aislado",
+    "parecido": 0.8232085108757019,
+    "banda": "street",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "detalle",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": ""
+  },
+  {
+   "id": "386e7541224978",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941923931/",
+   "año": 2019,
+   "curador": {
+    "rechazo": "detalle aislado",
+    "parecido": 0.8796281814575195,
+    "banda": "elevated_oblique",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "detalle",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": ""
+  },
+  {
+   "id": "9a2d77b7447d29",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941364693/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.9221907258033752,
+    "banda": "street",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "portón de frente",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente"
+  },
+  {
+   "id": "1c7ad9e7d6c515",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941356498/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8631032109260559,
+    "banda": "elevated_oblique",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro",
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    },
+    {
+     "tipo": "existe",
+     "parte": "plataforma",
+     "que": "gradas concéntricas alrededor de las salas"
+    }
+   ],
+   "nota": "gran angular en el centro",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
+  },
+  {
+   "id": "72b0742874a747",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941871161/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8467206358909607,
+    "banda": "elevated_oblique",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "hueco circular en el suelo entre las salas"
+    }
+   ],
+   "nota": "gran angular entre las salas"
+  },
+  {
+   "id": "1ede214d7949f6",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941885491/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8279523253440857,
+    "banda": "elevated_oblique",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "detalle",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": ""
+  },
+  {
+   "id": "f8291ed7eff833",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941875711/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8790144920349121,
+    "banda": "elevated_oblique",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro",
+    "plataforma",
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "plataforma",
+     "que": "gradas concéntricas alrededor de las salas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "gran angular; gradas concéntricas",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras"
+  },
+  {
+   "id": "11d891059bdcd3",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941879761/",
+   "año": 2019,
+   "curador": {
+    "rechazo": "detalle aislado",
+    "parecido": 0.8546349406242371,
+    "banda": "elevated_oblique",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "hueco circular en el suelo entre las salas"
+    }
+   ],
+   "nota": "la concha pequeña y el hueco redondo"
+  },
+  {
+   "id": "2e14a2c37f66fd",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941872771/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8752814531326294,
+    "banda": "elevated_oblique",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro",
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "e95843b2571e65",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941889981/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.868306040763855,
+    "banda": "elevated_oblique",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "conteo",
+     "parte": "cada sala",
+     "que": "conchas escalonadas de delante a atrás",
+     "valor": 3
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "lado de una sala",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
+  },
+  {
+   "id": "6291c75540a4bd",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941371058/",
+   "año": 2019,
+   "curador": {
+    "rechazo": "resolución 639 px < 640",
+    "parecido": null,
+    "banda": null,
+    "calidad": 0.5
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "conteo",
+     "parte": "cada sala",
+     "que": "conchas escalonadas de delante a atrás",
+     "valor": 3
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "la misma toma que la anterior, en gris",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina"
+  },
+  {
+   "id": "e10e92e5d142af",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941298293/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8100945949554443,
+    "banda": "street",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "detalle",
+   "partes": [
+    "plataforma"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "plataforma",
+     "que": "gradas concéntricas alrededor de las salas"
+    }
+   ],
+   "nota": "gradas"
+  },
+  {
+   "id": "d617d9a2005472",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49942111627/",
+   "año": 2019,
+   "curador": {
+    "rechazo": "detalle aislado",
+    "parecido": 0.8575774431228638,
+    "banda": "street",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "detalle",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": ""
+  },
+  {
+   "id": "7f6eb4db060010",
+   "autor": "nobody@flickr.com (\"hunbille\")",
+   "fuente": "flickr_public",
+   "url": "https://www.flickr.com/photos/36526739@N03/49941282973/",
+   "año": 2019,
+   "curador": {
+    "rechazo": null,
+    "parecido": 0.8551988005638123,
+    "banda": "street",
+    "calidad": 0.796
+   },
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "centro",
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "centro",
+     "que": "entre las dos salas hay un elemento bajo: una concha pequeña y aletas"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "sm_mpk1",
+   "autor": "proyecto original (archivo)",
+   "fuente": "socialistmodernism.com/memory-park-kiev (© BACU, solo análisis)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "maqueta",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "plataforma",
+    "plaza",
+    "centro"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "simetria",
+     "entre": [
+      "sala_sur",
+      "sala_norte"
+     ]
+    }
+   ],
+   "nota": "maqueta del parque entero",
+   "no_sirve": [
+    {
+     "pieza": "plaza",
+     "variables": [],
+     "motivo": "es la maqueta del parque entero: las salas y la plaza salen diminutas (unas decenas de píxeles) y sus bordes no se distinguen con la precisión que hace falta para medir por el contorno",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "medir_anillos"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [],
+     "motivo": "es la maqueta del parque entero: las salas y la plaza salen diminutas (unas decenas de píxeles) y sus bordes no se distinguen con la precisión que hace falta para medir por el contorno",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "medir_anillos"
+    }
+   ]
+  },
+  {
+   "id": "sm_mpk10",
+   "autor": "proyecto original (archivo)",
+   "fuente": "socialistmodernism.com/memory-park-kiev (© BACU, solo análisis)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "dibujo",
+   "partes": [
+    "sala_sur",
+    "sala_norte",
+    "plataforma",
+    "plaza"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "simetria",
+     "entre": [
+      "sala_sur",
+      "sala_norte"
+     ]
+    },
+    {
+     "tipo": "existe",
+     "parte": "plataforma",
+     "que": "gradas concéntricas alrededor de las salas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+    }
+   ],
+   "nota": "perspectiva del proyecto",
+   "no_sirve": [
+    {
+     "pieza": "plaza",
+     "variables": [],
+     "motivo": "es una perspectiva dibujada del proyecto, sin escala ni cotas, y no se sabe si es una perspectiva exacta: sus anillos no sirven para medir alturas",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "medir_anillos"
+    },
+    {
+     "pieza": "plataforma",
+     "variables": [],
+     "motivo": "es una perspectiva dibujada del proyecto, sin escala ni cotas, y no se sabe si es una perspectiva exacta: sus anillos no sirven para medir alturas",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "medir_anillos"
+    }
+   ]
+  },
+  {
+   "id": "sm_mpk4",
+   "autor": "BACU (fotos)",
+   "fuente": "socialistmodernism.com/memory-park-kiev (© BACU, solo análisis)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "relacion",
+     "rel": "simetria",
+     "entre": [
+      "sala_sur",
+      "sala_norte"
+     ]
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "niebla"
+  },
+  {
+   "id": "sm_mpk5",
+   "autor": "BACU (fotos)",
+   "fuente": "socialistmodernism.com/memory-park-kiev (© BACU, solo análisis)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": "niebla"
+  },
+  {
+   "id": "sm_mpk7",
+   "autor": "BACU (fotos)",
+   "fuente": "socialistmodernism.com/memory-park-kiev (© BACU, solo análisis)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "id": "sm_mpk8",
+   "autor": "BACU (fotos)",
+   "fuente": "socialistmodernism.com/memory-park-kiev (© BACU, solo análisis)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur",
+    "sala_norte"
+   ],
+   "hechos": [],
+   "nota": "lejos, reflejo"
+  },
+  {
+   "id": "sm_mpk9",
+   "autor": "BACU (fotos)",
+   "fuente": "socialistmodernism.com/memory-park-kiev (© BACU, solo análisis)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "partes": [
+    "sala_sur|sala_norte",
+    "plataforma"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "plataforma",
+     "que": "gradas concéntricas alrededor de las salas"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "aleta alta y puntiaguda en el lado que mira a la otra sala"
+    },
+    {
+     "tipo": "existe",
+     "parte": "cada sala",
+     "que": "el portón está en el lado contrario a la otra sala (mira hacia fuera)"
+    }
+   ],
+   "nota": "sala y gradas desde algo alto"
+  },
+  {
+   "id": "sm_mpk11",
+   "autor": "proyecto original (archivo)",
+   "fuente": "socialistmodernism.com/memory-park-kiev (© BACU, solo análisis)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "dibujo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "geometría de las conchas"
+  },
+  {
+   "id": "sm_mpk13",
+   "autor": "proyecto original (archivo)",
+   "fuente": "socialistmodernism.com/memory-park-kiev (© BACU, solo análisis)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "dibujo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "geometría"
+  },
+  {
+   "id": "ortofoto",
+   "autor": "Esri",
+   "fuente": "Esri",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "partes": [
+    "plaza",
+    "plataforma",
+    "sala_sur",
+    "sala_norte",
+    "centro"
+   ],
+   "hechos": [],
+   "nota": "vista de satélite",
+   "no_sirve": [
+    {
+     "pieza": "sala_norte",
+     "variables": [
+      "largo"
+     ],
+     "motivo": "desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "vista_arriba"
+    },
+    {
+     "pieza": "sala_sur",
+     "variables": [
+      "largo"
+     ],
+     "motivo": "desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "vista_arriba"
+    }
+   ]
+  },
+  {
+   "id": "ortofoto_bing",
+   "autor": "Bing",
+   "fuente": "Bing",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "cenital",
+   "partes": [
+    "plaza",
+    "plataforma",
+    "sala_sur",
+    "sala_norte",
+    "centro"
+   ],
+   "hechos": [
+    {
+     "tipo": "existe",
+     "parte": "plataforma",
+     "que": "gradas concéntricas alrededor de las salas"
+    }
+   ],
+   "nota": "vista de satélite",
+   "no_sirve": [
+    {
+     "pieza": "sala_norte",
+     "variables": [
+      "largo"
+     ],
+     "motivo": "desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "vista_arriba"
+    },
+    {
+     "pieza": "sala_sur",
+     "variables": [
+      "largo"
+     ],
+     "motivo": "desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)",
+     "quien": "Claude, mirando la ortofoto (05/12, noche)",
+     "herramienta": "vista_arriba"
+    }
+   ]
+  },
+  {
+   "id": "F6aa35d",
+   "autor": "https://commons.wikimedia.org/wiki/File:Київський_крематорій_1.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Київський_крематорій_1.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente",
+   "misma_que": "6aa35df01b134b"
+  },
+  {
+   "id": "Fa37b6c",
+   "autor": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_03.jpg (Kiyanka, CC BY-SA 4.0, 2013)",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_03.jpg (Kiyanka, CC BY-SA 4.0, 2013)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "aerea_oblicua",
+   "partes": [
+    "plataforma",
+    "plaza",
+    "sala_sur|sala_norte"
+   ],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "frente",
+   "misma_que": "a37b6c82662557"
+  },
+  {
+   "id": "F0c6c71",
+   "autor": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_01.jpg (Kiyanka, CC BY-SA 4.0, 2013)",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Зали_прощання,_Київ,_вул._Байкова,_16_01.jpg (Kiyanka, CC BY-SA 4.0, 2013)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "esquina",
+   "misma_que": "0c6c71222ef914"
+  },
+  {
+   "id": "F33f8f2",
+   "autor": "https://commons.wikimedia.org/wiki/File:Київський_крематорій_5.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Київський_крематорій_5.jpg (Antonina Vyshnevska, CC BY-SA 4.0, 2022)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "suelo",
+   "partes": [
+    "plataforma",
+    "sala_norte",
+    "sala_sur"
+   ],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)",
+   "lado": "detras",
+   "misma_que": "33f8f281859b4e"
+  },
+  {
+   "id": "wikipedia_uk",
+   "autor": "https://uk.wikipedia.org/wiki/Київський_крематорій",
+   "fuente": "https://uk.wikipedia.org/wiki/Київський_крематорій",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "partes": [],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)"
+  },
+  {
+   "id": "istpravda",
+   "autor": "istpravda.com.ua (Muro de la Memoria)",
+   "fuente": "istpravda.com.ua (Muro de la Memoria)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "partes": [],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)"
+  },
+  {
+   "id": "prozorro_2026",
+   "autor": "https://prozorro.gov.ua/tender/UA-2026-11-12-007018-a (pliego de diseño)",
+   "fuente": "https://prozorro.gov.ua/tender/UA-2026-11-12-007018-a (pliego de diseño)",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "texto",
+   "partes": [],
+   "hechos": [],
+   "nota": "venía del expediente antiguo",
+   "clasificada": "por Claude, mirando cada imagen (05/12, noche)"
+  },
+  {
+   "id": "video_dron_aportado",
+   "autor": "vídeo de dron aportado por Pablo (grabación de pantalla)",
+   "fuente": "aportada",
+   "url": null,
+   "año": null,
+   "es_el_edificio": "si",
+   "vista": "recorrido",
+   "partes": [
+    "plaza",
+    "plataforma",
+    "sala_sur",
+    "sala_norte"
+   ],
+   "hechos": [],
+   "nota": "seis grabaciones de pantalla de un vídeo de dron, 1080 × 2400, unos 98 s en total; con rótulos y botones de la aplicación encima. Los archivos no están en el repositorio.",
+   "clasificada": "por Claude, 05/12/2026"
+  }
+ ]
+}

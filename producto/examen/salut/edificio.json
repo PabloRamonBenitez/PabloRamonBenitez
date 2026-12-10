@@ -1,0 +1,9 @@
+{
+ "formato": 1,
+ "id": "hotel_salut",
+ "nombre": "Hotel Salut (Салют)",
+ "ciudad": "Kyiv",
+ "version": "el construido en 1984, no el proyecto original de 18 plantas",
+ "unidad_longitud": "m",
+ "origen": "Generado por producto/expediente/exportar_salut.py desde maqueta_salut/ (revision_20.py y ORDENES.md)"
+}

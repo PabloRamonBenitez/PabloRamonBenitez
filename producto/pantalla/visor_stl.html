@@ -1,0 +1,401 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Visor STL del producto</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* El visor STL del proyecto del primer edificio, incorporado al producto tal cual (mismo aspecto, mismo corte y mismo medir). Lo único que
+   cambia: la lista de modelos, sus partes y su unidad (mm o m) vienen de los datos (modelos.json y un .json por modelo; los escribe
+   pantalla/empaquetar_stl.py). Visor técnico y sobrio. Neutros cálidos, un solo acento (azul apagado) para las medidas. Inter con cifras tabulares. */
+:root {
+  --bg: #f5f4f1; --panel: #ffffff; --fg: #1d1c1a; --muted: #6b6862; --line: #dcd9d2; --accent: #2f5d7c;
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161614; --panel: #1f1e1b; --fg: #ece9e2; --muted: #9c978d; --line: #3a3833; --accent: #7fb0cc;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161614; --panel: #1f1e1b; --fg: #ece9e2; --muted: #9c978d; --line: #3a3833; --accent: #7fb0cc;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); }
+.wrap {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px;
+  max-width: 1200px; margin: 0 auto;
+}
+header h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0; font-size: 14px; line-height: 1.5; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; margin-top: 14px; align-items: start; }
+@media (max-width: 760px) { .app { grid-template-columns: minmax(0, 1fr); } }
+
+.stage {
+  position: relative; height: clamp(360px, 68vh, 640px); min-width: 0;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+}
+.stage.over { outline: 2px dashed var(--accent); outline-offset: -6px; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.hint {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+  color: var(--muted); font-size: 15px; line-height: 1.6; pointer-events: none;
+}
+.hint small { font-size: 13px; }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0;
+}
+.group { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+.group:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+h2 { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+dl.stats { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; font-size: 14px; }
+dl.stats dt { color: var(--muted); }
+dl.stats dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; word-break: break-word; }
+.muted { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.btn {
+  font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--fg); background: var(--fg); color: var(--bg); display: inline-block;
+}
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+label.check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 10px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg); font: inherit; font-size: 14px; }
+ol#meas { margin: 8px 0 10px; padding-left: 20px; font-size: 14px; font-variant-numeric: tabular-nums; }
+ol#meas li { margin: 2px 0; }
+.name { color: var(--muted); font-size: 13px; margin: 10px 0 0; word-break: break-word; }
+footer { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 14px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Visor STL</h1>
+    <p class="sub">Elige un modelo de la lista o arrastra un .stl. Cada modelo dice en qué unidad está: las maquetas, en milímetros; los edificios, en metros.</p>
+  </header>
+
+  <div class="app">
+    <section id="stage" class="stage">
+      <div id="hint" class="hint">Arrastra aquí un .stl<small>o usa «Elegir archivo»</small></div>
+    </section>
+
+    <aside class="panel">
+      <div class="group" style="border-top:0;padding-top:0;margin-top:0">
+        <label class="btn">Elegir archivo<input id="file" type="file" accept=".stl" hidden></label>
+        <p id="name" class="name"></p>
+      </div>
+
+      <div class="group">
+        <h2>Modelo</h2>
+        <select id="modelo" aria-label="Modelo"></select>
+        <p id="nota" class="muted"></p>
+      </div>
+
+      <div class="group" id="gsep" hidden>
+        <h2>Separar las partes</h2>
+        <input id="sep" type="range" min="0" max="60" value="0" step="1" aria-label="Separar las partes">
+        <p id="sepval" class="muted">Montado</p>
+      </div>
+
+      <div class="group">
+        <h2>Datos</h2>
+        <dl class="stats">
+          <dt>Triángulos</dt><dd id="tri">—</dd>
+          <dt>Medida X × Y × Z</dt><dd id="dims">—</dd>
+          <dt>Volumen</dt><dd id="vol">—</dd>
+          <dt>Malla cerrada</dt><dd id="closed">—</dd>
+          <dt><label for="unidad">Unidad</label></dt><dd><select id="unidad" aria-label="Unidad del modelo" style="width:auto;padding:4px 8px"><option value="mm">mm</option><option value="m">m</option></select></dd>
+        </dl>
+      </div>
+
+      <div class="group">
+        <h2>Ver</h2>
+        <label class="check"><input type="checkbox" id="wire"> Ver solo la malla</label>
+        <button id="reset" class="btn ghost" type="button">Restablecer vista</button>
+      </div>
+
+      <div class="group">
+        <h2>Corte</h2>
+        <input id="cut" type="range" min="0" max="100" value="100" step="0.5" disabled aria-label="Altura del corte">
+        <p id="cutval" class="muted">Sin corte</p>
+      </div>
+
+      <div class="group">
+        <h2>Medir</h2>
+        <p class="muted">Haz clic en dos puntos de la pieza. Solo cuentan los puntos que el corte deja visibles.</p>
+        <ol id="meas"></ol>
+        <button id="clear" class="btn ghost" type="button">Borrar medidas</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>Comprobación de malla cerrada: cada arista debe compartir exactamente dos caras. Es la misma que se usa para los STL del proyecto.</footer>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), hint = $('hint'), fileIn = $('file'), el = document.createElement('canvas');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, canvas: el });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.localClippingEnabled = true;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 1e6);
+camera.up.set(0, 0, 1);                              // el STL del proyecto tiene Z hacia arriba
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x777777, 1.8));
+const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(1, -1.5, 2); scene.add(sun);
+
+const mat = new THREE.MeshStandardMaterial({ color: 0xb8c2cc, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide });
+const mat2 = new THREE.MeshStandardMaterial({ color: 0xd6bf9a, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide });
+const mat3 = new THREE.MeshStandardMaterial({ color: 0xaab8a4, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide });
+const mat4 = new THREE.MeshStandardMaterial({ color: 0xc8b0ac, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide });
+const mats = [mat, mat2, mat3, mat4];                  // parte A gris azulado, parte B arena; C salvia y D rosa piedra si hay más
+const COLORES = ['gris azulado', 'arena', 'salvia', 'rosa piedra'];
+// La unidad del modelo: un STL no la lleva escrita. Las maquetas van en milímetros; los edificios, en metros.
+const UNIDADES = { mm: { dec: 1, vol: v => fmt(v / 1000) + ' cm³', paso: 0.5, sep: 60 }, m: { dec: 2, vol: v => fmt(v) + ' m³', paso: 0.05, sep: 20 } };
+let unidad = 'mm', LISTA = [], ultimo = null;
+const measGroup = new THREE.Group(); scene.add(measGroup);
+let mesh = null, meshes = [], grid = null, fit = null, pts = [], meas = [], clipZ = null, zRange = [0, 0], size = 1;
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(h, 1);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+
+const fmt = n => n.toFixed(UNIDADES[unidad].dec).replace('.', ',');
+
+function checkClosed(pos) {
+  const key = i => pos[i].toFixed(4) + ',' + pos[i + 1].toFixed(4) + ',' + pos[i + 2].toFixed(4);
+  const cnt = new Map();
+  for (let t = 0; t < pos.length; t += 9) {
+    const k = [key(t), key(t + 3), key(t + 6)];
+    for (let e = 0; e < 3; e++) {
+      const a = k[e], b = k[(e + 1) % 3], ek = a < b ? a + '|' + b : b + '|' + a;
+      cnt.set(ek, (cnt.get(ek) || 0) + 1);
+    }
+  }
+  let open = 0, nm = 0;
+  for (const v of cnt.values()) { if (v === 1) open++; else if (v > 2) nm++; }
+  return { open, nm };
+}
+
+function volume(pos) {
+  let v = 0;
+  for (let i = 0; i < pos.length; i += 9) {
+    const ax = pos[i], ay = pos[i + 1], az = pos[i + 2];
+    const bx = pos[i + 3], by = pos[i + 4], bz = pos[i + 5];
+    const cx = pos[i + 6], cy = pos[i + 7], cz = pos[i + 8];
+    v += ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx);
+  }
+  return Math.abs(v) / 6;
+}
+
+function resetView() {
+  if (!fit) return;
+  const { c, d } = fit;
+  controls.target.copy(c);
+  camera.position.set(c.x + d * 0.75, c.y - d * 0.95, c.z + d * 0.55);
+  controls.update();
+}
+
+function renderMeas() {
+  const ol = $('meas');
+  ol.innerHTML = '';
+  meas.forEach((d, i) => {
+    const li = document.createElement('li');
+    li.textContent = `Medida ${i + 1}: ${fmt(d)} ${unidad}`;
+    ol.appendChild(li);
+  });
+  if (pts.length === 1) {
+    const li = document.createElement('li');
+    li.className = 'muted';
+    li.textContent = 'Falta un punto…';
+    ol.appendChild(li);
+  }
+}
+
+function clearMeas() {
+  measGroup.clear();
+  pts = [];
+  meas = [];
+  renderMeas();
+}
+
+function addPoint(p) {
+  if (pts.length === 2) { measGroup.clear(); pts = []; }
+  pts.push(p.clone());
+  const m = new THREE.Mesh(new THREE.SphereGeometry(Math.max(size, 1) * 0.006, 16, 12), new THREE.MeshBasicMaterial({ color: 0x2f5d7c }));
+  m.position.copy(p);
+  measGroup.add(m);
+  if (pts.length === 2) {
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x2f5d7c }));
+    measGroup.add(line);
+    meas.push(pts[0].distanceTo(pts[1]));
+  }
+  renderMeas();
+}
+
+function parse(buf) { const g = new STLLoader().parse(buf); g.computeBoundingBox(); return g; }
+
+function b64(str) {
+  const bin = atob(str), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return u8.buffer;
+}
+
+function aplicaSep() {
+  const v = Number($('sep').value);
+  if (meshes[1]) meshes[1].position.z = v;
+  $('sepval').textContent = v === 0 ? 'Montado' : `Separadas ${fmt(v)} ${unidad}`;
+}
+
+function datos() {                                     // las cifras del panel, en la unidad del modelo
+  if (!ultimo) return;
+  const { sz, vol } = ultimo;
+  $('dims').textContent = `${fmt(sz.x)} × ${fmt(sz.y)} × ${fmt(sz.z)} ${unidad}`;
+  $('vol').textContent = UNIDADES[unidad].vol(vol);
+  const cut = $('cut'), sep = $('sep');
+  cut.step = UNIDADES[unidad].paso; sep.max = UNIDADES[unidad].sep; sep.step = unidad === 'm' ? 0.5 : 1;
+  if (clipZ !== null) $('cutval').textContent = `Se ve hasta z = ${fmt(clipZ)} ${unidad}`;
+  aplicaSep(); renderMeas();
+}
+
+function mostrar(gs, name, partes = [], u = 'mm', volumen = null) {
+  unidad = UNIDADES[u] ? u : 'mm'; $('unidad').value = unidad;
+  meshes.forEach(m => { scene.remove(m); m.geometry.dispose(); });
+  if (grid) scene.remove(grid);
+  meshes = gs.map((g, i) => { const m = new THREE.Mesh(g, mats[i % mats.length]); scene.add(m); return m; });
+  mesh = meshes[0];
+  const b = new THREE.Box3(), c = new THREE.Vector3(), sz = new THREE.Vector3();
+  gs.forEach(g => b.union(g.boundingBox));
+  b.getCenter(c); b.getSize(sz);
+  size = Math.max(sz.x, sz.y, sz.z);
+  let tri = 0, vol = 0, cerrada = true;
+  gs.forEach(g => {
+    const pos = g.attributes.position.array;
+    tri += pos.length / 9; vol += volume(pos);
+    const ck = checkClosed(pos); if (ck.open || ck.nm) cerrada = false;
+  });
+  $('tri').textContent = tri.toLocaleString('es-ES');
+  if (volumen != null) vol = volumen;                  // partes que se solapan: el volumen del conjunto viene con el modelo
+  ultimo = { sz: sz.clone(), vol };
+  $('closed').textContent = cerrada ? (gs.length === 2 ? 'sí, las dos partes' : gs.length > 2 ? `sí, las ${gs.length} partes` : 'sí') : 'no';
+  const d = size * 1.9;
+  grid = new THREE.GridHelper(d * 2, 40, 0x8a8a84, 0xc9c6bf);
+  grid.rotation.x = Math.PI / 2;
+  grid.position.z = b.min.z;
+  scene.add(grid);
+  zRange = [b.min.z, b.max.z];
+  const cut = $('cut');
+  cut.min = zRange[0]; cut.max = zRange[1]; cut.step = UNIDADES[unidad].paso; cut.value = zRange[1]; cut.disabled = false;
+  mats.forEach(m => { m.clippingPlanes = []; m.needsUpdate = true; });
+  clipZ = null;
+  $('cutval').textContent = 'Sin corte';
+  $('gsep').hidden = gs.length !== 2; $('sep').value = 0;       // separar solo tiene sentido con dos partes que encajan
+  clearMeas(); datos();
+  fit = { c, d };
+  camera.near = d / 1000; camera.far = d * 100; camera.updateProjectionMatrix();
+  resetView();
+  const letra = i => String.fromCharCode(65 + i), sin = t => String(t || '').replace(/^[A-Z] /, '');
+  $('name').textContent = name + (gs.length > 1 ? ' · ' + gs.map((g, i) => `${letra(i)} ${COLORES[i % COLORES.length]}` + (partes[i] ? ` (${sin(partes[i])})` : '')).join(' · ') : '');
+  hint.hidden = true;
+}
+
+function loadBuffer(buf, name) { $('nota').textContent = ''; mostrar([parse(buf)], name, [], unidad); }
+
+async function cargaModelo(clave) {
+  const m = LISTA.find(x => x.clave === clave); if (!m) return;
+  hint.textContent = 'Cargando el modelo…'; hint.hidden = false;
+  $('nota').textContent = m.nota || '';
+  try {
+    const r = await fetch(m.archivo);
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    const lista = j.partes || [{ stl: j.stl }];
+    mostrar(lista.map(p => parse(b64(p.stl))), j.nombre || m.nombre, lista.map(p => p.nombre), j.unidad || m.unidad || 'mm', j.volumen ?? null);
+  } catch (err) {
+    hint.innerHTML = 'No se pudo abrir el modelo. Arrastra aquí un .stl<small>o usa «Elegir archivo»</small>'; hint.hidden = false;
+  }
+}
+
+function readFile(f) {
+  if (!f) return;
+  if (!/\.stl$/i.test(f.name)) { hint.textContent = 'Ese archivo no es un .stl'; hint.hidden = false; return; }
+  const fr = new FileReader();
+  fr.onload = () => {
+    try { loadBuffer(fr.result, f.name); }
+    catch (err) { hint.textContent = 'No se pudo leer el archivo: ' + err.message; hint.hidden = false; }
+  };
+  fr.readAsArrayBuffer(f);
+}
+
+fileIn.addEventListener('change', () => readFile(fileIn.files[0]));
+stage.addEventListener('dragover', e => { e.preventDefault(); stage.classList.add('over'); });
+stage.addEventListener('dragleave', () => stage.classList.remove('over'));
+stage.addEventListener('drop', e => { e.preventDefault(); stage.classList.remove('over'); readFile(e.dataTransfer.files[0]); });
+
+// La lista de modelos publicada junto a la página (modelos.json); se abre el primero
+async function cargaLista() {
+  try {
+    const r = await fetch('modelos.json'); if (!r.ok) throw new Error(r.status);
+    LISTA = (await r.json()).filter(m => m && m.clave && m.archivo);
+  } catch (err) { LISTA = []; }
+  const sel = $('modelo'); sel.replaceChildren();
+  LISTA.forEach(m => { const o = document.createElement('option'); o.value = m.clave; o.textContent = m.nombre || m.clave; sel.appendChild(o); });
+  if (LISTA.length) cargaModelo(LISTA[0].clave);
+  else { sel.disabled = true; $('nota').textContent = 'No hay lista de modelos junto a la página: arrastra un .stl.'; }
+}
+cargaLista();
+$('modelo').addEventListener('change', e => cargaModelo(e.target.value));
+$('unidad').addEventListener('change', e => { unidad = e.target.value; datos(); });
+$('sep').addEventListener('input', aplicaSep);
+
+let dx = 0, dy = 0, moved = false;
+const canvas = renderer.domElement;
+canvas.addEventListener('pointerdown', e => { dx = e.clientX; dy = e.clientY; moved = false; });
+canvas.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - dx, e.clientY - dy) > 4) moved = true; });
+canvas.addEventListener('pointerup', e => {
+  if (moved || !meshes.length) return;
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(meshes, false)[0];
+  if (!hit) return;
+  if (clipZ !== null && hit.point.z > clipZ) return;      // lo que el corte oculta no se mide
+  addPoint(hit.point);
+});
+
+$('wire').addEventListener('change', e => { mats.forEach(m => { m.wireframe = e.target.checked; m.needsUpdate = true; }); });
+$('reset').addEventListener('click', resetView);
+$('clear').addEventListener('click', clearMeas);
+$('cut').addEventListener('input', e => {
+  const z = Number(e.target.value);
+  if (z >= zRange[1] - 1e-6) {
+    clipZ = null; mats.forEach(m => { m.clippingPlanes = []; }); $('cutval').textContent = 'Sin corte';
+  } else {
+    clipZ = z;
+    mats.forEach(m => { m.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 0, -1), z)]; });
+    $('cutval').textContent = `Se ve hasta z = ${fmt(z)} ${unidad}`;
+  }
+  mats.forEach(m => { m.needsUpdate = true; });
+});
+</script>

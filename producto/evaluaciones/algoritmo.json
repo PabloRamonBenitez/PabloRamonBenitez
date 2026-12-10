@@ -1,0 +1,770 @@
+{
+ "modelo": "segformer_b1_fachadas",
+ "modelo_sha256": "bc0bd8c535fe73b50387178c521ee64bb1ddab7d6d538052cab75dd6096e0a71",
+ "fecha": "2026-12-09",
+ "cmp_miou": 0.5386,
+ "cmp_ventana": 0.6905,
+ "cmp_exactitud": 0.7716,
+ "cmp_por_clase": {
+  "fondo": 0.7313,
+  "fachada": 0.651,
+  "ventana": 0.6905,
+  "puerta": 0.5336,
+  "comisa": 0.58,
+  "antepecho": 0.5073,
+  "balcón": 0.5974,
+  "persiana": 0.5282,
+  "deco": 0.2663,
+  "moldura": 0.6027,
+  "pilar": 0.2529,
+  "local": 0.5218
+ },
+ "cmp_fotos": 60,
+ "cmp_medido": "2026-12-09",
+ "rejillas": {
+  "n": 5,
+  "plantas_exactas": 1.0,
+  "paso_error_max": 0.0,
+  "huecos": 1.0,
+  "aplica": 1.0,
+  "al_azar": {
+   "n": 12,
+   "plantas_exactas": 1.0,
+   "paso_error_max": 0.0,
+   "huecos": 1.0
+  },
+  "fuera_de_rango_dice_no": true,
+  "fuera_de_rango": [
+   {
+    "caso": "sin_huecos",
+    "aplica": false,
+    "por_que_no": "no se ven huecos en la fachada (1 manchas de ventana)",
+    "plantas": null
+   },
+   {
+    "caso": "ventanas_diminutas",
+    "aplica": false,
+    "por_que_no": "la foto no tiene detalle: un metro de fachada mide 4.0 px y hacen falta al menos 8 para ver una ventana (ampliarla no lo da)",
+    "plantas": null
+   }
+  ],
+  "detalle": [
+   {
+    "de": "spec",
+    "rejilla": {
+     "plantas": 6,
+     "columnas": 8,
+     "paso": 90,
+     "ancho": 44,
+     "alto": 48
+    },
+    "aplica": true,
+    "plantas": 6,
+    "verdad": 6,
+    "paso_px": 90.0,
+    "paso_verdad": 90.0,
+    "error_paso": 0.0,
+    "huecos": 48,
+    "huecos_verdad": 48
+   },
+   {
+    "de": "spec",
+    "rejilla": {
+     "plantas": 5,
+     "columnas": 6,
+     "paso": 110,
+     "ancho": 60,
+     "alto": 60
+    },
+    "aplica": true,
+    "plantas": 5,
+    "verdad": 5,
+    "paso_px": 110.0,
+    "paso_verdad": 110.0,
+    "error_paso": 0.0,
+    "huecos": 30,
+    "huecos_verdad": 30
+   },
+   {
+    "de": "spec",
+    "rejilla": {
+     "plantas": 8,
+     "columnas": 10,
+     "paso": 80,
+     "ancho": 34,
+     "alto": 40,
+     "H": 900
+    },
+    "aplica": true,
+    "plantas": 8,
+    "verdad": 8,
+    "paso_px": 80.0,
+    "paso_verdad": 80.0,
+    "error_paso": 0.0,
+    "huecos": 81,
+    "huecos_verdad": 80
+   },
+   {
+    "de": "spec",
+    "rejilla": {
+     "plantas": 4,
+     "columnas": 5,
+     "paso": 130,
+     "ancho": 70,
+     "alto": 72
+    },
+    "aplica": true,
+    "plantas": 4,
+    "verdad": 4,
+    "paso_px": 130.0,
+    "paso_verdad": 130.0,
+    "error_paso": 0.0,
+    "huecos": 22,
+    "huecos_verdad": 20
+   },
+   {
+    "de": "spec",
+    "rejilla": {
+     "plantas": 7,
+     "columnas": 7,
+     "paso": 95,
+     "ancho": 50,
+     "alto": 46,
+     "H": 900
+    },
+    "aplica": true,
+    "plantas": 7,
+    "verdad": 7,
+    "paso_px": 95.0,
+    "paso_verdad": 95.0,
+    "error_paso": 0.0,
+    "huecos": 50,
+    "huecos_verdad": 49
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 6,
+     "columnas": 10,
+     "paso": 103,
+     "ancho": 46,
+     "alto": 60,
+     "W": 1102,
+     "H": 909,
+     "semilla": 948
+    },
+    "aplica": true,
+    "plantas": 6,
+    "verdad": 6,
+    "paso_px": 103.0,
+    "paso_verdad": 103.0,
+    "error_paso": 0.0,
+    "huecos": 60,
+    "huecos_verdad": 60
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 5,
+     "columnas": 9,
+     "paso": 131,
+     "ancho": 68,
+     "alto": 74,
+     "W": 1275,
+     "H": 960,
+     "semilla": 549
+    },
+    "aplica": true,
+    "plantas": 5,
+    "verdad": 5,
+    "paso_px": 131.0,
+    "paso_verdad": 131.0,
+    "error_paso": 0.0,
+    "huecos": 46,
+    "huecos_verdad": 45
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 8,
+     "columnas": 7,
+     "paso": 131,
+     "ancho": 59,
+     "alto": 67,
+     "W": 1003,
+     "H": 1353,
+     "semilla": 788
+    },
+    "aplica": true,
+    "plantas": 8,
+    "verdad": 8,
+    "paso_px": 131.0,
+    "paso_verdad": 131.0,
+    "error_paso": 0.0,
+    "huecos": 58,
+    "huecos_verdad": 56
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 6,
+     "columnas": 11,
+     "paso": 78,
+     "ancho": 31,
+     "alto": 34,
+     "W": 845,
+     "H": 747,
+     "semilla": 203
+    },
+    "aplica": true,
+    "plantas": 6,
+    "verdad": 6,
+    "paso_px": 78.0,
+    "paso_verdad": 78.0,
+    "error_paso": 0.0,
+    "huecos": 67,
+    "huecos_verdad": 66
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 8,
+     "columnas": 4,
+     "paso": 71,
+     "ancho": 31,
+     "alto": 33,
+     "W": 600,
+     "H": 843,
+     "semilla": 980
+    },
+    "aplica": true,
+    "plantas": 8,
+    "verdad": 8,
+    "paso_px": 71.0,
+    "paso_verdad": 71.0,
+    "error_paso": 0.0,
+    "huecos": 33,
+    "huecos_verdad": 32
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 8,
+     "columnas": 9,
+     "paso": 76,
+     "ancho": 33,
+     "alto": 39,
+     "W": 925,
+     "H": 886,
+     "semilla": 160
+    },
+    "aplica": true,
+    "plantas": 8,
+    "verdad": 8,
+    "paso_px": 76.0,
+    "paso_verdad": 76.0,
+    "error_paso": 0.0,
+    "huecos": 73,
+    "huecos_verdad": 72
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 6,
+     "columnas": 7,
+     "paso": 99,
+     "ancho": 44,
+     "alto": 43,
+     "W": 865,
+     "H": 883,
+     "semilla": 776
+    },
+    "aplica": true,
+    "plantas": 6,
+    "verdad": 6,
+    "paso_px": 99.0,
+    "paso_verdad": 99.0,
+    "error_paso": 0.0,
+    "huecos": 43,
+    "huecos_verdad": 42
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 9,
+     "columnas": 10,
+     "paso": 124,
+     "ancho": 51,
+     "alto": 52,
+     "W": 1103,
+     "H": 1418,
+     "semilla": 459
+    },
+    "aplica": true,
+    "plantas": 9,
+    "verdad": 9,
+    "paso_px": 124.0,
+    "paso_verdad": 124.0,
+    "error_paso": 0.0,
+    "huecos": 91,
+    "huecos_verdad": 90
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 7,
+     "columnas": 10,
+     "paso": 102,
+     "ancho": 59,
+     "alto": 58,
+     "W": 1618,
+     "H": 1005,
+     "semilla": 260
+    },
+    "aplica": true,
+    "plantas": 7,
+    "verdad": 7,
+    "paso_px": 102.0,
+    "paso_verdad": 102.0,
+    "error_paso": 0.0,
+    "huecos": 70,
+    "huecos_verdad": 70
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 6,
+     "columnas": 4,
+     "paso": 111,
+     "ancho": 62,
+     "alto": 56,
+     "W": 769,
+     "H": 961,
+     "semilla": 147
+    },
+    "aplica": true,
+    "plantas": 6,
+    "verdad": 6,
+    "paso_px": 111.0,
+    "paso_verdad": 111.0,
+    "error_paso": 0.0,
+    "huecos": 25,
+    "huecos_verdad": 24
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 7,
+     "columnas": 8,
+     "paso": 74,
+     "ancho": 33,
+     "alto": 41,
+     "W": 675,
+     "H": 795,
+     "semilla": 802
+    },
+    "aplica": true,
+    "plantas": 7,
+    "verdad": 7,
+    "paso_px": 74.0,
+    "paso_verdad": 74.0,
+    "error_paso": 0.0,
+    "huecos": 57,
+    "huecos_verdad": 56
+   },
+   {
+    "de": "azar",
+    "rejilla": {
+     "plantas": 3,
+     "columnas": 10,
+     "paso": 104,
+     "ancho": 69,
+     "alto": 59,
+     "W": 1662,
+     "H": 604,
+     "semilla": 876
+    },
+    "aplica": true,
+    "plantas": 3,
+    "verdad": 3,
+    "paso_px": 104.0,
+    "paso_verdad": 104.0,
+    "error_paso": 0.0,
+    "huecos": 31,
+    "huecos_verdad": 30
+   }
+  ]
+ },
+ "salut_ciega": {
+  "acierto": null,
+  "cobertura": null,
+  "medido": null,
+  "nota": "sin medir con este programa: hacen falta las fotos (Drive, «04 Fotos por edificio») y su verdad; se lanza con --ciega",
+  "anterior": {
+   "acierto": 0.273,
+   "cobertura": 1.0,
+   "de": "contador antiguo de medir_fachada.py (entrenamiento/prueba_ciega_salut.json): 9 de 33 plantas, sin abstenerse nunca"
+  }
+ },
+ "examen": {
+  "modelo_sha256": "bc0bd8c535fe73b50387178c521ee64bb1ddab7d6d538052cab75dd6096e0a71",
+  "modelo": "registrado",
+  "fecha": "2026-12-09",
+  "segundos": 390,
+  "cmp_prueba": {
+   "fotos": 60,
+   "miou": 0.5386,
+   "ventana": 0.6905,
+   "puerta": 0.5336,
+   "balcon": 0.5974,
+   "por_clase": {
+    "fondo": 0.7313,
+    "fachada": 0.651,
+    "ventana": 0.6905,
+    "puerta": 0.5336,
+    "comisa": 0.58,
+    "antepecho": 0.5073,
+    "balcón": 0.5974,
+    "persiana": 0.5282,
+    "deco": 0.2663,
+    "moldura": 0.6027,
+    "pilar": 0.2529,
+    "local": 0.5218
+   }
+  },
+  "ecp_fotos_reales": {
+   "fotos": 104,
+   "miou": 0.627,
+   "ventana": 0.3958,
+   "clases": "no ventana / ventana",
+   "ventana_o_lo_que_la_tapa": 0.4226,
+   "nota": "ECP marca entero el hueco aunque lo tape una barandilla, una persiana o sea un escaparate; CMP lo llama balcón, persiana o local. «ventana_o_lo_que_la_tapa» cuenta como acierto ventana, persiana o balcón (secundaria)"
+  },
+  "tmbud_fotos_reales": {
+   "fotos": 300,
+   "miou": 0.5715,
+   "ventana": 0.4677,
+   "puerta": 0.35,
+   "edificio": 0.6568,
+   "fondo": 0.8114,
+   "clases": "fondo / edificio / ventana / puerta",
+   "nota": "el edificio de TMBuD incluye el tejado, que el modelo llama fondo"
+  },
+  "contar": {
+   "nota": "plantas y ventanas: sobre todas las fachadas (no leer cuenta como fallo); escala: 3 m entre filas de la verdad",
+   "ecp": {
+    "fachadas": 104,
+    "aplica": 104,
+    "plantas_exactas": 0.538,
+    "plantas_mas_menos_1": 0.856,
+    "plantas_exactas_de_las_que_lee": 0.538,
+    "ventanas_exactas": 0.029,
+    "ventanas_mas_menos_1": 0.202,
+    "ventanas_error_medio": 0.199
+   },
+   "cmp_prueba": {
+    "fachadas": 59,
+    "aplica": 57,
+    "plantas_exactas": 0.542,
+    "plantas_mas_menos_1": 0.847,
+    "plantas_exactas_de_las_que_lee": 0.561,
+    "ventanas_exactas": 0.136,
+    "ventanas_mas_menos_1": 0.237,
+    "ventanas_error_medio": 0.231
+   },
+   "todas": {
+    "fachadas": 163,
+    "aplica": 161,
+    "plantas_exactas": 0.54,
+    "plantas_mas_menos_1": 0.853,
+    "plantas_exactas_de_las_que_lee": 0.547,
+    "ventanas_exactas": 0.067,
+    "ventanas_mas_menos_1": 0.215,
+    "ventanas_error_medio": 0.211
+   }
+  },
+  "decir_que_no": {
+   "debe_decir_no": 309,
+   "dice_no": 304,
+   "acierto_no": 0.984,
+   "por_conjunto": {
+    "cmp_prueba": {
+     "n": 14,
+     "dice_no": 12
+    },
+    "tmbud": {
+     "n": 295,
+     "dice_no": 292
+    }
+   },
+   "por_tipo": {
+    "menos de dos filas": {
+     "n": 1,
+     "dice_no": 0
+    },
+    "trozo sin huecos": {
+     "n": 308,
+     "dice_no": 304
+    }
+   },
+   "debe_aplicar": 163,
+   "aplica": 161,
+   "acierto_si": 0.988
+  },
+  "programa": "evaluaciones/examen_algoritmo.py",
+  "lista": "evaluaciones/examen_algoritmo_lista.json",
+  "linea_base": null,
+  "antes_del_contador": {
+   "modelo_sha256": "3aa33058ccd01a4598bfe12f29881c0f5261d32ff65625c9cc241de09b2e1a8e",
+   "plantas_exactas": 0.301,
+   "plantas_mas_menos_1": 0.577,
+   "ventanas_exactas": 0.067,
+   "ventanas_mas_menos_1": 0.215,
+   "ventanas_error_medio": 0.211
+  },
+  "contador_probado": {
+   "nota": "la misma red (versión en float32) con tres formas de usarla, solo ECP y CMP prueba",
+   "solo": {
+    "plantas_exactas": 0.288,
+    "plantas_mas_menos_1": 0.767,
+    "ventanas_exactas": 0.025,
+    "ventanas_error_medio": 0.274,
+    "con_ventanas_del_contador": true
+   },
+   "mezcla": {
+    "plantas_exactas": 0.301,
+    "plantas_mas_menos_1": 0.644
+   },
+   "media": {
+    "plantas_exactas": 0.258,
+    "plantas_mas_menos_1": 0.638
+   }
+  },
+  "antes_de_contar_niveles": {
+   "plantas_exactas": 0.294,
+   "plantas_mas_menos_1": 0.638,
+   "ecp_plantas_exactas": 0.135,
+   "cmp_plantas_exactas": 0.593
+  },
+  "niveles_probado": {
+   "nota": "D26: solo ECP y CMP prueba",
+   "todo_con_filas_fuera": {
+    "plantas_exactas": 0.497,
+    "plantas_mas_menos_1": 0.822
+   },
+   "sin_filas_fuera": {
+    "plantas_exactas": 0.528,
+    "plantas_mas_menos_1": 0.828
+   }
+  },
+  "antes_de_la_cabeza": {
+   "plantas_exactas": 0.528,
+   "plantas_mas_menos_1": 0.828,
+   "dice_no": "308/309",
+   "aplica": "155/163"
+  }
+ },
+ "contar_confirmacion": {
+  "modelo_sha256": "2ec86c9103e82b919373ec546ee9f46d1530336c4fa24f96341560fa8c09b4c3",
+  "fecha": "2026-12-09",
+  "fuente": "ADE20K validación, escenas urbanas building_facade y street (1aurent/ADE20K); ventanas = partes de un edificio",
+  "escenas": 226,
+  "fachadas": 142,
+  "aplica": 77,
+  "plantas_exactas": 0.113,
+  "plantas_mas_menos_1": 0.211,
+  "error_plantas": {
+   "-18": 1,
+   "-8": 1,
+   "-7": 2,
+   "-6": 2,
+   "-5": 2,
+   "-4": 3,
+   "-3": 3,
+   "-2": 10,
+   "-1": 6,
+   "0": 16,
+   "1": 8,
+   "2": 19,
+   "3": 2,
+   "4": 1,
+   "7": 1
+  },
+  "ventanas_exactas": 0.063,
+  "ventanas_mas_menos_1": 0.155,
+  "ventanas_error_medio": 0.781,
+  "programa": "evaluaciones/confirmar_contar.py",
+  "lista": "evaluaciones/contar_confirmacion_lista.json",
+  "por_escena": {
+   "building_facade": {
+    "fachadas": 10,
+    "aplica": 3,
+    "plantas_exactas": 0.1,
+    "plantas_mas_menos_1": 0.1,
+    "plantas_exactas_de_las_que_lee": 0.333
+   },
+   "street": {
+    "fachadas": 132,
+    "aplica": 74,
+    "plantas_exactas": 0.114,
+    "plantas_mas_menos_1": 0.22,
+    "plantas_exactas_de_las_que_lee": 0.203
+   }
+  },
+  "nota": "Medido una vez con el protocolo fijado antes (commit 7f00d4e). Da mucho menos que el 0,528 del examen: casi todas son fotos de calle en perspectiva con varios edificios (en 65 de 142 dice «no aplica» porque la cara no está enderezada) y la verdad cuenta filas de todos los edificios de la foto a la vez (hasta 35). Entre las que lee, acierta el 0,20; y no se queda corto siempre: también cuenta de más (+2 en 19)."
+ },
+ "ade20k_probado": {
+  "fecha": "2026-12-09",
+  "que": "B1 vigente afinado 12 épocas con CMP + 1805 fotos urbanas de ADE20K (entrenamiento); no se registra",
+  "desarrollo": {
+   "cmp_val_miou": 0.5127,
+   "cmp_val_ventana": 0.7026,
+   "cmp_val_puerta": 0.4452,
+   "lmf_ventana": 0.3615,
+   "lmf_puerta": 0.2221,
+   "antes": {
+    "cmp_val_miou": 0.5184,
+    "cmp_val_ventana": 0.7,
+    "cmp_val_puerta": 0.386,
+    "lmf_ventana": 0.2719,
+    "lmf_puerta": 0.155
+   }
+  },
+  "examen": {
+   "cmp_miou": 0.5225,
+   "cmp_ventana": 0.675,
+   "ecp_ventana": 0.3686,
+   "tmbud_miou": 0.6493,
+   "tmbud_ventana": 0.4698,
+   "tmbud_puerta": 0.3573,
+   "plantas_exactas": 0.429,
+   "plantas_mas_menos_1": 0.798,
+   "ventanas_error_medio": 0.237
+  },
+  "intentos_2_y_3": {
+   "nota": "Meta: que el segmentador deje de perder ventanas, medido en desarrollo (ventanas de la verdad sin hueco leído y ventanas juntadas en un hueco)",
+   "registrado": {
+    "cmp_val_perdidas": 176,
+    "cmp_val_juntadas": 111,
+    "lmf_perdidas": 217,
+    "lmf_juntadas": 20,
+    "cmp_val_miou": 0.518,
+    "lmf_ventana": 0.272,
+    "lmf_puerta": 0.155
+   },
+   "mezcla_1_1": {
+    "cmp_val_perdidas": 178,
+    "cmp_val_juntadas": 103,
+    "lmf_perdidas": 260,
+    "lmf_juntadas": 11,
+    "cmp_val_miou": 0.515,
+    "lmf_ventana": 0.313,
+    "lmf_puerta": 0.207
+   },
+   "solo_edificio": {
+    "cmp_val_perdidas": 170,
+    "cmp_val_juntadas": 110,
+    "lmf_perdidas": 232,
+    "lmf_juntadas": 9,
+    "cmp_val_miou": 0.516,
+    "lmf_ventana": 0.316,
+    "lmf_puerta": 0.2
+   },
+   "resultado": "ninguno deja de perder ventanas: no se mide en el examen ni se registra; la línea se para (regla 5)"
+  }
+ },
+ "contar_confirmacion_fachadas": {
+  "modelo_sha256": "f922ba82f4c111d2ab9e025f175e91ec715caccf0c0f6525f3ac1a97eb0332d2",
+  "fecha": "2026-12-09",
+  "fuente": "ADE20K validación, escenas urbanas: cada edificio con 6 ventanas o más y 15 % de la foto, recortado por su polígono y enderezado",
+  "edificios": 146,
+  "fachadas": 140,
+  "aplica": 108,
+  "plantas_exactas": 0.25,
+  "plantas_mas_menos_1": 0.607,
+  "plantas_exactas_de_las_que_lee": 0.324,
+  "error_plantas": {
+   "-9": 2,
+   "-6": 2,
+   "-5": 1,
+   "-4": 3,
+   "-3": 2,
+   "-2": 7,
+   "-1": 30,
+   "0": 35,
+   "1": 20,
+   "2": 2,
+   "3": 3,
+   "6": 1
+  },
+  "ventanas_exactas": 0.057,
+  "ventanas_mas_menos_1": 0.143,
+  "ventanas_error_medio": 0.529,
+  "programa": "evaluaciones/confirmar_fachadas.py",
+  "lista": "evaluaciones/contar_confirmacion_fachadas_lista.json",
+  "primera_medida": {
+   "modelo_sha256": "2ec86c9103e82b919373ec546ee9f46d1530336c4fa24f96341560fa8c09b4c3",
+   "plantas_exactas": 0.079,
+   "plantas_mas_menos_1": 0.257,
+   "aplica": 47,
+   "fachadas": 140
+  },
+  "nota": "Segunda y última medida (D33), con el mismo protocolo (commit b7496bd) y el modelo con la cabeza de plantas: lee 108 de 140 (antes 47), plantas exactas 0,079 -> 0,25, ±1 0,257 -> 0,607. Sigue muy por debajo del examen (0,54)."
+ },
+ "contar_confirmacion_r2": {
+  "modelo_sha256": "bc0bd8c535fe73b50387178c521ee64bb1ddab7d6d538052cab75dd6096e0a71",
+  "fecha": "2026-12-09",
+  "fuente": "ADE20K entrenamiento partes 6, 8 y 9, fotos apartadas por la huella de su nombre",
+  "edificios": 236,
+  "fachadas": 212,
+  "aplica": 183,
+  "plantas_exactas": 0.354,
+  "plantas_mas_menos_1": 0.646,
+  "plantas_exactas_de_las_que_lee": 0.41,
+  "error_plantas": {
+   "-5": 1,
+   "-4": 2,
+   "-3": 4,
+   "-2": 17,
+   "-1": 22,
+   "0": 75,
+   "1": 40,
+   "2": 10,
+   "3": 4,
+   "4": 6,
+   "12": 1,
+   "13": 1
+  },
+  "ventanas_exactas": 0.066,
+  "ventanas_mas_menos_1": 0.175,
+  "ventanas_error_medio": 0.829,
+  "programa": "evaluaciones/confirmar_fachadas_r2.py",
+  "lista": "evaluaciones/contar_confirmacion_r2_lista.json",
+  "nota": "Confirmación nueva de la ronda 2 (D34), protocolo fijado antes de entrenar (commit 73cbe6e), medida una vez con el modelo versión 5, que no vio estas fotos. No es el mismo juego que contar_confirmacion_fachadas (ADE20K validación, ya gastado): los números no se comparan uno a uno."
+ },
+ "ronda2_probado": {
+  "nota": "Desarrollo (leer_fachada entero): plantas exactas en ADE20K entrenamiento 7 / CMP validación / LabelMeFacade «train», y trozos sin huecos que dicen que no (de 73)",
+  "version4_rescate": {
+   "ade7": 0.318,
+   "cmp_val": 0.525,
+   "lmf_dev": 0.359,
+   "dice_no": 60
+  },
+  "intento1_cabeza_sin_confirmacion": {
+   "ade7": 0.312,
+   "cmp_val": 0.525,
+   "lmf_dev": 0.41,
+   "dice_no": 60,
+   "elegido": true
+  },
+  "intento2_multitarea": {
+   "ade7": 0.312,
+   "cmp_val": 0.5,
+   "lmf_dev": 0.462,
+   "dice_no": 64,
+   "cmp_val_miou": 0.5193,
+   "descartado": "con el codificador afinado, una rejilla dibujada del spec cuenta 5 plantas donde hay 4 (A3.2)"
+  },
+  "intento3_ventanas": "no se entrenó: la cabeza ya da el logaritmo de las ventanas y en desarrollo cuenta peor que las manchas (CMP validación: error 0,26–0,32 frente a 0,17)"
+ }
+}

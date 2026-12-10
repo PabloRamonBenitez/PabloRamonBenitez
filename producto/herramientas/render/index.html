@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+const P = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const K = P.K;                                   // mm de STL por metro real
+const W = P.w || 1200, H = P.h || 800;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setClearColor(0xffffff); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x777777, 1.1));
+const d1 = new THREE.DirectionalLight(0xffffff, 1.4); d1.position.set(-0.6, -0.9, 1.2); scene.add(d1);
+const d2 = new THREE.DirectionalLight(0xffffff, 0.5); d2.position.set(0.8, 0.5, 0.6); scene.add(d2);
+const cam = new THREE.PerspectiveCamera(P.fov || 35, W / H, 0.5, 5000);
+cam.up.set(0, 0, 1);
+cam.position.set(...P.pos.map(v => v * K)); cam.lookAt(new THREE.Vector3(...P.tgt.map(v => v * K)));
+new STLLoader().load(P.stl || 'model.stl', g => {
+  g.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ color: 0xb9b8b2, roughness: 0.9, metalness: 0.0, flatShading: true, side: THREE.DoubleSide });
+  scene.add(new THREE.Mesh(g, mat));
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 35), new THREE.LineBasicMaterial({ color: 0x555555 }));
+  if (P.edges) scene.add(e);
+  renderer.render(scene, cam); window.__done = true;
+});
+</script></body></html>

@@ -1,0 +1,222 @@
+{
+ "formato": 1,
+ "vueltas": [
+  {
+   "fecha": "2026-12-04T12:40:38",
+   "disparador": "manual",
+   "frases": [
+    "Ya leídas (sin cambios, no las repito): ortofoto, ortofoto_bing.",
+    "He reconocido en ortofoto el anillo de la medida «Diámetro de la plaza» (38.9 m).",
+    "He reconocido en ortofoto el anillo de la medida «Radio de la plataforma circular de las salas» (22.3 m).",
+    "El anillo «Radio de la plataforma circular de las salas» aparece también en ortofoto_bing: radio 22.4 m, centro a 0.6 m del de la otra fuente. Emparejado solo.",
+    "«Radio de la plataforma circular de las salas» pasa de abierta a cerrada (2 fuentes independientes, entre 22.02 y 23.23)."
+   ],
+   "cambios": [
+    {
+     "cota": "C12",
+     "nombre": "Radio de la plataforma circular de las salas",
+     "de": "abierta",
+     "a": "cerrada"
+    }
+   ],
+   "resumen": {
+    "abierta": 9,
+    "cerrada": 2,
+    "supuesta": 2
+   },
+   "minas": [],
+   "siguiente": {
+    "coste": 2,
+    "que": "Leer fuentes que ya se tienen",
+    "detalle": "4 fotos tienen imagen pero aún no hay lector para fotos desde el suelo"
+   }
+  },
+  {
+   "fecha": "2026-12-05T21:21:16",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:41:55",
+   "disparador": "llega: clasificacion.json",
+   "frases": [
+    "Clasificación de Claude, mirando cada imagen (05/12, noche): 7 fuentes clasificadas; 4 rechazadas (F6aa35d: nombra piezas que no existen: sala_sur|sala_norte; 6aa35df01b134b: nombra piezas que no existen: sala_sur|sala_norte; Fa37b6c: nombra piezas que no existen: sala_sur|sala_norte); 1 no coincide con lo que ya se sabía (0c6c71222ef914: en ella se midieron sala_sur|sala_norte y quien la ha mirado no las ve)."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:42:33",
+   "disparador": "llega: clasificacion.json",
+   "frases": [
+    "Clasificación de Claude, mirando cada imagen (05/12, noche): 11 fuentes clasificadas."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:47:42",
+   "disparador": "llega: no_se_puede.json, vistas_arriba.json",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche): sala_norte en «ortofoto» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda); sala_sur en «ortofoto» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda).",
+    "Plataforma de las salas: posición a lo ancho: de supuesta a acotada (-14.85–-10.06 m); posición en fondo: de supuesta a acotada (-15.38–-12.73 m); centro a lo ancho: de supuesta a acotada (8.38–11.96 m); centro en fondo: de supuesta a acotada (7.85–9.29 m).",
+    "Medidas nuevas: 2 de lectura señalada en la vista desde arriba."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:48:18",
+   "disparador": "llega: no_se_puede.json",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche): sala_norte en «ortofoto_bing» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)); sala_sur en «ortofoto_bing» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)); plaza en «sm_mpk1» (es la maqueta del parque entero: las salas y la plaza salen diminutas (unas decenas de píxeles) y sus bordes no se distinguen con la precisión que hace falta para medir por el contorno); plataforma en «sm_mpk1» (es la maqueta del parque entero: las salas y la plaza salen diminutas (unas decenas de píxeles) y sus bordes no se distinguen con la precisión que hace falta para medir por el contorno)."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:48:51",
+   "disparador": "llega: no_se_puede.json",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche): plaza en «15ddceeb9607b6» (el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza); plataforma en «15ddceeb9607b6» (el conjunto sale lejos, en el paisaje: la plaza ocupa unas decenas de píxeles de alto y el borde de la plataforma no se distingue del de la plaza)."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:49:25",
+   "disparador": "llega: no_se_puede.json",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche): plaza en «a37b6c82662557» (el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto; el borde de la plaza lo cortan los caminos y el seto: con eso no se pueden medir sus alturas por el contorno); plataforma en «a37b6c82662557» (el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto; el borde de la plaza lo cortan los caminos y el seto: con eso no se pueden medir sus alturas por el contorno)."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:50:04",
+   "disparador": "llega: no_se_puede.json",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche): plaza en «1909899375c199» (de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda), y medir por el contorno necesita sus dos extremos; el borde de la plaza lo cortan los coches y el seto); plataforma en «1909899375c199» (de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda), y medir por el contorno necesita sus dos extremos; el borde de la plaza lo cortan los coches y el seto); plaza en «sm_mpk10» (es una perspectiva dibujada del proyecto, sin escala ni cotas, y no se sabe si es una perspectiva exacta: sus anillos no sirven para medir alturas); plataforma en «sm_mpk10» (es una perspectiva dibujada del proyecto, sin escala ni cotas, y no se sabe si es una perspectiva exacta: sus anillos no sirven para medir alturas)."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:51:35",
+   "disparador": "llega: vistas_arriba.json",
+   "frases": [
+    "Plaza (podio): posición a lo ancho: de acotada a cerrada (-27.45–-27.35 m); ancho: de acotada a cerrada (76.02–76.22 m).",
+    "Medidas nuevas: 1 de lectura señalada en la vista desde arriba."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T21:52:54",
+   "disparador": "proyecto",
+   "frases": [
+    "Plaza (podio): posición a lo ancho: de cerrada a acotada (-29.35–-26.59 m); ancho: de cerrada a acotada (74.49–80.02 m)."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T22:07:56",
+   "disparador": "llega: clasificacion.json",
+   "frases": [
+    "Clasificación de Claude, mirando cada imagen (05/12, noche): 13 fuentes clasificadas."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T22:08:41",
+   "disparador": "llega: fuentes.json, no_se_puede.json",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche): sala_norte en «ortofoto» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda); sala_sur en «ortofoto» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda); sala_norte en «ortofoto_bing» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)); sala_sur en «ortofoto_bing» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)); y 10 más."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T22:10:15",
+   "disparador": "llega: no_se_puede.json, objetos.json",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche): sala_sur en «1909899375c199» (el pie derecho de la concha queda medio tapado y se curva hacia atrás, detrás de la fachada: con la furgoneta delante, la escala no vale para ese ancho); sala_norte en «1909899375c199» (la sala que sale entera es la otra (la de las gradas a su derecha, la sur): de la norte solo se ve la punta de atrás); plataforma en «a37b6c82662557» (la persona está lejos del escalón de la plataforma, a otra distancia de la cámara: su escala no vale para él); plaza en «a37b6c82662557» (la persona está lejos del borde de la plaza, a otra distancia de la cámara: su escala no vale para él).",
+    "Sala sur: alto se estrecha de 3.00 a 0.43 m.",
+    "Sala norte: alto se estrecha de 3.00 a 0.43 m.",
+    "Medidas nuevas: 1 de objetos."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T22:10:48",
+   "disparador": "llega: no_se_puede.json",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche): plataforma en «1909899375c199» (la furgoneta y las personas están delante de la sala, lejos de las gradas de la plataforma y del borde de la plaza, a otra distancia de la cámara: su escala no vale para ellos); plaza en «1909899375c199» (la furgoneta y las personas están delante de la sala, lejos de las gradas de la plataforma y del borde de la plaza, a otra distancia de la cámara: su escala no vale para ellos)."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T22:16:05",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T22:17:14",
+   "disparador": "llega: google_earth.json",
+   "frases": [
+    "Plataforma de las salas: ancho: de acotada a cerrada (45.30–46.45 m); fondo: de acotada a cerrada (45.30–46.45 m); radio se estrecha de 1.20 a 0.58 m.",
+    "Sala sur: mitad del ancho: de acotada a cerrada (10.38–11.05 m); largo: de supuesta a acotada (20.22–22.22 m).",
+    "Sala norte: mitad del ancho se estrecha de 2.00 a 0.67 m; largo: de supuesta a acotada (20.22–22.22 m).",
+    "Medidas nuevas: 3 de Pablo, con la regla de Google Maps (imagen del 28/09/2023)."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T23:22:53",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T23:39:28",
+   "disparador": "proyecto",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada): sala_norte en «ortofoto» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda); sala_sur en «ortofoto» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda); sala_norte en «ortofoto_bing» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)); sala_sur en «ortofoto_bing» (desde arriba se ve la cubierta en concha, que vuela sobre lo de abajo y cuya punta trasera se confunde con su sombra: no se sabe qué parte corresponde al largo del modelo, y medirlo aquí daría varios metros de duda (igual que en la otra ortofoto)); y 20 más."
+   ]
+  },
+  {
+   "fecha": "2026-12-05T23:40:05",
+   "disparador": "proyecto",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada): sala_norte en «6aa35df01b134b» (la foto es casi un alzado exacto (el arco sale simétrico y las verticales paralelas), pero no se sabe a qué borde del arco corresponden los 21 m de la planta: si es el borde de dentro de la banda oscura, el alto sale 18,3 m; si es el de fuera de la concha, 14,1 m; si es el contorno entero, 12,1 m. Hasta saberlo no se lee (lo decide medir el alto del arco en Google Earth en 3D)); sala_sur en «6aa35df01b134b» (la foto es casi un alzado exacto (el arco sale simétrico y las verticales paralelas), pero no se sabe a qué borde del arco corresponden los 21 m de la planta: si es el borde de dentro de la banda oscura, el alto sale 18,3 m; si es el de fuera de la concha, 14,1 m; si es el contorno entero, 12,1 m. Hasta saberlo no se lee (lo decide medir el alto del arco en Google Earth en 3D)); plataforma en «a37b6c82662557» (el escalón de la plataforma solo se ve en un tramo, a la derecha de la sala, y mide unos pocos píxeles de alto: no se ven los extremos de su diámetro); plataforma en «1909899375c199» (de los anillos de la plataforma solo se ve la mitad derecha (la sala tapa la izquierda): no se ven los dos extremos de su diámetro); y 1 más."
+   ]
+  },
+  {
+   "fecha": "2026-12-06T06:59:24",
+   "disparador": "proyecto",
+   "frases": [
+    "No se puede, según Claude, mirando la ortofoto (05/12, noche) y las fotos de los alzados (06/12, madrugada): sala_norte en «33f8f281859b4e» (en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve); sala_sur en «33f8f281859b4e» (en esta foto las salas se ven de lado y su parte de atrás queda tapada por las aletas: no se ven los dos pies de su largo (que haría de escala) ni dónde acaba la concha por detrás; y su ancho, que es la escala que pide el encargo, de lado no se ve); plataforma en «33f8f281859b4e» (la plataforma solo asoma como un bordillo bajo las salas: no se ven los extremos de su diámetro, que harían de escala); plaza en «a37b6c82662557» (la plaza no cabe entera en la foto (la cortan el seto y el borde de la imagen): no se ven los extremos de su ancho, y su borde está mucho más cerca de la cámara que el resto); y 5 más."
+   ]
+  },
+  {
+   "fecha": "2026-12-06T08:30:22",
+   "disparador": "proyecto",
+   "frases": [
+    "Medidas nuevas: 1 de tres_vistas."
+   ]
+  },
+  {
+   "fecha": "2026-12-06T21:19:46",
+   "disparador": "proyecto",
+   "frases": [
+    "Nada nuevo: el tablero sigue igual."
+   ]
+  },
+  {
+   "fecha": "2026-12-06T21:40:57",
+   "disparador": "proyecto",
+   "frases": [
+    "Clasificación de Claude, mirando cada imagen (05/12, noche): 37 fuentes clasificadas."
+   ]
+  }
+ ],
+ "entradas": {
+  "clasificacion.json": "2bc2ddae6d88",
+  "cotas.json": "107fbfed5be0",
+  "edificio.json": "d0a070133356",
+  "evidencias.json": "655d82176ce9",
+  "forma.json": "0ab8722e23cd",
+  "fuentes.json": "f06841dad0c5",
+  "google_earth.json": "eee8a2ff1d65",
+  "lecturas.json": "b69ec54f7c0a",
+  "lecturas_proceso.json": "6b4b210fc071",
+  "no_se_puede.json": "7bfc0a8a9e10",
+  "objetos.json": "b1fdca7ab409",
+  "representacion.json": "479e121c89a3",
+  "seleccion.json": "10d547aec91d",
+  "tres_vistas.json": "23c1ac3ba309",
+  "vistas_arriba.json": "e7bdf61ef265"
+ }
+}

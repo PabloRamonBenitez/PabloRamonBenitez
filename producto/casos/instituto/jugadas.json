@@ -1,0 +1,482 @@
+{
+ "formato": 1,
+ "resumen": {
+  "leer": 14,
+  "buscar": 1,
+  "resolver": 1
+ },
+ "caras_para_abatir": [
+  {
+   "pieza": "bloque_bajo",
+   "nombre": "Bloque bajo",
+   "cara": "frente",
+   "ejes": [
+    "X",
+    "Z"
+   ],
+   "firme": false
+  },
+  {
+   "pieza": "bloque_bajo",
+   "nombre": "Bloque bajo",
+   "cara": "lado",
+   "ejes": [
+    "Y",
+    "Z"
+   ],
+   "firme": false
+  },
+  {
+   "pieza": "bloque_bajo",
+   "nombre": "Bloque bajo",
+   "cara": "cubierta",
+   "ejes": [
+    "X",
+    "Y"
+   ],
+   "firme": false
+  },
+  {
+   "pieza": "torre",
+   "nombre": "Torre",
+   "cara": "frente",
+   "ejes": [
+    "X",
+    "Z"
+   ],
+   "firme": false
+  },
+  {
+   "pieza": "entrada",
+   "nombre": "Entrada principal",
+   "cara": "frente",
+   "ejes": [
+    "X",
+    "Z"
+   ],
+   "firme": false
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "nombre": "Banda entre plantas",
+   "cara": "frente",
+   "ejes": [
+    "X",
+    "Z"
+   ],
+   "firme": false
+  }
+ ],
+ "peticiones": [
+  {
+   "tipo": "resolver",
+   "texto": "No cuadra: «Platillo apoya sobre bloque bajo» (lo dicen 4 fuentes), pero la base de una es la cota superior de la otra: las medidas dan una diferencia de -3.32 a -3.01 m",
+   "accion": "comprobar las medidas de las dos piezas o la lectura de las fotos: una de las dos cosas no es cierta"
+  },
+  {
+   "pieza": "bloque_bajo",
+   "eje": "Y",
+   "estado": "otra_epoca",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "aerea_epoca",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst7"
+   ],
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [
+    {
+     "fuente": "alzado_principal",
+     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
+    }
+   ],
+   "herramienta": null,
+   "como": "ya se intentó",
+   "causa": "ya se intentó en esa foto y el algoritmo rechazó la respuesta (hay pocas líneas dentro de la cara para fijar su fuga)",
+   "texto": "Bloque bajo (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Ya se intentó en esta foto y el algoritmo rechazó la respuesta: hay pocas líneas dentro de la cara para fijar su fuga."
+  },
+  {
+   "pieza": "bloque_bajo",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "aerea_epoca",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "aerea_bn_aportada_por_pablo",
+    "inst7"
+   ],
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "ninguna cara conocida está en su plano",
+   "causa": "no está en el plano de ninguna cara conocida y no se sabe ninguna medida suya de la que partir (ni ancho ni alto)",
+   "texto": "Bloque bajo (ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Torre: Bloque bajo no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "pieza": "bloque_bajo",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 1,
+   "tipo": "leer",
+   "fuente": "inst",
+   "vista": "suelo",
+   "otras": [
+    "color_trasera",
+    "inst2",
+    "inst5"
+   ],
+   "porque": "foto desde el suelo «inst»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [
+    {
+     "fuente": "satelite_bing",
+     "motivo": "vista desde arriba «satelite_bing» no enseña nada en alto: mira justo en esa dirección"
+    },
+    {
+     "fuente": "huella_osm",
+     "motivo": "vista desde arriba «huella_osm» no enseña nada en alto: mira justo en esa dirección"
+    }
+   ],
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal), así que no sería una segunda fuente independiente",
+   "texto": "Bloque bajo (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (alzado_principal): no sería una segunda fuente independiente."
+  },
+  {
+   "pieza": "torre",
+   "eje": "Y",
+   "estado": "niebla",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "nivel": 2,
+   "tipo": "leer",
+   "fuente": "aerea_bn_aportada_por_pablo",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst4",
+    "inst7",
+    "inst10"
+   ],
+   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [
+    {
+     "fuente": "alzado_principal",
+     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
+    }
+   ],
+   "herramienta": "situar",
+   "referencia": "bloque_bajo",
+   "como": "situándola respecto a Bloque bajo: señalar las dos caras de Bloque bajo y el pie de una esquina de Torre",
+   "texto": "Torre (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar situándola respecto a Bloque bajo: señalar las dos caras de Bloque bajo y el pie de una esquina de Torre."
+  },
+  {
+   "pieza": "platillo",
+   "eje": "Y",
+   "estado": "otra_epoca",
+   "falta": [
+    "y"
+   ],
+   "lado": "de costado",
+   "nivel": 2,
+   "tipo": "leer",
+   "fuente": "aerea_epoca",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst7",
+    "inst10"
+   ],
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [
+    {
+     "fuente": "alzado_principal",
+     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
+    }
+   ],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene",
+   "texto": "Sala en forma de disco (posición en fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "torre",
+   "eje": "Z",
+   "estado": "otra_epoca",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 2,
+   "tipo": "leer",
+   "fuente": "inst10",
+   "vista": "suelo",
+   "otras": [
+    "inst7"
+   ],
+   "porque": "foto desde el suelo «inst10»: enseña esa pieza en alto, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [
+    {
+     "fuente": "satelite_bing",
+     "motivo": "vista desde arriba «satelite_bing» no enseña nada en alto: mira justo en esa dirección"
+    },
+    {
+     "fuente": "huella_osm",
+     "motivo": "vista desde arriba «huella_osm» no enseña nada en alto: mira justo en esa dirección"
+    }
+   ],
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal, inst5), así que no sería una segunda fuente independiente",
+   "texto": "Torre (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (alzado_principal, inst5): no sería una segunda fuente independiente."
+  },
+  {
+   "pieza": "platillo",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "x",
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 2,
+   "tipo": "leer",
+   "fuente": "aerea_epoca",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "aerea_bn_aportada_por_pablo",
+    "inst7",
+    "inst10"
+   ],
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "solo proporciones",
+   "causa": "es redonda: situarla en una foto se hace por el pie de una esquina, que no tiene, y medirla en una foto solo está hecho para cajas o tomando como referencia otra pieza redonda de radio conocido",
+   "texto": "Sala en forma de disco (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Es redonda: situarla en una foto pide señalar el pie de una esquina, y no tiene, y para medirla haría falta otra pieza redonda de radio conocido en la misma foto. Se puede situar en una vista desde arriba o en Google Earth."
+  },
+  {
+   "pieza": "platillo",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 2,
+   "tipo": "leer",
+   "fuente": "aerea_epoca",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "aerea_bn_aportada_por_pablo",
+    "inst7",
+    "inst10"
+   ],
+   "porque": "vista aérea en escorzo «aerea_epoca»: enseña esa pieza en fondo, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [
+    {
+     "fuente": "alzado_principal",
+     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
+    }
+   ],
+   "herramienta": null,
+   "como": "ninguna cara conocida está en su plano",
+   "causa": "ninguna cara conocida está en su plano, y medir en una foto solo está hecho para cajas",
+   "texto": "Sala en forma de disco (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "pieza": "platillo",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 2,
+   "tipo": "leer",
+   "fuente": "inst10",
+   "vista": "suelo",
+   "otras": [
+    "inst",
+    "color_trasera",
+    "inst2"
+   ],
+   "porque": "foto desde el suelo «inst10»: enseña esa pieza en alto, con un margen esperable de un metro o más, y es de la época del proyecto",
+   "no_sirven": [
+    {
+     "fuente": "satelite_bing",
+     "motivo": "vista desde arriba «satelite_bing» no enseña nada en alto: mira justo en esa dirección"
+    },
+    {
+     "fuente": "huella_osm",
+     "motivo": "vista desde arriba «huella_osm» no enseña nada en alto: mira justo en esa dirección"
+    }
+   ],
+   "herramienta": null,
+   "como": "ninguna cara conocida está en su plano",
+   "causa": "ninguna cara conocida está en su plano, y medir en una foto solo está hecho para cajas",
+   "texto": "Sala en forma de disco (cota de la base y alto): ya hay una imagen sin leer que lo enseña (suelo). No se puede abatir sobre Bloque bajo: Sala en forma de disco no está en el plano de ninguna de sus caras conocidas. Por ahora solo daría proporciones."
+  },
+  {
+   "pieza": "torre",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "x",
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 2,
+   "tipo": "leer",
+   "fuente": "aerea_bn_aportada_por_pablo",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst4",
+    "inst7",
+    "inst10"
+   ],
+   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal), así que no sería una segunda fuente independiente",
+   "texto": "Torre (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (alzado_principal): no sería una segunda fuente independiente."
+  },
+  {
+   "pieza": "torre",
+   "eje": "Y",
+   "estado": "acotada",
+   "falta": [
+    "D"
+   ],
+   "lado": "de costado",
+   "nivel": 2,
+   "tipo": "leer",
+   "fuente": "aerea_bn_aportada_por_pablo",
+   "vista": "aerea_oblicua",
+   "otras": [
+    "inst4",
+    "inst7",
+    "inst"
+   ],
+   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza en fondo, con un margen esperable de un metro o más",
+   "no_sirven": [
+    {
+     "fuente": "alzado_principal",
+     "motivo": "dibujo acotado «alzado_principal» no enseña nada en fondo: mira justo en esa dirección"
+    }
+   ],
+   "herramienta": "leer_cajas",
+   "escala_de": "W",
+   "como": "señalando en la foto sus dos caras en esquina (ya se sabe su ancho, que da la escala)",
+   "texto": "Torre (fondo): ya hay una imagen sin leer que lo enseña (aerea oblicua). Se puede sacar señalando en la foto sus dos caras en esquina (ya se sabe su ancho, que da la escala)."
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "x",
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 3,
+   "tipo": "leer",
+   "fuente": "aerea_bn_aportada_por_pablo",
+   "vista": "aerea_oblicua",
+   "otras": [],
+   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal), así que no sería una segunda fuente independiente",
+   "texto": "Banda entre plantas (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (alzado_principal): no sería una segunda fuente independiente."
+  },
+  {
+   "pieza": "banda_entre_plantas",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 3,
+   "tipo": "buscar",
+   "para_el_buscador": {
+    "altura_de_camara": "street",
+    "lado": "de frente o de costado",
+    "debe_verse": "Banda entre plantas",
+    "encuadre": "con la fachada entera",
+    "consultas": [
+     "\"Instituto de Información (Kyiv)\" fachada",
+     "\"Instituto de Información (Kyiv)\" lateral",
+     "\"Instituto de Información (Kyiv)\" facade",
+     "\"Instituto de Información (Kyiv)\" side view"
+    ]
+   },
+   "texto": "Banda entre plantas (cota de la base y alto): no hay ninguna imagen sin leer que lo enseñe. Hay que buscar una vista de frente o de costado, con la fachada entera, donde se vea Banda entre plantas."
+  },
+  {
+   "pieza": "entrada",
+   "eje": "X",
+   "estado": "acotada",
+   "falta": [
+    "x",
+    "W"
+   ],
+   "lado": "de frente",
+   "nivel": 3,
+   "tipo": "leer",
+   "fuente": "aerea_bn_aportada_por_pablo",
+   "vista": "aerea_oblicua",
+   "otras": [],
+   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza a lo ancho, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal), así que no sería una segunda fuente independiente",
+   "texto": "Entrada principal (posición a lo ancho y ancho): ya hay una imagen sin leer que lo enseña (aerea oblicua). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (alzado_principal): no sería una segunda fuente independiente."
+  },
+  {
+   "pieza": "entrada",
+   "eje": "Z",
+   "estado": "acotada",
+   "falta": [
+    "z",
+    "H"
+   ],
+   "lado": "de frente o de costado",
+   "nivel": 3,
+   "tipo": "leer",
+   "fuente": "aerea_bn_aportada_por_pablo",
+   "vista": "aerea_oblicua",
+   "otras": [],
+   "porque": "vista aérea en escorzo «aerea_bn_aportada_por_pablo»: enseña esa pieza en alto, con un margen esperable de un metro o más",
+   "no_sirven": [],
+   "herramienta": null,
+   "como": "no sería independiente",
+   "causa": "lo que lo mediría en esa foto se apoya en lo mismo que ya lo da (alzado_principal), así que no sería una segunda fuente independiente",
+   "texto": "Entrada principal (cota de la base y alto): ya hay una imagen sin leer que lo enseña (aerea oblicua). Lo que lo mediría en esta foto se apoya en lo mismo que ya lo da (alzado_principal): no sería una segunda fuente independiente."
+  }
+ ],
+ "en_espera": [],
+ "forma": null
+}

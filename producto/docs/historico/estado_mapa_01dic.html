@@ -1,0 +1,129 @@
+<title>Mapa del 01/12, hoy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: estado de un proyecto para su dueño
+   IDEA el mismo diagrama del 01/12, repintado caja por caja
+   PICTURE el diagrama: cajas en verde (hecho) o amarillo (falta), con su marca de si funciona
+   COLOUR blanco, tinta casi negra, verde #2f9e5b, amarillo #f2c230, rojo solo para «no funciona»
+   TYPE Manrope 800 + Manrope
+   LAYOUT título y leyenda arriba; el diagrama en tres columnas como el original; debajo, los 9 pasos */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111416);--ink:light-dark(#121619,#eef1f3);--mute:light-dark(#555d63,#a9b1b7);--line:light-dark(#d9dee2,#2b3135);--ok:light-dark(#dcf3e4,#173a26);--okb:light-dark(#2f9e5b,#4cc27c);--fa:light-dark(#fdf1c7,#3d3313);--fab:light-dark(#d9a400,#f2c230);--no:light-dark(#c62828,#ff7a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+h2{font-size:24px;margin:0 0 14px;letter-spacing:-.01em}
+.lead{max-width:70ch;margin:0 0 18px;color:var(--mute)}
+.ley{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;margin-bottom:6px}
+.ley span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:22px;height:16px;border-radius:4px;border:2px solid}
+.sw.ok{background:var(--ok);border-color:var(--okb)}.sw.fa{background:var(--fa);border-color:var(--fab)}
+.mapa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.col{display:grid;gap:12px}
+.caja{border:2px solid var(--line);border-radius:10px;padding:12px 14px}
+.caja.ok{background:var(--ok);border-color:var(--okb)}.caja.fa{background:var(--fa);border-color:var(--fab)}
+.caja h3{margin:0 0 6px;font-size:15px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.t{font-size:12px;font-weight:700;white-space:nowrap;padding:2px 8px;border-radius:99px;background:var(--bg)}
+.t.si{color:var(--okb)}.t.no{color:var(--no)}.t.sp{color:var(--mute)}
+.caja p{margin:4px 0 0;font-size:14px}
+.porque{color:var(--mute)}
+.porque b{color:var(--ink)}
+.grupo{border:1px dashed var(--line);border-radius:12px;padding:10px;display:grid;gap:10px}
+.grupo>.nom{font-weight:800;font-size:13px;color:var(--mute)}
+.yo{font-weight:800}
+.resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:18px 0 6px}
+.cifra{border-top:3px solid var(--ink);padding-top:8px}
+.cifra b{display:block;font-size:30px;line-height:1.1}
+.cifra span{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+td.est{white-space:nowrap}
+tr.ok td:first-child{border-left:5px solid var(--okb)}tr.fa td:first-child{border-left:5px solid var(--fab)}
+@media(max-width:900px){.mapa{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute)}}
+</style>
+
+<div class="band">
+  <h1>El diagrama del 1 de diciembre, repintado el 7 por la tarde</h1>
+  <p class="lead">Las mismas cajas del primer mapa del producto. Verde: hecho. Amarillo: falta o a medias. En cada caja, si funciona (comprobado hoy, con su número), si no funciona o si está sin probar, y por qué no está hecho.</p>
+  <div class="ley">
+    <span><i class="sw ok"></i>hecho</span>
+    <span><i class="sw fa"></i>falta o a medias</span>
+    <span><b class="t si">funciona</b> comprobado hoy</span>
+    <span><b class="t no">no funciona</b></span>
+    <span><b class="t sp">sin probar</b></span>
+  </div>
+  <div class="resumen" id="resumen"></div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="mapa" id="mapa"></div>
+</div>
+
+<div class="band">
+  <h2>Los 9 pasos de cómo se construye un edificio (la semana del Salut)</h2>
+  <div class="scroll"><table class="stack" id="pasos"><thead><tr><th>Paso</th><th>Quién</th><th>Estado</th><th>Qué hay hoy, y por qué no está</th></tr></thead><tbody></tbody></table></div>
+  <p class="lead" style="margin-top:16px">Lo más importante: tus tres edificios no pasan todavía por el método nuevo. El Salut sigue en el 60 % del examen (hace falta el 85 %), con el mismo volumen que esta mañana. El método va solo de principio a fin con un edificio inventado de prueba.</p>
+</div>
+
+<script>
+{
+const C=[
+ {col:0,cajas:[
+  {n:"Tú: escribes el nombre",e:"fa",f:"sp",hoy:"El camino lee un archivo con el nombre (encargo.json).",por:"No hay pantalla donde escribirlo: se trabajó el programa, no la pantalla."},
+  {g:"Agente de búsqueda (curador/)",cajas:[
+   {n:"1 · Identifica el edificio y su época",e:"fa",f:"sp",hoy:"El código existe (Wikidata, Nominatim).",por:"No se ha lanzado desde el 01/12: hoy el camino repite una búsqueda guardada, sin red."},
+   {n:"2 · Recoge fotos, planos y textos",e:"fa",f:"sp",hoy:"El código existe. El 01/12 el 80 % salió de búsquedas de pago.",por:"Sin lanzar desde el 01/12; no se conecta solo al camino."},
+   {n:"3 · Filtra y clasifica",e:"ok",f:"si",hoy:"Con las 91 fotos del Crematorio: acierta la vista en el 95 %.",por:""},
+   {n:"4 · Comprueba que cada foto es del edificio",e:"ok",f:"si",hoy:"39 de 39 dadas por buenas son del edificio; encuentra el 67 % de las que hay.",por:""},
+   {n:"5 · Elige 30–50 por ángulos y fuentes",e:"fa",f:"no",hoy:"Acierta el lado de la foto 5 de cada 10.",por:"Con la posición de la cámara sola no sabe qué lado ve: le falta hacia dónde mira el frente del edificio."}
+  ]}
+ ]},
+ {col:1,cajas:[
+  {g:"Expediente del edificio (el centro; en rojo el 01/12)",cajas:[
+   {n:"Fotos y documentos",e:"fa",f:"si",hoy:"fuentes.json nuevo: de cada foto, si es el edificio, su prueba, vista y rumbo. Funciona en el camino.",por:"Los tres edificios reales siguen con sus fuentes de antes, escritas a mano."},
+   {n:"Zonas × fotos (la matriz)",e:"fa",f:"no",hoy:"La matriz del Salut está guardada aparte (examen/salut/), sin usar.",por:"Se cambió por «cada pieza contra las fotos que la ven», pero la puerta lo mira por pieza y no por dato."},
+   {n:"Medidas con su origen",e:"ok",f:"si",hoy:"Cada escala y cada cero dicen de dónde salen (Google, plano, satélite, otra foto); los supuestos, con su margen.",por:""},
+   {n:"Tus órdenes y decisiones",e:"ok",f:"si",hoy:"La memoria escrita: tus frases, 19 decisiones con su porqué y las preguntas. Se enseña sola al empezar cada sesión.",por:""},
+   {n:"Modelo y salidas",e:"fa",f:"si",hoy:"El camino deja el volumen y la entrega con sus huellas (edificio inventado: 99 % de parecido).",por:"Los edificios reales no entran por el camino: les faltan sus marcas en el formato nuevo."}
+  ]},
+  {n:"Planos y volumen",e:"fa",f:"no",hoy:"Construye el volumen y la lámina de cualquier edificio desde sus tres vistas. Salut: 60 % en el examen.",por:"<b>Las medidas de los edificios reales las sigue sacando a mano el guion de cada uno.</b> El programa que lo hace solo (medir) solo se ha probado con el inventado. Pasar el Salut exige volver a marcar sus fotos, que están en tu Drive."}
+ ]},
+ {col:2,cajas:[
+  {n:"Medidor entrenado (SegFormer)",e:"fa",f:"sp",hoy:"Cuenta bien las plantas en fachadas dibujadas (17 de 17) y dice «no aplica» cuando no puede.",por:"No se ha probado con fotos reales (están en tu Drive) y ningún edificio le da una fachada: en la puerta no corre."},
+  {n:"Comprobador: dos referencias por medida",e:"fa",f:"si",hoy:"La puerta ya no aprueba lo que no ha mirado: sin fuente, falla; una foto que toma la escala de otra no la comprueba.",por:"<b>Razona por pieza, no por dato.</b> Lo que me preguntaste y tenía que resolver yo: cada dato con una fuente que lo da, otra independiente que lo comprueba, y cualquier otra foto que lo vea, comparada."},
+  {n:"Comprobador: errores corregidos no vuelven",e:"fa",f:"si",hoy:"De tus 82 correcciones, 54 tienen comprobación o prueba que las vigila.",por:"Una revisión con ojos limpios vio que C01, C02, C03, C12 y C14 no se cumplen del todo; 28 no se pueden convertir en comprobación (lo dice cada una)."},
+  {g:"Pantalla",cajas:[
+   {n:"Ver el STL y medir entre dos puntos",e:"ok",f:"si",hoy:"Tu visor. Ahora solo publica un volumen con la puerta en verde.",por:"Hoy ningún edificio está en verde: no se puede enseñar ninguno."},
+   {n:"Foto y modelo lado a lado, por zonas",e:"fa",f:"sp",hoy:"El programa dibuja el volumen sobre cada foto (como imagen suelta).",por:"No está en la pantalla."},
+   {n:"Marcar y dibujar sobre la foto",e:"fa",f:"no",hoy:"No existe: el lector marca píxeles en un archivo.",por:"Se dejó para después del método."},
+   {n:"Dudas con opciones dibujadas",e:"fa",f:"no",hoy:"No existe.",por:"Se dejó para después del método."}
+  ]}
+ ]}
+];
+const P=[
+ [1,"Tú","fa","Escribes el nombre","Se pone en un archivo; no hay pantalla."],
+ [2,"Agente","fa","Busca y te enseña 30–50 fotos, planos y medidas","Clasifica bien (vista 95 %, 39 de 39 del edificio), pero sin lanzar con red desde el 01/12 y sin acertar el lado."],
+ [3,"Tú","fa","Aceptas, rechazas y añades las tuyas","No existe la pantalla para hacerlo."],
+ [4,"Sistema","fa","Propone «el juego» del edificio y lo divide en zonas","No existe. Las piezas las escribe el guion de cada edificio."],
+ [5,"Sistema","fa","Mide en las fotos y dibuja plantas, secciones y alzados","Solo con el edificio inventado (escala de Google, cámaras por anillos, alturas por mediana entre fotos). En los reales, a mano en el guion."],
+ [6,"Sistema","ok","Levanta el volumen y genera el STL","Funciona en los tres edificios y en el inventado; solo con lo que el documento dice."],
+ [7,"Tú","fa","Comparas el modelo con las fotos y señalas lo que no cuadra","La comparación la hace ya la puerta sola, borde a borde. Señalar desde la pantalla no existe."],
+ [8,"Sistema","fa","Corrige, comprueba todo otra vez y te avisa una sola vez","Comprueba todo y avisa con el número y el sitio (y ahora un «en corto» en palabras). No corrige solo, y razona por pieza, no por dato."],
+ [9,"Tú","fa","Mides y descargas","El visor mide; solo publica con la puerta en verde, y hoy no hay ningún edificio en verde."]
+];
+const E={ok:"hecho",fa:"falta"},F={si:["si","funciona"],no:["no","no funciona"],sp:["sp","sin probar"]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const caja=c=>`<div class="caja ${c.e}"><h3><span>${esc(c.n)}</span><b class="t ${F[c.f][0]}">${F[c.f][1]}</b></h3><p>${esc(c.hoy)}</p>${c.por?`<p class="porque">Por qué no está: ${c.por}</p>`:""}</div>`;
+const pieza=c=>c.g?`<div class="grupo"><div class="nom">${esc(c.g)}</div>${c.cajas.map(caja).join("")}</div>`:caja(c);
+document.getElementById("mapa").innerHTML=C.map(k=>`<div class="col">${k.cajas.map(pieza).join("")}</div>`).join("");
+const todas=C.flatMap(k=>k.cajas.flatMap(c=>c.g?c.cajas:[c]));
+const n=f=>todas.filter(f).length;
+document.getElementById("resumen").innerHTML=[[n(c=>c.e=="ok"),"cajas hechas, de "+todas.length],[n(c=>c.f=="si"),"funcionan, comprobadas hoy"],[n(c=>c.f=="no"),"no funcionan"],[n(c=>c.f=="sp"),"sin probar"],["60 %","examen del Salut (aprueba con 85 %)"]].map(([v,t])=>`<div class="cifra"><b>${v}</b><span>${t}</span></div>`).join("");
+document.querySelector("#pasos tbody").innerHTML=P.map(p=>`<tr class="${p[2]}"><td data-l="Paso">${p[0]} · ${esc(p[3])}</td><td data-l="Quién">${p[1]}</td><td data-l="Estado" class="est">${E[p[2]]}</td><td data-l="Hoy">${esc(p[4])}</td></tr>`).join("");
+}
+</script>

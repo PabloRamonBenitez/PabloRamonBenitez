@@ -1,0 +1,113 @@
+SALUT · HOTEL SALUT (KYIV, 1984) · MAQUETA A ESCALA 1:300 · ARCHIVOS FINALES
+=============================================================================
+Montada el 04/12. Todas las medidas están en milímetros de maqueta (1 m real = 3,333 mm).
+
+QUÉ IMPRIMIR
+  1. PRIMERO la probeta (prueba_encaje/): se imprime en minutos y dice si el encaje de las dos partes entra bien en tu impresora.
+  2. Para hacer el molde de silicona y rellenarlo de microcemento: Salut_1-300_MOLDE_2partes.stl
+     (sin barandillas, con petos y balcones reforzados para que se pueda desmoldar).
+  3. Salut_1-300_DETALLE_2partes.stl es el modelo con todo el detalle, para ver o enseñar. Sus barandillas miden 0,2–0,3 mm:
+     pueden no salir, o salir rotas, incluso en resina. Por eso existe el de molde.
+
+LOS DOS MODELOS
+  Los dos miden lo mismo y llevan las dos partes dentro, separadas 10 mm: la BASE (parte A: planta baja, alas, rampa y columna)
+  y el TAMBOR (parte B: la torre redonda, de los pisos al remate). El tambor encaja en la base con una llave redonda
+  (Ø 30,0 × 10 mm en la base, hueco de Ø 30,2 mm en el tambor: 0,1 mm de holgura por lado).
+  Cada archivo ocupa 238 × 342 × 124 mm. La base mide 342 mm de largo: no cabe en una impresora de resina pequeña.
+
+QUÉ CAMBIA EN EL MODELO DE MOLDE (y nada más)
+  - Barandillas fuera (las de barrotes y las de chapa).
+  - Petos y muros sueltos de menos de 1,5 mm: engordados a 1,5 mm hacia dentro; por fuera no cambian.
+  - Poyetes de los balcones y borde del tambor: macizos por detrás (el hueco atrapaba la silicona). La ranura queda como surco.
+  - Lamas sueltas de la escalera (0,27 mm): macizas.
+  Las letras van pegadas al cilindro del remate en los dos. Ventanas, marcos, vigas y aletas son iguales.
+  (La imagen imagenes/diferencias_detalle_molde.png lo enseña: detalle a la izquierda, molde a la derecha.)
+
+LOS ARCHIVOS
+
+-- Raíz: los dos modelos, con las dos partes dentro --
+
+Salut_1-300_MOLDE_2partes.stl
+    Qué es:   Modelo para molde de microcemento: base y tambor.
+    Para qué: Imprimir el máster del molde. Malla ligera (tolerancia 0,013 mm respecto a la completa, mismo volumen): vale para imprimir y para enviar a proveedores.
+    Tamaño:   238,2 × 342,2 × 124,0 mm (ancho × largo × alto) · volumen 1215,6 cm³
+    Malla:    35714 triángulos · 1,79 MB · 2 cuerpos · cerrada, sin aristas abiertas ni dobles
+    Huella:   630e1c2662ac0de1 (SHA-256; sirve para comprobar que es este archivo)
+
+Salut_1-300_DETALLE_2partes.stl
+    Qué es:   Modelo con todo el detalle: base y tambor.
+    Para qué: Ver y enseñar; imprimir solo si quieres todo el detalle y aceptas que barandillas y lamas pueden fallar. Malla ligera, igual que el de molde.
+    Tamaño:   238,2 × 342,2 × 124,0 mm (ancho × largo × alto) · volumen 1187,0 cm³
+    Malla:    44136 triángulos · 2,21 MB · 2 cuerpos · cerrada, sin aristas abiertas ni dobles
+    Huella:   7e1357d58733511b (SHA-256; sirve para comprobar que es este archivo)
+
+
+-- piezas_sueltas/: lo mismo, una pieza por archivo y a malla completa (sin simplificar) --
+Cada pieza va apoyada en la mesa (z = 0) con la esquina en el origen. La B va con su cara de corte (la del hueco del encaje) abajo;
+cómo orientarla al imprimir lo decide quien imprime. Úsalas si el servicio de impresión pide una pieza por archivo.
+
+piezas_sueltas/Salut_1-300_DETALLE_A_base.stl
+    Qué es:   BASE (parte A), con la llave del encaje. Versión con todo el detalle.
+    Para qué: Imprimir esta pieza sola.
+    Tamaño:   126,4 × 342,2 × 55,3 mm (ancho × largo × alto) · volumen 583,5 cm³
+    Malla:    55110 triángulos · 2,76 MB · 1 cuerpo · cerrada, sin aristas abiertas ni dobles
+    Huella:   9b35182e4e1fed81 (SHA-256; sirve para comprobar que es este archivo)
+
+piezas_sueltas/Salut_1-300_DETALLE_B_tambor.stl
+    Qué es:   TAMBOR (parte B), con el hueco del encaje. Versión con todo el detalle.
+    Para qué: Imprimir esta pieza sola.
+    Tamaño:   101,8 × 108,7 × 124,0 mm (ancho × largo × alto) · volumen 603,5 cm³
+    Malla:    40960 triángulos · 2,05 MB · 1 cuerpo · cerrada, sin aristas abiertas ni dobles
+    Huella:   9959de926a1c03e4 (SHA-256; sirve para comprobar que es este archivo)
+
+piezas_sueltas/Salut_1-300_MOLDE_A_base.stl
+    Qué es:   BASE (parte A), con la llave del encaje. Versión para molde.
+    Para qué: Imprimir esta pieza sola.
+    Tamaño:   126,4 × 342,2 × 55,3 mm (ancho × largo × alto) · volumen 584,8 cm³
+    Malla:    49720 triángulos · 2,49 MB · 1 cuerpo · cerrada, sin aristas abiertas ni dobles
+    Huella:   0abe4793f4f97ab9 (SHA-256; sirve para comprobar que es este archivo)
+
+piezas_sueltas/Salut_1-300_MOLDE_B_tambor.stl
+    Qué es:   TAMBOR (parte B), con el hueco del encaje. Versión para molde.
+    Para qué: Imprimir esta pieza sola.
+    Tamaño:   101,8 × 108,7 × 124,0 mm (ancho × largo × alto) · volumen 630,7 cm³
+    Malla:    30040 triángulos · 1,50 MB · 1 cuerpo · cerrada, sin aristas abiertas ni dobles
+    Huella:   b9ddc1c932a7a6bc (SHA-256; sirve para comprobar que es este archivo)
+
+
+-- prueba_encaje/ --
+
+prueba_encaje/Prueba_encaje_1-300.stl
+    Qué es:   Probeta: una llave igual que la del modelo (Ø 30,0 × 10 mm) y cuatro bloques con el hueco a cuatro holguras por lado: 0,05 · 0,10 · 0,15 · 0,20 mm (1 a 4 muescas en el borde).
+    Para qué: Imprimir antes que nada: la holgura que entre bien, con la mano y sin forzar, se anota y se regeneran las dos partes con ella (hoy 0,10). Con FDM haría falta 0,2–0,3.
+    Tamaño:   232,0 × 40,0 × 12,0 mm (ancho × largo × alto) · volumen 40,7 cm³
+    Malla:    4134 triángulos · 0,21 MB · 5 cuerpos · cerrada, sin aristas abiertas ni dobles
+    Huella:   293bfa9ac36bc350 (SHA-256; sirve para comprobar que es este archivo)
+
+
+-- imagenes/ --
+dos_modelos.png: los dos modelos con sus medidas.
+diferencias_detalle_molde.png: qué cambia del detalle (izquierda) al molde (derecha).
+
+
+MEDIDAS COMPROBADAS (cortando los dos archivos «2partes» y comparando con las cotas × 1000/300; tolerancia 0,05 mm; todas dentro)
+    Altura total montado                                                      debe 169,37   detalle 169,37   molde 169,37
+    Tambor, diámetro                                                          debe  90,33   detalle  90,33   molde  90,33
+    Barril (borde de los forjados), diámetro                                  debe  96,00   detalle  95,97   molde  95,97
+    Barril con aletas, diámetro                                               debe 102,01   detalle 102,01   molde 102,01
+    Visera, diámetro                                                          debe  81,53   detalle  81,53   molde  81,53
+    Remate, diámetro                                                          debe  34,00   detalle  33,99   molde  33,99
+    Cuello, diámetro                                                          debe  57,33   detalle  57,33   molde  57,33
+    Columna, diámetro                                                         debe  21,67   detalle  21,67   molde  21,67
+    Plano de corte, altura                                                    debe  45,33   detalle  45,33   molde  45,33
+    Llave (parte A), diámetro                                                 debe  30,00   detalle  30,00   molde  30,00
+    Alojamiento (parte B), diámetro                                           debe  30,20   detalle  30,18   molde  30,18
+    Llave, largo                                                              debe  10,00   detalle  10,00   molde  10,00
+    Largo de la base (sin cota única: los dos modelos deben medir lo mismo)   debe 342,17   detalle 342,17   molde 342,17
+    Ancho de la base (ídem)                                                   debe 126,44   detalle 126,44   molde 126,44
+  «Debe» son los mm que da la cota real a esta escala. Los cilindros son polígonos de muchos lados: entre dos vértices el radio baja unas centésimas.
+
+LO QUE NO ESTÁ PROBADO
+  - No se ha hecho ninguna colada de microcemento: el límite de 1,5 mm es una regla práctica. En el molde quedan aletas y vigas de 1,3 mm de grueso
+    y marcos de 0,1–0,5 mm de relieve, siempre pegados al cuerpo. Si algo se desportilla en la primera colada, se engorda y se regenera.
+  - La holgura de 0,1 mm del encaje no está probada en ninguna impresora (para eso es la probeta).

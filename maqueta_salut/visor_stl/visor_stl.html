@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Visor STL del proyecto Salut: copia autónoma de la página publicada. Necesita internet (three.js desde jsDelivr) y, para abrir los modelos
+     precargados, servirse por http (python3 -m http.server) junto a los .json de empaquetar_stl.py (salut_molde_2piezas.json,
+     salut_detalle_2piezas.json y salut_molde_montado.json). Arrastrar un .stl sobre el visor funciona sin los .json.
+     Si el .stl trae varias piezas sueltas (como los «2partes»), el visor las separa, las colora y da la medida de cada una. -->
+<title>Visor STL</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Visor técnico y sobrio. Neutros cálidos, un solo acento (azul apagado) para las medidas. Inter con cifras tabulares. */
+:root {
+  --bg: #f5f4f1; --panel: #ffffff; --fg: #1d1c1a; --muted: #6b6862; --line: #dcd9d2; --accent: #2f5d7c;
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161614; --panel: #1f1e1b; --fg: #ece9e2; --muted: #9c978d; --line: #3a3833; --accent: #7fb0cc;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161614; --panel: #1f1e1b; --fg: #ece9e2; --muted: #9c978d; --line: #3a3833; --accent: #7fb0cc;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); margin: 0; }
+[hidden] { display: none !important; }
+.wrap {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px;
+  max-width: 1200px; margin: 0 auto;
+}
+header h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0; font-size: 14px; line-height: 1.5; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; margin-top: 14px; align-items: start; }
+@media (max-width: 760px) { .app { grid-template-columns: minmax(0, 1fr); } }
+
+.stage {
+  position: relative; height: clamp(360px, 68vh, 640px); min-width: 0;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+}
+.stage.over { outline: 2px dashed var(--accent); outline-offset: -6px; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.hint {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+  color: var(--muted); font-size: 15px; line-height: 1.6; pointer-events: none;
+}
+.hint small { font-size: 13px; }
+.zoombar { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+.zoombar .btn { width: 44px; height: 44px; padding: 0; font-size: 22px; line-height: 1; background: var(--panel); color: var(--fg); border-color: var(--line); }
+.zoombar .btn.small { font-size: 12px; }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0;
+}
+.group { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+.group:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+h2 { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+dl.stats { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; font-size: 14px; }
+dl.stats dt { color: var(--muted); }
+dl.stats dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; word-break: break-word; }
+ol#piezas { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+ol#piezas li { margin: 8px 0 0; line-height: 1.45; }
+ol#piezas .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; border: 1px solid var(--line); }
+ol#piezas small { display: block; color: var(--muted); font-size: 13px; padding-left: 16px; }
+.muted { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.btn {
+  font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--fg); background: var(--fg); color: var(--bg); display: inline-block;
+}
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+label.check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 10px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.zrow { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 8px; align-items: center; }
+.zrow .btn { padding: 6px 0; font-size: 18px; line-height: 1; text-align: center; }
+.vistas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.vistas .btn { padding: 6px 10px; font-size: 13px; }
+select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg); font: inherit; font-size: 14px; }
+ol#meas { margin: 8px 0 10px; padding-left: 20px; font-size: 14px; font-variant-numeric: tabular-nums; }
+ol#meas li { margin: 2px 0; }
+.name { color: var(--muted); font-size: 13px; margin: 10px 0 0; word-break: break-word; }
+.fname {
+  position: absolute; top: 10px; left: 10px; right: 64px; z-index: 2; pointer-events: none;
+  font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; word-break: break-all; line-height: 1.35;
+}
+.fname span { display: inline-block; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.archivo { font-size: 14px; font-weight: 600; word-break: break-all; margin: 0 0 4px; }
+.dl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.dl a { color: var(--accent); font-size: 13px; }
+footer { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 14px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Visor STL</h1>
+    <p class="sub">El Salut desmontable a 1:300 con las dos piezas separadas, tal como van en el archivo de impresión. También puedes arrastrar otro .stl. Las medidas se leen en milímetros.</p>
+  </header>
+
+  <div class="app">
+    <section id="stage" class="stage">
+      <div id="fname" class="fname" hidden><span id="fnametxt"></span></div>
+      <div id="hint" class="hint">Arrastra aquí un .stl<small>o usa «Elegir archivo»</small></div>
+      <div class="zoombar">
+        <button id="zin" class="btn" type="button" aria-label="Acercar">+</button>
+        <button id="zout" class="btn" type="button" aria-label="Alejar">−</button>
+        <button id="zfit" class="btn small" type="button" aria-label="Ver todo">Todo</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="group" style="border-top:0;padding-top:0;margin-top:0">
+        <label class="btn">Elegir archivo<input id="file" type="file" accept=".stl" hidden></label>
+        <p id="name" class="name"></p>
+      </div>
+
+      <div class="group">
+        <h2>Archivo</h2>
+        <p id="archivo" class="archivo">—</p>
+        <p id="archinfo" class="muted"></p>
+        <div class="dl">
+          <button id="descargar" class="btn" type="button" disabled>Descargar</button>
+          <a id="drive" href="#" target="_blank" rel="noopener" hidden>o desde Drive</a>
+        </div>
+        <p id="dlmsg" class="muted" hidden></p>
+      </div>
+
+      <div class="group">
+        <h2>Modelo</h2>
+        <select id="modelo" aria-label="Modelo">
+          <option value="molde">Bajo detalle (molde) · 2 piezas separadas</option>
+          <option value="detalle">Alto detalle · 2 piezas separadas</option>
+          <option value="montado">Bajo detalle (molde) · montado</option>
+        </select>
+      </div>
+
+      <div class="group" id="gsep" hidden>
+        <h2>Separar las partes</h2>
+        <input id="sep" type="range" min="0" max="60" value="0" step="1" aria-label="Separar las partes">
+        <p id="sepval" class="muted">Montado</p>
+      </div>
+
+      <div class="group">
+        <h2>Zoom</h2>
+        <div class="zrow">
+          <button id="zout2" class="btn ghost" type="button" aria-label="Alejar">−</button>
+          <input id="zoom" type="range" min="0" max="100" value="50" step="0.5" aria-label="Zoom">
+          <button id="zin2" class="btn ghost" type="button" aria-label="Acercar">+</button>
+        </div>
+        <div id="vistas" class="vistas"></div>
+        <p class="muted">Rueda del ratón o pellizco con dos dedos: se acerca al punto que señalas. Teclas + y −.</p>
+      </div>
+
+      <div class="group">
+        <h2>Datos</h2>
+        <dl class="stats">
+          <dt>Triángulos</dt><dd id="tri">—</dd>
+          <dt>Todo junto X × Y × Z</dt><dd id="dims">—</dd>
+          <dt>Volumen</dt><dd id="vol">—</dd>
+          <dt>Malla cerrada</dt><dd id="closed">—</dd>
+        </dl>
+        <ol id="piezas"></ol>
+      </div>
+
+      <div class="group">
+        <h2>Ver</h2>
+        <label class="check"><input type="checkbox" id="wire"> Ver solo la malla</label>
+        <button id="reset" class="btn ghost" type="button">Restablecer vista</button>
+      </div>
+
+      <div class="group">
+        <h2>Corte</h2>
+        <input id="cut" type="range" min="0" max="100" value="100" step="0.5" disabled aria-label="Altura del corte">
+        <p id="cutval" class="muted">Sin corte</p>
+      </div>
+
+      <div class="group">
+        <h2>Medir</h2>
+        <p class="muted">Haz clic en dos puntos de la pieza. Solo cuentan los puntos que el corte deja visibles.</p>
+        <ol id="meas"></ol>
+        <button id="clear" class="btn ghost" type="button">Borrar medidas</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>Comprobación de malla cerrada con las coordenadas exactas del archivo, como las lee el programa de impresión: cada arista debe compartir exactamente dos caras. Es la misma que se usa para los STL del proyecto.</footer>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), hint = $('hint'), fileIn = $('file'), el = document.createElement('canvas');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, canvas: el });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.localClippingEnabled = true;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 1e6);
+camera.up.set(0, 0, 1);                              // el STL del proyecto tiene Z hacia arriba
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.zoomToCursor = true;                        // la rueda y el pellizco se acercan al punto señalado
+controls.zoomSpeed = 1.3;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x777777, 1.8));
+const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(1, -1.5, 2); scene.add(sun);
+
+const COLORES = [0xb8c2cc, 0xd6bf9a, 0xa9c4a0, 0xc9a7b8];   // pieza A gris azulado, B arena, C verde, D rosa
+const mats = COLORES.map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide }));
+const measGroup = new THREE.Group(); scene.add(measGroup);
+let meshes = [], grid = null, fit = null, pts = [], meas = [], clipZ = null, zRange = [0, 0], size = 1, tw = null;
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(h, 1);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+renderer.setAnimationLoop(() => {
+  if (tw) {                                           // transición suave de cámara (botones de zoom y de piezas)
+    const k = Math.min(1, (performance.now() - tw.t0) / 300), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    controls.target.lerpVectors(tw.ft, tw.tt, e);
+    camera.position.lerpVectors(tw.fp, tw.tp, e);
+    if (k >= 1) tw = null;
+  }
+  controls.update(); renderer.render(scene, camera);
+});
+
+const fmt = n => n.toFixed(1).replace('.', ',');
+const letra = i => String.fromCharCode(65 + i);
+
+function checkClosed(pos) {
+  const key = i => pos[i] + ',' + pos[i + 1] + ',' + pos[i + 2];   // coordenadas exactas, como las lee el programa de impresión
+  const cnt = new Map();
+  for (let t = 0; t < pos.length; t += 9) {
+    const k = [key(t), key(t + 3), key(t + 6)];
+    for (let e = 0; e < 3; e++) {
+      const a = k[e], b = k[(e + 1) % 3], ek = a < b ? a + '|' + b : b + '|' + a;
+      cnt.set(ek, (cnt.get(ek) || 0) + 1);
+    }
+  }
+  let open = 0, nm = 0;
+  for (const v of cnt.values()) { if (v === 1) open++; else if (v > 2) nm++; }
+  return { open, nm };
+}
+
+function volume(pos) {
+  let v = 0;
+  for (let i = 0; i < pos.length; i += 9) {
+    const ax = pos[i], ay = pos[i + 1], az = pos[i + 2];
+    const bx = pos[i + 3], by = pos[i + 4], bz = pos[i + 5];
+    const cx = pos[i + 6], cy = pos[i + 7], cz = pos[i + 8];
+    v += ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx);
+  }
+  return Math.abs(v) / 6;
+}
+
+// Un STL con varias piezas sueltas (como los «2partes») se separa en una malla por pieza: triángulos que comparten vértices = misma pieza.
+function separaCuerpos(g) {
+  const pos = g.attributes.position.array, n = pos.length / 9;
+  const ids = new Map(), par = [];
+  const find = a => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
+  const vid = i => {
+    const k = pos[i] + ',' + pos[i + 1] + ',' + pos[i + 2];
+    let v = ids.get(k);
+    if (v === undefined) { v = par.length; par.push(v); ids.set(k, v); }
+    return v;
+  };
+  const tv = new Int32Array(n);
+  for (let t = 0; t < n; t++) {
+    const a = vid(t * 9), b = vid(t * 9 + 3), c = vid(t * 9 + 6);
+    tv[t] = a; par[find(b)] = find(a); par[find(c)] = find(a);
+  }
+  const grupos = new Map();
+  for (let t = 0; t < n; t++) { const r = find(tv[t]); if (!grupos.has(r)) grupos.set(r, []); grupos.get(r).push(t); }
+  if (grupos.size < 2 || grupos.size > 8) return [g];  // una pieza, o demasiadas para ser «las piezas» de un modelo
+  const out = [];
+  for (const ts of grupos.values()) {
+    const arr = new Float32Array(ts.length * 9);
+    ts.forEach((t, j) => arr.set(pos.subarray(t * 9, t * 9 + 9), j * 9));
+    const h = new THREE.BufferGeometry();
+    h.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+    h.computeVertexNormals(); h.computeBoundingBox();
+    out.push(h);
+  }
+  const caja = h => { const s = new THREE.Vector3(); h.boundingBox.getSize(s); return s.x * s.y * s.z; };
+  return out.sort((a, b) => caja(b) - caja(a));        // la mayor primero: A (base), B (tambor)
+}
+
+function dist() { return camera.position.distanceTo(controls.target); }
+function dirVista() { return camera.position.clone().sub(controls.target).normalize(); }
+function resetView() {
+  if (!fit) return;
+  const { c, d } = fit;
+  tw = null;
+  controls.target.copy(c);
+  camera.position.set(c.x + d * 0.75, c.y - d * 0.95, c.z + d * 0.55);
+  controls.update();
+}
+
+function tween(tt, tp) { tw = { t0: performance.now(), ft: controls.target.clone(), fp: camera.position.clone(), tt, tp }; }
+const dMin = () => fit.d * 0.02, dMax = () => fit.d * 4;
+function zoomBy(f) {
+  if (!fit) return;
+  const dd = Math.min(dMax(), Math.max(dMin(), dist() * f));
+  tween(controls.target.clone(), controls.target.clone().addScaledVector(dirVista(), dd));
+}
+function syncZoom() {
+  if (!fit) return;
+  const dd = Math.min(dMax(), Math.max(dMin(), dist()));
+  $('zoom').value = (100 * Math.log(dMax() / dd) / Math.log(dMax() / dMin())).toFixed(1);
+}
+function cajaDe(lista) { const b = new THREE.Box3(); lista.forEach(m => b.union(new THREE.Box3().setFromObject(m))); return b; }
+function frame(box) {                                  // encuadra una caja sin cambiar el lado desde el que se mira
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  tween(c, c.clone().addScaledVector(dirVista(), Math.max(s.x, s.y, s.z) * 2.2));
+}
+
+function botonesVistas(nombres) {
+  const box = $('vistas'); box.innerHTML = '';
+  const mk = (t, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = t; b.addEventListener('click', fn); box.appendChild(b); };
+  mk('Ver todo', () => frame(cajaDe(meshes)));
+  if (meshes.length > 1) meshes.forEach((m, i) => mk(`Pieza ${letra(i)}`, () => frame(cajaDe([m]))));
+}
+
+function listaPiezas(gs, vols, cerr, nombres) {
+  const ol = $('piezas'); ol.innerHTML = '';
+  if (gs.length < 2) return;
+  gs.forEach((g, i) => {
+    const s = g.boundingBox.getSize(new THREE.Vector3());
+    const li = document.createElement('li');
+    const dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = '#' + mats[i % mats.length].color.getHexString();
+    li.append(dot, `Pieza ${letra(i)}${nombres && nombres[i] ? ' · ' + nombres[i] : ''}`);
+    const sm = document.createElement('small');
+    sm.textContent = `${fmt(s.x)} × ${fmt(s.y)} × ${fmt(s.z)} mm · ${fmt(vols[i] / 1000)} cm³ · ${cerr[i] ? 'cerrada' : 'ABIERTA'}`;
+    li.appendChild(sm); ol.appendChild(li);
+  });
+}
+
+function renderMeas() {
+  const ol = $('meas');
+  ol.innerHTML = '';
+  meas.forEach((d, i) => {
+    const li = document.createElement('li');
+    li.textContent = `Medida ${i + 1}: ${fmt(d)} mm`;
+    ol.appendChild(li);
+  });
+  if (pts.length === 1) {
+    const li = document.createElement('li');
+    li.className = 'muted';
+    li.textContent = 'Falta un punto…';
+    ol.appendChild(li);
+  }
+}
+
+function clearMeas() {
+  measGroup.clear();
+  pts = [];
+  meas = [];
+  renderMeas();
+}
+
+function addPoint(p) {
+  if (pts.length === 2) { measGroup.clear(); pts = []; }
+  pts.push(p.clone());
+  const r = Math.max(dist(), 1) * 0.0025;               // el marcador crece o se achica con el zoom
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ color: 0x2f5d7c }));
+  m.position.copy(p);
+  measGroup.add(m);
+  if (pts.length === 2) {
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x2f5d7c }));
+    measGroup.add(line);
+    meas.push(pts[0].distanceTo(pts[1]));
+  }
+  renderMeas();
+}
+
+function parse(buf) { const g = new STLLoader().parse(buf); g.computeBoundingBox(); return g; }
+
+function b64(str) {
+  const bin = atob(str), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return u8.buffer;
+}
+
+function aplicaSep() {
+  const v = Number($('sep').value);
+  if (meshes[1]) meshes[1].position.z = v;
+  $('sepval').textContent = v === 0 ? 'Montado' : `Separadas ${v} mm`;
+}
+
+function mostrar(gs, name, conSlider, nombres) {
+  meshes.forEach(m => { scene.remove(m); m.geometry.dispose(); });
+  if (grid) scene.remove(grid);
+  meshes = gs.map((g, i) => { const m = new THREE.Mesh(g, mats[i % mats.length]); scene.add(m); return m; });
+  const b = new THREE.Box3(), c = new THREE.Vector3(), sz = new THREE.Vector3();
+  gs.forEach(g => b.union(g.boundingBox));
+  b.getCenter(c); b.getSize(sz);
+  size = Math.max(sz.x, sz.y, sz.z);
+  let tri = 0, vol = 0, cerrada = true; const vols = [], cerr = [];
+  gs.forEach(g => {
+    const pos = g.attributes.position.array, v = volume(pos), ck = checkClosed(pos), ok = !(ck.open || ck.nm);
+    tri += pos.length / 9; vol += v; vols.push(v); cerr.push(ok); if (!ok) cerrada = false;
+  });
+  $('tri').textContent = tri.toLocaleString('es-ES');
+  $('dims').textContent = `${fmt(sz.x)} × ${fmt(sz.y)} × ${fmt(sz.z)} mm`;
+  $('vol').textContent = fmt(vol / 1000) + ' cm³';
+  $('closed').textContent = cerrada ? (gs.length === 2 ? 'sí, las dos piezas' : gs.length > 2 ? `sí, las ${gs.length} piezas` : 'sí') : 'no, mira cada pieza';
+  listaPiezas(gs, vols, cerr, nombres);
+  const d = size * 1.9;
+  grid = new THREE.GridHelper(d * 2, 40, 0x8a8a84, 0xc9c6bf);
+  grid.rotation.x = Math.PI / 2;
+  grid.position.z = b.min.z;
+  scene.add(grid);
+  zRange = [b.min.z, b.max.z];
+  const cut = $('cut');
+  cut.min = zRange[0]; cut.max = zRange[1]; cut.step = 0.5; cut.value = zRange[1]; cut.disabled = false;
+  mats.forEach(m => { m.clippingPlanes = []; m.needsUpdate = true; });
+  clipZ = null;
+  $('cutval').textContent = 'Sin corte';
+  $('gsep').hidden = !(conSlider && gs.length > 1); $('sep').value = 0; aplicaSep();
+  clearMeas();
+  fit = { c, d };
+  camera.near = d / 2000; camera.far = d * 100; camera.updateProjectionMatrix();
+  controls.minDistance = d * 0.01; controls.maxDistance = d * 6;
+  resetView(); syncZoom(); botonesVistas(nombres);
+  $('name').textContent = name;
+  hint.hidden = true;
+}
+
+// ---- Archivo actual: nombre y descarga ----
+let actual = null; // {archivo, bytes: Uint8Array, drive}
+function juntaSTL(lista) { // une STL binarios en uno solo (mismas coordenadas)
+  if (lista.length === 1) return lista[0];
+  let n = 0; lista.forEach(u => { n += new DataView(u.buffer, u.byteOffset).getUint32(80, true); });
+  const out = new Uint8Array(84 + 50 * n); out.set(lista[0].subarray(0, 80));
+  new DataView(out.buffer).setUint32(80, n, true);
+  let o = 84; lista.forEach(u => { const t = u.subarray(84); out.set(t, o); o += t.length; });
+  return out;
+}
+const CRC = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[i] = c >>> 0; } return t; })();
+function crc32(u) { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zip(nombre, datos) { // zip sin comprimir con un solo archivo: el STL sale idéntico
+  const nm = new TextEncoder().encode(nombre), crc = crc32(datos), L = datos.length;
+  const loc = new Uint8Array(30 + nm.length), cen = new Uint8Array(46 + nm.length), end = new Uint8Array(22);
+  const a = new DataView(loc.buffer), b = new DataView(cen.buffer), e = new DataView(end.buffer);
+  a.setUint32(0, 0x04034b50, true); a.setUint16(4, 20, true); a.setUint16(6, 0x0800, true);
+  a.setUint32(14, crc, true); a.setUint32(18, L, true); a.setUint32(22, L, true); a.setUint16(26, nm.length, true); loc.set(nm, 30);
+  b.setUint32(0, 0x02014b50, true); b.setUint16(4, 20, true); b.setUint16(6, 20, true); b.setUint16(8, 0x0800, true);
+  b.setUint32(16, crc, true); b.setUint32(20, L, true); b.setUint32(24, L, true); b.setUint16(28, nm.length, true); cen.set(nm, 46);
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, 1, true); e.setUint16(10, 1, true);
+  e.setUint32(12, cen.length, true); e.setUint32(16, loc.length + L, true);
+  return new Blob([loc, datos, cen, end], { type: 'application/zip' });
+}
+function ponArchivo(archivo, bytes, drive) {
+  actual = { archivo, bytes, drive };
+  $('archivo').textContent = archivo;
+  $('archinfo').textContent = `${fmt(bytes.length / 1048576)} MB · se descarga dentro de un .zip (el STL va tal cual, sin comprimir)`;
+  $('fnametxt').textContent = archivo; $('fname').hidden = false;
+  $('descargar').disabled = false; $('dlmsg').hidden = true;
+  const d = $('drive'); if (drive) { d.href = drive; d.hidden = false; } else d.hidden = true;
+}
+let dlApi;
+const dlPromesa = (window.claude && window.claude.use) ? window.claude.use('downloads').then(x => (dlApi = x)).catch(() => null) : Promise.resolve(null);
+function avisoDl(t) { $('dlmsg').textContent = t; $('dlmsg').hidden = false; }
+$('descargar').addEventListener('click', async () => {
+  if (!actual) return;
+  const blob = zip(actual.archivo, actual.bytes), zname = actual.archivo.replace(/\.stl$/i, '') + '.zip';
+  const api = dlApi !== undefined ? dlApi : await dlPromesa;
+  if (api) {
+    try { await api.save({ filename: zname, data: blob }); avisoDl('Descargado: ' + zname); }
+    catch (err) {
+      if (err && err.code === 'declined') avisoDl('Descarga cancelada.');
+      else avisoDl(actual.drive ? 'Esta vista no deja descargar. Usa el enlace de Drive.' : 'Esta vista no deja descargar.');
+    }
+  } else { // fuera de claude.ai (archivo abierto en el ordenador): descarga normal
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = zname;
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+});
+
+function loadBuffer(buf, name) { const u = new Uint8Array(buf.slice(0)); mostrar(separaCuerpos(parse(buf)), name, false); ponArchivo(name, u, null); }
+
+const MODELOS = { molde: 'salut_molde_2piezas.json', detalle: 'salut_detalle_2piezas.json', montado: 'salut_molde_montado.json' };
+async function cargaModelo(clave) {
+  hint.textContent = 'Cargando el modelo…'; hint.hidden = false;
+  try {
+    const r = await fetch(MODELOS[clave]);
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    const lista = j.partes || [{ stl: j.stl }];
+    const bufs = lista.map(p => b64(p.stl));
+    const bytes = juntaSTL(bufs.map(x => new Uint8Array(x.slice(0))));
+    const gs = bufs.flatMap(x => separaCuerpos(parse(x)));
+    mostrar(gs, j.nombre, !!j.partes && gs.length > 1, j.piezas);
+    if (j.descargable === false) {
+      actual = null; $('archivo').textContent = j.archivo; $('fnametxt').textContent = j.archivo; $('fname').hidden = false;
+      $('archinfo').textContent = 'Las dos piezas encajadas, solo para mirar. Para imprimir, elige «2 piezas separadas».';
+      $('descargar').disabled = true; $('drive').hidden = true; $('dlmsg').hidden = true;
+    } else ponArchivo(j.archivo || 'modelo.stl', bytes, j.drive);
+  } catch (err) {
+    hint.innerHTML = 'No se pudo abrir el modelo. Arrastra aquí un .stl<small>o usa «Elegir archivo»</small>'; hint.hidden = false;
+  }
+}
+
+function readFile(f) {
+  if (!f) return;
+  if (!/\.stl$/i.test(f.name)) { hint.textContent = 'Ese archivo no es un .stl'; hint.hidden = false; return; }
+  const fr = new FileReader();
+  fr.onload = () => {
+    try { loadBuffer(fr.result, f.name); }
+    catch (err) { hint.textContent = 'No se pudo leer el archivo: ' + err.message; hint.hidden = false; }
+  };
+  fr.readAsArrayBuffer(f);
+}
+
+fileIn.addEventListener('change', () => readFile(fileIn.files[0]));
+stage.addEventListener('dragover', e => { e.preventDefault(); stage.classList.add('over'); });
+stage.addEventListener('dragleave', () => stage.classList.remove('over'));
+stage.addEventListener('drop', e => { e.preventDefault(); stage.classList.remove('over'); readFile(e.dataTransfer.files[0]); });
+
+// Abre el modelo publicado junto a la página (por defecto, el de bajo detalle con las dos piezas separadas)
+cargaModelo('molde');
+$('modelo').addEventListener('change', e => cargaModelo(e.target.value));
+$('sep').addEventListener('input', aplicaSep);
+
+// Zoom: botones, deslizador, teclas, y la rueda/pellizco que ya trae OrbitControls (hacia el cursor)
+$('zin').addEventListener('click', () => zoomBy(0.65));
+$('zout').addEventListener('click', () => zoomBy(1 / 0.65));
+$('zin2').addEventListener('click', () => zoomBy(0.65));
+$('zout2').addEventListener('click', () => zoomBy(1 / 0.65));
+$('zfit').addEventListener('click', () => { if (meshes.length) frame(cajaDe(meshes)); });
+$('zoom').addEventListener('input', e => {
+  if (!fit) return;
+  tw = null;
+  const dd = dMax() * Math.pow(dMin() / dMax(), Number(e.target.value) / 100);
+  camera.position.copy(controls.target).addScaledVector(dirVista(), dd); controls.update();
+});
+controls.addEventListener('change', syncZoom);
+window.addEventListener('keydown', e => {
+  if (e.target instanceof HTMLInputElement && e.target.type !== 'checkbox' && e.target.type !== 'range') return;
+  if (e.key === '+' || e.key === '=') zoomBy(0.65);
+  else if (e.key === '-' || e.key === '_') zoomBy(1 / 0.65);
+});
+
+let dx = 0, dy = 0, moved = false;
+const canvas = renderer.domElement;
+canvas.addEventListener('wheel', () => { tw = null; }, { passive: true });
+canvas.addEventListener('pointerdown', e => { tw = null; dx = e.clientX; dy = e.clientY; moved = false; });
+canvas.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - dx, e.clientY - dy) > 4) moved = true; });
+canvas.addEventListener('pointerup', e => {
+  if (moved || !meshes.length) return;
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(meshes, false)[0];
+  if (!hit) return;
+  if (clipZ !== null && hit.point.z > clipZ) return;      // lo que el corte oculta no se mide
+  addPoint(hit.point);
+});
+
+$('wire').addEventListener('change', e => { mats.forEach(m => { m.wireframe = e.target.checked; m.needsUpdate = true; }); });
+$('reset').addEventListener('click', resetView);
+$('clear').addEventListener('click', clearMeas);
+$('cut').addEventListener('input', e => {
+  const z = Number(e.target.value);
+  if (z >= zRange[1] - 1e-6) {
+    clipZ = null; mats.forEach(m => { m.clippingPlanes = []; }); $('cutval').textContent = 'Sin corte';
+  } else {
+    clipZ = z;
+    mats.forEach(m => { m.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 0, -1), z)]; });
+    $('cutval').textContent = `Se ve hasta z = ${fmt(z)} mm`;
+  }
+  mats.forEach(m => { m.needsUpdate = true; });
+});
+</script>

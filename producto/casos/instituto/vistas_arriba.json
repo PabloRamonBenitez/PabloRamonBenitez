@@ -1,0 +1,63 @@
+{
+ "formato": 1,
+ "punto": {
+  "lat": 50.4115753,
+  "lon": 30.524759,
+  "de": "geocodificador de OpenStreetMap: vul. Antonovycha 180"
+ },
+ "epoca": "hoy",
+ "nota": "El conjunto ha cambiado desde 1971: alrededor se ha construido un centro comercial y del bloque bajo quedan dos tramos a los lados del disco (la huella del mapa mide 104 m de largo, no 166). Lo medido aquí vale para lo que sigue en pie: el disco, la torre y el fondo de los tramos que quedan.",
+ "circulos": [
+  {
+   "pieza": "platillo",
+   "variable": "W",
+   "factor": 2,
+   "pista": {
+    "centro_m": [
+     -0.05,
+     3.59
+    ],
+    "radio_m": 17.11,
+    "de": "arco del disco en la huella del mapa (OpenStreetMap, way 332280050)"
+   }
+  }
+ ],
+ "lecturas_declaradas": [
+  {
+   "pieza": "bloque_bajo",
+   "variable": "D",
+   "valor": 11.5,
+   "margen": 1.5,
+   "fuente": "huella_osm",
+   "depende_de": "bing",
+   "nota": "fondo del tramo que queda al sureste del disco, medido en la huella del mapa (distancia entre sus dos lados largos). Lectura de Claude. La huella coincide con la vista de Bing al decímetro: se da por trazada sobre ella."
+  },
+  {
+   "pieza": "platillo",
+   "variable": "yc",
+   "valor": 9.5,
+   "margen": 1.5,
+   "fuente": "huella_osm",
+   "depende_de": "bing",
+   "nota": "distancia del centro del disco a la línea de fachada de la calle, en la huella del mapa. Lectura de Claude."
+  },
+  {
+   "pieza": "platillo",
+   "variable": "W",
+   "valor": 34.22,
+   "margen": 1.0,
+   "fuente": "huella_osm",
+   "depende_de": "bing",
+   "nota": "diámetro del arco del disco en la huella del mapa (radio 17,11 m, ajuste 0,06 m)."
+  },
+  {
+   "pieza": "bloque_bajo",
+   "variable": "W",
+   "valor": 104.1,
+   "margen": 2.0,
+   "fuente": "huella_osm",
+   "depende_de": "bing",
+   "nota": "largo total de la huella actual en sus ejes (caja de 104,1 × 34,0 m). Lectura automática de proceso/vista_arriba.py."
+  }
+ ]
+}

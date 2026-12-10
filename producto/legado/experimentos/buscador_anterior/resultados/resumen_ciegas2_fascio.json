@@ -1,0 +1,406 @@
+{
+ "edificio": "Casa del Fascio, Como",
+ "wikidata": "Q2719120",
+ "idiomas": [
+  "it",
+  "en"
+ ],
+ "nombres": {
+  "it": [
+   "Casa del Fascio di Como",
+   "Comando Provinciale della Guardia di Finanza",
+   "Palazzo Terragni",
+   "Casa di Vetro"
+  ],
+  "en": [
+   "Casa del Fascio",
+   "Casa Terragni",
+   "Palazzo di vetro",
+   "Casa del Popolo (Como, Italy)",
+   "Casa di Vetro",
+   "Palazzo Terragni"
+  ]
+ },
+ "candidatas": 925,
+ "con_miniatura": 600,
+ "utiles_ordenadas": 111,
+ "por_fuente": {
+  "articulo": 32,
+  "commons": 54,
+  "pastvu": 2,
+  "flickr": 23
+ },
+ "por_triaje": {
+  "fachada": 60,
+  "aerea": 25,
+  "detalle": 25,
+  "maqueta_render": 1
+ },
+ "tipo_info_top40": {
+  "lateral_trasera": 7,
+  "archivo_bn": 8,
+  "frontal_calle": 17,
+  "obra": 1,
+  "detalle": 4,
+  "interior": 3
+ },
+ "tipo_info_pertinentes": {
+  "lateral_trasera": 9,
+  "archivo_bn": 13,
+  "frontal_calle": 32,
+  "obra": 1,
+  "detalle": 40,
+  "interior": 16
+ },
+ "vistas": {
+  "grupos_total": 21,
+  "pertinentes": 111,
+  "grupos_en_top": 17,
+  "pertinentes_en_top": 40,
+  "max_por_grupo_en_top": 7
+ },
+ "por_pertinencia": {
+  "1.0": 111
+ },
+ "por_idioma_rendimiento": {
+  "it": [
+   23,
+   11
+  ],
+  "en": [
+   69,
+   7
+  ]
+ },
+ "top20": [
+  {
+   "puntos": 0.45,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "✅ Casa del Fascio - Data, Photos &amp; Plans - WikiArquitectura",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://en.wikiarquitectura.com/index.php/Casa_del_Fascio",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.3168,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Casa Del Fascio | Architectuul",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://architectuul.com/architecture/casa-del-fascio",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.2622,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "✅ Casa del Fascio - Data, Photos &amp; Plans - WikiArquitectura",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://en.wikiarquitectura.com/index.php/Casa_del_Fascio",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.2541,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "✅ Casa del Fascio - Data, Photos &amp; Plans - WikiArquitectura",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://en.wikiarquitectura.com/index.php/Casa_del_Fascio",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1819,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Omaggio a Terragni con la proiezione di Novocomum sulla Ex Casa del Fascio.",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2019,
+   "sector": 5,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Omaggio_a_Terragni_con_la_proiezione_di_Novocomum_sulla_Ex_Casa_del_Fascio.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.1661,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "✅ Casa del Fascio - Data, Photos &amp; Plans - WikiArquitectura",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://en.wikiarquitectura.com/index.php/Casa_del_Fascio",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1576,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Casa del Fascio",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1960,
+   "sector": 4,
+   "pagina": "https://pastvu.com/p/1090002",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.1483,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Percorso Sicuro a Palazzo Terragni.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2021,
+   "sector": 6,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Percorso_Sicuro_a_Palazzo_Terragni.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.1139,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Como Terragni.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2014,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Como_Terragni.jpg",
+   "licencia": "CC BY-SA 3.0 it"
+  },
+  {
+   "puntos": 0.1056,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Como Casa del Fascio Terragni.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2018,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Como_Casa_del_Fascio_Terragni.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.1024,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "File:SDS17 facciata inclinata.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2017,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:SDS17_facciata_inclinata.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.0983,
+   "pertinencia": 1.0,
+   "tipo_info": "interior",
+   "titulo": "✅ Casa del Fascio - Data, Photos &amp; Plans - WikiArquitectura",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://en.wikiarquitectura.com/index.php/Casa_del_Fascio",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.096,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Facciata della Casa del Fascio.jpg",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2017,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Facciata_della_Casa_del_Fascio.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.0898,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "File:Como - Casa del Fascio - 27-09-2017.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2017,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Como_-_Casa_del_Fascio_-_27-09-2017.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "puntos": 0.0783,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "✅ Casa del Fascio - Data, Photos &amp; Plans - WikiArquitectura",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://en.wikiarquitectura.com/index.php/Casa_del_Fascio",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.0766,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Ex Casa del Fascio Como.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2016,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ex_Casa_del_Fascio_Como.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.0697,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:CasadelFascio-Fronte.JPG",
+   "fuente": "commons",
+   "triaje": "aerea",
+   "anio": 2010,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:CasadelFascio-Fronte.JPG",
+   "licencia": "Public domain"
+  },
+  {
+   "puntos": 0.0665,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "✅ Casa del Fascio - Data, Photos &amp; Plans - WikiArquitectura",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "http://en.wikiarquitectura.com/index.php/Casa_del_Fascio",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.0574,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "File:Casa del fascio 002.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2017,
+   "sector": 5,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Casa_del_fascio_002.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.0523,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "File:Terragni 01.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2018,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Terragni_01.jpg",
+   "licencia": "CC BY-SA 4.0"
+  }
+ ],
+ "dudosas_aparte": 36,
+ "umbral_dino": 0.685,
+ "por_verificar": [
+  {
+   "tipo_info": "archivo_bn",
+   "sim": 0.392,
+   "titulo": "Casa Del Fascio | Architectuul",
+   "pagina": "http://architectuul.com/architecture/casa-del-fascio",
+   "min": "min/65216f9fb7382e99.jpg"
+  },
+  {
+   "tipo_info": "archivo_bn",
+   "sim": 0.643,
+   "titulo": "Casa Del Fascio | Architectuul",
+   "pagina": "http://architectuul.com/architecture/casa-del-fascio",
+   "min": "min/344d7d94f71850f1.jpg"
+  },
+  {
+   "tipo_info": "archivo_bn",
+   "sim": 0.557,
+   "titulo": "Casa Del Fascio | Architectuul",
+   "pagina": "http://architectuul.com/architecture/casa-del-fascio",
+   "min": "min/348c4392d879db8c.jpg"
+  },
+  {
+   "tipo_info": "archivo_bn",
+   "sim": 0.598,
+   "titulo": "Casa Del Fascio | Architectuul",
+   "pagina": "http://architectuul.com/architecture/casa-del-fascio",
+   "min": "min/a293d3741e3209e6.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.514,
+   "titulo": "✅ Casa del Fascio - Data, Photos &amp; Plans - WikiArquitectura",
+   "pagina": "http://en.wikiarquitectura.com/index.php/Casa_del_Fascio",
+   "min": "min/59e8cd661dbf176e.jpg"
+  }
+ ],
+ "revision_manual": [],
+ "resultados_por_fuente_brutos": {
+  "pastvu": 30,
+  "commons_categoria «Casa del Fascio (Como)»": 80,
+  "commons_cerca 400 m": 200,
+  "flickr fascio,como": 20,
+  "flickr comandoprovincialedellaguardiafinanza,como": 0,
+  "flickr palazzoterragni,como": 20,
+  "flickr vetro,como": 20,
+  "flickr terragni,como": 20,
+  "flickr palazzovetro,como": 0,
+  "flickr popoloitaly,como": 0,
+  "articulos": 726,
+  "commons_busca": 686,
+  "openverse": 0
+ },
+ "web": {
+  "brutos": 0,
+  "relevantes": 0
+ },
+ "hosts_bloqueados": {
+  "api.openverse.org": "429, retry-after 23087 s ({\"detail\":\"Request was throttled. Expected available in 23087 seconds.\"})",
+  "upload.wikimedia.org": "429, retry-after 600 s (<!DOCTYPE html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Wikimedia Error</title>\n<style>\n* { m)"
+ },
+ "fallos": {
+  "dx.doi.org": 1,
+  "elar.urfu.ru": 1,
+  "id.loc.gov": 2,
+  "lccn.loc.gov": 1,
+  "mhs.eu.pn": 1,
+  "newgdf.gdf.gov.it": 1,
+  "olduli.nli.org.il": 1,
+  "repository.unimelb.edu.au": 1,
+  "www.idref.fr": 1,
+  "www.lombardiabeniculturali.it": 1,
+  "archi.ru": 1,
+  "divisare.com": 1,
+  "issuu.com": 1,
+  "api.openverse.org": 6,
+  "upload.wikimedia.org": 4
+ },
+ "sectores": {
+  "null": 100,
+  "5": 7,
+  "4": 3,
+  "6": 1
+ },
+ "por_idioma_utiles": {
+  "-": 111
+ }
+}

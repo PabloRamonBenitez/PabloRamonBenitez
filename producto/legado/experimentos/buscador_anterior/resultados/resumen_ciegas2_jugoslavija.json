@@ -1,0 +1,579 @@
+{
+ "edificio": "Hotel Jugoslavija",
+ "wikidata": "Q3145536",
+ "idiomas": [
+  "sr",
+  "en"
+ ],
+ "nombres": {
+  "sr": [
+   "Hotel Jugoslavija",
+   "Хотел Југославија"
+  ],
+  "en": [
+   "Hotel Jugoslavija"
+  ]
+ },
+ "candidatas": 468,
+ "con_miniatura": 467,
+ "utiles_ordenadas": 33,
+ "por_fuente": {
+  "pastvu": 7,
+  "articulo": 16,
+  "commons": 9,
+  "flickr": 1
+ },
+ "por_triaje": {
+  "aerea": 12,
+  "fachada": 20,
+  "detalle": 1
+ },
+ "tipo_info_top40": {
+  "maqueta": 2,
+  "lateral_trasera": 8,
+  "obra": 5,
+  "frontal_calle": 9,
+  "archivo_bn": 6,
+  "cenital": 1,
+  "detalle": 1,
+  "interior": 1
+ },
+ "tipo_info_pertinentes": {
+  "maqueta": 2,
+  "lateral_trasera": 8,
+  "obra": 5,
+  "frontal_calle": 9,
+  "archivo_bn": 6,
+  "cenital": 1,
+  "detalle": 1,
+  "interior": 1
+ },
+ "vistas": {
+  "grupos_total": 14,
+  "pertinentes": 33,
+  "grupos_en_top": 14,
+  "pertinentes_en_top": 33,
+  "max_por_grupo_en_top": 9
+ },
+ "por_pertinencia": {
+  "1.0": 33
+ },
+ "por_idioma_rendimiento": {
+  "sr": [
+   0,
+   3
+  ],
+  "en": [
+   0,
+   5
+  ]
+ },
+ "top20": [
+  {
+   "puntos": 0.4768,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "Хотел \"Југославија\" у Новом Београду",
+   "fuente": "pastvu",
+   "triaje": "aerea",
+   "anio": 1975,
+   "sector": 3,
+   "pagina": "https://pastvu.com/p/2575033",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.405,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "Sve tajne hotela &quot;Jugoslavija&quot; joÅ¡ nisu otkrivene - a najintrigatnija",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://nova.rs/magazin/lifestyle/sve-tajne-hotela-jugoslavija-jos-nisu-otkrivene-a-najintrigatnija-je-prica-o-skrivenom-tunelu/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.4011,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.3814,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "Гоце Делчева",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1973,
+   "sector": 6,
+   "pagina": "https://pastvu.com/p/1244079",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.2971,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Residential neighborhood along V. I. Lenin Boulevard",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1964,
+   "sector": 4,
+   "pagina": "https://pastvu.com/p/2201271",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.2518,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "Нови Београд",
+   "fuente": "pastvu",
+   "triaje": "aerea",
+   "anio": 1975,
+   "sector": 5,
+   "pagina": "https://pastvu.com/p/2575031",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.2498,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "Businesses Abandon Belgrade&#039;s Iconic Hotel Jugoslavija as Demolition Looms ",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://balkaninsight.com/2024/09/12/businesses-abandon-belgrades-iconic-hotel-jugoslavija-as-demolition-looms/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.2065,
+   "pertinencia": 1.0,
+   "tipo_info": "cenital",
+   "titulo": "Zašto Jugoslavija sve više nestaje, a kule sve više rastu? - Gradnja",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://www.gradnja.rs/zasto-jugoslavija-sve-vise-nestaje-a-kule-sve-vise-rastu/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1952,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Hotel Jugoslavija: U jednom lusteru se ogleda sudbina cele zemlje - BBC News na ",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://www.bbc.com/serbian/lat/srbija-49289692",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1584,
+   "pertinencia": 1.0,
+   "tipo_info": "detalle",
+   "titulo": "Hotel Yugoslavia in Belgrade - Atlas Obscura",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://www.atlasobscura.com/places/hotel-jugoslavija-belgrade",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.158,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Hotel Jugoslavija (2020) 02.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2020,
+   "sector": 4,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hotel_Jugoslavija_(2020)_02.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  {
+   "puntos": 0.1201,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Zašto Jugoslavija sve više nestaje, a kule sve više rastu? - Gradnja",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://www.gradnja.rs/zasto-jugoslavija-sve-vise-nestaje-a-kule-sve-vise-rastu/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.1101,
+   "pertinencia": 1.0,
+   "tipo_info": "obra",
+   "titulo": "File:Hotel Jugoslavija reconstruction rendering.jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2010,
+   "sector": null,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hotel_Jugoslavija_reconstruction_rendering.jpg",
+   "licencia": "Public domain"
+  },
+  {
+   "puntos": 0.1043,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "Hotel Jugoslavija: U jednom lusteru se ogleda sudbina cele zemlje - BBC News na ",
+   "fuente": "articulo",
+   "triaje": "fachada",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://www.bbc.com/serbian/lat/srbija-49289692",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.0885,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "Creatives unite | The Jugoslavija Hotel is being demolished, and Belgrade is rap",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://creativesunite.eu/article/the-jugoslavija-hotel-is-being-demolished-and-belgrade-is-rapidly-uprooting-the-modernist-legacy-of-the-socialist-era",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.0672,
+   "pertinencia": 1.0,
+   "tipo_info": "maqueta",
+   "titulo": "Хотел \"Југославија\" у Новом Београду",
+   "fuente": "pastvu",
+   "triaje": "aerea",
+   "anio": 1975,
+   "sector": 3,
+   "pagina": "https://pastvu.com/p/2412344",
+   "licencia": "PastVu (ver página)"
+  },
+  {
+   "puntos": 0.0639,
+   "pertinencia": 1.0,
+   "tipo_info": "frontal_calle",
+   "titulo": "Hotel Jugoslavija | tags: hotel jugoslavija belgrade beograd serbia srbija aesth",
+   "fuente": "flickr",
+   "triaje": "fachada",
+   "anio": 2000,
+   "sector": null,
+   "pagina": "https://www.flickr.com/photos/198118461@N04/52951306432/",
+   "licencia": "Flickr (ver página)"
+  },
+  {
+   "puntos": 0.06,
+   "pertinencia": 1.0,
+   "tipo_info": "interior",
+   "titulo": "Businesses Abandon Belgrade&#039;s Iconic Hotel Jugoslavija as Demolition Looms ",
+   "fuente": "articulo",
+   "triaje": "aerea",
+   "anio": null,
+   "sector": null,
+   "pagina": "https://balkaninsight.com/2024/09/12/businesses-abandon-belgrades-iconic-hotel-jugoslavija-as-demolition-looms/",
+   "licencia": "ver página"
+  },
+  {
+   "puntos": 0.054,
+   "pertinencia": 1.0,
+   "tipo_info": "lateral_trasera",
+   "titulo": "File:Beograd - Hotel Jugoslavija (45267243451).jpg",
+   "fuente": "commons",
+   "triaje": "fachada",
+   "anio": 2018,
+   "sector": 2,
+   "pagina": "https://commons.wikimedia.org/wiki/File:Beograd_-_Hotel_Jugoslavija_(45267243451).jpg",
+   "licencia": "CC BY 2.0"
+  },
+  {
+   "puntos": 0.0504,
+   "pertinencia": 1.0,
+   "tipo_info": "archivo_bn",
+   "titulo": "Hotel Jugoslavija",
+   "fuente": "pastvu",
+   "triaje": "fachada",
+   "anio": 1985,
+   "sector": 4,
+   "pagina": "https://pastvu.com/p/2246545",
+   "licencia": "PastVu (ver página)"
+  }
+ ],
+ "dudosas_aparte": 29,
+ "umbral_dino": 0.527,
+ "por_verificar": [
+  {
+   "tipo_info": "maqueta",
+   "sim": 0.517,
+   "titulo": "Businesses Abandon Belgrade&#039;s Iconic Hotel Jugoslavija as Demolition Looms ",
+   "pagina": "https://balkaninsight.com/2024/09/12/businesses-abandon-belgrades-iconic-hotel-jugoslavija-as-demolition-looms/",
+   "min": "min/a6957f4b605abecf.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.252,
+   "titulo": "Creatives unite | The Jugoslavija Hotel is being demolished, and Belgrade is rap",
+   "pagina": "https://creativesunite.eu/article/the-jugoslavija-hotel-is-being-demolished-and-belgrade-is-rapidly-uprooting-the-modernist-legacy-of-the-socialist-era",
+   "min": "min/3de4ca2333800719.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.39,
+   "titulo": "Hotel Jugoslavija: U jednom lusteru se ogleda sudbina cele zemlje - BBC News na ",
+   "pagina": "https://www.bbc.com/serbian/lat/srbija-49289692",
+   "min": "min/4041c1f8e6d6e4ba.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.323,
+   "titulo": "Hotel Jugoslavija: U jednom lusteru se ogleda sudbina cele zemlje - BBC News na ",
+   "pagina": "https://www.bbc.com/serbian/lat/srbija-49289692",
+   "min": "min/8c53b518cf8a53cd.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.503,
+   "titulo": "Hotel Jugoslavija: U jednom lusteru se ogleda sudbina cele zemlje - BBC News na ",
+   "pagina": "https://www.bbc.com/serbian/lat/srbija-49289692",
+   "min": "min/cab7b4bc63f1194a.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.47,
+   "titulo": "Hotel Jugoslavija: U jednom lusteru se ogleda sudbina cele zemlje - BBC News na ",
+   "pagina": "https://www.bbc.com/serbian/lat/srbija-49289692",
+   "min": "min/aaf18d4e444f16ce.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.474,
+   "titulo": "Hotel Jugoslavija postaje Ritz-Carlton po projektu UNStudija - Gradnja",
+   "pagina": "https://www.gradnja.rs/hotel-jugoslavija-postaje-ritz-carlton-po-projektu-unstudija/",
+   "min": "min/7c5f89c7fe9af841.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.475,
+   "titulo": "Hotel Jugoslavija postaje Ritz-Carlton po projektu UNStudija - Gradnja",
+   "pagina": "https://www.gradnja.rs/hotel-jugoslavija-postaje-ritz-carlton-po-projektu-unstudija/",
+   "min": "min/405d0e48cbc15ed3.jpg"
+  },
+  {
+   "tipo_info": "cenital",
+   "sim": 0.276,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/38a3d81e4ebdf184.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.414,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/c8e3f15fef88806d.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.334,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/f1851d671d4e41f4.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.263,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/9778fc5cb71fd976.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.415,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/531c68b14016423b.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.343,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/282cd7b2e189a71f.jpg"
+  },
+  {
+   "tipo_info": "plano_dibujo",
+   "sim": 0.297,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/3b4396bac7707c49.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.412,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/b45377304a3aeca2.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.361,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/04b4c709ad9130e1.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.406,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/b2e9c11117bbd0ad.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.403,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/85eb56e34e0b0e05.jpg"
+  },
+  {
+   "tipo_info": "aerea",
+   "sim": 0.354,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/506fc5b91f673f72.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.411,
+   "titulo": "Rušenje sve izvesnije: Novi renderi kompleksa na mestu hotela Jugoslavija - Grad",
+   "pagina": "https://www.gradnja.rs/rusenje-sve-izvesnije-novi-renderi-kompleksa-na-mestu-hotela-jugoslavija/",
+   "min": "min/f7f370af78c32513.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.456,
+   "titulo": "Zašto Jugoslavija sve više nestaje, a kule sve više rastu? - Gradnja",
+   "pagina": "https://www.gradnja.rs/zasto-jugoslavija-sve-vise-nestaje-a-kule-sve-vise-rastu/",
+   "min": "min/08a95d6a40f71f34.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.457,
+   "titulo": "Zašto Jugoslavija sve više nestaje, a kule sve više rastu? - Gradnja",
+   "pagina": "https://www.gradnja.rs/zasto-jugoslavija-sve-vise-nestaje-a-kule-sve-vise-rastu/",
+   "min": "min/cd2b6e96910481c4.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.456,
+   "titulo": "Zašto Jugoslavija sve više nestaje, a kule sve više rastu? - Gradnja",
+   "pagina": "https://www.gradnja.rs/zasto-jugoslavija-sve-vise-nestaje-a-kule-sve-vise-rastu/",
+   "min": "min/4520f70a82f385f8.jpg"
+  },
+  {
+   "tipo_info": "obra",
+   "sim": 0.456,
+   "titulo": "Zašto Jugoslavija sve više nestaje, a kule sve više rastu? - Gradnja",
+   "pagina": "https://www.gradnja.rs/zasto-jugoslavija-sve-vise-nestaje-a-kule-sve-vise-rastu/",
+   "min": "min/dbd6f4915cf7fc58.jpg"
+  },
+  {
+   "tipo_info": "archivo_bn",
+   "sim": 0.327,
+   "titulo": "Burna istorija hotela „Jugoslavija”: Simbol jugoslovenskog hotelijerstva",
+   "pagina": "https://www.nin.rs/drustvo/vesti/57341/burna-istorija-hotela-jugoslavija-simbol-jugoslovenskog-hotelijerstva",
+   "min": "min/a10bf1edbc896d30.jpg"
+  },
+  {
+   "tipo_info": "cenital",
+   "sim": 0.261,
+   "titulo": "Burna istorija hotela „Jugoslavija”: Simbol jugoslovenskog hotelijerstva",
+   "pagina": "https://www.nin.rs/drustvo/vesti/57341/burna-istorija-hotela-jugoslavija-simbol-jugoslovenskog-hotelijerstva",
+   "min": "min/b592cbc0ba20d43d.jpg"
+  },
+  {
+   "tipo_info": "archivo_bn",
+   "sim": 0.409,
+   "titulo": "Burna istorija hotela „Jugoslavija”: Simbol jugoslovenskog hotelijerstva",
+   "pagina": "https://www.nin.rs/drustvo/vesti/57341/burna-istorija-hotela-jugoslavija-simbol-jugoslovenskog-hotelijerstva",
+   "min": "min/84ef04c5735d8f00.jpg"
+  },
+  {
+   "tipo_info": "cenital",
+   "sim": 0.265,
+   "titulo": "Burna istorija hotela „Jugoslavija”: Simbol jugoslovenskog hotelijerstva",
+   "pagina": "https://www.nin.rs/drustvo/vesti/57341/burna-istorija-hotela-jugoslavija-simbol-jugoslovenskog-hotelijerstva",
+   "min": "min/a6afe69d354ebf32.jpg"
+  },
+  {
+   "tipo_info": "cenital",
+   "sim": 0.279,
+   "titulo": "Burna istorija hotela „Jugoslavija”: Simbol jugoslovenskog hotelijerstva",
+   "pagina": "https://www.nin.rs/drustvo/vesti/57341/burna-istorija-hotela-jugoslavija-simbol-jugoslovenskog-hotelijerstva",
+   "min": "min/3bb93534dd7fd22e.jpg"
+  },
+  {
+   "tipo_info": "archivo_bn",
+   "sim": 0.416,
+   "titulo": "Burna istorija hotela „Jugoslavija”: Simbol jugoslovenskog hotelijerstva",
+   "pagina": "https://www.nin.rs/drustvo/vesti/57341/burna-istorija-hotela-jugoslavija-simbol-jugoslovenskog-hotelijerstva",
+   "min": "min/10ef7e10fcde15cc.jpg"
+  }
+ ],
+ "revision_manual": [],
+ "resultados_por_fuente_brutos": {
+  "pastvu": 30,
+  "commons_categoria «Hotel Jugoslavija»": 9,
+  "commons_cerca 400 m": 39,
+  "flickr jugoslavija,beograd": 20,
+  "flickr jugoslavija,belgrade": 20,
+  "flickr хотелјугославија,beograd": 0,
+  "flickr хотелјугославија,belgrade": 0,
+  "flickr хотелјугославиј,beograd": 0,
+  "flickr хотелјугославиј,belgrade": 0,
+  "articulos": 687,
+  "commons_busca": 26,
+  "openverse": 0
+ },
+ "web": {
+  "brutos": 0,
+  "relevantes": 0
+ },
+ "hosts_bloqueados": {
+  "api.openverse.org": "429, retry-after 63 s ({\"detail\":\"Request was throttled. Expected available in 63 seconds.\"})"
+ },
+ "fallos": {
+  "books.google.com": 1,
+  "futurehospitalityleaders.com": 1,
+  "id.loc.gov": 3,
+  "www.designed.rs": 1,
+  "www.mgb.org.rs": 1,
+  "apnews.com": 1,
+  "beobuild.rs": 1,
+  "hoteljugoslavija.rs": 1,
+  "www.ekapija.com": 1,
+  "api.openverse.org": 6
+ },
+ "sectores": {
+  "3": 2,
+  "null": 18,
+  "6": 1,
+  "4": 7,
+  "5": 1,
+  "2": 4
+ },
+ "por_idioma_utiles": {
+  "-": 33
+ }
+}

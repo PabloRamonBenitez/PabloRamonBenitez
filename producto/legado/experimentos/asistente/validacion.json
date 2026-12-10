@@ -1,0 +1,26 @@
+{
+ "F09": {
+  "intervalos_verdad": 5,
+  "plantas": 5,
+  "paso_auto": 40.4,
+  "paso_manual": 40.4,
+  "confianza": 0.81,
+  "robustez": "75/75 desplazamientos dan 5",
+  "paso_rango": [
+   37.2,
+   43.6
+  ]
+ },
+ "F01": {
+  "intervalos_verdad": 5,
+  "plantas": 5,
+  "paso_auto": 38.26,
+  "paso_manual": 38.26,
+  "confianza": 0.78,
+  "robustez": "72/75 desplazamientos dan 5",
+  "paso_rango": [
+   34.55,
+   40.66
+  ]
+ }
+}

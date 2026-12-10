@@ -1,0 +1,17 @@
+{
+ "formato": 1,
+ "ordenes": [
+  {
+   "id": "T0",
+   "grupo": "Pendiente (Claude)",
+   "texto": "Las salas son conchas: reconocer su forma con representador/formas.py (Pablo, 01/12: «que el programa entienda de formas»)",
+   "control": "M"
+  },
+  {
+   "id": "T1",
+   "grupo": "Pendiente (Claude)",
+   "texto": "Medir la sala norte y el podio en fotos con objetos de escala",
+   "control": "M"
+  }
+ ]
+}

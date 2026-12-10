@@ -1,0 +1,964 @@
+{
+ "formato": 1,
+ "piezas": [
+  {
+   "id": "base",
+   "nombre": "Base (planta baja y alas)",
+   "forma": "prisma",
+   "variables": {},
+   "tolerancias": {
+    "zt": 0.3
+   }
+  },
+  {
+   "id": "columna",
+   "nombre": "Columna",
+   "forma": "cilindro",
+   "variables": {
+    "radio": {
+     "eje": "XY"
+    }
+   },
+   "tolerancias": {
+    "zt": 0.3,
+    "radio": 0.15
+   }
+  },
+  {
+   "id": "cuello",
+   "nombre": "Cuello",
+   "forma": "cilindro",
+   "variables": {
+    "radio": {
+     "eje": "XY"
+    }
+   },
+   "tolerancias": {
+    "z": 0.3,
+    "zt": 0.4,
+    "radio": 0.4
+   }
+  },
+  {
+   "id": "barril",
+   "nombre": "Barril",
+   "forma": "cilindro",
+   "variables": {
+    "radio": {
+     "eje": "XY"
+    }
+   },
+   "tolerancias": {
+    "z": 0.4
+   }
+  },
+  {
+   "id": "tambor",
+   "nombre": "Tambor",
+   "forma": "cilindro",
+   "variables": {
+    "radio": {
+     "eje": "XY"
+    }
+   },
+   "tolerancias": {
+    "radio": 0.4
+   }
+  },
+  {
+   "id": "banda",
+   "nombre": "Banda acristalada",
+   "forma": "cilindro",
+   "variables": {
+    "radio": {
+     "eje": "XY"
+    }
+   },
+   "tolerancias": {
+    "radio": 0.3
+   }
+  },
+  {
+   "id": "visera",
+   "nombre": "Visera",
+   "forma": "cilindro",
+   "variables": {
+    "radio": {
+     "eje": "XY"
+    }
+   },
+   "tolerancias": {
+    "radio": 0.4
+   }
+  },
+  {
+   "id": "remate",
+   "nombre": "Remate",
+   "forma": "cilindro",
+   "variables": {
+    "radio": {
+     "eje": "XY"
+    }
+   },
+   "tolerancias": {
+    "radio": 0.35
+   }
+  }
+ ],
+ "medidas": [
+  {
+   "id": "C15-L1>base.zt",
+   "pieza": "base",
+   "variable": "zt",
+   "valor": 7.3,
+   "margen": 0.3,
+   "fuente": "F09",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F09"
+  },
+  {
+   "id": "C15-L2>base.zt",
+   "pieza": "base",
+   "variable": "zt",
+   "valor": 7.2,
+   "margen": 0.3,
+   "fuente": "F14",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F14"
+  },
+  {
+   "id": "C15-L3>base.zt",
+   "pieza": "base",
+   "variable": "zt",
+   "valor": 7.2,
+   "margen": 0.3,
+   "fuente": "F15",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F15"
+  },
+  {
+   "id": "origen>base.x",
+   "pieza": "base",
+   "variable": "x",
+   "valor": -19.860000610351562,
+   "margen": 0.0,
+   "fuente": null,
+   "metodo": "origen_de_coordenadas",
+   "lector": "expediente",
+   "convenio": true
+  },
+  {
+   "id": "origen>base.y",
+   "pieza": "base",
+   "variable": "y",
+   "valor": -0.26499998569488525,
+   "margen": 0.0,
+   "fuente": null,
+   "metodo": "origen_de_coordenadas",
+   "lector": "expediente",
+   "convenio": true
+  },
+  {
+   "id": "modelo>base.W",
+   "pieza": "base",
+   "variable": "W",
+   "valor": 35.5600004196167,
+   "margen": 1.0668000125885009,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>base.D",
+   "pieza": "base",
+   "variable": "D",
+   "valor": 98.96499693393707,
+   "margen": 2.968949908018112,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>base.z",
+   "pieza": "base",
+   "variable": "z",
+   "valor": 0.0,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "C16-L1>columna.zt",
+   "pieza": "columna",
+   "variable": "zt",
+   "valor": 9.03,
+   "margen": 0.3,
+   "fuente": "F09",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F09"
+  },
+  {
+   "id": "C16-L2>columna.zt",
+   "pieza": "columna",
+   "variable": "zt",
+   "valor": 9.2,
+   "margen": 0.3,
+   "fuente": "F70",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F70"
+  },
+  {
+   "id": "C16-L3>columna.zt",
+   "pieza": "columna",
+   "variable": "zt",
+   "valor": 9.02,
+   "margen": 0.3,
+   "fuente": "F14",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F14"
+  },
+  {
+   "id": "C12-L1>columna.radio",
+   "pieza": "columna",
+   "variable": "radio",
+   "valor": 3.2335227272727276,
+   "margen": 0.15,
+   "fuente": "F09",
+   "metodo": "escala_modelo",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F09"
+  },
+  {
+   "id": "C12-L2>columna.radio",
+   "pieza": "columna",
+   "variable": "radio",
+   "valor": 3.313274336283186,
+   "margen": 0.15,
+   "fuente": "F15",
+   "metodo": "escala_modelo",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F15"
+  },
+  {
+   "id": "modelo>columna.xc",
+   "pieza": "columna",
+   "variable": "xc",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>columna.yc",
+   "pieza": "columna",
+   "variable": "yc",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>columna.z",
+   "pieza": "columna",
+   "variable": "z",
+   "valor": 0.0,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "C16-L1>cuello.z",
+   "pieza": "cuello",
+   "variable": "z",
+   "valor": 9.03,
+   "margen": 0.3,
+   "fuente": "F09",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F09"
+  },
+  {
+   "id": "C16-L2>cuello.z",
+   "pieza": "cuello",
+   "variable": "z",
+   "valor": 9.2,
+   "margen": 0.3,
+   "fuente": "F70",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F70"
+  },
+  {
+   "id": "C16-L3>cuello.z",
+   "pieza": "cuello",
+   "variable": "z",
+   "valor": 9.02,
+   "margen": 0.3,
+   "fuente": "F14",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F14"
+  },
+  {
+   "id": "C31-L1>cuello.zt",
+   "pieza": "cuello",
+   "variable": "zt",
+   "valor": 14.51,
+   "margen": 0.4,
+   "fuente": "F09",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F09"
+  },
+  {
+   "id": "C31-L2>cuello.zt",
+   "pieza": "cuello",
+   "variable": "zt",
+   "valor": 14.4,
+   "margen": 0.4,
+   "fuente": "F14+F18",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F14+F18"
+  },
+  {
+   "id": "C17-L1>cuello.radio",
+   "pieza": "cuello",
+   "variable": "radio",
+   "valor": 8.64345238095238,
+   "margen": 0.4,
+   "fuente": "F09",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F09"
+  },
+  {
+   "id": "C17-L2>cuello.radio",
+   "pieza": "cuello",
+   "variable": "radio",
+   "valor": 8.45,
+   "margen": 0.4,
+   "fuente": "F01",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F01"
+  },
+  {
+   "id": "C17-L3>cuello.radio",
+   "pieza": "cuello",
+   "variable": "radio",
+   "valor": 9.7,
+   "margen": 0.4,
+   "fuente": "F02",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F02"
+  },
+  {
+   "id": "modelo>cuello.xc",
+   "pieza": "cuello",
+   "variable": "xc",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>cuello.yc",
+   "pieza": "cuello",
+   "variable": "yc",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "C31-L1>barril.z",
+   "pieza": "barril",
+   "variable": "z",
+   "valor": 14.51,
+   "margen": 0.4,
+   "fuente": "F09",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F09"
+  },
+  {
+   "id": "C31-L2>barril.z",
+   "pieza": "barril",
+   "variable": "z",
+   "valor": 14.4,
+   "margen": 0.4,
+   "fuente": "F14+F18",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F14+F18"
+  },
+  {
+   "id": "modelo>barril.xc",
+   "pieza": "barril",
+   "variable": "xc",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>barril.yc",
+   "pieza": "barril",
+   "variable": "yc",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>barril.zt",
+   "pieza": "barril",
+   "variable": "zt",
+   "valor": 33.11,
+   "margen": 0.9933,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>barril.radio",
+   "pieza": "barril",
+   "variable": "radio",
+   "valor": 15.488260454551545,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "C01-L1>tambor.radio",
+   "pieza": "tambor",
+   "variable": "radio",
+   "valor": 13.565743073047859,
+   "margen": 0.4,
+   "fuente": "F09",
+   "metodo": "escala_modelo",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F09"
+  },
+  {
+   "id": "C01-L2>tambor.radio",
+   "pieza": "tambor",
+   "variable": "radio",
+   "valor": 13.488157894736842,
+   "margen": 0.4,
+   "fuente": "F01",
+   "metodo": "escala_modelo",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F01"
+  },
+  {
+   "id": "C01-L3>tambor.radio",
+   "pieza": "tambor",
+   "variable": "radio",
+   "valor": 13.110923076923077,
+   "margen": 0.4,
+   "fuente": "F02",
+   "metodo": "escala_modelo",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F02"
+  },
+  {
+   "id": "modelo>tambor.xc",
+   "pieza": "tambor",
+   "variable": "xc",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>tambor.yc",
+   "pieza": "tambor",
+   "variable": "yc",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>tambor.z",
+   "pieza": "tambor",
+   "variable": "z",
+   "valor": 33.11,
+   "margen": 0.9933,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>tambor.zt",
+   "pieza": "tambor",
+   "variable": "zt",
+   "valor": 38.75,
+   "margen": 1.1624999999999999,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "C04-L1>banda.radio",
+   "pieza": "banda",
+   "variable": "radio",
+   "valor": 9.890828313253012,
+   "margen": 0.3,
+   "fuente": "F09",
+   "metodo": "escala_modelo",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F09"
+  },
+  {
+   "id": "C04-L2>banda.radio",
+   "pieza": "banda",
+   "variable": "radio",
+   "valor": 9.568468103264347,
+   "margen": 0.3,
+   "fuente": "F02",
+   "metodo": "escala_modelo",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F02"
+  },
+  {
+   "id": "C04-L3>banda.radio",
+   "pieza": "banda",
+   "variable": "radio",
+   "valor": 9.743941573531039,
+   "margen": 0.3,
+   "fuente": "Alamy",
+   "metodo": "escala_modelo",
+   "lector": "expediente",
+   "mecanismo": "evidencia@Alamy"
+  },
+  {
+   "id": "modelo>banda.xc",
+   "pieza": "banda",
+   "variable": "xc",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>banda.yc",
+   "pieza": "banda",
+   "variable": "yc",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>banda.z",
+   "pieza": "banda",
+   "variable": "z",
+   "valor": 38.75,
+   "margen": 1.1624999999999999,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>banda.zt",
+   "pieza": "banda",
+   "variable": "zt",
+   "valor": 41.31,
+   "margen": 1.2393,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "C03-L1>visera.radio",
+   "pieza": "visera",
+   "variable": "radio",
+   "valor": 12.175,
+   "margen": 0.4,
+   "fuente": "satélite",
+   "metodo": "literal",
+   "lector": "expediente",
+   "mecanismo": "evidencia@satélite"
+  },
+  {
+   "id": "C03-L2>visera.radio",
+   "pieza": "visera",
+   "variable": "radio",
+   "valor": 12.29032,
+   "margen": 0.4,
+   "fuente": "Alamy",
+   "metodo": "escala_modelo",
+   "lector": "expediente",
+   "mecanismo": "evidencia@Alamy"
+  },
+  {
+   "id": "C03-L3>visera.radio",
+   "pieza": "visera",
+   "variable": "radio",
+   "valor": 12.620000000000001,
+   "margen": 0.4,
+   "fuente": "F01",
+   "metodo": "escala_modelo",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F01"
+  },
+  {
+   "id": "modelo>visera.xc",
+   "pieza": "visera",
+   "variable": "xc",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>visera.yc",
+   "pieza": "visera",
+   "variable": "yc",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>visera.z",
+   "pieza": "visera",
+   "variable": "z",
+   "valor": 41.31,
+   "margen": 1.2393,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>visera.zt",
+   "pieza": "visera",
+   "variable": "zt",
+   "valor": 43.2,
+   "margen": 1.296,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "C02-L1>remate.radio",
+   "pieza": "remate",
+   "variable": "radio",
+   "valor": 5.104346590909091,
+   "margen": 0.35,
+   "fuente": "F09",
+   "metodo": "escala_modelo",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F09"
+  },
+  {
+   "id": "C02-L2>remate.radio",
+   "pieza": "remate",
+   "variable": "radio",
+   "valor": 5.0155223880597015,
+   "margen": 0.35,
+   "fuente": "F01",
+   "metodo": "escala_modelo",
+   "lector": "expediente",
+   "mecanismo": "evidencia@F01"
+  },
+  {
+   "id": "modelo>remate.xc",
+   "pieza": "remate",
+   "variable": "xc",
+   "valor": 7.95,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>remate.yc",
+   "pieza": "remate",
+   "variable": "yc",
+   "valor": 12.16,
+   "margen": 0.5,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>remate.z",
+   "pieza": "remate",
+   "variable": "z",
+   "valor": 43.2,
+   "margen": 1.296,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "modelo>remate.zt",
+   "pieza": "remate",
+   "variable": "zt",
+   "valor": 50.830000000000005,
+   "margen": 1.5249000000000001,
+   "fuente": null,
+   "metodo": "valor_del_modelo_sin_fuente",
+   "lector": "expediente",
+   "supuesto": true
+  },
+  {
+   "id": "F09:barril.radio",
+   "pieza": "barril",
+   "variable": "radio",
+   "min": 13.1,
+   "max": 13.82,
+   "valor": 13.44,
+   "fuente": "F09",
+   "metodo": "contorno_de_varios_anillos",
+   "lector": "revolucion",
+   "mecanismo": "anillos@F09",
+   "apoyada_en": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F14+F18",
+    "evidencia@F70"
+   ],
+   "epoca": null
+  },
+  {
+   "id": "F09:barril.zt",
+   "pieza": "barril",
+   "variable": "zt",
+   "min": 32.94,
+   "max": 34.22,
+   "valor": 33.55,
+   "fuente": "F09",
+   "metodo": "contorno_de_varios_anillos",
+   "lector": "revolucion",
+   "mecanismo": "anillos@F09",
+   "apoyada_en": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F14+F18",
+    "evidencia@F70"
+   ],
+   "epoca": null
+  },
+  {
+   "id": "F09:tambor.zt",
+   "pieza": "tambor",
+   "variable": "zt",
+   "min": 37.2,
+   "max": 38.6,
+   "valor": 37.86,
+   "fuente": "F09",
+   "metodo": "contorno_de_varios_anillos",
+   "lector": "revolucion",
+   "mecanismo": "anillos@F09",
+   "apoyada_en": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F14+F18",
+    "evidencia@F70"
+   ],
+   "epoca": null
+  },
+  {
+   "id": "F09:remate.zt",
+   "pieza": "remate",
+   "variable": "zt",
+   "min": 48.37,
+   "max": 50.14,
+   "valor": 49.23,
+   "fuente": "F09",
+   "metodo": "contorno_de_varios_anillos",
+   "lector": "revolucion",
+   "mecanismo": "anillos@F09",
+   "apoyada_en": [
+    "evidencia@F01",
+    "evidencia@F02",
+    "evidencia@F09",
+    "evidencia@F14",
+    "evidencia@F14+F18",
+    "evidencia@F70"
+   ],
+   "epoca": null
+  }
+ ],
+ "reglas": [
+  {
+   "tipo": "apoya_sobre",
+   "pieza": "cuello",
+   "sobre": "columna"
+  },
+  {
+   "tipo": "apoya_sobre",
+   "pieza": "barril",
+   "sobre": "cuello"
+  },
+  {
+   "tipo": "mismo_centro",
+   "piezas": [
+    "columna",
+    "cuello",
+    "barril",
+    "tambor",
+    "banda",
+    "visera",
+    "remate"
+   ]
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "columna",
+    "W"
+   ],
+   "b": [
+    "columna",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "cuello",
+    "W"
+   ],
+   "b": [
+    "cuello",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "barril",
+    "W"
+   ],
+   "b": [
+    "barril",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "tambor",
+    "W"
+   ],
+   "b": [
+    "tambor",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "banda",
+    "W"
+   ],
+   "b": [
+    "banda",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "visera",
+    "W"
+   ],
+   "b": [
+    "visera",
+    "D"
+   ],
+   "comprobada": true
+  },
+  {
+   "tipo": "igual",
+   "a": [
+    "remate",
+    "W"
+   ],
+   "b": [
+    "remate",
+    "D"
+   ],
+   "comprobada": true
+  }
+ ],
+ "sin_trasladar": [
+  "barril.z1: supuesto (Z_B1)",
+  "barril.r: derivado (R_B)",
+  "tambor.z0: supuesto (Z_B1)",
+  "tambor.z1: supuesto (Z_T1)",
+  "banda.z0: supuesto (Z_T1)",
+  "banda.z1: supuesto (Z_G1)",
+  "visera.z0: supuesto (Z_G1)",
+  "visera.z1: supuesto (Z_V1)",
+  "remate.z0: supuesto (Z_V1)",
+  "remate.z1: supuesto (Z_R1)"
+ ],
+ "rechazadas": []
+}

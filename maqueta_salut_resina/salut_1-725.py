@@ -34,7 +34,45 @@ sys.path.insert(0, SALUT)
 import numpy as np, trimesh        # noqa: E402
 import edificio as E, stl_limpio as SL   # noqa: E402
 
-m = E.edificio()
+import math                      # noqa: E402
+from manifold3d import CrossSection, Manifold, OpType   # noqa: E402
+import ventanas as VT            # noqa: E402
+
+HONDO = 0.25                     # m reales: 0,34 mm de hondo a 1:725
+T = E.T
+_v = E._v
+
+
+def detalles_resina(m):
+    """Lo que Pablo pidió el 10/12 sobre la versión de molde:
+    - cada balcón del barril con su línea: la ranura entre el canto del forjado y el poyete (FOR_R = 0,27 m, 0,37 mm),
+      hundida HONDO, sin cortar las aletas ni la caja de escalera;
+    - cada ojo del tambor con un círculo hundido dentro (Ø 1,0 m = 1,4 mm; borde de 0,3 m = 0,4 mm)."""
+    fc, fr = _v["FOR_C"], _v["FOR_R"]
+    ranuras = []
+    for i in range(1, E.N_PL):
+        z = E.Z_B0 + i * E.F + fc
+        perfil = [(E.R_B - HONDO, z), (E.R_B + 0.2, z), (E.R_B + 0.2, z + fr), (E.R_B - HONDO, z + fr)]
+        ranuras.append(Manifold.revolve(CrossSection([perfil]), 192).translate((T[0], T[1], 0)))
+    r = Manifold.batch_boolean(ranuras, OpType.Add)
+    respeta = []
+    for k in range(E.N_AL):                                    # aletas (0,7 m en la versión de molde)
+        a = 360.0 * k / E.N_AL + math.degrees(E.FASE_AL)
+        respeta.append(Manifold.cube((E.R_AL + 1, 0.7, 40)).translate((E.RF - 1, -0.35, 10)).rotate((0, 0, a)).translate((T[0], T[1], 0)))
+    ha = E.ESC_HA + math.radians(1.0)                          # caja de escalera
+    cuna = [(0, 0)] + [(30 * math.cos(E.ESC_ANG - ha + 2 * ha * j / 16), 30 * math.sin(E.ESC_ANG - ha + 2 * ha * j / 16)) for j in range(17)]
+    respeta.append(Manifold.extrude(CrossSection([cuna]), 40).translate((T[0], T[1], 10)))
+    m = m - (r - Manifold.batch_boolean(respeta, OpType.Add))
+    ojos = []
+    for oj in [h for h in VT.catalogo() if h["tipo"] == "ojo"]:
+        a = math.degrees(math.atan2(oj["n"][1], oj["n"][0]))
+        cara = E.R_T + _v["OJO_V"]                             # cara del ojo
+        c = Manifold.cylinder(HONDO + 0.2, 0.5, 0.5, 48).rotate((0, 90, 0)).translate((cara - HONDO, 0, _v["OJO_Z"]))
+        ojos.append(c.rotate((0, 0, a)).translate((T[0], T[1], 0)))
+    return m - Manifold.batch_boolean(ojos, OpType.Add)
+
+
+m = detalles_resina(E.edificio())
 me = m.to_mesh()
 V = np.asarray(me.vert_properties)[:, :3] * MM
 V2, _ = SL.separar_contactos(V, np.asarray(me.tri_verts))
@@ -58,6 +96,9 @@ x, y, z = c["caja_mm"]
 ver("estanca, una pieza", c["estanco"] and c["cuerpos"] == 1 and c["abiertas"] == 0 and c["no_manifold"] == 0,
     f"estanca={c['estanco']} cuerpos={c['cuerpos']} aristas abiertas={c['abiertas']} dobles={c['no_manifold']}")
 ver("alto montado", abs(z - 70.0) < 0.5, f"{z:.1f} mm (objetivo 70)")
+for nombre, v in (("línea de balcón, alto", _v["FOR_R"]), ("línea de balcón y círculo del ojo, hondo", HONDO),
+                  ("borde del ojo alrededor del círculo", _v["OJO_D"] / 2 - 0.5), ("círculo del ojo, diámetro", 1.0)):
+    ver(nombre, v * MM >= MIN_MM, f"{v * MM:.2f} mm")
 print(f"  planta: {x:.1f} × {y:.1f} mm · {c['volumen_cm3']:.1f} cm3 · {c['caras']} triángulos")
 
 # Revisión de grosores con el mínimo de la resina, pasado a metros reales de esta escala

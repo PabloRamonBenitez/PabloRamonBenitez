@@ -135,8 +135,19 @@ def comprobar(t):
 
 if __name__ == "__main__":
     salida = sys.argv[1] if len(sys.argv) > 1 else "Instituto_1-1250.stl"
-    t = E.a_trimesh(modelo().scale([MM] * 3))
+    import numpy as np, trimesh
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent / "maqueta_salut"))
+    sys.dont_write_bytecode = True
+    import stl_limpio as SL            # separa las aristas donde dos sólidos se tocan (las ve doble quien funde vértices)
+    me = modelo().scale([MM] * 3).to_mesh()
+    F = np.asarray(me.tri_verts)
+    V, _ = SL.separar_contactos(np.asarray(me.vert_properties)[:, :3], F)
+    trimesh.Trimesh(V, F, process=False).export(salida)
+    t = trimesh.load(salida, process=True)   # lo que verá la impresora: vértices fundidos
     fallos = comprobar(t)
-    t.export(salida)
+    c = SL.comprobar(salida)
+    if c["no_manifold"] or c["abiertas"] or c["cuerpos"] != 1:
+        print("✗ malla:", c)
+        fallos.append("malla")
     print(salida, "x".join(f"{v:.1f}" for v in t.extents), "mm", f"{t.volume / 1000:.2f} cm3", len(t.faces), "triángulos")
     sys.exit(1 if fallos else 0)
